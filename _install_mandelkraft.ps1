@@ -1,5 +1,5 @@
 # ============================================================================
-#  _install_mandelkraft.ps1 - SCRIPT DE BASE / INSTALLATEUR UNIVERSEL v2.4
+#  _install_mandelkraft.ps1 - SCRIPT DE BASE / INSTALLATEUR UNIVERSEL v2.5
 #
 #  REMPLACE DEFINITIVEMENT build_mandelkraft_base.ps1 comme point d entree
 #  du projet. La base v6.57 est desormais un SOCLE PUR : elle ne pose plus
@@ -12,6 +12,14 @@
 #    3. il enchaine LUI-MEME TOUS les build_mandelkraft_*.ps1 presents,
 #       par ordre alphabetique, y compris ceux que l ancienne base
 #       ignorait : plus aucun monolithe "hors kit" ignore.
+#
+#  NOUVEAUTES v2.5 :
+#    - KitDir par defaut aligne sur l extracteur v2.9 : si aucun
+#      build_mandelkraft_base.ps1 n existe a cote du script mais qu un
+#      socle existe dans le dossier mandelkraft produit par l extracteur,
+#      le kit est cherche dans ce dossier (avant : base introuvable des
+#      le demarrage des que les monolithes etaient extraits dans
+#      mandelkraft). -KitDir garde la priorite ;
 #
 #  NOUVEAUTES v2.4 :
 #    - executable PowerShell absent des deux cotes (powershell ET pwsh) :
@@ -102,7 +110,17 @@ param(
 $ErrorActionPreference = "Continue"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Racine = $(if ($PSScriptRoot) { $PSScriptRoot } else { "." })
-if ($KitDir -eq "") { $KitDir = $Racine }
+if ($KitDir -eq "") {
+    $KitDir = $Racine
+    # v2.5 : kit absent a cote du script mais present dans le dossier
+    # mandelkraft produit par l extracteur : utiliser ce dossier
+    if (-not (Test-Path -LiteralPath (Join-Path $Racine "build_mandelkraft_base.ps1"))) {
+        $KitExtrait = Join-Path $Racine "mandelkraft"
+        if (Test-Path -LiteralPath (Join-Path $KitExtrait "build_mandelkraft_base.ps1")) {
+            $KitDir = $KitExtrait
+        }
+    }
+}
 # v2.2 : -ProjetDir est desormais effectif (ignore en v2.1) : cible du
 # socle = dossier projet explicite, sinon <KitDir>\mandelkraft
 $CibleSocle = $(if ($ProjetDir -ne "") { $ProjetDir } else { Join-Path $KitDir "mandelkraft" })
@@ -175,9 +193,9 @@ function Invoke-Mono([string]$Chemin) {
 }
 
 Write-Log "======================================================================" "Green"
-Write-Log "   MANDELKRAFT INSTALL v2.4 : SCRIPT DE BASE, TOUS les monolithes" "Green"
+Write-Log "   MANDELKRAFT INSTALL v2.5 : SCRIPT DE BASE, TOUS les monolithes" "Green"
 Write-Log "======================================================================" "Green"
-Write-Log "[INSTALL] v2.4 : kit = $KitDir, cible du socle = $CibleSocle, journal : $CheminLog" "Cyan"
+Write-Log "[INSTALL] v2.5 : kit = $KitDir, cible du socle = $CibleSocle, journal : $CheminLog" "Cyan"
 # v2.4 : le socle base v6.57 installe dans son propre dossier (<dossier du
 # socle>\mandelkraft) et n accepte pas de -ProjetDir ; prevenir si la cible
 # demandee ne correspond pas a ce que le socle produira reellement.
