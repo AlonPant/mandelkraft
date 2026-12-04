@@ -1,14 +1,94 @@
 Mandelkraft
 
+
 Vue d'ensemble
 
 Projet : Mandelkrafter ("Mandelkraft"), un IDE Godot 4.7 autonome (clone de Google Antigravity), écrit en GDScript strictement typé. Le propriétaire du projet est Jules ; l'utilisateur y travaille avec des agents IA.
 
 Génération : le projet est construit par des monolithes PowerShell build_mandelkraft_*.ps1 (115 fichiers dans la version v6.59 de novembre 2026) qui installent les fichiers .gd dans le répertoire cible mandelkraft/ (addon res://addons/mandelkrafter/). Un monolithe n'écrase jamais un fichier existant, encodage UTF-8 sans BOM.
 
+
 Architecture agentique
 
+Mandelkrafter
 
+Projet de travail de l'utilisateur. Cette conversation se déroule dans le projet « Mandelkrafter ».
+
+Détails connus
+
+
+
+
+
+Projet Godot 4.7 + Ollama local (clone Antigravity). Construction par monolithes PowerShell build_mandelkraft_<nom>.ps1 livrés en fichiers texte au format blocs [START/build_mandelkraft_<nom>.ps1] … [build_mandelkraft_<nom>.ps1/END] (références : projet_mandelkraft_part_1.txt et part_2.txt dans la bibliothèque du projet).
+
+
+
+VCMI exclu du projet sur demande de Jules. Validation finale de chaque monolithe par Jules (F5 sous Godot + /tests).
+
+
+
+Roadmap complète du volet 5 (monolithes 401-500, lots 41-50) re-uploadée dans monolithes_suivants_5.md (59 055 octets, bibliothèque du projet) : elle couvre toute la ligne 401-500, y compris 443-500. Le .txt antérieur reste tronqué à 442 ; le .md fait foi.
+
+
+
+Livré : lot 41 (401-410, mémoire v5) v1-0 puis v1-1 — streamloadkit, lazypackkit, compressmemkit, slabkit, peakguardkit, idlefreekit, footprintkit, memregresskit, gcpressurekit, loadlevellingkit. Livré : lot 42 (411-420, autonomie v5) v1-1 — redteamkit, trustscorekit, streakkit, policykit, exceptionkit, degradelibkit, timeoutlibkit, escalationkit, blindspotkit, assumptionkit. Livré : lot 43 (421-430, IA v5) v1-1 — promptevolvekit, feedbackweightkit, contextreusekit, modelrecipekit, successpatternkit, selfcritiquekit, confusionkit, driftwatchkit, queryrewritkit, biasguardkit. Livré : lot 44 (431-440, protocole/outils v2) v1-1 — tooldiffkit, toolechokit, toolperfkit, toolaliaskit, toolversionkit, protocolsimkit, toolgraphkit, toolresultkit, toolerrorcodekit, toolinspectkit. Livré : lot 45 (441-450, réseau local v3) v1-1 — netdiagkit, offlinequeuekit, endpointhealthkit, payloadcompactkit, netisolationkit, latencysimkit, netconfigkit, downloadguardkit, connpoolkit, offlinefirstkit. Livré : lot 46 (451-460, fichiers et arborescence v3) v1-1 — treecomparekit, fileclasskit, longpathkit, caseconflictkit, symlinkguardkit, filelockdetectkit, dupcodekit, bigdirkit, moveplankit, fshealthkit. Livré : lot 47 (461-470, Godot v2) v1-1. Livré : lot 48 (471-480, agents v2) v1-1 — agentonboardkit, agentetiquettekit, agentfatiguekit, agentshiftkit, agenttaskboardkit, agentmetricskit, agentquietkit, agentexplainkit, agentconflictkit, agentshadowkit. Livré : lot 49 (481-490, utilitaires) v1-1 — cbviskit, minifykit, regexbuilderkit, dotexportkit, mermaidgenkit, jsonpathkit, hashidkit, pagerkit, timeboxkit, colorscalekit. Livré : lot 50 (491-500, gouvernance finale et epilogue) v1-1 — qualificationkit, provenancekit, lineagekit, faqgenkit, visionrefreshkit, principleskit, statscenterkit, settingscenterkit, knowledgesnapshotkit, epiloguekit. VOLET 5 TERMINÉ : 100/100 monolithes (401-500) livrés.
+
+
+
+Fichier unique 401-500 (demande explicite de l'utilisateur) : canvas mandelkraft-volet5-401-500 — COMPLET en v1-2 : 100/100 blocs (401-500), ~1,59 Mo, 100× « tests : 10/10 OK », 100 marqueurs v1-2, 100 charger_dico renforcés, 100 self_test renforcés, 100 en-têtes documentaires, ascii pur, sans walrus, jointures vérifiées. ⚠️ Ce canvas a été retrouvé VIDE à DEUX reprises (CANVAS.md purgé entre les tours, dossier resté en place) alors que les demi-fichiers (~0,8 Mo) et les canvas de lots (~150 Ko) persistent : suspicion de limite de taille par fichier autour de 1 Mo. Problème signalé à l'équipe plateforme. Stratégie fiable : considérer les deux demi-fichiers comme la livraison durable, et reconstruire le fichier unique au début de chaque tour qui en a besoin (concat des corps des demi-fichiers mandelkraft-volet5-401-450-v1-2 + mandelkraft-volet5-451-500-v1-2, tail -n +8 chacun, sed '/./,$!d', frontmatter 7 lignes ; découper corps puis assemblage en deux commandes à cause de la limite de 4 Mo écrits par commande). Reconstruit aussi par concat des 10 canvas de lots. Attention : cp/mv de /tmp vers le canvas échouent (« same file »), utiliser cat src > CANVAS.md ; la limite de 4 Mo écrits par commande bash impose de découper (corps puis assemblage final en deux commandes, et post-traitement de 2-3 lots par commande) ; la limite de 8 Mo du système de fichiers de session impose de purger /home/user/work/ et /tmp entre les lots.
+
+
+
+Version v1-2 (demande explicite : « améliore tous ces 100 monolithes ») : appliquée par le post-processeur durable postprocesseur_v1-2.sh (base de connaissances, usage postprocesseur_v1-2.sh <entree_v1-1.txt> <sortie_v1-2.txt>, relançable). Améliorations par monolithe : (1) bump global v1-1 → v1-2 (MARQUEUR, messages, commentaires, chaînes métier) ; (2) charger_dico renforcé — le marqueur devient OBLIGATOIRE (if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR: return false), auparavant un dico sans marqueur était accepté ; (3) self_test renforcé — contrôle supplémentaire d'aller-retour vers_dico()/charger_dico() sur une instance vierge avec égalité profonde, compte de contrôles incrémenté dynamiquement (le lot 41 v1-1 mélangeait des self_test à 3 et 4 contrôles : le patch gère les deux) ; (4) en-tête documentaire en tête de chaque bloc (kit, module cible, garanties) inséré après [START/ ; (5) espaces en fin de ligne supprimés (sed 's/[[:blank:]]*$//') et lignes vides consécutives compressées (cat -s). Pièges découverts : grep -c retourne le code 1 quand le compte est 0 — avec set -e, toujours écrire $(grep -c ... || true) ; le bump doit être s/v1-1/v1-2/g global (des « v1-1 » sans tiret existent : messages ] v1-1 termine, commentaires .ps1 - v1-1, défauts args.get("version", "v1-1")). Les canvas v1-1 des lots restent en place comme historique ; les canvas v1-2 (mandelkraft-volet5-lot41-v1-2 à lot50-v1-2) sont la version courante.
+
+
+
+Standard renforcé v1-1 (appliqué au lot 41) : const MARQUEUR: String = "<nom>kit-v1-1", méthodes vers_dico()/charger_dico() (validation stricte des types, refus de marqueur étranger), TOOLs <prefix>_export/<prefix>_import, un TOOL métier supplémentaire par kit, self_test enrichi, 10 tests headless (dont aller-retour d'instantané et refus d'import invalide).
+
+
+
+Environnement : le workspace /home/user/work/ est réinitialisé entre les tours — tout doit être fait dans un seul tour, et la livraison passe obligatoirement par un canvas (seul artefact persistant). L'awk de l'environnement est minimaliste : pas de -f, et une variable non initialisée comparée à 0 est fausse (initialiser dans BEGIN).
+
+
+
+Livraisons par canvas (layout actuel après purge demandée par l'utilisateur, aucun canvas ne s'affichait chez lui) : 5 fichiers de 20 monolithes mandelkraft-volet5-401-420-v1-2, -421-440-, -441-460-, -461-480-, -481-500- (~0,3-0,35 Mo chacun, 20 blocs, taille réputée fiable) + le fichier unique mandelkraft-volet5-401-500 (100 blocs, ~1,59 Mo, purgé entre les tours — le reconstruire depuis les 5 fichiers si besoin). Les canvas par lot (v1-0, v1-1, v1-2) et les demi-fichiers ont été supprimés lors de la purge ; les 5 fichiers de 20 sont désormais la source durable de reconstruction. Gabarit de collage : une ligne vide entre la dernière ligne du .ps1 et [...END], aucune ligne vide entre [...END] et le [START/... suivant. Frontmatter canvas : 6 lignes ---...--- PUIS une ligne vide (7 lignes avant le contenu) — piège : sed '6a\' insère un antislab littéral, utiliser printf complet ou corriger par sed '7s/^\\$//'.
+
+
+
+Méthode générateur (demandée par l'utilisateur, à réutiliser pour chaque lot) : un script bash durable dans la base de connaissances reconstruit tout programmatiquement et est relançable après toute interruption. Générateurs en place : generateur_volet5_lot42.sh à generateur_volet5_lot50.sh (partie commune : tabify, gen_dico, templates, assemble <kit> <Classe> <prefix> <KITUP> <num> <module> <champs type:D/A/I> ; TESTLIST fixé avant chaque assemble ; section finale : nettoyage des .ps1 périmés, vérifications mécaniques ascii/walrus/here-strings/taille puis assemblage dans /home/user/work/mandelkraft_volet5_lot4N_v1-1.txt, 10 blocs START/END collés). Dérivation d'un nouveau générateur : copie du précédent + substitutions (gen45→gen46, lot45→lot46, GEN45→GEN46, plage et thème). Pièges : bash de l'environnement refuse les options (bash -n impossible, exécuter directement) ; awk minimaliste sans -f ; détection non-ASCII par LC_ALL=C grep -q '[^[:print:][:space:]]' (pas de tr -d '\0-\177') ; clé action réservée au dispatch (policykit utilise decision, trustscorekit action_faite) ; pas d'apostrophes, pas d'accents, pas de := dans le GDScript ; fragments en indentation 4 espaces convertis en tabs par tabify ; exactement 10 tests headless (7 métier dont persistence + self_test + export_import + import_invalide) ; la section finale doit rester APRÈS les kits dans le script (piège reproduit sur lots 44, 45 et 46 : après dérivation, toujours vérifier par grep -n "^# ============" et replacer la finale en fin) ; les .ps1 d'un lot précédent peuvent subsister dans le workspace, d'où le rm -f build_mandelkraft_*.ps1 en tête ; la vérification walrus du générateur doit ne porter que sur les here-strings extraits (awk "/= @'\$/{f=1;next} /^'@\$/ {f=0} f" + grep), car la ligne de self-check du template contient littéralement ':=' ; les here-strings s'ouvrent avec $Nom = @' (motif de comptage = @'$, pas ^= @'$) ; /tmp est volatil entre tours (ne pas y stocker la section finale du générateur).
+
+
+
+Volet 13 (monolithes 1201-1500, gabarit v1.7 de Jules, 9 fichiers sources ~7,2 Mo re-uploadés 2026-11-25) : demandé « corrige et ameliore, livre par lots de 20 ou 10, en t aidant du savoir ci-joint » (le savoir = Mandelkraft_Instructions_Mistral_Work_Correction.md, 620 lignes : défauts D1-D9, règles GDScript/PowerShell §4, protocole §5). Les sources ont CRLF et 3 blocs d'en-tête (PROJECT_CONTEXT / INDEX_SUMMARY / AI_STRATEGY) hors gabarit (à couper du premier [START/build_mandelkraft_).
+
+
+
+Défaut racine des 300 monolithes 1201-1500 (cause des 475 échecs du 2026-11-20, trouvé le 2026-11-25) : la fonction Convert-GdMarque du gabarit v1.7 — $Nettoye = $brut.Trim("r", "n") puis return $Nettoye.Replace("_T_", [char]9) — a deux effets : (a) les here-strings $GD_ENTETE_SOURCE / $GD_BLOCS_SOURCE ont TOUTES leurs lignes préfixées d'un _T_ (dont class_name, const, enum, func, commentaires) → après remplacement tout le GDScript est indenté d'une tabulation → parse error class body ; (b) le Trim supprime le NL final de chaque section et la concaténation $GD_Complet = ENTETE + BLOCS + QUEUE fusionne les lignes de jonction. Correction appliquée (niveau gabarit) : Convert-GdMarque devient 5 lignes — Trim inchangé, ajout $Nettoye = $Nettoye -replace "(?m)^_T_", "" (un seul T de tête retiré par ligne), return $Nettoye.Replace("_T_", [char]9) + "n". Les sections QUEUE/TEST utilisent des tabs réels sans T` (non affectées).
+
+
+
+Outils durables volet 13 (base de connaissances, relançables) : correcteur_volet13.sh <src> <dst> (tr CR, remplacement textualisé du gabarit Convert-GdMarque par awk, coupure du premier [START, vérifications NS/NE, comptage NCORR=^\t\$Nettoye = \$Nettoye -replace "(?m)\^_T_", ""$ == NVG=^function Convert-GdMarque (compter uniquement les définitions, pas les appels !), ascii, walrus here-strings doubles et simples). audit_gabarit_v17.sh : équilibres accolades/parenthèses/crochets SANS contenu des chaînes "..." ni échappés (sinon fausses anomalies +2), here-strings appariés, walrus hors lignes de self-check, args nommés, fonctions dupliquées, horloge déclarée — awk avec -v sq="'" pour éviter les apostrophes dans le programme. Piège awk : programme minimaliste, minimiser les échappements exotiques (\^ dans un print awk est un échappement non défini).
+
+
+
+Livrées volet 13 (par lots de 20, canvas type: code, language: powershell, via cat src > CANVAS.md jamais mv/cp) : mandelkraft-volet13-1201-1220-corrige à -1281-1300-corrige (5 canvas ~0,65 Mo, 20 blocs, 20/20 gabarits corrigés, ASCII pur, frontmatter 2 marqueurs ---). Restent à livrer : 1401-1500 (tranche suivante sur « continue », ~2 Mo). Quota de session 8 388 608 octets (uploads exclus, mais canvases+knowledge+work+tmp comptent) + 4 Mo écrits par commande bash (UN livreur par commande, jamais deux enchaînés). Les suppressions de canvas ont été RÉTABLIES plusieurs fois entre les tours (restauration plateforme, signalée) : au début de chaque tour, purger les canvas historiques restaurés (mandelkraft-volet5-lot4x-*, lot50-*, 401-450-v1-2, 451-500-v1-2, 401-500 vides) avant d'écrire, en gardant les 5 volet5-4xx-4xx-v1-2 et les volet13-*-corrige.
+
+
+
+Kits 1301-1500 = socle v6.0 « volet 14 » de Jules (lot 131 et suivants), architecture DIFFÉRENTE du v1.7 (constaté le 2026-12-02) : pas de Convert-GdMarque, pas de marqueur _T_, pas de here-strings ENTETE/BLOCS ; le GDScript est inline colonne 0 dans $ContenuGD = @'...' (ici-string simple) + $DocMd = @'.... Chaque monolithe embarque SA propre vérification avant écriture : $TexteVerifie -match '[^\x00-\x7F]' -or -match ':=' -or accolades déséquilibrées -or pas de 'func self_test' et verification v11.00 : ascii, walrus ou indentation. Les 2 seules occurrences de := par kit sont ces lignes de self-check PowerShell. Le harnais v1.7 (func _h_, extends SceneTree, TOOLs _h_set/_h_report) est absent par conception : l'audit audit_gabarit_v17.sh produit des faux positifs (self_test absent, handlers absents, harnais absent, walrus 2) sur ce socle — ne pas « corriger » sur sa foi. Correction applicable : assainissement seulement (CR→LF, retrait des 3 blocs d'en-tête PROJECT_CONTEXT/INDEX_SUMMARY/AI_STRATEGY), fait par correcteur_volet13.sh (0/0 gabarits = normal ici).
+
+
+
+Outil livreur durable : livrer_volet13.sh <source.txt> <P1> <P2> <label> — extrait les blocs P1..P2 (positions 1-based des lignes [START/ SEULEMENT : les 3 END d'en-tête précèdent le premier START et faussent un comptage incluant /END]), corrige, publie mandelkraft-volet13-<label>-corrige. Gère les fichiers de 50 kits (lots 20+20+10). Livrées 1301-1400 : 6 canvas (1301-1320, 1321-1340, 1341-1350, 1351-1370, 1371-1390, 1391-1400 ; 100 monolithes, ~2 Mo, blocs appariés, self_test présent ×3 mentions/kit, ASCII pur, zéro T).
+
+
+
+Sources reçues le 2026-12-02 (uploads) : projet_mandelkraft_index_global.txt (index alphabétique kit → partie/lignes, sans numéros de monolithe ; la numérotation 1301+ suit l'ordre des fichiers lot_*) + projet_mandelkraft_part_1.txt à part_18.txt (~3,9 Mo chacun, biblio projet) + corpus_combine.txt (225 Ko). Non encore exploités pour le volet 13/14.
+
+À compléter
+
+Enrichir cette rubrique dès que l'utilisateur partage des informations durables : objectif du projet, outils, préférences de travail, documents de référence.
 
 
 
