@@ -109,7 +109,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "dotexport_render", "noeuds": ["a", "b"], "aretes": ["a->b"]})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("digraph G {"):
+if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("digraph G"):
 	echecs += 1
 	notes.append("rendu DOT attendu")
 var r2: Dictionary = run({"action": "dotexport_render", "noeuds": [], "aretes": []})

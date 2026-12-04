@@ -552,7 +552,7 @@ if (-not $DysAid.Contains("class_name DysAid")) { $problemes++; Write-Host "[DYS
 if (-not $DysAid.Contains("extends RefCounted") -or -not $DysAidTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[DYSAID] err heritage" }
 if (-not $DysAid.Contains("func run(") -or -not $DysAid.Contains("func rapport(") -or -not $DysAid.Contains("func self_test(")) { $problemes++; Write-Host "[DYSAID] err squelette" }
 $ntests = ([regex]::Matches($DysAidTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DYSAID] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DysAid, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DYSAID] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DysAid, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DYSAID] err meth ($nmeth != 13)" }
 if (-not $DysAid.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DYSAID] err plafond" }
 $indm = ([regex]::Matches($DysAid, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DYSAID] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DysAidTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DYSAID] err indentation test ($indt)" }

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 169 - kit 16816/17000 - lot 1682
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cageotguard : Cageots de primeurs : sentinelle a seuils avec reprise mesuree pour la famille cageot, acteur direct du volet 169.
-# CheminGD : ia/cageot/cageotguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cageot/cageotguard.gd
 # TOOLs : cageotguard_run, cageotguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cageot", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16816`nvolet: 169`nlot: 1682`nnomkit: cageotguardkit`ngdb: cageotguard`nchemin: ia/cageot/cageotguard.gd`nversion: 17815`nden: 17000`nresume: metier cageotguard : Cageots de primeurs : sentinelle a seuils avec reprise mesuree pour la famille cageot, acteur direct du volet 169.`noutils: cageotguard_run, cageotguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cageotguard.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cageot", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16816`nvolet: 169`nlot: 1682`nnomkit: cageotguardkit`ngdb: cageotguard`nchemin: addons/mandelkrafter/ai/kits/cageot/cageotguard.gd`nversion: 17815`nden: 17000`nresume: metier cageotguard : Cageots de primeurs : sentinelle a seuils avec reprise mesuree pour la famille cageot, acteur direct du volet 169.`noutils: cageotguard_run, cageotguard_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cageotguard.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cageotguardkit"
 const NOM_KIT: String = "cageotguardkit"
 const MODEL_FILE: String = "CAGEOTGUARDKIT"
 const VERSION_KIT: String = "17815"
-const CHEMIN_GD: String = "ia/cageot/cageotguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cageot/cageotguard.gd"
 const OUTIL_T1: String = "cageotguard_run"
 const OUTIL_T2: String = "cageotguard_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cageot/cageotguard.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cageot/cageotguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cageotguard_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cageotguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cageot/cageotguard.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cageot/cageotguard.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cageotguard_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cageotguard_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

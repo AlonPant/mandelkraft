@@ -1,22 +1,23 @@
 ﻿[START/PROJECT_CONTEXT]
 Projet : Godot 4.7 Mandelkrafter (clone Antigravity de Google)
-Nombre total de fichiers .ps1 parses dans cette partie : 12
+Nombre total de fichiers .ps1 parses dans cette partie : 13
 [PROJECT_CONTEXT/END]
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_zoompanekit.ps1 : lignes 31 a 1255
-build_mandelkraft_zoomregionkit.ps1 : lignes 1257 a 1563
-build_mandelkraft_zoukaldrillkit.ps1 : lignes 1565 a 1995
-build_mandelkraft_zoukalfoldkit.ps1 : lignes 1997 a 2427
-build_mandelkraft_zoukalgatekit.ps1 : lignes 2429 a 2859
-build_mandelkraft_zoukalguardkit.ps1 : lignes 2861 a 3291
-build_mandelkraft_zoukalledgerkit.ps1 : lignes 3293 a 3723
-build_mandelkraft_zoukallogkit.ps1 : lignes 3725 a 4155
-build_mandelkraft_zoukalmarkkit.ps1 : lignes 4157 a 4587
-build_mandelkraft_zoukalpickkit.ps1 : lignes 4589 a 5019
-build_mandelkraft_zoukalplankkit.ps1 : lignes 5021 a 5451
-build_mandelkraft_zoukalsealkit.ps1 : lignes 5453 a 5883
+build_mandelkraft_socle_autoloads.ps1 : lignes 5926 a 6232
+build_mandelkraft_zoompanekit.ps1 : lignes 32 a 1256
+build_mandelkraft_zoomregionkit.ps1 : lignes 1258 a 1564
+build_mandelkraft_zoukaldrillkit.ps1 : lignes 1566 a 2000
+build_mandelkraft_zoukalfoldkit.ps1 : lignes 2002 a 2436
+build_mandelkraft_zoukalgatekit.ps1 : lignes 2438 a 2872
+build_mandelkraft_zoukalguardkit.ps1 : lignes 2874 a 3308
+build_mandelkraft_zoukalledgerkit.ps1 : lignes 3310 a 3744
+build_mandelkraft_zoukallogkit.ps1 : lignes 3746 a 4180
+build_mandelkraft_zoukalmarkkit.ps1 : lignes 4182 a 4616
+build_mandelkraft_zoukalpickkit.ps1 : lignes 4618 a 5052
+build_mandelkraft_zoukalplankkit.ps1 : lignes 5054 a 5488
+build_mandelkraft_zoukalsealkit.ps1 : lignes 5490 a 5924
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -1246,7 +1247,7 @@ if (-not $ZoomPaneKit.Contains("func run(") -or -not $ZoomPaneKit.Contains("func
 if (-not $ZoomPaneKit.Contains("class MetierZoomPaneKit:")) { $problemes++; Write-Host "[ZOOMPANEKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ZoomPaneKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[ZOOMPANEKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ZoomPaneKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[ZOOMPANEKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ZoomPaneKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[ZOOMPANEKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ZoomPaneKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[ZOOMPANEKIT] err meth ($nmeth != 13)" }
 if (-not $ZoomPaneKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[ZOOMPANEKIT] err plafond" }
 $indm = ([regex]::Matches($ZoomPaneKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[ZOOMPANEKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ZoomPaneKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[ZOOMPANEKIT] err indentation test ($indt)" }
@@ -1566,10 +1567,14 @@ Write-Host "[ZOOMREGION] v9-857 termine : module + test + verification OK - 14 t
 # Mandelkraft - volet 79 - kit 7881/8000 - lot 789
 # Fiche : metier zoukaldrill : Zoukals de mer : exercice complet de bout en bout avec rapport pour la famille zoukal, acteur direct du volet 79
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZOUKALDRILLKIT et ext_mark_1 attends, CheminGD ia/zoukal/zoukaldrill.gd sans double ia/
+# Endnote r2 : ZOUKALDRILLKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/zoukal/zoukaldrill.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -1579,6 +1584,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -1589,13 +1596,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/zoukal/zoukaldrill.gd"
-$NomFiche = "fiches/zoukaldrill.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/zoukal/zoukaldrill.gd"
+$NomFiche = "docs/fiches/zoukaldrill.md"
 Write-Host "== build zoukaldrillkit (kit 7881/8000, volet 79, lot 789, r2 8000) =="
-New-Item -ItemType Directory -Force -Path "ia/vue", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale zoukaldrill : metier zoukaldrill : Zoukals de mer : exercice complet de bout en bout avec rapport pour la famille zoukal, acteur direct du volet 79
-# Script genere par build_mandelkraft_zoukaldrillkit.ps1 (r2 8000) : ia/zoukal/zoukaldrill.gd
+# Script genere par build_mandelkraft_zoukaldrillkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/zoukal/zoukaldrill.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -1703,7 +1710,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit zoukaldrillkit volet 79 lot 789 ver 8880")
 	lignes.append("resume : metier zoukaldrill : Zoukals de mer : exercice complet de bout en bout avec rapport pour la famille zoukal, acteur direct du volet 79")
-	lignes.append("chemin : ia/zoukal/zoukaldrill.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukaldrill.gd")
 	lignes.append("commande : /zoukaldrill")
 	return String(String.chr(10)).join(lignes)
 
@@ -1882,7 +1889,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -1988,7 +1995,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zoukaldrillkit volet 79 lot 789`nresume : metier zoukaldrill : Zoukals de mer : exercice complet de bout en bout avec rapport pour la famille zoukal, acteur direct du volet 79`nchemin : ia/zoukal/zoukaldrill.gd`nversion : 8880`n"
+$TxtFiche = "kit zoukaldrillkit volet 79 lot 789`nresume : metier zoukaldrill : Zoukals de mer : exercice complet de bout en bout avec rapport pour la famille zoukal, acteur direct du volet 79`nchemin : addons/mandelkrafter/ai/kits/zoukal/zoukaldrill.gd`nversion : 8880`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7881 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -1998,10 +2005,14 @@ Write-Host "OK kit 7881 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 79 - kit 7887/8000 - lot 789
 # Fiche : metier zoukalfold : Zoukals de mer : pliage de cas identiques avec consommation pour la famille zoukal, acteur direct du volet 79
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZOUKALFOLDKIT et ext_mark_1 attends, CheminGD ia/zoukal/zoukalfold.gd sans double ia/
+# Endnote r2 : ZOUKALFOLDKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/zoukal/zoukalfold.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -2011,6 +2022,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -2021,13 +2034,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/zoukal/zoukalfold.gd"
-$NomFiche = "fiches/zoukalfold.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/zoukal/zoukalfold.gd"
+$NomFiche = "docs/fiches/zoukalfold.md"
 Write-Host "== build zoukalfoldkit (kit 7887/8000, volet 79, lot 789, r2 8000) =="
-New-Item -ItemType Directory -Force -Path "ia/vue", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale zoukalfold : metier zoukalfold : Zoukals de mer : pliage de cas identiques avec consommation pour la famille zoukal, acteur direct du volet 79
-# Script genere par build_mandelkraft_zoukalfoldkit.ps1 (r2 8000) : ia/zoukal/zoukalfold.gd
+# Script genere par build_mandelkraft_zoukalfoldkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/zoukal/zoukalfold.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -2135,7 +2148,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit zoukalfoldkit volet 79 lot 789 ver 8886")
 	lignes.append("resume : metier zoukalfold : Zoukals de mer : pliage de cas identiques avec consommation pour la famille zoukal, acteur direct du volet 79")
-	lignes.append("chemin : ia/zoukal/zoukalfold.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalfold.gd")
 	lignes.append("commande : /zoukalfold")
 	return String(String.chr(10)).join(lignes)
 
@@ -2314,7 +2327,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -2420,7 +2433,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zoukalfoldkit volet 79 lot 789`nresume : metier zoukalfold : Zoukals de mer : pliage de cas identiques avec consommation pour la famille zoukal, acteur direct du volet 79`nchemin : ia/zoukal/zoukalfold.gd`nversion : 8886`n"
+$TxtFiche = "kit zoukalfoldkit volet 79 lot 789`nresume : metier zoukalfold : Zoukals de mer : pliage de cas identiques avec consommation pour la famille zoukal, acteur direct du volet 79`nchemin : addons/mandelkrafter/ai/kits/zoukal/zoukalfold.gd`nversion : 8886`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7887 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -2430,10 +2443,14 @@ Write-Host "OK kit 7887 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 79 - kit 7884/8000 - lot 789
 # Fiche : metier zoukalgate : Zoukals de mer : porte d acces avec erreurs explicites et reprise a la barre pour la famille zoukal, acteur direct du volet 79
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZOUKALGATEKIT et ext_mark_1 attends, CheminGD ia/zoukal/zoukalgate.gd sans double ia/
+# Endnote r2 : ZOUKALGATEKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/zoukal/zoukalgate.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -2443,6 +2460,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -2453,13 +2472,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/zoukal/zoukalgate.gd"
-$NomFiche = "fiches/zoukalgate.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/zoukal/zoukalgate.gd"
+$NomFiche = "docs/fiches/zoukalgate.md"
 Write-Host "== build zoukalgatekit (kit 7884/8000, volet 79, lot 789, r2 8000) =="
-New-Item -ItemType Directory -Force -Path "ia/vue", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale zoukalgate : metier zoukalgate : Zoukals de mer : porte d acces avec erreurs explicites et reprise a la barre pour la famille zoukal, acteur direct du volet 79
-# Script genere par build_mandelkraft_zoukalgatekit.ps1 (r2 8000) : ia/zoukal/zoukalgate.gd
+# Script genere par build_mandelkraft_zoukalgatekit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/zoukal/zoukalgate.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -2567,7 +2586,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit zoukalgatekit volet 79 lot 789 ver 8883")
 	lignes.append("resume : metier zoukalgate : Zoukals de mer : porte d acces avec erreurs explicites et reprise a la barre pour la famille zoukal, acteur direct du volet 79")
-	lignes.append("chemin : ia/zoukal/zoukalgate.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalgate.gd")
 	lignes.append("commande : /zoukalgate")
 	return String(String.chr(10)).join(lignes)
 
@@ -2746,7 +2765,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -2852,7 +2871,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zoukalgatekit volet 79 lot 789`nresume : metier zoukalgate : Zoukals de mer : porte d acces avec erreurs explicites et reprise a la barre pour la famille zoukal, acteur direct du volet 79`nchemin : ia/zoukal/zoukalgate.gd`nversion : 8883`n"
+$TxtFiche = "kit zoukalgatekit volet 79 lot 789`nresume : metier zoukalgate : Zoukals de mer : porte d acces avec erreurs explicites et reprise a la barre pour la famille zoukal, acteur direct du volet 79`nchemin : addons/mandelkrafter/ai/kits/zoukal/zoukalgate.gd`nversion : 8883`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7884 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -2862,10 +2881,14 @@ Write-Host "OK kit 7884 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 79 - kit 7889/8000 - lot 789
 # Fiche : metier zoukalguard : Zoukals de mer : sentinelle a seuils avec reprise mesuree pour la famille zoukal, acteur direct du volet 79
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZOUKALGUARDKIT et ext_mark_1 attends, CheminGD ia/zoukal/zoukalguard.gd sans double ia/
+# Endnote r2 : ZOUKALGUARDKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/zoukal/zoukalguard.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -2875,6 +2898,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -2885,13 +2910,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/zoukal/zoukalguard.gd"
-$NomFiche = "fiches/zoukalguard.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/zoukal/zoukalguard.gd"
+$NomFiche = "docs/fiches/zoukalguard.md"
 Write-Host "== build zoukalguardkit (kit 7889/8000, volet 79, lot 789, r2 8000) =="
-New-Item -ItemType Directory -Force -Path "ia/vue", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale zoukalguard : metier zoukalguard : Zoukals de mer : sentinelle a seuils avec reprise mesuree pour la famille zoukal, acteur direct du volet 79
-# Script genere par build_mandelkraft_zoukalguardkit.ps1 (r2 8000) : ia/zoukal/zoukalguard.gd
+# Script genere par build_mandelkraft_zoukalguardkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/zoukal/zoukalguard.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -2999,7 +3024,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit zoukalguardkit volet 79 lot 789 ver 8888")
 	lignes.append("resume : metier zoukalguard : Zoukals de mer : sentinelle a seuils avec reprise mesuree pour la famille zoukal, acteur direct du volet 79")
-	lignes.append("chemin : ia/zoukal/zoukalguard.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalguard.gd")
 	lignes.append("commande : /zoukalguard")
 	return String(String.chr(10)).join(lignes)
 
@@ -3178,7 +3203,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -3284,7 +3309,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zoukalguardkit volet 79 lot 789`nresume : metier zoukalguard : Zoukals de mer : sentinelle a seuils avec reprise mesuree pour la famille zoukal, acteur direct du volet 79`nchemin : ia/zoukal/zoukalguard.gd`nversion : 8888`n"
+$TxtFiche = "kit zoukalguardkit volet 79 lot 789`nresume : metier zoukalguard : Zoukals de mer : sentinelle a seuils avec reprise mesuree pour la famille zoukal, acteur direct du volet 79`nchemin : addons/mandelkrafter/ai/kits/zoukal/zoukalguard.gd`nversion : 8888`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7889 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -3294,10 +3319,14 @@ Write-Host "OK kit 7889 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 79 - kit 7890/8000 - lot 789
 # Fiche : metier zoukalledger : Zoukals de mer : etat des evenements horodate pour la famille zoukal, acteur direct du volet 79
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZOUKALLEDGERKIT et ext_mark_1 attends, CheminGD ia/zoukal/zoukalledger.gd sans double ia/
+# Endnote r2 : ZOUKALLEDGERKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/zoukal/zoukalledger.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -3307,6 +3336,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -3317,13 +3348,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/zoukal/zoukalledger.gd"
-$NomFiche = "fiches/zoukalledger.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/zoukal/zoukalledger.gd"
+$NomFiche = "docs/fiches/zoukalledger.md"
 Write-Host "== build zoukalledgerkit (kit 7890/8000, volet 79, lot 789, r2 8000) =="
-New-Item -ItemType Directory -Force -Path "ia/vue", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale zoukalledger : metier zoukalledger : Zoukals de mer : etat des evenements horodate pour la famille zoukal, acteur direct du volet 79
-# Script genere par build_mandelkraft_zoukalledgerkit.ps1 (r2 8000) : ia/zoukal/zoukalledger.gd
+# Script genere par build_mandelkraft_zoukalledgerkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/zoukal/zoukalledger.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -3431,7 +3462,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit zoukalledgerkit volet 79 lot 789 ver 8889")
 	lignes.append("resume : metier zoukalledger : Zoukals de mer : etat des evenements horodate pour la famille zoukal, acteur direct du volet 79")
-	lignes.append("chemin : ia/zoukal/zoukalledger.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalledger.gd")
 	lignes.append("commande : /zoukalledger")
 	return String(String.chr(10)).join(lignes)
 
@@ -3610,7 +3641,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -3716,7 +3747,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zoukalledgerkit volet 79 lot 789`nresume : metier zoukalledger : Zoukals de mer : etat des evenements horodate pour la famille zoukal, acteur direct du volet 79`nchemin : ia/zoukal/zoukalledger.gd`nversion : 8889`n"
+$TxtFiche = "kit zoukalledgerkit volet 79 lot 789`nresume : metier zoukalledger : Zoukals de mer : etat des evenements horodate pour la famille zoukal, acteur direct du volet 79`nchemin : addons/mandelkrafter/ai/kits/zoukal/zoukalledger.gd`nversion : 8889`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7890 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -3726,10 +3757,14 @@ Write-Host "OK kit 7890 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 79 - kit 7885/8000 - lot 789
 # Fiche : metier zoukallog : Zoukals de mer : journal avec rotation et lecture rejouable pour la famille zoukal, acteur direct du volet 79
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZOUKALLOGKIT et ext_mark_1 attends, CheminGD ia/zoukal/zoukallog.gd sans double ia/
+# Endnote r2 : ZOUKALLOGKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/zoukal/zoukallog.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -3739,6 +3774,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -3749,13 +3786,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/zoukal/zoukallog.gd"
-$NomFiche = "fiches/zoukallog.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/zoukal/zoukallog.gd"
+$NomFiche = "docs/fiches/zoukallog.md"
 Write-Host "== build zoukallogkit (kit 7885/8000, volet 79, lot 789, r2 8000) =="
-New-Item -ItemType Directory -Force -Path "ia/vue", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale zoukallog : metier zoukallog : Zoukals de mer : journal avec rotation et lecture rejouable pour la famille zoukal, acteur direct du volet 79
-# Script genere par build_mandelkraft_zoukallogkit.ps1 (r2 8000) : ia/zoukal/zoukallog.gd
+# Script genere par build_mandelkraft_zoukallogkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/zoukal/zoukallog.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -3863,7 +3900,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit zoukallogkit volet 79 lot 789 ver 8884")
 	lignes.append("resume : metier zoukallog : Zoukals de mer : journal avec rotation et lecture rejouable pour la famille zoukal, acteur direct du volet 79")
-	lignes.append("chemin : ia/zoukal/zoukallog.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukallog.gd")
 	lignes.append("commande : /zoukallog")
 	return String(String.chr(10)).join(lignes)
 
@@ -4042,7 +4079,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -4148,7 +4185,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zoukallogkit volet 79 lot 789`nresume : metier zoukallog : Zoukals de mer : journal avec rotation et lecture rejouable pour la famille zoukal, acteur direct du volet 79`nchemin : ia/zoukal/zoukallog.gd`nversion : 8884`n"
+$TxtFiche = "kit zoukallogkit volet 79 lot 789`nresume : metier zoukallog : Zoukals de mer : journal avec rotation et lecture rejouable pour la famille zoukal, acteur direct du volet 79`nchemin : addons/mandelkrafter/ai/kits/zoukal/zoukallog.gd`nversion : 8884`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7885 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -4158,10 +4195,14 @@ Write-Host "OK kit 7885 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 79 - kit 7888/8000 - lot 789
 # Fiche : metier zoukalmark : Zoukals de mer : marqueur et recherche rapide par empreinte pour la famille zoukal, acteur direct du volet 79
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZOUKALMARKKIT et ext_mark_1 attends, CheminGD ia/zoukal/zoukalmark.gd sans double ia/
+# Endnote r2 : ZOUKALMARKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/zoukal/zoukalmark.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -4171,6 +4212,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -4181,13 +4224,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/zoukal/zoukalmark.gd"
-$NomFiche = "fiches/zoukalmark.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/zoukal/zoukalmark.gd"
+$NomFiche = "docs/fiches/zoukalmark.md"
 Write-Host "== build zoukalmarkkit (kit 7888/8000, volet 79, lot 789, r2 8000) =="
-New-Item -ItemType Directory -Force -Path "ia/vue", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale zoukalmark : metier zoukalmark : Zoukals de mer : marqueur et recherche rapide par empreinte pour la famille zoukal, acteur direct du volet 79
-# Script genere par build_mandelkraft_zoukalmarkkit.ps1 (r2 8000) : ia/zoukal/zoukalmark.gd
+# Script genere par build_mandelkraft_zoukalmarkkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/zoukal/zoukalmark.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -4295,7 +4338,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit zoukalmarkkit volet 79 lot 789 ver 8887")
 	lignes.append("resume : metier zoukalmark : Zoukals de mer : marqueur et recherche rapide par empreinte pour la famille zoukal, acteur direct du volet 79")
-	lignes.append("chemin : ia/zoukal/zoukalmark.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalmark.gd")
 	lignes.append("commande : /zoukalmark")
 	return String(String.chr(10)).join(lignes)
 
@@ -4474,7 +4517,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -4580,7 +4623,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zoukalmarkkit volet 79 lot 789`nresume : metier zoukalmark : Zoukals de mer : marqueur et recherche rapide par empreinte pour la famille zoukal, acteur direct du volet 79`nchemin : ia/zoukal/zoukalmark.gd`nversion : 8887`n"
+$TxtFiche = "kit zoukalmarkkit volet 79 lot 789`nresume : metier zoukalmark : Zoukals de mer : marqueur et recherche rapide par empreinte pour la famille zoukal, acteur direct du volet 79`nchemin : addons/mandelkrafter/ai/kits/zoukal/zoukalmark.gd`nversion : 8887`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7888 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -4590,10 +4633,14 @@ Write-Host "OK kit 7888 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 79 - kit 7886/8000 - lot 789
 # Fiche : metier zoukalpick : Zoukals de mer : echantillonneur selectif pondere pour la famille zoukal, acteur direct du volet 79
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZOUKALPICKKIT et ext_mark_1 attends, CheminGD ia/zoukal/zoukalpick.gd sans double ia/
+# Endnote r2 : ZOUKALPICKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/zoukal/zoukalpick.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -4603,6 +4650,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -4613,13 +4662,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/zoukal/zoukalpick.gd"
-$NomFiche = "fiches/zoukalpick.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/zoukal/zoukalpick.gd"
+$NomFiche = "docs/fiches/zoukalpick.md"
 Write-Host "== build zoukalpickkit (kit 7886/8000, volet 79, lot 789, r2 8000) =="
-New-Item -ItemType Directory -Force -Path "ia/vue", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale zoukalpick : metier zoukalpick : Zoukals de mer : echantillonneur selectif pondere pour la famille zoukal, acteur direct du volet 79
-# Script genere par build_mandelkraft_zoukalpickkit.ps1 (r2 8000) : ia/zoukal/zoukalpick.gd
+# Script genere par build_mandelkraft_zoukalpickkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/zoukal/zoukalpick.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -4727,7 +4776,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit zoukalpickkit volet 79 lot 789 ver 8885")
 	lignes.append("resume : metier zoukalpick : Zoukals de mer : echantillonneur selectif pondere pour la famille zoukal, acteur direct du volet 79")
-	lignes.append("chemin : ia/zoukal/zoukalpick.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalpick.gd")
 	lignes.append("commande : /zoukalpick")
 	return String(String.chr(10)).join(lignes)
 
@@ -4906,7 +4955,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -5012,7 +5061,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zoukalpickkit volet 79 lot 789`nresume : metier zoukalpick : Zoukals de mer : echantillonneur selectif pondere pour la famille zoukal, acteur direct du volet 79`nchemin : ia/zoukal/zoukalpick.gd`nversion : 8885`n"
+$TxtFiche = "kit zoukalpickkit volet 79 lot 789`nresume : metier zoukalpick : Zoukals de mer : echantillonneur selectif pondere pour la famille zoukal, acteur direct du volet 79`nchemin : addons/mandelkrafter/ai/kits/zoukal/zoukalpick.gd`nversion : 8885`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7886 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -5022,10 +5071,14 @@ Write-Host "OK kit 7886 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 79 - kit 7882/8000 - lot 789
 # Fiche : metier zoukalplank : Zoukals de mer : cadre de resultats planifies et revus pour la famille zoukal, acteur direct du volet 79
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZOUKALPLANKKIT et ext_mark_1 attends, CheminGD ia/zoukal/zoukalplank.gd sans double ia/
+# Endnote r2 : ZOUKALPLANKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/zoukal/zoukalplank.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -5035,6 +5088,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -5045,13 +5100,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/zoukal/zoukalplank.gd"
-$NomFiche = "fiches/zoukalplank.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/zoukal/zoukalplank.gd"
+$NomFiche = "docs/fiches/zoukalplank.md"
 Write-Host "== build zoukalplankkit (kit 7882/8000, volet 79, lot 789, r2 8000) =="
-New-Item -ItemType Directory -Force -Path "ia/vue", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale zoukalplank : metier zoukalplank : Zoukals de mer : cadre de resultats planifies et revus pour la famille zoukal, acteur direct du volet 79
-# Script genere par build_mandelkraft_zoukalplankkit.ps1 (r2 8000) : ia/zoukal/zoukalplank.gd
+# Script genere par build_mandelkraft_zoukalplankkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/zoukal/zoukalplank.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -5159,7 +5214,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit zoukalplankkit volet 79 lot 789 ver 8881")
 	lignes.append("resume : metier zoukalplank : Zoukals de mer : cadre de resultats planifies et revus pour la famille zoukal, acteur direct du volet 79")
-	lignes.append("chemin : ia/zoukal/zoukalplank.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalplank.gd")
 	lignes.append("commande : /zoukalplank")
 	return String(String.chr(10)).join(lignes)
 
@@ -5338,7 +5393,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -5444,7 +5499,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zoukalplankkit volet 79 lot 789`nresume : metier zoukalplank : Zoukals de mer : cadre de resultats planifies et revus pour la famille zoukal, acteur direct du volet 79`nchemin : ia/zoukal/zoukalplank.gd`nversion : 8881`n"
+$TxtFiche = "kit zoukalplankkit volet 79 lot 789`nresume : metier zoukalplank : Zoukals de mer : cadre de resultats planifies et revus pour la famille zoukal, acteur direct du volet 79`nchemin : addons/mandelkrafter/ai/kits/zoukal/zoukalplank.gd`nversion : 8881`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7882 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -5454,10 +5509,14 @@ Write-Host "OK kit 7882 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 79 - kit 7883/8000 - lot 789
 # Fiche : metier zoukalseal : Zoukals de mer : registre canonique signe pour la famille zoukal, acteur direct du volet 79
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZOUKALSEALKIT et ext_mark_1 attends, CheminGD ia/zoukal/zoukalseal.gd sans double ia/
+# Endnote r2 : ZOUKALSEALKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/zoukal/zoukalseal.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -5467,6 +5526,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -5477,13 +5538,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/zoukal/zoukalseal.gd"
-$NomFiche = "fiches/zoukalseal.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/zoukal/zoukalseal.gd"
+$NomFiche = "docs/fiches/zoukalseal.md"
 Write-Host "== build zoukalsealkit (kit 7883/8000, volet 79, lot 789, r2 8000) =="
-New-Item -ItemType Directory -Force -Path "ia/vue", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale zoukalseal : metier zoukalseal : Zoukals de mer : registre canonique signe pour la famille zoukal, acteur direct du volet 79
-# Script genere par build_mandelkraft_zoukalsealkit.ps1 (r2 8000) : ia/zoukal/zoukalseal.gd
+# Script genere par build_mandelkraft_zoukalsealkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/zoukal/zoukalseal.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -5591,7 +5652,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit zoukalsealkit volet 79 lot 789 ver 8882")
 	lignes.append("resume : metier zoukalseal : Zoukals de mer : registre canonique signe pour la famille zoukal, acteur direct du volet 79")
-	lignes.append("chemin : ia/zoukal/zoukalseal.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalseal.gd")
 	lignes.append("commande : /zoukalseal")
 	return String(String.chr(10)).join(lignes)
 
@@ -5770,7 +5831,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -5876,9 +5937,317 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zoukalsealkit volet 79 lot 789`nresume : metier zoukalseal : Zoukals de mer : registre canonique signe pour la famille zoukal, acteur direct du volet 79`nchemin : ia/zoukal/zoukalseal.gd`nversion : 8882`n"
+$TxtFiche = "kit zoukalsealkit volet 79 lot 789`nresume : metier zoukalseal : Zoukals de mer : registre canonique signe pour la famille zoukal, acteur direct du volet 79`nchemin : addons/mandelkrafter/ai/kits/zoukal/zoukalseal.gd`nversion : 8882`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7883 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
 [build_mandelkraft_zoukalsealkit.ps1/END]
+
+[START/build_mandelkraft_socle_autoloads.ps1]
+# build_mandelkraft_socle_autoloads.ps1 - v2.0 - Lot 0
+# Socle : implementations reelles des 8 autoloads declares dans project.godot.
+# Remplace definitivement les stubs minimaux du correctif v2.0 (ecriture forcée sans -Forcer
+# car un stub vide n a aucune valeur a conserver). Execute par _install_mandelkraft.ps1.
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$Racine = $PSScriptRoot
+if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[Environment]::CurrentDirectory = $Racine
+
+function Write-FileUtf8Force {
+	param([string]$Chemin, [string]$Contenu)
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse ($Chemin)" }
+	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+	$Utf8 = New-Object System.Text.UTF8Encoding($false)
+	$Plein = [System.IO.Path]::GetFullPath($Chemin)
+	$Dossier = [System.IO.Path]::GetDirectoryName($Plein)
+	if (-not [System.IO.Directory]::Exists($Dossier)) { [System.IO.Directory]::CreateDirectory($Dossier) | Out-Null }
+	[System.IO.File]::WriteAllText($Plein, $Contenu, $Utf8)
+	$Relu = [System.IO.File]::ReadAllText($Plein, $Utf8)
+	if ($Relu -ne $Contenu) { throw "garde D1 : relecture divergente ($Chemin)" }
+}
+
+$GdAIDebogger = @'
+# addons/mandelkrafter/ai/core/ai_debogger.gd - autoload AIDebogger (socle v2.0)
+extends Node
+const VERSION: String = "2.0"
+const PLAFOND: int = 200
+signal message_emis(canal: String, texte: String)
+var _journal: Array[String] = []
+var _erreurs: int = 0
+func _empiler(canal: String, texte: String) -> void:
+	_journal.append(canal + " : " + texte)
+	if _journal.size() > PLAFOND:
+		_journal.remove_at(0)
+	message_emis.emit(canal, texte)
+func log_info(texte: String) -> void:
+	_empiler("info", texte)
+func log_erreur(texte: String) -> void:
+	_erreurs += 1
+	_empiler("erreur", texte)
+func bilan() -> Dictionary:
+	return {"ok": true, "resultat": {"entrees": _journal.size(), "erreurs": _erreurs}, "error": ""}
+func dump() -> String:
+	return "\n".join(_journal)
+'@
+
+$GdAIMemoryStore = @'
+# servers/agent/ai_memory_store.gd - autoload AIMemoryStore (socle v2.0)
+extends Node
+const VERSION: String = "2.0"
+const PLAFOND: int = 1000
+const CHEMIN_STORE: String = "user://ia/memoire.json"
+var _memoire: Dictionary = {}
+func ecrire(cle: String, valeur: String) -> bool:
+	if cle.is_empty():
+		return false
+	_memoire[cle] = valeur
+	if _memoire.size() > PLAFOND:
+		var premiere: String = String(_memoire.keys()[0])
+		_memoire.erase(premiere)
+	return true
+func lire(cle: String) -> String:
+	if _memoire.has(cle):
+		return String(_memoire[cle])
+	return ""
+func taille() -> int:
+	return _memoire.size()
+func sauver() -> bool:
+	var fichier: FileAccess = FileAccess.open(CHEMIN_STORE, FileAccess.WRITE)
+	if fichier == null:
+		return false
+	fichier.store_string(JSON.stringify(_memoire))
+	fichier.close()
+	return true
+func charger() -> bool:
+	if not FileAccess.file_exists(CHEMIN_STORE):
+		return false
+	var fichier: FileAccess = FileAccess.open(CHEMIN_STORE, FileAccess.READ)
+	if fichier == null:
+		return false
+	var donnees: Variant = JSON.parse_string(fichier.get_as_text())
+	fichier.close()
+	if donnees is Dictionary:
+		_memoire = donnees
+		return true
+	return false
+func bilan() -> Dictionary:
+	return {"ok": true, "resultat": {"entrees": _memoire.size()}, "error": ""}
+'@
+
+$GdOllamaClient = @'
+# servers/ollama/ollama_client.gd - autoload OllamaClient (socle v2.0)
+extends Node
+const VERSION: String = "2.0"
+const URL_DEFAUT: String = "http://127.0.0.1:11434"
+signal etat_change(en_ligne: bool)
+var url_base: String = URL_DEFAUT
+var modele: String = "llama3.2"
+var en_ligne: bool = false
+func definir_url(url: String) -> void:
+	if url.begins_with("http://") or url.begins_with("https://"):
+		url_base = url
+func definir_modele(nom: String) -> void:
+	if not nom.is_empty():
+		modele = nom
+func marquer_etat(etat: bool) -> void:
+	if en_ligne != etat:
+		en_ligne = etat
+		etat_change.emit(etat)
+func verifier() -> bool:
+	var requete: HTTPRequest = HTTPRequest.new()
+	add_child(requete)
+	var reponse: Array = await requete.request(url_base + "/api/tags", ["GET"], 5)
+	requete.queue_free()
+	return _interpreter(reponse)
+func _interpreter(reponse: Array) -> bool:
+	var resultat: Dictionary = reponse[0] as Dictionary
+	marquer_etat(int(resultat.get("result", 0)) >= 200 and int(resultat.get("result", 0)) < 300)
+	return en_ligne
+func generer(prompt: String) -> Dictionary:
+	if not en_ligne:
+		return {"ok": false, "resultat": "", "error": "ollama hors ligne"}
+	var corps: String = JSON.stringify({"model": modele, "prompt": prompt, "stream": false})
+	var requete: HTTPRequest = HTTPRequest.new()
+	add_child(requete)
+	var erreur: Error = requete.request(url_base + "/api/generate", ["Content-Type: application/json"], HTTPClient.METHOD_POST, corps)
+	if erreur != OK:
+		requete.queue_free()
+		return {"ok": false, "resultat": "", "error": "requete impossible"}
+	var reponse: Array = await requete.request_completed
+	requete.queue_free()
+	var donnees: Variant = JSON.parse_string(String((reponse[3] as PackedByteArray).get_string_from_utf8()))
+	if donnees is Dictionary and donnees.has("response"):
+		return {"ok": true, "resultat": String(donnees["response"]), "error": ""}
+	return {"ok": false, "resultat": "", "error": "reponse ollama illisible"}
+func bilan() -> Dictionary:
+	return {"ok": true, "resultat": {"en_ligne": en_ligne, "modele": modele, "url": url_base}, "error": ""}
+'@
+
+$GdSagaClient = @'
+# servers/llm/saga_client.gd - autoload SagaClient (socle v2.0)
+extends Node
+const VERSION: String = "2.0"
+var _cle: String = ""
+var _modele: String = "gemini-2.0-flash"
+func definir_cle(cle: String) -> void:
+	_cle = cle.strip_edges()
+func definir_modele(modele: String) -> void:
+	if not modele.is_empty():
+		_modele = modele
+func est_configure() -> bool:
+	return not _cle.is_empty()
+func modele_courant() -> String:
+	return _modele
+func cle_masquee() -> String:
+	if _cle.is_empty():
+		return "aucune"
+	return _cle.substr(0, 4) + "..."
+func bilan() -> Dictionary:
+	return {"ok": true, "resultat": {"configure": est_configure(), "modele": _modele}, "error": ""}
+'@
+
+$GdTTSService = @'
+# servers/tts/tts_service.gd - autoload TTSService (socle v2.0)
+extends Node
+const VERSION: String = "2.0"
+const PLAFOND: int = 64
+signal parole_enfilee(texte: String)
+var _file: Array[String] = []
+var actif: bool = true
+func parler(texte: String) -> void:
+	if not actif or texte.strip_edges().is_empty():
+		return
+	if _file.size() >= PLAFOND:
+		_file.remove_at(0)
+	_file.append(texte)
+	parole_enfilee.emit(texte)
+func suivant() -> String:
+	if _file.is_empty():
+		return ""
+	var texte: String = _file[0]
+	_file.remove_at(0)
+	return texte
+func vider() -> void:
+	_file.clear()
+func en_attente() -> int:
+	return _file.size()
+func bilan() -> Dictionary:
+	return {"ok": true, "resultat": {"file": _file.size(), "actif": actif}, "error": ""}
+'@
+
+$GdExportManager = @'
+# servers/export/export_manager.gd - autoload ExportManager (socle v2.0)
+extends Node
+const VERSION: String = "2.0"
+const DOSSIER_EXPORTS: String = "res://export_builds"
+var _exports: Dictionary = {}
+func enregistrer(nom: String, chemin: String) -> bool:
+	if nom.is_empty() or chemin.is_empty():
+		return false
+	_exports[nom] = chemin
+	return true
+func liste() -> Array:
+	return _exports.keys()
+func chemin_de(nom: String) -> String:
+	if _exports.has(nom):
+		return String(_exports[nom])
+	return ""
+func compter() -> int:
+	return _exports.size()
+func bilan() -> Dictionary:
+	return {"ok": true, "resultat": {"exports": _exports.size(), "dossier": DOSSIER_EXPORTS}, "error": ""}
+'@
+
+$GdAIAgentManager = @'
+# servers/agent/ai_agent_manager.gd - autoload AIAgentManager (socle v2.0)
+extends Node
+const VERSION: String = "2.0"
+const PLAFOND_AGENTS: int = 32
+signal agent_declare(nom: String)
+var _agents: Dictionary = {}
+func declarer(nom: String, role: String) -> bool:
+	if nom.is_empty() or _agents.size() >= PLAFOND_AGENTS:
+		return false
+	_agents[nom] = {"role": role, "tours": 0}
+	agent_declare.emit(nom)
+	return true
+func agent(nom: String) -> Dictionary:
+	if _agents.has(nom):
+		return _agents[nom]
+	return {}
+func incr_tours(nom: String) -> void:
+	if _agents.has(nom):
+		var fiche: Dictionary = _agents[nom]
+		fiche["tours"] = int(fiche["tours"]) + 1
+func compter() -> int:
+	return _agents.size()
+func bilan() -> Dictionary:
+	return {"ok": true, "resultat": {"agents": _agents.size()}, "error": ""}
+'@
+
+$GdMissionControl = @'
+# servers/agent/mission_control.gd - autoload MissionControl (socle v2.0)
+extends Node
+const VERSION: String = "2.0"
+signal mission_changee(objectif: String)
+const ETAT_INACTIF: String = "inactif"
+const ETAT_EN_COURS: String = "en cours"
+const ETAT_TERMINEE: String = "terminee"
+var _objectif: String = ""
+var _etat: String = ETAT_INACTIF
+var _journal: Array[String] = []
+func demarrer(objectif: String) -> bool:
+	if objectif.strip_edges().is_empty():
+		return false
+	_objectif = objectif
+	_etat = ETAT_EN_COURS
+	_journal.append("demarrage : " + objectif)
+	mission_changee.emit(objectif)
+	return true
+func terminer() -> void:
+	if _etat == ETAT_EN_COURS:
+		_etat = ETAT_TERMINEE
+		_journal.append("terminee : " + _objectif)
+func etat() -> String:
+	return _etat
+func objectif() -> String:
+	return _objectif
+func journal() -> Array:
+	return _journal
+func bilan() -> Dictionary:
+	return {"ok": true, "resultat": {"etat": _etat, "objectif": _objectif}, "error": ""}
+'@
+
+$Cibles = @(
+	@("addons/mandelkrafter/ai/core/ai_debogger.gd", $GdAIDebogger),
+	@("servers/agent/ai_memory_store.gd", $GdAIMemoryStore),
+	@("servers/ollama/ollama_client.gd", $GdOllamaClient),
+	@("servers/llm/saga_client.gd", $GdSagaClient),
+	@("servers/tts/tts_service.gd", $GdTTSService),
+	@("servers/export/export_manager.gd", $GdExportManager),
+	@("servers/agent/ai_agent_manager.gd", $GdAIAgentManager),
+	@("servers/agent/mission_control.gd", $GdMissionControl)
+)
+
+$Total = 0
+foreach ($p in $Cibles) {
+	Write-FileUtf8Force $p[0] $p[1]
+	$Total++
+	if (-not (Test-Path -LiteralPath $p[0])) { Write-Host "[SOCLE-AUTOLOADS] echec : $($p[0]) absent"; exit 1 }
+}
+foreach ($p in $Cibles) {
+	$Contenu = [System.IO.File]::ReadAllText($p[0])
+	$Ouvertes = ([regex]::Matches($Contenu, '\{')).Count
+	$Fermantes = ([regex]::Matches($Contenu, '\}')).Count
+	if ($Ouvertes -ne $Fermantes) { Write-Host "[SOCLE-AUTOLOADS] accolades divergentes : $($p[0])"; exit 1 }
+	if ($Contenu -match ':=') { Write-Host "[SOCLE-AUTOLOADS] walrus interdit : $($p[0])"; exit 1 }
+	foreach ($c in $Contenu.ToCharArray()) { if ([int]$c -gt 127) { Write-Host "[SOCLE-AUTOLOADS] ascii pur requis : $($p[0])"; exit 1 } }
+}
+Write-Host "[SOCLE-AUTOLOADS] $Total autoloads reels ecrits et verifies (remplacent les stubs du socle)"
+exit 0
+[build_mandelkraft_socle_autoloads.ps1/END]
 

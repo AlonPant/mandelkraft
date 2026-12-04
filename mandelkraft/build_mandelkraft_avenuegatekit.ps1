@@ -1,12 +1,14 @@
 # Mandelkraft - volet 183 - kit 18248/19000 - lot 1825
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier avenuegate : Avenues de tilleuls : porte d acces avec erreurs explicites et reprise a la barre pour la famille avenue, acteur direct du volet 183.
-# CheminGD : ia/venue/avenuegate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/venue/avenuegate.gd
 # TOOLs : avenuegate_run, avenuegate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/venue", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18248`nvolet: 183`nlot: 1825`nnomkit: avenuegatekit`ngdb: avenuegate`nchemin: ia/venue/avenuegate.gd`nversion: 19247`nden: 19000`nresume: metier avenuegate : Avenues de tilleuls : porte d acces avec erreurs explicites et reprise a la barre pour la famille avenue, acteur direct du volet 183.`noutils: avenuegate_run, avenuegate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/avenuegate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/venue", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18248`nvolet: 183`nlot: 1825`nnomkit: avenuegatekit`ngdb: avenuegate`nchemin: addons/mandelkrafter/ai/kits/venue/avenuegate.gd`nversion: 19247`nden: 19000`nresume: metier avenuegate : Avenues de tilleuls : porte d acces avec erreurs explicites et reprise a la barre pour la famille avenue, acteur direct du volet 183.`noutils: avenuegate_run, avenuegate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/avenuegate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "avenuegatekit"
 const NOM_KIT: String = "avenuegatekit"
 const MODEL_FILE: String = "AVENUEGATEKIT"
 const VERSION_KIT: String = "19247"
-const CHEMIN_GD: String = "ia/venue/avenuegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/venue/avenuegate.gd"
 const OUTIL_T1: String = "avenuegate_run"
 const OUTIL_T2: String = "avenuegate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/venue/avenuegate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/venue/avenuegate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("avenuegate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("avenuegate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/venue/avenuegate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/venue/avenuegate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("avenuegate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("avenuegate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

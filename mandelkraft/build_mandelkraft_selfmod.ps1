@@ -31,6 +31,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[SELFMOD] Generation du module export de projets + auto-modification..." -ForegroundColor Cyan
@@ -205,7 +207,7 @@ func restore_last(target_path: String) -> Dictionary:
 	out["backup"] = best
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\self_mod.gd" $SelfMod
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/self_mod.gd" $SelfMod
 
 # ---------------------------------------------------------------------------
 # 2. tests/self_mod_test.gd : 4 tests headless (aucun reseau, dossier
@@ -299,7 +301,7 @@ func test_backup_chemin_vide() -> String:
 		return "une erreur explicite est attendue"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\self_mod_test.gd" $SelfModTest
+Write-FileUtf8 "$TargetDir/tests/self_mod_test.gd" $SelfModTest
 
 Write-Host "[SELFMOD] Module pret (self_mod.gd + 4 tests ; TOOLs export_godot_project et self_apply branches par le monolithe servers)." -ForegroundColor Green
 
@@ -389,7 +391,7 @@ func report(r: Dictionary) -> String:
 		return "sandbox : " + String(r.get("chemin", ""))
 	return "sandbox : REFUS " + String(r.get("erreur", "?"))
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\sandbox.gd" $Sandbox
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/sandbox.gd" $Sandbox
 
 $SandboxTest = @'
 extends RefCounted
@@ -457,7 +459,7 @@ func test_report() -> String:
 		return "report refus : inattendu"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\sandbox_test.gd" $SandboxTest
+Write-FileUtf8 "$TargetDir/tests/sandbox_test.gd" $SandboxTest
 
 
 # ============================================================================
@@ -552,7 +554,7 @@ func summary() -> String:
 	_mutex.unlock()
 	return "verrous : " + str(n) + " detenu(s)"
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\write_lock.gd" $WriteLock
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/write_lock.gd" $WriteLock
 
 $WriteLockTest = @'
 extends RefCounted
@@ -630,7 +632,7 @@ func test_args_vides() -> String:
 		return "proprietaire vide : refus attendu"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\write_lock_test.gd" $WriteLockTest
+Write-FileUtf8 "$TargetDir/tests/write_lock_test.gd" $WriteLockTest
 
 # 5. PatchKit (addons/mandelkrafter/ai/tools/patch_kit.gd)
 #    class_name extends RefCounted (pas un autoload). typage strict, ascii,
@@ -739,7 +741,7 @@ func preview(path: String, patch_texte: String) -> Dictionary:
 	out["common"] = int(stats.get("common", 0))
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\patch_kit.gd" $PatchKit
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/patch_kit.gd" $PatchKit
 
 # ---------------------------------------------------------------------------
 # 6. tests/patch_kit_test.gd : 4 tests headless (moteur et selfmod injectes,
@@ -822,7 +824,7 @@ func test_sauvegarde_prealable() -> String:
 		return "la sauvegarde prealable devrait etre signalee : " + str(r)
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\patch_kit_test.gd" $PatchKitTest
+Write-FileUtf8 "$TargetDir/tests/patch_kit_test.gd" $PatchKitTest
 # ---------------------------------------------------------------------------
 # 1. delta_serializer.gd : serialisation delta (class_name DeltaSerializer)
 # ---------------------------------------------------------------------------
@@ -973,7 +975,7 @@ func _ensure_dir() -> void:
 	if not DirAccess.dir_exists_absolute(deltas_dir):
 		DirAccess.make_dir_recursive_absolute(deltas_dir)
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\delta_serializer.gd" $DeltaSer
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/delta_serializer.gd" $DeltaSer
 
 # ---------------------------------------------------------------------------
 # 2. test_delta_serializer.gd : 6 tests headless
@@ -1101,7 +1103,7 @@ func test_suppression() -> String:
 	_purge()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\test_delta_serializer.gd" $TestDelta
+Write-FileUtf8 "$TargetDir/tests/test_delta_serializer.gd" $TestDelta
 
 # ---------------------------------------------------------------------------
 # 3. verification du monolithe

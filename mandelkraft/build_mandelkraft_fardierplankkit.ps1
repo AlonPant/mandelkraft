@@ -1,12 +1,14 @@
 # Mandelkraft - volet 155 - kit 15473/16000 - lot 1548
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier fardierplank : Fardiers de penitent : cadre de resultats planifies et revus pour la famille fardier, acteur direct du volet 155.
-# CheminGD : ia/fardier/fardierplank.gd
+# CheminGD : addons/mandelkrafter/ai/kits/fardier/fardierplank.gd
 # TOOLs : fardierplank_run, fardierplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/fardier", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15473`nvolet: 155`nlot: 1548`nnomkit: fardierplankkit`ngdb: fardierplank`nchemin: ia/fardier/fardierplank.gd`nversion: 16472`nden: 16000`nresume: metier fardierplank : Fardiers de penitent : cadre de resultats planifies et revus pour la famille fardier, acteur direct du volet 155.`noutils: fardierplank_run, fardierplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/fardierplank.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/fardier", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15473`nvolet: 155`nlot: 1548`nnomkit: fardierplankkit`ngdb: fardierplank`nchemin: addons/mandelkrafter/ai/kits/fardier/fardierplank.gd`nversion: 16472`nden: 16000`nresume: metier fardierplank : Fardiers de penitent : cadre de resultats planifies et revus pour la famille fardier, acteur direct du volet 155.`noutils: fardierplank_run, fardierplank_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/fardierplank.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "fardierplankkit"
 const NOM_KIT: String = "fardierplankkit"
 const MODEL_FILE: String = "FARDIERPLANKKIT"
 const VERSION_KIT: String = "16472"
-const CHEMIN_GD: String = "ia/fardier/fardierplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/fardier/fardierplank.gd"
 const OUTIL_T1: String = "fardierplank_run"
 const OUTIL_T2: String = "fardierplank_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/fardier/fardierplank.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/fardier/fardierplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("fardierplank_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("fardierplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/fardier/fardierplank.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/fardier/fardierplank.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("fardierplank_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("fardierplank_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

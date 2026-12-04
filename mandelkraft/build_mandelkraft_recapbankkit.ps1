@@ -562,7 +562,7 @@ if (-not $RecapBank.Contains("class_name RecapBank")) { $problemes++; Write-Host
 if (-not $RecapBank.Contains("extends RefCounted") -or -not $RecapBankTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[RECAPBANK] err heritage" }
 if (-not $RecapBank.Contains("func run(") -or -not $RecapBank.Contains("func rapport(") -or -not $RecapBank.Contains("func self_test(")) { $problemes++; Write-Host "[RECAPBANK] err squelette" }
 $ntests = ([regex]::Matches($RecapBankTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[RECAPBANK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($RecapBank, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RECAPBANK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($RecapBank, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RECAPBANK] err meth ($nmeth != 13)" }
 if (-not $RecapBank.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[RECAPBANK] err plafond" }
 $indm = ([regex]::Matches($RecapBank, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[RECAPBANK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($RecapBankTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[RECAPBANK] err indentation test ($indt)" }

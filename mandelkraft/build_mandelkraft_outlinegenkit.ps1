@@ -565,7 +565,7 @@ if (-not $OutlineGen.Contains("class_name OutlineGen")) { $problemes++; Write-Ho
 if (-not $OutlineGen.Contains("extends RefCounted") -or -not $OutlineGenTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[OUTLINEGEN] err heritage" }
 if (-not $OutlineGen.Contains("func run(") -or -not $OutlineGen.Contains("func rapport(") -or -not $OutlineGen.Contains("func self_test(")) { $problemes++; Write-Host "[OUTLINEGEN] err squelette" }
 $ntests = ([regex]::Matches($OutlineGenTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[OUTLINEGEN] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($OutlineGen, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[OUTLINEGEN] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($OutlineGen, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[OUTLINEGEN] err meth ($nmeth != 13)" }
 if (-not $OutlineGen.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[OUTLINEGEN] err plafond" }
 $indm = ([regex]::Matches($OutlineGen, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[OUTLINEGEN] err indentation module ($indm)" }
 $indt = ([regex]::Matches($OutlineGenTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[OUTLINEGEN] err indentation test ($indt)" }

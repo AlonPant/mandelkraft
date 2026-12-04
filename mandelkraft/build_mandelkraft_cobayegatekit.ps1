@@ -1,12 +1,14 @@
 # Mandelkraft - volet 180 - kit 17902/18000 - lot 1791
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cobayegate : Cobayes de laboratoire : porte d acces avec erreurs explicites et reprise a la barre pour la famille cobaye, acteur direct du volet 180.
-# CheminGD : ia/cobaye/cobayegate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cobaye/cobayegate.gd
 # TOOLs : cobayegate_run, cobayegate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cobaye", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17902`nvolet: 180`nlot: 1791`nnomkit: cobayegatekit`ngdb: cobayegate`nchemin: ia/cobaye/cobayegate.gd`nversion: 18901`nden: 18000`nresume: metier cobayegate : Cobayes de laboratoire : porte d acces avec erreurs explicites et reprise a la barre pour la famille cobaye, acteur direct du volet 180.`noutils: cobayegate_run, cobayegate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cobayegate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cobaye", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17902`nvolet: 180`nlot: 1791`nnomkit: cobayegatekit`ngdb: cobayegate`nchemin: addons/mandelkrafter/ai/kits/cobaye/cobayegate.gd`nversion: 18901`nden: 18000`nresume: metier cobayegate : Cobayes de laboratoire : porte d acces avec erreurs explicites et reprise a la barre pour la famille cobaye, acteur direct du volet 180.`noutils: cobayegate_run, cobayegate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cobayegate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cobayegatekit"
 const NOM_KIT: String = "cobayegatekit"
 const MODEL_FILE: String = "COBAYEGATEKIT"
 const VERSION_KIT: String = "18901"
-const CHEMIN_GD: String = "ia/cobaye/cobayegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cobaye/cobayegate.gd"
 const OUTIL_T1: String = "cobayegate_run"
 const OUTIL_T2: String = "cobayegate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cobaye/cobayegate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cobaye/cobayegate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cobayegate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cobayegate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cobaye/cobayegate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cobaye/cobayegate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cobayegate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cobayegate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

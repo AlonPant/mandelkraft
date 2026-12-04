@@ -1,12 +1,14 @@
 # Mandelkraft - volet 165 - kit 16487/17000 - lot 1649
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier blousonfold : Blousons de vestiaire : pliage de cas identiques avec consommation pour la famille blouson, acteur direct du volet 165.
-# CheminGD : ia/blouson/blousonfold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/blouson/blousonfold.gd
 # TOOLs : blousonfold_run, blousonfold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/blouson", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16487`nvolet: 165`nlot: 1649`nnomkit: blousonfoldkit`ngdb: blousonfold`nchemin: ia/blouson/blousonfold.gd`nversion: 17486`nden: 17000`nresume: metier blousonfold : Blousons de vestiaire : pliage de cas identiques avec consommation pour la famille blouson, acteur direct du volet 165.`noutils: blousonfold_run, blousonfold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/blousonfold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/blouson", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16487`nvolet: 165`nlot: 1649`nnomkit: blousonfoldkit`ngdb: blousonfold`nchemin: addons/mandelkrafter/ai/kits/blouson/blousonfold.gd`nversion: 17486`nden: 17000`nresume: metier blousonfold : Blousons de vestiaire : pliage de cas identiques avec consommation pour la famille blouson, acteur direct du volet 165.`noutils: blousonfold_run, blousonfold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/blousonfold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "blousonfoldkit"
 const NOM_KIT: String = "blousonfoldkit"
 const MODEL_FILE: String = "BLOUSONFOLDKIT"
 const VERSION_KIT: String = "17486"
-const CHEMIN_GD: String = "ia/blouson/blousonfold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/blouson/blousonfold.gd"
 const OUTIL_T1: String = "blousonfold_run"
 const OUTIL_T2: String = "blousonfold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/blouson/blousonfold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/blouson/blousonfold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("blousonfold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("blousonfold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/blouson/blousonfold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/blouson/blousonfold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("blousonfold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("blousonfold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

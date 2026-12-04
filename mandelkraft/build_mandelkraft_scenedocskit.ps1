@@ -569,7 +569,7 @@ if (-not $SceneDocs.Contains("func run(") -or -not $SceneDocs.Contains("func rap
 if (-not $SceneDocs.Contains("class MetierSceneDocs:")) { $problemes++; Write-Host "[SCENEDOCSKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($SceneDocs.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[SCENEDOCSKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($SceneDocsTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SCENEDOCSKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SceneDocs, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCENEDOCSKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SceneDocs, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCENEDOCSKIT] err meth ($nmeth != 13)" }
 if (-not $SceneDocs.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SCENEDOCSKIT] err plafond" }
 $indm = ([regex]::Matches($SceneDocs, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SCENEDOCSKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SceneDocsTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SCENEDOCSKIT] err indentation test ($indt)" }

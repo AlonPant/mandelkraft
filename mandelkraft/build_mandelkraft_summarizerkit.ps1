@@ -581,7 +581,7 @@ if (-not $Summarizer.Contains("class_name Summarizer")) { $problemes++; Write-Ho
 if (-not $Summarizer.Contains("extends RefCounted") -or -not $SummarizerTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SUMMARIZER] err heritage" }
 if (-not $Summarizer.Contains("func run(") -or -not $Summarizer.Contains("func rapport(") -or -not $Summarizer.Contains("func self_test(")) { $problemes++; Write-Host "[SUMMARIZER] err squelette" }
 $ntests = ([regex]::Matches($SummarizerTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SUMMARIZER] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($Summarizer, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SUMMARIZER] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($Summarizer, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SUMMARIZER] err meth ($nmeth != 13)" }
 if (-not $Summarizer.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SUMMARIZER] err plafond" }
 $indm = ([regex]::Matches($Summarizer, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SUMMARIZER] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SummarizerTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SUMMARIZER] err indentation test ($indt)" }

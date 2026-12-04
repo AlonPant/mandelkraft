@@ -1,12 +1,14 @@
 # Mandelkraft - volet 189 - kit 18893/19000 - lot 1890
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cantongate : Cantons de carte : porte d acces avec erreurs explicites et reprise a la barre pour la famille canton, acteur direct du volet 189.
-# CheminGD : ia/canton/cantongate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/canton/cantongate.gd
 # TOOLs : cantongate_run, cantongate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/canton", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18893`nvolet: 189`nlot: 1890`nnomkit: cantongatekit`ngdb: cantongate`nchemin: ia/canton/cantongate.gd`nversion: 19892`nden: 19000`nresume: metier cantongate : Cantons de carte : porte d acces avec erreurs explicites et reprise a la barre pour la famille canton, acteur direct du volet 189.`noutils: cantongate_run, cantongate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cantongate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/canton", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18893`nvolet: 189`nlot: 1890`nnomkit: cantongatekit`ngdb: cantongate`nchemin: addons/mandelkrafter/ai/kits/canton/cantongate.gd`nversion: 19892`nden: 19000`nresume: metier cantongate : Cantons de carte : porte d acces avec erreurs explicites et reprise a la barre pour la famille canton, acteur direct du volet 189.`noutils: cantongate_run, cantongate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cantongate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cantongatekit"
 const NOM_KIT: String = "cantongatekit"
 const MODEL_FILE: String = "CANTONGATEKIT"
 const VERSION_KIT: String = "19892"
-const CHEMIN_GD: String = "ia/canton/cantongate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/canton/cantongate.gd"
 const OUTIL_T1: String = "cantongate_run"
 const OUTIL_T2: String = "cantongate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/canton/cantongate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/canton/cantongate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cantongate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cantongate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/canton/cantongate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/canton/cantongate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cantongate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cantongate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

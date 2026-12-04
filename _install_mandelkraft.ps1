@@ -166,7 +166,7 @@ function Invoke-Mono([string]$Chemin) {
     try {
         $p = Start-Process -FilePath $PsExe `
             -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $Chemin) `
-            -Wait -PassThru -NoNewWindow -RedirectStandardInput $Vide
+            -WorkingDirectory $Racine -Wait -PassThru -NoNewWindow -RedirectStandardInput $Vide
         return $p.ExitCode
     } catch {
         Write-Log "[INSTALL] lancement impossible ($($_.Exception.Message)) : $Chemin" "Red"
@@ -249,7 +249,7 @@ Write-Log "[INSTALL] socle OK."
 # kit suspectement incomplet, alerte binpack (remplacements fusion v6.56).
 # ---------------------------------------------------------------------------
 $Monos = @(Get-ChildItem -LiteralPath $KitDir -File -Filter "build_mandelkraft_*.ps1" -ErrorAction SilentlyContinue | Sort-Object Name)
-$Candidats = @($Monos | Where-Object { $_.Name -ine "build_mandelkraft_base.ps1" })
+$Candidats = @($Monos | Where-Object { $_.Name -ine "build_mandelkraft_base.ps1" -and $_.Name -notlike "* - Copie.ps1" })
 # v2.3 : les monolithes de scenes scnegen (lots -1 a -10) sont chaines en
 # phase 2, apres tous les autres, car ils lisent les .gd que les autres
 # monolithes installent pour generer les .tscn correspondants.
@@ -329,7 +329,7 @@ if ($PasserScnegen) {
 # alerte rouge et exit 1 avant la banniere (le projet n est pas exploitable).
 # ---------------------------------------------------------------------------
 $Manquants = New-Object 'System.Collections.Generic.List[string]'
-foreach ($f in @("project.godot", "export_presets.cfg", "mod.json")) {
+foreach ($f in @("project.godot", "export_presets.cfg", "mod.json", "addons/mandelkrafter/ai/core/ai_debogger.gd", "servers/agent/ai_memory_store.gd", "servers/ollama/ollama_client.gd", "servers/llm/saga_client.gd", "servers/tts/tts_service.gd", "servers/export/export_manager.gd", "servers/agent/ai_agent_manager.gd", "servers/agent/mission_control.gd")) {
     if (-not (Test-Path -LiteralPath (Join-Path $CibleSocle $f))) { $Manquants.Add($f) }
 }
 if ($Manquants.Count -gt 0) {

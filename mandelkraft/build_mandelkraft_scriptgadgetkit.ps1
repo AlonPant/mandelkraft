@@ -569,7 +569,7 @@ if (-not $ScriptGadget.Contains("func run(") -or -not $ScriptGadget.Contains("fu
 if (-not $ScriptGadget.Contains("class MetierScriptGadget:")) { $problemes++; Write-Host "[SCRIPTGADGETKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ScriptGadget.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[SCRIPTGADGETKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ScriptGadgetTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SCRIPTGADGETKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ScriptGadget, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCRIPTGADGETKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ScriptGadget, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCRIPTGADGETKIT] err meth ($nmeth != 13)" }
 if (-not $ScriptGadget.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SCRIPTGADGETKIT] err plafond" }
 $indm = ([regex]::Matches($ScriptGadget, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SCRIPTGADGETKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ScriptGadgetTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SCRIPTGADGETKIT] err indentation test ($indt)" }

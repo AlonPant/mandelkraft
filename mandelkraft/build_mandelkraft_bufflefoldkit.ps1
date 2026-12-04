@@ -1,12 +1,14 @@
 # Mandelkraft - volet 168 - kit 16732/17000 - lot 1674
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bufflefold : Buffles de pirogue : pliage de cas identiques avec consommation pour la famille buffle, acteur direct du volet 168.
-# CheminGD : ia/buffle/bufflefold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/buffle/bufflefold.gd
 # TOOLs : bufflefold_run, bufflefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/buffle", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16732`nvolet: 168`nlot: 1674`nnomkit: bufflefoldkit`ngdb: bufflefold`nchemin: ia/buffle/bufflefold.gd`nversion: 17731`nden: 17000`nresume: metier bufflefold : Buffles de pirogue : pliage de cas identiques avec consommation pour la famille buffle, acteur direct du volet 168.`noutils: bufflefold_run, bufflefold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bufflefold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/buffle", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16732`nvolet: 168`nlot: 1674`nnomkit: bufflefoldkit`ngdb: bufflefold`nchemin: addons/mandelkrafter/ai/kits/buffle/bufflefold.gd`nversion: 17731`nden: 17000`nresume: metier bufflefold : Buffles de pirogue : pliage de cas identiques avec consommation pour la famille buffle, acteur direct du volet 168.`noutils: bufflefold_run, bufflefold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bufflefold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bufflefoldkit"
 const NOM_KIT: String = "bufflefoldkit"
 const MODEL_FILE: String = "BUFFLEFOLDKIT"
 const VERSION_KIT: String = "17731"
-const CHEMIN_GD: String = "ia/buffle/bufflefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/buffle/bufflefold.gd"
 const OUTIL_T1: String = "bufflefold_run"
 const OUTIL_T2: String = "bufflefold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/buffle/bufflefold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/buffle/bufflefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bufflefold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bufflefold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/buffle/bufflefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/buffle/bufflefold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bufflefold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bufflefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 153 - kit 15281/16000 - lot 1529
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cirsedrill : Cirses de friche : exercice complet de bout en bout avec rapport pour la famille cirse, acteur direct du volet 153.
-# CheminGD : ia/cirse/cirsedrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cirse/cirsedrill.gd
 # TOOLs : cirsedrill_run, cirsedrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cirse", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15281`nvolet: 153`nlot: 1529`nnomkit: cirsedrillkit`ngdb: cirsedrill`nchemin: ia/cirse/cirsedrill.gd`nversion: 16280`nden: 16000`nresume: metier cirsedrill : Cirses de friche : exercice complet de bout en bout avec rapport pour la famille cirse, acteur direct du volet 153.`noutils: cirsedrill_run, cirsedrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cirsedrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cirse", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15281`nvolet: 153`nlot: 1529`nnomkit: cirsedrillkit`ngdb: cirsedrill`nchemin: addons/mandelkrafter/ai/kits/cirse/cirsedrill.gd`nversion: 16280`nden: 16000`nresume: metier cirsedrill : Cirses de friche : exercice complet de bout en bout avec rapport pour la famille cirse, acteur direct du volet 153.`noutils: cirsedrill_run, cirsedrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cirsedrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cirsedrillkit"
 const NOM_KIT: String = "cirsedrillkit"
 const MODEL_FILE: String = "CIRSEDRILLKIT"
 const VERSION_KIT: String = "16280"
-const CHEMIN_GD: String = "ia/cirse/cirsedrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cirse/cirsedrill.gd"
 const OUTIL_T1: String = "cirsedrill_run"
 const OUTIL_T2: String = "cirsedrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cirse/cirsedrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cirse/cirsedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cirsedrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cirsedrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cirse/cirsedrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cirse/cirsedrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cirsedrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cirsedrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

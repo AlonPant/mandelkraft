@@ -539,7 +539,7 @@ if (-not $SweepPhys.Contains("class_name SweepPhys")) { $problemes++; Write-Host
 if (-not $SweepPhys.Contains("extends RefCounted") -or -not $SweepPhysTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SWEEPPHYS] err heritage" }
 if (-not $SweepPhys.Contains("func run(") -or -not $SweepPhys.Contains("func rapport(") -or -not $SweepPhys.Contains("func self_test(")) { $problemes++; Write-Host "[SWEEPPHYS] err squelette" }
 $ntests = ([regex]::Matches($SweepPhysTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SWEEPPHYS] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SweepPhys, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SWEEPPHYS] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SweepPhys, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SWEEPPHYS] err meth ($nmeth != 13)" }
 if (-not $SweepPhys.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SWEEPPHYS] err plafond" }
 $indm = ([regex]::Matches($SweepPhys, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SWEEPPHYS] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SweepPhysTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SWEEPPHYS] err indentation test ($indt)" }

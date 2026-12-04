@@ -1260,7 +1260,7 @@ if (-not $ToneCheckKit.Contains("func run(") -or -not $ToneCheckKit.Contains("fu
 if (-not $ToneCheckKit.Contains("class MetierToneCheckKit:")) { $problemes++; Write-Host "[TONECHECKKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ToneCheckKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[TONECHECKKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ToneCheckKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[TONECHECKKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ToneCheckKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TONECHECKKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ToneCheckKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TONECHECKKIT] err meth ($nmeth != 13)" }
 if (-not $ToneCheckKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[TONECHECKKIT] err plafond" }
 $indm = ([regex]::Matches($ToneCheckKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[TONECHECKKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ToneCheckKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[TONECHECKKIT] err indentation test ($indt)" }

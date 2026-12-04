@@ -1,12 +1,14 @@
 # Mandelkraft - volet 191 - kit 19064/20000 - lot 1907
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier causseplank : Causses de plateau : cadre de resultats planifies et revus pour la famille causse, acteur direct du volet 191.
-# CheminGD : ia/causse/causseplank.gd
+# CheminGD : addons/mandelkrafter/ai/kits/causse/causseplank.gd
 # TOOLs : causseplank_run, causseplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/causse", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 19064`nvolet: 191`nlot: 1907`nnomkit: causseplankkit`ngdb: causseplank`nchemin: ia/causse/causseplank.gd`nversion: 20063`nden: 20000`nresume: metier causseplank : Causses de plateau : cadre de resultats planifies et revus pour la famille causse, acteur direct du volet 191.`noutils: causseplank_run, causseplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/causseplank.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/causse", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 19064`nvolet: 191`nlot: 1907`nnomkit: causseplankkit`ngdb: causseplank`nchemin: addons/mandelkrafter/ai/kits/causse/causseplank.gd`nversion: 20063`nden: 20000`nresume: metier causseplank : Causses de plateau : cadre de resultats planifies et revus pour la famille causse, acteur direct du volet 191.`noutils: causseplank_run, causseplank_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/causseplank.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "causseplankkit"
 const NOM_KIT: String = "causseplankkit"
 const MODEL_FILE: String = "CAUSSEPLANKKIT"
 const VERSION_KIT: String = "20063"
-const CHEMIN_GD: String = "ia/causse/causseplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/causse/causseplank.gd"
 const OUTIL_T1: String = "causseplank_run"
 const OUTIL_T2: String = "causseplank_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/causse/causseplank.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/causse/causseplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("causseplank_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("causseplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/causse/causseplank.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/causse/causseplank.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("causseplank_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("causseplank_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 174 - kit 17384/18000 - lot 1739
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bistourigate : Bistouris de coupe : porte d acces avec erreurs explicites et reprise a la barre pour la famille bistouri, acteur direct du volet 174.
-# CheminGD : ia/bistouri/bistourigate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bistouri/bistourigate.gd
 # TOOLs : bistourigate_run, bistourigate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bistouri", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17384`nvolet: 174`nlot: 1739`nnomkit: bistourigatekit`ngdb: bistourigate`nchemin: ia/bistouri/bistourigate.gd`nversion: 18383`nden: 18000`nresume: metier bistourigate : Bistouris de coupe : porte d acces avec erreurs explicites et reprise a la barre pour la famille bistouri, acteur direct du volet 174.`noutils: bistourigate_run, bistourigate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bistourigate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bistouri", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17384`nvolet: 174`nlot: 1739`nnomkit: bistourigatekit`ngdb: bistourigate`nchemin: addons/mandelkrafter/ai/kits/bistouri/bistourigate.gd`nversion: 18383`nden: 18000`nresume: metier bistourigate : Bistouris de coupe : porte d acces avec erreurs explicites et reprise a la barre pour la famille bistouri, acteur direct du volet 174.`noutils: bistourigate_run, bistourigate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bistourigate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bistourigatekit"
 const NOM_KIT: String = "bistourigatekit"
 const MODEL_FILE: String = "BISTOURIGATEKIT"
 const VERSION_KIT: String = "18383"
-const CHEMIN_GD: String = "ia/bistouri/bistourigate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bistouri/bistourigate.gd"
 const OUTIL_T1: String = "bistourigate_run"
 const OUTIL_T2: String = "bistourigate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bistouri/bistourigate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bistouri/bistourigate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bistourigate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bistourigate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bistouri/bistourigate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bistouri/bistourigate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bistourigate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bistourigate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

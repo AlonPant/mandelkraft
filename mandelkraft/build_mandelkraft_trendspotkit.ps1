@@ -539,7 +539,7 @@ if (-not $TrendSpot.Contains("class_name TrendSpot")) { $problemes++; Write-Host
 if (-not $TrendSpot.Contains("extends RefCounted") -or -not $TrendSpotTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[TRENDSPOT] err heritage" }
 if (-not $TrendSpot.Contains("func run(") -or -not $TrendSpot.Contains("func rapport(") -or -not $TrendSpot.Contains("func self_test(")) { $problemes++; Write-Host "[TRENDSPOT] err squelette" }
 $ntests = ([regex]::Matches($TrendSpotTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[TRENDSPOT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($TrendSpot, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TRENDSPOT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($TrendSpot, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TRENDSPOT] err meth ($nmeth != 13)" }
 if (-not $TrendSpot.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[TRENDSPOT] err plafond" }
 $indm = ([regex]::Matches($TrendSpot, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[TRENDSPOT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($TrendSpotTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[TRENDSPOT] err indentation test ($indt)" }

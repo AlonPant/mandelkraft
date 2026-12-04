@@ -1,12 +1,14 @@
 # Mandelkraft - volet 146 - kit 14544/15000 - lot 1455
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier couleuvreledger : Couleuvres de damier : etat des evenements horodate pour la famille couleuvre, acteur direct du volet 146.
-# CheminGD : ia/couleuvre/couleuvreledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/couleuvre/couleuvreledger.gd
 # TOOLs : couleuvreledger_run, couleuvreledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/couleuvre", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14544`nvolet: 146`nlot: 1455`nnomkit: couleuvreledgerkit`ngdb: couleuvreledger`nchemin: ia/couleuvre/couleuvreledger.gd`nversion: 15543`nden: 15000`nresume: metier couleuvreledger : Couleuvres de damier : etat des evenements horodate pour la famille couleuvre, acteur direct du volet 146.`noutils: couleuvreledger_run, couleuvreledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/couleuvreledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/couleuvre", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14544`nvolet: 146`nlot: 1455`nnomkit: couleuvreledgerkit`ngdb: couleuvreledger`nchemin: addons/mandelkrafter/ai/kits/couleuvre/couleuvreledger.gd`nversion: 15543`nden: 15000`nresume: metier couleuvreledger : Couleuvres de damier : etat des evenements horodate pour la famille couleuvre, acteur direct du volet 146.`noutils: couleuvreledger_run, couleuvreledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/couleuvreledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "couleuvreledgerkit"
 const NOM_KIT: String = "couleuvreledgerkit"
 const MODEL_FILE: String = "COULEUVRELEDGERKIT"
 const VERSION_KIT: String = "15543"
-const CHEMIN_GD: String = "ia/couleuvre/couleuvreledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/couleuvre/couleuvreledger.gd"
 const OUTIL_T1: String = "couleuvreledger_run"
 const OUTIL_T2: String = "couleuvreledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/couleuvre/couleuvreledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/couleuvre/couleuvreledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("couleuvreledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("couleuvreledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/couleuvre/couleuvreledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/couleuvre/couleuvreledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("couleuvreledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("couleuvreledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

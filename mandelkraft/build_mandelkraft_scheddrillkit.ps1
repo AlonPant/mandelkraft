@@ -569,7 +569,7 @@ if (-not $SchedDrill.Contains("class_name SchedDrill")) { $problemes++; Write-Ho
 if (-not $SchedDrill.Contains("extends RefCounted") -or -not $SchedDrillTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SCHEDDRILL] err heritage" }
 if (-not $SchedDrill.Contains("func run(") -or -not $SchedDrill.Contains("func rapport(") -or -not $SchedDrill.Contains("func self_test(")) { $problemes++; Write-Host "[SCHEDDRILL] err squelette" }
 $ntests = ([regex]::Matches($SchedDrillTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SCHEDDRILL] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SchedDrill, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCHEDDRILL] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SchedDrill, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCHEDDRILL] err meth ($nmeth != 13)" }
 if (-not $SchedDrill.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SCHEDDRILL] err plafond" }
 $indm = ([regex]::Matches($SchedDrill, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SCHEDDRILL] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SchedDrillTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SCHEDDRILL] err indentation test ($indt)" }

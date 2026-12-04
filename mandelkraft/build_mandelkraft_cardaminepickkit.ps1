@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13231"
 $MF = "CARDAMINEPICKKIT"
-$CheminGd = "ia/cardamine/cardaminepick.gd"
-New-Item -ItemType Directory -Force -Path "ia/cardamine", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/cardamine/cardaminepick.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cardamine", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13231`nver=14230`nden=14000`nlot=1324`nvolet=133`nnomkit=cardaminepickkit`ngdb=cardaminepick`ncls=CARDAMINEPICKKIT`nchemin=$CheminGd`nresume=metier cardaminepick : Cardamines de chaudron : echantillonneur selectif pondere pour la famille cardamine, acteur direct du volet 133.`n"
-Write-FileUtf8Kraft -Chemin "fiches/cardaminepick.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/cardaminepick.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "cardaminepickkit"
 const MF_KIT: String = "CARDAMINEPICKKIT"
 const VER_KIT: String = "14230"
 const GDB_KIT: String = "cardaminepick"
-const CHEMIN_GD: String = "ia/cardamine/cardaminepick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cardamine/cardaminepick.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("cardaminepick_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("cardaminepick_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/cardamine/cardaminepick.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/cardamine/cardaminepick.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13231/14000 - lot 1324 - volet 133 - cardaminepickkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/cardamine/cardaminepick.gd + fiches/cardaminepick.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/cardamine/cardaminepick.gd + docs/fiches/cardaminepick.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 133 lot 1324, chainage r3 vers le lot suivant.

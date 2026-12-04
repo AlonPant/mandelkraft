@@ -544,7 +544,7 @@ if (-not $ByteSize.Contains("class_name ByteSize")) { $problemes++; Write-Host "
 if (-not $ByteSize.Contains("extends RefCounted") -or -not $ByteSizeTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[BYTESIZE] err heritage" }
 if (-not $ByteSize.Contains("func run(") -or -not $ByteSize.Contains("func rapport(") -or -not $ByteSize.Contains("func self_test(")) { $problemes++; Write-Host "[BYTESIZE] err squelette" }
 $ntests = ([regex]::Matches($ByteSizeTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[BYTESIZE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ByteSize, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[BYTESIZE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ByteSize, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[BYTESIZE] err meth ($nmeth != 13)" }
 if (-not $ByteSize.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[BYTESIZE] err plafond" }
 $indm = ([regex]::Matches($ByteSize, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[BYTESIZE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ByteSizeTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[BYTESIZE] err indentation test ($indt)" }

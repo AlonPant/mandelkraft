@@ -576,7 +576,7 @@ if (-not $TeleDrill.Contains("class_name TeleDrill")) { $problemes++; Write-Host
 if (-not $TeleDrill.Contains("extends RefCounted") -or -not $TeleDrillTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[TELEDRILL] err heritage" }
 if (-not $TeleDrill.Contains("func run(") -or -not $TeleDrill.Contains("func rapport(") -or -not $TeleDrill.Contains("func self_test(")) { $problemes++; Write-Host "[TELEDRILL] err squelette" }
 $ntests = ([regex]::Matches($TeleDrillTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[TELEDRILL] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($TeleDrill, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TELEDRILL] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($TeleDrill, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TELEDRILL] err meth ($nmeth != 13)" }
 if (-not $TeleDrill.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[TELEDRILL] err plafond" }
 $indm = ([regex]::Matches($TeleDrill, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[TELEDRILL] err indentation module ($indm)" }
 $indt = ([regex]::Matches($TeleDrillTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[TELEDRILL] err indentation test ($indt)" }

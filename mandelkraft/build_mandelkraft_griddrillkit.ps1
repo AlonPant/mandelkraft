@@ -543,7 +543,7 @@ if (-not $GridDrill.Contains("class_name GridDrill")) { $problemes++; Write-Host
 if (-not $GridDrill.Contains("extends RefCounted") -or -not $GridDrillTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[GRIDDRILL] err heritage" }
 if (-not $GridDrill.Contains("func run(") -or -not $GridDrill.Contains("func rapport(") -or -not $GridDrill.Contains("func self_test(")) { $problemes++; Write-Host "[GRIDDRILL] err squelette" }
 $ntests = ([regex]::Matches($GridDrillTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[GRIDDRILL] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($GridDrill, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[GRIDDRILL] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($GridDrill, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[GRIDDRILL] err meth ($nmeth != 13)" }
 if (-not $GridDrill.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[GRIDDRILL] err plafond" }
 $indm = ([regex]::Matches($GridDrill, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[GRIDDRILL] err indentation module ($indm)" }
 $indt = ([regex]::Matches($GridDrillTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[GRIDDRILL] err indentation test ($indt)" }

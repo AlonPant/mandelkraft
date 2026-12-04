@@ -548,7 +548,7 @@ if (-not $NumLocale.Contains("class_name NumLocale")) { $problemes++; Write-Host
 if (-not $NumLocale.Contains("extends RefCounted") -or -not $NumLocaleTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[NUMLOCALE] err heritage" }
 if (-not $NumLocale.Contains("func run(") -or -not $NumLocale.Contains("func rapport(") -or -not $NumLocale.Contains("func self_test(")) { $problemes++; Write-Host "[NUMLOCALE] err squelette" }
 $ntests = ([regex]::Matches($NumLocaleTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[NUMLOCALE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($NumLocale, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NUMLOCALE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($NumLocale, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NUMLOCALE] err meth ($nmeth != 13)" }
 if (-not $NumLocale.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[NUMLOCALE] err plafond" }
 $indm = ([regex]::Matches($NumLocale, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[NUMLOCALE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($NumLocaleTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[NUMLOCALE] err indentation test ($indt)" }

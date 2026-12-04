@@ -1,12 +1,14 @@
 # Mandelkraft - volet 173 - kit 17236/18000 - lot 1724
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier aubadedrill : Aubades de veillee : exercice complet de bout en bout avec rapport pour la famille aubade, acteur direct du volet 173.
-# CheminGD : ia/aubade/aubadedrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/aubade/aubadedrill.gd
 # TOOLs : aubadedrill_run, aubadedrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/aubade", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17236`nvolet: 173`nlot: 1724`nnomkit: aubadedrillkit`ngdb: aubadedrill`nchemin: ia/aubade/aubadedrill.gd`nversion: 18235`nden: 18000`nresume: metier aubadedrill : Aubades de veillee : exercice complet de bout en bout avec rapport pour la famille aubade, acteur direct du volet 173.`noutils: aubadedrill_run, aubadedrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/aubadedrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/aubade", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17236`nvolet: 173`nlot: 1724`nnomkit: aubadedrillkit`ngdb: aubadedrill`nchemin: addons/mandelkrafter/ai/kits/aubade/aubadedrill.gd`nversion: 18235`nden: 18000`nresume: metier aubadedrill : Aubades de veillee : exercice complet de bout en bout avec rapport pour la famille aubade, acteur direct du volet 173.`noutils: aubadedrill_run, aubadedrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/aubadedrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "aubadedrillkit"
 const NOM_KIT: String = "aubadedrillkit"
 const MODEL_FILE: String = "AUBADEDRILLKIT"
 const VERSION_KIT: String = "18235"
-const CHEMIN_GD: String = "ia/aubade/aubadedrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/aubade/aubadedrill.gd"
 const OUTIL_T1: String = "aubadedrill_run"
 const OUTIL_T2: String = "aubadedrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/aubade/aubadedrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/aubade/aubadedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("aubadedrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("aubadedrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/aubade/aubadedrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/aubade/aubadedrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("aubadedrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("aubadedrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

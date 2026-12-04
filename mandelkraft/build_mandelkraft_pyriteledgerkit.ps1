@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13999"
 $MF = "PYRITELEDGERKIT"
-$CheminGd = "ia/pyrite/pyriteledger.gd"
-New-Item -ItemType Directory -Force -Path "ia/pyrite", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/pyrite/pyriteledger.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/pyrite", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13999`nver=14998`nden=14000`nlot=1400.8`nvolet=140`nnomkit=pyriteledgerkit`ngdb=pyriteledger`ncls=PYRITELEDGERKIT`nchemin=$CheminGd`nresume=metier pyriteledger : Pyrites de tertre : etat des evenements horodate pour la famille pyrite, acteur direct du volet 140.`n"
-Write-FileUtf8Kraft -Chemin "fiches/pyriteledger.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/pyriteledger.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "pyriteledgerkit"
 const MF_KIT: String = "PYRITELEDGERKIT"
 const VER_KIT: String = "14998"
 const GDB_KIT: String = "pyriteledger"
-const CHEMIN_GD: String = "ia/pyrite/pyriteledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/pyrite/pyriteledger.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("pyriteledger_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("pyriteledger_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/pyrite/pyriteledger.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/pyrite/pyriteledger.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13999/14000 - lot 1400.8 - volet 140 - pyriteledgerkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/pyrite/pyriteledger.gd + fiches/pyriteledger.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/pyrite/pyriteledger.gd + docs/fiches/pyriteledger.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 140 lot 1400.8, chainage r3 vers le lot suivant.

@@ -16,8 +16,10 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-$AddonDir = "$TargetDir\addons\mandelkrafter"
+$AddonDir = "$TargetDir/addons/mandelkrafter"
 if (-not (Test-Path -LiteralPath $AddonDir)) {
     New-Item -ItemType Directory -Path $AddonDir -Force | Out-Null
 }
@@ -88,7 +90,7 @@ func _ready() -> void:
 	if vue != null:
 		add_child(vue)
 '@
-$MainGdThinPath = "$TargetDir\main.gd"
+$MainGdThinPath = "$TargetDir/main.gd"
 if ((Test-Path -LiteralPath $MainGdThinPath) -and ([System.IO.File]::ReadAllText($MainGdThinPath) -ne $MainGdThin)) {
     Write-Host "obsolete, mise a jour v6.24 : $MainGdThinPath" -ForegroundColor Yellow
     [System.IO.File]::WriteAllText($MainGdThinPath, $MainGdThin, $Utf8NoBom)
@@ -112,7 +114,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main")
 '@
-$MainTscnPath = "$TargetDir\main.tscn"
+$MainTscnPath = "$TargetDir/main.tscn"
 if ((Test-Path -LiteralPath $MainTscnPath) -and ([System.IO.File]::ReadAllText($MainTscnPath) -ne $MainTscn)) {
     Write-Host "obsolete, mise a jour v6.24 : $MainTscnPath" -ForegroundColor Yellow
     [System.IO.File]::WriteAllText($MainTscnPath, $MainTscn, $Utf8NoBom)
@@ -120,7 +122,7 @@ if ((Test-Path -LiteralPath $MainTscnPath) -and ([System.IO.File]::ReadAllText($
     Write-FileUtf8 $MainTscnPath $MainTscn
 }
 $MainUid = 'uid://cmain0thin0001mkgd'
-$MainUidPath = "$TargetDir\main.uid"
+$MainUidPath = "$TargetDir/main.uid"
 if ((Test-Path -LiteralPath $MainUidPath) -and ([System.IO.File]::ReadAllText($MainUidPath) -ne $MainUid)) {
     [System.IO.File]::WriteAllText($MainUidPath, $MainUid, $Utf8NoBom)
 } else {
@@ -191,7 +193,7 @@ $AiContext = @'
 - AIAgentManager (moteur agentique multi-tours)
 - MissionControl (orchestration multi-agents)
 '@
-Write-FileUtf8 "$TargetDir\ai_context.md" $AiContext
+Write-FileUtf8 "$TargetDir/ai_context.md" $AiContext
 
 # ---------------------------------------------------------------------------
 # 4. README.md : guide de demarrage v6
@@ -256,7 +258,7 @@ Chaque module ajoute ses fichiers *_test.gd dans res://tests/ ; chaque methode t
 ## Exports
 Les presets reels (windows, linux, web, macos) compilent via godot --headless ; le preset project empaquette le projet source en zip. Aucune plateforme fictive dans export_presets.cfg.
 '@
-Write-FileUtf8 "$TargetDir\README.md" $Readme
+Write-FileUtf8 "$TargetDir/README.md" $Readme
 
 # ---------------------------------------------------------------------------
 # 2. verification du monolithe

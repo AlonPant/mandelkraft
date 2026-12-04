@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K14100"
 $MF = "SCULPTEURDRILLKIT"
-$CheminGd = "ia/sculpteur/sculpteurdrill.gd"
-New-Item -ItemType Directory -Force -Path "ia/sculpteur", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/sculpteur/sculpteurdrill.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/sculpteur", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=14100`nver=15099`nden=15000`nlot=1410.9`nvolet=141`nnomkit=sculpteurdrillkit`ngdb=sculpteurdrill`ncls=SCULPTEURDRILLKIT`nchemin=$CheminGd`nresume=metier sculpteurdrill : Sculpteurs de vitrail : exercice complet de bout en bout avec rapport pour la famille sculpteur, acteur direct du volet 141.`n"
-Write-FileUtf8Kraft -Chemin "fiches/sculpteurdrill.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/sculpteurdrill.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "sculpteurdrillkit"
 const MF_KIT: String = "SCULPTEURDRILLKIT"
 const VER_KIT: String = "15099"
 const GDB_KIT: String = "sculpteurdrill"
-const CHEMIN_GD: String = "ia/sculpteur/sculpteurdrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/sculpteur/sculpteurdrill.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("sculpteurdrill_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("sculpteurdrill_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/sculpteur/sculpteurdrill.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/sculpteur/sculpteurdrill.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 14100/15000 - lot 1410.9 - volet 141 - sculpteurdrillkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/sculpteur/sculpteurdrill.gd + fiches/sculpteurdrill.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/sculpteur/sculpteurdrill.gd + docs/fiches/sculpteurdrill.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 141 lot 1410.9, chainage r3 vers le lot suivant.

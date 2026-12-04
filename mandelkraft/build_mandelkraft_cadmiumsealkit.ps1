@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13201"
 $MF = "CADMIUMSEALKIT"
-$CheminGd = "ia/cadmium/cadmiumseal.gd"
-New-Item -ItemType Directory -Force -Path "ia/cadmium", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/cadmium/cadmiumseal.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cadmium", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13201`nver=14200`nden=14000`nlot=1321`nvolet=133`nnomkit=cadmiumsealkit`ngdb=cadmiumseal`ncls=CADMIUMSEALKIT`nchemin=$CheminGd`nresume=metier cadmiumseal : Cadmiums de canon : registre canonique signe pour la famille cadmium, acteur direct du volet 133.`n"
-Write-FileUtf8Kraft -Chemin "fiches/cadmiumseal.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/cadmiumseal.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "cadmiumsealkit"
 const MF_KIT: String = "CADMIUMSEALKIT"
 const VER_KIT: String = "14200"
 const GDB_KIT: String = "cadmiumseal"
-const CHEMIN_GD: String = "ia/cadmium/cadmiumseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cadmium/cadmiumseal.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("cadmiumseal_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("cadmiumseal_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/cadmium/cadmiumseal.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/cadmium/cadmiumseal.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13201/14000 - lot 1321 - volet 133 - cadmiumsealkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/cadmium/cadmiumseal.gd + fiches/cadmiumseal.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/cadmium/cadmiumseal.gd + docs/fiches/cadmiumseal.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 133 lot 1321, chainage r3 vers le lot suivant.

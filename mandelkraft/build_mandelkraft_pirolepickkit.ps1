@@ -1,12 +1,14 @@
 # Mandelkraft - volet 151 - kit 15095/16000 - lot 1510
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier pirolepick : gouvernance bilan des 15100 : echantillonneur selectif pondere pour la famille pirole, acteur direct du volet 151.
-# CheminGD : ia/pirole/pirolepick.gd
+# CheminGD : addons/mandelkrafter/ai/kits/pirole/pirolepick.gd
 # TOOLs : pirolepick_run, pirolepick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/pirole", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15095`nvolet: 151`nlot: 1510`nnomkit: pirolepickkit`ngdb: pirolepick`nchemin: ia/pirole/pirolepick.gd`nversion: 16094`nden: 16000`nresume: metier pirolepick : gouvernance bilan des 15100 : echantillonneur selectif pondere pour la famille pirole, acteur direct du volet 151.`noutils: pirolepick_run, pirolepick_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/pirolepick.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/pirole", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15095`nvolet: 151`nlot: 1510`nnomkit: pirolepickkit`ngdb: pirolepick`nchemin: addons/mandelkrafter/ai/kits/pirole/pirolepick.gd`nversion: 16094`nden: 16000`nresume: metier pirolepick : gouvernance bilan des 15100 : echantillonneur selectif pondere pour la famille pirole, acteur direct du volet 151.`noutils: pirolepick_run, pirolepick_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/pirolepick.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "pirolepickkit"
 const NOM_KIT: String = "pirolepickkit"
 const MODEL_FILE: String = "PIROLEPICKKIT"
 const VERSION_KIT: String = "16094"
-const CHEMIN_GD: String = "ia/pirole/pirolepick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/pirole/pirolepick.gd"
 const OUTIL_T1: String = "pirolepick_run"
 const OUTIL_T2: String = "pirolepick_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/pirole/pirolepick.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/pirole/pirolepick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("pirolepick_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("pirolepick_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/pirole/pirolepick.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/pirole/pirolepick.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("pirolepick_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("pirolepick_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

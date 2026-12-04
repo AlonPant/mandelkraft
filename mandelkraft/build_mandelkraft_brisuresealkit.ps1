@@ -1,12 +1,14 @@
 # Mandelkraft - volet 167 - kit 16683/17000 - lot 1669
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier brisureseal : Brisures de cromesquis : registre canonique signe pour la famille brisure, acteur direct du volet 167.
-# CheminGD : ia/brisure/brisureseal.gd
+# CheminGD : addons/mandelkrafter/ai/kits/brisure/brisureseal.gd
 # TOOLs : brisureseal_run, brisureseal_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/brisure", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16683`nvolet: 167`nlot: 1669`nnomkit: brisuresealkit`ngdb: brisureseal`nchemin: ia/brisure/brisureseal.gd`nversion: 17682`nden: 17000`nresume: metier brisureseal : Brisures de cromesquis : registre canonique signe pour la famille brisure, acteur direct du volet 167.`noutils: brisureseal_run, brisureseal_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/brisureseal.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/brisure", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16683`nvolet: 167`nlot: 1669`nnomkit: brisuresealkit`ngdb: brisureseal`nchemin: addons/mandelkrafter/ai/kits/brisure/brisureseal.gd`nversion: 17682`nden: 17000`nresume: metier brisureseal : Brisures de cromesquis : registre canonique signe pour la famille brisure, acteur direct du volet 167.`noutils: brisureseal_run, brisureseal_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/brisureseal.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "brisuresealkit"
 const NOM_KIT: String = "brisuresealkit"
 const MODEL_FILE: String = "BRISURESEALKIT"
 const VERSION_KIT: String = "17682"
-const CHEMIN_GD: String = "ia/brisure/brisureseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/brisure/brisureseal.gd"
 const OUTIL_T1: String = "brisureseal_run"
 const OUTIL_T2: String = "brisureseal_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/brisure/brisureseal.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/brisure/brisureseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("brisureseal_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("brisureseal_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/brisure/brisureseal.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/brisure/brisureseal.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("brisureseal_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("brisureseal_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

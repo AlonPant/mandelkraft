@@ -1260,7 +1260,7 @@ if (-not $JumpAuditKit.Contains("func run(") -or -not $JumpAuditKit.Contains("fu
 if (-not $JumpAuditKit.Contains("class MetierJumpAuditKit:")) { $problemes++; Write-Host "[JUMPAUDITKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($JumpAuditKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[JUMPAUDITKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($JumpAuditKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[JUMPAUDITKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($JumpAuditKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[JUMPAUDITKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($JumpAuditKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[JUMPAUDITKIT] err meth ($nmeth != 13)" }
 if (-not $JumpAuditKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[JUMPAUDITKIT] err plafond" }
 $indm = ([regex]::Matches($JumpAuditKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[JUMPAUDITKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($JumpAuditKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[JUMPAUDITKIT] err indentation test ($indt)" }

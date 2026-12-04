@@ -569,7 +569,7 @@ if (-not $SlotFair.Contains("func run(") -or -not $SlotFair.Contains("func rappo
 if (-not $SlotFair.Contains("class MetierSlotFair:")) { $problemes++; Write-Host "[SLOTFAIRKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($SlotFair.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[SLOTFAIRKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($SlotFairTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SLOTFAIRKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SlotFair, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SLOTFAIRKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SlotFair, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SLOTFAIRKIT] err meth ($nmeth != 13)" }
 if (-not $SlotFair.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SLOTFAIRKIT] err plafond" }
 $indm = ([regex]::Matches($SlotFair, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SLOTFAIRKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SlotFairTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SLOTFAIRKIT] err indentation test ($indt)" }

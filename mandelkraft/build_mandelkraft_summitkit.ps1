@@ -1207,7 +1207,7 @@ if (-not $SummitKit.Contains("func run(") -or -not $SummitKit.Contains("func rap
 if (-not $SummitKit.Contains("class MetierSummitKit:")) { $problemes++; Write-Host "[SUMMITKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($SummitKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[SUMMITKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($SummitKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SUMMITKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SummitKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SUMMITKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SummitKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SUMMITKIT] err meth ($nmeth != 13)" }
 if (-not $SummitKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SUMMITKIT] err plafond" }
 $indm = ([regex]::Matches($SummitKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SUMMITKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SummitKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SUMMITKIT] err indentation test ($indt)" }

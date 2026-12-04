@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K14058"
 $MF = "SAFRANLOGKIT"
-$CheminGd = "ia/safran/safranlog.gd"
-New-Item -ItemType Directory -Force -Path "ia/safran", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/safran/safranlog.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/safran", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=14058`nver=15057`nden=15000`nlot=1406.7`nvolet=141`nnomkit=safranlogkit`ngdb=safranlog`ncls=SAFRANLOGKIT`nchemin=$CheminGd`nresume=metier safranlog : Safrans de trempe : journal avec rotation et lecture rejouable pour la famille safran, acteur direct du volet 141.`n"
-Write-FileUtf8Kraft -Chemin "fiches/safranlog.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/safranlog.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "safranlogkit"
 const MF_KIT: String = "SAFRANLOGKIT"
 const VER_KIT: String = "15057"
 const GDB_KIT: String = "safranlog"
-const CHEMIN_GD: String = "ia/safran/safranlog.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/safran/safranlog.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("safranlog_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("safranlog_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/safran/safranlog.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/safran/safranlog.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 14058/15000 - lot 1406.7 - volet 141 - safranlogkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/safran/safranlog.gd + fiches/safranlog.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/safran/safranlog.gd + docs/fiches/safranlog.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 141 lot 1406.7, chainage r3 vers le lot suivant.

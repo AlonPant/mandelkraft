@@ -584,7 +584,7 @@ if (-not $HopMeter.Contains("class_name HopMeter")) { $problemes++; Write-Host "
 if (-not $HopMeter.Contains("extends RefCounted") -or -not $HopMeterTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[HOPMETER] err heritage" }
 if (-not $HopMeter.Contains("func run(") -or -not $HopMeter.Contains("func rapport(") -or -not $HopMeter.Contains("func self_test(")) { $problemes++; Write-Host "[HOPMETER] err squelette" }
 $ntests = ([regex]::Matches($HopMeterTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[HOPMETER] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($HopMeter, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[HOPMETER] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($HopMeter, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[HOPMETER] err meth ($nmeth != 13)" }
 if (-not $HopMeter.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[HOPMETER] err plafond" }
 $indm = ([regex]::Matches($HopMeter, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[HOPMETER] err indentation module ($indm)" }
 $indt = ([regex]::Matches($HopMeterTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[HOPMETER] err indentation test ($indt)" }

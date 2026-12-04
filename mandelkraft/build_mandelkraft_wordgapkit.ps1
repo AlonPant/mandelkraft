@@ -563,7 +563,7 @@ if (-not $WordGap.Contains("class_name WordGap")) { $problemes++; Write-Host "[W
 if (-not $WordGap.Contains("extends RefCounted") -or -not $WordGapTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[WORDGAP] err heritage" }
 if (-not $WordGap.Contains("func run(") -or -not $WordGap.Contains("func rapport(") -or -not $WordGap.Contains("func self_test(")) { $problemes++; Write-Host "[WORDGAP] err squelette" }
 $ntests = ([regex]::Matches($WordGapTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[WORDGAP] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($WordGap, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[WORDGAP] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($WordGap, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[WORDGAP] err meth ($nmeth != 13)" }
 if (-not $WordGap.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[WORDGAP] err plafond" }
 $indm = ([regex]::Matches($WordGap, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[WORDGAP] err indentation module ($indm)" }
 $indt = ([regex]::Matches($WordGapTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[WORDGAP] err indentation test ($indt)" }

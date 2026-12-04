@@ -569,7 +569,7 @@ if (-not $FileFacet.Contains("func run(") -or -not $FileFacet.Contains("func rap
 if (-not $FileFacet.Contains("class MetierFileFacet:")) { $problemes++; Write-Host "[FILEFACETKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($FileFacet.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[FILEFACETKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($FileFacetTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[FILEFACETKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($FileFacet, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[FILEFACETKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($FileFacet, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[FILEFACETKIT] err meth ($nmeth != 13)" }
 if (-not $FileFacet.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[FILEFACETKIT] err plafond" }
 $indm = ([regex]::Matches($FileFacet, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[FILEFACETKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($FileFacetTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[FILEFACETKIT] err indentation test ($indt)" }

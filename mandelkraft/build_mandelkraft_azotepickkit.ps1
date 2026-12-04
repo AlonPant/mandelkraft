@@ -1,12 +1,14 @@
 # Mandelkraft - volet 164 - kit 16359/17000 - lot 1636
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier azotepick : Azote de fiole : echantillonneur selectif pondere pour la famille azote, acteur direct du volet 164.
-# CheminGD : ia/azote/azotepick.gd
+# CheminGD : addons/mandelkrafter/ai/kits/azote/azotepick.gd
 # TOOLs : azotepick_run, azotepick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/azote", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16359`nvolet: 164`nlot: 1636`nnomkit: azotepickkit`ngdb: azotepick`nchemin: ia/azote/azotepick.gd`nversion: 17358`nden: 17000`nresume: metier azotepick : Azote de fiole : echantillonneur selectif pondere pour la famille azote, acteur direct du volet 164.`noutils: azotepick_run, azotepick_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/azotepick.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/azote", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16359`nvolet: 164`nlot: 1636`nnomkit: azotepickkit`ngdb: azotepick`nchemin: addons/mandelkrafter/ai/kits/azote/azotepick.gd`nversion: 17358`nden: 17000`nresume: metier azotepick : Azote de fiole : echantillonneur selectif pondere pour la famille azote, acteur direct du volet 164.`noutils: azotepick_run, azotepick_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/azotepick.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "azotepickkit"
 const NOM_KIT: String = "azotepickkit"
 const MODEL_FILE: String = "AZOTEPICKKIT"
 const VERSION_KIT: String = "17358"
-const CHEMIN_GD: String = "ia/azote/azotepick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/azote/azotepick.gd"
 const OUTIL_T1: String = "azotepick_run"
 const OUTIL_T2: String = "azotepick_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/azote/azotepick.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/azote/azotepick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("azotepick_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("azotepick_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/azote/azotepick.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/azote/azotepick.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("azotepick_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("azotepick_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

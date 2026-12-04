@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13764"
 $MF = "NACELLEPLANKKIT"
-$CheminGd = "ia/nacelle/nacelleplank.gd"
-New-Item -ItemType Directory -Force -Path "ia/nacelle", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/nacelle/nacelleplank.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/nacelle", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13764`nver=14763`nden=14000`nlot=1377.3`nvolet=138`nnomkit=nacelleplankkit`ngdb=nacelleplank`ncls=NACELLEPLANKKIT`nchemin=$CheminGd`nresume=metier nacelleplank : Nacelles de pivert : cadre de resultats planifies et revus pour la famille nacelle, acteur direct du volet 138.`n"
-Write-FileUtf8Kraft -Chemin "fiches/nacelleplank.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/nacelleplank.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "nacelleplankkit"
 const MF_KIT: String = "NACELLEPLANKKIT"
 const VER_KIT: String = "14763"
 const GDB_KIT: String = "nacelleplank"
-const CHEMIN_GD: String = "ia/nacelle/nacelleplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/nacelle/nacelleplank.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("nacelleplank_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("nacelleplank_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/nacelle/nacelleplank.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/nacelle/nacelleplank.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13764/14000 - lot 1377.3 - volet 138 - nacelleplankkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/nacelle/nacelleplank.gd + fiches/nacelleplank.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/nacelle/nacelleplank.gd + docs/fiches/nacelleplank.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 138 lot 1377.3, chainage r3 vers le lot suivant.

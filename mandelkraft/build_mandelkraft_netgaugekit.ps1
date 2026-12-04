@@ -551,7 +551,7 @@ if (-not $NetGauge.Contains("class_name NetGauge")) { $problemes++; Write-Host "
 if (-not $NetGauge.Contains("extends RefCounted") -or -not $NetGaugeTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[NETGAUGE] err heritage" }
 if (-not $NetGauge.Contains("func run(") -or -not $NetGauge.Contains("func rapport(") -or -not $NetGauge.Contains("func self_test(")) { $problemes++; Write-Host "[NETGAUGE] err squelette" }
 $ntests = ([regex]::Matches($NetGaugeTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[NETGAUGE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($NetGauge, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NETGAUGE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($NetGauge, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NETGAUGE] err meth ($nmeth != 13)" }
 if (-not $NetGauge.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[NETGAUGE] err plafond" }
 $indm = ([regex]::Matches($NetGauge, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[NETGAUGE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($NetGaugeTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[NETGAUGE] err indentation test ($indt)" }

@@ -1260,7 +1260,7 @@ if (-not $ClickStreakKit.Contains("func run(") -or -not $ClickStreakKit.Contains
 if (-not $ClickStreakKit.Contains("class MetierClickStreakKit:")) { $problemes++; Write-Host "[CLICKSTREAKKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ClickStreakKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[CLICKSTREAKKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ClickStreakKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CLICKSTREAKKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ClickStreakKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CLICKSTREAKKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ClickStreakKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CLICKSTREAKKIT] err meth ($nmeth != 13)" }
 if (-not $ClickStreakKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CLICKSTREAKKIT] err plafond" }
 $indm = ([regex]::Matches($ClickStreakKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CLICKSTREAKKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ClickStreakKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CLICKSTREAKKIT] err indentation test ($indt)" }

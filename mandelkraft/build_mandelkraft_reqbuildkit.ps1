@@ -17,6 +17,9 @@
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
+$TargetDir = "mandelkraft"
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $OllamaReq = @'
@@ -281,8 +284,15 @@ func test_rapport() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\net\ollama_req.gd" $OllamaReq
-Write-FileUtf8 "$TargetDir\tests\ollama_req_test.gd" $OllamaReqTest
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/ollama_req.gd" $OllamaReq
+Write-FileUtf8 "$TargetDir/tests/ollama_req_test.gd" $OllamaReqTest
 
 Write-Host "[REQBUILDKIT] Module pret v6.50 (ollama_req.gd + 9 tests ; TOOL req_build, commande /reqbuild, menu 136)." -ForegroundColor Green
 

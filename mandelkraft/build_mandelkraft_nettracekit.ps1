@@ -552,7 +552,7 @@ if (-not $NetTrace.Contains("class_name NetTrace")) { $problemes++; Write-Host "
 if (-not $NetTrace.Contains("extends RefCounted") -or -not $NetTraceTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[NETTRACE] err heritage" }
 if (-not $NetTrace.Contains("func run(") -or -not $NetTrace.Contains("func rapport(") -or -not $NetTrace.Contains("func self_test(")) { $problemes++; Write-Host "[NETTRACE] err squelette" }
 $ntests = ([regex]::Matches($NetTraceTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[NETTRACE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($NetTrace, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NETTRACE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($NetTrace, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NETTRACE] err meth ($nmeth != 13)" }
 if (-not $NetTrace.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[NETTRACE] err plafond" }
 $indm = ([regex]::Matches($NetTrace, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[NETTRACE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($NetTraceTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[NETTRACE] err indentation test ($indt)" }

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 165 - kit 16448/17000 - lot 1645
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bignoniegate : Bignonies de pergola : porte d acces avec erreurs explicites et reprise a la barre pour la famille bignonie, acteur direct du volet 165.
-# CheminGD : ia/bignonie/bignoniegate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bignonie/bignoniegate.gd
 # TOOLs : bignoniegate_run, bignoniegate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bignonie", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16448`nvolet: 165`nlot: 1645`nnomkit: bignoniegatekit`ngdb: bignoniegate`nchemin: ia/bignonie/bignoniegate.gd`nversion: 17447`nden: 17000`nresume: metier bignoniegate : Bignonies de pergola : porte d acces avec erreurs explicites et reprise a la barre pour la famille bignonie, acteur direct du volet 165.`noutils: bignoniegate_run, bignoniegate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bignoniegate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bignonie", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16448`nvolet: 165`nlot: 1645`nnomkit: bignoniegatekit`ngdb: bignoniegate`nchemin: addons/mandelkrafter/ai/kits/bignonie/bignoniegate.gd`nversion: 17447`nden: 17000`nresume: metier bignoniegate : Bignonies de pergola : porte d acces avec erreurs explicites et reprise a la barre pour la famille bignonie, acteur direct du volet 165.`noutils: bignoniegate_run, bignoniegate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bignoniegate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bignoniegatekit"
 const NOM_KIT: String = "bignoniegatekit"
 const MODEL_FILE: String = "BIGNONIEGATEKIT"
 const VERSION_KIT: String = "17447"
-const CHEMIN_GD: String = "ia/bignonie/bignoniegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bignonie/bignoniegate.gd"
 const OUTIL_T1: String = "bignoniegate_run"
 const OUTIL_T2: String = "bignoniegate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bignonie/bignoniegate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bignonie/bignoniegate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bignoniegate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bignoniegate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bignonie/bignoniegate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bignonie/bignoniegate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bignoniegate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bignoniegate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13947"
 $MF = "PLACAGESEALKIT"
-$CheminGd = "ia/placage/placageseal.gd"
-New-Item -ItemType Directory -Force -Path "ia/placage", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/placage/placageseal.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/placage", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13947`nver=14946`nden=14000`nlot=1395.6`nvolet=140`nnomkit=placagesealkit`ngdb=placageseal`ncls=PLACAGESEALKIT`nchemin=$CheminGd`nresume=metier placageseal : Placages de stuc : registre canonique signe pour la famille placage, acteur direct du volet 140.`n"
-Write-FileUtf8Kraft -Chemin "fiches/placageseal.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/placageseal.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "placagesealkit"
 const MF_KIT: String = "PLACAGESEALKIT"
 const VER_KIT: String = "14946"
 const GDB_KIT: String = "placageseal"
-const CHEMIN_GD: String = "ia/placage/placageseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/placage/placageseal.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("placageseal_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("placageseal_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/placage/placageseal.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/placage/placageseal.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13947/14000 - lot 1395.6 - volet 140 - placagesealkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/placage/placageseal.gd + fiches/placageseal.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/placage/placageseal.gd + docs/fiches/placageseal.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 140 lot 1395.6, chainage r3 vers le lot suivant.

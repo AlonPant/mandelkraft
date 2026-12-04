@@ -8,7 +8,7 @@
 #  build_mandelkraft_logkit.ps1 doit etre SUPPRIME du dossier de build.
 #  execute par build_mandelkraft_base.ps1. n ecrase jamais un fichier existant.
 #  contenu :
-#   - addons/mandelkrafter/ai/core/telemetry.gd : Telemetry (class_name, RefCounted) :
+#   - addons/mandelkrafter/ai/core/telemetry.gd : TelemTelemetry (class_name, RefCounted) :
 #     * telemetrie de l IDE : tampons circulaires PRE-ALLOUES par metrique
 #       (fenetre 256 echantillons, ecriture O(1), AUCUNE allocation par
 #       enregistrement), compteurs entiers, moyennes par fenetre glissante ;
@@ -34,6 +34,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[TELEMKIT] installation du module telemetrie + metriques v6.33..." -ForegroundColor Cyan
@@ -52,10 +54,10 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
 }
 
 # ---------------------------------------------------------------------------
-# 1. telemetry.gd : tampons circulaires de metriques (class_name Telemetry)
+# 1. telemetry.gd : tampons circulaires de metriques (class_name TelemTelemetry)
 # ---------------------------------------------------------------------------
-$Telemetry = @'
-class_name Telemetry
+$TelemTelemetry = @'
+class_name TelemTelemetry
 extends RefCounted
 
 ## telemetrie de l IDE : tampons circulaires pre-alloues par metrique
@@ -72,13 +74,13 @@ const MAX_COMPTEURS: int = 16
 const FENETRE: int = 256
 const TMP_SUFFIX: String = ".tmp"
 
-static var _shared_inst: Telemetry = null
+static var _shared_inst: TelemTelemetry = null
 
-static func shared() -> Telemetry:
+static func shared() -> TelemTelemetry:
 	## instance unique partagee (motif heavy_runner) : metriques standard
 	## fps et ram_mo declarees a la creation.
 	if _shared_inst == null:
-		_shared_inst = Telemetry.new()
+		_shared_inst = TelemTelemetry.new()
 		_shared_inst.declare("fps")
 		_shared_inst.declare("ram_mo")
 	return _shared_inst
@@ -229,7 +231,7 @@ func metrics() -> PackedStringArray:
 		out.append(String(cle))
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\telemetry.gd" $Telemetry
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/telemetry.gd" $TelemTelemetry
 
 # ---------------------------------------------------------------------------
 # 2. tests/telemetry_test.gd : 7 tests headless (instance isolee, dossier
@@ -237,7 +239,7 @@ Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\telemetry.gd" $Telemetry
 # ---------------------------------------------------------------------------
 $TelemetryTest = @'
 extends RefCounted
-## tests de Telemetry : declaration, bouclage du tampon circulaire,
+## tests de TelemTelemetry : declaration, bouclage du tampon circulaire,
 ## compteurs, metrique inconnue, plafond, instantane, vidage atomique.
 
 const TMP: String = "user://tmp_telemetry_test/"
@@ -350,7 +352,7 @@ func test_dump() -> String:
 		return "fps attendu dans le vidage"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\telemetry_test.gd" $TelemetryTest
+Write-FileUtf8 "$TargetDir/tests/telemetry_test.gd" $TelemetryTest
 
 # ---------------------------------------------------------------------------
 # 3. metrics_store.gd : compteurs d activite par evenement (class_name MetricsStore)
@@ -472,7 +474,7 @@ func report() -> String:
 		return "metriques : aucun evenement."
 	return "metriques : " + " ; ".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\metrics_store.gd" $MetricsStore
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/metrics_store.gd" $MetricsStore
 
 # ---------------------------------------------------------------------------
 # 4. metrics_store_test.gd : 8 tests headless
@@ -594,7 +596,7 @@ func test_reset_et_report() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\metrics_store_test.gd" $MetricsStoreTest
+Write-FileUtf8 "$TargetDir/tests/metrics_store_test.gd" $MetricsStoreTest
 # ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # 5. log_kit.gd : journal structure (class_name LogKit) ; fusion v6.36 : anciennement monolithe logkit
@@ -684,7 +686,7 @@ func _append_disk(entry: Dictionary) -> void:
 	f.store_string(JSON.stringify(entry) + "\n")
 	f.close()
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\log_kit.gd" $LogKit
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/log_kit.gd" $LogKit
 
 # ---------------------------------------------------------------------------
 # 6. test_log_kit.gd : 6 tests headless
@@ -793,7 +795,7 @@ func test_persistance() -> String:
 		return "clear devrait supprimer le fichier de journal"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\test_log_kit.gd" $TestLog
+Write-FileUtf8 "$TargetDir/tests/test_log_kit.gd" $TestLog
 
 # 1. LiveLog (addons/mandelkrafter/ai/tools/live_log.gd)
 #    class_name extends RefCounted (pas un autoload). typage strict, ascii,
@@ -880,7 +882,7 @@ func errors_of(text: String) -> String:
 			kept.append(l)
 	return "\n".join(kept)
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\live_log.gd" $LiveLog
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/live_log.gd" $LiveLog
 
 # ---------------------------------------------------------------------------
 # 2. BatchExec (addons/mandelkrafter/ai/tools/batch_exec.gd)
@@ -951,7 +953,7 @@ func run(ops: Array, handlers: Dictionary) -> Dictionary:
 			out["error"] += " | retour arriere : PARTIEL"
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\batch_exec.gd" $BatchExec
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/batch_exec.gd" $BatchExec
 
 # ---------------------------------------------------------------------------
 # 3. PathGuard (addons/mandelkrafter/ai/tools/path_guard.gd)
@@ -1012,7 +1014,7 @@ func check_write(path: String, roots: PackedStringArray, protected_parts: Array 
 	out["ok"] = true
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\path_guard.gd" $PathGuard
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/path_guard.gd" $PathGuard
 
 # ---------------------------------------------------------------------------
 # 4. tests/live_log_test.gd : 4 tests headless (dossier temporaire nettoye).
@@ -1087,7 +1089,7 @@ func test_sources_vides() -> String:
 		return "une info devrait signaler l absence de journal"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\live_log_test.gd" $LiveLogTest
+Write-FileUtf8 "$TargetDir/tests/live_log_test.gd" $LiveLogTest
 
 # ---------------------------------------------------------------------------
 # 5. tests/batch_exec_test.gd : 4 tests headless (handlers factices).
@@ -1165,7 +1167,7 @@ func test_retour_arriere() -> String:
 		return "l operation 2 ne devrait pas avoir ete executee"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\batch_exec_test.gd" $BatchExecTest
+Write-FileUtf8 "$TargetDir/tests/batch_exec_test.gd" $BatchExecTest
 
 # ---------------------------------------------------------------------------
 # 6. tests/path_guard_test.gd : 4 tests headless (aucun disque).
@@ -1214,7 +1216,7 @@ func test_protection_project() -> String:
 		return "un script ordinaire devrait passer : " + String(r3.get("error", ""))
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\path_guard_test.gd" $PathGuardTest
+Write-FileUtf8 "$TargetDir/tests/path_guard_test.gd" $PathGuardTest
 
 Write-Host "[LIVEOPS] Module pret (live_log + batch_exec + path_guard + 12 tests ; TOOLs logs_read et batch_execute a brancher par le monolithe servers)." -ForegroundColor Green
 
@@ -1365,7 +1367,7 @@ func report() -> String:
 			tags[String(t)] = int(tags.get(String(t), 0)) + 1
 	return str(_items.size()) + " entree(s) (plafond " + str(PLAFOND) + "), " + str(tags.size()) + " tag(s) distinct(s), fichier : " + chemin_fichier
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\journal_store.gd" $JournalStore
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/journal_store.gd" $JournalStore
 
 # ---------------------------------------------------------------------------
 # 2. tests/journal_store_test.gd : 8 tests headless (dossier isole nettoye).
@@ -1539,12 +1541,12 @@ func test_export_et_rapport() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\journal_store_test.gd" $JournalStoreTest
+Write-FileUtf8 "$TargetDir/tests/journal_store_test.gd" $JournalStoreTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe
 # ---------------------------------------------------------------------------
-$AllScripts = @($Telemetry, $TelemetryTest, $MetricsStore, $MetricsStoreTest, $LogKit, $TestLog, $BatchExec, $BatchExecTest, $LiveLog, $LiveLogTest, $PathGuard, $PathGuardTest, $JournalStore, $JournalStoreTest)
+$AllScripts = @($TelemTelemetry, $TelemetryTest, $MetricsStore, $MetricsStoreTest, $LogKit, $TestLog, $BatchExec, $BatchExecTest, $LiveLog, $LiveLogTest, $PathGuard, $PathGuardTest, $JournalStore, $JournalStoreTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count

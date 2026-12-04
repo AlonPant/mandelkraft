@@ -552,7 +552,7 @@ if (-not $JitterCap.Contains("class_name JitterCap")) { $problemes++; Write-Host
 if (-not $JitterCap.Contains("extends RefCounted") -or -not $JitterCapTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[JITTERCAP] err heritage" }
 if (-not $JitterCap.Contains("func run(") -or -not $JitterCap.Contains("func rapport(") -or -not $JitterCap.Contains("func self_test(")) { $problemes++; Write-Host "[JITTERCAP] err squelette" }
 $ntests = ([regex]::Matches($JitterCapTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[JITTERCAP] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($JitterCap, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[JITTERCAP] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($JitterCap, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[JITTERCAP] err meth ($nmeth != 13)" }
 if (-not $JitterCap.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[JITTERCAP] err plafond" }
 $indm = ([regex]::Matches($JitterCap, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[JITTERCAP] err indentation module ($indm)" }
 $indt = ([regex]::Matches($JitterCapTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[JITTERCAP] err indentation test ($indt)" }

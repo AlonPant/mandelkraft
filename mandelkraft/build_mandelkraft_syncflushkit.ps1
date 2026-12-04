@@ -1260,7 +1260,7 @@ if (-not $SyncFlushKit.Contains("func run(") -or -not $SyncFlushKit.Contains("fu
 if (-not $SyncFlushKit.Contains("class MetierSyncFlushKit:")) { $problemes++; Write-Host "[SYNCFLUSHKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($SyncFlushKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[SYNCFLUSHKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($SyncFlushKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SYNCFLUSHKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SyncFlushKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SYNCFLUSHKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SyncFlushKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SYNCFLUSHKIT] err meth ($nmeth != 13)" }
 if (-not $SyncFlushKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SYNCFLUSHKIT] err plafond" }
 $indm = ([regex]::Matches($SyncFlushKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SYNCFLUSHKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SyncFlushKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SYNCFLUSHKIT] err indentation test ($indt)" }

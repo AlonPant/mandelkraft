@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13241"
 $MF = "CARNATIONFOLDKIT"
-$CheminGd = "ia/carnation/carnationfold.gd"
-New-Item -ItemType Directory -Force -Path "ia/carnation", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/carnation/carnationfold.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/carnation", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13241`nver=14240`nden=14000`nlot=1325`nvolet=133`nnomkit=carnationfoldkit`ngdb=carnationfold`ncls=CARNATIONFOLDKIT`nchemin=$CheminGd`nresume=metier carnationfold : Carnations de cheminee : pliage de cas identiques avec consommation pour la famille carnation, acteur direct du volet 133.`n"
-Write-FileUtf8Kraft -Chemin "fiches/carnationfold.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/carnationfold.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "carnationfoldkit"
 const MF_KIT: String = "CARNATIONFOLDKIT"
 const VER_KIT: String = "14240"
 const GDB_KIT: String = "carnationfold"
-const CHEMIN_GD: String = "ia/carnation/carnationfold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/carnation/carnationfold.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("carnationfold_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("carnationfold_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/carnation/carnationfold.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/carnation/carnationfold.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13241/14000 - lot 1325 - volet 133 - carnationfoldkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/carnation/carnationfold.gd + fiches/carnationfold.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/carnation/carnationfold.gd + docs/fiches/carnationfold.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 133 lot 1325, chainage r3 vers le lot suivant.

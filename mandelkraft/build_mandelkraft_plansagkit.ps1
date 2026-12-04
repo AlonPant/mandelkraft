@@ -569,7 +569,7 @@ if (-not $PlanSag.Contains("func run(") -or -not $PlanSag.Contains("func rapport
 if (-not $PlanSag.Contains("class MetierPlanSag:")) { $problemes++; Write-Host "[PLANSAGKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($PlanSag.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[PLANSAGKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($PlanSagTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PLANSAGKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PlanSag, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PLANSAGKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PlanSag, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PLANSAGKIT] err meth ($nmeth != 13)" }
 if (-not $PlanSag.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PLANSAGKIT] err plafond" }
 $indm = ([regex]::Matches($PlanSag, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PLANSAGKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PlanSagTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PLANSAGKIT] err indentation test ($indt)" }

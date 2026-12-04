@@ -1227,7 +1227,7 @@ if (-not $RiskOpenKit.Contains("func run(") -or -not $RiskOpenKit.Contains("func
 if (-not $RiskOpenKit.Contains("class MetierRiskOpenKit:")) { $problemes++; Write-Host "[RISKOPENKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($RiskOpenKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[RISKOPENKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($RiskOpenKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[RISKOPENKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($RiskOpenKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RISKOPENKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($RiskOpenKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RISKOPENKIT] err meth ($nmeth != 13)" }
 if (-not $RiskOpenKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[RISKOPENKIT] err plafond" }
 $indm = ([regex]::Matches($RiskOpenKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[RISKOPENKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($RiskOpenKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[RISKOPENKIT] err indentation test ($indt)" }

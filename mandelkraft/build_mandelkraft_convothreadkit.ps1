@@ -1209,7 +1209,7 @@ if (-not $ConvoThreadKit.Contains("func run(") -or -not $ConvoThreadKit.Contains
 if (-not $ConvoThreadKit.Contains("class MetierConvoThreadKit:")) { $problemes++; Write-Host "[CONVOTHREADKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ConvoThreadKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[CONVOTHREADKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ConvoThreadKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CONVOTHREADKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ConvoThreadKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CONVOTHREADKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ConvoThreadKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CONVOTHREADKIT] err meth ($nmeth != 13)" }
 if (-not $ConvoThreadKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CONVOTHREADKIT] err plafond" }
 $indm = ([regex]::Matches($ConvoThreadKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CONVOTHREADKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ConvoThreadKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CONVOTHREADKIT] err indentation test ($indt)" }

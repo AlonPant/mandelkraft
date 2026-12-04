@@ -566,7 +566,7 @@ if (-not $Quartile.Contains("class_name Quartile")) { $problemes++; Write-Host "
 if (-not $Quartile.Contains("extends RefCounted") -or -not $QuartileTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[QUARTILE] err heritage" }
 if (-not $Quartile.Contains("func run(") -or -not $Quartile.Contains("func rapport(") -or -not $Quartile.Contains("func self_test(")) { $problemes++; Write-Host "[QUARTILE] err squelette" }
 $ntests = ([regex]::Matches($QuartileTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[QUARTILE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($Quartile, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[QUARTILE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($Quartile, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[QUARTILE] err meth ($nmeth != 13)" }
 if (-not $Quartile.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[QUARTILE] err plafond" }
 $indm = ([regex]::Matches($Quartile, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[QUARTILE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($QuartileTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[QUARTILE] err indentation test ($indt)" }

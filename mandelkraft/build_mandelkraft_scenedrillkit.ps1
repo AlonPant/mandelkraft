@@ -569,7 +569,7 @@ if (-not $SceneDrill.Contains("func run(") -or -not $SceneDrill.Contains("func r
 if (-not $SceneDrill.Contains("class MetierSceneDrill:")) { $problemes++; Write-Host "[SCENEDRILLKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($SceneDrill.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[SCENEDRILLKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($SceneDrillTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SCENEDRILLKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SceneDrill, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCENEDRILLKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SceneDrill, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCENEDRILLKIT] err meth ($nmeth != 13)" }
 if (-not $SceneDrill.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SCENEDRILLKIT] err plafond" }
 $indm = ([regex]::Matches($SceneDrill, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SCENEDRILLKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SceneDrillTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SCENEDRILLKIT] err indentation test ($indt)" }

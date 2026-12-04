@@ -1,12 +1,14 @@
 # Mandelkraft - volet 189 - kit 18854/19000 - lot 1886
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier calagedrill : Calages de voyage : exercice complet de bout en bout avec rapport pour la famille calage, acteur direct du volet 189.
-# CheminGD : ia/calage/calagedrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/calage/calagedrill.gd
 # TOOLs : calagedrill_run, calagedrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/calage", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18854`nvolet: 189`nlot: 1886`nnomkit: calagedrillkit`ngdb: calagedrill`nchemin: ia/calage/calagedrill.gd`nversion: 19853`nden: 19000`nresume: metier calagedrill : Calages de voyage : exercice complet de bout en bout avec rapport pour la famille calage, acteur direct du volet 189.`noutils: calagedrill_run, calagedrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/calagedrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/calage", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18854`nvolet: 189`nlot: 1886`nnomkit: calagedrillkit`ngdb: calagedrill`nchemin: addons/mandelkrafter/ai/kits/calage/calagedrill.gd`nversion: 19853`nden: 19000`nresume: metier calagedrill : Calages de voyage : exercice complet de bout en bout avec rapport pour la famille calage, acteur direct du volet 189.`noutils: calagedrill_run, calagedrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/calagedrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "calagedrillkit"
 const NOM_KIT: String = "calagedrillkit"
 const MODEL_FILE: String = "CALAGEDRILLKIT"
 const VERSION_KIT: String = "19853"
-const CHEMIN_GD: String = "ia/calage/calagedrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/calage/calagedrill.gd"
 const OUTIL_T1: String = "calagedrill_run"
 const OUTIL_T2: String = "calagedrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/calage/calagedrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/calage/calagedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("calagedrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("calagedrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/calage/calagedrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/calage/calagedrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("calagedrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("calagedrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

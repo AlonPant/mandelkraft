@@ -584,7 +584,7 @@ if (-not $ImpactSpawn.Contains("class_name ImpactSpawn")) { $problemes++; Write-
 if (-not $ImpactSpawn.Contains("extends RefCounted") -or -not $ImpactSpawnTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[IMPACTSPAWN] err heritage" }
 if (-not $ImpactSpawn.Contains("func run(") -or -not $ImpactSpawn.Contains("func rapport(") -or -not $ImpactSpawn.Contains("func self_test(")) { $problemes++; Write-Host "[IMPACTSPAWN] err squelette" }
 $ntests = ([regex]::Matches($ImpactSpawnTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[IMPACTSPAWN] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ImpactSpawn, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[IMPACTSPAWN] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ImpactSpawn, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[IMPACTSPAWN] err meth ($nmeth != 13)" }
 if (-not $ImpactSpawn.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[IMPACTSPAWN] err plafond" }
 $indm = ([regex]::Matches($ImpactSpawn, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[IMPACTSPAWN] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ImpactSpawnTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[IMPACTSPAWN] err indentation test ($indt)" }

@@ -584,7 +584,7 @@ if (-not $BandLedger.Contains("class_name BandLedger")) { $problemes++; Write-Ho
 if (-not $BandLedger.Contains("extends RefCounted") -or -not $BandLedgerTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[BANDLEDGER] err heritage" }
 if (-not $BandLedger.Contains("func run(") -or -not $BandLedger.Contains("func rapport(") -or -not $BandLedger.Contains("func self_test(")) { $problemes++; Write-Host "[BANDLEDGER] err squelette" }
 $ntests = ([regex]::Matches($BandLedgerTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[BANDLEDGER] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($BandLedger, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[BANDLEDGER] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($BandLedger, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[BANDLEDGER] err meth ($nmeth != 13)" }
 if (-not $BandLedger.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[BANDLEDGER] err plafond" }
 $indm = ([regex]::Matches($BandLedger, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[BANDLEDGER] err indentation module ($indm)" }
 $indt = ([regex]::Matches($BandLedgerTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[BANDLEDGER] err indentation test ($indt)" }

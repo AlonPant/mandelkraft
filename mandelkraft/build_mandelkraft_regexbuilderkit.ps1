@@ -289,7 +289,7 @@ func test_exemples_ok_et_non() -> bool:
 
 func test_regex_invalide() -> bool:
 	var k: RegexBuilder = _k()
-	var r: Dictionary = k.run({"action": "regexbuilder_test", "regex": "[", "exemples": ["a"]})
+	var r: Dictionary = k.run({"action": "regexbuilder_test", "regex": "*", "exemples": ["a"]})
 	if bool(r.get("ok", true)):
 		return false
 	return true

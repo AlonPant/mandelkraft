@@ -569,7 +569,7 @@ if (-not $KeyNorm.Contains("func run(") -or -not $KeyNorm.Contains("func rapport
 if (-not $KeyNorm.Contains("class MetierKeyNorm:")) { $problemes++; Write-Host "[KEYNORMKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($KeyNorm.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[KEYNORMKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($KeyNormTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[KEYNORMKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($KeyNorm, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[KEYNORMKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($KeyNorm, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[KEYNORMKIT] err meth ($nmeth != 13)" }
 if (-not $KeyNorm.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[KEYNORMKIT] err plafond" }
 $indm = ([regex]::Matches($KeyNorm, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[KEYNORMKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($KeyNormTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[KEYNORMKIT] err indentation test ($indt)" }

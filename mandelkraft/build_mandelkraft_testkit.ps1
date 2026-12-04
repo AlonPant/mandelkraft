@@ -30,6 +30,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[TESTKIT] installation du module banc de tests v6.32..." -ForegroundColor Cyan
@@ -72,7 +74,7 @@ static func run() -> String:
 		return "OK: banc de tests termine.\n" + text
 	return "ERROR: echecs dans le banc de tests (code " + str(code) + ").\n" + text
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\test_runner.gd" $TestRunner
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/test_runner.gd" $TestRunner
 
 # ---------------------------------------------------------------------------
 # 2. Harnais de tests headless (extends SceneTree, SANS class_name)
@@ -146,7 +148,7 @@ func _init() -> void:
 		return
 	quit(0)
 '@
-Write-FileUtf8 "$TargetDir\servers\testing\test_harness.gd" $TestHarness
+Write-FileUtf8 "$TargetDir/servers/testing/test_harness.gd" $TestHarness
 
 # ---------------------------------------------------------------------------
 # 3. Test d exemple (res://tests/exemple_test.gd)
@@ -177,7 +179,7 @@ func test_exemple_workspace_inactif() -> String:
 		return "resolve_path sans workspace devrait renvoyer res://main.gd, obtenu : " + path
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\exemple_test.gd" $ExempleTest
+Write-FileUtf8 "$TargetDir/tests/exemple_test.gd" $ExempleTest
 
 
 # ---------------------------------------------------------------------------
@@ -300,7 +302,7 @@ func verdict_texte(r: Dictionary) -> String:
 			lignes += " | " + String(d.get("test", "?")) + ":" + str(int(d.get("line", 0))) + " " + String(d.get("message", ""))
 	return "banc : ECHEC " + lignes
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\test_report.gd" $TestReport
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/test_report.gd" $TestReport
 
 $TestReportTest = @'
 extends RefCounted
@@ -386,7 +388,7 @@ func test_verdict_texte() -> String:
 		return "verdict_texte : " + s
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\test_report_test.gd" $TestReportTest
+Write-FileUtf8 "$TargetDir/tests/test_report_test.gd" $TestReportTest
 
 # 4. verification du monolithe
 # ---------------------------------------------------------------------------

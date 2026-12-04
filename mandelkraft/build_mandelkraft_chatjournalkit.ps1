@@ -1231,7 +1231,7 @@ if (-not $ChatJournalKit.Contains("func run(") -or -not $ChatJournalKit.Contains
 if (-not $ChatJournalKit.Contains("class MetierChatJournalKit:")) { $problemes++; Write-Host "[CHATJOURNALKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ChatJournalKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[CHATJOURNALKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ChatJournalKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CHATJOURNALKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ChatJournalKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CHATJOURNALKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ChatJournalKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CHATJOURNALKIT] err meth ($nmeth != 13)" }
 if (-not $ChatJournalKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CHATJOURNALKIT] err plafond" }
 $indm = ([regex]::Matches($ChatJournalKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CHATJOURNALKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ChatJournalKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CHATJOURNALKIT] err indentation test ($indt)" }

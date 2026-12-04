@@ -1,12 +1,14 @@
 # Mandelkraft - volet 159 - kit 15863/16000 - lot 1587
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier roseaudrill : Roseaux de roseliere : exercice complet de bout en bout avec rapport pour la famille roseau, acteur direct du volet 159.
-# CheminGD : ia/roseau/roseaudrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/roseau/roseaudrill.gd
 # TOOLs : roseaudrill_run, roseaudrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/roseau", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15863`nvolet: 159`nlot: 1587`nnomkit: roseaudrillkit`ngdb: roseaudrill`nchemin: ia/roseau/roseaudrill.gd`nversion: 16862`nden: 16000`nresume: metier roseaudrill : Roseaux de roseliere : exercice complet de bout en bout avec rapport pour la famille roseau, acteur direct du volet 159.`noutils: roseaudrill_run, roseaudrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/roseaudrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/roseau", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15863`nvolet: 159`nlot: 1587`nnomkit: roseaudrillkit`ngdb: roseaudrill`nchemin: addons/mandelkrafter/ai/kits/roseau/roseaudrill.gd`nversion: 16862`nden: 16000`nresume: metier roseaudrill : Roseaux de roseliere : exercice complet de bout en bout avec rapport pour la famille roseau, acteur direct du volet 159.`noutils: roseaudrill_run, roseaudrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/roseaudrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "roseaudrillkit"
 const NOM_KIT: String = "roseaudrillkit"
 const MODEL_FILE: String = "ROSEAUDRILLKIT"
 const VERSION_KIT: String = "16862"
-const CHEMIN_GD: String = "ia/roseau/roseaudrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/roseau/roseaudrill.gd"
 const OUTIL_T1: String = "roseaudrill_run"
 const OUTIL_T2: String = "roseaudrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/roseau/roseaudrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/roseau/roseaudrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("roseaudrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("roseaudrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/roseau/roseaudrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/roseau/roseaudrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("roseaudrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("roseaudrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

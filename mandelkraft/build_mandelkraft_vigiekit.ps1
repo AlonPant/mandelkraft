@@ -569,7 +569,7 @@ if (-not $Vigie.Contains("func run(") -or -not $Vigie.Contains("func rapport(") 
 if (-not $Vigie.Contains("class MetierVigie:")) { $problemes++; Write-Host "[VIGIEKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($Vigie.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[VIGIEKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($VigieTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[VIGIEKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($Vigie, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[VIGIEKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($Vigie, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[VIGIEKIT] err meth ($nmeth != 13)" }
 if (-not $Vigie.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[VIGIEKIT] err plafond" }
 $indm = ([regex]::Matches($Vigie, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[VIGIEKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($VigieTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[VIGIEKIT] err indentation test ($indt)" }

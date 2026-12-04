@@ -1,12 +1,14 @@
 # Mandelkraft - volet 147 - kit 14688/15000 - lot 1469
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier frenemark : Frenes de tonneau : marqueur et recherche rapide par empreinte pour la famille frene, acteur direct du volet 147.
-# CheminGD : ia/frene/frenemark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/frene/frenemark.gd
 # TOOLs : frenemark_run, frenemark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/frene", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14688`nvolet: 147`nlot: 1469`nnomkit: frenemarkkit`ngdb: frenemark`nchemin: ia/frene/frenemark.gd`nversion: 15687`nden: 15000`nresume: metier frenemark : Frenes de tonneau : marqueur et recherche rapide par empreinte pour la famille frene, acteur direct du volet 147.`noutils: frenemark_run, frenemark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/frenemark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/frene", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14688`nvolet: 147`nlot: 1469`nnomkit: frenemarkkit`ngdb: frenemark`nchemin: addons/mandelkrafter/ai/kits/frene/frenemark.gd`nversion: 15687`nden: 15000`nresume: metier frenemark : Frenes de tonneau : marqueur et recherche rapide par empreinte pour la famille frene, acteur direct du volet 147.`noutils: frenemark_run, frenemark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/frenemark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "frenemarkkit"
 const NOM_KIT: String = "frenemarkkit"
 const MODEL_FILE: String = "FRENEMARKKIT"
 const VERSION_KIT: String = "15687"
-const CHEMIN_GD: String = "ia/frene/frenemark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/frene/frenemark.gd"
 const OUTIL_T1: String = "frenemark_run"
 const OUTIL_T2: String = "frenemark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/frene/frenemark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/frene/frenemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("frenemark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("frenemark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/frene/frenemark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/frene/frenemark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("frenemark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("frenemark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

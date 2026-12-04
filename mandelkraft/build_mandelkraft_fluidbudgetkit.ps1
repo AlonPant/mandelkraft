@@ -1215,7 +1215,7 @@ if (-not $FluidBudgetKit.Contains("func run(") -or -not $FluidBudgetKit.Contains
 if (-not $FluidBudgetKit.Contains("class MetierFluidBudgetKit:")) { $problemes++; Write-Host "[FLUIDBUDGETKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($FluidBudgetKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[FLUIDBUDGETKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($FluidBudgetKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[FLUIDBUDGETKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($FluidBudgetKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[FLUIDBUDGETKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($FluidBudgetKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[FLUIDBUDGETKIT] err meth ($nmeth != 13)" }
 if (-not $FluidBudgetKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[FLUIDBUDGETKIT] err plafond" }
 $indm = ([regex]::Matches($FluidBudgetKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[FLUIDBUDGETKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($FluidBudgetKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[FLUIDBUDGETKIT] err indentation test ($indt)" }

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 151 - kit 15054/16000 - lot 1506
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier passeragedrill : Passerages de treillis : exercice complet de bout en bout avec rapport pour la famille passerage, acteur direct du volet 151.
-# CheminGD : ia/passerage/passeragedrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/passerage/passeragedrill.gd
 # TOOLs : passeragedrill_run, passeragedrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/passerage", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15054`nvolet: 151`nlot: 1506`nnomkit: passeragedrillkit`ngdb: passeragedrill`nchemin: ia/passerage/passeragedrill.gd`nversion: 16053`nden: 16000`nresume: metier passeragedrill : Passerages de treillis : exercice complet de bout en bout avec rapport pour la famille passerage, acteur direct du volet 151.`noutils: passeragedrill_run, passeragedrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/passeragedrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/passerage", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15054`nvolet: 151`nlot: 1506`nnomkit: passeragedrillkit`ngdb: passeragedrill`nchemin: addons/mandelkrafter/ai/kits/passerage/passeragedrill.gd`nversion: 16053`nden: 16000`nresume: metier passeragedrill : Passerages de treillis : exercice complet de bout en bout avec rapport pour la famille passerage, acteur direct du volet 151.`noutils: passeragedrill_run, passeragedrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/passeragedrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "passeragedrillkit"
 const NOM_KIT: String = "passeragedrillkit"
 const MODEL_FILE: String = "PASSERAGEDRILLKIT"
 const VERSION_KIT: String = "16053"
-const CHEMIN_GD: String = "ia/passerage/passeragedrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/passerage/passeragedrill.gd"
 const OUTIL_T1: String = "passeragedrill_run"
 const OUTIL_T2: String = "passeragedrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/passerage/passeragedrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/passerage/passeragedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("passeragedrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("passeragedrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/passerage/passeragedrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/passerage/passeragedrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("passeragedrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("passeragedrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 167 - kit 16646/17000 - lot 1665
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier brebisplank : Brebis de bergerie : cadre de resultats planifies et revus pour la famille brebis, acteur direct du volet 167.
-# CheminGD : ia/brebis/brebisplank.gd
+# CheminGD : addons/mandelkrafter/ai/kits/brebis/brebisplank.gd
 # TOOLs : brebisplank_run, brebisplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/brebis", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16646`nvolet: 167`nlot: 1665`nnomkit: brebisplankkit`ngdb: brebisplank`nchemin: ia/brebis/brebisplank.gd`nversion: 17645`nden: 17000`nresume: metier brebisplank : Brebis de bergerie : cadre de resultats planifies et revus pour la famille brebis, acteur direct du volet 167.`noutils: brebisplank_run, brebisplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/brebisplank.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/brebis", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16646`nvolet: 167`nlot: 1665`nnomkit: brebisplankkit`ngdb: brebisplank`nchemin: addons/mandelkrafter/ai/kits/brebis/brebisplank.gd`nversion: 17645`nden: 17000`nresume: metier brebisplank : Brebis de bergerie : cadre de resultats planifies et revus pour la famille brebis, acteur direct du volet 167.`noutils: brebisplank_run, brebisplank_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/brebisplank.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "brebisplankkit"
 const NOM_KIT: String = "brebisplankkit"
 const MODEL_FILE: String = "BREBISPLANKKIT"
 const VERSION_KIT: String = "17645"
-const CHEMIN_GD: String = "ia/brebis/brebisplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/brebis/brebisplank.gd"
 const OUTIL_T1: String = "brebisplank_run"
 const OUTIL_T2: String = "brebisplank_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/brebis/brebisplank.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/brebis/brebisplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("brebisplank_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("brebisplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/brebis/brebisplank.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/brebis/brebisplank.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("brebisplank_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("brebisplank_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

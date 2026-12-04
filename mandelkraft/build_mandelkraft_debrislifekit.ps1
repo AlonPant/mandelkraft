@@ -519,7 +519,7 @@ if (-not $DebrisLife.Contains("class_name DebrisLife")) { $problemes++; Write-Ho
 if (-not $DebrisLife.Contains("extends RefCounted") -or -not $DebrisLifeTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[DEBRISLIFE] err heritage" }
 if (-not $DebrisLife.Contains("func run(") -or -not $DebrisLife.Contains("func rapport(") -or -not $DebrisLife.Contains("func self_test(")) { $problemes++; Write-Host "[DEBRISLIFE] err squelette" }
 $ntests = ([regex]::Matches($DebrisLifeTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DEBRISLIFE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DebrisLife, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DEBRISLIFE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DebrisLife, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DEBRISLIFE] err meth ($nmeth != 13)" }
 if (-not $DebrisLife.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DEBRISLIFE] err plafond" }
 $indm = ([regex]::Matches($DebrisLife, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DEBRISLIFE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DebrisLifeTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DEBRISLIFE] err indentation test ($indt)" }

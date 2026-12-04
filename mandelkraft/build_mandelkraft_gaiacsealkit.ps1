@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13438"
 $MF = "GAIACSEALKIT"
-$CheminGd = "ia/gaiac/gaiacseal.gd"
-New-Item -ItemType Directory -Force -Path "ia/gaiac", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/gaiac/gaiacseal.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/gaiac", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13438`nver=14437`nden=14000`nlot=1344.7`nvolet=135`nnomkit=gaiacsealkit`ngdb=gaiacseal`ncls=GAIACSEALKIT`nchemin=$CheminGd`nresume=metier gaiacseal : Gaiacs de glu : registre canonique signe pour la famille gaiac, acteur direct du volet 135.`n"
-Write-FileUtf8Kraft -Chemin "fiches/gaiacseal.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/gaiacseal.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "gaiacsealkit"
 const MF_KIT: String = "GAIACSEALKIT"
 const VER_KIT: String = "14437"
 const GDB_KIT: String = "gaiacseal"
-const CHEMIN_GD: String = "ia/gaiac/gaiacseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/gaiac/gaiacseal.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("gaiacseal_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("gaiacseal_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/gaiac/gaiacseal.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/gaiac/gaiacseal.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13438/14000 - lot 1344.7 - volet 135 - gaiacsealkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/gaiac/gaiacseal.gd + fiches/gaiacseal.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/gaiac/gaiacseal.gd + docs/fiches/gaiacseal.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 135 lot 1344.7, chainage r3 vers le lot suivant.

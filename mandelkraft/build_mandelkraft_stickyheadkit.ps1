@@ -519,7 +519,7 @@ if (-not $StickyHead.Contains("class_name StickyHead")) { $problemes++; Write-Ho
 if (-not $StickyHead.Contains("extends RefCounted") -or -not $StickyHeadTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[STICKYHEAD] err heritage" }
 if (-not $StickyHead.Contains("func run(") -or -not $StickyHead.Contains("func rapport(") -or -not $StickyHead.Contains("func self_test(")) { $problemes++; Write-Host "[STICKYHEAD] err squelette" }
 $ntests = ([regex]::Matches($StickyHeadTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[STICKYHEAD] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($StickyHead, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[STICKYHEAD] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($StickyHead, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[STICKYHEAD] err meth ($nmeth != 13)" }
 if (-not $StickyHead.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[STICKYHEAD] err plafond" }
 $indm = ([regex]::Matches($StickyHead, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[STICKYHEAD] err indentation module ($indm)" }
 $indt = ([regex]::Matches($StickyHeadTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[STICKYHEAD] err indentation test ($indt)" }

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 165 - kit 16467/17000 - lot 1647
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier blasonlog : Blasons de tourelle : journal avec rotation et lecture rejouable pour la famille blason, acteur direct du volet 165.
-# CheminGD : ia/blason/blasonlog.gd
+# CheminGD : addons/mandelkrafter/ai/kits/blason/blasonlog.gd
 # TOOLs : blasonlog_run, blasonlog_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/blason", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16467`nvolet: 165`nlot: 1647`nnomkit: blasonlogkit`ngdb: blasonlog`nchemin: ia/blason/blasonlog.gd`nversion: 17466`nden: 17000`nresume: metier blasonlog : Blasons de tourelle : journal avec rotation et lecture rejouable pour la famille blason, acteur direct du volet 165.`noutils: blasonlog_run, blasonlog_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/blasonlog.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/blason", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16467`nvolet: 165`nlot: 1647`nnomkit: blasonlogkit`ngdb: blasonlog`nchemin: addons/mandelkrafter/ai/kits/blason/blasonlog.gd`nversion: 17466`nden: 17000`nresume: metier blasonlog : Blasons de tourelle : journal avec rotation et lecture rejouable pour la famille blason, acteur direct du volet 165.`noutils: blasonlog_run, blasonlog_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/blasonlog.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "blasonlogkit"
 const NOM_KIT: String = "blasonlogkit"
 const MODEL_FILE: String = "BLASONLOGKIT"
 const VERSION_KIT: String = "17466"
-const CHEMIN_GD: String = "ia/blason/blasonlog.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/blason/blasonlog.gd"
 const OUTIL_T1: String = "blasonlog_run"
 const OUTIL_T2: String = "blasonlog_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/blason/blasonlog.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/blason/blasonlog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("blasonlog_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("blasonlog_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/blason/blasonlog.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/blason/blasonlog.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("blasonlog_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("blasonlog_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

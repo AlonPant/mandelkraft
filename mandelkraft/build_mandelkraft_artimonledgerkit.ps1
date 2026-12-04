@@ -1,12 +1,14 @@
 # Mandelkraft - volet 163 - kit 16299/17000 - lot 1630
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier artimonledger : gouvernance bilan des 16300 : etat des evenements horodate pour la famille artimon, acteur direct du volet 163.
-# CheminGD : ia/artimon/artimonledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/artimon/artimonledger.gd
 # TOOLs : artimonledger_run, artimonledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/artimon", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16299`nvolet: 163`nlot: 1630`nnomkit: artimonledgerkit`ngdb: artimonledger`nchemin: ia/artimon/artimonledger.gd`nversion: 17298`nden: 17000`nresume: metier artimonledger : gouvernance bilan des 16300 : etat des evenements horodate pour la famille artimon, acteur direct du volet 163.`noutils: artimonledger_run, artimonledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/artimonledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/artimon", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16299`nvolet: 163`nlot: 1630`nnomkit: artimonledgerkit`ngdb: artimonledger`nchemin: addons/mandelkrafter/ai/kits/artimon/artimonledger.gd`nversion: 17298`nden: 17000`nresume: metier artimonledger : gouvernance bilan des 16300 : etat des evenements horodate pour la famille artimon, acteur direct du volet 163.`noutils: artimonledger_run, artimonledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/artimonledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "artimonledgerkit"
 const NOM_KIT: String = "artimonledgerkit"
 const MODEL_FILE: String = "ARTIMONLEDGERKIT"
 const VERSION_KIT: String = "17298"
-const CHEMIN_GD: String = "ia/artimon/artimonledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/artimon/artimonledger.gd"
 const OUTIL_T1: String = "artimonledger_run"
 const OUTIL_T2: String = "artimonledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/artimon/artimonledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/artimon/artimonledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("artimonledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("artimonledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/artimon/artimonledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/artimon/artimonledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("artimonledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("artimonledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

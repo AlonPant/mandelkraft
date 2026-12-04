@@ -28,6 +28,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[NAVKIT] installation du module navigation A etoile v6.19..." -ForegroundColor Cyan
@@ -239,7 +241,7 @@ func _heap_pop(heap: Array) -> int:
 		p = m
 	return int(top[1])
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\path_finder.gd" $PathFinder
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/path_finder.gd" $PathFinder
 
 # ---------------------------------------------------------------------------
 # 2. tests/path_finder_test.gd : 8 tests headless (aucun reseau).
@@ -372,7 +374,7 @@ func test_grilles_invalides() -> String:
 		return "une largeur inconstante devrait etre refusee"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\path_finder_test.gd" $PathFinderTest
+Write-FileUtf8 "$TargetDir/tests/path_finder_test.gd" $PathFinderTest
 
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_quickopenkit.ps1 (contenu byte-exact, v6.41) ---
@@ -488,7 +490,7 @@ func report(res: Dictionary) -> String:
 		lignes.append(String(rd.get("chemin", "?")) + " (score " + str(int(rd.get("score", 0))) + ")")
 	return "\n".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\quick_open.gd" $QuickOpen
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/quick_open.gd" $QuickOpen
 
 # ---------------------------------------------------------------------------
 # 2. tests/quick_open_test.gd : 8 tests headless
@@ -589,7 +591,7 @@ func _init() -> void:
 		for e in echecs:
 			print("ECHEC " + e)
 '@
-Write-FileUtf8 "$TargetDir\tests\quick_open_test.gd" $QuickOpenTest
+Write-FileUtf8 "$TargetDir/tests/quick_open_test.gd" $QuickOpenTest
 
 # ---------------------------------------------------------------------------
 
@@ -706,7 +708,7 @@ func relatif(p: String, base: String) -> Dictionary:
 func report(r: Dictionary) -> String:
 	return "chemin : " + String(r.get("chemin", ""))
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\path_tool.gd" $PathTool
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/path_tool.gd" $PathTool
 
 $PathToolTest = @'
 extends RefCounted
@@ -775,7 +777,7 @@ func test_report() -> String:
 		return "report : inattendu " + rep
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\path_tool_test.gd" $PathToolTest
+Write-FileUtf8 "$TargetDir/tests/path_tool_test.gd" $PathToolTest
 
 # ---------------------------------------------------------------------------
 # 3. verification du monolithe

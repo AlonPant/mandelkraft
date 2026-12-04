@@ -1,12 +1,14 @@
 # Mandelkraft - volet 156 - kit 15544/16000 - lot 1555
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier goupilledger : Goupils de poulailler : etat des evenements horodate pour la famille goupil, acteur direct du volet 156.
-# CheminGD : ia/goupil/goupilledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/goupil/goupilledger.gd
 # TOOLs : goupilledger_run, goupilledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/goupil", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15544`nvolet: 156`nlot: 1555`nnomkit: goupilledgerkit`ngdb: goupilledger`nchemin: ia/goupil/goupilledger.gd`nversion: 16543`nden: 16000`nresume: metier goupilledger : Goupils de poulailler : etat des evenements horodate pour la famille goupil, acteur direct du volet 156.`noutils: goupilledger_run, goupilledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/goupilledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/goupil", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15544`nvolet: 156`nlot: 1555`nnomkit: goupilledgerkit`ngdb: goupilledger`nchemin: addons/mandelkrafter/ai/kits/goupil/goupilledger.gd`nversion: 16543`nden: 16000`nresume: metier goupilledger : Goupils de poulailler : etat des evenements horodate pour la famille goupil, acteur direct du volet 156.`noutils: goupilledger_run, goupilledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/goupilledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "goupilledgerkit"
 const NOM_KIT: String = "goupilledgerkit"
 const MODEL_FILE: String = "GOUPILLEDGERKIT"
 const VERSION_KIT: String = "16543"
-const CHEMIN_GD: String = "ia/goupil/goupilledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/goupil/goupilledger.gd"
 const OUTIL_T1: String = "goupilledger_run"
 const OUTIL_T2: String = "goupilledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/goupil/goupilledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/goupil/goupilledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("goupilledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("goupilledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/goupil/goupilledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/goupil/goupilledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("goupilledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("goupilledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

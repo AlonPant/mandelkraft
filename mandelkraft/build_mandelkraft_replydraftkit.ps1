@@ -1255,7 +1255,7 @@ if (-not $ReplyDraftKit.Contains("func run(") -or -not $ReplyDraftKit.Contains("
 if (-not $ReplyDraftKit.Contains("class MetierReplyDraftKit:")) { $problemes++; Write-Host "[REPLYDRAFTKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ReplyDraftKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[REPLYDRAFTKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ReplyDraftKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[REPLYDRAFTKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ReplyDraftKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[REPLYDRAFTKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ReplyDraftKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[REPLYDRAFTKIT] err meth ($nmeth != 13)" }
 if (-not $ReplyDraftKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[REPLYDRAFTKIT] err plafond" }
 $indm = ([regex]::Matches($ReplyDraftKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[REPLYDRAFTKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ReplyDraftKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[REPLYDRAFTKIT] err indentation test ($indt)" }

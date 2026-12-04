@@ -569,7 +569,7 @@ if (-not $AuditCost.Contains("class_name AuditCost")) { $problemes++; Write-Host
 if (-not $AuditCost.Contains("extends RefCounted") -or -not $AuditCostTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[AUDITCOST] err heritage" }
 if (-not $AuditCost.Contains("func run(") -or -not $AuditCost.Contains("func rapport(") -or -not $AuditCost.Contains("func self_test(")) { $problemes++; Write-Host "[AUDITCOST] err squelette" }
 $ntests = ([regex]::Matches($AuditCostTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[AUDITCOST] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($AuditCost, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[AUDITCOST] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($AuditCost, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[AUDITCOST] err meth ($nmeth != 13)" }
 if (-not $AuditCost.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[AUDITCOST] err plafond" }
 $indm = ([regex]::Matches($AuditCost, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[AUDITCOST] err indentation module ($indm)" }
 $indt = ([regex]::Matches($AuditCostTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[AUDITCOST] err indentation test ($indt)" }

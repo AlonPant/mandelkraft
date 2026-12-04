@@ -151,7 +151,7 @@ func remove(nom: String) -> Dictionary:
 	out["ok"] = true
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\snip_vault.gd" $SnipVault
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/snip_vault.gd" $SnipVault
 
 # ---------------------------------------------------------------------------
 # 4. tests/snip_vault_test.gd : 4 tests headless (fichier temporaire
@@ -247,7 +247,7 @@ func test_remove_et_liste() -> String:
 		return "seul le snippet b devrait rester"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\snip_vault_test.gd" $SnipVaultTest
+Write-FileUtf8 "$TargetDir/tests/snip_vault_test.gd" $SnipVaultTest
 # ---------------------------------------------------------------------------
 # 5. bookmark_store.gd : signets annotes (class_name BookmarkStore)
 # ---------------------------------------------------------------------------
@@ -367,7 +367,7 @@ func reload() -> void:
 	if donnees is Dictionary:
 		_signets = donnees
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\bookmark_store.gd" $BookmarkStore
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/bookmark_store.gd" $BookmarkStore
 
 # ---------------------------------------------------------------------------
 # 6. bookmark_store_test.gd : 8 tests headless
@@ -491,7 +491,7 @@ func test_refus() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\bookmark_store_test.gd" $BookmarkStoreTest
+Write-FileUtf8 "$TargetDir/tests/bookmark_store_test.gd" $BookmarkStoreTest
 # ---------------------------------------------------------------------------
 
 # ============================================================================
@@ -510,6 +510,8 @@ Write-FileUtf8 "$TargetDir\tests\bookmark_store_test.gd" $BookmarkStoreTest
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[CONTEXTKIT] installation du monolithe anti-derive v6.42..." -ForegroundColor Cyan
@@ -574,7 +576,7 @@ func report(r: Dictionary) -> String:
 		return "contexte : REFUS " + String(r.get("erreur", "?"))
 	return "contexte : " + str(int(r.get("avant", 0))) + " -> " + str(int(r.get("apres", 0))) + " caracteres, " + str(int(r.get("compacts", 0))) + " tour(s) compact(s)"
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\context_compactor.gd" $ContextCompactor
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/context_compactor.gd" $ContextCompactor
 
 $ContextCompactorTest = @'
 extends RefCounted
@@ -652,7 +654,7 @@ func test_report_refus() -> String:
 		return "report refus : inattendu"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\context_compactor_test.gd" $ContextCompactorTest
+Write-FileUtf8 "$TargetDir/tests/context_compactor_test.gd" $ContextCompactorTest
 
 # 3. verification du monolithe
 $AllScripts = @($SnipVault, $SnipVaultTest, $BookmarkStore, $BookmarkStoreTest)

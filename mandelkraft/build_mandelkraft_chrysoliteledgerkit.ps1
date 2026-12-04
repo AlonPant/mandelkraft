@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13262"
 $MF = "CHRYSOLITELEDGERKIT"
-$CheminGd = "ia/chrysolite/chrysoliteledger.gd"
-New-Item -ItemType Directory -Force -Path "ia/chrysolite", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/chrysolite/chrysoliteledger.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/chrysolite", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13262`nver=14261`nden=14000`nlot=1327.1`nvolet=133`nnomkit=chrysoliteledgerkit`ngdb=chrysoliteledger`ncls=CHRYSOLITELEDGERKIT`nchemin=$CheminGd`nresume=metier chrysoliteledger : Chrysolites de claustra : etat des evenements horodate pour la famille chrysolite, acteur direct du volet 133.`n"
-Write-FileUtf8Kraft -Chemin "fiches/chrysoliteledger.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/chrysoliteledger.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "chrysoliteledgerkit"
 const MF_KIT: String = "CHRYSOLITELEDGERKIT"
 const VER_KIT: String = "14261"
 const GDB_KIT: String = "chrysoliteledger"
-const CHEMIN_GD: String = "ia/chrysolite/chrysoliteledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/chrysolite/chrysoliteledger.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("chrysoliteledger_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("chrysoliteledger_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/chrysolite/chrysoliteledger.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/chrysolite/chrysoliteledger.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13262/14000 - lot 1327.1 - volet 133 - chrysoliteledgerkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/chrysolite/chrysoliteledger.gd + fiches/chrysoliteledger.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/chrysolite/chrysoliteledger.gd + docs/fiches/chrysoliteledger.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 133 lot 1327.1, chainage r3 vers le lot suivant.

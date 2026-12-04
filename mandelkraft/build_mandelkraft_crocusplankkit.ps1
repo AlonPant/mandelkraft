@@ -1,12 +1,14 @@
 # Mandelkraft - volet 146 - kit 14582/15000 - lot 1459
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier crocusplank : Crocus de jargon : cadre de resultats planifies et revus pour la famille crocus, acteur direct du volet 146.
-# CheminGD : ia/crocus/crocusplank.gd
+# CheminGD : addons/mandelkrafter/ai/kits/crocus/crocusplank.gd
 # TOOLs : crocusplank_run, crocusplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/crocus", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14582`nvolet: 146`nlot: 1459`nnomkit: crocusplankkit`ngdb: crocusplank`nchemin: ia/crocus/crocusplank.gd`nversion: 15581`nden: 15000`nresume: metier crocusplank : Crocus de jargon : cadre de resultats planifies et revus pour la famille crocus, acteur direct du volet 146.`noutils: crocusplank_run, crocusplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/crocusplank.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/crocus", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14582`nvolet: 146`nlot: 1459`nnomkit: crocusplankkit`ngdb: crocusplank`nchemin: addons/mandelkrafter/ai/kits/crocus/crocusplank.gd`nversion: 15581`nden: 15000`nresume: metier crocusplank : Crocus de jargon : cadre de resultats planifies et revus pour la famille crocus, acteur direct du volet 146.`noutils: crocusplank_run, crocusplank_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/crocusplank.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "crocusplankkit"
 const NOM_KIT: String = "crocusplankkit"
 const MODEL_FILE: String = "CROCUSPLANKKIT"
 const VERSION_KIT: String = "15581"
-const CHEMIN_GD: String = "ia/crocus/crocusplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/crocus/crocusplank.gd"
 const OUTIL_T1: String = "crocusplank_run"
 const OUTIL_T2: String = "crocusplank_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/crocus/crocusplank.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/crocus/crocusplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("crocusplank_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("crocusplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/crocus/crocusplank.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/crocus/crocusplank.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("crocusplank_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("crocusplank_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

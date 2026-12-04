@@ -1,14 +1,4 @@
 
-========================================
-
-Mandelkraft - volet 10 - kit 995/1000 - lot 100
-
-build_mandelkraft_finallessonskit.ps1 - socle v6.0 - genere, ne pas editer a la main
-
-Classe : FinalLessons - fichier : ai/core/final_lessons.gd
-
-========================================
-
 param(
 	[switch]$Forcer,
 	[switch]$Liste,
@@ -16,7 +6,20 @@ param(
 	[switch]$Verifie,
 	[string]$Repertoire = 'mandelkraft'
 )
+# ========================================
+
+# Mandelkraft - volet 10 - kit 995/1000 - lot 100
+
+# build_mandelkraft_finallessonskit.ps1 - socle v6.0 - genere, ne pas editer a la main
+
+# Classe : FinalLessons - fichier : ai/core/final_lessons.gd
+
+# ========================================
+
 $ErrorActionPreference = 'Stop'
+$RacineSocleV6 = $PSScriptRoot
+Set-Location -LiteralPath $RacineSocleV6
+[System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_finallessonskit'
 $NomFichierGD = 'final_lessons.gd'
 $CheminGD = Join-Path $Repertoire 'ai/core'
@@ -489,11 +492,11 @@ Persistance : sauve_etat/charge_etat atomiques (FNV-1a), export_etat/import_etat
 
 Tests : self_test (6 points), banc 6 fonctions test_*
 '@
-$ContenuGD = $ContenuGD.Replace("rn", "n").Replace("n", "rn")
-$DocMd = $DocMd.Replace("rn", "n").Replace("n", "rn")
+$ContenuGD = $ContenuGD
+$DocMd = $DocMd
 $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
-  [System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD, $Encodage)
+  [System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
   $FichiersEcrits = $FichiersEcrits + 1
   [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
   $FichiersEcrits = $FichiersEcrits + 1
@@ -517,8 +520,8 @@ try {
   )
   [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
-  Write-Log ('erreur : ' + $.Exception.Message)
-  Write-Host ('[FINALLESSONSKIT] erreur : ' + $.Exception.Message) -ForegroundColor Red
+  Write-Log ('erreur : ' + $_.Exception.Message)
+  Write-Host ('[FINALLESSONSKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
   exit 1
 }
 $Chrono.Stop()

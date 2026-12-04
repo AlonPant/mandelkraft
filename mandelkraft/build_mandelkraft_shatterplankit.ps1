@@ -543,7 +543,7 @@ if (-not $ShatterPlan.Contains("class_name ShatterPlan")) { $problemes++; Write-
 if (-not $ShatterPlan.Contains("extends RefCounted") -or -not $ShatterPlanTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SHATTERPLAN] err heritage" }
 if (-not $ShatterPlan.Contains("func run(") -or -not $ShatterPlan.Contains("func rapport(") -or -not $ShatterPlan.Contains("func self_test(")) { $problemes++; Write-Host "[SHATTERPLAN] err squelette" }
 $ntests = ([regex]::Matches($ShatterPlanTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SHATTERPLAN] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ShatterPlan, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SHATTERPLAN] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ShatterPlan, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SHATTERPLAN] err meth ($nmeth != 13)" }
 if (-not $ShatterPlan.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SHATTERPLAN] err plafond" }
 $indm = ([regex]::Matches($ShatterPlan, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SHATTERPLAN] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ShatterPlanTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SHATTERPLAN] err indentation test ($indt)" }

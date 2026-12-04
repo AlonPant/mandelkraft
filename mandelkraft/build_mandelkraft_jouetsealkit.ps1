@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13056"
 $MF = "JOUETSEALKIT"
-$CheminGd = "ia/jouet/jouetseal.gd"
-New-Item -ItemType Directory -Force -Path "ia/jouet", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/jouet/jouetseal.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/jouet", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13056`nver=14055`nden=14000`nlot=1306.5`nvolet=131`nnomkit=jouetsealkit`ngdb=jouetseal`ncls=JOUETSEALKIT`nchemin=$CheminGd`nresume=metier jouetseal : Jouets de prisme : registre canonique signe pour la famille jouet, acteur direct du volet 131.`n"
-Write-FileUtf8Kraft -Chemin "fiches/jouetseal.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/jouetseal.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "jouetsealkit"
 const MF_KIT: String = "JOUETSEALKIT"
 const VER_KIT: String = "14055"
 const GDB_KIT: String = "jouetseal"
-const CHEMIN_GD: String = "ia/jouet/jouetseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/jouet/jouetseal.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("jouetseal_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("jouetseal_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/jouet/jouetseal.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/jouet/jouetseal.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13056/14000 - lot 1306.5 - volet 131 - jouetsealkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/jouet/jouetseal.gd + fiches/jouetseal.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/jouet/jouetseal.gd + docs/fiches/jouetseal.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 131 lot 1306.5, chainage r3 vers le lot suivant.

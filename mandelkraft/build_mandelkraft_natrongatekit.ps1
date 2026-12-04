@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13784"
 $MF = "NATRONGATEKIT"
-$CheminGd = "ia/natron/natrongate.gd"
-New-Item -ItemType Directory -Force -Path "ia/natron", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/natron/natrongate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/natron", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13784`nver=14783`nden=14000`nlot=1379.3`nvolet=138`nnomkit=natrongatekit`ngdb=natrongate`ncls=NATRONGATEKIT`nchemin=$CheminGd`nresume=metier natrongate : Natrons de plomb : porte d acces avec erreurs explicites et reprise a la barre pour la famille natron, acteur direct du volet 138.`n"
-Write-FileUtf8Kraft -Chemin "fiches/natrongate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/natrongate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "natrongatekit"
 const MF_KIT: String = "NATRONGATEKIT"
 const VER_KIT: String = "14783"
 const GDB_KIT: String = "natrongate"
-const CHEMIN_GD: String = "ia/natron/natrongate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/natron/natrongate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("natrongate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("natrongate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/natron/natrongate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/natron/natrongate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13784/14000 - lot 1379.3 - volet 138 - natrongatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/natron/natrongate.gd + fiches/natrongate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/natron/natrongate.gd + docs/fiches/natrongate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 138 lot 1379.3, chainage r3 vers le lot suivant.

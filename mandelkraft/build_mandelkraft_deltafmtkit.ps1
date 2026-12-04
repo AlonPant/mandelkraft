@@ -546,7 +546,7 @@ if (-not $DeltaFmt.Contains("class_name DeltaFmt")) { $problemes++; Write-Host "
 if (-not $DeltaFmt.Contains("extends RefCounted") -or -not $DeltaFmtTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[DELTAFMT] err heritage" }
 if (-not $DeltaFmt.Contains("func run(") -or -not $DeltaFmt.Contains("func rapport(") -or -not $DeltaFmt.Contains("func self_test(")) { $problemes++; Write-Host "[DELTAFMT] err squelette" }
 $ntests = ([regex]::Matches($DeltaFmtTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DELTAFMT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DeltaFmt, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DELTAFMT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DeltaFmt, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DELTAFMT] err meth ($nmeth != 13)" }
 if (-not $DeltaFmt.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DELTAFMT] err plafond" }
 $indm = ([regex]::Matches($DeltaFmt, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DELTAFMT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DeltaFmtTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DELTAFMT] err indentation test ($indt)" }

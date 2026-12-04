@@ -550,7 +550,7 @@ if (-not $SummaryLint.Contains("class_name SummaryLint")) { $problemes++; Write-
 if (-not $SummaryLint.Contains("extends RefCounted") -or -not $SummaryLintTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SUMMARYLINT] err heritage" }
 if (-not $SummaryLint.Contains("func run(") -or -not $SummaryLint.Contains("func rapport(") -or -not $SummaryLint.Contains("func self_test(")) { $problemes++; Write-Host "[SUMMARYLINT] err squelette" }
 $ntests = ([regex]::Matches($SummaryLintTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SUMMARYLINT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SummaryLint, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SUMMARYLINT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SummaryLint, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SUMMARYLINT] err meth ($nmeth != 13)" }
 if (-not $SummaryLint.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SUMMARYLINT] err plafond" }
 $indm = ([regex]::Matches($SummaryLint, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SUMMARYLINT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SummaryLintTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SUMMARYLINT] err indentation test ($indt)" }

@@ -519,7 +519,7 @@ if (-not $ReadGuide.Contains("class_name ReadGuide")) { $problemes++; Write-Host
 if (-not $ReadGuide.Contains("extends RefCounted") -or -not $ReadGuideTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[READGUIDE] err heritage" }
 if (-not $ReadGuide.Contains("func run(") -or -not $ReadGuide.Contains("func rapport(") -or -not $ReadGuide.Contains("func self_test(")) { $problemes++; Write-Host "[READGUIDE] err squelette" }
 $ntests = ([regex]::Matches($ReadGuideTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[READGUIDE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ReadGuide, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[READGUIDE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ReadGuide, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[READGUIDE] err meth ($nmeth != 13)" }
 if (-not $ReadGuide.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[READGUIDE] err plafond" }
 $indm = ([regex]::Matches($ReadGuide, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[READGUIDE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ReadGuideTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[READGUIDE] err indentation test ($indt)" }

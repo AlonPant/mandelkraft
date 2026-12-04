@@ -1207,7 +1207,7 @@ if (-not $ChaosReportKit.Contains("func run(") -or -not $ChaosReportKit.Contains
 if (-not $ChaosReportKit.Contains("class MetierChaosReportKit:")) { $problemes++; Write-Host "[CHAOSREPORTKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ChaosReportKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[CHAOSREPORTKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ChaosReportKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CHAOSREPORTKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ChaosReportKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CHAOSREPORTKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ChaosReportKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CHAOSREPORTKIT] err meth ($nmeth != 13)" }
 if (-not $ChaosReportKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CHAOSREPORTKIT] err plafond" }
 $indm = ([regex]::Matches($ChaosReportKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CHAOSREPORTKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ChaosReportKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CHAOSREPORTKIT] err indentation test ($indt)" }

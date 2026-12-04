@@ -1,12 +1,14 @@
 # Mandelkraft - volet 183 - kit 18202/19000 - lot 1821
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier arborescencegate : Arborescences de repertoire : porte d acces avec erreurs explicites et reprise a la barre pour la famille arborescence, acteur direct du volet 1
-# CheminGD : ia/rborescence/arborescencegate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/rborescence/arborescencegate.gd
 # TOOLs : arborescencegate_run, arborescencegate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/rborescence", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18202`nvolet: 183`nlot: 1821`nnomkit: arborescencegatekit`ngdb: arborescencegate`nchemin: ia/rborescence/arborescencegate.gd`nversion: 19201`nden: 19000`nresume: metier arborescencegate : Arborescences de repertoire : porte d acces avec erreurs explicites et reprise a la barre pour la famille arborescence, acteur direct du volet 1`noutils: arborescencegate_run, arborescencegate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/arborescencegate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/rborescence", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18202`nvolet: 183`nlot: 1821`nnomkit: arborescencegatekit`ngdb: arborescencegate`nchemin: addons/mandelkrafter/ai/kits/rborescence/arborescencegate.gd`nversion: 19201`nden: 19000`nresume: metier arborescencegate : Arborescences de repertoire : porte d acces avec erreurs explicites et reprise a la barre pour la famille arborescence, acteur direct du volet 1`noutils: arborescencegate_run, arborescencegate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/arborescencegate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "arborescencegatekit"
 const NOM_KIT: String = "arborescencegatekit"
 const MODEL_FILE: String = "ARBORESCENCEGATEKIT"
 const VERSION_KIT: String = "19201"
-const CHEMIN_GD: String = "ia/rborescence/arborescencegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/rborescence/arborescencegate.gd"
 const OUTIL_T1: String = "arborescencegate_run"
 const OUTIL_T2: String = "arborescencegate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/rborescence/arborescencegate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/rborescence/arborescencegate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("arborescencegate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("arborescencegate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/rborescence/arborescencegate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/rborescence/arborescencegate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("arborescencegate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("arborescencegate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

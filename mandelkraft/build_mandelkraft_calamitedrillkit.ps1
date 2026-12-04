@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13218"
 $MF = "CALAMITEDRILLKIT"
-$CheminGd = "ia/calamite/calamitedrill.gd"
-New-Item -ItemType Directory -Force -Path "ia/calamite", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/calamite/calamitedrill.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/calamite", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13218`nver=14217`nden=14000`nlot=1322.7`nvolet=133`nnomkit=calamitedrillkit`ngdb=calamitedrill`ncls=CALAMITEDRILLKIT`nchemin=$CheminGd`nresume=metier calamitedrill : Calamites de chariot : exercice complet de bout en bout avec rapport pour la famille calamite, acteur direct du volet 133.`n"
-Write-FileUtf8Kraft -Chemin "fiches/calamitedrill.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/calamitedrill.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "calamitedrillkit"
 const MF_KIT: String = "CALAMITEDRILLKIT"
 const VER_KIT: String = "14217"
 const GDB_KIT: String = "calamitedrill"
-const CHEMIN_GD: String = "ia/calamite/calamitedrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/calamite/calamitedrill.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("calamitedrill_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("calamitedrill_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/calamite/calamitedrill.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/calamite/calamitedrill.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13218/14000 - lot 1322.7 - volet 133 - calamitedrillkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/calamite/calamitedrill.gd + fiches/calamitedrill.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/calamite/calamitedrill.gd + docs/fiches/calamitedrill.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 133 lot 1322.7, chainage r3 vers le lot suivant.

@@ -569,7 +569,7 @@ if (-not $Ampleur.Contains("func run(") -or -not $Ampleur.Contains("func rapport
 if (-not $Ampleur.Contains("class MetierAmpleur:")) { $problemes++; Write-Host "[AMPLEURKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($Ampleur.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[AMPLEURKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($AmpleurTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[AMPLEURKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($Ampleur, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[AMPLEURKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($Ampleur, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[AMPLEURKIT] err meth ($nmeth != 13)" }
 if (-not $Ampleur.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[AMPLEURKIT] err plafond" }
 $indm = ([regex]::Matches($Ampleur, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[AMPLEURKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($AmpleurTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[AMPLEURKIT] err indentation test ($indt)" }

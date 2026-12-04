@@ -551,7 +551,7 @@ if (-not $CorrCheck.Contains("class_name CorrCheck")) { $problemes++; Write-Host
 if (-not $CorrCheck.Contains("extends RefCounted") -or -not $CorrCheckTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[CORRCHECK] err heritage" }
 if (-not $CorrCheck.Contains("func run(") -or -not $CorrCheck.Contains("func rapport(") -or -not $CorrCheck.Contains("func self_test(")) { $problemes++; Write-Host "[CORRCHECK] err squelette" }
 $ntests = ([regex]::Matches($CorrCheckTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CORRCHECK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($CorrCheck, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CORRCHECK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($CorrCheck, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CORRCHECK] err meth ($nmeth != 13)" }
 if (-not $CorrCheck.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CORRCHECK] err plafond" }
 $indm = ([regex]::Matches($CorrCheck, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CORRCHECK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($CorrCheckTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CORRCHECK] err indentation test ($indt)" }

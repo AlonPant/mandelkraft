@@ -321,6 +321,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[UI] Generation de l interface principale v6.40 (addon mandelkrafter + chargeur main, docs)..." -ForegroundColor Cyan
@@ -3857,7 +3859,7 @@ func _log(msg: String) -> void:
 #     qu un chargeur minimal qui instancie l addon. tous les autres
 #     modules du projet vivent dans addons/mandelkrafter/ai/...
 # ---------------------------------------------------------------------------
-$AddonDir = "$TargetDir\addons\mandelkrafter"
+$AddonDir = "$TargetDir/addons/mandelkrafter"
 if (-not (Test-Path -LiteralPath $AddonDir)) {
     New-Item -ItemType Directory -Path $AddonDir -Force | Out-Null
 }
@@ -3971,7 +3973,7 @@ func count() -> int:
 func clear_prefs() -> void:
 	_valeurs.clear()
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\ui\ui_prefs.gd" $UiPrefs
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/ui_prefs.gd" $UiPrefs
 
 # ---------------------------------------------------------------------------
 # 3. ui_prefs_test.gd : 7 tests headless
@@ -4101,7 +4103,7 @@ func test_plafond() -> String:
 		return "mettre a jour une cle existante devrait rester possible"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\ui_prefs_test.gd" $UiPrefsTest
+Write-FileUtf8 "$TargetDir/tests/ui_prefs_test.gd" $UiPrefsTest
 
 # ---------------------------------------------------------------------------
 # 5. ui_toast.gd : messages transitoires (class_name UiToast)
@@ -4146,7 +4148,7 @@ func actifs(maintenant_s: float) -> Array:
 func vide() -> bool:
 	return (_messages as Array).is_empty()
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\ui\ui_toast.gd" $UiToast
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/ui_toast.gd" $UiToast
 
 # ---------------------------------------------------------------------------
 # 6. ui_toast_test.gd : 7 tests headless
@@ -4240,7 +4242,7 @@ func test_ordre_chronologique() -> String:
 		return "l ordre d arrivee devrait etre conserve"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\ui_toast_test.gd" $UiToastTest
+Write-FileUtf8 "$TargetDir/tests/ui_toast_test.gd" $UiToastTest
 
 
 # ---------------------------------------------------------------------------

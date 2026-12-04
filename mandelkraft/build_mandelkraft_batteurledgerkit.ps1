@@ -1,12 +1,14 @@
 # Mandelkraft - volet 184 - kit 18390/19000 - lot 1839
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier batteurledger : Batteurs de beurre : etat des evenements horodate pour la famille batteur, acteur direct du volet 184.
-# CheminGD : ia/batteur/batteurledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/batteur/batteurledger.gd
 # TOOLs : batteurledger_run, batteurledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/batteur", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18390`nvolet: 184`nlot: 1839`nnomkit: batteurledgerkit`ngdb: batteurledger`nchemin: ia/batteur/batteurledger.gd`nversion: 19389`nden: 19000`nresume: metier batteurledger : Batteurs de beurre : etat des evenements horodate pour la famille batteur, acteur direct du volet 184.`noutils: batteurledger_run, batteurledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/batteurledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/batteur", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18390`nvolet: 184`nlot: 1839`nnomkit: batteurledgerkit`ngdb: batteurledger`nchemin: addons/mandelkrafter/ai/kits/batteur/batteurledger.gd`nversion: 19389`nden: 19000`nresume: metier batteurledger : Batteurs de beurre : etat des evenements horodate pour la famille batteur, acteur direct du volet 184.`noutils: batteurledger_run, batteurledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/batteurledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "batteurledgerkit"
 const NOM_KIT: String = "batteurledgerkit"
 const MODEL_FILE: String = "BATTEURLEDGERKIT"
 const VERSION_KIT: String = "19389"
-const CHEMIN_GD: String = "ia/batteur/batteurledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/batteur/batteurledger.gd"
 const OUTIL_T1: String = "batteurledger_run"
 const OUTIL_T2: String = "batteurledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/batteur/batteurledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/batteur/batteurledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("batteurledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("batteurledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/batteur/batteurledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/batteur/batteurledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("batteurledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("batteurledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

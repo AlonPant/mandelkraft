@@ -1,12 +1,14 @@
 # Mandelkraft - volet 145 - kit 14424/15000 - lot 1443
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier catairemark : Cataires de marchand : marqueur et recherche rapide par empreinte pour la famille cataire, acteur direct du volet 145.
-# CheminGD : ia/cataire/catairemark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cataire/catairemark.gd
 # TOOLs : catairemark_run, catairemark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cataire", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14424`nvolet: 145`nlot: 1443`nnomkit: catairemarkkit`ngdb: catairemark`nchemin: ia/cataire/catairemark.gd`nversion: 15423`nden: 15000`nresume: metier catairemark : Cataires de marchand : marqueur et recherche rapide par empreinte pour la famille cataire, acteur direct du volet 145.`noutils: catairemark_run, catairemark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/catairemark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cataire", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14424`nvolet: 145`nlot: 1443`nnomkit: catairemarkkit`ngdb: catairemark`nchemin: addons/mandelkrafter/ai/kits/cataire/catairemark.gd`nversion: 15423`nden: 15000`nresume: metier catairemark : Cataires de marchand : marqueur et recherche rapide par empreinte pour la famille cataire, acteur direct du volet 145.`noutils: catairemark_run, catairemark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/catairemark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "catairemarkkit"
 const NOM_KIT: String = "catairemarkkit"
 const MODEL_FILE: String = "CATAIREMARKKIT"
 const VERSION_KIT: String = "15423"
-const CHEMIN_GD: String = "ia/cataire/catairemark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cataire/catairemark.gd"
 const OUTIL_T1: String = "catairemark_run"
 const OUTIL_T2: String = "catairemark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cataire/catairemark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cataire/catairemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("catairemark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("catairemark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cataire/catairemark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cataire/catairemark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("catairemark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("catairemark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

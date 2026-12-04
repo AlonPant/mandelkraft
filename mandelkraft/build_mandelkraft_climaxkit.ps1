@@ -584,7 +584,7 @@ if (-not $Climax.Contains("class_name Climax")) { $problemes++; Write-Host "[CLI
 if (-not $Climax.Contains("extends RefCounted") -or -not $ClimaxTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[CLIMAX] err heritage" }
 if (-not $Climax.Contains("func run(") -or -not $Climax.Contains("func rapport(") -or -not $Climax.Contains("func self_test(")) { $problemes++; Write-Host "[CLIMAX] err squelette" }
 $ntests = ([regex]::Matches($ClimaxTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CLIMAX] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($Climax, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CLIMAX] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($Climax, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CLIMAX] err meth ($nmeth != 13)" }
 if (-not $Climax.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CLIMAX] err plafond" }
 $indm = ([regex]::Matches($Climax, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CLIMAX] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ClimaxTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CLIMAX] err indentation test ($indt)" }

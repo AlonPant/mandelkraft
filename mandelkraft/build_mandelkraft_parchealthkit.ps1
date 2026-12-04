@@ -1260,7 +1260,7 @@ if (-not $ParcHealthKit.Contains("func run(") -or -not $ParcHealthKit.Contains("
 if (-not $ParcHealthKit.Contains("class MetierParcHealthKit:")) { $problemes++; Write-Host "[PARCHEALTHKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ParcHealthKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[PARCHEALTHKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ParcHealthKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PARCHEALTHKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ParcHealthKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PARCHEALTHKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ParcHealthKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PARCHEALTHKIT] err meth ($nmeth != 13)" }
 if (-not $ParcHealthKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PARCHEALTHKIT] err plafond" }
 $indm = ([regex]::Matches($ParcHealthKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PARCHEALTHKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ParcHealthKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PARCHEALTHKIT] err indentation test ($indt)" }

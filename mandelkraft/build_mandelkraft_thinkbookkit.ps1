@@ -569,7 +569,7 @@ if (-not $ThinkBook.Contains("func run(") -or -not $ThinkBook.Contains("func rap
 if (-not $ThinkBook.Contains("class MetierThinkBook:")) { $problemes++; Write-Host "[THINKBOOKKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ThinkBook.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[THINKBOOKKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ThinkBookTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[THINKBOOKKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ThinkBook, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[THINKBOOKKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ThinkBook, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[THINKBOOKKIT] err meth ($nmeth != 13)" }
 if (-not $ThinkBook.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[THINKBOOKKIT] err plafond" }
 $indm = ([regex]::Matches($ThinkBook, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[THINKBOOKKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ThinkBookTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[THINKBOOKKIT] err indentation test ($indt)" }

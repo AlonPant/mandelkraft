@@ -581,7 +581,7 @@ if (-not $ChantierCheck.Contains("class_name ChantierCheck")) { $problemes++; Wr
 if (-not $ChantierCheck.Contains("extends RefCounted") -or -not $ChantierCheckTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[CHANTIERCHECK] err heritage" }
 if (-not $ChantierCheck.Contains("func run(") -or -not $ChantierCheck.Contains("func rapport(") -or -not $ChantierCheck.Contains("func self_test(")) { $problemes++; Write-Host "[CHANTIERCHECK] err squelette" }
 $ntests = ([regex]::Matches($ChantierCheckTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CHANTIERCHECK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ChantierCheck, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CHANTIERCHECK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ChantierCheck, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CHANTIERCHECK] err meth ($nmeth != 13)" }
 if (-not $ChantierCheck.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CHANTIERCHECK] err plafond" }
 $indm = ([regex]::Matches($ChantierCheck, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CHANTIERCHECK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ChantierCheckTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CHANTIERCHECK] err indentation test ($indt)" }

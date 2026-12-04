@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13193"
 $MF = "CACHOUGATEKIT"
-$CheminGd = "ia/cachou/cachougate.gd"
-New-Item -ItemType Directory -Force -Path "ia/cachou", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/cachou/cachougate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cachou", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13193`nver=14192`nden=14000`nlot=1320.2`nvolet=132`nnomkit=cachougatekit`ngdb=cachougate`ncls=CACHOUGATEKIT`nchemin=$CheminGd`nresume=metier cachougate : Cachous de camaieu : porte d acces avec erreurs explicites et reprise a la barre pour la famille cachou, acteur direct du volet 132.`n"
-Write-FileUtf8Kraft -Chemin "fiches/cachougate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/cachougate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "cachougatekit"
 const MF_KIT: String = "CACHOUGATEKIT"
 const VER_KIT: String = "14192"
 const GDB_KIT: String = "cachougate"
-const CHEMIN_GD: String = "ia/cachou/cachougate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cachou/cachougate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("cachougate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("cachougate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/cachou/cachougate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/cachou/cachougate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13193/14000 - lot 1320.2 - volet 132 - cachougatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/cachou/cachougate.gd + fiches/cachougate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/cachou/cachougate.gd + docs/fiches/cachougate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 132 lot 1320.2, chainage r3 vers le lot suivant.

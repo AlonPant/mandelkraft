@@ -565,7 +565,7 @@ if (-not $FlowMap.Contains("class_name FlowMap")) { $problemes++; Write-Host "[F
 if (-not $FlowMap.Contains("extends RefCounted") -or -not $FlowMapTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[FLOWMAP] err heritage" }
 if (-not $FlowMap.Contains("func run(") -or -not $FlowMap.Contains("func rapport(") -or -not $FlowMap.Contains("func self_test(")) { $problemes++; Write-Host "[FLOWMAP] err squelette" }
 $ntests = ([regex]::Matches($FlowMapTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[FLOWMAP] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($FlowMap, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[FLOWMAP] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($FlowMap, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[FLOWMAP] err meth ($nmeth != 13)" }
 if (-not $FlowMap.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[FLOWMAP] err plafond" }
 $indm = ([regex]::Matches($FlowMap, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[FLOWMAP] err indentation module ($indm)" }
 $indt = ([regex]::Matches($FlowMapTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[FLOWMAP] err indentation test ($indt)" }

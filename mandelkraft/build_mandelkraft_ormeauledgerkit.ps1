@@ -1,12 +1,14 @@
 # Mandelkraft - volet 151 - kit 15017/16000 - lot 1502
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier ormeauledger : Ormeaux de quenouille : etat des evenements horodate pour la famille ormeau, acteur direct du volet 151.
-# CheminGD : ia/ormeau/ormeauledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/ormeau/ormeauledger.gd
 # TOOLs : ormeauledger_run, ormeauledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/ormeau", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15017`nvolet: 151`nlot: 1502`nnomkit: ormeauledgerkit`ngdb: ormeauledger`nchemin: ia/ormeau/ormeauledger.gd`nversion: 16016`nden: 16000`nresume: metier ormeauledger : Ormeaux de quenouille : etat des evenements horodate pour la famille ormeau, acteur direct du volet 151.`noutils: ormeauledger_run, ormeauledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/ormeauledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/ormeau", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15017`nvolet: 151`nlot: 1502`nnomkit: ormeauledgerkit`ngdb: ormeauledger`nchemin: addons/mandelkrafter/ai/kits/ormeau/ormeauledger.gd`nversion: 16016`nden: 16000`nresume: metier ormeauledger : Ormeaux de quenouille : etat des evenements horodate pour la famille ormeau, acteur direct du volet 151.`noutils: ormeauledger_run, ormeauledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/ormeauledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "ormeauledgerkit"
 const NOM_KIT: String = "ormeauledgerkit"
 const MODEL_FILE: String = "ORMEAULEDGERKIT"
 const VERSION_KIT: String = "16016"
-const CHEMIN_GD: String = "ia/ormeau/ormeauledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/ormeau/ormeauledger.gd"
 const OUTIL_T1: String = "ormeauledger_run"
 const OUTIL_T2: String = "ormeauledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/ormeau/ormeauledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/ormeau/ormeauledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("ormeauledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("ormeauledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/ormeau/ormeauledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/ormeau/ormeauledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("ormeauledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("ormeauledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

@@ -581,7 +581,7 @@ if (-not $A11yKey.Contains("class_name A11yKey")) { $problemes++; Write-Host "[A
 if (-not $A11yKey.Contains("extends RefCounted") -or -not $A11yKeyTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[A11YKEY] err heritage" }
 if (-not $A11yKey.Contains("func run(") -or -not $A11yKey.Contains("func rapport(") -or -not $A11yKey.Contains("func self_test(")) { $problemes++; Write-Host "[A11YKEY] err squelette" }
 $ntests = ([regex]::Matches($A11yKeyTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[A11YKEY] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($A11yKey, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[A11YKEY] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($A11yKey, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[A11YKEY] err meth ($nmeth != 13)" }
 if (-not $A11yKey.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[A11YKEY] err plafond" }
 $indm = ([regex]::Matches($A11yKey, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[A11YKEY] err indentation module ($indm)" }
 $indt = ([regex]::Matches($A11yKeyTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[A11YKEY] err indentation test ($indt)" }

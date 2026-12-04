@@ -569,7 +569,7 @@ if (-not $GridExport.Contains("class_name GridExport")) { $problemes++; Write-Ho
 if (-not $GridExport.Contains("extends RefCounted") -or -not $GridExportTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[GRIDEXPORT] err heritage" }
 if (-not $GridExport.Contains("func run(") -or -not $GridExport.Contains("func rapport(") -or -not $GridExport.Contains("func self_test(")) { $problemes++; Write-Host "[GRIDEXPORT] err squelette" }
 $ntests = ([regex]::Matches($GridExportTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[GRIDEXPORT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($GridExport, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[GRIDEXPORT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($GridExport, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[GRIDEXPORT] err meth ($nmeth != 13)" }
 if (-not $GridExport.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[GRIDEXPORT] err plafond" }
 $indm = ([regex]::Matches($GridExport, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[GRIDEXPORT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($GridExportTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[GRIDEXPORT] err indentation test ($indt)" }

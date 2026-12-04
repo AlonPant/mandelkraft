@@ -569,7 +569,7 @@ if (-not $InputChaos.Contains("func run(") -or -not $InputChaos.Contains("func r
 if (-not $InputChaos.Contains("class MetierInputChaos:")) { $problemes++; Write-Host "[INPUTCHAOSKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($InputChaos.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[INPUTCHAOSKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($InputChaosTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[INPUTCHAOSKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($InputChaos, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[INPUTCHAOSKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($InputChaos, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[INPUTCHAOSKIT] err meth ($nmeth != 13)" }
 if (-not $InputChaos.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[INPUTCHAOSKIT] err plafond" }
 $indm = ([regex]::Matches($InputChaos, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[INPUTCHAOSKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($InputChaosTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[INPUTCHAOSKIT] err indentation test ($indt)" }

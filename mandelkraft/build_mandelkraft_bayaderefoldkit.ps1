@@ -1,12 +1,14 @@
 # Mandelkraft - volet 174 - kit 17323/18000 - lot 1733
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bayaderefold : Bayaderes de parade : pliage de cas identiques avec consommation pour la famille bayadere, acteur direct du volet 174.
-# CheminGD : ia/bayadere/bayaderefold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bayadere/bayaderefold.gd
 # TOOLs : bayaderefold_run, bayaderefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bayadere", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17323`nvolet: 174`nlot: 1733`nnomkit: bayaderefoldkit`ngdb: bayaderefold`nchemin: ia/bayadere/bayaderefold.gd`nversion: 18322`nden: 18000`nresume: metier bayaderefold : Bayaderes de parade : pliage de cas identiques avec consommation pour la famille bayadere, acteur direct du volet 174.`noutils: bayaderefold_run, bayaderefold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bayaderefold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bayadere", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17323`nvolet: 174`nlot: 1733`nnomkit: bayaderefoldkit`ngdb: bayaderefold`nchemin: addons/mandelkrafter/ai/kits/bayadere/bayaderefold.gd`nversion: 18322`nden: 18000`nresume: metier bayaderefold : Bayaderes de parade : pliage de cas identiques avec consommation pour la famille bayadere, acteur direct du volet 174.`noutils: bayaderefold_run, bayaderefold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bayaderefold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bayaderefoldkit"
 const NOM_KIT: String = "bayaderefoldkit"
 const MODEL_FILE: String = "BAYADEREFOLDKIT"
 const VERSION_KIT: String = "18322"
-const CHEMIN_GD: String = "ia/bayadere/bayaderefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bayadere/bayaderefold.gd"
 const OUTIL_T1: String = "bayaderefold_run"
 const OUTIL_T2: String = "bayaderefold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bayadere/bayaderefold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bayadere/bayaderefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bayaderefold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bayaderefold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bayadere/bayaderefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bayadere/bayaderefold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bayaderefold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bayaderefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

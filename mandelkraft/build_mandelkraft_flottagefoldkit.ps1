@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13405"
 $MF = "FLOTTAGEFOLDKIT"
-$CheminGd = "ia/flottage/flottagefold.gd"
-New-Item -ItemType Directory -Force -Path "ia/flottage", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/flottage/flottagefold.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/flottage", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13405`nver=14404`nden=14000`nlot=1341.4`nvolet=135`nnomkit=flottagefoldkit`ngdb=flottagefold`ncls=FLOTTAGEFOLDKIT`nchemin=$CheminGd`nresume=metier flottagefold : Flottages de fourreau : pliage de cas identiques avec consommation pour la famille flottage, acteur direct du volet 135.`n"
-Write-FileUtf8Kraft -Chemin "fiches/flottagefold.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/flottagefold.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "flottagefoldkit"
 const MF_KIT: String = "FLOTTAGEFOLDKIT"
 const VER_KIT: String = "14404"
 const GDB_KIT: String = "flottagefold"
-const CHEMIN_GD: String = "ia/flottage/flottagefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/flottage/flottagefold.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("flottagefold_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("flottagefold_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/flottage/flottagefold.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/flottage/flottagefold.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13405/14000 - lot 1341.4 - volet 135 - flottagefoldkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/flottage/flottagefold.gd + fiches/flottagefold.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/flottage/flottagefold.gd + docs/fiches/flottagefold.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 135 lot 1341.4, chainage r3 vers le lot suivant.

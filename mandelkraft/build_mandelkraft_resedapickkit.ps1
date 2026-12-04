@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K14022"
 $MF = "RESEDAPICKKIT"
-$CheminGd = "ia/reseda/resedapick.gd"
-New-Item -ItemType Directory -Force -Path "ia/reseda", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/reseda/resedapick.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/reseda", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=14022`nver=15021`nden=15000`nlot=1403.1`nvolet=141`nnomkit=resedapickkit`ngdb=resedapick`ncls=RESEDAPICKKIT`nchemin=$CheminGd`nresume=metier resedapick : Resedas de toile : echantillonneur selectif pondere pour la famille reseda, acteur direct du volet 141.`n"
-Write-FileUtf8Kraft -Chemin "fiches/resedapick.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/resedapick.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "resedapickkit"
 const MF_KIT: String = "RESEDAPICKKIT"
 const VER_KIT: String = "15021"
 const GDB_KIT: String = "resedapick"
-const CHEMIN_GD: String = "ia/reseda/resedapick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/reseda/resedapick.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("resedapick_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("resedapick_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/reseda/resedapick.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/reseda/resedapick.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 14022/15000 - lot 1403.1 - volet 141 - resedapickkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/reseda/resedapick.gd + fiches/resedapick.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/reseda/resedapick.gd + docs/fiches/resedapick.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 141 lot 1403.1, chainage r3 vers le lot suivant.

@@ -1,12 +1,15 @@
 # Mandelkraft - volet 121 - kit 12062/13000 - lot 1207
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
-# CheminGD : ia/radoub/radoubledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/radoub/radoubledger.gd
 # Metier : metier radoubledger : Radoubs de guibelandre : etat des evenements horodate pour la famille radoub, acteur direct du volet 121
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "ia"
-New-Item -ItemType Directory -Force -Path "ia/radoub", "tests", "fiches" | Out-Null
-$CheminGd = "ia/radoub/radoubledger.gd"
+$Racine = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/radoub", "tests", "docs/fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/radoub/radoubledger.gd"
 function Write-FileUtf8Kraft {
     param([string]$Chemin, [string]$Contenu)
     if ([string]::IsNullOrEmpty($Contenu)) {
@@ -26,13 +29,13 @@ function Write-FileUtf8Kraft {
 $FicheTxt = "kit=12062`n"
 $FicheTxt = $FicheTxt + "nom=radoubledgerkit`n"
 $FicheTxt = $FicheTxt + "cls=RADOUBLEDGERKIT`n"
-$FicheTxt = $FicheTxt + "chemin=ia/radoub/radoubledger.gd`n"
+$FicheTxt = $FicheTxt + "chemin=addons/mandelkrafter/ai/kits/radoub/radoubledger.gd`n"
 $FicheTxt = $FicheTxt + "volet=121`n"
 $FicheTxt = $FicheTxt + "lot=1207`n"
 $FicheTxt = $FicheTxt + "den=13000`n"
 $FicheTxt = $FicheTxt + "ver=13061`n"
 $FicheTxt = $FicheTxt + "resume=metier radoubledger : Radoubs de guibelandre : etat des evenements horodate pour la famille radoub, acteur direct du volet 121`n"
-[void](Write-FileUtf8Kraft -Chemin "fiches/radoubledger.md" -Contenu ("fiche radoubledgerkit`n" + $FicheTxt))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/radoubledger.md" -Contenu ("fiche radoubledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
 
@@ -44,7 +47,7 @@ const NOM_KIT: String = "radoubledgerkit"
 const MF_TAG: String = "RADOUBLEDGERKIT"
 const VER_TAG: String = "r3 13061"
 const GDB_NOM: String = "radoubledger"
-const CHEMIN_GD: String = "ia/radoub/radoubledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/radoub/radoubledger.gd"
 const PROBE_BOUCLE_ETAT: int = 3
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -396,15 +399,15 @@ func test_extension_19() -> bool:
 # note r3 1 : gabarit reconstruit de facon deterministic (2026-11-27), aucun canvas hydrate de reference
 # note r3 2 : 25 tests egalises (6 base + test_extension_1..19), marqueurs ext_mark_1..19
 # note r3 3 : garde D1 double : fichier vide refuse, fin de ligne relue apres ecriture
-# note r3 4 : CheminGD unique, jamais de double prefixe ia/
+# note r3 4 : CheminGD unique, jamais de double prefixe addons/mandelkrafter/ai/kits/
 # note r3 5 : journal borne 64, etat borne 128, export minimum 4 clefs
 # note r3 6 : paliers A/B/C a 10/20/30, eglilogue 3 etats
 # note r3 7 : run() expose 11 methodes : run report stats paliers calibrage export recherche config journal detail aide
 # note r3 8 : self_test retourne score/total avec 25 verdicts
 # note r3 9 : verificateur ps1 exige 25 tests, test_extension_19, ext_mark_1, KIT_TAG
-# note r3 10 : refus API Godot 3 : OS.get_ticks, instance(, yield(, export var, onready var, pop_front
+# note r3 10 : refus API Godot 3 : motifs historiques interdits
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
-# note r3 12 : fiche md ecrite dans fiches/, verdicts dans fiches/radoubledger_verdicts.txt
+# note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/radoubledger_verdicts.txt
 # note r3 13 : volet 121, lot 1207, kit 12062, den 13000, ver 13061, mf RADOUBLEDGERKIT
 # note r3 14 : metier metier radoubledger : Radoubs de guibelandre : etat des evenements horodate pour la famille radoub, acteur direct du volet 121
 # note r3 15 : zone reservee de calage, ne pas modifier
@@ -498,10 +501,10 @@ $Verdicts = @()
 $Verdicts += "kit 12062 monolithe radoubledgerkit : structure r3 verifiee"
 $Verdicts += "25 tests egalises : 6 base + test_extension_1..19"
 $Verdicts += "garde D1 : fichier vide ou sans fin de ligne corrige et relu"
-$Verdicts += "chemin unique : ia/radoub/radoubledger.gd"
+$Verdicts += "chemin unique : addons/mandelkrafter/ai/kits/radoub/radoubledger.gd"
 $Verdicts += "den 13000, ver 13061, volet 121, lot 1207"
-[void](Write-FileUtf8Kraft -Chemin "fiches/radoubledger_verdicts.txt" -Contenu ($Verdicts -join "`n"))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/radoubledger_verdicts.txt" -Contenu ($Verdicts -join "`n"))
 Write-Host "monolithe radoubledgerkit termine : radoubledgerkit r3 13061 (kit 12062, lot 1207, volet 121, den 13000)"
 # endnote r3 1 : monolithe autonome, dependance zero, ascii pur
 # endnote r3 2 : empreinte canvas : run/lot_w121.md5
-# endnote r3 3 : gabarit r3 deterministic 2026-11-27, fiches roadmaps reelles
+# endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles

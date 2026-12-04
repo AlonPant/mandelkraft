@@ -1,12 +1,14 @@
 # Mandelkraft - volet 170 - kit 16926/17000 - lot 1693
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cauriledger : Cauris de tribut : etat des evenements horodate pour la famille cauri, acteur direct du volet 170.
-# CheminGD : ia/cauri/cauriledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cauri/cauriledger.gd
 # TOOLs : cauriledger_run, cauriledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cauri", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16926`nvolet: 170`nlot: 1693`nnomkit: cauriledgerkit`ngdb: cauriledger`nchemin: ia/cauri/cauriledger.gd`nversion: 17925`nden: 17000`nresume: metier cauriledger : Cauris de tribut : etat des evenements horodate pour la famille cauri, acteur direct du volet 170.`noutils: cauriledger_run, cauriledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cauriledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cauri", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16926`nvolet: 170`nlot: 1693`nnomkit: cauriledgerkit`ngdb: cauriledger`nchemin: addons/mandelkrafter/ai/kits/cauri/cauriledger.gd`nversion: 17925`nden: 17000`nresume: metier cauriledger : Cauris de tribut : etat des evenements horodate pour la famille cauri, acteur direct du volet 170.`noutils: cauriledger_run, cauriledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cauriledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cauriledgerkit"
 const NOM_KIT: String = "cauriledgerkit"
 const MODEL_FILE: String = "CAURILEDGERKIT"
 const VERSION_KIT: String = "17925"
-const CHEMIN_GD: String = "ia/cauri/cauriledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cauri/cauriledger.gd"
 const OUTIL_T1: String = "cauriledger_run"
 const OUTIL_T2: String = "cauriledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cauri/cauriledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cauri/cauriledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cauriledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cauriledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cauri/cauriledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cauri/cauriledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cauriledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cauriledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

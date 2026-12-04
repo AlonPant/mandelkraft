@@ -519,7 +519,7 @@ if (-not $PlanHorizon.Contains("class_name PlanHorizon")) { $problemes++; Write-
 if (-not $PlanHorizon.Contains("extends RefCounted") -or -not $PlanHorizonTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[PLANHORIZON] err heritage" }
 if (-not $PlanHorizon.Contains("func run(") -or -not $PlanHorizon.Contains("func rapport(") -or -not $PlanHorizon.Contains("func self_test(")) { $problemes++; Write-Host "[PLANHORIZON] err squelette" }
 $ntests = ([regex]::Matches($PlanHorizonTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PLANHORIZON] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PlanHorizon, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PLANHORIZON] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PlanHorizon, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PLANHORIZON] err meth ($nmeth != 13)" }
 if (-not $PlanHorizon.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PLANHORIZON] err plafond" }
 $indm = ([regex]::Matches($PlanHorizon, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PLANHORIZON] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PlanHorizonTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PLANHORIZON] err indentation test ($indt)" }

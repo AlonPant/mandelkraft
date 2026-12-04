@@ -1,12 +1,14 @@
 # Mandelkraft - volet 150 - kit 14999/15000 - lot 1500
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier opoponaxledger : gouvernance bilan des 15000 : etat des evenements horodate pour la famille opoponax, acteur direct du volet 150.
-# CheminGD : ia/opoponax/opoponaxledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/opoponax/opoponaxledger.gd
 # TOOLs : opoponaxledger_run, opoponaxledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/opoponax", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14999`nvolet: 150`nlot: 1500`nnomkit: opoponaxledgerkit`ngdb: opoponaxledger`nchemin: ia/opoponax/opoponaxledger.gd`nversion: 15998`nden: 15000`nresume: metier opoponaxledger : gouvernance bilan des 15000 : etat des evenements horodate pour la famille opoponax, acteur direct du volet 150.`noutils: opoponaxledger_run, opoponaxledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/opoponaxledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/opoponax", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14999`nvolet: 150`nlot: 1500`nnomkit: opoponaxledgerkit`ngdb: opoponaxledger`nchemin: addons/mandelkrafter/ai/kits/opoponax/opoponaxledger.gd`nversion: 15998`nden: 15000`nresume: metier opoponaxledger : gouvernance bilan des 15000 : etat des evenements horodate pour la famille opoponax, acteur direct du volet 150.`noutils: opoponaxledger_run, opoponaxledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/opoponaxledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "opoponaxledgerkit"
 const NOM_KIT: String = "opoponaxledgerkit"
 const MODEL_FILE: String = "OPOPONAXLEDGERKIT"
 const VERSION_KIT: String = "15998"
-const CHEMIN_GD: String = "ia/opoponax/opoponaxledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/opoponax/opoponaxledger.gd"
 const OUTIL_T1: String = "opoponaxledger_run"
 const OUTIL_T2: String = "opoponaxledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/opoponax/opoponaxledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/opoponax/opoponaxledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("opoponaxledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("opoponaxledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/opoponax/opoponaxledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/opoponax/opoponaxledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("opoponaxledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("opoponaxledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

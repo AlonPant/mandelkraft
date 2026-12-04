@@ -1,12 +1,14 @@
 # Mandelkraft - volet 189 - kit 18872/19000 - lot 1888
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier camaieudrill : Camaieus de grisaille : exercice complet de bout en bout avec rapport pour la famille camaieu, acteur direct du volet 189.
-# CheminGD : ia/camaieu/camaieudrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/camaieu/camaieudrill.gd
 # TOOLs : camaieudrill_run, camaieudrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/camaieu", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18872`nvolet: 189`nlot: 1888`nnomkit: camaieudrillkit`ngdb: camaieudrill`nchemin: ia/camaieu/camaieudrill.gd`nversion: 19871`nden: 19000`nresume: metier camaieudrill : Camaieus de grisaille : exercice complet de bout en bout avec rapport pour la famille camaieu, acteur direct du volet 189.`noutils: camaieudrill_run, camaieudrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/camaieudrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/camaieu", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18872`nvolet: 189`nlot: 1888`nnomkit: camaieudrillkit`ngdb: camaieudrill`nchemin: addons/mandelkrafter/ai/kits/camaieu/camaieudrill.gd`nversion: 19871`nden: 19000`nresume: metier camaieudrill : Camaieus de grisaille : exercice complet de bout en bout avec rapport pour la famille camaieu, acteur direct du volet 189.`noutils: camaieudrill_run, camaieudrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/camaieudrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "camaieudrillkit"
 const NOM_KIT: String = "camaieudrillkit"
 const MODEL_FILE: String = "CAMAIEUDRILLKIT"
 const VERSION_KIT: String = "19871"
-const CHEMIN_GD: String = "ia/camaieu/camaieudrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/camaieu/camaieudrill.gd"
 const OUTIL_T1: String = "camaieudrill_run"
 const OUTIL_T2: String = "camaieudrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/camaieu/camaieudrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/camaieu/camaieudrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("camaieudrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("camaieudrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/camaieu/camaieudrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/camaieu/camaieudrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("camaieudrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("camaieudrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

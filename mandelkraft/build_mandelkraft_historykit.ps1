@@ -33,6 +33,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[HISTORYKIT] installation du module historiques v6.39..." -ForegroundColor Cyan
@@ -215,7 +217,7 @@ func clear_all() -> Dictionary:
 func report() -> String:
 	return "historique : " + str(count()) + " version(s) conservee(s)."
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\history_store.gd" $HistoryStore
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/history_store.gd" $HistoryStore
 
 # ---------------------------------------------------------------------------
 # 2. history_store_test.gd : 8 tests headless (dossier isole nettoye)
@@ -360,7 +362,7 @@ func test_clear_et_report() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\history_store_test.gd" $HistoryStoreTest
+Write-FileUtf8 "$TargetDir/tests/history_store_test.gd" $HistoryStoreTest
 
 # ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
@@ -493,7 +495,7 @@ func clear() -> Dictionary:
 	out["ok"] = true
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\ui\cmd_history.gd" $CmdHistory
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/cmd_history.gd" $CmdHistory
 
 # ---------------------------------------------------------------------------
 # 4. tests/cmd_history_test.gd : 4 tests headless (fichier temporaire
@@ -603,7 +605,7 @@ func test_cap_et_effacement() -> String:
 		return "l historique devrait etre vide apres clear"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\cmd_history_test.gd" $CmdHistoryTest
+Write-FileUtf8 "$TargetDir/tests/cmd_history_test.gd" $CmdHistoryTest
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe (HistoryStore + CmdHistory + RecentFiles)
 # ---------------------------------------------------------------------------

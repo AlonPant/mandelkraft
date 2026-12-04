@@ -1,12 +1,14 @@
 # Mandelkraft - volet 179 - kit 17884/18000 - lot 1789
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cloaquegate : Cloaques de purge : porte d acces avec erreurs explicites et reprise a la barre pour la famille cloaque, acteur direct du volet 179.
-# CheminGD : ia/cloaque/cloaquegate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cloaque/cloaquegate.gd
 # TOOLs : cloaquegate_run, cloaquegate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cloaque", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17884`nvolet: 179`nlot: 1789`nnomkit: cloaquegatekit`ngdb: cloaquegate`nchemin: ia/cloaque/cloaquegate.gd`nversion: 18883`nden: 18000`nresume: metier cloaquegate : Cloaques de purge : porte d acces avec erreurs explicites et reprise a la barre pour la famille cloaque, acteur direct du volet 179.`noutils: cloaquegate_run, cloaquegate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cloaquegate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cloaque", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17884`nvolet: 179`nlot: 1789`nnomkit: cloaquegatekit`ngdb: cloaquegate`nchemin: addons/mandelkrafter/ai/kits/cloaque/cloaquegate.gd`nversion: 18883`nden: 18000`nresume: metier cloaquegate : Cloaques de purge : porte d acces avec erreurs explicites et reprise a la barre pour la famille cloaque, acteur direct du volet 179.`noutils: cloaquegate_run, cloaquegate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cloaquegate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cloaquegatekit"
 const NOM_KIT: String = "cloaquegatekit"
 const MODEL_FILE: String = "CLOAQUEGATEKIT"
 const VERSION_KIT: String = "18883"
-const CHEMIN_GD: String = "ia/cloaque/cloaquegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cloaque/cloaquegate.gd"
 const OUTIL_T1: String = "cloaquegate_run"
 const OUTIL_T2: String = "cloaquegate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cloaque/cloaquegate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cloaque/cloaquegate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cloaquegate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cloaquegate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cloaque/cloaquegate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cloaque/cloaquegate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cloaquegate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cloaquegate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

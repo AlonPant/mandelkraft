@@ -1,12 +1,14 @@
 # Mandelkraft - volet 154 - kit 15384/16000 - lot 1539
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier douzaingate : Douzains de broche : porte d acces avec erreurs explicites et reprise a la barre pour la famille douzain, acteur direct du volet 154.
-# CheminGD : ia/douzain/douzaingate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/douzain/douzaingate.gd
 # TOOLs : douzaingate_run, douzaingate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/douzain", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15384`nvolet: 154`nlot: 1539`nnomkit: douzaingatekit`ngdb: douzaingate`nchemin: ia/douzain/douzaingate.gd`nversion: 16383`nden: 16000`nresume: metier douzaingate : Douzains de broche : porte d acces avec erreurs explicites et reprise a la barre pour la famille douzain, acteur direct du volet 154.`noutils: douzaingate_run, douzaingate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/douzaingate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/douzain", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15384`nvolet: 154`nlot: 1539`nnomkit: douzaingatekit`ngdb: douzaingate`nchemin: addons/mandelkrafter/ai/kits/douzain/douzaingate.gd`nversion: 16383`nden: 16000`nresume: metier douzaingate : Douzains de broche : porte d acces avec erreurs explicites et reprise a la barre pour la famille douzain, acteur direct du volet 154.`noutils: douzaingate_run, douzaingate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/douzaingate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "douzaingatekit"
 const NOM_KIT: String = "douzaingatekit"
 const MODEL_FILE: String = "DOUZAINGATEKIT"
 const VERSION_KIT: String = "16383"
-const CHEMIN_GD: String = "ia/douzain/douzaingate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/douzain/douzaingate.gd"
 const OUTIL_T1: String = "douzaingate_run"
 const OUTIL_T2: String = "douzaingate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/douzain/douzaingate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/douzain/douzaingate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("douzaingate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("douzaingate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/douzain/douzaingate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/douzain/douzaingate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("douzaingate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("douzaingate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

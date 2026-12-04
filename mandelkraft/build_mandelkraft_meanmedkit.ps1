@@ -563,7 +563,7 @@ if (-not $MeanMed.Contains("class_name MeanMed")) { $problemes++; Write-Host "[M
 if (-not $MeanMed.Contains("extends RefCounted") -or -not $MeanMedTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[MEANMED] err heritage" }
 if (-not $MeanMed.Contains("func run(") -or -not $MeanMed.Contains("func rapport(") -or -not $MeanMed.Contains("func self_test(")) { $problemes++; Write-Host "[MEANMED] err squelette" }
 $ntests = ([regex]::Matches($MeanMedTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[MEANMED] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($MeanMed, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[MEANMED] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($MeanMed, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[MEANMED] err meth ($nmeth != 13)" }
 if (-not $MeanMed.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[MEANMED] err plafond" }
 $indm = ([regex]::Matches($MeanMed, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[MEANMED] err indentation module ($indm)" }
 $indt = ([regex]::Matches($MeanMedTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[MEANMED] err indentation test ($indt)" }

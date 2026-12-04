@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13596"
 $MF = "IRIDIUMFOLDKIT"
-$CheminGd = "ia/iridium/iridiumfold.gd"
-New-Item -ItemType Directory -Force -Path "ia/iridium", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/iridium/iridiumfold.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/iridium", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13596`nver=14595`nden=14000`nlot=1360.5`nvolet=136`nnomkit=iridiumfoldkit`ngdb=iridiumfold`ncls=IRIDIUMFOLDKIT`nchemin=$CheminGd`nresume=metier iridiumfold : Iridiums de molette : pliage de cas identiques avec consommation pour la famille iridium, acteur direct du volet 136.`n"
-Write-FileUtf8Kraft -Chemin "fiches/iridiumfold.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/iridiumfold.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "iridiumfoldkit"
 const MF_KIT: String = "IRIDIUMFOLDKIT"
 const VER_KIT: String = "14595"
 const GDB_KIT: String = "iridiumfold"
-const CHEMIN_GD: String = "ia/iridium/iridiumfold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/iridium/iridiumfold.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("iridiumfold_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("iridiumfold_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/iridium/iridiumfold.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/iridium/iridiumfold.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13596/14000 - lot 1360.5 - volet 136 - iridiumfoldkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/iridium/iridiumfold.gd + fiches/iridiumfold.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/iridium/iridiumfold.gd + docs/fiches/iridiumfold.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 136 lot 1360.5, chainage r3 vers le lot suivant.

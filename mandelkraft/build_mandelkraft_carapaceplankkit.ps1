@@ -1,12 +1,14 @@
 # Mandelkraft - volet 190 - kit 18964/19000 - lot 1897
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier carapaceplank : Carapaces de tortue : cadre de resultats planifies et revus pour la famille carapace, acteur direct du volet 190.
-# CheminGD : ia/carapace/carapaceplank.gd
+# CheminGD : addons/mandelkrafter/ai/kits/carapace/carapaceplank.gd
 # TOOLs : carapaceplank_run, carapaceplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/carapace", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18964`nvolet: 190`nlot: 1897`nnomkit: carapaceplankkit`ngdb: carapaceplank`nchemin: ia/carapace/carapaceplank.gd`nversion: 19963`nden: 19000`nresume: metier carapaceplank : Carapaces de tortue : cadre de resultats planifies et revus pour la famille carapace, acteur direct du volet 190.`noutils: carapaceplank_run, carapaceplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/carapaceplank.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/carapace", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18964`nvolet: 190`nlot: 1897`nnomkit: carapaceplankkit`ngdb: carapaceplank`nchemin: addons/mandelkrafter/ai/kits/carapace/carapaceplank.gd`nversion: 19963`nden: 19000`nresume: metier carapaceplank : Carapaces de tortue : cadre de resultats planifies et revus pour la famille carapace, acteur direct du volet 190.`noutils: carapaceplank_run, carapaceplank_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/carapaceplank.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "carapaceplankkit"
 const NOM_KIT: String = "carapaceplankkit"
 const MODEL_FILE: String = "CARAPACEPLANKKIT"
 const VERSION_KIT: String = "19963"
-const CHEMIN_GD: String = "ia/carapace/carapaceplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/carapace/carapaceplank.gd"
 const OUTIL_T1: String = "carapaceplank_run"
 const OUTIL_T2: String = "carapaceplank_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/carapace/carapaceplank.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/carapace/carapaceplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("carapaceplank_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("carapaceplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/carapace/carapaceplank.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/carapace/carapaceplank.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("carapaceplank_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("carapaceplank_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

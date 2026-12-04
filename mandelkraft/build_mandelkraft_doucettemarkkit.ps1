@@ -1,12 +1,14 @@
 # Mandelkraft - volet 147 - kit 14615/15000 - lot 1462
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier doucettemark : Doucettes de moule : marqueur et recherche rapide par empreinte pour la famille doucette, acteur direct du volet 147.
-# CheminGD : ia/doucette/doucettemark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/doucette/doucettemark.gd
 # TOOLs : doucettemark_run, doucettemark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/doucette", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14615`nvolet: 147`nlot: 1462`nnomkit: doucettemarkkit`ngdb: doucettemark`nchemin: ia/doucette/doucettemark.gd`nversion: 15614`nden: 15000`nresume: metier doucettemark : Doucettes de moule : marqueur et recherche rapide par empreinte pour la famille doucette, acteur direct du volet 147.`noutils: doucettemark_run, doucettemark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/doucettemark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/doucette", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14615`nvolet: 147`nlot: 1462`nnomkit: doucettemarkkit`ngdb: doucettemark`nchemin: addons/mandelkrafter/ai/kits/doucette/doucettemark.gd`nversion: 15614`nden: 15000`nresume: metier doucettemark : Doucettes de moule : marqueur et recherche rapide par empreinte pour la famille doucette, acteur direct du volet 147.`noutils: doucettemark_run, doucettemark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/doucettemark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "doucettemarkkit"
 const NOM_KIT: String = "doucettemarkkit"
 const MODEL_FILE: String = "DOUCETTEMARKKIT"
 const VERSION_KIT: String = "15614"
-const CHEMIN_GD: String = "ia/doucette/doucettemark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/doucette/doucettemark.gd"
 const OUTIL_T1: String = "doucettemark_run"
 const OUTIL_T2: String = "doucettemark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/doucette/doucettemark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/doucette/doucettemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("doucettemark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("doucettemark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/doucette/doucettemark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/doucette/doucettemark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("doucettemark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("doucettemark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

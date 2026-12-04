@@ -1,12 +1,14 @@
 # Mandelkraft - volet 170 - kit 16906/17000 - lot 1691
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cassonademark : Cassonades de sucrier : marqueur et recherche rapide par empreinte pour la famille cassonade, acteur direct du volet 170.
-# CheminGD : ia/cassonade/cassonademark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cassonade/cassonademark.gd
 # TOOLs : cassonademark_run, cassonademark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cassonade", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16906`nvolet: 170`nlot: 1691`nnomkit: cassonademarkkit`ngdb: cassonademark`nchemin: ia/cassonade/cassonademark.gd`nversion: 17905`nden: 17000`nresume: metier cassonademark : Cassonades de sucrier : marqueur et recherche rapide par empreinte pour la famille cassonade, acteur direct du volet 170.`noutils: cassonademark_run, cassonademark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cassonademark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cassonade", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16906`nvolet: 170`nlot: 1691`nnomkit: cassonademarkkit`ngdb: cassonademark`nchemin: addons/mandelkrafter/ai/kits/cassonade/cassonademark.gd`nversion: 17905`nden: 17000`nresume: metier cassonademark : Cassonades de sucrier : marqueur et recherche rapide par empreinte pour la famille cassonade, acteur direct du volet 170.`noutils: cassonademark_run, cassonademark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cassonademark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cassonademarkkit"
 const NOM_KIT: String = "cassonademarkkit"
 const MODEL_FILE: String = "CASSONADEMARKKIT"
 const VERSION_KIT: String = "17905"
-const CHEMIN_GD: String = "ia/cassonade/cassonademark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cassonade/cassonademark.gd"
 const OUTIL_T1: String = "cassonademark_run"
 const OUTIL_T2: String = "cassonademark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cassonade/cassonademark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cassonade/cassonademark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cassonademark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cassonademark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cassonade/cassonademark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cassonade/cassonademark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cassonademark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cassonademark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

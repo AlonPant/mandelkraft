@@ -39,6 +39,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[THEMEKIT] installation du module themes + raccourcis + preferences v6.37..." -ForegroundColor Cyan
@@ -241,7 +243,7 @@ func _save_customs() -> Dictionary:
 	out["ok"] = true
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\ui\theme_manager.gd" $ThemeManager
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/theme_manager.gd" $ThemeManager
 
 # ---------------------------------------------------------------------------
 # 2. tests/theme_manager_test.gd : 8 tests headless (dossier isole nettoye).
@@ -391,7 +393,7 @@ func test_plafond_customs_et_shared() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\theme_manager_test.gd" $ThemeManagerTest
+Write-FileUtf8 "$TargetDir/tests/theme_manager_test.gd" $ThemeManagerTest
 
 # ---------------------------------------------------------------------------
 # 3. shortcut_hub.gd : raccourcis reassignables (class_name ShortcutHub)
@@ -598,7 +600,7 @@ func report() -> String:
 		lignes.append(String(k) + " = " + String(_bindings[k]))
 	return "raccourcis (" + str(_bindings.size()) + ") : " + ", ".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\ui\shortcut_hub.gd" $ShortcutHub
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/shortcut_hub.gd" $ShortcutHub
 
 # ---------------------------------------------------------------------------
 # 4. tests/shortcut_hub_test.gd : 8 tests headless
@@ -756,7 +758,7 @@ func test_report_et_liste() -> String:
 		return "reset_defaults devrait restaurer les defauts"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\shortcut_hub_test.gd" $ShortcutHubTest
+Write-FileUtf8 "$TargetDir/tests/shortcut_hub_test.gd" $ShortcutHubTest
 # ---------------------------------------------------------------------------
 # 5. PrefsKit (addons/mandelkrafter/ai/core/prefs_kit.gd)
 #    class_name extends RefCounted (pas un autoload). typage strict, ascii,
@@ -859,7 +861,7 @@ func estimate() -> Dictionary:
 	out["moyenne"] = total / float(_durations.size())
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\prefs_kit.gd" $PrefsKit
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/prefs_kit.gd" $PrefsKit
 
 # ---------------------------------------------------------------------------
 # 6. tests/prefs_kit_test.gd : 4 tests headless (aucun autoload, fichier
@@ -942,7 +944,7 @@ func test_estimations() -> String:
 		return "moyenne 20 attendue, obtenu : " + str(e)
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\prefs_kit_test.gd" $PrefsKitTest
+Write-FileUtf8 "$TargetDir/tests/prefs_kit_test.gd" $PrefsKitTest
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe
 # ---------------------------------------------------------------------------

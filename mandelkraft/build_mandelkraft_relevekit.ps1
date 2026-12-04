@@ -530,7 +530,7 @@ if (-not $Releve.Contains("class_name Releve")) { $problemes++; Write-Host "[REL
 if (-not $Releve.Contains("extends RefCounted") -or -not $ReleveTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[RELEVE] err heritage" }
 if (-not $Releve.Contains("func run(") -or -not $Releve.Contains("func rapport(") -or -not $Releve.Contains("func self_test(")) { $problemes++; Write-Host "[RELEVE] err squelette" }
 $ntests = ([regex]::Matches($ReleveTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[RELEVE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($Releve, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RELEVE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($Releve, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RELEVE] err meth ($nmeth != 13)" }
 if (-not $Releve.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[RELEVE] err plafond" }
 $indm = ([regex]::Matches($Releve, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[RELEVE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ReleveTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[RELEVE] err indentation test ($indt)" }

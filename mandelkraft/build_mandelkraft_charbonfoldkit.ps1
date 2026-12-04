@@ -1,12 +1,14 @@
 # Mandelkraft - volet 170 - kit 16978/17000 - lot 1698
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier charbonfold : Charbons de sarments : pliage de cas identiques avec consommation pour la famille charbon, acteur direct du volet 170.
-# CheminGD : ia/charbon/charbonfold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/charbon/charbonfold.gd
 # TOOLs : charbonfold_run, charbonfold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/charbon", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16978`nvolet: 170`nlot: 1698`nnomkit: charbonfoldkit`ngdb: charbonfold`nchemin: ia/charbon/charbonfold.gd`nversion: 17977`nden: 17000`nresume: metier charbonfold : Charbons de sarments : pliage de cas identiques avec consommation pour la famille charbon, acteur direct du volet 170.`noutils: charbonfold_run, charbonfold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/charbonfold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/charbon", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16978`nvolet: 170`nlot: 1698`nnomkit: charbonfoldkit`ngdb: charbonfold`nchemin: addons/mandelkrafter/ai/kits/charbon/charbonfold.gd`nversion: 17977`nden: 17000`nresume: metier charbonfold : Charbons de sarments : pliage de cas identiques avec consommation pour la famille charbon, acteur direct du volet 170.`noutils: charbonfold_run, charbonfold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/charbonfold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "charbonfoldkit"
 const NOM_KIT: String = "charbonfoldkit"
 const MODEL_FILE: String = "CHARBONFOLDKIT"
 const VERSION_KIT: String = "17977"
-const CHEMIN_GD: String = "ia/charbon/charbonfold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/charbon/charbonfold.gd"
 const OUTIL_T1: String = "charbonfold_run"
 const OUTIL_T2: String = "charbonfold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/charbon/charbonfold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/charbon/charbonfold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("charbonfold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("charbonfold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/charbon/charbonfold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/charbon/charbonfold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("charbonfold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("charbonfold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

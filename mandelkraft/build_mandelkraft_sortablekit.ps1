@@ -565,7 +565,7 @@ if (-not $Sortable.Contains("class_name Sortable")) { $problemes++; Write-Host "
 if (-not $Sortable.Contains("extends RefCounted") -or -not $SortableTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SORTABLE] err heritage" }
 if (-not $Sortable.Contains("func run(") -or -not $Sortable.Contains("func rapport(") -or -not $Sortable.Contains("func self_test(")) { $problemes++; Write-Host "[SORTABLE] err squelette" }
 $ntests = ([regex]::Matches($SortableTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SORTABLE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($Sortable, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SORTABLE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($Sortable, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SORTABLE] err meth ($nmeth != 13)" }
 if (-not $Sortable.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SORTABLE] err plafond" }
 $indm = ([regex]::Matches($Sortable, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SORTABLE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SortableTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SORTABLE] err indentation test ($indt)" }

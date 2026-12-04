@@ -12,6 +12,9 @@
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
+$TargetDir = "mandelkraft"
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $SharePack = @'
@@ -149,8 +152,15 @@ func test_rapport() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\share_pack.gd" $SharePack
-Write-FileUtf8 "$TargetDir\tests\share_pack_test.gd" $SharePackTest
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/share_pack.gd" $SharePack
+Write-FileUtf8 "$TargetDir/tests/share_pack_test.gd" $SharePackTest
 
 Write-Host "[SHAREKIT] Module pret v6.44 (share_pack.gd + 8 tests ; TOOL share_export, commande /share, menu 114)." -ForegroundColor Green
 

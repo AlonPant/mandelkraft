@@ -544,7 +544,7 @@ if (-not $NumShort.Contains("class_name NumShort")) { $problemes++; Write-Host "
 if (-not $NumShort.Contains("extends RefCounted") -or -not $NumShortTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[NUMSHORT] err heritage" }
 if (-not $NumShort.Contains("func run(") -or -not $NumShort.Contains("func rapport(") -or -not $NumShort.Contains("func self_test(")) { $problemes++; Write-Host "[NUMSHORT] err squelette" }
 $ntests = ([regex]::Matches($NumShortTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[NUMSHORT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($NumShort, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NUMSHORT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($NumShort, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NUMSHORT] err meth ($nmeth != 13)" }
 if (-not $NumShort.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[NUMSHORT] err plafond" }
 $indm = ([regex]::Matches($NumShort, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[NUMSHORT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($NumShortTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[NUMSHORT] err indentation test ($indt)" }

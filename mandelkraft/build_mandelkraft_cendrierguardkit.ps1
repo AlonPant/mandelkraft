@@ -1,12 +1,14 @@
 # Mandelkraft - volet 176 - kit 17598/18000 - lot 1760
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cendrierguard : Cendriers de purge : sentinelle a seuils avec reprise mesuree pour la famille cendrier, acteur direct du volet 176.
-# CheminGD : ia/cendrier/cendrierguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cendrier/cendrierguard.gd
 # TOOLs : cendrierguard_run, cendrierguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cendrier", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17598`nvolet: 176`nlot: 1760`nnomkit: cendrierguardkit`ngdb: cendrierguard`nchemin: ia/cendrier/cendrierguard.gd`nversion: 18597`nden: 18000`nresume: metier cendrierguard : Cendriers de purge : sentinelle a seuils avec reprise mesuree pour la famille cendrier, acteur direct du volet 176.`noutils: cendrierguard_run, cendrierguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cendrierguard.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cendrier", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17598`nvolet: 176`nlot: 1760`nnomkit: cendrierguardkit`ngdb: cendrierguard`nchemin: addons/mandelkrafter/ai/kits/cendrier/cendrierguard.gd`nversion: 18597`nden: 18000`nresume: metier cendrierguard : Cendriers de purge : sentinelle a seuils avec reprise mesuree pour la famille cendrier, acteur direct du volet 176.`noutils: cendrierguard_run, cendrierguard_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cendrierguard.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cendrierguardkit"
 const NOM_KIT: String = "cendrierguardkit"
 const MODEL_FILE: String = "CENDRIERGUARDKIT"
 const VERSION_KIT: String = "18597"
-const CHEMIN_GD: String = "ia/cendrier/cendrierguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cendrier/cendrierguard.gd"
 const OUTIL_T1: String = "cendrierguard_run"
 const OUTIL_T2: String = "cendrierguard_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cendrier/cendrierguard.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cendrier/cendrierguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cendrierguard_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cendrierguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cendrier/cendrierguard.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cendrier/cendrierguard.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cendrierguard_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cendrierguard_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

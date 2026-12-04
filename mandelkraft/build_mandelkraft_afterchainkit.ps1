@@ -519,7 +519,7 @@ if (-not $AfterChain.Contains("class_name AfterChain")) { $problemes++; Write-Ho
 if (-not $AfterChain.Contains("extends RefCounted") -or -not $AfterChainTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[AFTERCHAIN] err heritage" }
 if (-not $AfterChain.Contains("func run(") -or -not $AfterChain.Contains("func rapport(") -or -not $AfterChain.Contains("func self_test(")) { $problemes++; Write-Host "[AFTERCHAIN] err squelette" }
 $ntests = ([regex]::Matches($AfterChainTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[AFTERCHAIN] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($AfterChain, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[AFTERCHAIN] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($AfterChain, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[AFTERCHAIN] err meth ($nmeth != 13)" }
 if (-not $AfterChain.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[AFTERCHAIN] err plafond" }
 $indm = ([regex]::Matches($AfterChain, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[AFTERCHAIN] err indentation module ($indm)" }
 $indt = ([regex]::Matches($AfterChainTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[AFTERCHAIN] err indentation test ($indt)" }

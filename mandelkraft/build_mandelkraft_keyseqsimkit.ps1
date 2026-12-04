@@ -569,7 +569,7 @@ if (-not $KeySeqSim.Contains("func run(") -or -not $KeySeqSim.Contains("func rap
 if (-not $KeySeqSim.Contains("class MetierKeySeqSim:")) { $problemes++; Write-Host "[KEYSEQSIMKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($KeySeqSim.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[KEYSEQSIMKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($KeySeqSimTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[KEYSEQSIMKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($KeySeqSim, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[KEYSEQSIMKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($KeySeqSim, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[KEYSEQSIMKIT] err meth ($nmeth != 13)" }
 if (-not $KeySeqSim.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[KEYSEQSIMKIT] err plafond" }
 $indm = ([regex]::Matches($KeySeqSim, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[KEYSEQSIMKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($KeySeqSimTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[KEYSEQSIMKIT] err indentation test ($indt)" }

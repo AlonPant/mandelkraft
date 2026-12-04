@@ -1,12 +1,14 @@
 # Mandelkraft - volet 157 - kit 15607/16000 - lot 1561
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier gymnoteguard : Gymnotes de fouillis : sentinelle a seuils avec reprise mesuree pour la famille gymnote, acteur direct du volet 157.
-# CheminGD : ia/gymnote/gymnoteguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/gymnote/gymnoteguard.gd
 # TOOLs : gymnoteguard_run, gymnoteguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/gymnote", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15607`nvolet: 157`nlot: 1561`nnomkit: gymnoteguardkit`ngdb: gymnoteguard`nchemin: ia/gymnote/gymnoteguard.gd`nversion: 16606`nden: 16000`nresume: metier gymnoteguard : Gymnotes de fouillis : sentinelle a seuils avec reprise mesuree pour la famille gymnote, acteur direct du volet 157.`noutils: gymnoteguard_run, gymnoteguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/gymnoteguard.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/gymnote", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15607`nvolet: 157`nlot: 1561`nnomkit: gymnoteguardkit`ngdb: gymnoteguard`nchemin: addons/mandelkrafter/ai/kits/gymnote/gymnoteguard.gd`nversion: 16606`nden: 16000`nresume: metier gymnoteguard : Gymnotes de fouillis : sentinelle a seuils avec reprise mesuree pour la famille gymnote, acteur direct du volet 157.`noutils: gymnoteguard_run, gymnoteguard_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/gymnoteguard.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "gymnoteguardkit"
 const NOM_KIT: String = "gymnoteguardkit"
 const MODEL_FILE: String = "GYMNOTEGUARDKIT"
 const VERSION_KIT: String = "16606"
-const CHEMIN_GD: String = "ia/gymnote/gymnoteguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/gymnote/gymnoteguard.gd"
 const OUTIL_T1: String = "gymnoteguard_run"
 const OUTIL_T2: String = "gymnoteguard_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/gymnote/gymnoteguard.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/gymnote/gymnoteguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("gymnoteguard_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("gymnoteguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/gymnote/gymnoteguard.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/gymnote/gymnoteguard.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("gymnoteguard_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("gymnoteguard_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

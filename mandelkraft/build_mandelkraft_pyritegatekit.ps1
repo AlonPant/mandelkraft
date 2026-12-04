@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13993"
 $MF = "PYRITEGATEKIT"
-$CheminGd = "ia/pyrite/pyritegate.gd"
-New-Item -ItemType Directory -Force -Path "ia/pyrite", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/pyrite/pyritegate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/pyrite", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13993`nver=14992`nden=14000`nlot=1400.2`nvolet=140`nnomkit=pyritegatekit`ngdb=pyritegate`ncls=PYRITEGATEKIT`nchemin=$CheminGd`nresume=metier pyritegate : Pyrites de tertre : porte d acces avec erreurs explicites et reprise a la barre pour la famille pyrite, acteur direct du volet 140.`n"
-Write-FileUtf8Kraft -Chemin "fiches/pyritegate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/pyritegate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "pyritegatekit"
 const MF_KIT: String = "PYRITEGATEKIT"
 const VER_KIT: String = "14992"
 const GDB_KIT: String = "pyritegate"
-const CHEMIN_GD: String = "ia/pyrite/pyritegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/pyrite/pyritegate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("pyritegate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("pyritegate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/pyrite/pyritegate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/pyrite/pyritegate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13993/14000 - lot 1400.2 - volet 140 - pyritegatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/pyrite/pyritegate.gd + fiches/pyritegate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/pyrite/pyritegate.gd + docs/fiches/pyritegate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 140 lot 1400.2, chainage r3 vers le lot suivant.

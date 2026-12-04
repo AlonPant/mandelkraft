@@ -1,12 +1,14 @@
 # Mandelkraft - volet 142 - kit 14114/15000 - lot 1412
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier achilleefold : Achillees de filiere : pliage de cas identiques avec consommation pour la famille achillee, acteur direct du volet 142.
-# CheminGD : ia/achillee/achilleefold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/achillee/achilleefold.gd
 # TOOLs : achilleefold_run, achilleefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/achillee", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14114`nvolet: 142`nlot: 1412`nnomkit: achilleefoldkit`ngdb: achilleefold`nchemin: ia/achillee/achilleefold.gd`nversion: 15113`nden: 15000`nresume: metier achilleefold : Achillees de filiere : pliage de cas identiques avec consommation pour la famille achillee, acteur direct du volet 142.`noutils: achilleefold_run, achilleefold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/achilleefold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/achillee", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14114`nvolet: 142`nlot: 1412`nnomkit: achilleefoldkit`ngdb: achilleefold`nchemin: addons/mandelkrafter/ai/kits/achillee/achilleefold.gd`nversion: 15113`nden: 15000`nresume: metier achilleefold : Achillees de filiere : pliage de cas identiques avec consommation pour la famille achillee, acteur direct du volet 142.`noutils: achilleefold_run, achilleefold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/achilleefold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "achilleefoldkit"
 const NOM_KIT: String = "achilleefoldkit"
 const MODEL_FILE: String = "ACHILLEEFOLDKIT"
 const VERSION_KIT: String = "15113"
-const CHEMIN_GD: String = "ia/achillee/achilleefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/achillee/achilleefold.gd"
 const OUTIL_T1: String = "achilleefold_run"
 const OUTIL_T2: String = "achilleefold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/achillee/achilleefold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/achillee/achilleefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("achilleefold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("achilleefold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/achillee/achilleefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/achillee/achilleefold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("achilleefold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("achilleefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

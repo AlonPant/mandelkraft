@@ -1222,7 +1222,7 @@ if (-not $PauseFrameKit.Contains("func run(") -or -not $PauseFrameKit.Contains("
 if (-not $PauseFrameKit.Contains("class MetierPauseFrameKit:")) { $problemes++; Write-Host "[PAUSEFRAMEKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($PauseFrameKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[PAUSEFRAMEKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($PauseFrameKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PAUSEFRAMEKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PauseFrameKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PAUSEFRAMEKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PauseFrameKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PAUSEFRAMEKIT] err meth ($nmeth != 13)" }
 if (-not $PauseFrameKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PAUSEFRAMEKIT] err plafond" }
 $indm = ([regex]::Matches($PauseFrameKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PAUSEFRAMEKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PauseFrameKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PAUSEFRAMEKIT] err indentation test ($indt)" }

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 170 - kit 16939/17000 - lot 1694
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier caveaugate : Caveaux de famille : porte d acces avec erreurs explicites et reprise a la barre pour la famille caveau, acteur direct du volet 170.
-# CheminGD : ia/caveau/caveaugate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/caveau/caveaugate.gd
 # TOOLs : caveaugate_run, caveaugate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/caveau", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16939`nvolet: 170`nlot: 1694`nnomkit: caveaugatekit`ngdb: caveaugate`nchemin: ia/caveau/caveaugate.gd`nversion: 17938`nden: 17000`nresume: metier caveaugate : Caveaux de famille : porte d acces avec erreurs explicites et reprise a la barre pour la famille caveau, acteur direct du volet 170.`noutils: caveaugate_run, caveaugate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/caveaugate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/caveau", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16939`nvolet: 170`nlot: 1694`nnomkit: caveaugatekit`ngdb: caveaugate`nchemin: addons/mandelkrafter/ai/kits/caveau/caveaugate.gd`nversion: 17938`nden: 17000`nresume: metier caveaugate : Caveaux de famille : porte d acces avec erreurs explicites et reprise a la barre pour la famille caveau, acteur direct du volet 170.`noutils: caveaugate_run, caveaugate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/caveaugate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "caveaugatekit"
 const NOM_KIT: String = "caveaugatekit"
 const MODEL_FILE: String = "CAVEAUGATEKIT"
 const VERSION_KIT: String = "17938"
-const CHEMIN_GD: String = "ia/caveau/caveaugate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/caveau/caveaugate.gd"
 const OUTIL_T1: String = "caveaugate_run"
 const OUTIL_T2: String = "caveaugate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/caveau/caveaugate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/caveau/caveaugate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("caveaugate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("caveaugate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/caveau/caveaugate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/caveau/caveaugate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("caveaugate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("caveaugate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

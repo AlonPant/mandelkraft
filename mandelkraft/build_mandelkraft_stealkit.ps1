@@ -14,6 +14,9 @@
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
+$TargetDir = "mandelkraft"
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $WorkStealer = @'
@@ -269,8 +272,15 @@ func test_rapport() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\work_stealer.gd" $WorkStealer
-Write-FileUtf8 "$TargetDir\tests\work_stealer_test.gd" $WorkStealerTest
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/work_stealer.gd" $WorkStealer
+Write-FileUtf8 "$TargetDir/tests/work_stealer_test.gd" $WorkStealerTest
 
 Write-Host "[STEALKIT] Module pret v6.50 (work_stealer.gd + 9 tests ; TOOLs steal_push et steal_status, commande /steal, menu 128)." -ForegroundColor Green
 

@@ -76,6 +76,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[NETKIT] Generation du hub ENet (serveur, client, blocs, empreintes, comptes multi-utilisateurs v6.28)..." -ForegroundColor Cyan
@@ -185,7 +187,7 @@ func write_assembled(path: String, parts: Dictionary, total: int, expected_hash:
 	f.close()
 	return {"ok": true, "error": "", "size": bytes.size()}
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\net\net_chunker.gd" $NetChunker
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/net_chunker.gd" $NetChunker
 
 # ---------------------------------------------------------------------------
 # 2. NetPeer (addons/mandelkrafter/ai/net/net_peer.gd) : class_name Node, un script pour
@@ -614,7 +616,7 @@ func _process(_delta: float) -> void:
 		if dest > 0:
 			rpc_id(dest, "rpc_job_result", tag, ok, charge)
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\net\net_peer.gd" $NetPeer
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/net_peer.gd" $NetPeer
 
 # ---------------------------------------------------------------------------
 # 3. tests/net_chunker_test.gd : 5 tests headless (aucun reseau reel).
@@ -736,7 +738,7 @@ func test_job_gardes() -> String:
 	n.free()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\net_chunker_test.gd" $NetChunkerTest
+Write-FileUtf8 "$TargetDir/tests/net_chunker_test.gd" $NetChunkerTest
 
 Write-Host "[NETKIT] Module pret v6.31 (net_chunker + net_peer + 5 tests ; port 8080, authentification par jeton OU par compte multi-utilisateurs v6.28, transfert par blocs verifie, taches lourdes distantes branchees sur RemoteJobs, battement de coeur v6.20 ; comptes deplaces dans accountkit v6.31)." -ForegroundColor Green
 
@@ -901,7 +903,7 @@ func arreter() -> void:
 func etat() -> Dictionary:
 	return {"actif": actif, "serveur": est_serveur, "pairs": manques.size()}
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\enet_hub.gd" $EnetHub
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/enet_hub.gd" $EnetHub
 
 $EnetHubTest = @'
 extends RefCounted
@@ -976,10 +978,10 @@ func test_comptes_copies() -> String:
 		return "comptes : copie attendue, pas de reference"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\enet_hub_test.gd" $EnetHubTest
+Write-FileUtf8 "$TargetDir/tests/enet_hub_test.gd" $EnetHubTest
 
 # patch idempotent project.godot : autoload EnetHub apres MissionControl
-$ProjPath = "$TargetDir\project.godot"
+$ProjPath = "$TargetDir/project.godot"
 if (Test-Path -LiteralPath $ProjPath) {
     $Proj = [System.IO.File]::ReadAllText($ProjPath)
     if ($Proj -notmatch "EnetHub") {
@@ -1089,7 +1091,7 @@ func report(r: Dictionary) -> String:
 		return "chunk : " + str(int(r.get("blocs", 0))) + " bloc(s) reassembles"
 	return "chunk : echec - " + String(r.get("erreur", "?"))
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\chunk_tool.gd" $ChunkTool
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/chunk_tool.gd" $ChunkTool
 
 $ChunkToolTest = @'
 extends RefCounted
@@ -1178,7 +1180,7 @@ func test_bornes_taille() -> String:
 		return "taille haute : borne 262144 attendue (2 blocs)"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\chunk_tool_test.gd" $ChunkToolTest
+Write-FileUtf8 "$TargetDir/tests/chunk_tool_test.gd" $ChunkToolTest
 
 # 3. net_heartbeat.gd : ping / pong et detection de rupture (class_name NetHeartbeat)
 # ---------------------------------------------------------------------------
@@ -1313,7 +1315,7 @@ func _mark(id: String, champ: String) -> Dictionary:
 	out["ok"] = true
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\net\net_heartbeat.gd" $NetHeartbeat
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/net_heartbeat.gd" $NetHeartbeat
 
 # ---------------------------------------------------------------------------
 # 4. tests/net_heartbeat_test.gd : 8 tests headless (horloge injectee).
@@ -1435,7 +1437,7 @@ func test_borne_delai_et_independance() -> String:
 		return "le pair b (pong il y a 3 s) devrait etre vivant"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\net_heartbeat_test.gd" $NetHeartbeatTest
+Write-FileUtf8 "$TargetDir/tests/net_heartbeat_test.gd" $NetHeartbeatTest
 # ---------------------------------------------------------------------------
 # 5. remote_jobs.gd : courtier de taches lourdes (class_name RemoteJobs)
 # ---------------------------------------------------------------------------
@@ -1527,7 +1529,7 @@ func has_tag(tag: String) -> bool:
 	## vrai si la tache est encore en attente.
 	return _pending.has(tag.strip_edges())
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\net\remote_jobs.gd" $RemoteJobs
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/remote_jobs.gd" $RemoteJobs
 
 # ---------------------------------------------------------------------------
 # 6. test_remote_jobs.gd : 7 tests headless
@@ -1624,7 +1626,7 @@ func test_dest() -> String:
 		return "le destinataire devrait etre transporte dans le resultat"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\test_remote_jobs.gd" $TestRemote
+Write-FileUtf8 "$TargetDir/tests/test_remote_jobs.gd" $TestRemote
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_notifykit.ps1 (contenu byte-exact, v6.42) ---
 # 4. verification du monolithe

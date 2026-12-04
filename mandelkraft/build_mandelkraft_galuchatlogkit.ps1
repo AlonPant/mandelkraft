@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13458"
 $MF = "GALUCHATLOGKIT"
-$CheminGd = "ia/galuchat/galuchatlog.gd"
-New-Item -ItemType Directory -Force -Path "ia/galuchat", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/galuchat/galuchatlog.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/galuchat", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13458`nver=14457`nden=14000`nlot=1346.7`nvolet=135`nnomkit=galuchatlogkit`ngdb=galuchatlog`ncls=GALUCHATLOGKIT`nchemin=$CheminGd`nresume=metier galuchatlog : Galuchats de gramme : journal avec rotation et lecture rejouable pour la famille galuchat, acteur direct du volet 135.`n"
-Write-FileUtf8Kraft -Chemin "fiches/galuchatlog.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/galuchatlog.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "galuchatlogkit"
 const MF_KIT: String = "GALUCHATLOGKIT"
 const VER_KIT: String = "14457"
 const GDB_KIT: String = "galuchatlog"
-const CHEMIN_GD: String = "ia/galuchat/galuchatlog.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/galuchat/galuchatlog.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("galuchatlog_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("galuchatlog_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/galuchat/galuchatlog.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/galuchat/galuchatlog.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13458/14000 - lot 1346.7 - volet 135 - galuchatlogkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/galuchat/galuchatlog.gd + fiches/galuchatlog.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/galuchat/galuchatlog.gd + docs/fiches/galuchatlog.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 135 lot 1346.7, chainage r3 vers le lot suivant.

@@ -1231,7 +1231,7 @@ if (-not $PeekPaneKit.Contains("func run(") -or -not $PeekPaneKit.Contains("func
 if (-not $PeekPaneKit.Contains("class MetierPeekPaneKit:")) { $problemes++; Write-Host "[PEEKPANEKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($PeekPaneKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[PEEKPANEKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($PeekPaneKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PEEKPANEKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PeekPaneKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PEEKPANEKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PeekPaneKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PEEKPANEKIT] err meth ($nmeth != 13)" }
 if (-not $PeekPaneKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PEEKPANEKIT] err plafond" }
 $indm = ([regex]::Matches($PeekPaneKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PEEKPANEKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PeekPaneKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PEEKPANEKIT] err indentation test ($indt)" }

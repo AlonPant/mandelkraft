@@ -1,12 +1,14 @@
 # Mandelkraft - volet 171 - kit 17060/18000 - lot 1706
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cloisonfold : Cloisons de colombage : pliage de cas identiques avec consommation pour la famille cloison, acteur direct du volet 171.
-# CheminGD : ia/cloison/cloisonfold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cloison/cloisonfold.gd
 # TOOLs : cloisonfold_run, cloisonfold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cloison", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17060`nvolet: 171`nlot: 1706`nnomkit: cloisonfoldkit`ngdb: cloisonfold`nchemin: ia/cloison/cloisonfold.gd`nversion: 18059`nden: 18000`nresume: metier cloisonfold : Cloisons de colombage : pliage de cas identiques avec consommation pour la famille cloison, acteur direct du volet 171.`noutils: cloisonfold_run, cloisonfold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cloisonfold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cloison", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17060`nvolet: 171`nlot: 1706`nnomkit: cloisonfoldkit`ngdb: cloisonfold`nchemin: addons/mandelkrafter/ai/kits/cloison/cloisonfold.gd`nversion: 18059`nden: 18000`nresume: metier cloisonfold : Cloisons de colombage : pliage de cas identiques avec consommation pour la famille cloison, acteur direct du volet 171.`noutils: cloisonfold_run, cloisonfold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cloisonfold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cloisonfoldkit"
 const NOM_KIT: String = "cloisonfoldkit"
 const MODEL_FILE: String = "CLOISONFOLDKIT"
 const VERSION_KIT: String = "18059"
-const CHEMIN_GD: String = "ia/cloison/cloisonfold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cloison/cloisonfold.gd"
 const OUTIL_T1: String = "cloisonfold_run"
 const OUTIL_T2: String = "cloisonfold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cloison/cloisonfold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cloison/cloisonfold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cloisonfold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cloisonfold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cloison/cloisonfold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cloison/cloisonfold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cloisonfold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cloisonfold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

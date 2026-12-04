@@ -1,10 +1,14 @@
 # Mandelkraft - volet 51 - kit 5030/6000 - lot 503
 # Fiche : metier cattlegate : portillons pinpoint : portillons D : cattlelogs
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : CATTLEGATEKIT et ext_mark_1 attends, CheminGD ia/portillon de renfort pour troupeaux de transhumance/cattlegate.gd sans double ia/
+# Endnote r2 : CATTLEGATEKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/portillon de renfort pour troupeaux de transhumance/cattlegate.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -14,6 +18,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -24,13 +30,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/portillon de renfort pour troupeaux de transhumance/cattlegate.gd"
-$NomFiche = "fiches/cattlegate.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/portillon de renfort pour troupeaux de transhumance/cattlegate.gd"
+$NomFiche = "docs/fiches/cattlegate.md"
 Write-Host "== build cattlegatekit (kit 5030/6000, volet 51, lot 503, r2 6029) =="
-New-Item -ItemType Directory -Force -Path "ia/portillon de renfort pour troupeaux de transhumance", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/portillon de renfort pour troupeaux de transhumance", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale cattlegate : metier cattlegate : portillons pinpoint : portillons D : cattlelogs
-# Script genere par build_mandelkraft_cattlegatekit.ps1 (r2 6029) : ia/portillon de renfort pour troupeaux de transhumance/cattlegate.gd
+# Script genere par build_mandelkraft_cattlegatekit.ps1 (r2 6029) : addons/mandelkrafter/ai/kits/portillon de renfort pour troupeaux de transhumance/cattlegate.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -138,7 +144,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit cattlegatekit volet 51 lot 503 ver 6029")
 	lignes.append("resume : metier cattlegate : portillons pinpoint : portillons D : cattlelogs")
-	lignes.append("chemin : ia/portillon de renfort pour troupeaux de transhumance/cattlegate.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/portillon de renfort pour troupeaux de transhumance/cattlegate.gd")
 	lignes.append("commande : /cattlegate")
 	return String(String.chr(10)).join(lignes)
 
@@ -317,7 +323,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -423,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit cattlegatekit volet 51 lot 503`nresume : metier cattlegate : portillons pinpoint : portillons D : cattlelogs`nchemin : ia/portillon de renfort pour troupeaux de transhumance/cattlegate.gd`nversion : 6029`n"
+$TxtFiche = "kit cattlegatekit volet 51 lot 503`nresume : metier cattlegate : portillons pinpoint : portillons D : cattlelogs`nchemin : addons/mandelkrafter/ai/kits/portillon de renfort pour troupeaux de transhumance/cattlegate.gd`nversion : 6029`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 5030 r2 6029 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

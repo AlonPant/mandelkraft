@@ -569,7 +569,7 @@ if (-not $StepRank.Contains("func run(") -or -not $StepRank.Contains("func rappo
 if (-not $StepRank.Contains("class MetierStepRank:")) { $problemes++; Write-Host "[STEPRANKKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($StepRank.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[STEPRANKKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($StepRankTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[STEPRANKKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($StepRank, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[STEPRANKKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($StepRank, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[STEPRANKKIT] err meth ($nmeth != 13)" }
 if (-not $StepRank.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[STEPRANKKIT] err plafond" }
 $indm = ([regex]::Matches($StepRank, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[STEPRANKKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($StepRankTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[STEPRANKKIT] err indentation test ($indt)" }

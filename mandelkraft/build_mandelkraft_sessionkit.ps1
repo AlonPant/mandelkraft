@@ -17,6 +17,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 Write-Host "[SESSIONKIT] installation du monolithe sessions v6.42..." -ForegroundColor Cyan
 function Write-FileUtf8([string]$Path, [string]$Content) {
@@ -168,7 +170,7 @@ func _ckpt_list() -> Array:
 		return []
 	return raw
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\session_manager.gd" $SessionManager
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/session_manager.gd" $SessionManager
 
 # ---------------------------------------------------------------------------
 # 6. test headless : tests/test_session_manager.gd
@@ -281,7 +283,7 @@ func test_purge() -> String:
 		return "apres purge, aucun chargement ne devrait reussir"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\test_session_manager.gd" $TestSession
+Write-FileUtf8 "$TargetDir/tests/test_session_manager.gd" $TestSession
 
 # 7. recent_files.gd : fichiers recents (class_name RecentFiles)
 # ---------------------------------------------------------------------------
@@ -382,7 +384,7 @@ func report() -> String:
 		return "recents : (aucun)"
 	return "recents (" + str(entrees.size()) + "/" + str(MAX_FILES) + ") :\n" + "\n".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\recent_files.gd" $RecentFiles
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/recent_files.gd" $RecentFiles
 
 
 # ---------------------------------------------------------------------------
@@ -506,7 +508,7 @@ func test_corrompu_vide() -> String:
 	_clean()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\recent_files_test.gd" $RecentFilesTest
+Write-FileUtf8 "$TargetDir/tests/recent_files_test.gd" $RecentFilesTest
 
 
 # ---------------------------------------------------------------------------

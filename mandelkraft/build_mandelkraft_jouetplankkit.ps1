@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13055"
 $MF = "JOUETPLANKKIT"
-$CheminGd = "ia/jouet/jouetplank.gd"
-New-Item -ItemType Directory -Force -Path "ia/jouet", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/jouet/jouetplank.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/jouet", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13055`nver=14054`nden=14000`nlot=1306.4`nvolet=131`nnomkit=jouetplankkit`ngdb=jouetplank`ncls=JOUETPLANKKIT`nchemin=$CheminGd`nresume=metier jouetplank : Jouets de prisme : cadre de resultats planifies et revus pour la famille jouet, acteur direct du volet 131.`n"
-Write-FileUtf8Kraft -Chemin "fiches/jouetplank.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/jouetplank.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "jouetplankkit"
 const MF_KIT: String = "JOUETPLANKKIT"
 const VER_KIT: String = "14054"
 const GDB_KIT: String = "jouetplank"
-const CHEMIN_GD: String = "ia/jouet/jouetplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/jouet/jouetplank.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("jouetplank_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("jouetplank_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/jouet/jouetplank.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/jouet/jouetplank.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13055/14000 - lot 1306.4 - volet 131 - jouetplankkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/jouet/jouetplank.gd + fiches/jouetplank.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/jouet/jouetplank.gd + docs/fiches/jouetplank.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 131 lot 1306.4, chainage r3 vers le lot suivant.

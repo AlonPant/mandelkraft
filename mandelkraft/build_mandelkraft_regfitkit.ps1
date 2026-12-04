@@ -565,7 +565,7 @@ if (-not $RegFit.Contains("class_name RegFit")) { $problemes++; Write-Host "[REG
 if (-not $RegFit.Contains("extends RefCounted") -or -not $RegFitTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[REGFIT] err heritage" }
 if (-not $RegFit.Contains("func run(") -or -not $RegFit.Contains("func rapport(") -or -not $RegFit.Contains("func self_test(")) { $problemes++; Write-Host "[REGFIT] err squelette" }
 $ntests = ([regex]::Matches($RegFitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[REGFIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($RegFit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[REGFIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($RegFit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[REGFIT] err meth ($nmeth != 13)" }
 if (-not $RegFit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[REGFIT] err plafond" }
 $indm = ([regex]::Matches($RegFit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[REGFIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($RegFitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[REGFIT] err indentation test ($indt)" }

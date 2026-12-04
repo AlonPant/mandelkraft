@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13089"
 $MF = "LATTESGUARDKIT"
-$CheminGd = "ia/lattes/lattesguard.gd"
-New-Item -ItemType Directory -Force -Path "ia/lattes", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/lattes/lattesguard.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/lattes", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13089`nver=14088`nden=14000`nlot=1309.8`nvolet=131`nnomkit=lattesguardkit`ngdb=lattesguard`ncls=LATTESGUARDKIT`nchemin=$CheminGd`nresume=metier lattesguard : Lattes de verger : sentinelle a seuils avec reprise mesuree pour la famille lattes, acteur direct du volet 131.`n"
-Write-FileUtf8Kraft -Chemin "fiches/lattesguard.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/lattesguard.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "lattesguardkit"
 const MF_KIT: String = "LATTESGUARDKIT"
 const VER_KIT: String = "14088"
 const GDB_KIT: String = "lattesguard"
-const CHEMIN_GD: String = "ia/lattes/lattesguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/lattes/lattesguard.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("lattesguard_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("lattesguard_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/lattes/lattesguard.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/lattes/lattesguard.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13089/14000 - lot 1309.8 - volet 131 - lattesguardkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/lattes/lattesguard.gd + fiches/lattesguard.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/lattes/lattesguard.gd + docs/fiches/lattesguard.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 131 lot 1309.8, chainage r3 vers le lot suivant.

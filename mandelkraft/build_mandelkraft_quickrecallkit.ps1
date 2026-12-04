@@ -569,7 +569,7 @@ if (-not $QuickRecall.Contains("func run(") -or -not $QuickRecall.Contains("func
 if (-not $QuickRecall.Contains("class MetierQuickRecall:")) { $problemes++; Write-Host "[QUICKRECALLKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($QuickRecall.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[QUICKRECALLKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($QuickRecallTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[QUICKRECALLKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($QuickRecall, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[QUICKRECALLKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($QuickRecall, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[QUICKRECALLKIT] err meth ($nmeth != 13)" }
 if (-not $QuickRecall.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[QUICKRECALLKIT] err plafond" }
 $indm = ([regex]::Matches($QuickRecall, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[QUICKRECALLKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($QuickRecallTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[QUICKRECALLKIT] err indentation test ($indt)" }

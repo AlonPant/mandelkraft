@@ -1,12 +1,14 @@
 # Mandelkraft - volet 175 - kit 17443/18000 - lot 1745
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bribeguard : Bribes de reprise : sentinelle a seuils avec reprise mesuree pour la famille bribe, acteur direct du volet 175.
-# CheminGD : ia/bribe/bribeguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bribe/bribeguard.gd
 # TOOLs : bribeguard_run, bribeguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bribe", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17443`nvolet: 175`nlot: 1745`nnomkit: bribeguardkit`ngdb: bribeguard`nchemin: ia/bribe/bribeguard.gd`nversion: 18442`nden: 18000`nresume: metier bribeguard : Bribes de reprise : sentinelle a seuils avec reprise mesuree pour la famille bribe, acteur direct du volet 175.`noutils: bribeguard_run, bribeguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bribeguard.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bribe", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17443`nvolet: 175`nlot: 1745`nnomkit: bribeguardkit`ngdb: bribeguard`nchemin: addons/mandelkrafter/ai/kits/bribe/bribeguard.gd`nversion: 18442`nden: 18000`nresume: metier bribeguard : Bribes de reprise : sentinelle a seuils avec reprise mesuree pour la famille bribe, acteur direct du volet 175.`noutils: bribeguard_run, bribeguard_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bribeguard.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bribeguardkit"
 const NOM_KIT: String = "bribeguardkit"
 const MODEL_FILE: String = "BRIBEGUARDKIT"
 const VERSION_KIT: String = "18442"
-const CHEMIN_GD: String = "ia/bribe/bribeguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bribe/bribeguard.gd"
 const OUTIL_T1: String = "bribeguard_run"
 const OUTIL_T2: String = "bribeguard_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bribe/bribeguard.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bribe/bribeguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bribeguard_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bribeguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bribe/bribeguard.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bribe/bribeguard.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bribeguard_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bribeguard_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

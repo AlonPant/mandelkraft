@@ -541,7 +541,7 @@ if (-not $RttLedger.Contains("class_name RttLedger")) { $problemes++; Write-Host
 if (-not $RttLedger.Contains("extends RefCounted") -or -not $RttLedgerTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[RTTLEDGER] err heritage" }
 if (-not $RttLedger.Contains("func run(") -or -not $RttLedger.Contains("func rapport(") -or -not $RttLedger.Contains("func self_test(")) { $problemes++; Write-Host "[RTTLEDGER] err squelette" }
 $ntests = ([regex]::Matches($RttLedgerTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[RTTLEDGER] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($RttLedger, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RTTLEDGER] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($RttLedger, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RTTLEDGER] err meth ($nmeth != 13)" }
 if (-not $RttLedger.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[RTTLEDGER] err plafond" }
 $indm = ([regex]::Matches($RttLedger, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[RTTLEDGER] err indentation module ($indm)" }
 $indt = ([regex]::Matches($RttLedgerTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[RTTLEDGER] err indentation test ($indt)" }

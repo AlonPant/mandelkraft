@@ -552,7 +552,7 @@ if (-not $ColChooser.Contains("class_name ColChooser")) { $problemes++; Write-Ho
 if (-not $ColChooser.Contains("extends RefCounted") -or -not $ColChooserTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[COLCHOOSER] err heritage" }
 if (-not $ColChooser.Contains("func run(") -or -not $ColChooser.Contains("func rapport(") -or -not $ColChooser.Contains("func self_test(")) { $problemes++; Write-Host "[COLCHOOSER] err squelette" }
 $ntests = ([regex]::Matches($ColChooserTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[COLCHOOSER] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ColChooser, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[COLCHOOSER] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ColChooser, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[COLCHOOSER] err meth ($nmeth != 13)" }
 if (-not $ColChooser.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[COLCHOOSER] err plafond" }
 $indm = ([regex]::Matches($ColChooser, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[COLCHOOSER] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ColChooserTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[COLCHOOSER] err indentation test ($indt)" }

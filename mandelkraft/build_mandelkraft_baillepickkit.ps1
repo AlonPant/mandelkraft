@@ -1,12 +1,14 @@
 # Mandelkraft - volet 183 - kit 18259/19000 - lot 1826
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier baillepick : Bailles de tonneau : echantillonneur selectif pondere pour la famille baille, acteur direct du volet 183.
-# CheminGD : ia/aille/baillepick.gd
+# CheminGD : addons/mandelkrafter/ai/kits/aille/baillepick.gd
 # TOOLs : baillepick_run, baillepick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/aille", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18259`nvolet: 183`nlot: 1826`nnomkit: baillepickkit`ngdb: baillepick`nchemin: ia/aille/baillepick.gd`nversion: 19258`nden: 19000`nresume: metier baillepick : Bailles de tonneau : echantillonneur selectif pondere pour la famille baille, acteur direct du volet 183.`noutils: baillepick_run, baillepick_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/baillepick.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/aille", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18259`nvolet: 183`nlot: 1826`nnomkit: baillepickkit`ngdb: baillepick`nchemin: addons/mandelkrafter/ai/kits/aille/baillepick.gd`nversion: 19258`nden: 19000`nresume: metier baillepick : Bailles de tonneau : echantillonneur selectif pondere pour la famille baille, acteur direct du volet 183.`noutils: baillepick_run, baillepick_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/baillepick.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "baillepickkit"
 const NOM_KIT: String = "baillepickkit"
 const MODEL_FILE: String = "BAILLEPICKKIT"
 const VERSION_KIT: String = "19258"
-const CHEMIN_GD: String = "ia/aille/baillepick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/aille/baillepick.gd"
 const OUTIL_T1: String = "baillepick_run"
 const OUTIL_T2: String = "baillepick_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/aille/baillepick.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/aille/baillepick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("baillepick_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("baillepick_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/aille/baillepick.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/aille/baillepick.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("baillepick_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("baillepick_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

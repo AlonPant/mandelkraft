@@ -569,7 +569,7 @@ if (-not $AuditFair.Contains("func run(") -or -not $AuditFair.Contains("func rap
 if (-not $AuditFair.Contains("class MetierAuditFair:")) { $problemes++; Write-Host "[AUDITFAIRKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($AuditFair.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[AUDITFAIRKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($AuditFairTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[AUDITFAIRKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($AuditFair, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[AUDITFAIRKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($AuditFair, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[AUDITFAIRKIT] err meth ($nmeth != 13)" }
 if (-not $AuditFair.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[AUDITFAIRKIT] err plafond" }
 $indm = ([regex]::Matches($AuditFair, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[AUDITFAIRKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($AuditFairTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[AUDITFAIRKIT] err indentation test ($indt)" }

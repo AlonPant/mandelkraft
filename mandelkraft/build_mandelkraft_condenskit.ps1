@@ -563,7 +563,7 @@ if (-not $Condens.Contains("class_name Condens")) { $problemes++; Write-Host "[C
 if (-not $Condens.Contains("extends RefCounted") -or -not $CondensTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[CONDENS] err heritage" }
 if (-not $Condens.Contains("func run(") -or -not $Condens.Contains("func rapport(") -or -not $Condens.Contains("func self_test(")) { $problemes++; Write-Host "[CONDENS] err squelette" }
 $ntests = ([regex]::Matches($CondensTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CONDENS] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($Condens, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CONDENS] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($Condens, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CONDENS] err meth ($nmeth != 13)" }
 if (-not $Condens.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CONDENS] err plafond" }
 $indm = ([regex]::Matches($Condens, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CONDENS] err indentation module ($indm)" }
 $indt = ([regex]::Matches($CondensTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CONDENS] err indentation test ($indt)" }

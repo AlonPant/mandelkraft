@@ -530,7 +530,7 @@ if (-not $Crumble.Contains("class_name Crumble")) { $problemes++; Write-Host "[C
 if (-not $Crumble.Contains("extends RefCounted") -or -not $CrumbleTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[CRUMBLE] err heritage" }
 if (-not $Crumble.Contains("func run(") -or -not $Crumble.Contains("func rapport(") -or -not $Crumble.Contains("func self_test(")) { $problemes++; Write-Host "[CRUMBLE] err squelette" }
 $ntests = ([regex]::Matches($CrumbleTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CRUMBLE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($Crumble, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CRUMBLE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($Crumble, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CRUMBLE] err meth ($nmeth != 13)" }
 if (-not $Crumble.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CRUMBLE] err plafond" }
 $indm = ([regex]::Matches($Crumble, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CRUMBLE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($CrumbleTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CRUMBLE] err indentation test ($indt)" }

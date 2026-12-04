@@ -1,12 +1,14 @@
 # Mandelkraft - volet 173 - kit 17224/18000 - lot 1723
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier armaturemark : Armatures de report : marqueur et recherche rapide par empreinte pour la famille armature, acteur direct du volet 173.
-# CheminGD : ia/armature/armaturemark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/armature/armaturemark.gd
 # TOOLs : armaturemark_run, armaturemark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/armature", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17224`nvolet: 173`nlot: 1723`nnomkit: armaturemarkkit`ngdb: armaturemark`nchemin: ia/armature/armaturemark.gd`nversion: 18223`nden: 18000`nresume: metier armaturemark : Armatures de report : marqueur et recherche rapide par empreinte pour la famille armature, acteur direct du volet 173.`noutils: armaturemark_run, armaturemark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/armaturemark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/armature", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17224`nvolet: 173`nlot: 1723`nnomkit: armaturemarkkit`ngdb: armaturemark`nchemin: addons/mandelkrafter/ai/kits/armature/armaturemark.gd`nversion: 18223`nden: 18000`nresume: metier armaturemark : Armatures de report : marqueur et recherche rapide par empreinte pour la famille armature, acteur direct du volet 173.`noutils: armaturemark_run, armaturemark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/armaturemark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "armaturemarkkit"
 const NOM_KIT: String = "armaturemarkkit"
 const MODEL_FILE: String = "ARMATUREMARKKIT"
 const VERSION_KIT: String = "18223"
-const CHEMIN_GD: String = "ia/armature/armaturemark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/armature/armaturemark.gd"
 const OUTIL_T1: String = "armaturemark_run"
 const OUTIL_T2: String = "armaturemark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/armature/armaturemark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/armature/armaturemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("armaturemark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("armaturemark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/armature/armaturemark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/armature/armaturemark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("armaturemark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("armaturemark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

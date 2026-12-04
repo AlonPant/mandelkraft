@@ -1260,7 +1260,7 @@ if (-not $SessionRecapKit.Contains("func run(") -or -not $SessionRecapKit.Contai
 if (-not $SessionRecapKit.Contains("class MetierSessionRecapKit:")) { $problemes++; Write-Host "[SESSIONRECAPKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($SessionRecapKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[SESSIONRECAPKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($SessionRecapKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SESSIONRECAPKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SessionRecapKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SESSIONRECAPKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SessionRecapKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SESSIONRECAPKIT] err meth ($nmeth != 13)" }
 if (-not $SessionRecapKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SESSIONRECAPKIT] err plafond" }
 $indm = ([regex]::Matches($SessionRecapKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SESSIONRECAPKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SessionRecapKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SESSIONRECAPKIT] err indentation test ($indt)" }

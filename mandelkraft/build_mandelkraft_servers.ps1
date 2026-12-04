@@ -202,6 +202,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[SERVEURS] Generation de la couche IA coeur (v6.39)..." -ForegroundColor Cyan
@@ -731,7 +733,7 @@ static func parse_tool_calls(content: String) -> Array:
 # introuvables dans AICmd). si le fichier existant ne contient pas
 # resolve_path, il est remplace par la version v6 du kit ; sinon
 # comportement habituel : conservation de l existant.
-$AiCmdPath = "$TargetDir\addons\mandelkrafter\ai\core\ai_cmd.gd"
+$AiCmdPath = "$TargetDir/addons/mandelkrafter/ai/core/ai_cmd.gd"
 if ((Test-Path -LiteralPath $AiCmdPath) -and -not ([System.IO.File]::ReadAllText($AiCmdPath).Contains("resolve_path"))) {
     Write-Host "obsolete, mise a jour v6 : $AiCmdPath" -ForegroundColor Yellow
     [System.IO.File]::WriteAllText($AiCmdPath, $AiCmd, $Utf8NoBom)

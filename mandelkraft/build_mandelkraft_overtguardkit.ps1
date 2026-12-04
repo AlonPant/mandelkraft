@@ -569,7 +569,7 @@ if (-not $OvertGuard.Contains("func run(") -or -not $OvertGuard.Contains("func r
 if (-not $OvertGuard.Contains("class MetierOvertGuard:")) { $problemes++; Write-Host "[OVERTGUARDKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($OvertGuard.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[OVERTGUARDKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($OvertGuardTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[OVERTGUARDKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($OvertGuard, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[OVERTGUARDKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($OvertGuard, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[OVERTGUARDKIT] err meth ($nmeth != 13)" }
 if (-not $OvertGuard.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[OVERTGUARDKIT] err plafond" }
 $indm = ([regex]::Matches($OvertGuard, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[OVERTGUARDKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($OvertGuardTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[OVERTGUARDKIT] err indentation test ($indt)" }

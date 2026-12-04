@@ -1,12 +1,14 @@
 # Mandelkraft - volet 174 - kit 17366/18000 - lot 1737
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier besognegate : Besognes de chantier : porte d acces avec erreurs explicites et reprise a la barre pour la famille besogne, acteur direct du volet 174.
-# CheminGD : ia/besogne/besognegate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/besogne/besognegate.gd
 # TOOLs : besognegate_run, besognegate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/besogne", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17366`nvolet: 174`nlot: 1737`nnomkit: besognegatekit`ngdb: besognegate`nchemin: ia/besogne/besognegate.gd`nversion: 18365`nden: 18000`nresume: metier besognegate : Besognes de chantier : porte d acces avec erreurs explicites et reprise a la barre pour la famille besogne, acteur direct du volet 174.`noutils: besognegate_run, besognegate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/besognegate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/besogne", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17366`nvolet: 174`nlot: 1737`nnomkit: besognegatekit`ngdb: besognegate`nchemin: addons/mandelkrafter/ai/kits/besogne/besognegate.gd`nversion: 18365`nden: 18000`nresume: metier besognegate : Besognes de chantier : porte d acces avec erreurs explicites et reprise a la barre pour la famille besogne, acteur direct du volet 174.`noutils: besognegate_run, besognegate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/besognegate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "besognegatekit"
 const NOM_KIT: String = "besognegatekit"
 const MODEL_FILE: String = "BESOGNEGATEKIT"
 const VERSION_KIT: String = "18365"
-const CHEMIN_GD: String = "ia/besogne/besognegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/besogne/besognegate.gd"
 const OUTIL_T1: String = "besognegate_run"
 const OUTIL_T2: String = "besognegate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/besogne/besognegate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/besogne/besognegate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("besognegate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("besognegate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/besogne/besognegate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/besogne/besognegate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("besognegate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("besognegate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

@@ -1231,7 +1231,7 @@ if (-not $WindBurstKit.Contains("func run(") -or -not $WindBurstKit.Contains("fu
 if (-not $WindBurstKit.Contains("class MetierWindBurstKit:")) { $problemes++; Write-Host "[WINDBURSTKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($WindBurstKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[WINDBURSTKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($WindBurstKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[WINDBURSTKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($WindBurstKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[WINDBURSTKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($WindBurstKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[WINDBURSTKIT] err meth ($nmeth != 13)" }
 if (-not $WindBurstKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[WINDBURSTKIT] err plafond" }
 $indm = ([regex]::Matches($WindBurstKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[WINDBURSTKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($WindBurstKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[WINDBURSTKIT] err indentation test ($indt)" }

@@ -552,7 +552,7 @@ if (-not $SlowUi.Contains("class_name SlowUi")) { $problemes++; Write-Host "[SLO
 if (-not $SlowUi.Contains("extends RefCounted") -or -not $SlowUiTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SLOWUI] err heritage" }
 if (-not $SlowUi.Contains("func run(") -or -not $SlowUi.Contains("func rapport(") -or -not $SlowUi.Contains("func self_test(")) { $problemes++; Write-Host "[SLOWUI] err squelette" }
 $ntests = ([regex]::Matches($SlowUiTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SLOWUI] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SlowUi, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SLOWUI] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SlowUi, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SLOWUI] err meth ($nmeth != 13)" }
 if (-not $SlowUi.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SLOWUI] err plafond" }
 $indm = ([regex]::Matches($SlowUi, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SLOWUI] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SlowUiTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SLOWUI] err indentation test ($indt)" }

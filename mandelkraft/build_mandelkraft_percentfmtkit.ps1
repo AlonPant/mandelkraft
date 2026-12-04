@@ -540,7 +540,7 @@ if (-not $PercentFmt.Contains("class_name PercentFmt")) { $problemes++; Write-Ho
 if (-not $PercentFmt.Contains("extends RefCounted") -or -not $PercentFmtTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[PERCENTFMT] err heritage" }
 if (-not $PercentFmt.Contains("func run(") -or -not $PercentFmt.Contains("func rapport(") -or -not $PercentFmt.Contains("func self_test(")) { $problemes++; Write-Host "[PERCENTFMT] err squelette" }
 $ntests = ([regex]::Matches($PercentFmtTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PERCENTFMT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PercentFmt, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PERCENTFMT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PercentFmt, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PERCENTFMT] err meth ($nmeth != 13)" }
 if (-not $PercentFmt.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PERCENTFMT] err plafond" }
 $indm = ([regex]::Matches($PercentFmt, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PERCENTFMT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PercentFmtTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PERCENTFMT] err indentation test ($indt)" }

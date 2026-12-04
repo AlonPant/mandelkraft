@@ -14,6 +14,9 @@
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
+$TargetDir = "mandelkraft"
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $FrameBudget = @'
@@ -242,8 +245,15 @@ func test_rapport() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\frame_budget.gd" $FrameBudget
-Write-FileUtf8 "$TargetDir\tests\frame_budget_test.gd" $FrameBudgetTest
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/frame_budget.gd" $FrameBudget
+Write-FileUtf8 "$TargetDir/tests/frame_budget_test.gd" $FrameBudgetTest
 
 Write-Host "[FRAMEKIT] Module pret v6.50 (frame_budget.gd + 9 tests ; TOOL frame_budget, commande /frame, menu 148)." -ForegroundColor Green
 

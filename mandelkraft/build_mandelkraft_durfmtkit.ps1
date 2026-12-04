@@ -552,7 +552,7 @@ if (-not $DurFmt.Contains("class_name DurFmt")) { $problemes++; Write-Host "[DUR
 if (-not $DurFmt.Contains("extends RefCounted") -or -not $DurFmtTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[DURFMT] err heritage" }
 if (-not $DurFmt.Contains("func run(") -or -not $DurFmt.Contains("func rapport(") -or -not $DurFmt.Contains("func self_test(")) { $problemes++; Write-Host "[DURFMT] err squelette" }
 $ntests = ([regex]::Matches($DurFmtTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DURFMT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DurFmt, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DURFMT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DurFmt, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DURFMT] err meth ($nmeth != 13)" }
 if (-not $DurFmt.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DURFMT] err plafond" }
 $indm = ([regex]::Matches($DurFmt, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DURFMT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DurFmtTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DURFMT] err indentation test ($indt)" }

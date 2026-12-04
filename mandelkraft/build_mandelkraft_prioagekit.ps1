@@ -581,7 +581,7 @@ if (-not $PrioAge.Contains("class_name PrioAge")) { $problemes++; Write-Host "[P
 if (-not $PrioAge.Contains("extends RefCounted") -or -not $PrioAgeTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[PRIOAGE] err heritage" }
 if (-not $PrioAge.Contains("func run(") -or -not $PrioAge.Contains("func rapport(") -or -not $PrioAge.Contains("func self_test(")) { $problemes++; Write-Host "[PRIOAGE] err squelette" }
 $ntests = ([regex]::Matches($PrioAgeTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PRIOAGE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PrioAge, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PRIOAGE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PrioAge, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PRIOAGE] err meth ($nmeth != 13)" }
 if (-not $PrioAge.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PRIOAGE] err plafond" }
 $indm = ([regex]::Matches($PrioAge, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PRIOAGE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PrioAgeTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PRIOAGE] err indentation test ($indt)" }

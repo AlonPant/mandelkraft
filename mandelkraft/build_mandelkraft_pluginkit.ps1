@@ -11,6 +11,9 @@
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
+$TargetDir = "mandelkraft"
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $PluginLoader = @'
@@ -158,8 +161,15 @@ func test_rapport_vide() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\plugin_loader.gd" $PluginLoader
-Write-FileUtf8 "$TargetDir\tests\plugin_loader_test.gd" $PluginLoaderTest
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/plugin_loader.gd" $PluginLoader
+Write-FileUtf8 "$TargetDir/tests/plugin_loader_test.gd" $PluginLoaderTest
 
 Write-Host "[PLUGINKIT] Module pret v6.43 (plugin_loader.gd + 8 tests ; TOOL plugin_list, commande /plugins, menu 110)." -ForegroundColor Green
 

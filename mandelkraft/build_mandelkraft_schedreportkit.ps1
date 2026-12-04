@@ -584,7 +584,7 @@ if (-not $SchedReport.Contains("class_name SchedReport")) { $problemes++; Write-
 if (-not $SchedReport.Contains("extends RefCounted") -or -not $SchedReportTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SCHEDREPORT] err heritage" }
 if (-not $SchedReport.Contains("func run(") -or -not $SchedReport.Contains("func rapport(") -or -not $SchedReport.Contains("func self_test(")) { $problemes++; Write-Host "[SCHEDREPORT] err squelette" }
 $ntests = ([regex]::Matches($SchedReportTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SCHEDREPORT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SchedReport, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCHEDREPORT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SchedReport, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCHEDREPORT] err meth ($nmeth != 13)" }
 if (-not $SchedReport.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SCHEDREPORT] err plafond" }
 $indm = ([regex]::Matches($SchedReport, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SCHEDREPORT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SchedReportTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SCHEDREPORT] err indentation test ($indt)" }

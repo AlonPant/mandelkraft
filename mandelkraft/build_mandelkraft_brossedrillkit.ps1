@@ -1,12 +1,14 @@
 # Mandelkraft - volet 175 - kit 17472/18000 - lot 1748
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier brossedrill : Brosses de nettoyage : exercice complet de bout en bout avec rapport pour la famille brosse, acteur direct du volet 175.
-# CheminGD : ia/brosse/brossedrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/brosse/brossedrill.gd
 # TOOLs : brossedrill_run, brossedrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/brosse", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17472`nvolet: 175`nlot: 1748`nnomkit: brossedrillkit`ngdb: brossedrill`nchemin: ia/brosse/brossedrill.gd`nversion: 18471`nden: 18000`nresume: metier brossedrill : Brosses de nettoyage : exercice complet de bout en bout avec rapport pour la famille brosse, acteur direct du volet 175.`noutils: brossedrill_run, brossedrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/brossedrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/brosse", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17472`nvolet: 175`nlot: 1748`nnomkit: brossedrillkit`ngdb: brossedrill`nchemin: addons/mandelkrafter/ai/kits/brosse/brossedrill.gd`nversion: 18471`nden: 18000`nresume: metier brossedrill : Brosses de nettoyage : exercice complet de bout en bout avec rapport pour la famille brosse, acteur direct du volet 175.`noutils: brossedrill_run, brossedrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/brossedrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "brossedrillkit"
 const NOM_KIT: String = "brossedrillkit"
 const MODEL_FILE: String = "BROSSEDRILLKIT"
 const VERSION_KIT: String = "18471"
-const CHEMIN_GD: String = "ia/brosse/brossedrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/brosse/brossedrill.gd"
 const OUTIL_T1: String = "brossedrill_run"
 const OUTIL_T2: String = "brossedrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/brosse/brossedrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/brosse/brossedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("brossedrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("brossedrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/brosse/brossedrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/brosse/brossedrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("brossedrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("brossedrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

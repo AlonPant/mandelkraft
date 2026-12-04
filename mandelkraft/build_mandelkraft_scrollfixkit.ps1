@@ -1215,7 +1215,7 @@ if (-not $ScrollFixKit.Contains("func run(") -or -not $ScrollFixKit.Contains("fu
 if (-not $ScrollFixKit.Contains("class MetierScrollFixKit:")) { $problemes++; Write-Host "[SCROLLFIXKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ScrollFixKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[SCROLLFIXKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ScrollFixKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SCROLLFIXKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ScrollFixKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCROLLFIXKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ScrollFixKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCROLLFIXKIT] err meth ($nmeth != 13)" }
 if (-not $ScrollFixKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SCROLLFIXKIT] err plafond" }
 $indm = ([regex]::Matches($ScrollFixKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SCROLLFIXKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ScrollFixKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SCROLLFIXKIT] err indentation test ($indt)" }

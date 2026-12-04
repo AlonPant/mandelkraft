@@ -552,7 +552,7 @@ if (-not $TextSizer.Contains("class_name TextSizer")) { $problemes++; Write-Host
 if (-not $TextSizer.Contains("extends RefCounted") -or -not $TextSizerTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[TEXTSIZER] err heritage" }
 if (-not $TextSizer.Contains("func run(") -or -not $TextSizer.Contains("func rapport(") -or -not $TextSizer.Contains("func self_test(")) { $problemes++; Write-Host "[TEXTSIZER] err squelette" }
 $ntests = ([regex]::Matches($TextSizerTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[TEXTSIZER] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($TextSizer, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TEXTSIZER] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($TextSizer, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TEXTSIZER] err meth ($nmeth != 13)" }
 if (-not $TextSizer.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[TEXTSIZER] err plafond" }
 $indm = ([regex]::Matches($TextSizer, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[TEXTSIZER] err indentation module ($indm)" }
 $indt = ([regex]::Matches($TextSizerTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[TEXTSIZER] err indentation test ($indt)" }

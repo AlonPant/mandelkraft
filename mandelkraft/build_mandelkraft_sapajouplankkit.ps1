@@ -1,12 +1,14 @@
 # Mandelkraft - volet 159 - kit 15891/16000 - lot 1590
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier sapajouplank : gouvernance bilan des 15900 : cadre de resultats planifies et revus pour la famille sapajou, acteur direct du volet 159.
-# CheminGD : ia/sapajou/sapajouplank.gd
+# CheminGD : addons/mandelkrafter/ai/kits/sapajou/sapajouplank.gd
 # TOOLs : sapajouplank_run, sapajouplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/sapajou", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15891`nvolet: 159`nlot: 1590`nnomkit: sapajouplankkit`ngdb: sapajouplank`nchemin: ia/sapajou/sapajouplank.gd`nversion: 16890`nden: 16000`nresume: metier sapajouplank : gouvernance bilan des 15900 : cadre de resultats planifies et revus pour la famille sapajou, acteur direct du volet 159.`noutils: sapajouplank_run, sapajouplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/sapajouplank.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/sapajou", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15891`nvolet: 159`nlot: 1590`nnomkit: sapajouplankkit`ngdb: sapajouplank`nchemin: addons/mandelkrafter/ai/kits/sapajou/sapajouplank.gd`nversion: 16890`nden: 16000`nresume: metier sapajouplank : gouvernance bilan des 15900 : cadre de resultats planifies et revus pour la famille sapajou, acteur direct du volet 159.`noutils: sapajouplank_run, sapajouplank_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/sapajouplank.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "sapajouplankkit"
 const NOM_KIT: String = "sapajouplankkit"
 const MODEL_FILE: String = "SAPAJOUPLANKKIT"
 const VERSION_KIT: String = "16890"
-const CHEMIN_GD: String = "ia/sapajou/sapajouplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/sapajou/sapajouplank.gd"
 const OUTIL_T1: String = "sapajouplank_run"
 const OUTIL_T2: String = "sapajouplank_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/sapajou/sapajouplank.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/sapajou/sapajouplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("sapajouplank_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("sapajouplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/sapajou/sapajouplank.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/sapajou/sapajouplank.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("sapajouplank_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("sapajouplank_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

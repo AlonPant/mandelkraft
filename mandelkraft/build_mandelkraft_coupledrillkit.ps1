@@ -1,12 +1,14 @@
 # Mandelkraft - volet 181 - kit 18018/19000 - lot 1802
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier coupledrill : Couples de binome : exercice complet de bout en bout avec rapport pour la famille couple, acteur direct du volet 181.
-# CheminGD : ia/couple/coupledrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/couple/coupledrill.gd
 # TOOLs : coupledrill_run, coupledrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/couple", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18018`nvolet: 181`nlot: 1802`nnomkit: coupledrillkit`ngdb: coupledrill`nchemin: ia/couple/coupledrill.gd`nversion: 19017`nden: 19000`nresume: metier coupledrill : Couples de binome : exercice complet de bout en bout avec rapport pour la famille couple, acteur direct du volet 181.`noutils: coupledrill_run, coupledrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/coupledrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/couple", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18018`nvolet: 181`nlot: 1802`nnomkit: coupledrillkit`ngdb: coupledrill`nchemin: addons/mandelkrafter/ai/kits/couple/coupledrill.gd`nversion: 19017`nden: 19000`nresume: metier coupledrill : Couples de binome : exercice complet de bout en bout avec rapport pour la famille couple, acteur direct du volet 181.`noutils: coupledrill_run, coupledrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/coupledrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "coupledrillkit"
 const NOM_KIT: String = "coupledrillkit"
 const MODEL_FILE: String = "COUPLEDRILLKIT"
 const VERSION_KIT: String = "19017"
-const CHEMIN_GD: String = "ia/couple/coupledrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/couple/coupledrill.gd"
 const OUTIL_T1: String = "coupledrill_run"
 const OUTIL_T2: String = "coupledrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/couple/coupledrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/couple/coupledrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("coupledrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("coupledrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/couple/coupledrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/couple/coupledrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("coupledrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("coupledrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

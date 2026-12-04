@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13174"
 $MF = "BISTRESEALKIT"
-$CheminGd = "ia/bistre/bistreseal.gd"
-New-Item -ItemType Directory -Force -Path "ia/bistre", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/bistre/bistreseal.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bistre", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13174`nver=14173`nden=14000`nlot=1318.3`nvolet=132`nnomkit=bistresealkit`ngdb=bistreseal`ncls=BISTRESEALKIT`nchemin=$CheminGd`nresume=metier bistreseal : Bistres de brouette : registre canonique signe pour la famille bistre, acteur direct du volet 132.`n"
-Write-FileUtf8Kraft -Chemin "fiches/bistreseal.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/bistreseal.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "bistresealkit"
 const MF_KIT: String = "BISTRESEALKIT"
 const VER_KIT: String = "14173"
 const GDB_KIT: String = "bistreseal"
-const CHEMIN_GD: String = "ia/bistre/bistreseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bistre/bistreseal.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("bistreseal_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("bistreseal_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/bistre/bistreseal.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/bistre/bistreseal.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13174/14000 - lot 1318.3 - volet 132 - bistresealkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/bistre/bistreseal.gd + fiches/bistreseal.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/bistre/bistreseal.gd + docs/fiches/bistreseal.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 132 lot 1318.3, chainage r3 vers le lot suivant.

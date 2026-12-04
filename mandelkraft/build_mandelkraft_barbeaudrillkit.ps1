@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13163"
 $MF = "BARBEAUDRILLKIT"
-$CheminGd = "ia/barbeau/barbeaudrill.gd"
-New-Item -ItemType Directory -Force -Path "ia/barbeau", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/barbeau/barbeaudrill.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/barbeau", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13163`nver=14162`nden=14000`nlot=1317.2`nvolet=132`nnomkit=barbeaudrillkit`ngdb=barbeaudrill`ncls=BARBEAUDRILLKIT`nchemin=$CheminGd`nresume=metier barbeaudrill : Barbeaux de braise : exercice complet de bout en bout avec rapport pour la famille barbeau, acteur direct du volet 132.`n"
-Write-FileUtf8Kraft -Chemin "fiches/barbeaudrill.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/barbeaudrill.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "barbeaudrillkit"
 const MF_KIT: String = "BARBEAUDRILLKIT"
 const VER_KIT: String = "14162"
 const GDB_KIT: String = "barbeaudrill"
-const CHEMIN_GD: String = "ia/barbeau/barbeaudrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/barbeau/barbeaudrill.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("barbeaudrill_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("barbeaudrill_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/barbeau/barbeaudrill.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/barbeau/barbeaudrill.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13163/14000 - lot 1317.2 - volet 132 - barbeaudrillkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/barbeau/barbeaudrill.gd + fiches/barbeaudrill.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/barbeau/barbeaudrill.gd + docs/fiches/barbeaudrill.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 132 lot 1317.2, chainage r3 vers le lot suivant.

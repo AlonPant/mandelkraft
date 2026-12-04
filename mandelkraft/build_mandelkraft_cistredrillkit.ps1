@@ -1,12 +1,14 @@
 # Mandelkraft - volet 179 - kit 17818/18000 - lot 1782
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cistredrill : Cistres de corde : exercice complet de bout en bout avec rapport pour la famille cistre, acteur direct du volet 179.
-# CheminGD : ia/cistre/cistredrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cistre/cistredrill.gd
 # TOOLs : cistredrill_run, cistredrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cistre", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17818`nvolet: 179`nlot: 1782`nnomkit: cistredrillkit`ngdb: cistredrill`nchemin: ia/cistre/cistredrill.gd`nversion: 18817`nden: 18000`nresume: metier cistredrill : Cistres de corde : exercice complet de bout en bout avec rapport pour la famille cistre, acteur direct du volet 179.`noutils: cistredrill_run, cistredrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cistredrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cistre", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17818`nvolet: 179`nlot: 1782`nnomkit: cistredrillkit`ngdb: cistredrill`nchemin: addons/mandelkrafter/ai/kits/cistre/cistredrill.gd`nversion: 18817`nden: 18000`nresume: metier cistredrill : Cistres de corde : exercice complet de bout en bout avec rapport pour la famille cistre, acteur direct du volet 179.`noutils: cistredrill_run, cistredrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cistredrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cistredrillkit"
 const NOM_KIT: String = "cistredrillkit"
 const MODEL_FILE: String = "CISTREDRILLKIT"
 const VERSION_KIT: String = "18817"
-const CHEMIN_GD: String = "ia/cistre/cistredrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cistre/cistredrill.gd"
 const OUTIL_T1: String = "cistredrill_run"
 const OUTIL_T2: String = "cistredrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cistre/cistredrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cistre/cistredrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cistredrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cistredrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cistre/cistredrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cistre/cistredrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cistredrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cistredrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

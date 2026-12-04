@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13555"
 $MF = "HENNEPLANKKIT"
-$CheminGd = "ia/henne/henneplank.gd"
-New-Item -ItemType Directory -Force -Path "ia/henne", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/henne/henneplank.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/henne", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13555`nver=14554`nden=14000`nlot=1356.4`nvolet=136`nnomkit=henneplankkit`ngdb=henneplank`ncls=HENNEPLANKKIT`nchemin=$CheminGd`nresume=metier henneplank : Hennes de manteau : cadre de resultats planifies et revus pour la famille henne, acteur direct du volet 136.`n"
-Write-FileUtf8Kraft -Chemin "fiches/henneplank.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/henneplank.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "henneplankkit"
 const MF_KIT: String = "HENNEPLANKKIT"
 const VER_KIT: String = "14554"
 const GDB_KIT: String = "henneplank"
-const CHEMIN_GD: String = "ia/henne/henneplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/henne/henneplank.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("henneplank_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("henneplank_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/henne/henneplank.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/henne/henneplank.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13555/14000 - lot 1356.4 - volet 136 - henneplankkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/henne/henneplank.gd + fiches/henneplank.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/henne/henneplank.gd + docs/fiches/henneplank.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 136 lot 1356.4, chainage r3 vers le lot suivant.

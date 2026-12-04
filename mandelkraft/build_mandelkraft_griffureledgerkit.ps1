@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13535"
 $MF = "GRIFFURELEDGERKIT"
-$CheminGd = "ia/griffure/griffureledger.gd"
-New-Item -ItemType Directory -Force -Path "ia/griffure", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/griffure/griffureledger.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/griffure", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13535`nver=14534`nden=14000`nlot=1354.4`nvolet=136`nnomkit=griffureledgerkit`ngdb=griffureledger`ncls=GRIFFURELEDGERKIT`nchemin=$CheminGd`nresume=metier griffureledger : Griffures de liege : etat des evenements horodate pour la famille griffure, acteur direct du volet 136.`n"
-Write-FileUtf8Kraft -Chemin "fiches/griffureledger.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/griffureledger.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "griffureledgerkit"
 const MF_KIT: String = "GRIFFURELEDGERKIT"
 const VER_KIT: String = "14534"
 const GDB_KIT: String = "griffureledger"
-const CHEMIN_GD: String = "ia/griffure/griffureledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/griffure/griffureledger.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("griffureledger_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("griffureledger_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/griffure/griffureledger.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/griffure/griffureledger.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13535/14000 - lot 1354.4 - volet 136 - griffureledgerkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/griffure/griffureledger.gd + fiches/griffureledger.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/griffure/griffureledger.gd + docs/fiches/griffureledger.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 136 lot 1354.4, chainage r3 vers le lot suivant.

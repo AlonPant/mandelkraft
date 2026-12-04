@@ -530,7 +530,7 @@ if (-not $BootSample.Contains("class_name BootSample")) { $problemes++; Write-Ho
 if (-not $BootSample.Contains("extends RefCounted") -or -not $BootSampleTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[BOOTSAMPLE] err heritage" }
 if (-not $BootSample.Contains("func run(") -or -not $BootSample.Contains("func rapport(") -or -not $BootSample.Contains("func self_test(")) { $problemes++; Write-Host "[BOOTSAMPLE] err squelette" }
 $ntests = ([regex]::Matches($BootSampleTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[BOOTSAMPLE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($BootSample, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[BOOTSAMPLE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($BootSample, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[BOOTSAMPLE] err meth ($nmeth != 13)" }
 if (-not $BootSample.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[BOOTSAMPLE] err plafond" }
 $indm = ([regex]::Matches($BootSample, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[BOOTSAMPLE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($BootSampleTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[BOOTSAMPLE] err indentation test ($indt)" }

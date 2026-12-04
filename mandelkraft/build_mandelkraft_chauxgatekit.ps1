@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13257"
 $MF = "CHAUXGATEKIT"
-$CheminGd = "ia/chaux/chauxgate.gd"
-New-Item -ItemType Directory -Force -Path "ia/chaux", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/chaux/chauxgate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/chaux", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13257`nver=14256`nden=14000`nlot=1326.6`nvolet=133`nnomkit=chauxgatekit`ngdb=chauxgate`ncls=CHAUXGATEKIT`nchemin=$CheminGd`nresume=metier chauxgate : Chaux de ciseau : porte d acces avec erreurs explicites et reprise a la barre pour la famille chaux, acteur direct du volet 133.`n"
-Write-FileUtf8Kraft -Chemin "fiches/chauxgate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/chauxgate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "chauxgatekit"
 const MF_KIT: String = "CHAUXGATEKIT"
 const VER_KIT: String = "14256"
 const GDB_KIT: String = "chauxgate"
-const CHEMIN_GD: String = "ia/chaux/chauxgate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/chaux/chauxgate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("chauxgate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("chauxgate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/chaux/chauxgate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/chaux/chauxgate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13257/14000 - lot 1326.6 - volet 133 - chauxgatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/chaux/chauxgate.gd + fiches/chauxgate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/chaux/chauxgate.gd + docs/fiches/chauxgate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 133 lot 1326.6, chainage r3 vers le lot suivant.

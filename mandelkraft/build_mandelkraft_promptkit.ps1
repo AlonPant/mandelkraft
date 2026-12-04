@@ -43,6 +43,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[PROMPTKIT] installation du module prompts + snippets + signets v6.37..." -ForegroundColor Cyan
@@ -250,7 +252,7 @@ func reload() -> void:
 func _init() -> void:
 	_load()
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\prompt_library.gd" $PromptLibrary
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/prompt_library.gd" $PromptLibrary
 
 # ---------------------------------------------------------------------------
 # 2. tests/prompt_library_test.gd : 8 tests headless (dossier isole).
@@ -409,7 +411,7 @@ func test_fichier_corrompu() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\prompt_library_test.gd" $PromptLibraryTest
+Write-FileUtf8 "$TargetDir/tests/prompt_library_test.gd" $PromptLibraryTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe

@@ -34,12 +34,14 @@
 # type: "code"
 # language: "powershell"
 
+param([switch]$Forcer)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[WRITEGUARD] installation du module protection ecriture v1.0..." -ForegroundColor Cyan

@@ -569,7 +569,7 @@ if (-not $EventReplay.Contains("func run(") -or -not $EventReplay.Contains("func
 if (-not $EventReplay.Contains("class MetierEventReplay:")) { $problemes++; Write-Host "[EVENTREPLAYKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($EventReplay.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[EVENTREPLAYKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($EventReplayTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[EVENTREPLAYKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($EventReplay, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[EVENTREPLAYKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($EventReplay, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[EVENTREPLAYKIT] err meth ($nmeth != 13)" }
 if (-not $EventReplay.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[EVENTREPLAYKIT] err plafond" }
 $indm = ([regex]::Matches($EventReplay, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[EVENTREPLAYKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($EventReplayTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[EVENTREPLAYKIT] err indentation test ($indt)" }

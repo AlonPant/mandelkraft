@@ -1,12 +1,14 @@
 # Mandelkraft - volet 153 - kit 15243/16000 - lot 1525
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier catiminiguard : Catiminis de sillage : sentinelle a seuils avec reprise mesuree pour la famille catimini, acteur direct du volet 153.
-# CheminGD : ia/catimini/catiminiguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/catimini/catiminiguard.gd
 # TOOLs : catiminiguard_run, catiminiguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/catimini", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15243`nvolet: 153`nlot: 1525`nnomkit: catiminiguardkit`ngdb: catiminiguard`nchemin: ia/catimini/catiminiguard.gd`nversion: 16242`nden: 16000`nresume: metier catiminiguard : Catiminis de sillage : sentinelle a seuils avec reprise mesuree pour la famille catimini, acteur direct du volet 153.`noutils: catiminiguard_run, catiminiguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/catiminiguard.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/catimini", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15243`nvolet: 153`nlot: 1525`nnomkit: catiminiguardkit`ngdb: catiminiguard`nchemin: addons/mandelkrafter/ai/kits/catimini/catiminiguard.gd`nversion: 16242`nden: 16000`nresume: metier catiminiguard : Catiminis de sillage : sentinelle a seuils avec reprise mesuree pour la famille catimini, acteur direct du volet 153.`noutils: catiminiguard_run, catiminiguard_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/catiminiguard.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "catiminiguardkit"
 const NOM_KIT: String = "catiminiguardkit"
 const MODEL_FILE: String = "CATIMINIGUARDKIT"
 const VERSION_KIT: String = "16242"
-const CHEMIN_GD: String = "ia/catimini/catiminiguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/catimini/catiminiguard.gd"
 const OUTIL_T1: String = "catiminiguard_run"
 const OUTIL_T2: String = "catiminiguard_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/catimini/catiminiguard.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/catimini/catiminiguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("catiminiguard_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("catiminiguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/catimini/catiminiguard.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/catimini/catiminiguard.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("catiminiguard_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("catiminiguard_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

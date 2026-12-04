@@ -1,12 +1,14 @@
 # Mandelkraft - volet 150 - kit 14975/15000 - lot 1498
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier noyergate : Noyers de loustic : porte d acces avec erreurs explicites et reprise a la barre pour la famille noyer, acteur direct du volet 150.
-# CheminGD : ia/noyer/noyergate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/noyer/noyergate.gd
 # TOOLs : noyergate_run, noyergate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/noyer", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14975`nvolet: 150`nlot: 1498`nnomkit: noyergatekit`ngdb: noyergate`nchemin: ia/noyer/noyergate.gd`nversion: 15974`nden: 15000`nresume: metier noyergate : Noyers de loustic : porte d acces avec erreurs explicites et reprise a la barre pour la famille noyer, acteur direct du volet 150.`noutils: noyergate_run, noyergate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/noyergate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/noyer", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14975`nvolet: 150`nlot: 1498`nnomkit: noyergatekit`ngdb: noyergate`nchemin: addons/mandelkrafter/ai/kits/noyer/noyergate.gd`nversion: 15974`nden: 15000`nresume: metier noyergate : Noyers de loustic : porte d acces avec erreurs explicites et reprise a la barre pour la famille noyer, acteur direct du volet 150.`noutils: noyergate_run, noyergate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/noyergate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "noyergatekit"
 const NOM_KIT: String = "noyergatekit"
 const MODEL_FILE: String = "NOYERGATEKIT"
 const VERSION_KIT: String = "15974"
-const CHEMIN_GD: String = "ia/noyer/noyergate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/noyer/noyergate.gd"
 const OUTIL_T1: String = "noyergate_run"
 const OUTIL_T2: String = "noyergate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/noyer/noyergate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/noyer/noyergate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("noyergate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("noyergate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/noyer/noyergate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/noyer/noyergate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("noyergate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("noyergate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

@@ -1266,7 +1266,7 @@ if (-not $TrashVaultKit.Contains("func run(") -or -not $TrashVaultKit.Contains("
 if (-not $TrashVaultKit.Contains("class MetierTrashVaultKit:")) { $problemes++; Write-Host "[TRASHVAULTKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($TrashVaultKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[TRASHVAULTKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($TrashVaultKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[TRASHVAULTKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($TrashVaultKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TRASHVAULTKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($TrashVaultKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TRASHVAULTKIT] err meth ($nmeth != 13)" }
 if (-not $TrashVaultKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[TRASHVAULTKIT] err plafond" }
 $indm = ([regex]::Matches($TrashVaultKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[TRASHVAULTKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($TrashVaultKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[TRASHVAULTKIT] err indentation test ($indt)" }

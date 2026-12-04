@@ -566,7 +566,7 @@ if (-not $DebrisDrill.Contains("class_name DebrisDrill")) { $problemes++; Write-
 if (-not $DebrisDrill.Contains("extends RefCounted") -or -not $DebrisDrillTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[DEBRISDRILL] err heritage" }
 if (-not $DebrisDrill.Contains("func run(") -or -not $DebrisDrill.Contains("func rapport(") -or -not $DebrisDrill.Contains("func self_test(")) { $problemes++; Write-Host "[DEBRISDRILL] err squelette" }
 $ntests = ([regex]::Matches($DebrisDrillTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DEBRISDRILL] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DebrisDrill, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DEBRISDRILL] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DebrisDrill, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DEBRISDRILL] err meth ($nmeth != 13)" }
 if (-not $DebrisDrill.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DEBRISDRILL] err plafond" }
 $indm = ([regex]::Matches($DebrisDrill, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DEBRISDRILL] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DebrisDrillTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DEBRISDRILL] err indentation test ($indt)" }

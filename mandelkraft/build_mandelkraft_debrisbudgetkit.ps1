@@ -562,7 +562,7 @@ if (-not $DebrisBudget.Contains("class_name DebrisBudget")) { $problemes++; Writ
 if (-not $DebrisBudget.Contains("extends RefCounted") -or -not $DebrisBudgetTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[DEBRISBUDGET] err heritage" }
 if (-not $DebrisBudget.Contains("func run(") -or -not $DebrisBudget.Contains("func rapport(") -or -not $DebrisBudget.Contains("func self_test(")) { $problemes++; Write-Host "[DEBRISBUDGET] err squelette" }
 $ntests = ([regex]::Matches($DebrisBudgetTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DEBRISBUDGET] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DebrisBudget, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DEBRISBUDGET] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DebrisBudget, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DEBRISBUDGET] err meth ($nmeth != 13)" }
 if (-not $DebrisBudget.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DEBRISBUDGET] err plafond" }
 $indm = ([regex]::Matches($DebrisBudget, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DEBRISBUDGET] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DebrisBudgetTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DEBRISBUDGET] err indentation test ($indt)" }

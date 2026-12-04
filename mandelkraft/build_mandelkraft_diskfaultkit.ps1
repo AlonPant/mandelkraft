@@ -1215,7 +1215,7 @@ if (-not $DiskFaultKit.Contains("func run(") -or -not $DiskFaultKit.Contains("fu
 if (-not $DiskFaultKit.Contains("class MetierDiskFaultKit:")) { $problemes++; Write-Host "[DISKFAULTKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($DiskFaultKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[DISKFAULTKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($DiskFaultKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DISKFAULTKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DiskFaultKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DISKFAULTKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DiskFaultKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DISKFAULTKIT] err meth ($nmeth != 13)" }
 if (-not $DiskFaultKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DISKFAULTKIT] err plafond" }
 $indm = ([regex]::Matches($DiskFaultKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DISKFAULTKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DiskFaultKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DISKFAULTKIT] err indentation test ($indt)" }

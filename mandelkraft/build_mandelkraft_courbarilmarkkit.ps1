@@ -1,12 +1,14 @@
 # Mandelkraft - volet 146 - kit 14551/15000 - lot 1456
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier courbarilmark : Courbarils de fumoir : marqueur et recherche rapide par empreinte pour la famille courbaril, acteur direct du volet 146.
-# CheminGD : ia/courbaril/courbarilmark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/courbaril/courbarilmark.gd
 # TOOLs : courbarilmark_run, courbarilmark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/courbaril", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14551`nvolet: 146`nlot: 1456`nnomkit: courbarilmarkkit`ngdb: courbarilmark`nchemin: ia/courbaril/courbarilmark.gd`nversion: 15550`nden: 15000`nresume: metier courbarilmark : Courbarils de fumoir : marqueur et recherche rapide par empreinte pour la famille courbaril, acteur direct du volet 146.`noutils: courbarilmark_run, courbarilmark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/courbarilmark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/courbaril", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14551`nvolet: 146`nlot: 1456`nnomkit: courbarilmarkkit`ngdb: courbarilmark`nchemin: addons/mandelkrafter/ai/kits/courbaril/courbarilmark.gd`nversion: 15550`nden: 15000`nresume: metier courbarilmark : Courbarils de fumoir : marqueur et recherche rapide par empreinte pour la famille courbaril, acteur direct du volet 146.`noutils: courbarilmark_run, courbarilmark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/courbarilmark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "courbarilmarkkit"
 const NOM_KIT: String = "courbarilmarkkit"
 const MODEL_FILE: String = "COURBARILMARKKIT"
 const VERSION_KIT: String = "15550"
-const CHEMIN_GD: String = "ia/courbaril/courbarilmark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/courbaril/courbarilmark.gd"
 const OUTIL_T1: String = "courbarilmark_run"
 const OUTIL_T2: String = "courbarilmark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/courbaril/courbarilmark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/courbaril/courbarilmark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("courbarilmark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("courbarilmark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/courbaril/courbarilmark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/courbaril/courbarilmark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("courbarilmark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("courbarilmark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

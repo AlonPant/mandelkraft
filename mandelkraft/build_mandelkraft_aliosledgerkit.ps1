@@ -1,12 +1,14 @@
 # Mandelkraft - volet 152 - kit 15117/16000 - lot 1512
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier aliosledger : Alios de ballast : etat des evenements horodate pour la famille alios, acteur direct du volet 152.
-# CheminGD : ia/alios/aliosledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/alios/aliosledger.gd
 # TOOLs : aliosledger_run, aliosledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/alios", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15117`nvolet: 152`nlot: 1512`nnomkit: aliosledgerkit`ngdb: aliosledger`nchemin: ia/alios/aliosledger.gd`nversion: 16116`nden: 16000`nresume: metier aliosledger : Alios de ballast : etat des evenements horodate pour la famille alios, acteur direct du volet 152.`noutils: aliosledger_run, aliosledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/aliosledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/alios", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15117`nvolet: 152`nlot: 1512`nnomkit: aliosledgerkit`ngdb: aliosledger`nchemin: addons/mandelkrafter/ai/kits/alios/aliosledger.gd`nversion: 16116`nden: 16000`nresume: metier aliosledger : Alios de ballast : etat des evenements horodate pour la famille alios, acteur direct du volet 152.`noutils: aliosledger_run, aliosledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/aliosledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "aliosledgerkit"
 const NOM_KIT: String = "aliosledgerkit"
 const MODEL_FILE: String = "ALIOSLEDGERKIT"
 const VERSION_KIT: String = "16116"
-const CHEMIN_GD: String = "ia/alios/aliosledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/alios/aliosledger.gd"
 const OUTIL_T1: String = "aliosledger_run"
 const OUTIL_T2: String = "aliosledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/alios/aliosledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/alios/aliosledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("aliosledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("aliosledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/alios/aliosledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/alios/aliosledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("aliosledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("aliosledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 166 - kit 16560/17000 - lot 1656
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bouscadefold : Bouscades de fete : pliage de cas identiques avec consommation pour la famille bouscade, acteur direct du volet 166.
-# CheminGD : ia/bouscade/bouscadefold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bouscade/bouscadefold.gd
 # TOOLs : bouscadefold_run, bouscadefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bouscade", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16560`nvolet: 166`nlot: 1656`nnomkit: bouscadefoldkit`ngdb: bouscadefold`nchemin: ia/bouscade/bouscadefold.gd`nversion: 17559`nden: 17000`nresume: metier bouscadefold : Bouscades de fete : pliage de cas identiques avec consommation pour la famille bouscade, acteur direct du volet 166.`noutils: bouscadefold_run, bouscadefold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bouscadefold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bouscade", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16560`nvolet: 166`nlot: 1656`nnomkit: bouscadefoldkit`ngdb: bouscadefold`nchemin: addons/mandelkrafter/ai/kits/bouscade/bouscadefold.gd`nversion: 17559`nden: 17000`nresume: metier bouscadefold : Bouscades de fete : pliage de cas identiques avec consommation pour la famille bouscade, acteur direct du volet 166.`noutils: bouscadefold_run, bouscadefold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bouscadefold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bouscadefoldkit"
 const NOM_KIT: String = "bouscadefoldkit"
 const MODEL_FILE: String = "BOUSCADEFOLDKIT"
 const VERSION_KIT: String = "17559"
-const CHEMIN_GD: String = "ia/bouscade/bouscadefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bouscade/bouscadefold.gd"
 const OUTIL_T1: String = "bouscadefold_run"
 const OUTIL_T2: String = "bouscadefold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bouscade/bouscadefold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bouscade/bouscadefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bouscadefold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bouscadefold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bouscade/bouscadefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bouscade/bouscadefold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bouscadefold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bouscadefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

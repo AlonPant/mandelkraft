@@ -569,7 +569,7 @@ if (-not $SealBadge.Contains("func run(") -or -not $SealBadge.Contains("func rap
 if (-not $SealBadge.Contains("class MetierSealBadge:")) { $problemes++; Write-Host "[SEALBADGEKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($SealBadge.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[SEALBADGEKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($SealBadgeTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SEALBADGEKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SealBadge, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SEALBADGEKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SealBadge, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SEALBADGEKIT] err meth ($nmeth != 13)" }
 if (-not $SealBadge.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SEALBADGEKIT] err plafond" }
 $indm = ([regex]::Matches($SealBadge, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SEALBADGEKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SealBadgeTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SEALBADGEKIT] err indentation test ($indt)" }

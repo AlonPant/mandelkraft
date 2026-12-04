@@ -569,7 +569,7 @@ if (-not $StewardDim.Contains("func run(") -or -not $StewardDim.Contains("func r
 if (-not $StewardDim.Contains("class MetierStewardDim:")) { $problemes++; Write-Host "[STEWARDDIMKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($StewardDim.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[STEWARDDIMKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($StewardDimTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[STEWARDDIMKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($StewardDim, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[STEWARDDIMKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($StewardDim, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[STEWARDDIMKIT] err meth ($nmeth != 13)" }
 if (-not $StewardDim.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[STEWARDDIMKIT] err plafond" }
 $indm = ([regex]::Matches($StewardDim, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[STEWARDDIMKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($StewardDimTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[STEWARDDIMKIT] err indentation test ($indt)" }

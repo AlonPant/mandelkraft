@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13575"
 $MF = "IBISGATEKIT"
-$CheminGd = "ia/ibis/ibisgate.gd"
-New-Item -ItemType Directory -Force -Path "ia/ibis", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/ibis/ibisgate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/ibis", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13575`nver=14574`nden=14000`nlot=1358.4`nvolet=136`nnomkit=ibisgatekit`ngdb=ibisgate`ncls=IBISGATEKIT`nchemin=$CheminGd`nresume=metier ibisgate : Ibis de marbre : porte d acces avec erreurs explicites et reprise a la barre pour la famille ibis, acteur direct du volet 136.`n"
-Write-FileUtf8Kraft -Chemin "fiches/ibisgate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/ibisgate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "ibisgatekit"
 const MF_KIT: String = "IBISGATEKIT"
 const VER_KIT: String = "14574"
 const GDB_KIT: String = "ibisgate"
-const CHEMIN_GD: String = "ia/ibis/ibisgate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/ibis/ibisgate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("ibisgate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("ibisgate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/ibis/ibisgate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/ibis/ibisgate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13575/14000 - lot 1358.4 - volet 136 - ibisgatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/ibis/ibisgate.gd + fiches/ibisgate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/ibis/ibisgate.gd + docs/fiches/ibisgate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 136 lot 1358.4, chainage r3 vers le lot suivant.

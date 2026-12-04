@@ -172,7 +172,7 @@ function Cle-TriNaturel([string]$Nom) {
 function Trouve-Compactes([string]$Dossier) {
     $Trouves = @()
     foreach ($M in $MotifsAuto) {
-        $Trouves += @(Get-ChildItem -LiteralPath $Dossier -File -Filter $M -ErrorAction SilentlyContinue)
+        $Trouves += @(Get-ChildItem -LiteralPath $Dossier -File -Filter $M -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike "*index_global*" })
     }
     return @($Trouves | Sort-Object { Cle-TriNaturel $_.Name } -Unique)
 }

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 145 - kit 14432/15000 - lot 1444
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cedrefold : Cedres de niche : pliage de cas identiques avec consommation pour la famille cedre, acteur direct du volet 145.
-# CheminGD : ia/cedre/cedrefold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cedre/cedrefold.gd
 # TOOLs : cedrefold_run, cedrefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cedre", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14432`nvolet: 145`nlot: 1444`nnomkit: cedrefoldkit`ngdb: cedrefold`nchemin: ia/cedre/cedrefold.gd`nversion: 15431`nden: 15000`nresume: metier cedrefold : Cedres de niche : pliage de cas identiques avec consommation pour la famille cedre, acteur direct du volet 145.`noutils: cedrefold_run, cedrefold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cedrefold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cedre", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14432`nvolet: 145`nlot: 1444`nnomkit: cedrefoldkit`ngdb: cedrefold`nchemin: addons/mandelkrafter/ai/kits/cedre/cedrefold.gd`nversion: 15431`nden: 15000`nresume: metier cedrefold : Cedres de niche : pliage de cas identiques avec consommation pour la famille cedre, acteur direct du volet 145.`noutils: cedrefold_run, cedrefold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cedrefold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cedrefoldkit"
 const NOM_KIT: String = "cedrefoldkit"
 const MODEL_FILE: String = "CEDREFOLDKIT"
 const VERSION_KIT: String = "15431"
-const CHEMIN_GD: String = "ia/cedre/cedrefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cedre/cedrefold.gd"
 const OUTIL_T1: String = "cedrefold_run"
 const OUTIL_T2: String = "cedrefold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cedre/cedrefold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cedre/cedrefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cedrefold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cedrefold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cedre/cedrefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cedre/cedrefold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cedrefold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cedrefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

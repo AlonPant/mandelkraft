@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13869"
 $MF = "PAGODEFOLDKIT"
-$CheminGd = "ia/pagode/pagodefold.gd"
-New-Item -ItemType Directory -Force -Path "ia/pagode", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/pagode/pagodefold.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/pagode", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13869`nver=14868`nden=14000`nlot=1387.8`nvolet=139`nnomkit=pagodefoldkit`ngdb=pagodefold`ncls=PAGODEFOLDKIT`nchemin=$CheminGd`nresume=metier pagodefold : Pagodes de rasoir : pliage de cas identiques avec consommation pour la famille pagode, acteur direct du volet 139.`n"
-Write-FileUtf8Kraft -Chemin "fiches/pagodefold.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/pagodefold.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "pagodefoldkit"
 const MF_KIT: String = "PAGODEFOLDKIT"
 const VER_KIT: String = "14868"
 const GDB_KIT: String = "pagodefold"
-const CHEMIN_GD: String = "ia/pagode/pagodefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/pagode/pagodefold.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("pagodefold_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("pagodefold_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/pagode/pagodefold.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/pagode/pagodefold.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13869/14000 - lot 1387.8 - volet 139 - pagodefoldkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/pagode/pagodefold.gd + fiches/pagodefold.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/pagode/pagodefold.gd + docs/fiches/pagodefold.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 139 lot 1387.8, chainage r3 vers le lot suivant.

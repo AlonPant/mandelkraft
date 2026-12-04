@@ -1,12 +1,14 @@
 # Mandelkraft - volet 190 - kit 18925/19000 - lot 1893
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier capotguard : Capots de moteur : sentinelle a seuils avec reprise mesuree pour la famille capot, acteur direct du volet 190.
-# CheminGD : ia/capot/capotguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/capot/capotguard.gd
 # TOOLs : capotguard_run, capotguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/capot", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18925`nvolet: 190`nlot: 1893`nnomkit: capotguardkit`ngdb: capotguard`nchemin: ia/capot/capotguard.gd`nversion: 19924`nden: 19000`nresume: metier capotguard : Capots de moteur : sentinelle a seuils avec reprise mesuree pour la famille capot, acteur direct du volet 190.`noutils: capotguard_run, capotguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/capotguard.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/capot", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18925`nvolet: 190`nlot: 1893`nnomkit: capotguardkit`ngdb: capotguard`nchemin: addons/mandelkrafter/ai/kits/capot/capotguard.gd`nversion: 19924`nden: 19000`nresume: metier capotguard : Capots de moteur : sentinelle a seuils avec reprise mesuree pour la famille capot, acteur direct du volet 190.`noutils: capotguard_run, capotguard_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/capotguard.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "capotguardkit"
 const NOM_KIT: String = "capotguardkit"
 const MODEL_FILE: String = "CAPOTGUARDKIT"
 const VERSION_KIT: String = "19924"
-const CHEMIN_GD: String = "ia/capot/capotguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/capot/capotguard.gd"
 const OUTIL_T1: String = "capotguard_run"
 const OUTIL_T2: String = "capotguard_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/capot/capotguard.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/capot/capotguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("capotguard_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("capotguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/capot/capotguard.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/capot/capotguard.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("capotguard_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("capotguard_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

@@ -581,7 +581,7 @@ if (-not $KeyPoints.Contains("class_name KeyPoints")) { $problemes++; Write-Host
 if (-not $KeyPoints.Contains("extends RefCounted") -or -not $KeyPointsTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[KEYPOINTS] err heritage" }
 if (-not $KeyPoints.Contains("func run(") -or -not $KeyPoints.Contains("func rapport(") -or -not $KeyPoints.Contains("func self_test(")) { $problemes++; Write-Host "[KEYPOINTS] err squelette" }
 $ntests = ([regex]::Matches($KeyPointsTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[KEYPOINTS] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($KeyPoints, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[KEYPOINTS] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($KeyPoints, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[KEYPOINTS] err meth ($nmeth != 13)" }
 if (-not $KeyPoints.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[KEYPOINTS] err plafond" }
 $indm = ([regex]::Matches($KeyPoints, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[KEYPOINTS] err indentation module ($indm)" }
 $indt = ([regex]::Matches($KeyPointsTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[KEYPOINTS] err indentation test ($indt)" }

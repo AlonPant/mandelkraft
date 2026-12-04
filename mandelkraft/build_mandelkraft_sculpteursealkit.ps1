@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K14092"
 $MF = "SCULPTEURSEALKIT"
-$CheminGd = "ia/sculpteur/sculpteurseal.gd"
-New-Item -ItemType Directory -Force -Path "ia/sculpteur", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/sculpteur/sculpteurseal.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/sculpteur", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=14092`nver=15091`nden=15000`nlot=1410.1`nvolet=141`nnomkit=sculpteursealkit`ngdb=sculpteurseal`ncls=SCULPTEURSEALKIT`nchemin=$CheminGd`nresume=metier sculpteurseal : Sculpteurs de vitrail : registre canonique signe pour la famille sculpteur, acteur direct du volet 141.`n"
-Write-FileUtf8Kraft -Chemin "fiches/sculpteurseal.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/sculpteurseal.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "sculpteursealkit"
 const MF_KIT: String = "SCULPTEURSEALKIT"
 const VER_KIT: String = "15091"
 const GDB_KIT: String = "sculpteurseal"
-const CHEMIN_GD: String = "ia/sculpteur/sculpteurseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/sculpteur/sculpteurseal.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("sculpteurseal_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("sculpteurseal_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/sculpteur/sculpteurseal.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/sculpteur/sculpteurseal.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 14092/15000 - lot 1410.1 - volet 141 - sculpteursealkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/sculpteur/sculpteurseal.gd + fiches/sculpteurseal.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/sculpteur/sculpteurseal.gd + docs/fiches/sculpteurseal.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 141 lot 1410.1, chainage r3 vers le lot suivant.

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13939"
 $MF = "PISTACHEGATEKIT"
-$CheminGd = "ia/pistache/pistachegate.gd"
-New-Item -ItemType Directory -Force -Path "ia/pistache", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/pistache/pistachegate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/pistache", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13939`nver=14938`nden=14000`nlot=1394.8`nvolet=140`nnomkit=pistachegatekit`ngdb=pistachegate`ncls=PISTACHEGATEKIT`nchemin=$CheminGd`nresume=metier pistachegate : Pistaches de socle : porte d acces avec erreurs explicites et reprise a la barre pour la famille pistache, acteur direct du volet 140.`n"
-Write-FileUtf8Kraft -Chemin "fiches/pistachegate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/pistachegate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "pistachegatekit"
 const MF_KIT: String = "PISTACHEGATEKIT"
 const VER_KIT: String = "14938"
 const GDB_KIT: String = "pistachegate"
-const CHEMIN_GD: String = "ia/pistache/pistachegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/pistache/pistachegate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("pistachegate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("pistachegate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/pistache/pistachegate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/pistache/pistachegate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13939/14000 - lot 1394.8 - volet 140 - pistachegatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/pistache/pistachegate.gd + fiches/pistachegate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/pistache/pistachegate.gd + docs/fiches/pistachegate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 140 lot 1394.8, chainage r3 vers le lot suivant.

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 170 - kit 16985/17000 - lot 1699
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier chayotelog : Chayotes de palan : journal avec rotation et lecture rejouable pour la famille chayote, acteur direct du volet 170.
-# CheminGD : ia/chayote/chayotelog.gd
+# CheminGD : addons/mandelkrafter/ai/kits/chayote/chayotelog.gd
 # TOOLs : chayotelog_run, chayotelog_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/chayote", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16985`nvolet: 170`nlot: 1699`nnomkit: chayotelogkit`ngdb: chayotelog`nchemin: ia/chayote/chayotelog.gd`nversion: 17984`nden: 17000`nresume: metier chayotelog : Chayotes de palan : journal avec rotation et lecture rejouable pour la famille chayote, acteur direct du volet 170.`noutils: chayotelog_run, chayotelog_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/chayotelog.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/chayote", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16985`nvolet: 170`nlot: 1699`nnomkit: chayotelogkit`ngdb: chayotelog`nchemin: addons/mandelkrafter/ai/kits/chayote/chayotelog.gd`nversion: 17984`nden: 17000`nresume: metier chayotelog : Chayotes de palan : journal avec rotation et lecture rejouable pour la famille chayote, acteur direct du volet 170.`noutils: chayotelog_run, chayotelog_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/chayotelog.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "chayotelogkit"
 const NOM_KIT: String = "chayotelogkit"
 const MODEL_FILE: String = "CHAYOTELOGKIT"
 const VERSION_KIT: String = "17984"
-const CHEMIN_GD: String = "ia/chayote/chayotelog.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/chayote/chayotelog.gd"
 const OUTIL_T1: String = "chayotelog_run"
 const OUTIL_T2: String = "chayotelog_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/chayote/chayotelog.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/chayote/chayotelog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("chayotelog_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("chayotelog_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/chayote/chayotelog.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/chayote/chayotelog.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("chayotelog_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("chayotelog_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

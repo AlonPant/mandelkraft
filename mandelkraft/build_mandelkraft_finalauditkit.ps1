@@ -1,14 +1,4 @@
 
-========================================
-
-Mandelkraft - volet 10 - kit 991/1000 - lot 100
-
-build_mandelkraft_finalauditkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-
-Classe : FinalAudit - fichier : ai/tools/final_audit.gd
-
-========================================
-
 param(
 	[switch]$Forcer,
 	[switch]$Liste,
@@ -16,7 +6,20 @@ param(
 	[switch]$Verifie,
 	[string]$Repertoire = 'mandelkraft'
 )
+# ========================================
+
+# Mandelkraft - volet 10 - kit 991/1000 - lot 100
+
+# build_mandelkraft_finalauditkit.ps1 - socle v6.0 - genere, ne pas editer a la main
+
+# Classe : FinalAudit - fichier : ai/tools/final_audit.gd
+
+# ========================================
+
 $ErrorActionPreference = 'Stop'
+$RacineSocleV6 = $PSScriptRoot
+Set-Location -LiteralPath $RacineSocleV6
+[System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_finalauditkit'
 $NomFichierGD = 'final_audit.gd'
 $CheminGD = Join-Path $Repertoire 'ai/tools'
@@ -489,11 +492,11 @@ Persistance : sauve_etat/charge_etat atomiques (FNV-1a), export_etat/import_etat
 
 Tests : self_test (6 points), banc 6 fonctions test_*
 '@
-$ContenuGD = $ContenuGD.Replace("rn", "n").Replace("n", "rn")
-$DocMd = $DocMd.Replace("rn", "n").Replace("n", "rn")
+$ContenuGD = $ContenuGD
+$DocMd = $DocMd
 $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
-  [System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD, $Encodage)
+  [System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
   $FichiersEcrits = $FichiersEcrits + 1
   [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
   $FichiersEcrits = $FichiersEcrits + 1
@@ -517,8 +520,8 @@ try {
   )
   [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
-  Write-Log ('erreur : ' + $.Exception.Message)
-  Write-Host ('[FINALAUDITKIT] erreur : ' + $.Exception.Message) -ForegroundColor Red
+  Write-Log ('erreur : ' + $_.Exception.Message)
+  Write-Host ('[FINALAUDITKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
   exit 1
 }
 $Chrono.Stop()

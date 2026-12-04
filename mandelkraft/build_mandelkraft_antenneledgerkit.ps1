@@ -1,12 +1,14 @@
 # Mandelkraft - volet 172 - kit 17171/18000 - lot 1718
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier antenneledger : Antennes de portee : etat des evenements horodate pour la famille antenne, acteur direct du volet 172.
-# CheminGD : ia/antenne/antenneledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/antenne/antenneledger.gd
 # TOOLs : antenneledger_run, antenneledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/antenne", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17171`nvolet: 172`nlot: 1718`nnomkit: antenneledgerkit`ngdb: antenneledger`nchemin: ia/antenne/antenneledger.gd`nversion: 18170`nden: 18000`nresume: metier antenneledger : Antennes de portee : etat des evenements horodate pour la famille antenne, acteur direct du volet 172.`noutils: antenneledger_run, antenneledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/antenneledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/antenne", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17171`nvolet: 172`nlot: 1718`nnomkit: antenneledgerkit`ngdb: antenneledger`nchemin: addons/mandelkrafter/ai/kits/antenne/antenneledger.gd`nversion: 18170`nden: 18000`nresume: metier antenneledger : Antennes de portee : etat des evenements horodate pour la famille antenne, acteur direct du volet 172.`noutils: antenneledger_run, antenneledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/antenneledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "antenneledgerkit"
 const NOM_KIT: String = "antenneledgerkit"
 const MODEL_FILE: String = "ANTENNELEDGERKIT"
 const VERSION_KIT: String = "18170"
-const CHEMIN_GD: String = "ia/antenne/antenneledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/antenne/antenneledger.gd"
 const OUTIL_T1: String = "antenneledger_run"
 const OUTIL_T2: String = "antenneledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/antenne/antenneledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/antenne/antenneledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("antenneledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("antenneledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/antenne/antenneledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/antenne/antenneledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("antenneledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("antenneledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

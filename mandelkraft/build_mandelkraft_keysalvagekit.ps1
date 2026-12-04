@@ -1251,7 +1251,7 @@ if (-not $KeySalvageKit.Contains("func run(") -or -not $KeySalvageKit.Contains("
 if (-not $KeySalvageKit.Contains("class MetierKeySalvageKit:")) { $problemes++; Write-Host "[KEYSALVAGEKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($KeySalvageKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[KEYSALVAGEKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($KeySalvageKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[KEYSALVAGEKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($KeySalvageKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[KEYSALVAGEKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($KeySalvageKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[KEYSALVAGEKIT] err meth ($nmeth != 13)" }
 if (-not $KeySalvageKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[KEYSALVAGEKIT] err plafond" }
 $indm = ([regex]::Matches($KeySalvageKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[KEYSALVAGEKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($KeySalvageKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[KEYSALVAGEKIT] err indentation test ($indt)" }

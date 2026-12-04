@@ -552,7 +552,7 @@ if (-not $RunGate.Contains("class_name RunGate")) { $problemes++; Write-Host "[R
 if (-not $RunGate.Contains("extends RefCounted") -or -not $RunGateTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[RUNGATE] err heritage" }
 if (-not $RunGate.Contains("func run(") -or -not $RunGate.Contains("func rapport(") -or -not $RunGate.Contains("func self_test(")) { $problemes++; Write-Host "[RUNGATE] err squelette" }
 $ntests = ([regex]::Matches($RunGateTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[RUNGATE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($RunGate, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RUNGATE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($RunGate, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RUNGATE] err meth ($nmeth != 13)" }
 if (-not $RunGate.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[RUNGATE] err plafond" }
 $indm = ([regex]::Matches($RunGate, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[RUNGATE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($RunGateTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[RUNGATE] err indentation test ($indt)" }

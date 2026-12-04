@@ -1,12 +1,14 @@
 # Mandelkraft - volet 149 - kit 14871/15000 - lot 1488
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier linalolledger : Linalols de scion : etat des evenements horodate pour la famille linalol, acteur direct du volet 149.
-# CheminGD : ia/linalol/linalolledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/linalol/linalolledger.gd
 # TOOLs : linalolledger_run, linalolledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/linalol", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14871`nvolet: 149`nlot: 1488`nnomkit: linalolledgerkit`ngdb: linalolledger`nchemin: ia/linalol/linalolledger.gd`nversion: 15870`nden: 15000`nresume: metier linalolledger : Linalols de scion : etat des evenements horodate pour la famille linalol, acteur direct du volet 149.`noutils: linalolledger_run, linalolledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/linalolledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/linalol", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14871`nvolet: 149`nlot: 1488`nnomkit: linalolledgerkit`ngdb: linalolledger`nchemin: addons/mandelkrafter/ai/kits/linalol/linalolledger.gd`nversion: 15870`nden: 15000`nresume: metier linalolledger : Linalols de scion : etat des evenements horodate pour la famille linalol, acteur direct du volet 149.`noutils: linalolledger_run, linalolledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/linalolledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "linalolledgerkit"
 const NOM_KIT: String = "linalolledgerkit"
 const MODEL_FILE: String = "LINALOLLEDGERKIT"
 const VERSION_KIT: String = "15870"
-const CHEMIN_GD: String = "ia/linalol/linalolledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/linalol/linalolledger.gd"
 const OUTIL_T1: String = "linalolledger_run"
 const OUTIL_T2: String = "linalolledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/linalol/linalolledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/linalol/linalolledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("linalolledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("linalolledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/linalol/linalolledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/linalol/linalolledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("linalolledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("linalolledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

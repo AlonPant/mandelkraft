@@ -569,7 +569,7 @@ if (-not $JotRam.Contains("func run(") -or -not $JotRam.Contains("func rapport("
 if (-not $JotRam.Contains("class MetierJotRam:")) { $problemes++; Write-Host "[JOTRAMKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($JotRam.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[JOTRAMKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($JotRamTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[JOTRAMKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($JotRam, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[JOTRAMKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($JotRam, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[JOTRAMKIT] err meth ($nmeth != 13)" }
 if (-not $JotRam.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[JOTRAMKIT] err plafond" }
 $indm = ([regex]::Matches($JotRam, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[JOTRAMKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($JotRamTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[JOTRAMKIT] err indentation test ($indt)" }

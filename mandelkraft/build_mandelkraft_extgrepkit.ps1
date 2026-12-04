@@ -569,7 +569,7 @@ if (-not $ExtGrep.Contains("func run(") -or -not $ExtGrep.Contains("func rapport
 if (-not $ExtGrep.Contains("class MetierExtGrep:")) { $problemes++; Write-Host "[EXTGREPKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ExtGrep.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[EXTGREPKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ExtGrepTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[EXTGREPKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ExtGrep, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[EXTGREPKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ExtGrep, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[EXTGREPKIT] err meth ($nmeth != 13)" }
 if (-not $ExtGrep.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[EXTGREPKIT] err plafond" }
 $indm = ([regex]::Matches($ExtGrep, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[EXTGREPKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ExtGrepTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[EXTGREPKIT] err indentation test ($indt)" }

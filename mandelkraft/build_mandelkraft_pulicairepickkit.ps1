@@ -1,12 +1,14 @@
 # Mandelkraft - volet 158 - kit 15759/16000 - lot 1576
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier pulicairepick : Pulicaires de pelouse : echantillonneur selectif pondere pour la famille pulicaire, acteur direct du volet 158.
-# CheminGD : ia/pulicaire/pulicairepick.gd
+# CheminGD : addons/mandelkrafter/ai/kits/pulicaire/pulicairepick.gd
 # TOOLs : pulicairepick_run, pulicairepick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/pulicaire", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15759`nvolet: 158`nlot: 1576`nnomkit: pulicairepickkit`ngdb: pulicairepick`nchemin: ia/pulicaire/pulicairepick.gd`nversion: 16758`nden: 16000`nresume: metier pulicairepick : Pulicaires de pelouse : echantillonneur selectif pondere pour la famille pulicaire, acteur direct du volet 158.`noutils: pulicairepick_run, pulicairepick_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/pulicairepick.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/pulicaire", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15759`nvolet: 158`nlot: 1576`nnomkit: pulicairepickkit`ngdb: pulicairepick`nchemin: addons/mandelkrafter/ai/kits/pulicaire/pulicairepick.gd`nversion: 16758`nden: 16000`nresume: metier pulicairepick : Pulicaires de pelouse : echantillonneur selectif pondere pour la famille pulicaire, acteur direct du volet 158.`noutils: pulicairepick_run, pulicairepick_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/pulicairepick.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "pulicairepickkit"
 const NOM_KIT: String = "pulicairepickkit"
 const MODEL_FILE: String = "PULICAIREPICKKIT"
 const VERSION_KIT: String = "16758"
-const CHEMIN_GD: String = "ia/pulicaire/pulicairepick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/pulicaire/pulicairepick.gd"
 const OUTIL_T1: String = "pulicairepick_run"
 const OUTIL_T2: String = "pulicairepick_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/pulicaire/pulicairepick.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/pulicaire/pulicairepick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("pulicairepick_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("pulicairepick_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/pulicaire/pulicairepick.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/pulicaire/pulicairepick.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("pulicairepick_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("pulicairepick_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 147 - kit 14651/15000 - lot 1466
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier fauvettemark : Fauvettes de rivet : marqueur et recherche rapide par empreinte pour la famille fauvette, acteur direct du volet 147.
-# CheminGD : ia/fauvette/fauvettemark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/fauvette/fauvettemark.gd
 # TOOLs : fauvettemark_run, fauvettemark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/fauvette", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14651`nvolet: 147`nlot: 1466`nnomkit: fauvettemarkkit`ngdb: fauvettemark`nchemin: ia/fauvette/fauvettemark.gd`nversion: 15650`nden: 15000`nresume: metier fauvettemark : Fauvettes de rivet : marqueur et recherche rapide par empreinte pour la famille fauvette, acteur direct du volet 147.`noutils: fauvettemark_run, fauvettemark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/fauvettemark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/fauvette", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14651`nvolet: 147`nlot: 1466`nnomkit: fauvettemarkkit`ngdb: fauvettemark`nchemin: addons/mandelkrafter/ai/kits/fauvette/fauvettemark.gd`nversion: 15650`nden: 15000`nresume: metier fauvettemark : Fauvettes de rivet : marqueur et recherche rapide par empreinte pour la famille fauvette, acteur direct du volet 147.`noutils: fauvettemark_run, fauvettemark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/fauvettemark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "fauvettemarkkit"
 const NOM_KIT: String = "fauvettemarkkit"
 const MODEL_FILE: String = "FAUVETTEMARKKIT"
 const VERSION_KIT: String = "15650"
-const CHEMIN_GD: String = "ia/fauvette/fauvettemark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/fauvette/fauvettemark.gd"
 const OUTIL_T1: String = "fauvettemark_run"
 const OUTIL_T2: String = "fauvettemark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/fauvette/fauvettemark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/fauvette/fauvettemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("fauvettemark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("fauvettemark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/fauvette/fauvettemark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/fauvette/fauvettemark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("fauvettemark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("fauvettemark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13524"
 $MF = "GRENATMARKKIT"
-$CheminGd = "ia/grenat/grenatmark.gd"
-New-Item -ItemType Directory -Force -Path "ia/grenat", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/grenat/grenatmark.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/grenat", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13524`nver=14523`nden=14000`nlot=1353.3`nvolet=136`nnomkit=grenatmarkkit`ngdb=grenatmark`ncls=GRENATMARKKIT`nchemin=$CheminGd`nresume=metier grenatmark : Grenats de lavoir : marqueur et recherche rapide par empreinte pour la famille grenat, acteur direct du volet 136.`n"
-Write-FileUtf8Kraft -Chemin "fiches/grenatmark.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/grenatmark.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "grenatmarkkit"
 const MF_KIT: String = "GRENATMARKKIT"
 const VER_KIT: String = "14523"
 const GDB_KIT: String = "grenatmark"
-const CHEMIN_GD: String = "ia/grenat/grenatmark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/grenat/grenatmark.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("grenatmark_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("grenatmark_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/grenat/grenatmark.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/grenat/grenatmark.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13524/14000 - lot 1353.3 - volet 136 - grenatmarkkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/grenat/grenatmark.gd + fiches/grenatmark.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/grenat/grenatmark.gd + docs/fiches/grenatmark.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 136 lot 1353.3, chainage r3 vers le lot suivant.

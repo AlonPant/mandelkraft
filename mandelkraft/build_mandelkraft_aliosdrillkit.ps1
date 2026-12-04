@@ -1,12 +1,14 @@
 # Mandelkraft - volet 152 - kit 15118/16000 - lot 1512
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier aliosdrill : Alios de ballast : exercice complet de bout en bout avec rapport pour la famille alios, acteur direct du volet 152.
-# CheminGD : ia/alios/aliosdrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/alios/aliosdrill.gd
 # TOOLs : aliosdrill_run, aliosdrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/alios", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15118`nvolet: 152`nlot: 1512`nnomkit: aliosdrillkit`ngdb: aliosdrill`nchemin: ia/alios/aliosdrill.gd`nversion: 16117`nden: 16000`nresume: metier aliosdrill : Alios de ballast : exercice complet de bout en bout avec rapport pour la famille alios, acteur direct du volet 152.`noutils: aliosdrill_run, aliosdrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/aliosdrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/alios", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15118`nvolet: 152`nlot: 1512`nnomkit: aliosdrillkit`ngdb: aliosdrill`nchemin: addons/mandelkrafter/ai/kits/alios/aliosdrill.gd`nversion: 16117`nden: 16000`nresume: metier aliosdrill : Alios de ballast : exercice complet de bout en bout avec rapport pour la famille alios, acteur direct du volet 152.`noutils: aliosdrill_run, aliosdrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/aliosdrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "aliosdrillkit"
 const NOM_KIT: String = "aliosdrillkit"
 const MODEL_FILE: String = "ALIOSDRILLKIT"
 const VERSION_KIT: String = "16117"
-const CHEMIN_GD: String = "ia/alios/aliosdrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/alios/aliosdrill.gd"
 const OUTIL_T1: String = "aliosdrill_run"
 const OUTIL_T2: String = "aliosdrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/alios/aliosdrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/alios/aliosdrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("aliosdrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("aliosdrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/alios/aliosdrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/alios/aliosdrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("aliosdrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("aliosdrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

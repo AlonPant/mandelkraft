@@ -1,12 +1,15 @@
 # Mandelkraft - volet 105 - kit 10454/11000 - lot 1046
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
-# CheminGD : ia/elytre/elytredrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/elytre/elytredrill.gd
 # Metier : metier elytredrill : Elytres de cerf volant : exercice complet de bout en bout avec rapport pour la famille elytre, acteur direct du volet 105
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "ia"
-New-Item -ItemType Directory -Force -Path "ia/elytre", "tests", "fiches" | Out-Null
-$CheminGd = "ia/elytre/elytredrill.gd"
+$Racine = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/elytre", "tests", "docs/fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/elytre/elytredrill.gd"
 function Write-FileUtf8Kraft {
     param([string]$Chemin, [string]$Contenu)
     if ([string]::IsNullOrEmpty($Contenu)) {
@@ -26,13 +29,13 @@ function Write-FileUtf8Kraft {
 $FicheTxt = "kit=10454`n"
 $FicheTxt = $FicheTxt + "nom=elytredrillkit`n"
 $FicheTxt = $FicheTxt + "cls=ELYTREDRILLKIT`n"
-$FicheTxt = $FicheTxt + "chemin=ia/elytre/elytredrill.gd`n"
+$FicheTxt = $FicheTxt + "chemin=addons/mandelkrafter/ai/kits/elytre/elytredrill.gd`n"
 $FicheTxt = $FicheTxt + "volet=105`n"
 $FicheTxt = $FicheTxt + "lot=1046`n"
 $FicheTxt = $FicheTxt + "den=11000`n"
 $FicheTxt = $FicheTxt + "ver=11453`n"
 $FicheTxt = $FicheTxt + "resume=metier elytredrill : Elytres de cerf volant : exercice complet de bout en bout avec rapport pour la famille elytre, acteur direct du volet 105`n"
-[void](Write-FileUtf8Kraft -Chemin "fiches/elytredrill.md" -Contenu ("fiche elytredrillkit`n" + $FicheTxt))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/elytredrill.md" -Contenu ("fiche elytredrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
 
@@ -44,7 +47,7 @@ const NOM_KIT: String = "elytredrillkit"
 const MF_TAG: String = "ELYTREDRILLKIT"
 const VER_TAG: String = "r3 11453"
 const GDB_NOM: String = "elytredrill"
-const CHEMIN_GD: String = "ia/elytre/elytredrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/elytre/elytredrill.gd"
 const PROBE_BOUCLE_ETAT: int = 3
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -396,15 +399,15 @@ func test_extension_19() -> bool:
 # note r3 1 : gabarit reconstruit de facon deterministic (2026-11-27), aucun canvas hydrate de reference
 # note r3 2 : 25 tests egalises (6 base + test_extension_1..19), marqueurs ext_mark_1..19
 # note r3 3 : garde D1 double : fichier vide refuse, fin de ligne relue apres ecriture
-# note r3 4 : CheminGD unique, jamais de double prefixe ia/
+# note r3 4 : CheminGD unique, jamais de double prefixe addons/mandelkrafter/ai/kits/
 # note r3 5 : journal borne 64, etat borne 128, export minimum 4 clefs
 # note r3 6 : paliers A/B/C a 10/20/30, eglilogue 3 etats
 # note r3 7 : run() expose 11 methodes : run report stats paliers calibrage export recherche config journal detail aide
 # note r3 8 : self_test retourne score/total avec 25 verdicts
 # note r3 9 : verificateur ps1 exige 25 tests, test_extension_19, ext_mark_1, KIT_TAG
-# note r3 10 : refus API Godot 3 : OS.get_ticks, instance(, yield(, export var, onready var, pop_front
+# note r3 10 : refus API Godot 3 : motifs historiques interdits
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
-# note r3 12 : fiche md ecrite dans fiches/, verdicts dans fiches/elytredrill_verdicts.txt
+# note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/elytredrill_verdicts.txt
 # note r3 13 : volet 105, lot 1046, kit 10454, den 11000, ver 11453, mf ELYTREDRILLKIT
 # note r3 14 : metier metier elytredrill : Elytres de cerf volant : exercice complet de bout en bout avec rapport pour la famille elytre, acteur direct du volet 105
 # note r3 15 : zone reservee de calage, ne pas modifier
@@ -498,10 +501,10 @@ $Verdicts = @()
 $Verdicts += "kit 10454 monolithe elytredrillkit : structure r3 verifiee"
 $Verdicts += "25 tests egalises : 6 base + test_extension_1..19"
 $Verdicts += "garde D1 : fichier vide ou sans fin de ligne corrige et relu"
-$Verdicts += "chemin unique : ia/elytre/elytredrill.gd"
+$Verdicts += "chemin unique : addons/mandelkrafter/ai/kits/elytre/elytredrill.gd"
 $Verdicts += "den 11000, ver 11453, volet 105, lot 1046"
-[void](Write-FileUtf8Kraft -Chemin "fiches/elytredrill_verdicts.txt" -Contenu ($Verdicts -join "`n"))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/elytredrill_verdicts.txt" -Contenu ($Verdicts -join "`n"))
 Write-Host "monolithe elytredrillkit termine : elytredrillkit r3 11453 (kit 10454, lot 1046, volet 105, den 11000)"
 # endnote r3 1 : monolithe autonome, dependance zero, ascii pur
 # endnote r3 2 : empreinte canvas : run/lot_w105.md5
-# endnote r3 3 : gabarit r3 deterministic 2026-11-27, fiches roadmaps reelles
+# endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles

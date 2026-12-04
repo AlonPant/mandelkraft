@@ -569,7 +569,7 @@ if (-not $NullFill.Contains("func run(") -or -not $NullFill.Contains("func rappo
 if (-not $NullFill.Contains("class MetierNullFill:")) { $problemes++; Write-Host "[NULLFILLKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($NullFill.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[NULLFILLKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($NullFillTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[NULLFILLKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($NullFill, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NULLFILLKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($NullFill, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NULLFILLKIT] err meth ($nmeth != 13)" }
 if (-not $NullFill.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[NULLFILLKIT] err plafond" }
 $indm = ([regex]::Matches($NullFill, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[NULLFILLKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($NullFillTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[NULLFILLKIT] err indentation test ($indt)" }

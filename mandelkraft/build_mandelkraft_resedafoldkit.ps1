@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K14023"
 $MF = "RESEDAFOLDKIT"
-$CheminGd = "ia/reseda/resedafold.gd"
-New-Item -ItemType Directory -Force -Path "ia/reseda", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/reseda/resedafold.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/reseda", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=14023`nver=15022`nden=15000`nlot=1403.2`nvolet=141`nnomkit=resedafoldkit`ngdb=resedafold`ncls=RESEDAFOLDKIT`nchemin=$CheminGd`nresume=metier resedafold : Resedas de toile : pliage de cas identiques avec consommation pour la famille reseda, acteur direct du volet 141.`n"
-Write-FileUtf8Kraft -Chemin "fiches/resedafold.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/resedafold.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "resedafoldkit"
 const MF_KIT: String = "RESEDAFOLDKIT"
 const VER_KIT: String = "15022"
 const GDB_KIT: String = "resedafold"
-const CHEMIN_GD: String = "ia/reseda/resedafold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/reseda/resedafold.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("resedafold_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("resedafold_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/reseda/resedafold.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/reseda/resedafold.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 14023/15000 - lot 1403.2 - volet 141 - resedafoldkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/reseda/resedafold.gd + fiches/resedafold.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/reseda/resedafold.gd + docs/fiches/resedafold.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 141 lot 1403.2, chainage r3 vers le lot suivant.

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 189 - kit 18828/19000 - lot 1883
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cafetiereplank : Cafetieres de cuisine : cadre de resultats planifies et revus pour la famille cafetiere, acteur direct du volet 189.
-# CheminGD : ia/cafetiere/cafetiereplank.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cafetiere/cafetiereplank.gd
 # TOOLs : cafetiereplank_run, cafetiereplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cafetiere", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18828`nvolet: 189`nlot: 1883`nnomkit: cafetiereplankkit`ngdb: cafetiereplank`nchemin: ia/cafetiere/cafetiereplank.gd`nversion: 19827`nden: 19000`nresume: metier cafetiereplank : Cafetieres de cuisine : cadre de resultats planifies et revus pour la famille cafetiere, acteur direct du volet 189.`noutils: cafetiereplank_run, cafetiereplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cafetiereplank.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cafetiere", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18828`nvolet: 189`nlot: 1883`nnomkit: cafetiereplankkit`ngdb: cafetiereplank`nchemin: addons/mandelkrafter/ai/kits/cafetiere/cafetiereplank.gd`nversion: 19827`nden: 19000`nresume: metier cafetiereplank : Cafetieres de cuisine : cadre de resultats planifies et revus pour la famille cafetiere, acteur direct du volet 189.`noutils: cafetiereplank_run, cafetiereplank_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cafetiereplank.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cafetiereplankkit"
 const NOM_KIT: String = "cafetiereplankkit"
 const MODEL_FILE: String = "CAFETIEREPLANKKIT"
 const VERSION_KIT: String = "19827"
-const CHEMIN_GD: String = "ia/cafetiere/cafetiereplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cafetiere/cafetiereplank.gd"
 const OUTIL_T1: String = "cafetiereplank_run"
 const OUTIL_T2: String = "cafetiereplank_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cafetiere/cafetiereplank.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cafetiere/cafetiereplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cafetiereplank_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cafetiereplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cafetiere/cafetiereplank.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cafetiere/cafetiereplank.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cafetiereplank_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cafetiereplank_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

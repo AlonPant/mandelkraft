@@ -15,6 +15,9 @@
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
+$TargetDir = "mandelkraft"
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $ContextWindow = @'
@@ -262,8 +265,15 @@ func test_tete_tronquee() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\context_window.gd" $ContextWindow
-Write-FileUtf8 "$TargetDir\tests\context_window_test.gd" $ContextWindowTest
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/context_window.gd" $ContextWindow
+Write-FileUtf8 "$TargetDir/tests/context_window_test.gd" $ContextWindowTest
 
 Write-Host "[WINDOWKIT] Module pret v6.50 (context_window.gd + 9 tests ; TOOL ctx_window, commande /ctxwin, menu 137)." -ForegroundColor Green
 

@@ -552,7 +552,7 @@ if (-not $SavoirCheck.Contains("class_name SavoirCheck")) { $problemes++; Write-
 if (-not $SavoirCheck.Contains("extends RefCounted") -or -not $SavoirCheckTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SAVOIRCHECK] err heritage" }
 if (-not $SavoirCheck.Contains("func run(") -or -not $SavoirCheck.Contains("func rapport(") -or -not $SavoirCheck.Contains("func self_test(")) { $problemes++; Write-Host "[SAVOIRCHECK] err squelette" }
 $ntests = ([regex]::Matches($SavoirCheckTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SAVOIRCHECK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SavoirCheck, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SAVOIRCHECK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SavoirCheck, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SAVOIRCHECK] err meth ($nmeth != 13)" }
 if (-not $SavoirCheck.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SAVOIRCHECK] err plafond" }
 $indm = ([regex]::Matches($SavoirCheck, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SAVOIRCHECK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SavoirCheckTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SAVOIRCHECK] err indentation test ($indt)" }

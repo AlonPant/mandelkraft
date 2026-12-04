@@ -519,7 +519,7 @@ if (-not $NoteStack.Contains("class_name NoteStack")) { $problemes++; Write-Host
 if (-not $NoteStack.Contains("extends RefCounted") -or -not $NoteStackTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[NOTESTACK] err heritage" }
 if (-not $NoteStack.Contains("func run(") -or -not $NoteStack.Contains("func rapport(") -or -not $NoteStack.Contains("func self_test(")) { $problemes++; Write-Host "[NOTESTACK] err squelette" }
 $ntests = ([regex]::Matches($NoteStackTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[NOTESTACK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($NoteStack, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NOTESTACK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($NoteStack, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NOTESTACK] err meth ($nmeth != 13)" }
 if (-not $NoteStack.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[NOTESTACK] err plafond" }
 $indm = ([regex]::Matches($NoteStack, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[NOTESTACK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($NoteStackTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[NOTESTACK] err indentation test ($indt)" }

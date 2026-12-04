@@ -569,7 +569,7 @@ if (-not $GrantLog.Contains("func run(") -or -not $GrantLog.Contains("func rappo
 if (-not $GrantLog.Contains("class MetierGrantLog:")) { $problemes++; Write-Host "[GRANTLOGKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($GrantLog.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[GRANTLOGKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($GrantLogTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[GRANTLOGKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($GrantLog, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[GRANTLOGKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($GrantLog, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[GRANTLOGKIT] err meth ($nmeth != 13)" }
 if (-not $GrantLog.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[GRANTLOGKIT] err plafond" }
 $indm = ([regex]::Matches($GrantLog, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[GRANTLOGKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($GrantLogTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[GRANTLOGKIT] err indentation test ($indt)" }

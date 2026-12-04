@@ -1215,7 +1215,7 @@ if (-not $LongTurnKit.Contains("func run(") -or -not $LongTurnKit.Contains("func
 if (-not $LongTurnKit.Contains("class MetierLongTurnKit:")) { $problemes++; Write-Host "[LONGTURNKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($LongTurnKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[LONGTURNKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($LongTurnKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[LONGTURNKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($LongTurnKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[LONGTURNKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($LongTurnKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[LONGTURNKIT] err meth ($nmeth != 13)" }
 if (-not $LongTurnKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[LONGTURNKIT] err plafond" }
 $indm = ([regex]::Matches($LongTurnKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[LONGTURNKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($LongTurnKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[LONGTURNKIT] err indentation test ($indt)" }

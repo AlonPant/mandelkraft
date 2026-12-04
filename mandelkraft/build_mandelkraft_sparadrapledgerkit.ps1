@@ -1,12 +1,14 @@
 # Mandelkraft - volet 160 - kit 15953/16000 - lot 1596
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier sparadrapledger : Sparadraps de trousse : etat des evenements horodate pour la famille sparadrap, acteur direct du volet 160.
-# CheminGD : ia/sparadrap/sparadrapledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/sparadrap/sparadrapledger.gd
 # TOOLs : sparadrapledger_run, sparadrapledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/sparadrap", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15953`nvolet: 160`nlot: 1596`nnomkit: sparadrapledgerkit`ngdb: sparadrapledger`nchemin: ia/sparadrap/sparadrapledger.gd`nversion: 16952`nden: 16000`nresume: metier sparadrapledger : Sparadraps de trousse : etat des evenements horodate pour la famille sparadrap, acteur direct du volet 160.`noutils: sparadrapledger_run, sparadrapledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/sparadrapledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/sparadrap", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15953`nvolet: 160`nlot: 1596`nnomkit: sparadrapledgerkit`ngdb: sparadrapledger`nchemin: addons/mandelkrafter/ai/kits/sparadrap/sparadrapledger.gd`nversion: 16952`nden: 16000`nresume: metier sparadrapledger : Sparadraps de trousse : etat des evenements horodate pour la famille sparadrap, acteur direct du volet 160.`noutils: sparadrapledger_run, sparadrapledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/sparadrapledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "sparadrapledgerkit"
 const NOM_KIT: String = "sparadrapledgerkit"
 const MODEL_FILE: String = "SPARADRAPLEDGERKIT"
 const VERSION_KIT: String = "16952"
-const CHEMIN_GD: String = "ia/sparadrap/sparadrapledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/sparadrap/sparadrapledger.gd"
 const OUTIL_T1: String = "sparadrapledger_run"
 const OUTIL_T2: String = "sparadrapledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/sparadrap/sparadrapledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/sparadrap/sparadrapledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("sparadrapledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("sparadrapledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/sparadrap/sparadrapledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/sparadrap/sparadrapledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("sparadrapledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("sparadrapledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

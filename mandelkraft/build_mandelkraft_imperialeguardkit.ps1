@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13016"
 $MF = "IMPERIALEGUARDKIT"
-$CheminGd = "ia/imperiale/imperialeguard.gd"
-New-Item -ItemType Directory -Force -Path "ia/imperiale", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/imperiale/imperialeguard.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/imperiale", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13016`nver=14015`nden=14000`nlot=1302.5`nvolet=131`nnomkit=imperialeguardkit`ngdb=imperialeguard`ncls=IMPERIALEGUARDKIT`nchemin=$CheminGd`nresume=metier imperialeguard : Imperiales de platre : sentinelle a seuils avec reprise mesuree pour la famille imperiale, acteur direct du volet 131.`n"
-Write-FileUtf8Kraft -Chemin "fiches/imperialeguard.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/imperialeguard.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "imperialeguardkit"
 const MF_KIT: String = "IMPERIALEGUARDKIT"
 const VER_KIT: String = "14015"
 const GDB_KIT: String = "imperialeguard"
-const CHEMIN_GD: String = "ia/imperiale/imperialeguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/imperiale/imperialeguard.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("imperialeguard_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("imperialeguard_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/imperiale/imperialeguard.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/imperiale/imperialeguard.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13016/14000 - lot 1302.5 - volet 131 - imperialeguardkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/imperiale/imperialeguard.gd + fiches/imperialeguard.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/imperiale/imperialeguard.gd + docs/fiches/imperialeguard.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 131 lot 1302.5, chainage r3 vers le lot suivant.

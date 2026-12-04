@@ -1,12 +1,14 @@
 # Mandelkraft - volet 189 - kit 18871/19000 - lot 1888
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier camaieuledger : Camaieus de grisaille : etat des evenements horodate pour la famille camaieu, acteur direct du volet 189.
-# CheminGD : ia/camaieu/camaieuledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/camaieu/camaieuledger.gd
 # TOOLs : camaieuledger_run, camaieuledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/camaieu", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18871`nvolet: 189`nlot: 1888`nnomkit: camaieuledgerkit`ngdb: camaieuledger`nchemin: ia/camaieu/camaieuledger.gd`nversion: 19870`nden: 19000`nresume: metier camaieuledger : Camaieus de grisaille : etat des evenements horodate pour la famille camaieu, acteur direct du volet 189.`noutils: camaieuledger_run, camaieuledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/camaieuledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/camaieu", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18871`nvolet: 189`nlot: 1888`nnomkit: camaieuledgerkit`ngdb: camaieuledger`nchemin: addons/mandelkrafter/ai/kits/camaieu/camaieuledger.gd`nversion: 19870`nden: 19000`nresume: metier camaieuledger : Camaieus de grisaille : etat des evenements horodate pour la famille camaieu, acteur direct du volet 189.`noutils: camaieuledger_run, camaieuledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/camaieuledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "camaieuledgerkit"
 const NOM_KIT: String = "camaieuledgerkit"
 const MODEL_FILE: String = "CAMAIEULEDGERKIT"
 const VERSION_KIT: String = "19870"
-const CHEMIN_GD: String = "ia/camaieu/camaieuledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/camaieu/camaieuledger.gd"
 const OUTIL_T1: String = "camaieuledger_run"
 const OUTIL_T2: String = "camaieuledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/camaieu/camaieuledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/camaieu/camaieuledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("camaieuledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("camaieuledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/camaieu/camaieuledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/camaieu/camaieuledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("camaieuledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("camaieuledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

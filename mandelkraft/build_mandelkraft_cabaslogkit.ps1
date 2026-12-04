@@ -1,12 +1,14 @@
 # Mandelkraft - volet 168 - kit 16794/17000 - lot 1680
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cabaslog : gouvernance bilan des 16800 : journal avec rotation et lecture rejouable pour la famille cabas, acteur direct du volet 168.
-# CheminGD : ia/cabas/cabaslog.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cabas/cabaslog.gd
 # TOOLs : cabaslog_run, cabaslog_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cabas", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16794`nvolet: 168`nlot: 1680`nnomkit: cabaslogkit`ngdb: cabaslog`nchemin: ia/cabas/cabaslog.gd`nversion: 17793`nden: 17000`nresume: metier cabaslog : gouvernance bilan des 16800 : journal avec rotation et lecture rejouable pour la famille cabas, acteur direct du volet 168.`noutils: cabaslog_run, cabaslog_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cabaslog.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cabas", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16794`nvolet: 168`nlot: 1680`nnomkit: cabaslogkit`ngdb: cabaslog`nchemin: addons/mandelkrafter/ai/kits/cabas/cabaslog.gd`nversion: 17793`nden: 17000`nresume: metier cabaslog : gouvernance bilan des 16800 : journal avec rotation et lecture rejouable pour la famille cabas, acteur direct du volet 168.`noutils: cabaslog_run, cabaslog_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cabaslog.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cabaslogkit"
 const NOM_KIT: String = "cabaslogkit"
 const MODEL_FILE: String = "CABASLOGKIT"
 const VERSION_KIT: String = "17793"
-const CHEMIN_GD: String = "ia/cabas/cabaslog.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cabas/cabaslog.gd"
 const OUTIL_T1: String = "cabaslog_run"
 const OUTIL_T2: String = "cabaslog_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cabas/cabaslog.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cabas/cabaslog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cabaslog_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cabaslog_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cabas/cabaslog.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cabas/cabaslog.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cabaslog_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cabaslog_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

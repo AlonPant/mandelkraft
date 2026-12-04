@@ -569,7 +569,7 @@ if (-not $ClickSeq.Contains("func run(") -or -not $ClickSeq.Contains("func rappo
 if (-not $ClickSeq.Contains("class MetierClickSeq:")) { $problemes++; Write-Host "[CLICKSEQKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ClickSeq.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[CLICKSEQKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ClickSeqTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CLICKSEQKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ClickSeq, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CLICKSEQKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ClickSeq, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CLICKSEQKIT] err meth ($nmeth != 13)" }
 if (-not $ClickSeq.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CLICKSEQKIT] err plafond" }
 $indm = ([regex]::Matches($ClickSeq, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CLICKSEQKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ClickSeqTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CLICKSEQKIT] err indentation test ($indt)" }

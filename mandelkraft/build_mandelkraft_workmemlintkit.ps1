@@ -569,7 +569,7 @@ if (-not $WorkMemLint.Contains("func run(") -or -not $WorkMemLint.Contains("func
 if (-not $WorkMemLint.Contains("class MetierWorkMemLint:")) { $problemes++; Write-Host "[WORKMEMLINTKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($WorkMemLint.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[WORKMEMLINTKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($WorkMemLintTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[WORKMEMLINTKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($WorkMemLint, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[WORKMEMLINTKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($WorkMemLint, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[WORKMEMLINTKIT] err meth ($nmeth != 13)" }
 if (-not $WorkMemLint.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[WORKMEMLINTKIT] err plafond" }
 $indm = ([regex]::Matches($WorkMemLint, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[WORKMEMLINTKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($WorkMemLintTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[WORKMEMLINTKIT] err indentation test ($indt)" }

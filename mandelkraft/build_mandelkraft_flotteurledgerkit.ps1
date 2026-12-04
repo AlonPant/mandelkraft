@@ -1,12 +1,15 @@
 # Mandelkraft - volet 99 - kit 9862/10000 - lot 987
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
-# CheminGD : ia/flotteur/flotteurledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/flotteur/flotteurledger.gd
 # Metier : metier flotteurledger : Flotteurs de ligne : etat des evenements horodate pour la famille flotteur, acteur direct du volet 99
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "ia"
-New-Item -ItemType Directory -Force -Path "ia/flotteur", "tests", "fiches" | Out-Null
-$CheminGd = "ia/flotteur/flotteurledger.gd"
+$Racine = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/flotteur", "tests", "docs/fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/flotteur/flotteurledger.gd"
 function Write-FileUtf8Kraft {
     param([string]$Chemin, [string]$Contenu)
     if ([string]::IsNullOrEmpty($Contenu)) {
@@ -26,13 +29,13 @@ function Write-FileUtf8Kraft {
 $FicheTxt = "kit=9862`n"
 $FicheTxt = $FicheTxt + "nom=flotteurledgerkit`n"
 $FicheTxt = $FicheTxt + "cls=FLOTTEURLEDGERKIT`n"
-$FicheTxt = $FicheTxt + "chemin=ia/flotteur/flotteurledger.gd`n"
+$FicheTxt = $FicheTxt + "chemin=addons/mandelkrafter/ai/kits/flotteur/flotteurledger.gd`n"
 $FicheTxt = $FicheTxt + "volet=99`n"
 $FicheTxt = $FicheTxt + "lot=987`n"
 $FicheTxt = $FicheTxt + "den=10000`n"
 $FicheTxt = $FicheTxt + "ver=10861`n"
 $FicheTxt = $FicheTxt + "resume=metier flotteurledger : Flotteurs de ligne : etat des evenements horodate pour la famille flotteur, acteur direct du volet 99`n"
-[void](Write-FileUtf8Kraft -Chemin "fiches/flotteurledger.md" -Contenu ("fiche flotteurledgerkit`n" + $FicheTxt))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/flotteurledger.md" -Contenu ("fiche flotteurledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
 
@@ -44,7 +47,7 @@ const NOM_KIT: String = "flotteurledgerkit"
 const MF_TAG: String = "FLOTTEURLEDGERKIT"
 const VER_TAG: String = "r3 10861"
 const GDB_NOM: String = "flotteurledger"
-const CHEMIN_GD: String = "ia/flotteur/flotteurledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/flotteur/flotteurledger.gd"
 const PROBE_BOUCLE_ETAT: int = 3
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -396,15 +399,15 @@ func test_extension_19() -> bool:
 # note r3 1 : gabarit reconstruit de facon deterministic (2026-11-27), aucun canvas hydrate de reference
 # note r3 2 : 25 tests egalises (6 base + test_extension_1..19), marqueurs ext_mark_1..19
 # note r3 3 : garde D1 double : fichier vide refuse, fin de ligne relue apres ecriture
-# note r3 4 : CheminGD unique, jamais de double prefixe ia/
+# note r3 4 : CheminGD unique, jamais de double prefixe addons/mandelkrafter/ai/kits/
 # note r3 5 : journal borne 64, etat borne 128, export minimum 4 clefs
 # note r3 6 : paliers A/B/C a 10/20/30, eglilogue 3 etats
 # note r3 7 : run() expose 11 methodes : run report stats paliers calibrage export recherche config journal detail aide
 # note r3 8 : self_test retourne score/total avec 25 verdicts
 # note r3 9 : verificateur ps1 exige 25 tests, test_extension_19, ext_mark_1, KIT_TAG
-# note r3 10 : refus API Godot 3 : OS.get_ticks, instance(, yield(, export var, onready var, pop_front
+# note r3 10 : refus API Godot 3 : motifs historiques interdits
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
-# note r3 12 : fiche md ecrite dans fiches/, verdicts dans fiches/flotteurledger_verdicts.txt
+# note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/flotteurledger_verdicts.txt
 # note r3 13 : volet 99, lot 987, kit 9862, den 10000, ver 10861, mf FLOTTEURLEDGERKIT
 # note r3 14 : metier metier flotteurledger : Flotteurs de ligne : etat des evenements horodate pour la famille flotteur, acteur direct du volet 99
 # note r3 15 : zone reservee de calage, ne pas modifier
@@ -498,10 +501,10 @@ $Verdicts = @()
 $Verdicts += "kit 9862 monolithe flotteurledgerkit : structure r3 verifiee"
 $Verdicts += "25 tests egalises : 6 base + test_extension_1..19"
 $Verdicts += "garde D1 : fichier vide ou sans fin de ligne corrige et relu"
-$Verdicts += "chemin unique : ia/flotteur/flotteurledger.gd"
+$Verdicts += "chemin unique : addons/mandelkrafter/ai/kits/flotteur/flotteurledger.gd"
 $Verdicts += "den 10000, ver 10861, volet 99, lot 987"
-[void](Write-FileUtf8Kraft -Chemin "fiches/flotteurledger_verdicts.txt" -Contenu ($Verdicts -join "`n"))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/flotteurledger_verdicts.txt" -Contenu ($Verdicts -join "`n"))
 Write-Host "monolithe flotteurledgerkit termine : flotteurledgerkit r3 10861 (kit 9862, lot 987, volet 99, den 10000)"
 # endnote r3 1 : monolithe autonome, dependance zero, ascii pur
 # endnote r3 2 : empreinte canvas : run/lot_w99.md5
-# endnote r3 3 : gabarit r3 deterministic 2026-11-27, fiches roadmaps reelles
+# endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles

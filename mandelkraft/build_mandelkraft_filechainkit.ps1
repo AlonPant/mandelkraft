@@ -1260,7 +1260,7 @@ if (-not $FileChainKit.Contains("func run(") -or -not $FileChainKit.Contains("fu
 if (-not $FileChainKit.Contains("class MetierFileChainKit:")) { $problemes++; Write-Host "[FILECHAINKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($FileChainKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[FILECHAINKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($FileChainKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[FILECHAINKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($FileChainKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[FILECHAINKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($FileChainKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[FILECHAINKIT] err meth ($nmeth != 13)" }
 if (-not $FileChainKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[FILECHAINKIT] err plafond" }
 $indm = ([regex]::Matches($FileChainKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[FILECHAINKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($FileChainKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[FILECHAINKIT] err indentation test ($indt)" }

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 157 - kit 15651/16000 - lot 1566
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier morionmark : Morions de lansquenet : marqueur et recherche rapide par empreinte pour la famille morion, acteur direct du volet 157.
-# CheminGD : ia/morion/morionmark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/morion/morionmark.gd
 # TOOLs : morionmark_run, morionmark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/morion", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15651`nvolet: 157`nlot: 1566`nnomkit: morionmarkkit`ngdb: morionmark`nchemin: ia/morion/morionmark.gd`nversion: 16650`nden: 16000`nresume: metier morionmark : Morions de lansquenet : marqueur et recherche rapide par empreinte pour la famille morion, acteur direct du volet 157.`noutils: morionmark_run, morionmark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/morionmark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/morion", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15651`nvolet: 157`nlot: 1566`nnomkit: morionmarkkit`ngdb: morionmark`nchemin: addons/mandelkrafter/ai/kits/morion/morionmark.gd`nversion: 16650`nden: 16000`nresume: metier morionmark : Morions de lansquenet : marqueur et recherche rapide par empreinte pour la famille morion, acteur direct du volet 157.`noutils: morionmark_run, morionmark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/morionmark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "morionmarkkit"
 const NOM_KIT: String = "morionmarkkit"
 const MODEL_FILE: String = "MORIONMARKKIT"
 const VERSION_KIT: String = "16650"
-const CHEMIN_GD: String = "ia/morion/morionmark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/morion/morionmark.gd"
 const OUTIL_T1: String = "morionmark_run"
 const OUTIL_T2: String = "morionmark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/morion/morionmark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/morion/morionmark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("morionmark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("morionmark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/morion/morionmark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/morion/morionmark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("morionmark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("morionmark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

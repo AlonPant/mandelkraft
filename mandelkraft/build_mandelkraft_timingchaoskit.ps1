@@ -1215,7 +1215,7 @@ if (-not $TimingChaosKit.Contains("func run(") -or -not $TimingChaosKit.Contains
 if (-not $TimingChaosKit.Contains("class MetierTimingChaosKit:")) { $problemes++; Write-Host "[TIMINGCHAOSKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($TimingChaosKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[TIMINGCHAOSKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($TimingChaosKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[TIMINGCHAOSKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($TimingChaosKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TIMINGCHAOSKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($TimingChaosKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TIMINGCHAOSKIT] err meth ($nmeth != 13)" }
 if (-not $TimingChaosKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[TIMINGCHAOSKIT] err plafond" }
 $indm = ([regex]::Matches($TimingChaosKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[TIMINGCHAOSKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($TimingChaosKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[TIMINGCHAOSKIT] err indentation test ($indt)" }

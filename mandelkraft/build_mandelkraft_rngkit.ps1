@@ -14,6 +14,9 @@
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
+$TargetDir = "mandelkraft"
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $NoiseGen = @'
@@ -220,8 +223,15 @@ func test_fbm_borne() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\noise_gen.gd" $NoiseGen
-Write-FileUtf8 "$TargetDir\tests\noise_gen_test.gd" $NoiseGenTest
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/noise_gen.gd" $NoiseGen
+Write-FileUtf8 "$TargetDir/tests/noise_gen_test.gd" $NoiseGenTest
 
 Write-Host "[RNGKIT] Module pret v6.50 (noise_gen.gd + 9 tests ; TOOL noise_gen, commande /noise, menu 129)." -ForegroundColor Green
 

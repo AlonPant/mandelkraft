@@ -55,6 +55,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[I18NKIT] installation du module i18n + correcteur v6.39..." -ForegroundColor Cyan
@@ -408,7 +410,7 @@ func available() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray(["fr", "en"])
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\local_text.gd" $LocalText
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/local_text.gd" $LocalText
 
 # ---------------------------------------------------------------------------
 # 2. tests/local_text_test.gd : 7 tests headless (aucun disque).
@@ -491,7 +493,7 @@ func test_pont_langpack() -> String:
 		return "la nouvelle cle telem devrait etre servie"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\local_text_test.gd" $LocalTextTest
+Write-FileUtf8 "$TargetDir/tests/local_text_test.gd" $LocalTextTest
 
 # ---------------------------------------------------------------------------
 # 5. verification du monolithe

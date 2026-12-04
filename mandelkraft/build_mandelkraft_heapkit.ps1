@@ -14,6 +14,9 @@
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
+$TargetDir = "mandelkraft"
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $BinaryHeap = @'
@@ -264,8 +267,15 @@ func test_rapport() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\binary_heap.gd" $BinaryHeap
-Write-FileUtf8 "$TargetDir\tests\binary_heap_test.gd" $BinaryHeapTest
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/binary_heap.gd" $BinaryHeap
+Write-FileUtf8 "$TargetDir/tests/binary_heap_test.gd" $BinaryHeapTest
 
 Write-Host "[HEAPKIT] Module pret v6.50 (binary_heap.gd + 9 tests ; TOOL heap_push, commande /heap, menu 150)." -ForegroundColor Green
 

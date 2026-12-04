@@ -547,7 +547,7 @@ if (-not $UnitCast.Contains("class_name UnitCast")) { $problemes++; Write-Host "
 if (-not $UnitCast.Contains("extends RefCounted") -or -not $UnitCastTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[UNITCAST] err heritage" }
 if (-not $UnitCast.Contains("func run(") -or -not $UnitCast.Contains("func rapport(") -or -not $UnitCast.Contains("func self_test(")) { $problemes++; Write-Host "[UNITCAST] err squelette" }
 $ntests = ([regex]::Matches($UnitCastTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[UNITCAST] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($UnitCast, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[UNITCAST] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($UnitCast, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[UNITCAST] err meth ($nmeth != 13)" }
 if (-not $UnitCast.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[UNITCAST] err plafond" }
 $indm = ([regex]::Matches($UnitCast, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[UNITCAST] err indentation module ($indm)" }
 $indt = ([regex]::Matches($UnitCastTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[UNITCAST] err indentation test ($indt)" }

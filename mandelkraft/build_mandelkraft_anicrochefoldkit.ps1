@@ -1,12 +1,14 @@
 # Mandelkraft - volet 163 - kit 16223/17000 - lot 1623
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier anicrochefold : Anicroches de vaudeville : pliage de cas identiques avec consommation pour la famille anicroche, acteur direct du volet 163.
-# CheminGD : ia/anicroche/anicrochefold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/anicroche/anicrochefold.gd
 # TOOLs : anicrochefold_run, anicrochefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/anicroche", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16223`nvolet: 163`nlot: 1623`nnomkit: anicrochefoldkit`ngdb: anicrochefold`nchemin: ia/anicroche/anicrochefold.gd`nversion: 17222`nden: 17000`nresume: metier anicrochefold : Anicroches de vaudeville : pliage de cas identiques avec consommation pour la famille anicroche, acteur direct du volet 163.`noutils: anicrochefold_run, anicrochefold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/anicrochefold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/anicroche", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16223`nvolet: 163`nlot: 1623`nnomkit: anicrochefoldkit`ngdb: anicrochefold`nchemin: addons/mandelkrafter/ai/kits/anicroche/anicrochefold.gd`nversion: 17222`nden: 17000`nresume: metier anicrochefold : Anicroches de vaudeville : pliage de cas identiques avec consommation pour la famille anicroche, acteur direct du volet 163.`noutils: anicrochefold_run, anicrochefold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/anicrochefold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "anicrochefoldkit"
 const NOM_KIT: String = "anicrochefoldkit"
 const MODEL_FILE: String = "ANICROCHEFOLDKIT"
 const VERSION_KIT: String = "17222"
-const CHEMIN_GD: String = "ia/anicroche/anicrochefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/anicroche/anicrochefold.gd"
 const OUTIL_T1: String = "anicrochefold_run"
 const OUTIL_T2: String = "anicrochefold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/anicroche/anicrochefold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/anicroche/anicrochefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("anicrochefold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("anicrochefold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/anicroche/anicrochefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/anicroche/anicrochefold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("anicrochefold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("anicrochefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

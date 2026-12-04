@@ -519,7 +519,7 @@ if (-not $WelcomePack.Contains("class_name WelcomePack")) { $problemes++; Write-
 if (-not $WelcomePack.Contains("extends RefCounted") -or -not $WelcomePackTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[WELCOMEPACK] err heritage" }
 if (-not $WelcomePack.Contains("func run(") -or -not $WelcomePack.Contains("func rapport(") -or -not $WelcomePack.Contains("func self_test(")) { $problemes++; Write-Host "[WELCOMEPACK] err squelette" }
 $ntests = ([regex]::Matches($WelcomePackTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[WELCOMEPACK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($WelcomePack, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[WELCOMEPACK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($WelcomePack, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[WELCOMEPACK] err meth ($nmeth != 13)" }
 if (-not $WelcomePack.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[WELCOMEPACK] err plafond" }
 $indm = ([regex]::Matches($WelcomePack, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[WELCOMEPACK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($WelcomePackTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[WELCOMEPACK] err indentation test ($indt)" }

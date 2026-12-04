@@ -21,13 +21,13 @@
 #  des chaines simples ; aucun walrus ; aucun acces reseau sortant.
 # ============================================================================
 
-$EnvScript = @'
 param(
     [string]$ProjectDir = "",
     [string]$GodotPath = "",
     [switch]$DownloadGodot,
     [string]$GodotDownloadUrl = ""
 )
+$EnvScript = @'
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -342,6 +342,13 @@ Write-Host "[ORCH] fin de la surveillance ($WatchMinutes min). godot et le pont 
 Write-OrchLog "fin de la surveillance ($WatchMinutes min)"
 '@
 
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
 Write-FileUtf8 "$PSScriptRoot\Mandelkraft_Environment.ps1" $EnvScript
 Write-FileUtf8 "$PSScriptRoot\Mandelkraft_GodotBridge.ps1" $BridgeScript
 Write-FileUtf8 "$PSScriptRoot\Mandelkraft_Orchestrator.ps1" $OrchestratorScript

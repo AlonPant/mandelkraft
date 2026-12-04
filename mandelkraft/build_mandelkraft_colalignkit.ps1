@@ -569,7 +569,7 @@ if (-not $ColAlign.Contains("func run(") -or -not $ColAlign.Contains("func rappo
 if (-not $ColAlign.Contains("class MetierColAlign:")) { $problemes++; Write-Host "[COLALIGNKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ColAlign.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[COLALIGNKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ColAlignTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[COLALIGNKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ColAlign, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[COLALIGNKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ColAlign, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[COLALIGNKIT] err meth ($nmeth != 13)" }
 if (-not $ColAlign.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[COLALIGNKIT] err plafond" }
 $indm = ([regex]::Matches($ColAlign, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[COLALIGNKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ColAlignTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[COLALIGNKIT] err indentation test ($indt)" }

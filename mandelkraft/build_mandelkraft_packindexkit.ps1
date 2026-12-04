@@ -562,7 +562,7 @@ if (-not $PackIndex.Contains("class_name PackIndex")) { $problemes++; Write-Host
 if (-not $PackIndex.Contains("extends RefCounted") -or -not $PackIndexTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[PACKINDEX] err heritage" }
 if (-not $PackIndex.Contains("func run(") -or -not $PackIndex.Contains("func rapport(") -or -not $PackIndex.Contains("func self_test(")) { $problemes++; Write-Host "[PACKINDEX] err squelette" }
 $ntests = ([regex]::Matches($PackIndexTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PACKINDEX] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PackIndex, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKINDEX] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PackIndex, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKINDEX] err meth ($nmeth != 13)" }
 if (-not $PackIndex.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PACKINDEX] err plafond" }
 $indm = ([regex]::Matches($PackIndex, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PACKINDEX] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PackIndexTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PACKINDEX] err indentation test ($indt)" }

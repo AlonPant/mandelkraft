@@ -569,7 +569,7 @@ if (-not $MarkRibbon.Contains("func run(") -or -not $MarkRibbon.Contains("func r
 if (-not $MarkRibbon.Contains("class MetierMarkRibbon:")) { $problemes++; Write-Host "[MARKRIBBONKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($MarkRibbon.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[MARKRIBBONKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($MarkRibbonTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[MARKRIBBONKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($MarkRibbon, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[MARKRIBBONKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($MarkRibbon, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[MARKRIBBONKIT] err meth ($nmeth != 13)" }
 if (-not $MarkRibbon.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[MARKRIBBONKIT] err plafond" }
 $indm = ([regex]::Matches($MarkRibbon, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[MARKRIBBONKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($MarkRibbonTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[MARKRIBBONKIT] err indentation test ($indt)" }

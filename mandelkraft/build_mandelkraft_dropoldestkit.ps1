@@ -562,7 +562,7 @@ if (-not $DropOldest.Contains("class_name DropOldest")) { $problemes++; Write-Ho
 if (-not $DropOldest.Contains("extends RefCounted") -or -not $DropOldestTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[DROPOLDEST] err heritage" }
 if (-not $DropOldest.Contains("func run(") -or -not $DropOldest.Contains("func rapport(") -or -not $DropOldest.Contains("func self_test(")) { $problemes++; Write-Host "[DROPOLDEST] err squelette" }
 $ntests = ([regex]::Matches($DropOldestTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DROPOLDEST] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DropOldest, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DROPOLDEST] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DropOldest, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DROPOLDEST] err meth ($nmeth != 13)" }
 if (-not $DropOldest.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DROPOLDEST] err plafond" }
 $indm = ([regex]::Matches($DropOldest, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DROPOLDEST] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DropOldestTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DROPOLDEST] err indentation test ($indt)" }

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13493"
 $MF = "GOITREGATEKIT"
-$CheminGd = "ia/goitre/goitregate.gd"
-New-Item -ItemType Directory -Force -Path "ia/goitre", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/goitre/goitregate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/goitre", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13493`nver=14492`nden=14000`nlot=1350.2`nvolet=135`nnomkit=goitregatekit`ngdb=goitregate`ncls=GOITREGATEKIT`nchemin=$CheminGd`nresume=metier goitregate : Goitres de lampe : porte d acces avec erreurs explicites et reprise a la barre pour la famille goitre, acteur direct du volet 135.`n"
-Write-FileUtf8Kraft -Chemin "fiches/goitregate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/goitregate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "goitregatekit"
 const MF_KIT: String = "GOITREGATEKIT"
 const VER_KIT: String = "14492"
 const GDB_KIT: String = "goitregate"
-const CHEMIN_GD: String = "ia/goitre/goitregate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/goitre/goitregate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("goitregate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("goitregate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/goitre/goitregate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/goitre/goitregate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13493/14000 - lot 1350.2 - volet 135 - goitregatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/goitre/goitregate.gd + fiches/goitregate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/goitre/goitregate.gd + docs/fiches/goitregate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 135 lot 1350.2, chainage r3 vers le lot suivant.

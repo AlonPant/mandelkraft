@@ -1,12 +1,14 @@
 # Mandelkraft - volet 142 - kit 14129/15000 - lot 1413
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier adonisseal : Adonis de panneau : registre canonique signe pour la famille adonis, acteur direct du volet 142.
-# CheminGD : ia/adonis/adonisseal.gd
+# CheminGD : addons/mandelkrafter/ai/kits/adonis/adonisseal.gd
 # TOOLs : adonisseal_run, adonisseal_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/adonis", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14129`nvolet: 142`nlot: 1413`nnomkit: adonissealkit`ngdb: adonisseal`nchemin: ia/adonis/adonisseal.gd`nversion: 15128`nden: 15000`nresume: metier adonisseal : Adonis de panneau : registre canonique signe pour la famille adonis, acteur direct du volet 142.`noutils: adonisseal_run, adonisseal_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/adonisseal.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/adonis", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14129`nvolet: 142`nlot: 1413`nnomkit: adonissealkit`ngdb: adonisseal`nchemin: addons/mandelkrafter/ai/kits/adonis/adonisseal.gd`nversion: 15128`nden: 15000`nresume: metier adonisseal : Adonis de panneau : registre canonique signe pour la famille adonis, acteur direct du volet 142.`noutils: adonisseal_run, adonisseal_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/adonisseal.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "adonissealkit"
 const NOM_KIT: String = "adonissealkit"
 const MODEL_FILE: String = "ADONISSEALKIT"
 const VERSION_KIT: String = "15128"
-const CHEMIN_GD: String = "ia/adonis/adonisseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/adonis/adonisseal.gd"
 const OUTIL_T1: String = "adonisseal_run"
 const OUTIL_T2: String = "adonisseal_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/adonis/adonisseal.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/adonis/adonisseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("adonisseal_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("adonisseal_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/adonis/adonisseal.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/adonis/adonisseal.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("adonisseal_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("adonisseal_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

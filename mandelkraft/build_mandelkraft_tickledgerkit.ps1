@@ -1260,7 +1260,7 @@ if (-not $TickLedgerKit.Contains("func run(") -or -not $TickLedgerKit.Contains("
 if (-not $TickLedgerKit.Contains("class MetierTickLedgerKit:")) { $problemes++; Write-Host "[TICKLEDGERKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($TickLedgerKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[TICKLEDGERKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($TickLedgerKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[TICKLEDGERKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($TickLedgerKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TICKLEDGERKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($TickLedgerKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TICKLEDGERKIT] err meth ($nmeth != 13)" }
 if (-not $TickLedgerKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[TICKLEDGERKIT] err plafond" }
 $indm = ([regex]::Matches($TickLedgerKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[TICKLEDGERKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($TickLedgerKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[TICKLEDGERKIT] err indentation test ($indt)" }

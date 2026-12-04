@@ -1,12 +1,15 @@
 # Mandelkraft - volet 89 - kit 8870/9000 - lot 887
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
-# CheminGD : ia/romarin/romarinmark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/romarin/romarinmark.gd
 # Metier : metier romarinmark : Romarins de haie : marqueur et recherche rapide par empreinte pour la famille romarin, acteur direct du volet 89.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "ia"
-New-Item -ItemType Directory -Force -Path "ia/romarin", "tests", "fiches" | Out-Null
-$CheminGd = "ia/romarin/romarinmark.gd"
+$Racine = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/romarin", "tests", "docs/fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/romarin/romarinmark.gd"
 function Write-FileUtf8Kraft {
     param([string]$Chemin, [string]$Contenu)
     if ([string]::IsNullOrEmpty($Contenu)) {
@@ -26,13 +29,13 @@ function Write-FileUtf8Kraft {
 $FicheTxt = "kit=8870`n"
 $FicheTxt = $FicheTxt + "nom=romarinmarkkit`n"
 $FicheTxt = $FicheTxt + "cls=ROMARINMARKKIT`n"
-$FicheTxt = $FicheTxt + "chemin=ia/romarin/romarinmark.gd`n"
+$FicheTxt = $FicheTxt + "chemin=addons/mandelkrafter/ai/kits/romarin/romarinmark.gd`n"
 $FicheTxt = $FicheTxt + "volet=89`n"
 $FicheTxt = $FicheTxt + "lot=887`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9869`n"
 $FicheTxt = $FicheTxt + "resume=metier romarinmark : Romarins de haie : marqueur et recherche rapide par empreinte pour la famille romarin, acteur direct du volet 89.`n"
-[void](Write-FileUtf8Kraft -Chemin "fiches/romarinmark.md" -Contenu ("fiche romarinmarkkit`n" + $FicheTxt))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/romarinmark.md" -Contenu ("fiche romarinmarkkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
 
@@ -44,7 +47,7 @@ const NOM_KIT: String = "romarinmarkkit"
 const MF_TAG: String = "ROMARINMARKKIT"
 const VER_TAG: String = "r3 9869"
 const GDB_NOM: String = "romarinmark"
-const CHEMIN_GD: String = "ia/romarin/romarinmark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/romarin/romarinmark.gd"
 const PROBE_BOUCLE_ETAT: int = 3
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -396,15 +399,15 @@ func test_extension_19() -> bool:
 # note r3 1 : gabarit reconstruit de facon deterministic (2026-11-27), aucun canvas hydrate de reference
 # note r3 2 : 25 tests egalises (6 base + test_extension_1..19), marqueurs ext_mark_1..19
 # note r3 3 : garde D1 double : fichier vide refuse, fin de ligne relue apres ecriture
-# note r3 4 : CheminGD unique, jamais de double prefixe ia/
+# note r3 4 : CheminGD unique, jamais de double prefixe addons/mandelkrafter/ai/kits/
 # note r3 5 : journal borne 64, etat borne 128, export minimum 4 clefs
 # note r3 6 : paliers A/B/C a 10/20/30, eglilogue 3 etats
 # note r3 7 : run() expose 11 methodes : run report stats paliers calibrage export recherche config journal detail aide
 # note r3 8 : self_test retourne score/total avec 25 verdicts
 # note r3 9 : verificateur ps1 exige 25 tests, test_extension_19, ext_mark_1, KIT_TAG
-# note r3 10 : refus API Godot 3 : OS.get_ticks, instance(, yield(, export var, onready var, pop_front
+# note r3 10 : refus API Godot 3 : motifs historiques interdits
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
-# note r3 12 : fiche md ecrite dans fiches/, verdicts dans fiches/romarinmark_verdicts.txt
+# note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/romarinmark_verdicts.txt
 # note r3 13 : volet 89, lot 887, kit 8870, den 9000, ver 9869, mf ROMARINMARKKIT
 # note r3 14 : metier metier romarinmark : Romarins de haie : marqueur et recherche rapide par empreinte pour la famille romarin, acteur direct du volet 89.
 # note r3 15 : zone reservee de calage, ne pas modifier
@@ -498,10 +501,10 @@ $Verdicts = @()
 $Verdicts += "kit 8870 monolithe romarinmarkkit : structure r3 verifiee"
 $Verdicts += "25 tests egalises : 6 base + test_extension_1..19"
 $Verdicts += "garde D1 : fichier vide ou sans fin de ligne corrige et relu"
-$Verdicts += "chemin unique : ia/romarin/romarinmark.gd"
+$Verdicts += "chemin unique : addons/mandelkrafter/ai/kits/romarin/romarinmark.gd"
 $Verdicts += "den 9000, ver 9869, volet 89, lot 887"
-[void](Write-FileUtf8Kraft -Chemin "fiches/romarinmark_verdicts.txt" -Contenu ($Verdicts -join "`n"))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/romarinmark_verdicts.txt" -Contenu ($Verdicts -join "`n"))
 Write-Host "monolithe romarinmarkkit termine : romarinmarkkit r3 9869 (kit 8870, lot 887, volet 89, den 9000)"
 # endnote r3 1 : monolithe autonome, dependance zero, ascii pur
 # endnote r3 2 : empreinte canvas : run/lot_w89.md5
-# endnote r3 3 : gabarit r3 deterministic 2026-11-27, fiches roadmaps reelles
+# endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles

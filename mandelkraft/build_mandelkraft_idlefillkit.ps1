@@ -530,7 +530,7 @@ if (-not $IdleFill.Contains("class_name IdleFill")) { $problemes++; Write-Host "
 if (-not $IdleFill.Contains("extends RefCounted") -or -not $IdleFillTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[IDLEFILL] err heritage" }
 if (-not $IdleFill.Contains("func run(") -or -not $IdleFill.Contains("func rapport(") -or -not $IdleFill.Contains("func self_test(")) { $problemes++; Write-Host "[IDLEFILL] err squelette" }
 $ntests = ([regex]::Matches($IdleFillTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[IDLEFILL] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($IdleFill, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[IDLEFILL] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($IdleFill, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[IDLEFILL] err meth ($nmeth != 13)" }
 if (-not $IdleFill.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[IDLEFILL] err plafond" }
 $indm = ([regex]::Matches($IdleFill, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[IDLEFILL] err indentation module ($indm)" }
 $indt = ([regex]::Matches($IdleFillTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[IDLEFILL] err indentation test ($indt)" }

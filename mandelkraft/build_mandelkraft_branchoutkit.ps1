@@ -569,7 +569,7 @@ if (-not $BranchOut.Contains("func run(") -or -not $BranchOut.Contains("func rap
 if (-not $BranchOut.Contains("class MetierBranchOut:")) { $problemes++; Write-Host "[BRANCHOUTKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($BranchOut.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[BRANCHOUTKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($BranchOutTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[BRANCHOUTKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($BranchOut, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[BRANCHOUTKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($BranchOut, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[BRANCHOUTKIT] err meth ($nmeth != 13)" }
 if (-not $BranchOut.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[BRANCHOUTKIT] err plafond" }
 $indm = ([regex]::Matches($BranchOut, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[BRANCHOUTKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($BranchOutTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[BRANCHOUTKIT] err indentation test ($indt)" }

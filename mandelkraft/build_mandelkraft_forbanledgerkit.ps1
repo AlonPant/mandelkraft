@@ -1,12 +1,14 @@
 # Mandelkraft - volet 156 - kit 15526/16000 - lot 1553
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier forbanledger : Forbans de pointe : etat des evenements horodate pour la famille forban, acteur direct du volet 156.
-# CheminGD : ia/forban/forbanledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/forban/forbanledger.gd
 # TOOLs : forbanledger_run, forbanledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/forban", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15526`nvolet: 156`nlot: 1553`nnomkit: forbanledgerkit`ngdb: forbanledger`nchemin: ia/forban/forbanledger.gd`nversion: 16525`nden: 16000`nresume: metier forbanledger : Forbans de pointe : etat des evenements horodate pour la famille forban, acteur direct du volet 156.`noutils: forbanledger_run, forbanledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/forbanledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/forban", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15526`nvolet: 156`nlot: 1553`nnomkit: forbanledgerkit`ngdb: forbanledger`nchemin: addons/mandelkrafter/ai/kits/forban/forbanledger.gd`nversion: 16525`nden: 16000`nresume: metier forbanledger : Forbans de pointe : etat des evenements horodate pour la famille forban, acteur direct du volet 156.`noutils: forbanledger_run, forbanledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/forbanledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "forbanledgerkit"
 const NOM_KIT: String = "forbanledgerkit"
 const MODEL_FILE: String = "FORBANLEDGERKIT"
 const VERSION_KIT: String = "16525"
-const CHEMIN_GD: String = "ia/forban/forbanledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/forban/forbanledger.gd"
 const OUTIL_T1: String = "forbanledger_run"
 const OUTIL_T2: String = "forbanledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/forban/forbanledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/forban/forbanledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("forbanledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("forbanledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/forban/forbanledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/forban/forbanledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("forbanledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("forbanledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

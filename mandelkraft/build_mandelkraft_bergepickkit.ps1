@@ -1,12 +1,14 @@
 # Mandelkraft - volet 185 - kit 18413/19000 - lot 1842
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bergepick : Berges de riviere : echantillonneur selectif pondere pour la famille berge, acteur direct du volet 185.
-# CheminGD : ia/berge/bergepick.gd
+# CheminGD : addons/mandelkrafter/ai/kits/berge/bergepick.gd
 # TOOLs : bergepick_run, bergepick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/berge", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18413`nvolet: 185`nlot: 1842`nnomkit: bergepickkit`ngdb: bergepick`nchemin: ia/berge/bergepick.gd`nversion: 19412`nden: 19000`nresume: metier bergepick : Berges de riviere : echantillonneur selectif pondere pour la famille berge, acteur direct du volet 185.`noutils: bergepick_run, bergepick_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bergepick.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/berge", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18413`nvolet: 185`nlot: 1842`nnomkit: bergepickkit`ngdb: bergepick`nchemin: addons/mandelkrafter/ai/kits/berge/bergepick.gd`nversion: 19412`nden: 19000`nresume: metier bergepick : Berges de riviere : echantillonneur selectif pondere pour la famille berge, acteur direct du volet 185.`noutils: bergepick_run, bergepick_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bergepick.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bergepickkit"
 const NOM_KIT: String = "bergepickkit"
 const MODEL_FILE: String = "BERGEPICKKIT"
 const VERSION_KIT: String = "19412"
-const CHEMIN_GD: String = "ia/berge/bergepick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/berge/bergepick.gd"
 const OUTIL_T1: String = "bergepick_run"
 const OUTIL_T2: String = "bergepick_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/berge/bergepick.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/berge/bergepick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bergepick_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bergepick_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/berge/bergepick.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/berge/bergepick.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bergepick_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bergepick_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

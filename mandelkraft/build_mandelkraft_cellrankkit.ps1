@@ -581,7 +581,7 @@ if (-not $CellRank.Contains("class_name CellRank")) { $problemes++; Write-Host "
 if (-not $CellRank.Contains("extends RefCounted") -or -not $CellRankTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[CELLRANK] err heritage" }
 if (-not $CellRank.Contains("func run(") -or -not $CellRank.Contains("func rapport(") -or -not $CellRank.Contains("func self_test(")) { $problemes++; Write-Host "[CELLRANK] err squelette" }
 $ntests = ([regex]::Matches($CellRankTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CELLRANK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($CellRank, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CELLRANK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($CellRank, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CELLRANK] err meth ($nmeth != 13)" }
 if (-not $CellRank.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CELLRANK] err plafond" }
 $indm = ([regex]::Matches($CellRank, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CELLRANK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($CellRankTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CELLRANK] err indentation test ($indt)" }

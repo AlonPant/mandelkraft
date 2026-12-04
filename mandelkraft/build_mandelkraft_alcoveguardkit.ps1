@@ -1,12 +1,14 @@
 # Mandelkraft - volet 182 - kit 18152/19000 - lot 1816
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier alcoveguard : Alcoves de dormeur : sentinelle a seuils avec reprise mesuree pour la famille alcove, acteur direct du volet 182.
-# CheminGD : ia/lcove/alcoveguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/lcove/alcoveguard.gd
 # TOOLs : alcoveguard_run, alcoveguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/lcove", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18152`nvolet: 182`nlot: 1816`nnomkit: alcoveguardkit`ngdb: alcoveguard`nchemin: ia/lcove/alcoveguard.gd`nversion: 19151`nden: 19000`nresume: metier alcoveguard : Alcoves de dormeur : sentinelle a seuils avec reprise mesuree pour la famille alcove, acteur direct du volet 182.`noutils: alcoveguard_run, alcoveguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/alcoveguard.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/lcove", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18152`nvolet: 182`nlot: 1816`nnomkit: alcoveguardkit`ngdb: alcoveguard`nchemin: addons/mandelkrafter/ai/kits/lcove/alcoveguard.gd`nversion: 19151`nden: 19000`nresume: metier alcoveguard : Alcoves de dormeur : sentinelle a seuils avec reprise mesuree pour la famille alcove, acteur direct du volet 182.`noutils: alcoveguard_run, alcoveguard_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/alcoveguard.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "alcoveguardkit"
 const NOM_KIT: String = "alcoveguardkit"
 const MODEL_FILE: String = "ALCOVEGUARDKIT"
 const VERSION_KIT: String = "19151"
-const CHEMIN_GD: String = "ia/lcove/alcoveguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/lcove/alcoveguard.gd"
 const OUTIL_T1: String = "alcoveguard_run"
 const OUTIL_T2: String = "alcoveguard_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/lcove/alcoveguard.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/lcove/alcoveguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("alcoveguard_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("alcoveguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/lcove/alcoveguard.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/lcove/alcoveguard.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("alcoveguard_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("alcoveguard_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,7 +486,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

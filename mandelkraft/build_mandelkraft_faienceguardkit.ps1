@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13389"
 $MF = "FAIENCEGUARDKIT"
-$CheminGd = "ia/faience/faienceguard.gd"
-New-Item -ItemType Directory -Force -Path "ia/faience", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/faience/faienceguard.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/faience", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13389`nver=14388`nden=14000`nlot=1339.8`nvolet=134`nnomkit=faienceguardkit`ngdb=faienceguard`ncls=FAIENCEGUARDKIT`nchemin=$CheminGd`nresume=metier faienceguard : Faiences de fourche : sentinelle a seuils avec reprise mesuree pour la famille faience, acteur direct du volet 134.`n"
-Write-FileUtf8Kraft -Chemin "fiches/faienceguard.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/faienceguard.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "faienceguardkit"
 const MF_KIT: String = "FAIENCEGUARDKIT"
 const VER_KIT: String = "14388"
 const GDB_KIT: String = "faienceguard"
-const CHEMIN_GD: String = "ia/faience/faienceguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/faience/faienceguard.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("faienceguard_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("faienceguard_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/faience/faienceguard.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/faience/faienceguard.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13389/14000 - lot 1339.8 - volet 134 - faienceguardkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/faience/faienceguard.gd + fiches/faienceguard.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/faience/faienceguard.gd + docs/fiches/faienceguard.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 134 lot 1339.8, chainage r3 vers le lot suivant.
