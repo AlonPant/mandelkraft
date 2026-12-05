@@ -235,7 +235,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -702,8 +702,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -749,7 +748,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -1216,8 +1215,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -1263,7 +1261,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -1730,8 +1728,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -1777,7 +1774,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -2244,8 +2241,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -2291,7 +2287,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -2758,8 +2754,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -2805,7 +2800,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -3272,8 +3267,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -3319,7 +3313,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -3786,8 +3780,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -3833,7 +3826,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -4300,8 +4293,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -4347,7 +4339,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -4814,8 +4806,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -4861,7 +4852,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -5328,8 +5319,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -5375,7 +5365,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -5842,8 +5832,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -5889,7 +5878,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -6356,8 +6345,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -6403,7 +6391,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -6870,8 +6858,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -6906,10 +6893,6 @@ param([switch]$Forcer, [switch]$Ollama)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = "Stop"
-$ProjetKit = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $ProjetKit)) { New-Item -ItemType Directory -Force -Path $ProjetKit | Out-Null }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 # --- Identite du kit ---
 $NomKit = "photosenskit"
@@ -6943,7 +6926,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 	}
 	[string]$Temp = $chemin + ".tmp"
 	$Encodage = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Temp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($contenu -and -not $contenu.EndsWith("`n")) { $contenu = $contenu + "`n" }; [System.IO.File]::WriteAllText($Temp, $contenu, $Encodage)
+	[System.IO.File]::WriteAllText($Temp, $contenu, $Encodage)
 	if (Test-Path $chemin) { Remove-Item $chemin -Force }
 	Move-Item $Temp $chemin -Force
 	Write-Output ("ecrit : " + $chemin)
@@ -8119,7 +8102,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -8139,7 +8122,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PHYSCRAFTKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -8537,7 +8520,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -8557,7 +8540,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PHYSDRILLKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -8593,11 +8576,6 @@ Set-Location -LiteralPath $PSScriptRoot
 [Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
-$TargetDir = "mandelkraft"
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path -Parent $full; if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 $PhysSolver = @'
 class_name PhysSolver
 extends RefCounted
@@ -8994,8 +8972,6 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 Set-Location -LiteralPath $PSScriptRoot
 [Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[PICKKIT] installation du module choix ponderes v1.0..." -ForegroundColor Cyan
 
@@ -9011,7 +8987,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -9185,7 +9161,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -9652,8 +9628,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -9699,7 +9674,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -10166,8 +10141,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -10213,7 +10187,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -10680,8 +10654,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -10727,7 +10700,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -11194,8 +11167,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -11241,7 +11213,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -11708,8 +11680,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -11755,7 +11726,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -12222,8 +12193,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -12269,7 +12239,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -12736,8 +12706,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -12783,7 +12752,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -13250,8 +13219,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -13297,7 +13265,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -13764,8 +13732,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -13811,7 +13778,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -14278,8 +14245,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -14325,7 +14291,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -14792,8 +14758,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -14839,7 +14804,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -15306,8 +15271,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -15353,7 +15317,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -15820,8 +15784,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -15867,7 +15830,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -16334,8 +16297,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -16381,7 +16343,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -16848,8 +16810,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -16895,7 +16856,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -17362,8 +17323,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -17409,7 +17369,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -17876,8 +17836,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -17923,7 +17882,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -18390,8 +18349,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -18437,7 +18395,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -18904,8 +18862,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -18951,7 +18908,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -19418,8 +19375,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -36985,7 +36941,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -37452,8 +37408,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -37499,7 +37454,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -37966,8 +37921,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -38013,7 +37967,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -38480,8 +38434,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -38527,7 +38480,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -38994,8 +38947,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -39041,7 +38993,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -39508,8 +39460,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -39555,7 +39506,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -40022,8 +39973,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -40069,7 +40019,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -40536,8 +40486,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -40583,7 +40532,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -41050,8 +40999,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -41097,7 +41045,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -41564,8 +41512,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -41611,7 +41558,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -42078,8 +42025,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -42125,7 +42071,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -42592,8 +42538,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -42639,7 +42584,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -43106,8 +43051,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -43153,7 +43097,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -43620,8 +43564,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -43667,7 +43610,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -44134,8 +44077,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -44181,7 +44123,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -44648,8 +44590,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -44695,7 +44636,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -45162,8 +45103,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -45209,7 +45149,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -45676,8 +45616,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -45723,7 +45662,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -46190,8 +46129,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -46237,7 +46175,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -46704,8 +46642,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -46751,7 +46688,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -47218,8 +47155,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -47251,10 +47187,7 @@ Write-Host "monolithe pimentsealkit termine : pimentsealkit r3 9028 (kit 8029, l
 # TOOLs : pimprenelledrill_run, pimprenelledrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -47266,7 +47199,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -47739,7 +47672,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15081 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -47766,10 +47699,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15081 lot 1509 volet 151 : " + $
 # TOOLs : pimprenellefold_run, pimprenellefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -47781,7 +47711,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -48254,7 +48184,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15087 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -48281,10 +48211,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15087 lot 1509 volet 151 : " + $
 # TOOLs : pimprenellegate_run, pimprenellegate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -48296,7 +48223,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -48769,7 +48696,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15084 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -48796,10 +48723,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15084 lot 1509 volet 151 : " + $
 # TOOLs : pimprenelleguard_run, pimprenelleguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -48811,7 +48735,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -49284,7 +49208,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15089 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -49311,10 +49235,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15089 lot 1509 volet 151 : " + $
 # TOOLs : pimprenelleledger_run, pimprenelleledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -49326,7 +49247,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -49799,7 +49720,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15090 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -49826,10 +49747,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15090 lot 1509 volet 151 : " + $
 # TOOLs : pimprenellelog_run, pimprenellelog_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -49841,7 +49759,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -50314,7 +50232,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15085 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -50341,10 +50259,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15085 lot 1509 volet 151 : " + $
 # TOOLs : pimprenellemark_run, pimprenellemark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -50356,7 +50271,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -50829,7 +50744,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15088 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -50856,10 +50771,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15088 lot 1509 volet 151 : " + $
 # TOOLs : pimprenellepick_run, pimprenellepick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -50871,7 +50783,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -51344,7 +51256,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15086 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -51371,10 +51283,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15086 lot 1509 volet 151 : " + $
 # TOOLs : pimprenelleplank_run, pimprenelleplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -51386,7 +51295,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -51859,7 +51768,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15082 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -51886,10 +51795,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15082 lot 1509 volet 151 : " + $
 # TOOLs : pimprenelleseal_run, pimprenelleseal_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -51901,7 +51807,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -52374,7 +52280,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15083 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -57133,7 +57039,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'verification v11.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -57153,7 +57059,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINDEPKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -57568,7 +57474,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -57588,7 +57494,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINGALARMKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -58003,7 +57909,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -58023,7 +57929,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINGAUDITKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -58438,7 +58344,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -58458,7 +58364,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINGBUDGETKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -58873,7 +58779,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -58893,7 +58799,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINGCHAOSKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -59308,7 +59214,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -59328,7 +59234,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINGCURVEKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -59743,7 +59649,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -59763,7 +59669,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINGDRILLKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -60178,7 +60084,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -60198,7 +60104,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINGGAUGEKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -60613,7 +60519,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -60633,7 +60539,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINGLEDGERKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -61048,7 +60954,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -61068,7 +60974,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINGMAPKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -61440,7 +61346,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'verification v11.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -61460,7 +61366,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINGMESHKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -61875,7 +61781,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -61895,7 +61801,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINGSETKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -61949,8 +61855,6 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 Set-Location -LiteralPath $PSScriptRoot
 [Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[PINMEMKIT] installation du module epingle memoire v1.0..." -ForegroundColor Cyan
 
@@ -61966,7 +61870,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -62590,7 +62494,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'verification v11.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -62610,7 +62514,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PINNACLEKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -62662,8 +62566,6 @@ param([switch]$Forcer)
 Set-Location -LiteralPath $PSScriptRoot
 [Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -62678,7 +62580,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[PINPANELKIT] ecrit : $RelPath"
 }
@@ -67621,7 +67523,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'verification v11.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -67641,7 +67543,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[PIPELINEKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
@@ -67662,9 +67564,6 @@ exit 0
 # Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 function Write-FileUtf8Kraft {
 	param([string]$Path, [string]$Contenu)
@@ -67673,7 +67572,7 @@ function Write-FileUtf8Kraft {
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
 	$plein = [System.IO.Path]::GetFullPath($Path)
-	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	[System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
 	$relu = [System.IO.File]::ReadAllText($plein)
 	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
 	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
@@ -68098,9 +67997,6 @@ Write-Host "kit 4160 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 function Write-FileUtf8Kraft {
 	param([string]$Path, [string]$Contenu)
@@ -68109,7 +68005,7 @@ function Write-FileUtf8Kraft {
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
 	$plein = [System.IO.Path]::GetFullPath($Path)
-	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	[System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
 	$relu = [System.IO.File]::ReadAllText($plein)
 	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
 	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
@@ -68534,9 +68430,6 @@ Write-Host "kit 4158 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 function Write-FileUtf8Kraft {
 	param([string]$Path, [string]$Contenu)
@@ -68545,7 +68438,7 @@ function Write-FileUtf8Kraft {
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
 	$plein = [System.IO.Path]::GetFullPath($Path)
-	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	[System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
 	$relu = [System.IO.File]::ReadAllText($plein)
 	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
 	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
@@ -68970,9 +68863,6 @@ Write-Host "kit 3657 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 function Write-FileUtf8Kraft {
 	param([string]$Path, [string]$Contenu)
@@ -68981,7 +68871,7 @@ function Write-FileUtf8Kraft {
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
 	$plein = [System.IO.Path]::GetFullPath($Path)
-	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	[System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
 	$relu = [System.IO.File]::ReadAllText($plein)
 	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
 	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
@@ -69406,9 +69296,6 @@ Write-Host "kit 3660 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 function Write-FileUtf8Kraft {
 	param([string]$Path, [string]$Contenu)
@@ -69417,7 +69304,7 @@ function Write-FileUtf8Kraft {
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
 	$plein = [System.IO.Path]::GetFullPath($Path)
-	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	[System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
 	$relu = [System.IO.File]::ReadAllText($plein)
 	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
 	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
@@ -69842,9 +69729,6 @@ Write-Host "kit 4159 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 function Write-FileUtf8Kraft {
 	param([string]$Path, [string]$Contenu)
@@ -69853,7 +69737,7 @@ function Write-FileUtf8Kraft {
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
 	$plein = [System.IO.Path]::GetFullPath($Path)
-	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	[System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
 	$relu = [System.IO.File]::ReadAllText($plein)
 	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
 	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
@@ -70278,9 +70162,6 @@ Write-Host "kit 3659 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 function Write-FileUtf8Kraft {
 	param([string]$Path, [string]$Contenu)
@@ -70289,7 +70170,7 @@ function Write-FileUtf8Kraft {
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
 	$plein = [System.IO.Path]::GetFullPath($Path)
-	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	[System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
 	$relu = [System.IO.File]::ReadAllText($plein)
 	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
 	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
@@ -70714,9 +70595,6 @@ Write-Host "kit 4157 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 function Write-FileUtf8Kraft {
 	param([string]$Path, [string]$Contenu)
@@ -70725,7 +70603,7 @@ function Write-FileUtf8Kraft {
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
 	$plein = [System.IO.Path]::GetFullPath($Path)
-	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	[System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
 	$relu = [System.IO.File]::ReadAllText($plein)
 	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
 	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
@@ -71147,10 +71025,7 @@ Write-Host "kit 3658 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -71165,7 +71040,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -71662,10 +71537,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/piquier/piquierdrill.gd + d
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -71680,7 +71552,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -72177,10 +72049,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/piquier/piquierfold.gd + do
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -72195,7 +72064,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -72692,10 +72561,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/piquier/piquiergate.gd + do
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -72710,7 +72576,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -73207,10 +73073,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/piquier/piquierguard.gd + d
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -73225,7 +73088,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -73722,10 +73585,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/piquier/piquierledger.gd + 
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -73740,7 +73600,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -74237,10 +74097,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/piquier/piquierlog.gd + doc
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -74255,7 +74112,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -74752,10 +74609,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/piquier/piquiermark.gd + do
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -74770,7 +74624,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -75267,10 +75121,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/piquier/piquierpick.gd + do
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -75285,7 +75136,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -75782,10 +75633,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/piquier/piquierplank.gd + d
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -75800,7 +75648,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -76299,10 +76147,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/piquier/piquierseal.gd + do
 # TOOLs : piroledrill_run, piroledrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -76314,7 +76159,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -76787,7 +76632,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15100 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -76814,10 +76659,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15100 lot 1510 volet 151 : " + $
 # TOOLs : pirolefold_run, pirolefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -76829,7 +76671,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -77302,7 +77144,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15096 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -77329,10 +77171,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15096 lot 1510 volet 151 : " + $
 # TOOLs : pirolegate_run, pirolegate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -77344,7 +77183,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -77817,7 +77656,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15093 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -77844,10 +77683,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15093 lot 1510 volet 151 : " + $
 # TOOLs : piroleguard_run, piroleguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -77859,7 +77695,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -78332,7 +78168,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15098 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -78359,10 +78195,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15098 lot 1510 volet 151 : " + $
 # TOOLs : piroleledger_run, piroleledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -78374,7 +78207,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -78847,7 +78680,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15099 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -78874,10 +78707,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15099 lot 1510 volet 151 : " + $
 # TOOLs : pirolelog_run, pirolelog_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -78889,7 +78719,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -79362,7 +79192,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15094 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -79389,10 +79219,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15094 lot 1510 volet 151 : " + $
 # TOOLs : pirolemark_run, pirolemark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -79404,7 +79231,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -79877,7 +79704,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15097 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -79904,10 +79731,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15097 lot 1510 volet 151 : " + $
 # TOOLs : pirolepick_run, pirolepick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -79919,7 +79743,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -80392,7 +80216,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15095 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -80419,10 +80243,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15095 lot 1510 volet 151 : " + $
 # TOOLs : piroleplank_run, piroleplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -80434,7 +80255,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -80907,7 +80728,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15091 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -80934,10 +80755,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15091 lot 1510 volet 151 : " + $
 # TOOLs : piroleseal_run, piroleseal_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -80949,7 +80767,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -81422,7 +81240,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15092 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -81447,10 +81265,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15092 lot 1510 volet 151 : " + $
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -81465,7 +81280,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -81962,10 +81777,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/pistache/pistachedrill.gd +
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -81980,7 +81792,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -82477,10 +82289,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/pistache/pistachefold.gd + 
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -82495,7 +82304,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -82992,10 +82801,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/pistache/pistachegate.gd + 
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -83010,7 +82816,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -83507,10 +83313,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/pistache/pistacheguard.gd +
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -83525,7 +83328,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -84022,10 +83825,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/pistache/pistacheledger.gd 
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -84040,7 +83840,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -84537,10 +84337,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/pistache/pistachelog.gd + d
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -84555,7 +84352,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -85052,10 +84849,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/pistache/pistachemark.gd + 
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -85070,7 +84864,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -85567,10 +85361,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/pistache/pistachepick.gd + 
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -85585,7 +85376,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -86082,10 +85873,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/pistache/pistacheplank.gd +
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -86100,7 +85888,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -86613,7 +86401,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -87080,8 +86868,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -87127,7 +86914,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -87594,8 +87381,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -87641,7 +87427,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -88108,8 +87894,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -88155,7 +87940,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -88622,8 +88407,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -88669,7 +88453,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -89136,8 +88920,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -89183,7 +88966,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -89650,8 +89433,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -89697,7 +89479,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -90164,8 +89946,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -90211,7 +89992,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -90678,8 +90459,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -90725,7 +90505,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -91192,8 +90972,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -91239,7 +91018,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -91706,8 +91485,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -91739,10 +91517,7 @@ Write-Host "monolithe pistachiersealkit termine : pistachiersealkit r3 12028 (ki
 # TOOLs : pistondrill_run, pistondrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -91754,7 +91529,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -92227,7 +92002,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15681 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -92254,10 +92029,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15681 lot 1569 volet 157 : " + $
 # TOOLs : pistonfold_run, pistonfold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -92269,7 +92041,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -92742,7 +92514,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15687 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -92769,10 +92541,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15687 lot 1569 volet 157 : " + $
 # TOOLs : pistongate_run, pistongate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -92784,7 +92553,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -93257,7 +93026,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15684 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -93284,10 +93053,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15684 lot 1569 volet 157 : " + $
 # TOOLs : pistonguard_run, pistonguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -93299,7 +93065,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -93772,7 +93538,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15689 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -93799,10 +93565,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15689 lot 1569 volet 157 : " + $
 # TOOLs : pistonledger_run, pistonledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 $Racine = Join-Path $Racine "mandelkraft"
 if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
@@ -93814,7 +93577,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -94287,7 +94050,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15690 : " + ($DefautsMono -join ", "))
 	exit 1
 }
