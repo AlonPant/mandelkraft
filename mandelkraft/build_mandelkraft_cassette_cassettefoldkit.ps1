@@ -1,6 +1,6 @@
 # Mandelkraft - volet 253 - kit 25241/26000 - lot 2525
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Cassettes de notaire : pliage de cas identiques avec consommation pour
+# Metier : Cassettes de notaire : pliage de cas identiques avec consommation pour la famille cassette, acteur direct du volet 253.
 # CheminGD : ia/cassette/cassettefold.gd
 # TOOLs : cassettefold_run, cassettefold_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/cassette", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25241`nvolet: 253`nlot: 2525`nnomkit: cassettefoldkit`ngdb: cassettefold`nchemin: ia/cassette/cassettefold.gd`nversion: 26240`nden: 26000`nresume: Cassettes de notaire : pliage de cas identiques avec consommation pour`noutils: cassettefold_run, cassettefold_report`n"
+$FicheTxt = "kit: 25241`nvolet: 253`nlot: 2525`nnomkit: cassettefoldkit`ngdb: cassettefold`nchemin: ia/cassette/cassettefold.gd`nversion: 26240`nden: 26000`nresume: Cassettes de notaire : pliage de cas identiques avec consommation pour la famille cassette, acteur direct du volet 253.`noutils: cassettefold_run, cassettefold_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/cassettefold.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Cassettes de notaire : pliage de cas identiques avec consommation pour
+# Metier : Cassettes de notaire : pliage de cas identiques avec consommation pour la famille cassette, acteur direct du volet 253.
 # kit 25241 / cassettefoldkit - volet 253 / lot 2525 - version 26240
 const LOT_KIT: String = "2525"
 const VOLET_KIT: String = "253"

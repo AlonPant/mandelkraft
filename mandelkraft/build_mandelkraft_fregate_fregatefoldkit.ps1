@@ -1,6 +1,6 @@
 # Mandelkraft - volet 254 - kit 25341/26000 - lot 2535
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Fregates de course : pliage de cas identiques avec consommation pour la famille fregate, acteur direct du
+# Metier : Fregates de course : pliage de cas identiques avec consommation pour la famille fregate, acteur direct du volet 254.
 # CheminGD : ia/fregate/fregatefold.gd
 # TOOLs : fregatefold_run, fregatefold_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/fregate", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25341`nvolet: 254`nlot: 2535`nnomkit: fregatefoldkit`ngdb: fregatefold`nchemin: ia/fregate/fregatefold.gd`nversion: 26340`nden: 26000`nresume: Fregates de course : pliage de cas identiques avec consommation pour la famille fregate, acteur direct du`noutils: fregatefold_run, fregatefold_report`n"
+$FicheTxt = "kit: 25341`nvolet: 254`nlot: 2535`nnomkit: fregatefoldkit`ngdb: fregatefold`nchemin: ia/fregate/fregatefold.gd`nversion: 26340`nden: 26000`nresume: Fregates de course : pliage de cas identiques avec consommation pour la famille fregate, acteur direct du volet 254.`noutils: fregatefold_run, fregatefold_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/fregatefold.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Fregates de course : pliage de cas identiques avec consommation pour la famille fregate, acteur direct du
+# Metier : Fregates de course : pliage de cas identiques avec consommation pour la famille fregate, acteur direct du volet 254.
 # kit 25341 / fregatefoldkit - volet 254 / lot 2535 - version 26340
 const LOT_KIT: String = "2535"
 const VOLET_KIT: String = "254"

@@ -1,6 +1,6 @@
 # Mandelkraft - volet 255 - kit 25434/26000 - lot 2544
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Houles de te
+# Metier : Houles de tempete : sentinelle a seuils avec reprise mesuree pour la famille houle, acteur direct du volet 255.
 # CheminGD : ia/houle/houleguard.gd
 # TOOLs : houleguard_run, houleguard_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/houle", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25434`nvolet: 255`nlot: 2544`nnomkit: houleguardkit`ngdb: houleguard`nchemin: ia/houle/houleguard.gd`nversion: 26433`nden: 26000`nresume: Houles de te`noutils: houleguard_run, houleguard_report`n"
+$FicheTxt = "kit: 25434`nvolet: 255`nlot: 2544`nnomkit: houleguardkit`ngdb: houleguard`nchemin: ia/houle/houleguard.gd`nversion: 26433`nden: 26000`nresume: Houles de tempete : sentinelle a seuils avec reprise mesuree pour la famille houle, acteur direct du volet 255.`noutils: houleguard_run, houleguard_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/houleguard.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Houles de te
+# Metier : Houles de tempete : sentinelle a seuils avec reprise mesuree pour la famille houle, acteur direct du volet 255.
 # kit 25434 / houleguardkit - volet 255 / lot 2544 - version 26433
 const LOT_KIT: String = "2544"
 const VOLET_KIT: String = "255"

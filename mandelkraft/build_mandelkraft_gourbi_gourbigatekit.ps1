@@ -1,6 +1,6 @@
 # Mandelkraft - volet 254 - kit 25357/26000 - lot 2536
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Gourbis de
+# Metier : Gourbis de brousse : porte d acces avec erreurs explicites et reprise a la barre pour la famille gourbi, acteur direct du volet 254.
 # CheminGD : ia/gourbi/gourbigate.gd
 # TOOLs : gourbigate_run, gourbigate_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/gourbi", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25357`nvolet: 254`nlot: 2536`nnomkit: gourbigatekit`ngdb: gourbigate`nchemin: ia/gourbi/gourbigate.gd`nversion: 26356`nden: 26000`nresume: Gourbis de`noutils: gourbigate_run, gourbigate_report`n"
+$FicheTxt = "kit: 25357`nvolet: 254`nlot: 2536`nnomkit: gourbigatekit`ngdb: gourbigate`nchemin: ia/gourbi/gourbigate.gd`nversion: 26356`nden: 26000`nresume: Gourbis de brousse : porte d acces avec erreurs explicites et reprise a la barre pour la famille gourbi, acteur direct du volet 254.`noutils: gourbigate_run, gourbigate_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/gourbigate.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Gourbis de
+# Metier : Gourbis de brousse : porte d acces avec erreurs explicites et reprise a la barre pour la famille gourbi, acteur direct du volet 254.
 # kit 25357 / gourbigatekit - volet 254 / lot 2536 - version 26356
 const LOT_KIT: String = "2536"
 const VOLET_KIT: String = "254"
