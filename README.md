@@ -32,6 +32,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File _valider_mandelkraft.ps1 -KitDir m
 
 Resultat attendu : `VALIDATION REUSSIE : 0 erreur, 0 avertissement(s)` (code de sortie 0). Le workflow GitHub Actions `Validation corpus` relance la garde de coherence (Python) et le harnais complet (PowerShell) a chaque push et pull request.
 
+La CI enchaine deux gardes Python complementaires : `ci/valider_corpus.py` (structure : parties contigues, blocs fermes, index global, ensembles parts/index/kit) puis `ci/valider_roundtrip.py` (contenu : chaque bloc `[START/x]` des parties strictement identique au monolithe `mandelkraft/x`, normalisation BOM/CRLF comprise).
+
 ## Conventions du corpus (standard r3)
 
 - GDScript ASCII strict (accents via `String.chr(233)`), indentations tabulations, typage explicite, operateur walrus `:=` interdit.
