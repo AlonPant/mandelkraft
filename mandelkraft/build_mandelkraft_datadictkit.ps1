@@ -38,9 +38,9 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_datadict_scan(args: Dictionary) -> Dictionary:
-	var fichier: String = String(args.get("fichier", "")).strip_edges()
-	var champ: String = String(args.get("champ", "")).strip_edges()
-	var type: String = String(args.get("type", "")).strip_edges()
+	var fichier: String = str(args.get("fichier", "")).strip_edges()
+	var champ: String = str(args.get("champ", "")).strip_edges()
+	var type: String = str(args.get("type", "")).strip_edges()
 	if fichier == "" or champ == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "fichier et champ requis"}
@@ -48,7 +48,7 @@ func _t_datadict_scan(args: Dictionary) -> Dictionary:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "type inconnu : " + type + " (types : " + ", ".join(TYPES) + ")"}
 	var catalogue: Dictionary = config.get("catalogue", {})
-	catalogue[fichier + "::" + champ] = {"fichier": fichier, "champ": champ, "type": type, "module": String(args.get("module", "inconnu"))}
+	catalogue[fichier + "::" + champ] = {"fichier": fichier, "champ": champ, "type": type, "module": str(args.get("module", "inconnu"))}
 	config["catalogue"] = catalogue
 	_sauver()
 	return {"ok": true, "resultat": "champ documente : " + fichier + "::" + champ + " (" + type + ")", "error": ""}
@@ -107,7 +107,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -133,7 +133,7 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "DataDict v6-66 lot 36 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
+func detail_rapport_bis() -> String:
 	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
 
 func self_test() -> String:
@@ -144,7 +144,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -190,43 +190,43 @@ var k2: DataDict = DataDict.new()
 func test_datadict_scan() -> String:
 	var r: Dictionary = k2.run("datadict_scan", {"fichier": "plan.json", "champ": "objectif", "type": "string"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec datadict_scan"))
+		return str(r.get("error", "echec datadict_scan"))
 	return ""
 
 func test_datadict_list() -> String:
 	var r: Dictionary = k2.run("datadict_list", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec datadict_list"))
+		return str(r.get("error", "echec datadict_list"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:

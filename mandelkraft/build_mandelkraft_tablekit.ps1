@@ -75,7 +75,7 @@ func render(entetes: Array, lignes: Array, largeur_max: int = MAX_CELLULE) -> Di
 	var lmax: int = clampi(largeur_max, 6, MAX_CELLULE)
 	var largeurs: Array = []
 	for i: int in range(entetes.size()):
-		largeurs.append(mini(String(entetes[i]).length(), lmax))
+		largeurs.append(mini(str(entetes[i]).length(), lmax))
 	for ligne: Variant in lignes:
 		var vals: Array = ligne as Array
 		if vals.size() != entetes.size():
@@ -95,7 +95,7 @@ func render(entetes: Array, lignes: Array, largeur_max: int = MAX_CELLULE) -> Di
 	sortie.append(ligne_h)
 	sortie.append(separateur)
 	for ligne: Variant in lignes:
-		var vals: Array = ligne as Array
+		vals = ligne as Array
 		var l2: String = "|"
 		for i: int in range(vals.size()):
 			l2 += " " + _cellule(vals[i], int(largeurs[i])) + " |"
@@ -110,22 +110,22 @@ func table_from_dicos(dicos: Array, largeur_max: int = MAX_CELLULE) -> Dictionar
 	for d: Variant in dicos:
 		var dd: Dictionary = d as Dictionary
 		for k: Variant in dd:
-			if not cles.has(String(k)):
-				cles.append(String(k))
+			if not cles.has(str(k)):
+				cles.append(str(k))
 	cles.sort()
 	var lignes: Array = []
 	for d: Variant in dicos:
 		var dd2: Dictionary = d as Dictionary
 		var ligne: Array = []
 		for k: String in cles:
-			ligne.append(String(dd2.get(k, "")))
+			ligne.append(str(dd2.get(k, "")))
 		lignes.append(ligne)
 	return render(cles, lignes, largeur_max)
 
 func report(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
-		return "table : ERREUR : " + String(r.get("error", ""))
-	return "table :\n" + String(r.get("table"))
+		return "table : ERREUR : " + str(r.get("error", ""))
+	return "table :\n" + str(r.get("table"))
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/table_tool.gd" $TableTool
 
@@ -148,7 +148,7 @@ func test_render_simple() -> String:
 	var r: Dictionary = t.call("render", ["Nom", "Age"], [["Ada", 36], ["Alan", 41]])
 	if not bool(r.get("ok", false)):
 		return "rendu en echec : " + str(r)
-	var s: String = String(r.get("table", ""))
+	var s: String = str(r.get("table", ""))
 	if not s.contains("Ada") or not s.contains("36"):
 		return "le tableau devrait contenir les valeurs"
 	if not s.begins_with("+"):
@@ -158,7 +158,7 @@ func test_render_simple() -> String:
 func test_largeurs() -> String:
 	var t: RefCounted = _fresh()
 	var r: Dictionary = t.call("render", ["A", "B"], [["longvaleur", 1]])
-	var s: String = String(r.get("table", ""))
+	var s: String = str(r.get("table", ""))
 	if not s.contains("longvaleur"):
 		return "la colonne devrait s elargir au contenu"
 	var lignes: PackedStringArray = s.split("\n", false)
@@ -169,7 +169,7 @@ func test_largeurs() -> String:
 func test_troncature() -> String:
 	var t: RefCounted = _fresh()
 	var r: Dictionary = t.call("render", ["Texte"], [["x".repeat(50)]], 12)
-	var s: String = String(r.get("table", ""))
+	var s: String = str(r.get("table", ""))
 	if not s.contains("..."):
 		return "une cellule trop longue devrait etre tronquee"
 	if s.contains("x".repeat(50)):
@@ -181,7 +181,7 @@ func test_coherence() -> String:
 	var r: Dictionary = t.call("render", ["A", "B"], [["seule"]])
 	if bool(r.get("ok", false)):
 		return "une ligne incoherente devrait echouer"
-	if not String(r.get("error", "")).contains("au lieu de"):
+	if not str(r.get("error", "")).contains("au lieu de"):
 		return "l erreur devrait expliquer : " + str(r)
 	return ""
 
@@ -190,7 +190,7 @@ func test_dicos() -> String:
 	var r: Dictionary = t.call("table_from_dicos", [{"b": 2, "a": 1}, {"a": 3, "b": 4, "c": 5}])
 	if not bool(r.get("ok", false)):
 		return "rendu dicos en echec : " + str(r)
-	var s: String = String(r.get("table", ""))
+	var s: String = str(r.get("table", ""))
 	if not s.contains("c") or not s.contains("5"):
 		return "les cles communes devraient inclure c : " + s
 	return ""
@@ -211,17 +211,17 @@ func test_valeurs_multilignes() -> String:
 	var r: Dictionary = t.call("render", ["V"], [["a\nb"]])
 	if not bool(r.get("ok", false)):
 		return "rendu en echec : " + str(r)
-	var s: String = String(r.get("table", ""))
+	var s: String = str(r.get("table", ""))
 	if s.split("\n", false).size() != 5:
 		return "les retours de ligne devraient etre aplaties"
 	return ""
 
 func test_report() -> String:
 	var t: RefCounted = _fresh()
-	if not String(t.call("report", {"ok": false, "error": "test"})).contains("ERREUR"):
+	if not str(t.call("report", {"ok": false, "error": "test"})).contains("ERREUR"):
 		return "le report d erreur devrait expliquer"
 	var r: Dictionary = t.call("render", ["X"], [[1]])
-	if not String(t.call("report", r)).begins_with("table :"):
+	if not str(t.call("report", r)).begins_with("table :"):
 		return "le report devrait contenir le tableau"
 	return ""
 '@
@@ -244,6 +244,7 @@ const MAX_COLONNES: int = 64
 const MAX_CELLULE: int = 4000
 
 func parse(texte: String, delimiteur: String = ",") -> Dictionary:
+	var lignes: Array = []
 	var out: Dictionary = {"ok": false, "error": "", "lignes": [], "nb_lignes": 0}
 	if delimiteur.length() != 1:
 		out["error"] = "le delimiteur doit etre un seul caractere"
@@ -251,7 +252,6 @@ func parse(texte: String, delimiteur: String = ",") -> Dictionary:
 	if texte.is_empty():
 		out["error"] = "texte vide"
 		return out
-	var lignes: Array = []
 	var ligne: Array = []
 	var cellule: String = ""
 	var cite: bool = false
@@ -331,7 +331,7 @@ func serialize(rows: Array, delimiteur: String = ",") -> Dictionary:
 		var ligne_s: String = ""
 		var premier: bool = true
 		for c in cells:
-			var cellule: String = String(c)
+			var cellule: String = str(c)
 			if cellule.length() > MAX_CELLULE:
 				out["error"] = "cellule trop longue (plafond " + str(MAX_CELLULE) + ")"
 				return out
@@ -362,11 +362,11 @@ func test_parse_simple() -> String:
 	var k: RefCounted = _csv()
 	var r: Dictionary = k.call("parse", "a,b,c\n1,2,3\n")
 	if not bool(r.get("ok", false)):
-		return "parse simple devrait reussir : " + String(r.get("error", ""))
+		return "parse simple devrait reussir : " + str(r.get("error", ""))
 	if int(r.get("nb_lignes", 0)) != 2:
 		return "2 lignes attendues"
 	var l0: Array = ((r.get("lignes", []) as Array)[0]) as Array
-	if String(l0[0]) != "a" or String(l0[2]) != "c":
+	if str(l0[0]) != "a" or str(l0[2]) != "c":
 		return "les cellules attendues ne correspondent pas"
 	return ""
 
@@ -374,9 +374,9 @@ func test_delimiteur_cite() -> String:
 	var k: RefCounted = _csv()
 	var r: Dictionary = k.call("parse", "\"a,b\",c\n")
 	if not bool(r.get("ok", false)):
-		return "parse cite devrait reussir : " + String(r.get("error", ""))
+		return "parse cite devrait reussir : " + str(r.get("error", ""))
 	var l0: Array = ((r.get("lignes", []) as Array)[0]) as Array
-	if String(l0[0]) != "a,b" or String(l0[1]) != "c":
+	if str(l0[0]) != "a,b" or str(l0[1]) != "c":
 		return "la cellule citee devrait contenir le delimiteur"
 	return ""
 
@@ -384,9 +384,9 @@ func test_guillemet_double() -> String:
 	var k: RefCounted = _csv()
 	var r: Dictionary = k.call("parse", "\"il a dit \"\"bonjour\"\"\",fin\n")
 	if not bool(r.get("ok", false)):
-		return "parse echappe devrait reussir : " + String(r.get("error", ""))
+		return "parse echappe devrait reussir : " + str(r.get("error", ""))
 	var l0: Array = ((r.get("lignes", []) as Array)[0]) as Array
-	if String(l0[0]) != "il a dit \"bonjour\"":
+	if str(l0[0]) != "il a dit \"bonjour\"":
 		return "le guillemet double devrait devenir un guillemet simple"
 	return ""
 
@@ -394,11 +394,11 @@ func test_retour_ligne_cite() -> String:
 	var k: RefCounted = _csv()
 	var r: Dictionary = k.call("parse", "\"ligne1\nligne2\",suite\n")
 	if not bool(r.get("ok", false)):
-		return "le retour ligne cite devrait passer : " + String(r.get("error", ""))
+		return "le retour ligne cite devrait passer : " + str(r.get("error", ""))
 	if int(r.get("nb_lignes", 0)) != 1:
 		return "une seule ligne logique attendue"
 	var l0: Array = ((r.get("lignes", []) as Array)[0]) as Array
-	if String(l0[0]) != "ligne1\nligne2":
+	if str(l0[0]) != "ligne1\nligne2":
 		return "la cellule devrait contenir le retour ligne"
 	return ""
 
@@ -407,12 +407,12 @@ func test_aller_retour() -> String:
 	var rows: Array = [["nom", "note"], ["duval", "a, b et c"], ["vide", ""]]
 	var s: Dictionary = k.call("serialize", rows, ",")
 	if not bool(s.get("ok", false)):
-		return "serialize devrait reussir : " + String(s.get("error", ""))
-	var p: Dictionary = k.call("parse", String(s.get("texte", "")), ",")
+		return "serialize devrait reussir : " + str(s.get("error", ""))
+	var p: Dictionary = k.call("parse", str(s.get("texte", "")), ",")
 	if not bool(p.get("ok", false)):
-		return "le texte serialize devrait repasser au parse : " + String(p.get("error", ""))
+		return "le texte serialize devrait repasser au parse : " + str(p.get("error", ""))
 	var l1: Array = ((p.get("lignes", []) as Array)[1]) as Array
-	if String(l1[1]) != "a, b et c":
+	if str(l1[1]) != "a, b et c":
 		return "l aller-retour devrait conserver la cellule citee"
 	return ""
 
@@ -486,7 +486,7 @@ func _segments(chemin: String) -> Dictionary:
 func get_valeur(data: Variant, chemin: String) -> Dictionary:
 	var s: Dictionary = _segments(chemin)
 	if not bool(s.get("ok", false)):
-		return {"ok": false, "valeur": null, "error": String(s.get("error", ""))}
+		return {"ok": false, "valeur": null, "error": str(s.get("error", ""))}
 	var courant: Variant = data
 	for seg: String in s.get("segments", []):
 		var t: int = typeof(courant)
@@ -523,7 +523,7 @@ func parse(fichier: String) -> Dictionary:
 
 func report(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
-		return "json : ERREUR : " + String(r.get("error", ""))
+		return "json : ERREUR : " + str(r.get("error", ""))
 	return "json : " + JSON.stringify(r.get("valeur"), "  ")
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/json_path_table.gd" $TableJsonPath
@@ -556,14 +556,14 @@ func _clean() -> void:
 func test_cle_simple() -> String:
 	var j: RefCounted = _fresh()
 	var r: Dictionary = j.call("get_valeur", echantillon, "projet.nom")
-	if not bool(r.get("ok", false)) or String(r.get("valeur", "")) != "mandelkraft":
+	if not bool(r.get("ok", false)) or str(r.get("valeur", "")) != "mandelkraft":
 		return "projet.nom devrait valoir mandelkraft : " + str(r)
 	return ""
 
 func test_index_tableau() -> String:
 	var j: RefCounted = _fresh()
 	var r: Dictionary = j.call("get_valeur", echantillon, "projet.kits.1")
-	if not bool(r.get("ok", false)) or String(r.get("valeur", "")) != "b":
+	if not bool(r.get("ok", false)) or str(r.get("valeur", "")) != "b":
 		return "projet.kits.1 devrait valoir b : " + str(r)
 	return ""
 

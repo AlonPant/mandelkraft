@@ -1,0 +1,1 @@
+kit: 25783\nvolet: 258\nlot: 2579\nnomkit: pralinsealkit\ngdb: pralinseal\nchemin: ia/pralin/pralinseal.gd\nversion: 26782\nden: 26000\nresume: Pralins de chocolaterie : registre canonique signe pour la famille pralin, acteur direct du volet 258.\noutils: pralinseal_run, pralinseal_report\n

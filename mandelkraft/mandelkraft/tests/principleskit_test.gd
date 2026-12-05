@@ -33,7 +33,7 @@ func _k() -> Principles:
 func test_liste_principes() -> bool:
 	var k: Principles = _k()
 	var r: Dictionary = k.run({"action": "principles_list"})
-	if not String(r.get("resultat", "")).contains("1. 100 pourcent local"):
+	if not str(r.get("resultat", "")).contains("1. 100 pourcent local"):
 		return false
 	return true
 
@@ -47,7 +47,7 @@ func test_conforme() -> bool:
 func test_violation_ascii() -> bool:
 	var k: Principles = _k()
 	var r: Dictionary = k.run({"action": "principles_check", "livraison": "l", "ascii": false})
-	if bool(r.get("conforme", true)) or not String(r.get("resultat", "")).contains("ascii pur"):
+	if bool(r.get("conforme", true)) or not str(r.get("resultat", "")).contains("ascii pur"):
 		return false
 	return true
 
@@ -69,7 +69,7 @@ func test_compteur() -> bool:
 	var k: Principles = _k()
 	k.run({"action": "principles_check", "livraison": "l1"})
 	k.run({"action": "principles_check", "livraison": "l2"})
-	if not String(k.rapport()).contains("verifications : 2"):
+	if not str(k.rapport()).contains("verifications : 2"):
 		return false
 	return true
 
@@ -94,12 +94,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "principles_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Principles = Principles.new("user://t_principleskit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "principles_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "principles_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

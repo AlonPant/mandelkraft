@@ -153,9 +153,9 @@ func _save_perso() -> void:
 func get_help(topic: String) -> String:
 	var t: String = topic.strip_edges().to_lower()
 	if _perso.has(t):
-		return String(_perso[t])
+		return str(_perso[t])
 	if DEFAULTS.has(t):
-		return String(DEFAULTS[t])
+		return str(DEFAULTS[t])
 	return ""
 
 func add_help(topic: String, texte: String) -> Dictionary:
@@ -183,12 +183,12 @@ func list_topics() -> PackedStringArray:
 	var seen: Dictionary = {}
 	var out: PackedStringArray = PackedStringArray()
 	for k in DEFAULTS.keys():
-		var s: String = String(k)
+		var s: String = str(k)
 		if not seen.has(s):
 			seen[s] = true
 			out.append(s)
 	for k in _perso.keys():
-		var s2: String = String(k)
+		var s2: String = str(k)
 		if not seen.has(s2):
 			seen[s2] = true
 			out.append(s2)
@@ -241,7 +241,7 @@ func set_langue(l: String) -> void:
 
 func tooltip(cle: String) -> String:
 	if localizer != null:
-		return String(localizer.call("t", cle))
+		return str(localizer.call("t", cle))
 	return cle
 
 func apply(control: Control, cle: String) -> void:
@@ -252,9 +252,9 @@ func apply(control: Control, cle: String) -> void:
 func apply_tree(root: Node, cles: Dictionary) -> void:
 	if root == null:
 		return
-	var nom: String = String(root.name)
+	var nom: String = str(root.name)
 	if cles.has(nom) and (root is Control):
-		(root as Control).tooltip_text = tooltip(String(cles[nom]))
+		(root as Control).tooltip_text = tooltip(str(cles[nom]))
 	for enfant in root.get_children():
 		apply_tree(enfant, cles)
 '@
@@ -285,7 +285,7 @@ func _init() -> void:
 
 func test_sujet_par_defaut() -> String:
 	var n: Node = _make()
-	var t: String = String(n.call("get_help", "tests"))
+	var t: String = str(n.call("get_help", "tests"))
 	n.free()
 	if t == "":
 		return "le sujet tests devrait avoir une aide par defaut"
@@ -293,7 +293,7 @@ func test_sujet_par_defaut() -> String:
 
 func test_sujet_inconnu() -> String:
 	var n: Node = _make()
-	var t: String = String(n.call("get_help", "sujet_inexistant_xyz"))
+	var t: String = str(n.call("get_help", "sujet_inexistant_xyz"))
 	n.free()
 	if t != "":
 		return "un sujet inconnu devrait renvoyer vide"
@@ -303,8 +303,8 @@ func test_ajout_perso() -> String:
 	var n: Node = _make()
 	var r: Dictionary = n.call("add_help", "Essai", "texte d essai")
 	if not bool(r.get("ok", false)):
-		return "l ajout devrait reussir : " + String(r.get("error", ""))
-	if String(n.call("get_help", "essai")) != "texte d essai":
+		return "l ajout devrait reussir : " + str(r.get("error", ""))
+	if str(n.call("get_help", "essai")) != "texte d essai":
 		return "le sujet personnel devrait etre lisible (cle minuscule)"
 	var ok: bool = bool(n.call("remove_help", "essai"))
 	n.free()
@@ -337,7 +337,7 @@ func _make() -> Node:
 
 func test_tooltip_localise() -> String:
 	var n: Node = _make()
-	var t: String = String(n.call("tooltip", "undo"))
+	var t: String = str(n.call("tooltip", "undo"))
 	n.free()
 	if t == "" or t == "undo":
 		return "la cle undo devrait avoir une infobulle"
@@ -345,9 +345,9 @@ func test_tooltip_localise() -> String:
 
 func test_bascule_langue() -> String:
 	var n: Node = _make()
-	var fr: String = String(n.call("tooltip", "undo"))
+	var fr: String = str(n.call("tooltip", "undo"))
 	n.call("set_langue", "en")
-	var en: String = String(n.call("tooltip", "undo"))
+	var en: String = str(n.call("tooltip", "undo"))
 	n.free()
 	if fr == en:
 		return "les deux langues devraient differer pour undo"
@@ -355,7 +355,7 @@ func test_bascule_langue() -> String:
 
 func test_cle_inconnue() -> String:
 	var n: Node = _make()
-	var t: String = String(n.call("tooltip", "cle_absente_zzz"))
+	var t: String = str(n.call("tooltip", "cle_absente_zzz"))
 	n.free()
 	if t != "cle_absente_zzz":
 		return "une cle inconnue devrait renvoyer la cle elle-meme"
@@ -504,10 +504,10 @@ func setup(p_root: Control, p_steps: Array) -> Dictionary:
 		var sd: Dictionary = s
 		var cible: Variant = sd.get("cible", null)
 		if cible == null or not (cible is Control):
-			return {"ok": false, "error": "etape sans noeud cible valide : " + String(sd.get("titre", "?"))}
-		if String(sd.get("titre", "")).strip_edges() == "":
+			return {"ok": false, "error": "etape sans noeud cible valide : " + str(sd.get("titre", "?"))}
+		if str(sd.get("titre", "")).strip_edges() == "":
 			return {"ok": false, "error": "etape sans titre"}
-		_steps.append({"cible": cible, "titre": String(sd["titre"]), "texte": String(sd.get("texte", ""))})
+		_steps.append({"cible": cible, "titre": str(sd["titre"]), "texte": str(sd.get("texte", ""))})
 	return {"ok": true, "error": ""}
 
 func start() -> void:
@@ -546,8 +546,8 @@ func _show_step() -> void:
 	if _index < 0 or _index >= _steps.size():
 		return
 	var sd: Dictionary = _steps[_index]
-	_title_lbl.text = String(sd["titre"])
-	_text_lbl.text = String(sd["texte"])
+	_title_lbl.text = str(sd["titre"])
+	_text_lbl.text = str(sd["texte"])
 	_pos_lbl.text = "etape " + str(_index + 1) + " / " + str(_steps.size())
 	_prev_btn.disabled = _index <= 0
 	if _index >= _steps.size() - 1:
@@ -660,7 +660,7 @@ func test_setup_valide() -> String:
 	var setup_res: Dictionary = tg.call("setup", d.get("root"), d.get("steps"))
 	_teardown(d)
 	if not bool(setup_res.get("ok", false)):
-		return "setup valide refuse : " + String(setup_res.get("error", ""))
+		return "setup valide refuse : " + str(setup_res.get("error", ""))
 	return ""
 
 func test_etape_sans_cible() -> String:
@@ -738,7 +738,7 @@ func test_cible_courante() -> String:
 	tg.call("start")
 	tg.call("next_step")
 	var tgt: Control = tg.call("current_target") as Control
-	var texte: String = "" if tgt == null else String(tgt.get("text"))
+	var texte: String = "" if tgt == null else str(tgt.get("text"))
 	_teardown(d)
 	if tgt == null or texte != "cible 2":
 		return "cible courante erronee"
@@ -829,7 +829,7 @@ func charger_etapes(etapes_fournies: Array) -> int:
 	for e in etapes_fournies:
 		if e is Dictionary:
 			var d: Dictionary = e
-			etapes.append({"chemin": String(d.get("chemin", "")), "texte": String(d.get("texte", ""))})
+			etapes.append({"chemin": str(d.get("chemin", "")), "texte": str(d.get("texte", ""))})
 	index = 0
 	return etapes.size()
 
@@ -850,7 +850,7 @@ func reculer() -> void:
 
 func recto_cible() -> Rect2:
 	var e: Dictionary = etape_courante()
-	var chemin: String = String(e.get("chemin", ""))
+	var chemin: String = str(e.get("chemin", ""))
 	if racine != null and chemin != "":
 		var n: Node = racine.get_node_or_null(chemin)
 		if n != null and n is Control:
@@ -910,7 +910,7 @@ func test_etape_courante() -> String:
 	var t: RefCounted = _tool()
 	t.call("charger_etapes", [{"chemin": "/x", "texte": "bonjour"}])
 	var e: Dictionary = t.call("etape_courante")
-	if String(e.get("texte", "")) != "bonjour":
+	if str(e.get("texte", "")) != "bonjour":
 		return "etape courante : texte attendu"
 	t.call("charger_etapes", [])
 	if not t.call("etape_courante").is_empty():
@@ -929,7 +929,7 @@ func test_summary() -> String:
 	var t: RefCounted = _tool()
 	t.call("charger_etapes", [{"chemin": "/a", "texte": "1"}, {"chemin": "/b", "texte": "2"}])
 	if t.call("summary") != "tour : etape 1 / 2":
-		return "summary : " + String(t.call("summary"))
+		return "summary : " + str(t.call("summary"))
 	return ""
 
 func test_signal_fin() -> String:
@@ -946,7 +946,7 @@ func test_dictionnaires_partiels() -> String:
 	var t: RefCounted = _tool()
 	t.call("charger_etapes", [{"texte": "sans chemin"}])
 	var e: Dictionary = t.call("etape_courante")
-	if String(e.get("chemin", "")) != "" or String(e.get("texte", "")) != "sans chemin":
+	if str(e.get("chemin", "")) != "" or str(e.get("texte", "")) != "sans chemin":
 		return "etapes partielles : valeurs par defaut attendues"
 	return ""
 '@

@@ -1,0 +1,10 @@
+kit=13403
+ver=14402
+den=14000
+lot=1341.2
+volet=135
+nomkit=flottagelogkit
+gdb=flottagelog
+cls=FLOTTAGELOGKIT
+chemin=addons/mandelkrafter/ai/kits/flottage/flottagelog.gd
+resume=metier flottagelog : Flottages de fourreau : journal avec rotation et lecture rejouable pour la famille flottage, acteur direct du volet 135.

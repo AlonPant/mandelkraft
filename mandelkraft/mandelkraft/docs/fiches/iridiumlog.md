@@ -1,0 +1,10 @@
+kit=13594
+ver=14593
+den=14000
+lot=1360.3
+volet=136
+nomkit=iridiumlogkit
+gdb=iridiumlog
+cls=IRIDIUMLOGKIT
+chemin=addons/mandelkrafter/ai/kits/iridium/iridiumlog.gd
+resume=metier iridiumlog : Iridiums de molette : journal avec rotation et lecture rejouable pour la famille iridium, acteur direct du volet 136.

@@ -157,7 +157,7 @@ func vers_dico() -> Dictionary:
 
 func charger_dico(d: Dictionary) -> bool:
 	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
-	if String(d.get("marqueur", "")) != "v6-50":
+	if str(d.get("marqueur", "")) != "v6-50":
 		return false
 	var n: Variant = d.get("_noms", null)
 	if typeof(n) != TYPE_ARRAY and typeof(n) != TYPE_PACKED_STRING_ARRAY:
@@ -204,7 +204,7 @@ func _conv_str(a: Variant) -> PackedStringArray:
 	var r: PackedStringArray = PackedStringArray()
 	r.resize(a.size())
 	for i: int in range(a.size()):
-		r[i] = String(a[i])
+		r[i] = str(a[i])
 	return r
 func rapport() -> String:
 	return "bus mpsc : " + str(en_attente()) + " message(s) en attente, " + str(_publies) + " publie(s), " + str(_consommes) + " consomme(s), " + str(_perdus) + " perdu(s)"
@@ -236,7 +236,7 @@ func test_publier_consommer() -> String:
 	var sortis: PackedStringArray = b.consommer(4)
 	if sortis.size() != 1:
 		return "1 message devrait etre consomme"
-	if String(sortis[0]) != "ia>bonjour":
+	if str(sortis[0]) != "ia>bonjour":
 		return "le message devrait porter son producteur"
 	return ""
 
@@ -248,7 +248,7 @@ func test_deux_producteurs_equite() -> String:
 	var sortis: PackedStringArray = b.consommer(10)
 	if sortis.size() != 3:
 		return "3 messages devraient etre consommes"
-	if String(sortis[0]).begins_with("a>") and String(sortis[1]).begins_with("b>"):
+	if str(sortis[0]).begins_with("a>") and str(sortis[1]).begins_with("b>"):
 		return ""
 	return "les anneaux devraient etre servis a tour de role"
 
@@ -291,7 +291,7 @@ func test_message_tronque() -> String:
 		long += "z"
 	b.publier("ia", long)
 	var sortis: PackedStringArray = b.consommer(1)
-	if String(sortis[0]).length() > 3 + MpscBus.MSG_MAX:
+	if str(sortis[0]).length() > 3 + MpscBus.MSG_MAX:
 		return "le message devrait etre tronque"
 	return ""
 
@@ -303,14 +303,14 @@ func test_reset() -> String:
 		return "apres reset le bus devrait etre vide"
 	if b.producteurs().size() != 0:
 		return "apres reset les producteurs devraient etre effaces"
-	if String(b.rapport()).find("0 message(s)") < 0:
+	if str(b.rapport()).find("0 message(s)") < 0:
 		return "le rapport devrait montrer un bus vide"
 	return ""
 
 func test_rapport() -> String:
 	var b: MpscBus = _b()
 	b.publier("ia", "x")
-	if String(b.rapport()).find("1 message(s)") < 0:
+	if str(b.rapport()).find("1 message(s)") < 0:
 		return "le rapport devrait compter les messages"
 	return ""
 '@

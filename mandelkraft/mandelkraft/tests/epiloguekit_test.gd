@@ -33,14 +33,14 @@ func _k() -> Epilogue:
 func test_bilan_volet() -> bool:
 	var k: Epilogue = _k()
 	var r: Dictionary = k.run({"action": "epilogue_build", "volet": "volet1", "livres": 100, "total": 100})
-	if not String(r.get("resultat", "")).contains("volet1 : 100/100 COMPLETE"):
+	if not str(r.get("resultat", "")).contains("volet1 : 100/100 COMPLETE"):
 		return false
 	return true
 
 func test_volet_en_cours() -> bool:
 	var k: Epilogue = _k()
 	var r: Dictionary = k.run({"action": "epilogue_build", "volet": "volet2", "livres": 50, "total": 100})
-	if not String(r.get("resultat", "")).contains("EN COURS"):
+	if not str(r.get("resultat", "")).contains("EN COURS"):
 		return false
 	return true
 
@@ -54,7 +54,7 @@ func test_volet_inconnu() -> bool:
 func test_lecon() -> bool:
 	var k: Epilogue = _k()
 	var r: Dictionary = k.run({"action": "epilogue_build", "lecon": "l"})
-	if not String(r.get("resultat", "")).contains("lecon enregistree"):
+	if not str(r.get("resultat", "")).contains("lecon enregistree"):
 		return false
 	return true
 
@@ -95,12 +95,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "epilogue_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Epilogue = Epilogue.new("user://t_epiloguekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "epilogue_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "epilogue_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,10 @@
+kit=13324
+ver=14323
+den=14000
+lot=1333.3
+volet=134
+nomkit=cyanuremarkkit
+gdb=cyanuremark
+cls=CYANUREMARKKIT
+chemin=addons/mandelkrafter/ai/kits/cyanure/cyanuremark.gd
+resume=metier cyanuremark : Cyanures de crible : marqueur et recherche rapide par empreinte pour la famille cyanure, acteur direct du volet 134.

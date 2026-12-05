@@ -1,0 +1,10 @@
+kit=13818
+ver=14817
+den=14000
+lot=1382.7
+volet=139
+nomkit=olivinedrillkit
+gdb=olivinedrill
+cls=OLIVINEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/olivine/olivinedrill.gd
+resume=metier olivinedrill : Olivines de poincon : exercice complet de bout en bout avec rapport pour la famille olivine, acteur direct du volet 139.

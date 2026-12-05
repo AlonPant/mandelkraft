@@ -394,8 +394,8 @@ class MetierFuzzyKeyKit:
 
 		func _h_export(args: Dictionary) -> Dictionary:
 			var filtre: String = _en_str(args.get("filtre"))
-			var texte: String = "# id;valeur;categorie;date\n"
 			var n: int = 0
+			var texte: String = "# id;valeur;categorie;date\n"
 			var i: int = 0
 			while i < entrees.size() and n < MAX_ITEMS:
 				var elt: Variant = entrees[i]
@@ -497,15 +497,15 @@ class MetierFuzzyKeyKit:
 					return plein
 				base = liste
 			var filtre: String = _en_str(args.get("filtre"))
-		 longueurs: Array = []
-			i: int = 0
-			votre: int = 0
+			var longueurs: Array = []
+			var i: int = 0
+			var votre: int = 0
 			var somme: int = 0
 			var mini: int = 0
 			var maxi: int = 0
 			var vides: int = 0
 			var categories: Array = []
-			var i: int = 0
+			i = 0
 			while i < base.size():
 				var elt: Variant = base[i]
 				var texte: String = ""
@@ -564,7 +564,8 @@ class MetierFuzzyKeyKit:
 				"plafond": MAX_ITEMS
 			}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+			return res
+# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
 		if methode == "":
@@ -732,11 +733,11 @@ class MetierFuzzyKeyKit:
 	var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
-		var action: String = String(args.get("action", "fuzzykeykit_new")).strip_edges()
+		var action: String = str(args.get("action", "fuzzykeykit_new")).strip_edges()
 		if action != "fuzzykeykit_new" and action != "fuzzykeykit_report":
 			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
 		if action == "fuzzykeykit_new":
-			var cible: String = String(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
+			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
 			if cible == "":
 				return {"ok": false, "resultat": "", "error": "cible vide"}
 			if items.size() >= 128:
@@ -745,7 +746,7 @@ class MetierFuzzyKeyKit:
 				items.append(cible)
 			else:
 				items.append(cible)
-			var origine: String = String(args.get("origine", ""))
+			var origine: String = str(args.get("origine", ""))
 			if origine != "":
 				liens[cible] = origine
 			return {"ok": true, "resultat": "fuzzykeykit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
@@ -755,8 +756,8 @@ class MetierFuzzyKeyKit:
 		lignes.append("liens : " + str(liens.size()))
 		var i: int = 0
 		while i < items.size() and i < 5:
-			var n: String = String(items[i])
-			if liens.has(n): n = n + " (" + String(liens[n]) + ")"
+			var n: String = str(items[i])
+			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
 			lignes.append("- " + n)
 			i += 1
 		if items.is_empty():
@@ -766,10 +767,10 @@ class MetierFuzzyKeyKit:
 	func self_test() -> Dictionary:
 		var r1: Dictionary = run({"action": "fuzzykeykit_new"})
 		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": String(r1.get("error", ""))}
+			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
 		var r2: Dictionary = run({"action": "fuzzykeykit_report"})
 		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": String(r2.get("error", ""))}
+			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
 		return {"ok": true, "resultat": "FuzzyKeyKit sain", "error": ""}
 
 	func detail_rapport() -> String:
@@ -789,13 +790,13 @@ func _t_fuzzykey_set(args: Dictionary) -> Dictionary:
 	var defk: Array = ["cle", "valeur"]
 	var di: int = 0
 	while di < defk.size():
-		if not args.has(String(defk[di])):
-			a[String(defk[di])] = defauts[String(defk[di])]
+		if not args.has(str(defk[di])):
+			a[str(defk[di])] = defauts[str(defk[di])]
 		di += 1
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
@@ -803,27 +804,27 @@ func _t_fuzzykey_set(args: Dictionary) -> Dictionary:
 	var rep: String = ""
 	var ro: Variant = r.get("resultat", "")
 	if typeof(ro) == TYPE_STRING:
-		rep = String(ro)
+		rep = str(ro)
 	elif typeof(ro) == TYPE_DICTIONARY or typeof(ro) == TYPE_ARRAY:
 		rep = JSON.stringify(ro)
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "fuzzykey_set : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "fuzzykey_set : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_fuzzykey_run(args: Dictionary) -> Dictionary:
 	var met: MetierFuzzyKeyKit = MetierFuzzyKeyKit.new()
 	var a: Dictionary = {"methode": "run"}
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
@@ -831,20 +832,20 @@ func _t_fuzzykey_run(args: Dictionary) -> Dictionary:
 	var rep: String = ""
 	var ro: Variant = r.get("resultat", "")
 	if typeof(ro) == TYPE_STRING:
-		rep = String(ro)
+		rep = str(ro)
 	elif typeof(ro) == TYPE_DICTIONARY or typeof(ro) == TYPE_ARRAY:
 		rep = JSON.stringify(ro)
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "fuzzykey_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "fuzzykey_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -874,8 +875,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : fuzzykey_set refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : fuzzykey_run refuse"}
-	var va: String = String(ra.get("resultat", ""))
-	var vb: String = String(rb.get("resultat", ""))
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -884,7 +885,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("probe", PROBE)).strip_edges()
+	var brut: String = str(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -894,11 +895,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusCourt: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = String(morceaux[cg])
+		var tok: String = str(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if String(ws[wi]) != "":
+			if str(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -916,11 +917,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["fuzzykey_set", "fuzzykey_run", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"fuzzykey_set": "_t_fuzzykey_set", "fuzzykey_run": "_t_fuzzykey_run", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = String(args.get("valeur", ""))
+	var valeur: String = str(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -936,14 +937,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + String(journal[i]))
+		lignes.append(str(i + 1) + " : " + str(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges()
+	var motif: String = str(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -987,11 +988,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -1017,7 +1018,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -1029,15 +1030,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "fuzzykey_set"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
@@ -1060,87 +1061,87 @@ extends RefCounted
 func test_fuzzykey_set() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	var r: Dictionary = k.run({"action": "fuzzykey_set"})
-	if not bool(r.get("ok", false)): return "fuzzykey_set : " + String(r.get("error", ""))
-	if String(r.get("resultat", "")).strip_edges() == "":
+	if not bool(r.get("ok", false)): return "fuzzykey_set : " + str(r.get("error", ""))
+	if str(r.get("resultat", "")).strip_edges() == "":
 		return "fuzzykey_set : resultat vide"
 	var r2: Dictionary = k.run({"action": "fuzzykey_set", "cle": "fuzzykeykit_fiche"})
-	if not bool(r2.get("ok", false)): return "fuzzykey_set cible : " + String(r2.get("error", ""))
-	if not String(r2.get("resultat", "")).contains("effet"):
-		return "fuzzykey_set : effet absent : " + String(r2.get("resultat", ""))
+	if not bool(r2.get("ok", false)): return "fuzzykey_set cible : " + str(r2.get("error", ""))
+	if not str(r2.get("resultat", "")).contains("effet"):
+		return "fuzzykey_set : effet absent : " + str(r2.get("resultat", ""))
 	return ""
 func test_fuzzykey_run() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	var r: Dictionary = k.run({"action": "fuzzykey_run"})
-	if not bool(r.get("ok", false)): return "fuzzykey_run : " + String(r.get("error", ""))
-	if String(r.get("resultat", "")).strip_edges() == "":
+	if not bool(r.get("ok", false)): return "fuzzykey_run : " + str(r.get("error", ""))
+	if str(r.get("resultat", "")).strip_edges() == "":
 		return "fuzzykey_run : resultat vide"
-	if not String(r.get("resultat", "")).contains("effet"):
-		return "fuzzykey_run : effet absent : " + String(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("effet"):
+		return "fuzzykey_run : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
-	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("mode = strict"):
-		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	k.run({"action": "fuzzykey_set"})
 	var r: Dictionary = k.run({"action": "journal"})
-	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("evenement"):
-		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	k.run({"action": "fuzzykey_set"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v18b-2624"):
-		return "export_etat sans version : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v18b-2624"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_export_json() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	k.run({"action": "fuzzykey_set"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if String(r.get("resultat", "")).substr(0, 1) != "{":
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if str(r.get("resultat", "")).substr(0, 1) != "{":
 		return "export_etat : JSON inattendu"
 	return ""
 func test_recherche() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	k.run({"action": "fuzzykey_set"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "fuzzykey_set"})
-	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("fuzzykey_set"):
-		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("fuzzykey_set"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	var rf: Dictionary = k.run({"action": "action_inexistante"})
 	var rj: Dictionary = k.run({"action": "recherche", "motif": "refus"})
-	if not bool(rj.get("ok", false)): return "recherche : " + String(rj.get("error", ""))
-	if not String(rj.get("resultat", "")).contains("refus action_inexistante"):
-		return "recherche : refus non journalise : " + String(rj.get("resultat", ""))
+	if not bool(rj.get("ok", false)): return "recherche : " + str(rj.get("error", ""))
+	if not str(rj.get("resultat", "")).contains("refus action_inexistante"):
+		return "recherche : refus non journalise : " + str(rj.get("resultat", ""))
 	return ""
 func test_recherche_vide() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	var r: Dictionary = k.run({"action": "recherche", "motif": "zz_inexistant_zz"})
-	if not bool(r.get("ok", false)): return "recherche vide : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("0 correspondance(s)"):
-		return "recherche vide : comptage inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche vide : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("0 correspondance(s)"):
+		return "recherche vide : comptage inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v18b-2624"):
-		return "version inattendue : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v18b-2624"):
+		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["fuzzykey_set", "fuzzykey_run", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "reset", "version"]:
-		if not String(r.get("resultat", "")).contains(outil):
+		if not str(r.get("resultat", "")).contains(outil):
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
@@ -1151,8 +1152,8 @@ func test_reset() -> String:
 	if rep != "etat reinitialise":
 		return "reset : " + rep
 	var ex: Dictionary = k.run({"action": "export_etat"})
-	if not bool(ex.get("ok", false)): return "reset : export : " + String(ex.get("error", ""))
-	if String(ex.get("resultat", "")).contains("cle_test"): return "reset : cle_test encore presente"
+	if not bool(ex.get("ok", false)): return "reset : export : " + str(ex.get("error", ""))
+	if str(ex.get("resultat", "")).contains("cle_test"): return "reset : cle_test encore presente"
 	return ""
 	return ""
 func test_double_reset() -> String:
@@ -1190,14 +1191,14 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"action": "fuzzykey_set"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	k.run({"action": "fuzzykey_set"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
@@ -1214,48 +1215,48 @@ func test_journal_borne() -> String:
 func test_statistiques() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	var r: Dictionary = k.run({"action": "statistiques"})
-	if not bool(r.get("ok", false)): return "statistiques : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("actions : 0"):
-		return "statistiques : compteur inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("taux de reussite : 0 %"):
-		return "statistiques : taux inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "statistiques : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("actions : 0"):
+		return "statistiques : compteur inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("taux de reussite : 0 %"):
+		return "statistiques : taux inattendu : " + str(r.get("resultat", ""))
 	var k2: FuzzyKeyKit = FuzzyKeyKit.new()
 	k2.run({"action": "fuzzykey_set"})
 	var rk: Dictionary = k2.run({"action": "statistiques"})
-	if not bool(rk.get("ok", false)): return "statistiques 2 : " + String(rk.get("error", ""))
-	if not String(rk.get("resultat", "")).contains("actions : 1"):
-		return "statistiques : compteur actions inattendu : " + String(rk.get("resultat", ""))
+	if not bool(rk.get("ok", false)): return "statistiques 2 : " + str(rk.get("error", ""))
+	if not str(rk.get("resultat", "")).contains("actions : 1"):
+		return "statistiques : compteur actions inattendu : " + str(rk.get("resultat", ""))
 	return ""
 func test_paliers() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	var r: Dictionary = k.run({"action": "paliers"})
-	if not bool(r.get("ok", false)): return "paliers : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("plafond : 128"):
-		return "paliers : plafond absent : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("fiche : "):
-		return "paliers : fiche absente : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("commande : /"):
-		return "paliers : commande absente : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "paliers : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plafond : 128"):
+		return "paliers : plafond absent : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("fiche : "):
+		return "paliers : fiche absente : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("commande : /"):
+		return "paliers : commande absente : " + str(r.get("resultat", ""))
 	return ""
 func test_audit() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	var r: Dictionary = k.run({"action": "audit"})
-	if not bool(r.get("ok", false)): return "audit : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("tout conforme"):
-		return "audit : verifications incompletes : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("caracteres"):
-		return "audit : caracteres absent : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "audit : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("tout conforme"):
+		return "audit : verifications incompletes : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("caracteres"):
+		return "audit : caracteres absent : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
-	if not bool(r.get("ok", false)): return "calibrage : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("items : 3"):
-		return "calibrage : items inattendus : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("mots : 8"):
-		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : probe alpha"):
-		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("items : 3"):
+		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("mots : 8"):
+		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("plus court : probe alpha"):
+		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()
@@ -1267,7 +1268,7 @@ func test_actions_complete() -> String:
 	for a: String in ["fuzzykey_set", "fuzzykey_run", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
 		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + String(r.get("error", ""))
+			return "action " + a + " en echec : " + str(r.get("error", ""))
 	return ""
 func test_plafond() -> String:
 	var k: FuzzyKeyKit = FuzzyKeyKit.new()

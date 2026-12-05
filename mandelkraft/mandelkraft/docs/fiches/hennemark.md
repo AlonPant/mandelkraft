@@ -1,0 +1,10 @@
+kit=13551
+ver=14550
+den=14000
+lot=1356
+volet=136
+nomkit=hennemarkkit
+gdb=hennemark
+cls=HENNEMARKKIT
+chemin=addons/mandelkrafter/ai/kits/henne/hennemark.gd
+resume=metier hennemark : Hennes de manteau : marqueur et recherche rapide par empreinte pour la famille henne, acteur direct du volet 136.

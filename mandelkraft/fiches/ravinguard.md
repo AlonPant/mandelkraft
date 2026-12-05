@@ -1,0 +1,1 @@
+kit: 25980\nvolet: 260\nlot: 2598\nnomkit: ravinguardkit\ngdb: ravinguard\nchemin: ia/ravin/ravinguard.gd\nversion: 26979\nden: 26000\nresume: Ravins de causse : sentinelle a seuils avec reprise mesuree pour la famille ravin, acteur direct du volet 260.\noutils: ravinguard_run, ravinguard_report\n

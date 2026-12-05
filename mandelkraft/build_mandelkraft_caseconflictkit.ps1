@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_caseconflict_scan(args: Dictionary) -> Dictionary:
@@ -62,7 +62,7 @@ func _t_caseconflict_scan(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "chemins manquants"}
 	var groupes: Dictionary = {}
 	for c in chemins:
-		var chemin: String = String(c)
+		var chemin: String = str(c)
 		var dossier: String = chemin.get_base_dir()
 		var base: String = chemin.get_file().to_lower()
 		var cle: String = dossier + "/" + base
@@ -75,14 +75,14 @@ func _t_caseconflict_scan(args: Dictionary) -> Dictionary:
 		var g: Array = groupes[cle]
 		if g.size() > 1:
 			conflits.append({"cle": cle, "fichiers": g})
-	conflits.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a["cle"]) < String(b["cle"]))
+	conflits.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a["cle"]) < str(b["cle"]))
 	var lignes: Array = []
 	lignes.append("conflits : " + str(conflits.size()))
 	for conflit: Dictionary in conflits:
 		if lignes.size() >= PLAFOND_RAPPORT:
 			lignes.append("rapport tronque")
 			break
-		lignes.append(String(conflit["cle"]) + " : " + ", ".join(conflit["fichiers"]) + " (resolution proposee, jamais automatique)")
+		lignes.append(str(conflit["cle"]) + " : " + ", ".join(conflit["fichiers"]) + " (resolution proposee, jamais automatique)")
 	dernier_rapport = "\n".join(lignes)
 	return {"ok": true, "resultat": dernier_rapport, "error": "", "conflits": conflits}
 
@@ -141,7 +141,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -153,7 +153,7 @@ func _t_caseconflict_export(args: Dictionary) -> Dictionary:
 
 func _t_caseconflict_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -266,7 +266,7 @@ func test_scan_vide() -> bool:
 func test_jamais_automatique() -> bool:
 	var k: CaseConflict = _k()
 	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["s/X.txt", "s/x.txt"]})
-	if not String(r.get("resultat", "")).contains("jamais automatique"):
+	if not str(r.get("resultat", "")).contains("jamais automatique"):
 		return false
 	return true
 
@@ -274,7 +274,7 @@ func test_tri_conflits() -> bool:
 	var k: CaseConflict = _k()
 	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["z/A.txt", "z/a.txt", "a/B.txt", "a/b.txt"]})
 	var conflits: Array = r.get("conflits", [])
-	if conflits.size() != 2 or String(conflits[0]["cle"]).begins_with("z/"):
+	if conflits.size() != 2 or str(conflits[0]["cle"]).begins_with("z/"):
 		return false
 	return true
 
@@ -299,12 +299,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "caseconflict_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: CaseConflict = CaseConflict.new("user://t_caseconflictkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "caseconflict_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "caseconflict_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

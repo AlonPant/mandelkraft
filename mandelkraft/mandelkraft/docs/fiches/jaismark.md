@@ -1,0 +1,10 @@
+kit=13606
+ver=14605
+den=14000
+lot=1361.5
+volet=137
+nomkit=jaismarkkit
+gdb=jaismark
+cls=JAISMARKKIT
+chemin=addons/mandelkrafter/ai/kits/jais/jaismark.gd
+resume=metier jaismark : Jais de moraine : marqueur et recherche rapide par empreinte pour la famille jais, acteur direct du volet 137.

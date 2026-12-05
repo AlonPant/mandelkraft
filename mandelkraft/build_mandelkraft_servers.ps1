@@ -289,7 +289,7 @@ static func list_workspaces() -> String:
 		text += "\n(aucun)"
 		return text
 	for w in out:
-		text += "\n- " + String(w)
+		text += "\n- " + str(w)
 	return text
 
 static func _is_ws_name(name: String) -> bool:
@@ -365,20 +365,20 @@ static func delete_file(path: String) -> String:
 # confinement identique a apply_patch (module liveops, garde si present).
 
 static func batch_exec_op(op: Dictionary) -> Dictionary:
-	var outil: String = String(op.get("outil", ""))
+	var outil: String = str(op.get("outil", ""))
 	var args_v: Variant = op.get("args", {})
 	var args_o: Dictionary = {}
 	if args_v is Dictionary:
 		args_o = args_v
-	var target: String = resolve_path(String(args_o.get("path", "")))
+	var target: String = resolve_path(str(args_o.get("path", "")))
 	var guard_path: String = "res://addons/mandelkrafter/ai/tools/path_guard.gd"
 	if ResourceLoader.exists(guard_path):
 		var guard: RefCounted = load(guard_path).new()
 		var g_res: Dictionary = guard.call("check_write", target, PackedStringArray(["res://", "user://ia/"]))
 		if not bool(g_res.get("ok", false)):
-			return {"ok": false, "error": String(g_res.get("error", ""))}
+			return {"ok": false, "error": str(g_res.get("error", ""))}
 	if outil == "write_file":
-		var txt: String = String(args_o.get("texte", ""))
+		var txt: String = str(args_o.get("texte", ""))
 		if txt == "":
 			return {"ok": false, "error": "argument texte manquant"}
 		var w: String = write_file(target, txt)
@@ -386,7 +386,7 @@ static func batch_exec_op(op: Dictionary) -> Dictionary:
 			return {"ok": false, "error": w}
 		return {"ok": true, "error": ""}
 	if outil == "apply_patch":
-		var ptxt: String = String(args_o.get("patch", ""))
+		var ptxt: String = str(args_o.get("patch", ""))
 		if ptxt == "":
 			return {"ok": false, "error": "argument patch manquant"}
 		var p: String = apply_patch(target, ptxt)
@@ -425,7 +425,7 @@ static func batch_restore(target: String, snap: Variant) -> Dictionary:
 	var f2: FileAccess = FileAccess.open(target, FileAccess.WRITE)
 	if f2 == null:
 		return {"ok": false, "error": "restauration impossible : " + target}
-	f2.store_string(String(snap))
+	f2.store_string(str(snap))
 	f2.close()
 	return {"ok": true, "error": ""}
 
@@ -448,7 +448,7 @@ static func list_files(dir_path: String) -> String:
 		text += "\n(aucun)"
 		return text
 	for f in files:
-		text += "\n" + String(f)
+		text += "\n" + str(f)
 	return text
 
 static func list_tree(dir_path: String, prefix: String = "", depth: int = 0) -> PackedStringArray:
@@ -470,10 +470,10 @@ static func list_tree(dir_path: String, prefix: String = "", depth: int = 0) -> 
 				entries.append({"n": file_name, "d": false})
 		file_name = dir.get_next()
 	dir.list_dir_end()
-	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a["n"]) < String(b["n"]))
+	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a["n"]) < str(b["n"]))
 	for e in entries:
 		var ed: Dictionary = e
-		var name: String = String(ed["n"])
+		var name: String = str(ed["n"])
 		var full: String = dir_path.path_join(name)
 		if bool(ed["d"]):
 			out.append(prefix + name + "/")
@@ -492,7 +492,7 @@ static func check_script(path: String) -> String:
 	var code: int = OS.execute(exec, args, output, true)
 	var text: String = ""
 	for l in output:
-		text += String(l) + "\n"
+		text += str(l) + "\n"
 	if code == 0:
 		return "OK: script valide : " + path + "\n" + text
 	return "ERROR: script invalide (" + str(code) + ") : " + path + "\n" + text
@@ -517,7 +517,7 @@ static func apply_patch(path: String, patch_text: String) -> String:
 		var guard: RefCounted = load(guard_path).new()
 		var g_res: Dictionary = guard.call("check_write", path, PackedStringArray(["res://", "user://ia/"]))
 		if not bool(g_res.get("ok", false)):
-			return "ERROR: " + String(g_res.get("error", ""))
+			return "ERROR: " + str(g_res.get("error", ""))
 	if not FileAccess.file_exists(path):
 		return "ERROR: introuvable : " + path
 	var f: FileAccess = FileAccess.open(path, FileAccess.READ)
@@ -559,8 +559,8 @@ static func apply_patch(path: String, patch_text: String) -> String:
 	var applied: int = 0
 	for s in segments:
 		var sd: Dictionary = s
-		var old_s: String = String(sd["old"])
-		var new_s: String = String(sd["new"])
+		var old_s: String = str(sd["old"])
+		var new_s: String = str(sd["new"])
 		var pos: int = content.find(old_s)
 		if pos < 0:
 			return "ERROR: bloc introuvable (patch " + str(applied + 1) + "/" + str(segments.size()) + ") : \"" + old_s.substr(0, 80) + "\""
@@ -591,7 +591,7 @@ static func rename_symbol(old_name: String, new_name: String) -> String:
 	var changed: int = 0
 	var report: String = ""
 	for fp in files:
-		var path: String = String(fp)
+		var path: String = str(fp)
 		var content: String = _read_raw(path)
 		if content == "":
 			continue
@@ -691,7 +691,7 @@ static func redact_text(txt: String) -> String:
 	if not ResourceLoader.exists(rk_path):
 		return txt
 	var rk: RefCounted = load(rk_path).new()
-	return String(rk.call("redact", txt))
+	return str(rk.call("redact", txt))
 
 # --- parseur d appels d outils ------------------------------------------------
 
@@ -706,12 +706,12 @@ static func parse_tool_calls(content: String) -> Array:
 			var rest: String = line.substr(5).strip_edges()
 			var parts: PackedStringArray = rest.split(" ", false)
 			if parts.size() > 0:
-				call["tool"] = String(parts[0])
+				call["tool"] = str(parts[0])
 				var j: int = 1
 				while j < parts.size():
-					var kv: PackedStringArray = String(parts[j]).split("=", false, 1)
+					var kv: PackedStringArray = str(parts[j]).split("=", false, 1)
 					if kv.size() == 2:
-						call["args"][String(kv[0])] = String(kv[1])
+						call["args"][str(kv[0])] = str(kv[1])
 					j += 1
 			var next_line: String = ""
 			if i + 1 < lines.size():

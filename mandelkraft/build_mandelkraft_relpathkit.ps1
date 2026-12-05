@@ -66,8 +66,8 @@ extends RefCounted
 ## chemin relatif type "../scripts/main.gd". ascii pur, typage strict.
 
 func run(args: Dictionary) -> Dictionary:
-	var depuis: String = String(args.get("depuis", ""))
-	var vers: String = String(args.get("vers", ""))
+	var depuis: String = str(args.get("depuis", ""))
+	var vers: String = str(args.get("vers", ""))
 	if depuis == "" or vers == "":
 		return {"ok": false, "error": "arguments depuis et vers requis"}
 	var d: PackedStringArray = _segments(depuis)
@@ -75,19 +75,19 @@ func run(args: Dictionary) -> Dictionary:
 	if d.is_empty() or v.is_empty():
 		return {"ok": false, "error": "chemins invalides (res:// ou user:// attendus)"}
 	if d[0] != v[0]:
-		return {"ok": false, "error": "schemes differents : " + String(d[0]) + " vs " + String(v[0])}
+		return {"ok": false, "error": "schemes differents : " + str(d[0]) + " vs " + str(v[0])}
 	# le dernier segment de "depuis" est traite comme fichier : on part de son dossier.
 	var dd: PackedStringArray = PackedStringArray(d)
 	if dd.size() > 1:
 		dd.remove_at(dd.size() - 1)
 	var commun: int = 0
-	while commun < dd.size() and commun < v.size() and String(dd[commun]) == String(v[commun]):
+	while commun < dd.size() and commun < v.size() and str(dd[commun]) == str(v[commun]):
 		commun += 1
 	var parties: PackedStringArray = PackedStringArray()
 	for i in range(dd.size() - commun):
 		parties.append("..")
 	for i in range(commun, v.size()):
-		parties.append(String(v[i]))
+		parties.append(str(v[i]))
 	var relatif: String = "./" if parties.is_empty() else "/".join(parties)
 	return {"ok": true, "relatif": relatif, "resultat": relatif}
 
@@ -105,7 +105,7 @@ func _segments(chemin: String) -> PackedStringArray:
 	var segs: PackedStringArray = PackedStringArray()
 	segs.append(scheme)
 	for s in reste.split("/", false):
-		if String(s) == "." :
+		if str(s) == "." :
 			continue
 		segs.append(s)
 	return segs
@@ -114,13 +114,13 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"depuis": "res://scenes/main.tscn", "vers": "res://scripts/main.gd"})
-	if String(r.get("relatif", "")) != "../scripts/main.gd":
+	if str(r.get("relatif", "")) != "../scripts/main.gd":
 		echecs += 1
-		notes.append("attendu ../scripts/main.gd, obtenu " + String(r.get("relatif", "")))
+		notes.append("attendu ../scripts/main.gd, obtenu " + str(r.get("relatif", "")))
 	var r2: Dictionary = run({"depuis": "res://scripts/a.gd", "vers": "res://scripts/b.gd"})
-	if String(r2.get("relatif", "")) != "b.gd":
+	if str(r2.get("relatif", "")) != "b.gd":
 		echecs += 1
-		notes.append("meme dossier : attendu b.gd, obtenu " + String(r2.get("relatif", "")))
+		notes.append("meme dossier : attendu b.gd, obtenu " + str(r2.get("relatif", "")))
 	var e1: Dictionary = run({"depuis": "res://a.gd", "vers": "user://b.gd"})
 	if bool(e1.get("ok", true)):
 		echecs += 1
@@ -140,8 +140,8 @@ extends RefCounted
 ## ascii pur, typage strict.
 
 func run(args: Dictionary) -> Dictionary:
-	var base: String = String(args.get("base", ""))
-	var relatif: String = String(args.get("relatif", ""))
+	var base: String = str(args.get("base", ""))
+	var relatif: String = str(args.get("relatif", ""))
 	if base == "" or relatif == "":
 		return {"ok": false, "error": "arguments base et relatif requis"}
 	var segs: PackedStringArray = _segments(base)
@@ -150,16 +150,16 @@ func run(args: Dictionary) -> Dictionary:
 	if segs.size() > 1 and not base.ends_with("/"):
 		segs.remove_at(segs.size() - 1)
 	for partie in relatif.split("/", false):
-		var p: String = String(partie)
+		var p: String = str(partie)
 		if p == ".":
 			continue
 		elif p == "..":
 			if segs.size() <= 1:
-				return {"ok": false, "error": "remontee au-dela de la racine " + String(segs[0])}
+				return {"ok": false, "error": "remontee au-dela de la racine " + str(segs[0])}
 			segs.remove_at(segs.size() - 1)
 		else:
 			segs.append(p)
-	var absolu: String = String(segs[0]) + "//" + "/".join(segs.slice(1))
+	var absolu: String = str(segs[0]) + "//" + "/".join(segs.slice(1))
 	return {"ok": true, "absolu": absolu, "resultat": absolu}
 
 func _segments(chemin: String) -> PackedStringArray:
@@ -183,13 +183,13 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"base": "res://scenes/main.tscn", "relatif": "../scripts/main.gd"})
-	if String(r.get("absolu", "")) != "res://scripts/main.gd":
+	if str(r.get("absolu", "")) != "res://scripts/main.gd":
 		echecs += 1
-		notes.append("attendu res://scripts/main.gd, obtenu " + String(r.get("absolu", "")))
+		notes.append("attendu res://scripts/main.gd, obtenu " + str(r.get("absolu", "")))
 	var r2: Dictionary = run({"base": "res://addons/mandelkrafter/", "relatif": "addons/mandelkrafter/ai/tools/x.gd"})
-	if String(r2.get("absolu", "")) != "res://addons/mandelkrafter/ai/tools/x.gd":
+	if str(r2.get("absolu", "")) != "res://addons/mandelkrafter/ai/tools/x.gd":
 		echecs += 1
-		notes.append("base dossier : obtenu " + String(r2.get("absolu", "")))
+		notes.append("base dossier : obtenu " + str(r2.get("absolu", "")))
 	var e1: Dictionary = run({"base": "res://a.gd", "relatif": "../../../x.gd"})
 	if bool(e1.get("ok", true)):
 		echecs += 1

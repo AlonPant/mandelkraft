@@ -1,0 +1,1 @@
+kit: 25800\nvolet: 258\nlot: 2580\nnomkit: prieuredrillkit\ngdb: prieuredrill\nchemin: ia/prieure/prieuredrill.gd\nversion: 26799\nden: 26000\nresume: Prieures de chapitre : exercice complet de bout en bout avec rapport pour la famille prieure, acteur direct du volet 258.\noutils: prieuredrill_run, prieuredrill_report\n

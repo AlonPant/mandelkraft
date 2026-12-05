@@ -23,34 +23,34 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolalias_add(args: Dictionary) -> Dictionary:
 	## declare un alias vers un nom canonique ; refuse l ambiguite (alias deja mappe autre part).
-	var nom: String = String(args.get("alias", "")).strip_edges()
-	var canonique: String = String(args.get("canonique", "")).strip_edges()
+	var nom: String = str(args.get("alias", "")).strip_edges()
+	var canonique: String = str(args.get("canonique", "")).strip_edges()
 	if nom == "" or canonique == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "alias et canonique requis"}
 	if alias.size() >= PLAFOND_ALIAS and not alias.has(nom):
 		return {"ok": false, "resultat": "", "error": "plafond alias atteint"}
-	if alias.has(nom) and String(alias[nom]) != canonique:
+	if alias.has(nom) and str(alias[nom]) != canonique:
 		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "ambiguite : " + nom + " deja mappe vers " + String(alias[nom])}
+		return {"ok": false, "resultat": "", "error": "ambiguite : " + nom + " deja mappe vers " + str(alias[nom])}
 	alias[nom] = canonique
 	_sauver()
 	return {"ok": true, "resultat": "alias " + nom + " -> " + canonique, "error": ""}
 
 func _t_toolalias_resolve(args: Dictionary) -> Dictionary:
 	## resolve un alias vers son nom canonique.
-	var nom: String = String(args.get("alias", "")).strip_edges()
+	var nom: String = str(args.get("alias", "")).strip_edges()
 	if nom == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "alias manquant"}
 	if not alias.has(nom):
 		return {"ok": true, "resultat": "pas d alias pour " + nom, "error": "", "canonique": nom}
-	return {"ok": true, "resultat": nom + " -> " + String(alias[nom]), "error": "", "canonique": String(alias[nom])}
+	return {"ok": true, "resultat": nom + " -> " + str(alias[nom]), "error": "", "canonique": str(alias[nom])}
 
 const ACTIONS: Array = ["toolalias_add", "toolalias_resolve", "toolalias_export", "toolalias_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"toolalias_add": "_t_toolalias_add", "toolalias_resolve": "_t_toolalias_resolve", "toolalias_export": "_t_toolalias_export", "toolalias_import": "_t_toolalias_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
@@ -90,7 +90,7 @@ if bool(r2.get("ok", true)):
 	echecs += 1
 	notes.append("ambiguite acceptee")
 var r3: Dictionary = run({"action": "toolalias_resolve", "alias": "pk"})
-if not bool(r3.get("ok", false)) or String(r3.get("canonique", "")) != "patchkit":
+if not bool(r3.get("ok", false)) or str(r3.get("canonique", "")) != "patchkit":
 	echecs += 1
 	notes.append("resolution attendue")
 	var rex: Dictionary = run({"action": "toolalias_export"})
@@ -108,7 +108,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "alias": alias, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("alias") and typeof(d["alias"]) == TYPE_DICTIONARY:
 		alias = d["alias"]
@@ -122,7 +122,7 @@ func _t_toolalias_export(args: Dictionary) -> Dictionary:
 
 func _t_toolalias_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

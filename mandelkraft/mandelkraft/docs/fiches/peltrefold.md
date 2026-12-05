@@ -1,0 +1,10 @@
+kit=13896
+ver=14895
+den=14000
+lot=1390.5
+volet=139
+nomkit=peltrefoldkit
+gdb=peltrefold
+cls=PELTREFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/peltre/peltrefold.gd
+resume=metier peltrefold : Peltres de sapin : pliage de cas identiques avec consommation pour la famille peltre, acteur direct du volet 139.

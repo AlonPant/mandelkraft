@@ -34,14 +34,14 @@ func test_hote_liste() -> bool:
 	var k: DownloadGuard = _k()
 	k.hotes["registry.ollama.ai"] = true
 	var r: Dictionary = k.run({"action": "downloadguard_check", "url": "https://registry.ollama.ai/x", "taille_mo": 10})
-	if String(r.get("decision", "")) != "autorise":
+	if str(r.get("decision", "")) != "autorise":
 		return false
 	return true
 
 func test_hote_non_liste() -> bool:
 	var k: DownloadGuard = _k()
 	var r: Dictionary = k.run({"action": "downloadguard_check", "url": "https://autre.example/x", "taille_mo": 1})
-	if String(r.get("decision", "")) != "refuse":
+	if str(r.get("decision", "")) != "refuse":
 		return false
 	return true
 
@@ -49,7 +49,7 @@ func test_taille_trop_grande() -> bool:
 	var k: DownloadGuard = _k()
 	k.hotes["registry.ollama.ai"] = true
 	var r: Dictionary = k.run({"action": "downloadguard_check", "url": "https://registry.ollama.ai/x", "taille_mo": TAILLE_DEFAUT_MO + 1})
-	if String(r.get("decision", "")) != "refuse":
+	if str(r.get("decision", "")) != "refuse":
 		return false
 	return true
 
@@ -96,12 +96,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "downloadguard_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: DownloadGuard = DownloadGuard.new("user://t_downloadguardkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "downloadguard_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "downloadguard_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

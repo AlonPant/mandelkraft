@@ -1,0 +1,10 @@
+kit=13365
+ver=14364
+den=14000
+lot=1337.4
+volet=134
+nomkit=ebenesealkit
+gdb=ebeneseal
+cls=EBENESEALKIT
+chemin=addons/mandelkrafter/ai/kits/ebene/ebeneseal.gd
+resume=metier ebeneseal : Ebenes de flambeau : registre canonique signe pour la famille ebene, acteur direct du volet 134.

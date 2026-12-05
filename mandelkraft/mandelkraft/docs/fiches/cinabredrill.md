@@ -1,0 +1,10 @@
+kit=13272
+ver=14271
+den=14000
+lot=1328.1
+volet=133
+nomkit=cinabredrillkit
+gdb=cinabredrill
+cls=CINABREDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/cinabre/cinabredrill.gd
+resume=metier cinabredrill : Cinabres de clavier : exercice complet de bout en bout avec rapport pour la famille cinabre, acteur direct du volet 133.

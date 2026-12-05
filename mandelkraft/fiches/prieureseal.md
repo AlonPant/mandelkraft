@@ -1,0 +1,1 @@
+kit: 25792\nvolet: 258\nlot: 2580\nnomkit: prieuresealkit\ngdb: prieureseal\nchemin: ia/prieure/prieureseal.gd\nversion: 26791\nden: 26000\nresume: Prieures de chapitre : registre canonique signe pour la famille prieure, acteur direct du volet 258.\noutils: prieureseal_run, prieureseal_report\n

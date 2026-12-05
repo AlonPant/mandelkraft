@@ -109,7 +109,7 @@ class MetierAgentWorker:
 	func _ollama_url() -> String:
 		var oc: Node = get_node_or_null("/root/OllamaClient")
 		if oc != null:
-			return String(oc.get("host")) + "/api/generate"
+			return str(oc.get("host")) + "/api/generate"
 		return "http://127.0.0.1:11434/api/generate"
 
 	func _pick_model() -> String:
@@ -117,11 +117,11 @@ class MetierAgentWorker:
 			return model
 		var oc: Node = get_node_or_null("/root/OllamaClient")
 		if oc != null:
-			return String(oc.get("default_model"))
+			return str(oc.get("default_model"))
 		return "qwen2.5-coder:1.5b"
 
 	func _build_prompt() -> String:
-		var p: String = String(ROLE_TEXTS.get(role, String(ROLE_TEXTS["codeur"])))
+		var p: String = str(ROLE_TEXTS.get(role, str(ROLE_TEXTS["codeur"])))
 		p += "\n\n" + PROTOCOL_WORKER
 		p += "\n\nmission : " + mission_id
 		p += "\nsous-tache : " + objective
@@ -136,7 +136,7 @@ class MetierAgentWorker:
 		var from: int = maxi(0, _history.size() - CONTEXT_WINDOW)
 		for i in range(from, _history.size()):
 			var h: Dictionary = _history[i]
-			p += "\n" + String(h["kind"]) + " : " + String(h["text"]) + "\n"
+			p += "\n" + str(h["kind"]) + " : " + str(h["text"]) + "\n"
 		return p
 
 	func _on_response(_result: int, code: int, _headers: PackedStringArray, body: PackedByteArray, req: HTTPRequest) -> void:
@@ -158,7 +158,7 @@ class MetierAgentWorker:
 			var parsed: Variant = json.data
 			if parsed is Dictionary:
 				root = parsed
-			text = String(root.get("response", "")).strip_edges()
+			text = str(root.get("response", "")).strip_edges()
 		if text == "":
 			_errors += 1
 			if _errors >= ERROR_LIMIT:
@@ -172,7 +172,7 @@ class MetierAgentWorker:
 		var obs: String = ""
 		for c in calls:
 			var call: Dictionary = c
-			var tool: String = String(call["tool"])
+			var tool: String = str(call["tool"])
 			if tool == "fin":
 				continue
 			var res: String = _exec_tool(call)
@@ -192,20 +192,20 @@ class MetierAgentWorker:
 		_next_turn()
 
 	func _exec_tool(call: Dictionary) -> String:
-		var tool: String = String(call["tool"])
+		var tool: String = str(call["tool"])
 		var args: Dictionary = call["args"]
-		var path: String = _box_path(String(args.get("path", "")))
+		var path: String = _box_path(str(args.get("path", "")))
 		match tool:
 			"read_file":
 				return AICmd.read_file(path)
 			"write_file":
-				if String(call["block"]) == "":
+				if str(call["block"]) == "":
 					return "ERROR: bloc ==DEBUT== / ==FIN== absent"
-				return AICmd.write_file(path, String(call["block"]))
+				return AICmd.write_file(path, str(call["block"]))
 			"apply_patch":
-				if String(call["block"]) == "":
+				if str(call["block"]) == "":
 					return "ERROR: bloc ==DEBUT== / ==FIN== absent"
-				return AICmd.apply_patch(path, String(call["block"]))
+				return AICmd.apply_patch(path, str(call["block"]))
 			"check_script":
 				return AICmd.check_script(path)
 			"list_tree":
@@ -265,7 +265,7 @@ class MetierAgentWorker2:
 			return
 		var payload: Dictionary = {"event": event, "mission": _mission_id}
 		for k in data.keys():
-			payload[String(k)] = data[String(k)]
+			payload[str(k)] = data[str(k)]
 		bus.call("publish", BUS_CHANNEL, payload)
 
 	func launch_mission(objective: String) -> String:
@@ -290,7 +290,7 @@ class MetierAgentWorker2:
 	func stop_mission() -> void:
 		var names: Array = _workers.keys()
 		for n in names:
-			var w: AgentWorker = _workers.get(String(n))
+			var w: AgentWorker = _workers.get(str(n))
 			if w != null:
 				w.stop()
 		_workers = {}
@@ -309,7 +309,7 @@ class MetierAgentWorker2:
 		w.setup(wname, wrole, _mission_id, box, obj)
 		var oc: Node = get_node_or_null("/root/OllamaClient")
 		if oc != null:
-			w.model = String(oc.get("default_model"))
+			w.model = str(oc.get("default_model"))
 		add_child(w)
 		w.progress.connect(_on_worker_progress)
 		w.finished.connect(_on_worker_finished)
@@ -343,7 +343,7 @@ class MetierAgentWorker2:
 				_subtasks = [_objective]
 			_phase = "codeurs"
 			for st in _subtasks:
-				_pending.append(String(st))
+				_pending.append(str(st))
 			_lock.unlock()
 			_spawn_pending()
 			return
@@ -368,7 +368,7 @@ class MetierAgentWorker2:
 		var free_slots: int = MAX_PARALLEL - _workers.size()
 		_lock.unlock()
 		while free_slots > 0 and not _pending.is_empty():
-			var obj: String = String(_pending.pop_front())
+			var obj: String = str(_pending.pop_front())
 			var idx: int = _subtasks.find(obj)
 			var wname: String = "codeur_" + str(idx + 1)
 			_spawn(wname, "codeur", obj)
@@ -388,9 +388,9 @@ class MetierAgentWorker2:
 		_phase = ""
 		var report: String = "=== bilan de mission " + _mission_id + " ===\nobjectif : " + _objective + "\n"
 		for t in _subtasks:
-			report += "sous-tache : " + String(t) + "\n"
+			report += "sous-tache : " + str(t) + "\n"
 		for k in _results.keys():
-			report += "\nresultat de " + String(k) + " :\n" + String(_results[k]).substr(0, 700) + "\n"
+			report += "\nresultat de " + str(k) + " :\n" + str(_results[k]).substr(0, 700) + "\n"
 		report += "\nfichiers produits dans : res://workspace/subproject_lab/" + _mission_id + "\n"
 		var mem: Node = get_node_or_null("/root/AIMemoryStore")
 		if mem != null:
@@ -409,7 +409,7 @@ class MetierAgentWorker2:
 		for line in lines:
 			var m: RegExMatch = re.search(line)
 			if m != null:
-				var t: String = String(m.get_string(1)).strip_edges()
+				var t: String = str(m.get_string(1)).strip_edges()
 				if t != "" and not out.has(t):
 					out.append(t)
 			if out.size() >= MAX_SUBTASKS:
@@ -597,7 +597,7 @@ class MetierAgentWorker4:
 		var out: Array = []
 		for a in _props.keys():
 			var p: Dictionary = _props[a]
-			out.append({"agent": String(a), "contenu": String(p.get("contenu", "")), "score": int(p.get("score", 0)), "ordre": int(p.get("ordre", 0))})
+			out.append({"agent": str(a), "contenu": str(p.get("contenu", "")), "score": int(p.get("score", 0)), "ordre": int(p.get("ordre", 0))})
 		out.sort_custom(Callable(self, "_par_ordre"))
 		return out
 
@@ -629,12 +629,12 @@ class MetierAgentWorker4:
 		var consensus: bool = ecart >= SEUIL_CONSENSUS
 		if not consensus and not force:
 			out["error"] = "pas de consensus (ecart " + str(ecart) + " < " + str(SEUIL_CONSENSUS) + ") : un nouveau tour de debat est possible, ou force=1 pour trancher"
-			out["agent"] = String(meilleur.get("agent", ""))
+			out["agent"] = str(meilleur.get("agent", ""))
 			out["score"] = int(meilleur.get("score", 0))
 			return out
 		out["ok"] = true
-		out["agent"] = String(meilleur.get("agent", ""))
-		out["contenu"] = String(meilleur.get("contenu", ""))
+		out["agent"] = str(meilleur.get("agent", ""))
+		out["contenu"] = str(meilleur.get("contenu", ""))
 		out["score"] = int(meilleur.get("score", 0))
 		out["consensus"] = consensus
 		out["forcee"] = not consensus
@@ -698,13 +698,13 @@ class MetierAgentWorker5:
 	func unsubscribe(id: int) -> void:
 		## retire l abonnement correspondant a l identifiant (sans erreur si absent).
 		for channel in _subscribers.keys():
-			var listeners: Array = _listeners_for(String(channel))
+			var listeners: Array = _listeners_for(str(channel))
 			var kept: Array = []
 			for e in listeners:
 				var entry: Dictionary = e
 				if int(entry["id"]) != id:
 					kept.append(entry)
-			_subscribers[String(channel)] = kept
+			_subscribers[str(channel)] = kept
 
 	func publish(channel: String, payload: Dictionary) -> void:
 		## publie un evenement ; appelable depuis n importe quel thread. sur le
@@ -729,7 +729,7 @@ class MetierAgentWorker5:
 		_mutex.unlock()
 		for e in pending:
 			var entry: Dictionary = e
-			_dispatch(String(entry["channel"]), entry["payload"])
+			_dispatch(str(entry["channel"]), entry["payload"])
 			count += 1
 		return count
 
@@ -803,7 +803,7 @@ class MetierAgentWorker6:
 				still_active.append(j)
 			else:
 				var result: Variant = th.wait_to_finish()
-				var entry: Dictionary = {"id": int(j["id"]), "tag": String(j["tag"]), "result": result}
+				var entry: Dictionary = {"id": int(j["id"]), "tag": str(j["tag"]), "result": result}
 				completed.append(entry)
 				_publish(entry)
 				finished_now += 1
@@ -832,7 +832,7 @@ class MetierAgentWorker6:
 			var th: Thread = Thread.new()
 			var err: int = th.start(cb)
 			if err != OK:
-				completed.append({"id": int(job["id"]), "tag": String(job["tag"]), "result": "ERROR: thread refuse (" + str(err) + ")"})
+				completed.append({"id": int(job["id"]), "tag": str(job["tag"]), "result": "ERROR: thread refuse (" + str(err) + ")"})
 				continue
 			_active.append({"id": job["id"], "tag": job["tag"], "thread": th})
 
@@ -927,9 +927,9 @@ class MetierAgentWorker7:
 		var out: Dictionary = {"ok": false, "error": "", "chemin": ""}
 		var sp: Dictionary = sandbox_path(mission, chemin)
 		if not bool(sp.get("ok", false)):
-			out["error"] = String(sp.get("error", "sandbox refuse"))
+			out["error"] = str(sp.get("error", "sandbox refuse"))
 			return out
-		var final: String = String(sp.get("chemin", ""))
+		var final: String = str(sp.get("chemin", ""))
 		if not is_confined(mission, final):
 			out["error"] = "chemin non confine apres reecriture : " + final
 			return out
@@ -979,11 +979,11 @@ class MetierAgentWorker8:
 		if reglages.has("tours"):
 			clean["tours"] = clampi(int(reglages.get("tours", 60)), 1, 15250)
 		if reglages.has("mode"):
-			var m: String = String(reglages.get("mode", ""))
+			var m: String = str(reglages.get("mode", ""))
 			if MODES.has(m):
 				clean["mode"] = m
 		if reglages.has("modele"):
-			clean["modele"] = String(reglages.get("modele", "")).strip_edges().substr(0, 40)
+			clean["modele"] = str(reglages.get("modele", "")).strip_edges().substr(0, 40)
 		profils[nom_propre] = {"objectif": obj.substr(0, MAX_OBJECTIVE), "reglages": clean, "date": Time.get_datetime_string_from_system(false, true)}
 		while profils.size() > MAX_PROFILES:
 			var plus_ancien: String = _oldest(profils)
@@ -1003,7 +1003,7 @@ class MetierAgentWorker8:
 		if not profils.has(nom_propre):
 			return {"ok": false, "error": "profil inconnu : " + nom_propre}
 		var p: Dictionary = profils[nom_propre] as Dictionary
-		return {"ok": true, "nom": nom_propre, "objectif": String(p.get("objectif", "")), "reglages": p.get("reglages", {}) as Dictionary, "date": String(p.get("date", ""))}
+		return {"ok": true, "nom": nom_propre, "objectif": str(p.get("objectif", "")), "reglages": p.get("reglages", {}) as Dictionary, "date": str(p.get("date", ""))}
 
 	func list_profiles() -> PackedStringArray:
 		## noms des profils enregistres (ordre du fichier).
@@ -1036,7 +1036,7 @@ class MetierAgentWorker8:
 		var plus_ancien: String = ""
 		var date_min: String = "9999"
 		for pn: String in profils:
-			var d: String = String((profils[pn] as Dictionary).get("date", ""))
+			var d: String = str((profils[pn] as Dictionary).get("date", ""))
 			if d < date_min:
 				date_min = d
 				plus_ancien = pn
@@ -1086,46 +1086,46 @@ func _t_agentworker_run(args: Dictionary) -> Dictionary:
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("agentworker_run : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "agentworker_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "agentworker_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_agentworker_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierAgentWorker2 = MetierAgentWorker2.new()
 	var a: Dictionary = {}
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("agentworker_bilan : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "agentworker_bilan : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "agentworker_bilan : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -1153,8 +1153,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : agentworker_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : agentworker_bilan refuse"}
-	var va: String = String(ra.get("resultat", ""))
-	var vb: String = String(rb.get("resultat", ""))
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -1163,7 +1163,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("probe", PROBE)).strip_edges()
+	var brut: String = str(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -1172,11 +1172,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = String(morceaux[cg])
+		var tok: String = str(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if String(ws[wi]) != "":
+			if str(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -1191,11 +1191,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["agentworker_run", "agentworker_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"agentworker_run": "_t_agentworker_run", "agentworker_bilan": "_t_agentworker_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = String(args.get("valeur", ""))
+	var valeur: String = str(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -1211,14 +1211,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + String(journal[i]))
+		lignes.append(str(i + 1) + " : " + str(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges()
+	var motif: String = str(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -1262,11 +1262,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -1292,7 +1292,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -1304,15 +1304,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "agentworker_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

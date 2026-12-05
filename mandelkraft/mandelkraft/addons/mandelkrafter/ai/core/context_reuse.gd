@@ -25,12 +25,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_contextreuse_save(args: Dictionary) -> Dictionary:
 	## declare un gabarit de contexte pour un type de tache : sections ordonnees + plafond.
-	var type: String = String(args.get("type", "")).strip_edges()
+	var type: String = str(args.get("type", "")).strip_edges()
 	var sections: Array = args.get("sections", []) as Array
 	var plafond: int = int(args.get("plafond", PLAFOND_DEFAUT))
 	if type == "":
@@ -57,7 +57,7 @@ func _t_contextreuse_save(args: Dictionary) -> Dictionary:
 
 func _t_contextreuse_apply(args: Dictionary) -> Dictionary:
 	## applique un gabarit : renvoie les sections dans l ordre declare et compte l usage.
-	var type: String = String(args.get("type", "")).strip_edges()
+	var type: String = str(args.get("type", "")).strip_edges()
 	if type == "" or not gabarits.has(type):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "gabarit inconnu : " + type}
@@ -77,7 +77,7 @@ func _t_contextreuse_report(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var g: Dictionary = gabarits[c] as Dictionary
-		lignes.append(c + " : " + str((g.get("sections", []) as Array).size()) + " section(s), " + str(int(g.get("usages", 0))) + " usage(s), plafond " + str(int(g.get("plafond", 0))) + ", empreinte " + String(g.get("empreinte", "")))
+		lignes.append(c + " : " + str((g.get("sections", []) as Array).size()) + " section(s), " + str(int(g.get("usages", 0))) + " usage(s), plafond " + str(int(g.get("plafond", 0))) + ", empreinte " + str(g.get("empreinte", "")))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 const ACTIONS: Array = ["contextreuse_save", "contextreuse_apply", "contextreuse_report", "contextreuse_export", "contextreuse_import", "aide", "reset", "version"]
@@ -136,7 +136,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "gabarits": gabarits, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("gabarits") and typeof(d["gabarits"]) == TYPE_DICTIONARY:
 		gabarits = d["gabarits"]
@@ -150,7 +150,7 @@ func _t_contextreuse_export(args: Dictionary) -> Dictionary:
 
 func _t_contextreuse_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

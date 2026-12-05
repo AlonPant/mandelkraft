@@ -101,7 +101,7 @@ func record(chemin: String, contenu: String) -> Dictionary:
 		out["error"] = "plafond de fichiers atteint (" + str(MAX_FICHIERS) + "), purgez l historique"
 		return out
 	if versions.size() >= MAX_VERSIONS:
-		DirAccess.remove_absolute(String((versions[0] as Dictionary).get("fichier", "")))
+		DirAccess.remove_absolute(str((versions[0] as Dictionary).get("fichier", "")))
 	var dossier: String = RACINE.path_join(cle)
 	DirAccess.make_dir_recursive_absolute(dossier)
 	var stamp: String = str(_maintenant())
@@ -153,7 +153,7 @@ func restore(chemin: String, horodatage: int) -> Dictionary:
 	for v in versions:
 		var vd: Dictionary = v as Dictionary
 		if int(vd.get("horodatage", -1)) == horodatage:
-			var f: FileAccess = FileAccess.open(String(vd.get("fichier", "")), FileAccess.READ)
+			var f: FileAccess = FileAccess.open(str(vd.get("fichier", "")), FileAccess.READ)
 			if f == null:
 				out["error"] = "lecture impossible"
 				return out
@@ -178,7 +178,7 @@ func purge(age_s: int) -> Dictionary:
 			out["scans"] = int(out["scans"]) + versions.size()
 			for v in versions:
 				if int((v as Dictionary).get("horodatage", 0)) < limite:
-					DirAccess.remove_absolute(String((v as Dictionary).get("fichier", "")))
+					DirAccess.remove_absolute(str((v as Dictionary).get("fichier", "")))
 					out["purgees"] = int(out["purgees"]) + 1
 		cle = d.get_next()
 	d.list_dir_end()
@@ -209,7 +209,7 @@ func clear_all() -> Dictionary:
 		if d.current_is_dir():
 			var versions: Array = _list_versions(cle)
 			for v in versions:
-				DirAccess.remove_absolute(String((v as Dictionary).get("fichier", "")))
+				DirAccess.remove_absolute(str((v as Dictionary).get("fichier", "")))
 				out["supprimes"] = int(out["supprimes"]) + 1
 			DirAccess.remove_absolute(RACINE.path_join(cle))
 		cle = d.get_next()
@@ -284,8 +284,8 @@ func test_restore() -> String:
 	var stamp: int = int((versions[0] as Dictionary).get("horodatage", 0))
 	var r: Dictionary = h.call("restore", "res://b.gd", stamp)
 	if not bool(r.get("ok", false)):
-		return "restore devrait reussir : " + String(r.get("error", ""))
-	if String(r.get("contenu", "")) != "contenu un":
+		return "restore devrait reussir : " + str(r.get("error", ""))
+	if str(r.get("contenu", "")) != "contenu un":
 		return "le contenu restaure devrait etre celui de la version"
 	return ""
 
@@ -296,7 +296,7 @@ func test_version_introuvable() -> String:
 	var r: Dictionary = h.call("restore", "res://c.gd", 42)
 	if bool(r.get("ok", true)):
 		return "un horodatage inconnu devrait echouer"
-	if String(r.get("error", "")) == "":
+	if str(r.get("error", "")) == "":
 		return "une erreur explicite est attendue"
 	return ""
 
@@ -358,7 +358,7 @@ func test_clear_et_report() -> String:
 		return "2 snapshots devraient etre supprimes"
 	if h.call("count") != 0:
 		return "l historique devrait etre vide"
-	var texte: String = String(h.call("report"))
+	var texte: String = str(h.call("report"))
 	if texte.is_empty():
 		return "un rapport lisible est attendu"
 	_wipe()
@@ -406,7 +406,7 @@ func _load_history() -> void:
 		return
 	var raw: String = FileAccess.get_file_as_string(history_path)
 	for ln in raw.split("\n"):
-		var t: String = String(ln).strip_edges()
+		var t: String = str(ln).strip_edges()
 		if t != "":
 			entries.append(t)
 
@@ -427,7 +427,7 @@ func push(cmd: String) -> Dictionary:
 	if t == "":
 		out["error"] = "commande vide"
 		return out
-	if entries.size() > 0 and String(entries[entries.size() - 1]) == t:
+	if entries.size() > 0 and str(entries[entries.size() - 1]) == t:
 		out["ok"] = true
 		out["ignore"] = true
 		out["total"] = entries.size()
@@ -438,7 +438,7 @@ func push(cmd: String) -> Dictionary:
 		entries.remove_at(0)
 	var res: Dictionary = _save_history()
 	if not bool(res.get("ok", false)):
-		out["error"] = String(res.get("error", ""))
+		out["error"] = str(res.get("error", ""))
 		return out
 	out["ok"] = true
 	out["total"] = entries.size()
@@ -456,7 +456,7 @@ func prev() -> String:
 	if entries.is_empty():
 		return ""
 	nav_pos = clampi(nav_pos - 1, 0, entries.size() - 1)
-	return String(entries[nav_pos])
+	return str(entries[nav_pos])
 
 func next() -> String:
 	if nav_pos == -1:
@@ -465,7 +465,7 @@ func next() -> String:
 	if nav_pos >= entries.size():
 		nav_pos = -1
 		return draft
-	return String(entries[nav_pos])
+	return str(entries[nav_pos])
 
 func complete(prefixe: String) -> Array:
 	var q: String = prefixe.strip_edges().to_lower()
@@ -473,11 +473,11 @@ func complete(prefixe: String) -> Array:
 	if q == "":
 		return out
 	for c in COMMANDS:
-		var cs: String = String(c)
+		var cs: String = str(c)
 		if cs.begins_with(q) and not out.has(cs):
 			out.append(cs)
 	for e in entries:
-		var es: String = String(e)
+		var es: String = str(e)
 		if es.to_lower().begins_with(q) and not out.has(es):
 			out.append(es)
 	return out
@@ -492,7 +492,7 @@ func clear() -> Dictionary:
 	nav_pos = -1
 	var res: Dictionary = _save_history()
 	if not bool(res.get("ok", false)):
-		out["error"] = String(res.get("error", ""))
+		out["error"] = str(res.get("error", ""))
 		return out
 	out["ok"] = true
 	return out
@@ -529,7 +529,7 @@ func test_push_et_persistance() -> String:
 	var r: Dictionary = ch.call("push", "/tests")
 	if not bool(r.get("ok", false)):
 		_clean()
-		return "push attendu ok : " + String(r.get("error", ""))
+		return "push attendu ok : " + str(r.get("error", ""))
 	var dbl: Dictionary = ch.call("push", "/tests")
 	if not bool(dbl.get("ignore", false)):
 		_clean()
@@ -537,7 +537,7 @@ func test_push_et_persistance() -> String:
 	var ch2: RefCounted = _fresh()
 	var l: Array = ch2.call("list_entries")
 	_clean()
-	if l.size() != 1 or String(l[0]) != "/tests":
+	if l.size() != 1 or str(l[0]) != "/tests":
 		return "l historique relu devrait contenir /tests seule"
 	return ""
 
@@ -578,7 +578,7 @@ func test_completion() -> String:
 	_clean()
 	if not cmds.has("/tests"):
 		return "la completion devrait proposer /tests"
-	if mix.size() < 2 or String(mix[mix.size() - 1]) != "/tests suite":
+	if mix.size() < 2 or str(mix[mix.size() - 1]) != "/tests suite":
 		return "la completion devrait inclure l historique apres les commandes"
 	return ""
 
@@ -593,7 +593,7 @@ func test_cap_et_effacement() -> String:
 	if l.size() != 200:
 		_clean()
 		return "l historique devrait etre plafonne a 200, obtenu : " + str(l.size())
-	if String(l[0]) != "cmd_5":
+	if str(l[0]) != "cmd_5":
 		_clean()
 		return "les plus anciennes devraient etre retirees (cmd_5 en tete)"
 	var r: Dictionary = ch.call("clear")

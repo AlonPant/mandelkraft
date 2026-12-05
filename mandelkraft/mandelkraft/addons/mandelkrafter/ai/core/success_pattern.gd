@@ -26,7 +26,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_successpattern_record(args: Dictionary) -> Dictionary:
@@ -82,7 +82,7 @@ func _t_successpattern_list(args: Dictionary) -> Dictionary:
 	liste.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["occurrences"]) > int(b["occurrences"]))
 	var lignes: Array = []
 	for e: Dictionary in liste:
-		lignes.append(String(e["cle"]) + " : " + str(int(e["occurrences"])) + " succes")
+		lignes.append(str(e["cle"]) + " : " + str(int(e["occurrences"])) + " succes")
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 const ACTIONS: Array = ["successpattern_record", "successpattern_scan", "successpattern_list", "successpattern_export", "successpattern_import", "aide", "reset", "version"]
@@ -143,7 +143,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "sequences": sequences, "patterns": patterns, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("sequences") and typeof(d["sequences"]) == TYPE_ARRAY:
 		sequences = d["sequences"]
@@ -159,7 +159,7 @@ func _t_successpattern_export(args: Dictionary) -> Dictionary:
 
 func _t_successpattern_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

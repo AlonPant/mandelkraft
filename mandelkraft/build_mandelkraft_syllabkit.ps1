@@ -81,7 +81,7 @@ func _digramme_en(mot: String, i: int) -> bool:
 		return false
 	var duo: String = mot.substr(i, 2)
 	for d in DIGRAMMES:
-		if duo == String(d):
+		if duo == str(d):
 			return true
 	return false
 
@@ -101,14 +101,14 @@ func _coupures(mot: String) -> PackedInt32Array:
 	return coupes
 
 func run(args: Dictionary) -> Dictionary:
-	var mot: String = String(args.get("mot", "")).to_lower()
+	var mot: String = str(args.get("mot", "")).to_lower()
 	if mot == "":
 		return {"ok": false, "error": "argument mot requis"}
 	if mot.length() > PLAFOND_MOT:
 		return {"ok": false, "error": "plafond de " + str(PLAFOND_MOT) + " caracteres depasse"}
 	for c in mot:
 		if not ((c >= "a" and c <= "z") or c == "-" or c == "'"):
-			return {"ok": false, "error": "lettres a-z uniquement (ascii), caractere refuse : " + String(c)}
+			return {"ok": false, "error": "lettres a-z uniquement (ascii), caractere refuse : " + str(c)}
 	var coupes: PackedInt32Array = _coupures(mot)
 	if coupes.is_empty():
 		return {"ok": true, "syllabes": [mot], "nb": 1, "resultat": mot + " : 1 syllabe"}
@@ -124,17 +124,17 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"mot": "bonjour"})
-	if String(r.get("resultat", "")) != "bon-jour":
+	if str(r.get("resultat", "")) != "bon-jour":
 		echecs += 1
-		notes.append("bonjour : attendu bon-jour, obtenu " + String(r.get("resultat", "")))
+		notes.append("bonjour : attendu bon-jour, obtenu " + str(r.get("resultat", "")))
 	var r2: Dictionary = run({"mot": "chat"})
 	if int(r2.get("nb", 2)) != 1:
 		echecs += 1
 		notes.append("chat : digramme ch inseparable, 1 syllabe attendue")
 	var r3: Dictionary = run({"mot": "ligne"})
-	if String(r3.get("resultat", "")) != "li-gne":
+	if str(r3.get("resultat", "")) != "li-gne":
 		echecs += 1
-		notes.append("ligne : attendu li-gne (gn inseparable), obtenu " + String(r3.get("resultat", "")))
+		notes.append("ligne : attendu li-gne (gn inseparable), obtenu " + str(r3.get("resultat", "")))
 	var e1: Dictionary = run({"mot": "chateau"})
 	if bool(e1.get("ok", true)):
 		echecs += 1
@@ -157,7 +157,7 @@ const PLAFOND_MOT: int = 64
 const VOYELLES: String = "aeiouy"
 
 func run(args: Dictionary) -> Dictionary:
-	var mot: String = String(args.get("mot", "")).to_lower()
+	var mot: String = str(args.get("mot", "")).to_lower()
 	if mot == "":
 		return {"ok": false, "error": "argument mot requis"}
 	if mot.length() > PLAFOND_MOT:

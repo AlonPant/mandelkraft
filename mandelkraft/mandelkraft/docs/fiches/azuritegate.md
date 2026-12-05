@@ -1,0 +1,10 @@
+kit=13157
+ver=14156
+den=14000
+lot=1316.6
+volet=132
+nomkit=azuritegatekit
+gdb=azuritegate
+cls=AZURITEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/azurite/azuritegate.gd
+resume=metier azuritegate : Azurites de boisseau : porte d acces avec erreurs explicites et reprise a la barre pour la famille azurite, acteur direct du volet 132.

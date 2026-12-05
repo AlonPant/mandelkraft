@@ -1,0 +1,1 @@
+kit: 25759\nvolet: 258\nlot: 2576\nnomkit: pouponpickkit\ngdb: pouponpick\nchemin: ia/poupon/pouponpick.gd\nversion: 26758\nden: 26000\nresume: Poupons de figurine : echantillonneur selectif pondere pour la famille poupon, acteur direct du volet 258.\noutils: pouponpick_run, pouponpick_report\n

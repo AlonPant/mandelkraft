@@ -1,0 +1,10 @@
+kit=13968
+ver=14967
+den=14000
+lot=1397.7
+volet=140
+nomkit=pomadepickkit
+gdb=pomadepick
+cls=POMADEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/pomade/pomadepick.gd
+resume=metier pomadepick : Pomades de tamis : echantillonneur selectif pondere pour la famille pomade, acteur direct du volet 140.

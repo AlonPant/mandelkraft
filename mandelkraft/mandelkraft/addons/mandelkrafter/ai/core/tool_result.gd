@@ -25,12 +25,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolresult_check(args: Dictionary) -> Dictionary:
 	## verifie un resultat contre la norme du domaine (champs universels + champs requis du domaine).
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	var resultat: Dictionary = args.get("resultat", {})
 	if domaine == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -109,7 +109,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "normes": normes, "non_conformites": non_conformites, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("normes") and typeof(d["normes"]) == TYPE_DICTIONARY:
 		normes = d["normes"]
@@ -125,7 +125,7 @@ func _t_toolresult_export(args: Dictionary) -> Dictionary:
 
 func _t_toolresult_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

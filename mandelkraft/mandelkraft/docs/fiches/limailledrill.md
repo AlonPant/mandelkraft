@@ -1,0 +1,10 @@
+kit=13654
+ver=14653
+den=14000
+lot=1366.3
+volet=137
+nomkit=limailledrillkit
+gdb=limailledrill
+cls=LIMAILLEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/limaille/limailledrill.gd
+resume=metier limailledrill : Limailles de niche : exercice complet de bout en bout avec rapport pour la famille limaille, acteur direct du volet 137.

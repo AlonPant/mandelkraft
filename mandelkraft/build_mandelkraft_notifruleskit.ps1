@@ -74,7 +74,7 @@ var _historique: Array = []
 var _nb_ecrits: int = 0
 var _nb_expires: int = 0
 func _note(action: String, cle: String) -> void:
-	if not _historique.is_empty() and String(_historique[_historique.size() - 1]["a"]) == action and String(_historique[_historique.size() - 1]["c"]) == cle: return
+	if not _historique.is_empty() and str(_historique[_historique.size() - 1]["a"]) == action and str(_historique[_historique.size() - 1]["c"]) == cle: return
 	_historique.append({"a": action, "c": cle, "t": Time.get_ticks_msec()})
 	if _historique.size() > HISTORIQUE_MAX: _historique.pop_front()
 func historique() -> Array: return _historique.duplicate(true)
@@ -93,7 +93,7 @@ func _evince() -> void:
 	var meilleur: int = -1
 	for cle in _entrees.keys():
 		var score: int = int(_entrees[cle]["hits"]) * 1000000000 + int(_entrees[cle]["ms"])
-		if meilleur < 0 or score < meilleur: meilleur = score; cible = String(cle)
+		if meilleur < 0 or score < meilleur: meilleur = score; cible = str(cle)
 	if cible != "":
 		_entrees.erase(cible)
 		_note("evince", cible)
@@ -123,7 +123,7 @@ func cherche(motif: String) -> Array:
 	if motif.is_empty(): return resultats
 	for cle in _entrees.keys():
 		if resultats.size() >= CHERCHE_MAX: break
-		if String(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
+		if str(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
 	return resultats
 func stats() -> Dictionary:
 	var lectures: int = 0
@@ -140,7 +140,7 @@ func stats() -> Dictionary:
 		age = age + (Time.get_ticks_msec() - ms)
 		if plus_ancien < 0 or ms < plus_ancien: plus_ancien = ms
 		if plus_recent < 0 or ms > plus_recent: plus_recent = ms
-		if hits > top_lectures: top_lectures = hits; top_cle = String(cle)
+		if hits > top_lectures: top_lectures = hits; top_cle = str(cle)
 	return {"total": _entrees.size(), "plafond": PLAFOND_ENTREES_MAX, "lectures": lectures, "ecrits": _nb_ecrits, "expires": _nb_expires, "historique": _historique.size(), "plus_ancien_ms": plus_ancien, "plus_recent_ms": plus_recent, "age_moyen_ms": (age / _entrees.size()) if _entrees.size() > 0 else 0, "top_cle": top_cle, "top_lectures": top_lectures}
 func supprime(cle: String) -> bool:
 	if not _entrees.has(cle): return false
@@ -163,8 +163,8 @@ func batch(operations: Array) -> Array:
 	_batch_en_cours = true
 	var resultats: Array = []
 	for operation in operations:
-		var action: String = String(operation.get("action", ""))
-		var cle: String = String(operation.get("cle", ""))
+		var action: String = str(operation.get("action", ""))
+		var cle: String = str(operation.get("cle", ""))
 		if action == "ecrit": resultats.append(ecrit(cle, operation.get("valeur", null)))
 		elif action == "lit": resultats.append(lit(cle))
 		elif action == "supprime": resultats.append(supprime(cle))
@@ -191,7 +191,7 @@ func restore(etat: Dictionary) -> bool:
 		else:
 			entree = {"valeur": brut, "ms": 0, "hits": 0, "exp": 0}
 		_entrees[cle] = entree
-		emit_signal("change", "restore", String(cle))
+		emit_signal("change", "restore", str(cle))
 	return true
 func _somme_de(etat: Dictionary) -> int:
 	if etat.is_empty(): return 0
@@ -200,7 +200,7 @@ func _somme_de(etat: Dictionary) -> int:
 		var brut = etat[cle]
 		var hits: int = 0
 		if brut is Dictionary: hits = int(brut.get("hits", 0))
-		h = ((h ^ (String(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
+		h = ((h ^ (str(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
 	return h
 func sauve_etat() -> bool:
 	DirAccess.make_dir_recursive_absolute("user://mandelkraft")
@@ -236,18 +236,18 @@ func notifrules_report(): return lit("notifrules_report")
 func actions_disponibles() -> Array:
 	var noms: Array = ["ecrit", "lit", "cherche", "stats", "supprime", "batch", "compte", "dump", "restore", "sauve_etat", "charge_etat", "purge_expirees", "export_etat", "import_etat", "historique", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"compte": compte, "dump": dump, "stats": stats, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "purge_expirees": purge_expirees, "export_etat": export_etat, "historique": historique, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "ecrit": return ecrit(String(args.get("cle", "")), args.get("valeur", null))
-	if action == "lit": return lit(String(args.get("cle", "")))
-	if action == "cherche": return cherche(String(args.get("motif", "")))
-	if action == "supprime": return supprime(String(args.get("cle", "")))
+	if action == "ecrit": return ecrit(str(args.get("cle", "")), args.get("valeur", null))
+	if action == "lit": return lit(str(args.get("cle", "")))
+	if action == "cherche": return cherche(str(args.get("motif", "")))
+	if action == "supprime": return supprime(str(args.get("cle", "")))
 	if action == "batch": return batch(args.get("operations", []))
 	if action == "restore": return restore(args.get("etat", {}))
-	if action == "import_etat": return import_etat(String(args.get("texte", "")))
+	if action == "import_etat": return import_etat(str(args.get("texte", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -273,23 +273,23 @@ func test_cycle() -> bool:
 	var recus: Array = []
 	frache.change.connect(func(kind, cle): recus.append(kind + ":" + cle))
 	frache.ecrit("e", 1)
-	ok = ok and frache.supprime("e") and recus.size() == 2 and String(recus[0]) == "ecrit:e" and String(recus[1]) == "supprime:e"
+	ok = ok and frache.supprime("e") and recus.size() == 2 and str(recus[0]) == "ecrit:e" and str(recus[1]) == "supprime:e"
 	var hist: Array = frache.historique()
 	var petit = get_script().new()
 	petit.ecrit("d", 1)
 	petit.ecrit("d", 2)
-	return ok and hist.size() == HISTORIQUE_MAX and String(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
+	return ok and hist.size() == HISTORIQUE_MAX and str(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
 func test_plafonds() -> bool:
 	var frache = get_script().new()
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty()
 func test_stats() -> bool:
@@ -301,7 +301,7 @@ func test_stats() -> bool:
 	frache.ecrit("a", 1)
 	var copie: Dictionary = frache.dump()
 	copie["b"] = 2
-	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and String(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
+	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and str(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
 func test_persistence() -> bool:
 	var frache = get_script().new()
 	frache.restore({"b": 2, "c": {"valeur": 3, "ms": 5, "hits": 1}})
@@ -329,8 +329,8 @@ func test_run() -> bool:
 	var frache = get_script().new()
 	var ok: bool = true
 	for outil in OUTILS:
-		var nom: String = String(outil["nom"])
-		var genre: String = String(outil["genre"])
+		var nom: String = str(outil["nom"])
+		var genre: String = str(outil["genre"])
 		if genre == "ecrit":
 			ok = ok and frache.run(nom, {"valeur": 1})
 		else:
@@ -339,7 +339,7 @@ func test_run() -> bool:
 			ok = ok and (genre != "supprime" or resultat == true) and (genre != "lit" or resultat != null) and (genre != "process" or (resultat is Dictionary and resultat.has("ok")))
 	var liste: Array = frache.aide()
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("purge_expirees") and noms.has(String(OUTILS[0]["nom"]))
+	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("purge_expirees") and noms.has(str(OUTILS[0]["nom"]))
 	frache.run("ecrit", {"cle": "disque", "valeur": 9})
 	if not frache.run("sauve_etat", {}):
 		return false

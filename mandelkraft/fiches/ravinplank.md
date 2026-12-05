@@ -1,0 +1,1 @@
+kit: 25973\nvolet: 260\nlot: 2598\nnomkit: ravinplankkit\ngdb: ravinplank\nchemin: ia/ravin/ravinplank.gd\nversion: 26972\nden: 26000\nresume: Ravins de causse : cadre de resultats planifies et revus pour la famille ravin, acteur direct du volet 260.\noutils: ravinplank_run, ravinplank_report\n

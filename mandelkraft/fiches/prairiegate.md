@@ -1,0 +1,1 @@
+kit: 25775\nvolet: 258\nlot: 2578\nnomkit: prairiegatekit\ngdb: prairiegate\nchemin: ia/prairie/prairiegate.gd\nversion: 26774\nden: 26000\nresume: Prairies de fauche : porte d acces avec erreurs explicites et reprise a la barre pour la famille prairie, acteur direct du volet 258.\noutils: prairiegate_run, prairiegate_report\n

@@ -25,12 +25,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_protocolsim_run(args: Dictionary) -> Dictionary:
 	## joue un scenario declare : liste d etapes (type + nom), verifie la conformite du protocole.
-	var nom: String = String(args.get("scenario", "")).strip_edges()
+	var nom: String = str(args.get("scenario", "")).strip_edges()
 	if nom == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "scenario manquant"}
@@ -51,11 +51,11 @@ func _t_protocolsim_run(args: Dictionary) -> Dictionary:
 	var conforme: bool = true
 	for i: int in range(etapes.size()):
 		var etape: Dictionary = etapes[i]
-		var type: String = String(etape.get("type", ""))
+		var type: String = str(etape.get("type", ""))
 		var valide: bool = ETAPES_VALIDES.has(type)
 		if not valide:
 			conforme = false
-		lignes.append(str(i + 1) + ". " + type + " " + String(etape.get("nom", "")) + " : " + ("ok" if valide else "type inconnu"))
+		lignes.append(str(i + 1) + ". " + type + " " + str(etape.get("nom", "")) + " : " + ("ok" if valide else "type inconnu"))
 	var verdict: String = "conforme" if conforme else "non conforme"
 	dernier_rapport = "session " + nom + " : " + verdict + " (" + str(etapes.size()) + " etapes)"
 	lignes.append(verdict)
@@ -64,12 +64,12 @@ func _t_protocolsim_run(args: Dictionary) -> Dictionary:
 func _connexion_premiere(etapes: Array) -> bool:
 	if etapes.is_empty():
 		return false
-	return String(etapes[0].get("type", "")) == "connexion"
+	return str(etapes[0].get("type", "")) == "connexion"
 
 func _arret_dernier(etapes: Array) -> bool:
 	if etapes.is_empty():
 		return false
-	return String(etapes[etapes.size() - 1].get("type", "")) == "arret"
+	return str(etapes[etapes.size() - 1].get("type", "")) == "arret"
 
 const ACTIONS: Array = ["protocolsim_run", "protocolsim_export", "protocolsim_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"protocolsim_run": "_t_protocolsim_run", "protocolsim_export": "_t_protocolsim_export", "protocolsim_import": "_t_protocolsim_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
@@ -129,7 +129,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "scenarios": scenarios, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("scenarios") and typeof(d["scenarios"]) == TYPE_DICTIONARY:
 		scenarios = d["scenarios"]
@@ -143,7 +143,7 @@ func _t_protocolsim_export(args: Dictionary) -> Dictionary:
 
 func _t_protocolsim_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

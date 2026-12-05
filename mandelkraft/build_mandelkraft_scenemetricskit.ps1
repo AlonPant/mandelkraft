@@ -53,7 +53,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_scenemetrics_report(args: Dictionary) -> Dictionary:
@@ -145,7 +145,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -157,7 +157,7 @@ func _t_scenemetrics_export(args: Dictionary) -> Dictionary:
 
 func _t_scenemetrics_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -263,7 +263,7 @@ func test_taille_seuil() -> bool:
 func test_rapport_par_scene() -> bool:
 	var k: SceneMetrics = _k()
 	var r: Dictionary = k.run({"action": "scenemetrics_report", "scenes": {"a": {"noeuds": 1, "ressources": 0, "taille": 10, "profondeur": 1}, "b": {"noeuds": 2, "ressources": 0, "taille": 20, "profondeur": 1}}})
-	if not String(r.get("resultat", "")).contains("scenes : 2/"):
+	if not str(r.get("resultat", "")).contains("scenes : 2/"):
 		return false
 	return true
 
@@ -280,7 +280,7 @@ func test_plafond() -> bool:
 	for i: int in range(100):
 		scenes["s" + str(i)] = {"noeuds": 1, "ressources": 0, "taille": 1, "profondeur": 1}
 	var r: Dictionary = k.run({"action": "scenemetrics_report", "scenes": scenes})
-	if not String(r.get("resultat", "")).contains("scenes : " + str(PLAFOND_SCENES) + "/"):
+	if not str(r.get("resultat", "")).contains("scenes : " + str(PLAFOND_SCENES) + "/"):
 		return false
 	return true
 
@@ -305,12 +305,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "scenemetrics_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: SceneMetrics = SceneMetrics.new("user://t_scenemetricskit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "scenemetrics_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "scenemetrics_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

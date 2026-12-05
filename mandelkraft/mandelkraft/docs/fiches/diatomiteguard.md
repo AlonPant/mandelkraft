@@ -1,0 +1,10 @@
+kit=13343
+ver=14342
+den=14000
+lot=1335.2
+volet=134
+nomkit=diatomiteguardkit
+gdb=diatomiteguard
+cls=DIATOMITEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/diatomite/diatomiteguard.gd
+resume=metier diatomiteguard : Diatomites de cuve : sentinelle a seuils avec reprise mesuree pour la famille diatomite, acteur direct du volet 134.

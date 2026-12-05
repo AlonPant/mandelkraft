@@ -54,12 +54,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolversion_show(args: Dictionary) -> Dictionary:
 	## affiche version, signature et changelog d un TOOL.
-	var tool: String = String(args.get("tool", "")).strip_edges()
+	var tool: String = str(args.get("tool", "")).strip_edges()
 	if tool == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tool manquant"}
@@ -67,7 +67,7 @@ func _t_toolversion_show(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "tool inconnu : " + tool}
 	var lignes: Array = []
 	lignes.append(tool + " v" + str(versions[tool]))
-	lignes.append("signature : " + String(signatures.get(tool, "non declaree")))
+	lignes.append("signature : " + str(signatures.get(tool, "non declaree")))
 	var log: Array = changelogs.get(tool, [])
 	for e: String in log:
 		lignes.append("  - " + e)
@@ -75,9 +75,9 @@ func _t_toolversion_show(args: Dictionary) -> Dictionary:
 
 func _t_toolversion_bump(args: Dictionary) -> Dictionary:
 	## incremente la version d un TOOL, enregistre signature et note de changelog.
-	var tool: String = String(args.get("tool", "")).strip_edges()
-	var signature: String = String(args.get("signature", "")).strip_edges()
-	var note: String = String(args.get("note", "")).strip_edges()
+	var tool: String = str(args.get("tool", "")).strip_edges()
+	var signature: String = str(args.get("signature", "")).strip_edges()
+	var note: String = str(args.get("note", "")).strip_edges()
 	if tool == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tool manquant"}
@@ -93,7 +93,7 @@ func _t_toolversion_bump(args: Dictionary) -> Dictionary:
 		changelogs[tool] = log
 	_sauver()
 	var compat: String = "compatible"
-	if signature != "" and String(signatures.get(tool, "")) != signature and ancienne >= VERSION_INITIALE:
+	if signature != "" and str(signatures.get(tool, "")) != signature and ancienne >= VERSION_INITIALE:
 		compat = "signature modifiee, verifier compatibilite"
 	return {"ok": true, "resultat": tool + " v" + str(ancienne) + " -> v" + str(versions[tool]) + " (" + compat + ")", "error": ""}
 
@@ -133,7 +133,7 @@ if not bool(r1.get("ok", false)):
 	echecs += 1
 	notes.append("bump en echec")
 var r2: Dictionary = run({"action": "toolversion_show", "tool": "patch"})
-if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).contains("v2"):
+if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("v2"):
 	echecs += 1
 	notes.append("show attendu en v2")
 var r3: Dictionary = run({"action": "toolversion_show", "tool": "inconnu"})
@@ -155,7 +155,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "versions": versions, "signatures": signatures, "changelogs": changelogs, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("versions") and typeof(d["versions"]) == TYPE_DICTIONARY:
 		versions = d["versions"]
@@ -173,7 +173,7 @@ func _t_toolversion_export(args: Dictionary) -> Dictionary:
 
 func _t_toolversion_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -258,7 +258,7 @@ func _k() -> ToolVersion:
 func test_bump_premiere_version() -> bool:
 	var k: ToolVersion = _k()
 	var r: Dictionary = k.run({"action": "toolversion_bump", "tool": "a", "note": "init"})
-	if not String(r.get("resultat", "")).contains("v0 -> v1"):
+	if not str(r.get("resultat", "")).contains("v0 -> v1"):
 		return false
 	return true
 
@@ -267,7 +267,7 @@ func test_bump_successif() -> bool:
 	k.run({"action": "toolversion_bump", "tool": "a"})
 	k.run({"action": "toolversion_bump", "tool": "a"})
 	var r: Dictionary = k.run({"action": "toolversion_show", "tool": "a"})
-	if not String(r.get("resultat", "")).contains("v2"):
+	if not str(r.get("resultat", "")).contains("v2"):
 		return false
 	return true
 
@@ -275,7 +275,7 @@ func test_changelog() -> bool:
 	var k: ToolVersion = _k()
 	k.run({"action": "toolversion_bump", "tool": "a", "note": "creation"})
 	var r: Dictionary = k.run({"action": "toolversion_show", "tool": "a"})
-	if not String(r.get("resultat", "")).contains("creation"):
+	if not str(r.get("resultat", "")).contains("creation"):
 		return false
 	return true
 
@@ -283,7 +283,7 @@ func test_signature() -> bool:
 	var k: ToolVersion = _k()
 	k.run({"action": "toolversion_bump", "tool": "a", "signature": "x:int"})
 	var r: Dictionary = k.run({"action": "toolversion_show", "tool": "a"})
-	if not String(r.get("resultat", "")).contains("x:int"):
+	if not str(r.get("resultat", "")).contains("x:int"):
 		return false
 	return true
 
@@ -322,12 +322,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "toolversion_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ToolVersion = ToolVersion.new("user://t_toolversionkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "toolversion_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "toolversion_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,10 @@
+kit=13424
+ver=14423
+den=14000
+lot=1343.3
+volet=135
+nomkit=gadouemarkkit
+gdb=gadouemark
+cls=GADOUEMARKKIT
+chemin=addons/mandelkrafter/ai/kits/gadoue/gadouemark.gd
+resume=metier gadouemark : Gadoues de girouette : marqueur et recherche rapide par empreinte pour la famille gadoue, acteur direct du volet 135.

@@ -12,8 +12,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_formatlock_set(args: Dictionary) -> Dictionary:
-	var contexte: String = String(args.get("contexte", "")).strip_edges()
-	var gabarit: String = String(args.get("gabarit", "")).strip_edges()
+	var contexte: String = str(args.get("contexte", "")).strip_edges()
+	var gabarit: String = str(args.get("gabarit", "")).strip_edges()
 	if not CONTEXTES.has(contexte):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "contexte inconnu : " + contexte + " (contextes : " + ", ".join(CONTEXTES) + ")"}
@@ -27,15 +27,15 @@ func _t_formatlock_set(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "gabarit verrouille (" + contexte + ") : " + gabarit, "error": ""}
 
 func _t_formatlock_check(args: Dictionary) -> Dictionary:
-	var contexte: String = String(args.get("contexte", "")).strip_edges()
-	var texte: String = String(args.get("texte", ""))
+	var contexte: String = str(args.get("contexte", "")).strip_edges()
+	var texte: String = str(args.get("texte", ""))
 	if not CONTEXTES.has(contexte):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "contexte inconnu : " + contexte}
 	var gabarits: Dictionary = config.get("gabarits", {})
 	if not gabarits.has(contexte):
 		return {"ok": true, "resultat": "aucun gabarit verrouille pour : " + contexte, "error": ""}
-	var attendu: String = String(gabarits[contexte])
+	var attendu: String = str(gabarits[contexte])
 	if texte.strip_edges() == attendu:
 		return {"ok": true, "resultat": "conforme au gabarit verrouille", "error": ""}
 	config["ecarts"] = int(config.get("ecarts", 0)) + 1
@@ -92,7 +92,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -129,7 +129,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

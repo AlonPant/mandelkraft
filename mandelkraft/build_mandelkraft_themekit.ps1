@@ -99,16 +99,16 @@ static func shared() -> RefCounted:
 func _theme_by_name(nom: String) -> Dictionary:
 	for t in THEMES:
 		var d: Dictionary = t
-		if String(d.get("nom", "")) == nom:
+		if str(d.get("nom", "")) == nom:
 			return d
 	return {}
 
 func list_themes() -> Array:
 	var out: Array = []
 	for t in THEMES:
-		out.append(String((t as Dictionary).get("nom", "")))
+		out.append(str((t as Dictionary).get("nom", "")))
 	for k in _customs:
-		out.append(String(k))
+		out.append(str(k))
 	out.sort()
 	return out
 
@@ -142,7 +142,7 @@ func apply(control: Control, nom: String) -> Dictionary:
 	var out: Dictionary = {"ok": false, "error": ""}
 	var g: Dictionary = get_theme(nom)
 	if not bool(g.get("ok", false)):
-		out["error"] = String(g.get("error", "theme introuvable"))
+		out["error"] = str(g.get("error", "theme introuvable"))
 		return out
 	if control == null:
 		out["error"] = "control nul"
@@ -183,7 +183,7 @@ func register_custom(nom: String, fond: String, texte: String, accent: String) -
 	var save: Dictionary = _save_customs()
 	if not bool(save.get("ok", false)):
 		_customs.erase(nom)
-		out["error"] = String(save.get("error", "sauvegarde impossible"))
+		out["error"] = str(save.get("error", "sauvegarde impossible"))
 		return out
 	out["ok"] = true
 	return out
@@ -207,12 +207,12 @@ func load_customs() -> Dictionary:
 	_customs.clear()
 	for e in (data as Array):
 		var d: Dictionary = e if typeof(e) == TYPE_DICTIONARY else {}
-		var nom: String = String(d.get("nom", ""))
+		var nom: String = str(d.get("nom", ""))
 		if nom.is_empty() or _customs.size() >= MAX_CUSTOMS:
 			continue
-		var fond_s: String = String(d.get("fond", "#000000"))
-		var texte_s: String = String(d.get("texte", "#ffffff"))
-		var accent_s: String = String(d.get("accent", "#0000ff"))
+		var fond_s: String = str(d.get("fond", "#000000"))
+		var texte_s: String = str(d.get("texte", "#ffffff"))
+		var accent_s: String = str(d.get("accent", "#0000ff"))
 		if not Color.html_is_valid(fond_s) or not Color.html_is_valid(texte_s) or not Color.html_is_valid(accent_s):
 			continue
 		_customs[nom] = {"nom": nom, "fond": Color(fond_s), "texte": Color(texte_s), "accent": Color(accent_s), "erreur": Color(0.9, 0.3, 0.3), "ok": Color(0.3, 0.8, 0.4)}
@@ -265,7 +265,7 @@ func _wipe() -> void:
 		var d: DirAccess = DirAccess.open(TMP_DIR)
 		if d != null:
 			for f in d.get_files():
-				d.remove(String(f))
+				d.remove(str(f))
 		DirAccess.remove_absolute(TMP_DIR)
 
 func test_themes_integres() -> String:
@@ -273,9 +273,9 @@ func test_themes_integres() -> String:
 	var noms: Array = t.call("list_themes")
 	if (noms as Array).size() != 3:
 		return "3 themes integres attendus"
-	if String(noms[0]) != "clair" or String(noms[1]) != "contraste" or String(noms[2]) != "sombre":
+	if str(noms[0]) != "clair" or str(noms[1]) != "contraste" or str(noms[2]) != "sombre":
 		return "liste triee clair, contraste, sombre attendue"
-	if String(t.call("current_name")) != "sombre":
+	if str(t.call("current_name")) != "sombre":
 		return "theme par defaut attendu : sombre"
 	return ""
 
@@ -284,7 +284,7 @@ func test_get_theme_inconnu() -> String:
 	var g: Dictionary = t.call("get_theme", "inexistant")
 	if bool(g.get("ok", true)):
 		return "un theme inconnu devrait echouer"
-	if String(g.get("error", "")).is_empty():
+	if str(g.get("error", "")).is_empty():
 		return "un message d erreur est attendu"
 	var vide: Dictionary = t.call("get_theme", "")
 	if bool(vide.get("ok", true)):
@@ -309,13 +309,13 @@ func test_apply_construit_theme() -> String:
 	var c: Control = Control.new()
 	var r: Dictionary = t.call("apply", c, "clair")
 	if not bool(r.get("ok", false)):
-		return "application attendue ok : " + String(r.get("error", ""))
+		return "application attendue ok : " + str(r.get("error", ""))
 	if c.theme == null:
 		return "un Theme devrait etre assigne au control"
 	var coul: Color = c.theme.get_color("font_color", "Label")
 	if not coul.is_equal_approx(Color(0.10, 0.10, 0.12)):
 		return "couleur de police du theme clair inattendue"
-	if String(t.call("current_name")) != "clair":
+	if str(t.call("current_name")) != "clair":
 		return "le theme courant devrait passer a clair"
 	c.free()
 	var nul: Dictionary = t.call("apply", null, "clair")
@@ -329,7 +329,7 @@ func test_register_custom_ok() -> String:
 	t.set("custom_path", TMP_DIR + "/themes.json")
 	var r: Dictionary = t.call("register_custom", "ocean", "#0a2a43", "#e8f4ff", "#39a0ed")
 	if not bool(r.get("ok", false)):
-		return "theme personnalise attendu ok : " + String(r.get("error", ""))
+		return "theme personnalise attendu ok : " + str(r.get("error", ""))
 	var noms: Array = t.call("list_themes")
 	if (noms as Array).size() != 4:
 		return "4 themes attendus apres enregistrement"
@@ -366,7 +366,7 @@ func test_persistance_customs() -> String:
 	t2.set("custom_path", chemin)
 	var charg: Dictionary = t2.call("load_customs")
 	if not bool(charg.get("ok", false)):
-		return "rechargement attendu ok : " + String(charg.get("error", ""))
+		return "rechargement attendu ok : " + str(charg.get("error", ""))
 	if int(charg.get("themes", 0)) != 1:
 		return "1 theme personnalise recharge attendu"
 	var g: Dictionary = t2.call("get_theme", "ocean")
@@ -383,7 +383,7 @@ func test_plafond_customs_et_shared() -> String:
 	while i < 8:
 		var r: Dictionary = t.call("register_custom", "perso_" + str(i), "#101010", "#f0f0f0", "#ff8800")
 		if not bool(r.get("ok", false)):
-			return "les 8 premiers themes devraient passer : " + String(r.get("error", ""))
+			return "les 8 premiers themes devraient passer : " + str(r.get("error", ""))
 		i += 1
 	var trop: Dictionary = t.call("register_custom", "perso_en_trop", "#101010", "#f0f0f0", "#ff8800")
 	if bool(trop.get("ok", true)):
@@ -464,7 +464,7 @@ func _nom_touche(t: String) -> String:
 	if t.begins_with("f") and t.length() >= 2:
 		return "F" + t.substr(1)
 	var caps: Dictionary = {"enter": "Enter", "space": "Space", "tab": "Tab", "escape": "Escape", "delete": "Delete", "insert": "Insert", "backspace": "Backspace", "home": "Home", "end": "End", "pageup": "PageUp", "pagedown": "PageDown", "up": "Up", "down": "Down", "left": "Left", "right": "Right"}
-	return String(caps.get(t, t))
+	return str(caps.get(t, t))
 
 func normalize(raccourci: String) -> Dictionary:
 	## normalise "shift+ctrl+a" en "Ctrl+Shift+A" ; {ok, raccourci, error}.
@@ -483,8 +483,8 @@ func normalize(raccourci: String) -> Dictionary:
 	if touches.size() != 1:
 		out["error"] = "exactement une touche attendue"
 		return out
-	if not _touche_valide(String(touches[0])):
-		out["error"] = "touche inconnue : " + String(touches[0])
+	if not _touche_valide(str(touches[0])):
+		out["error"] = "touche inconnue : " + str(touches[0])
 		return out
 	var n: String = ""
 	if mods.has("ctrl"):
@@ -495,15 +495,15 @@ func normalize(raccourci: String) -> Dictionary:
 		n += "Shift+"
 	if mods.has("meta"):
 		n += "Meta+"
-	n += _nom_touche(String(touches[0]))
+	n += _nom_touche(str(touches[0]))
 	out["ok"] = true
 	out["raccourci"] = n
 	return out
 
 func _action_de(raccourci_normalise: String) -> String:
 	for k in _bindings:
-		if String(_bindings[k]) == raccourci_normalise:
-			return String(k)
+		if str(_bindings[k]) == raccourci_normalise:
+			return str(k)
 	return ""
 
 func bind(action: String, raccourci: String) -> Dictionary:
@@ -513,9 +513,9 @@ func bind(action: String, raccourci: String) -> Dictionary:
 		return out
 	var n: Dictionary = normalize(raccourci)
 	if not bool(n.get("ok", false)):
-		out["error"] = String(n.get("error", ""))
+		out["error"] = str(n.get("error", ""))
 		return out
-	var r: String = String(n.get("raccourci", ""))
+	var r: String = str(n.get("raccourci", ""))
 	var occupant: String = _action_de(r)
 	if occupant != "" and occupant != action:
 		out["error"] = "conflit : " + r + " est deja affecte a " + occupant
@@ -534,7 +534,7 @@ func unbind(action: String) -> bool:
 	return _save()
 
 func binding(action: String) -> String:
-	return String(_bindings.get(action, ""))
+	return str(_bindings.get(action, ""))
 
 func has_binding(action: String) -> bool:
 	return _bindings.has(action)
@@ -543,20 +543,20 @@ func conflit(raccourci: String) -> String:
 	var n: Dictionary = normalize(raccourci)
 	if not bool(n.get("ok", false)):
 		return ""
-	return _action_de(String(n.get("raccourci", "")))
+	return _action_de(str(n.get("raccourci", "")))
 
 func bindings() -> Dictionary:
 	var out: Dictionary = {}
 	var ks: Array = _bindings.keys()
 	ks.sort()
 	for k in ks:
-		out[String(k)] = String(_bindings[k])
+		out[str(k)] = str(_bindings[k])
 	return out
 
 func reset_defaults() -> void:
 	_bindings = {}
 	for k in DEFAULT_BINDINGS:
-		_bindings[String(k)] = String(DEFAULT_BINDINGS[k])
+		_bindings[str(k)] = str(DEFAULT_BINDINGS[k])
 
 func load_user() -> void:
 	## relit les raccourcis personnalises ; fichier absent ou corrompu =
@@ -571,12 +571,12 @@ func load_user() -> void:
 	if typeof(data) != TYPE_DICTIONARY:
 		return
 	for k in (data as Dictionary).keys():
-		var action: String = String(k)
-		var r: String = String((data as Dictionary)[k])
+		var action: String = str(k)
+		var r: String = str((data as Dictionary)[k])
 		if _nom_valide(action):
 			var n: Dictionary = normalize(r)
 			if bool(n.get("ok", false)):
-				_bindings[action] = String(n.get("raccourci", ""))
+				_bindings[action] = str(n.get("raccourci", ""))
 
 func _save() -> bool:
 	var parent: String = chemin_fichier.get_base_dir()
@@ -599,7 +599,7 @@ func report() -> String:
 	var ks: Array = _bindings.keys()
 	ks.sort()
 	for k in ks:
-		lignes.append(String(k) + " = " + String(_bindings[k]))
+		lignes.append(str(k) + " = " + str(_bindings[k]))
 	return "raccourcis (" + str(_bindings.size()) + ") : " + ", ".join(lignes)
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/shortcut_hub.gd" $ShortcutHub
@@ -644,9 +644,9 @@ func test_defauts() -> String:
 	var s: RefCounted = _sh()
 	if int(s.call("count")) != 6:
 		return "6 raccourcis par defaut attendus"
-	if String(s.call("binding", "executer")) != "Ctrl+Enter":
+	if str(s.call("binding", "executer")) != "Ctrl+Enter":
 		return "le defaut executer devrait etre Ctrl+Enter"
-	if String(s.call("binding", "sauver")) != "Ctrl+S":
+	if str(s.call("binding", "sauver")) != "Ctrl+S":
 		return "le defaut sauver devrait etre Ctrl+S"
 	return ""
 
@@ -654,14 +654,14 @@ func test_normalisation() -> String:
 	var s: RefCounted = _sh()
 	var n: Dictionary = s.call("normalize", "shift+ctrl+a")
 	if not bool(n.get("ok", false)):
-		return "normalisation refusee : " + String(n.get("error", ""))
-	if String(n.get("raccourci", "")) != "Ctrl+Shift+A":
-		return "ordre canonique attendu Ctrl+Shift+A, obtenu : " + String(n.get("raccourci", ""))
+		return "normalisation refusee : " + str(n.get("error", ""))
+	if str(n.get("raccourci", "")) != "Ctrl+Shift+A":
+		return "ordre canonique attendu Ctrl+Shift+A, obtenu : " + str(n.get("raccourci", ""))
 	var n2: Dictionary = s.call("normalize", "F5")
-	if String(n2.get("raccourci", "")) != "F5":
+	if str(n2.get("raccourci", "")) != "F5":
 		return "F5 devrait rester F5"
 	var n3: Dictionary = s.call("normalize", "ctrl+pageup")
-	if String(n3.get("raccourci", "")) != "Ctrl+PageUp":
+	if str(n3.get("raccourci", "")) != "Ctrl+PageUp":
 		return "PageUp devrait etre reconnu"
 	return ""
 
@@ -669,17 +669,17 @@ func test_bind_et_replacement() -> String:
 	var s: RefCounted = _sh()
 	var r: Dictionary = s.call("bind", "exporter", "Ctrl+E")
 	if not bool(r.get("ok", false)):
-		return "bind refuse : " + String(r.get("error", ""))
-	if String(s.call("binding", "exporter")) != "Ctrl+E":
+		return "bind refuse : " + str(r.get("error", ""))
+	if str(s.call("binding", "exporter")) != "Ctrl+E":
 		return "le binding devrait etre actif"
 	var r2: Dictionary = s.call("bind", "exporter", "F6")
 	if not bool(r2.get("ok", false)):
 		return "re-binder la meme action devrait etre un remplacement"
-	if String(s.call("binding", "exporter")) != "F6":
+	if str(s.call("binding", "exporter")) != "F6":
 		return "le remplacement devrait etre pris en compte"
 	var r3: Dictionary = s.call("bind", "autre_action", "Ctrl+E")
 	if not bool(r3.get("ok", false)):
-		return "l ancien raccourci libere par le remplacement devrait etre reprisable : " + String(r3.get("error", ""))
+		return "l ancien raccourci libere par le remplacement devrait etre reprisable : " + str(r3.get("error", ""))
 	return ""
 
 func test_conflit_refuse() -> String:
@@ -687,13 +687,13 @@ func test_conflit_refuse() -> String:
 	var r: Dictionary = s.call("bind", "nouvelle_action", "Ctrl+S")
 	if bool(r.get("ok", true)):
 		return "le conflit avec sauver (Ctrl+S) devrait etre refuse"
-	if not String(r.get("error", "")).contains("conflit"):
-		return "le message devrait signaler le conflit : " + String(r.get("error", ""))
-	if String(s.call("binding", "sauver")) != "Ctrl+S":
+	if not str(r.get("error", "")).contains("conflit"):
+		return "le message devrait signaler le conflit : " + str(r.get("error", ""))
+	if str(s.call("binding", "sauver")) != "Ctrl+S":
 		return "le binding existant ne devrait pas etre modifie"
-	if String(s.call("conflit", "Ctrl+S")) != "sauver":
+	if str(s.call("conflit", "Ctrl+S")) != "sauver":
 		return "conflit() devrait rendre l action occupante"
-	if String(s.call("conflit", "Ctrl+X")) != "":
+	if str(s.call("conflit", "Ctrl+X")) != "":
 		return "un raccourci libre ne devrait avoir aucun occupant"
 	return ""
 
@@ -712,7 +712,7 @@ func test_gardes() -> String:
 		return "unbind devrait reussir"
 	if bool(s.call("unbind", "tests")):
 		return "unbind d une action deja deliee devrait echouer"
-	if String(s.call("binding", "tests")) != "":
+	if str(s.call("binding", "tests")) != "":
 		return "l action deliee ne devrait plus avoir de raccourci"
 	return ""
 
@@ -722,9 +722,9 @@ func test_persistence() -> String:
 	s.call("bind", "exporter", "Ctrl+E")
 	var s2: RefCounted = load("res://addons/mandelkrafter/ai/ui/shortcut_hub.gd").new()
 	s2.set("chemin_fichier", TMP + "/keybinds.json")
-	if String(s2.call("binding", "exporter")) != "Ctrl+E":
+	if str(s2.call("binding", "exporter")) != "Ctrl+E":
 		return "le binding devrait survivre a un rechargement"
-	if String(s2.call("binding", "sauver")) != "Ctrl+S":
+	if str(s2.call("binding", "sauver")) != "Ctrl+S":
 		return "les defauts non personnalises devraient rester"
 	return ""
 
@@ -739,7 +739,7 @@ func test_corrompu() -> String:
 	s2.set("chemin_fichier", TMP + "/keybinds.json")
 	if int(s2.call("count")) != 6:
 		return "un fichier corrompu devrait laisser les defauts (6 raccourcis)"
-	if String(s2.call("binding", "exporter")) != "Ctrl+Enter":
+	if str(s2.call("binding", "exporter")) != "Ctrl+Enter":
 		return "un fichier corrompu devrait rendre le defaut executer"
 	return ""
 
@@ -750,13 +750,13 @@ func test_report_et_liste() -> String:
 	if not b.has("exporter") or not b.has("executer"):
 		return "bindings devrait inclure defauts et personnalisations"
 	var ks: Array = b.keys()
-	if String(ks[0]) != "annuler":
+	if str(ks[0]) != "annuler":
 		return "bindings devrait etre trie par action"
-	var rep: String = String(s.call("report"))
+	var rep: String = str(s.call("report"))
 	if not rep.contains("exporter = Ctrl+E"):
 		return "le report devrait lister les raccourcis"
 	s.call("reset_defaults")
-	if String(s.call("binding", "exporter")) != "Ctrl+Enter":
+	if str(s.call("binding", "exporter")) != "Ctrl+Enter":
 		return "reset_defaults devrait restaurer les defauts"
 	return ""
 '@
@@ -796,10 +796,10 @@ func load_prefs() -> Dictionary:
 	var cfg: ConfigFile = ConfigFile.new()
 	if cfg.load(cfg_path) != OK:
 		for k in DEFAULTS:
-			out[String(k)] = DEFAULTS[k]
+			out[str(k)] = DEFAULTS[k]
 		return out
 	for k in DEFAULTS:
-		var key: String = String(k)
+		var key: String = str(k)
 		out[key] = cfg.get_value("preferences", key, DEFAULTS[key])
 	return _validated(out)
 
@@ -808,7 +808,7 @@ func save_prefs(prefs: Dictionary) -> Dictionary:
 	var v: Dictionary = _validated(prefs)
 	var cfg: ConfigFile = ConfigFile.new()
 	for k in v:
-		cfg.set_value("preferences", String(k), v[k])
+		cfg.set_value("preferences", str(k), v[k])
 	var err: int = cfg.save(cfg_path)
 	if err != OK:
 		out["error"] = "sauvegarde des preferences impossible (" + str(err) + ")"
@@ -819,7 +819,7 @@ func save_prefs(prefs: Dictionary) -> Dictionary:
 func _validated(prefs: Dictionary) -> Dictionary:
 	var out: Dictionary = {}
 	for k in DEFAULTS:
-		var key: String = String(k)
+		var key: String = str(k)
 		var val: Variant = prefs.get(key, DEFAULTS[key])
 		if key == "taille_police":
 			out[key] = clampi(int(val), 10, 28)
@@ -828,12 +828,12 @@ func _validated(prefs: Dictionary) -> Dictionary:
 		elif key == "tts_active":
 			out[key] = bool(val)
 		elif key == "mode_perf":
-			var m: String = String(val).to_lower()
+			var m: String = str(val).to_lower()
 			if m != "eco" and m != "equilibre" and m != "performance":
 				m = "equilibre"
 			out[key] = m
 		elif key == "theme":
-			var th: String = String(val).to_lower()
+			var th: String = str(val).to_lower()
 			if th != "sombre" and th != "clair" and th != "contraste":
 				th = "sombre"
 			out[key] = th
@@ -893,11 +893,11 @@ func test_defauts_sans_fichier() -> String:
 		return "taille de police par defaut attendue : 14"
 	if int(r.get("tours_defaut", 0)) != 60:
 		return "tours par defaut attendus : 60"
-	if String(r.get("mode_perf", "")) != "equilibre":
+	if str(r.get("mode_perf", "")) != "equilibre":
 		return "mode perf par defaut attendu : equilibre"
 	if bool(r.get("tts_active", true)):
 		return "tts desactive par defaut"
-	if String(r.get("theme", "")) != "sombre":
+	if str(r.get("theme", "")) != "sombre":
 		return "theme par defaut attendu : sombre"
 	return ""
 
@@ -907,13 +907,13 @@ func test_sauvegarde_lecture() -> String:
 	var s: Dictionary = p.call("save_prefs", {"taille_police": 18, "tours_defaut": 120, "mode_perf": "eco", "tts_active": true})
 	if not bool(s.get("ok", false)):
 		_clean()
-		return "sauvegarde attendue ok : " + String(s.get("error", ""))
+		return "sauvegarde attendue ok : " + str(s.get("error", ""))
 	var p2: RefCounted = _fresh()
 	var r: Dictionary = p2.call("load_prefs")
 	_clean()
 	if int(r.get("taille_police", 0)) != 18 or int(r.get("tours_defaut", 0)) != 120:
 		return "les valeurs sauvegardees devraient etre relues"
-	if String(r.get("mode_perf", "")) != "eco" or not bool(r.get("tts_active", false)):
+	if str(r.get("mode_perf", "")) != "eco" or not bool(r.get("tts_active", false)):
 		return "mode perf et tts sauvegardes devraient etre relus"
 	return ""
 
@@ -924,9 +924,9 @@ func test_bornage_valeurs() -> String:
 		return "la taille de police devrait etre bornee a 28"
 	if int(r.get("tours_defaut", 0)) != 15250:
 		return "les tours devraient etre bornes a 15250"
-	if String(r.get("mode_perf", "")) != "equilibre":
+	if str(r.get("mode_perf", "")) != "equilibre":
 		return "un mode perf inconnu devrait retomber sur equilibre"
-	if String(r.get("theme", "")) != "sombre":
+	if str(r.get("theme", "")) != "sombre":
 		return "un theme inconnu devrait retomber sur sombre"
 	return ""
 

@@ -35,7 +35,7 @@ func test_moyenne() -> bool:
 	k.run({"action": "toolperf_record", "tool": "a", "duree": 100})
 	k.run({"action": "toolperf_record", "tool": "a", "duree": 200})
 	var r: Dictionary = k.run({"action": "toolperf_report"})
-	if not String(r.get("resultat", "")).contains("a : 150 ms"):
+	if not str(r.get("resultat", "")).contains("a : 150 ms"):
 		return false
 	return true
 
@@ -44,7 +44,7 @@ func test_top_lents() -> bool:
 	k.run({"action": "toolperf_record", "tool": "rapide", "duree": 10})
 	k.run({"action": "toolperf_record", "tool": "lent", "duree": 900})
 	var r: Dictionary = k.run({"action": "toolperf_report"})
-	var lignes: PackedStringArray = String(r.get("resultat", "")).split("\n")
+	var lignes: PackedStringArray = str(r.get("resultat", "")).split("\n")
 	if not lignes[0].begins_with("lent :"):
 		return false
 	return true
@@ -66,7 +66,7 @@ func test_tool_manquant() -> bool:
 func test_report_vide() -> bool:
 	var k: ToolPerf = _k()
 	var r: Dictionary = k.run({"action": "toolperf_report"})
-	if not String(r.get("resultat", "")).contains("aucune mesure"):
+	if not str(r.get("resultat", "")).contains("aucune mesure"):
 		return false
 	return true
 
@@ -76,7 +76,7 @@ func test_appels_comptes() -> bool:
 	k.run({"action": "toolperf_record", "tool": "a", "duree": 20})
 	k.run({"action": "toolperf_record", "tool": "a", "duree": 30})
 	var r: Dictionary = k.run({"action": "toolperf_report"})
-	if not String(r.get("resultat", "")).contains("3 appel(s)"):
+	if not str(r.get("resultat", "")).contains("3 appel(s)"):
 		return false
 	return true
 
@@ -101,12 +101,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "toolperf_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ToolPerf = ToolPerf.new("user://t_toolperfkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "toolperf_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "toolperf_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

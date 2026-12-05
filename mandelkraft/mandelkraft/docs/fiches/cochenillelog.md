@@ -1,0 +1,10 @@
+kit=13294
+ver=14293
+den=14000
+lot=1330.3
+volet=133
+nomkit=cochenillelogkit
+gdb=cochenillelog
+cls=COCHENILLELOGKIT
+chemin=addons/mandelkrafter/ai/kits/cochenille/cochenillelog.gd
+resume=metier cochenillelog : Cochenilles de coffre : journal avec rotation et lecture rejouable pour la famille cochenille, acteur direct du volet 133.

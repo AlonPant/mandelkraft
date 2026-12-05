@@ -1,0 +1,1 @@
+kit: 25889\nvolet: 259\nlot: 2589\nnomkit: quenouilleguardkit\ngdb: quenouilleguard\nchemin: ia/quenouille/quenouilleguard.gd\nversion: 26888\nden: 26000\nresume: Quenouilles de fileuse : sentinelle a seuils avec reprise mesuree pour la famille quenouille, acteur direct du volet 259.\noutils: quenouilleguard_run, quenouilleguard_report\n

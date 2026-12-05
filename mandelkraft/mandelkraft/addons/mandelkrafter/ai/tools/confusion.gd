@@ -24,13 +24,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_confusion_record(args: Dictionary) -> Dictionary:
 	## enregistre un verdict predit et le resultat reel.
-	var predite: String = String(args.get("predite", "")).strip_edges()
-	var reelle: String = String(args.get("reelle", "")).strip_edges()
+	var predite: String = str(args.get("predite", "")).strip_edges()
+	var reelle: String = str(args.get("reelle", "")).strip_edges()
 	if predite == "" or reelle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "predite et reelle requises"}
@@ -131,7 +131,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "matrice": matrice, "total": total, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("matrice") and typeof(d["matrice"]) == TYPE_DICTIONARY:
 		matrice = d["matrice"]
@@ -147,7 +147,7 @@ func _t_confusion_export(args: Dictionary) -> Dictionary:
 
 func _t_confusion_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

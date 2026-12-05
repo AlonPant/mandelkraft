@@ -23,15 +23,15 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_exception_declare(args: Dictionary) -> Dictionary:
 	## declare une exception : id + module + cas + comportement attendu.
-	var eid: String = String(args.get("id", "")).strip_edges()
-	var module: String = String(args.get("module", "")).strip_edges()
-	var cas: String = String(args.get("cas", "")).strip_edges()
-	var attendu: String = String(args.get("attendu", "")).strip_edges()
+	var eid: String = str(args.get("id", "")).strip_edges()
+	var module: String = str(args.get("module", "")).strip_edges()
+	var cas: String = str(args.get("cas", "")).strip_edges()
+	var attendu: String = str(args.get("attendu", "")).strip_edges()
 	if eid == "" or module == "" or cas == "" or attendu == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "id, module, cas et attendu requis"}
@@ -43,8 +43,8 @@ func _t_exception_declare(args: Dictionary) -> Dictionary:
 
 func _t_exception_check(args: Dictionary) -> Dictionary:
 	## verifie une entree contre les exceptions d un module : renvoie l exception si le cas correspond.
-	var module: String = String(args.get("module", "")).strip_edges()
-	var entree: String = String(args.get("entree", "")).strip_edges()
+	var module: String = str(args.get("module", "")).strip_edges()
+	var entree: String = str(args.get("entree", "")).strip_edges()
 	if module == "" or entree == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "module et entree requis"}
@@ -52,14 +52,14 @@ func _t_exception_check(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var e: Dictionary = exceptions[c] as Dictionary
-		if String(e.get("module", "")) == module and entree.contains(String(e.get("cas", ""))):
-			return {"ok": true, "resultat": "exception " + c + " : " + String(e.get("attendu", "")), "error": "", "id": c}
+		if str(e.get("module", "")) == module and entree.contains(str(e.get("cas", ""))):
+			return {"ok": true, "resultat": "exception " + c + " : " + str(e.get("attendu", "")), "error": "", "id": c}
 	return {"ok": true, "resultat": "aucune exception applicable", "error": ""}
 
 func _t_exception_tester(args: Dictionary) -> Dictionary:
 	## marque une exception comme testee avec son resultat.
-	var eid: String = String(args.get("id", "")).strip_edges()
-	var resultat: String = String(args.get("resultat", "")).strip_edges()
+	var eid: String = str(args.get("id", "")).strip_edges()
+	var resultat: String = str(args.get("resultat", "")).strip_edges()
 	if eid == "" or not exceptions.has(eid):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "id inconnu : " + eid}
@@ -144,7 +144,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "exceptions": exceptions, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("exceptions") and typeof(d["exceptions"]) == TYPE_DICTIONARY:
 		exceptions = d["exceptions"]
@@ -158,7 +158,7 @@ func _t_exception_export(args: Dictionary) -> Dictionary:
 
 func _t_exception_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

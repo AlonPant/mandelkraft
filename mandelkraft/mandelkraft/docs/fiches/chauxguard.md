@@ -1,0 +1,10 @@
+kit=13252
+ver=14251
+den=14000
+lot=1326.1
+volet=133
+nomkit=chauxguardkit
+gdb=chauxguard
+cls=CHAUXGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/chaux/chauxguard.gd
+resume=metier chauxguard : Chaux de ciseau : sentinelle a seuils avec reprise mesuree pour la famille chaux, acteur direct du volet 133.

@@ -1,0 +1,1 @@
+kit: 25788\nvolet: 258\nlot: 2579\nnomkit: pralinmarkkit\ngdb: pralinmark\nchemin: ia/pralin/pralinmark.gd\nversion: 26787\nden: 26000\nresume: Pralins de chocolaterie : marqueur et recherche rapide par empreinte pour la famille pralin, acteur direct du volet 258.\noutils: pralinmark_run, pralinmark_report\n

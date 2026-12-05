@@ -33,7 +33,7 @@ func _k() -> FaqGen:
 func test_entree() -> bool:
 	var k: FaqGen = _k()
 	var r: Dictionary = k.run({"action": "faqgen_build", "question": "q", "reponse": "r"})
-	if not String(r.get("resultat", "")).contains("Q: q"):
+	if not str(r.get("resultat", "")).contains("Q: q"):
 		return false
 	return true
 
@@ -41,7 +41,7 @@ func test_frequence() -> bool:
 	var k: FaqGen = _k()
 	k.run({"action": "faqgen_build", "question": "q", "reponse": "r"})
 	var r: Dictionary = k.run({"action": "faqgen_build", "question": "Q", "reponse": "r"})
-	if not String(r.get("resultat", "")).contains("freq 2"):
+	if not str(r.get("resultat", "")).contains("freq 2"):
 		return false
 	return true
 
@@ -73,7 +73,7 @@ func test_taille_faq() -> bool:
 	var k: FaqGen = _k()
 	k.run({"action": "faqgen_build", "question": "q1", "reponse": "r"})
 	k.run({"action": "faqgen_build", "question": "q2", "reponse": "r"})
-	if not String(k.rapport()).contains("entrees : 2/"):
+	if not str(k.rapport()).contains("entrees : 2/"):
 		return false
 	return true
 
@@ -98,12 +98,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "faqgen_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: FaqGen = FaqGen.new("user://t_faqgenkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "faqgen_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "faqgen_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,10 @@
+kit=13152
+ver=14151
+den=14000
+lot=1316.1
+volet=132
+nomkit=azuriteguardkit
+gdb=azuriteguard
+cls=AZURITEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/azurite/azuriteguard.gd
+resume=metier azuriteguard : Azurites de boisseau : sentinelle a seuils avec reprise mesuree pour la famille azurite, acteur direct du volet 132.

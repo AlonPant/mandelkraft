@@ -1,0 +1,10 @@
+kit=13237
+ver=14236
+den=14000
+lot=1324.6
+volet=133
+nomkit=cardamineplankkit
+gdb=cardamineplank
+cls=CARDAMINEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/cardamine/cardamineplank.gd
+resume=metier cardamineplank : Cardamines de chaudron : cadre de resultats planifies et revus pour la famille cardamine, acteur direct du volet 133.

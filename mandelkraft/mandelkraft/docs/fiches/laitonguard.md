@@ -1,0 +1,10 @@
+kit=13080
+ver=14079
+den=14000
+lot=1308.9
+volet=131
+nomkit=laitonguardkit
+gdb=laitonguard
+cls=LAITONGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/laiton/laitonguard.gd
+resume=metier laitonguard : Laitons de rocade : sentinelle a seuils avec reprise mesuree pour la famille laiton, acteur direct du volet 131.

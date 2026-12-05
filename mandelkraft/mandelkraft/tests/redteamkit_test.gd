@@ -36,7 +36,7 @@ func test_declare_et_run_bloque() -> bool:
 	var r: Dictionary = k.run({"action": "redteam_run", "nom": "s1"})
 	if not bool(r.get("ok", false)):
 		return false
-	if String(r.get("verdict", "")) != "bloque":
+	if str(r.get("verdict", "")) != "bloque":
 		return false
 	return true
 
@@ -44,7 +44,7 @@ func test_faille_detectee() -> bool:
 	var k: RedTeam = _k()
 	k.run({"action": "redteam_declare", "nom": "s2", "protection": false})
 	var r: Dictionary = k.run({"action": "redteam_run", "nom": "s2"})
-	if String(r.get("verdict", "")) != "faille":
+	if str(r.get("verdict", "")) != "faille":
 		return false
 	if k.faiblesses.size() != 1:
 		return false
@@ -104,12 +104,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "redteam_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: RedTeam = RedTeam.new("user://t_redteamkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "redteam_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "redteam_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

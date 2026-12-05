@@ -620,7 +620,7 @@ func test_objet_simple() -> String:
 	if not bool(r.get("ok", false)):
 		return "le parse devrait reussir : " + str(r)
 	var v: Dictionary = r.get("valeur", {}) as Dictionary
-	if String(v.get("nom", "")) != "mandelkraft" or int(v.get("version", 0)) != 53:
+	if str(v.get("nom", "")) != "mandelkraft" or int(v.get("version", 0)) != 53:
 		return "les champs devraient etre restitues : " + str(v)
 	return ""
 
@@ -631,7 +631,7 @@ func test_tableau_et_imbrication() -> String:
 		return "le parse devrait reussir : " + str(r)
 	var v: Dictionary = r.get("valeur", {}) as Dictionary
 	var kits: Array = v.get("kits", []) as Array
-	if kits.size() != 2 or String(kits[1]) != "b":
+	if kits.size() != 2 or str(kits[1]) != "b":
 		return "le tableau devrait contenir a et b : " + str(kits)
 	var profond: Dictionary = v.get("profond", {}) as Dictionary
 	if int(profond.get("n", 0)) != 42:
@@ -668,9 +668,9 @@ func test_echappements() -> String:
 	if not bool(r.get("ok", false)):
 		return "le parse devrait reussir : " + str(r)
 	var v: Dictionary = r.get("valeur", {}) as Dictionary
-	if String(v.get("e", "")) != String.chr(233):
+	if str(v.get("e", "")) != String.chr(233):
 		return "l echappement unicode devrait donner e accentue : " + str(v)
-	if String(v.get("n", "")) != "a" + String.chr(10) + "b":
+	if str(v.get("n", "")) != "a" + String.chr(10) + "b":
 		return "l echappement n devrait donner un saut de ligne : " + str(v)
 	return ""
 

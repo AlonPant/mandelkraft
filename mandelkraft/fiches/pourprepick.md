@@ -1,0 +1,1 @@
+kit: 25768\nvolet: 258\nlot: 2577\nnomkit: pourprepickkit\ngdb: pourprepick\nchemin: ia/pourpre/pourprepick.gd\nversion: 26767\nden: 26000\nresume: Pourpres de cardinal : echantillonneur selectif pondere pour la famille pourpre, acteur direct du volet 258.\noutils: pourprepick_run, pourprepick_report\n

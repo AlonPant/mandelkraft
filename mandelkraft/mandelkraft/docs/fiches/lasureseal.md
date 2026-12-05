@@ -1,0 +1,10 @@
+kit=13638
+ver=14637
+den=14000
+lot=1364.7
+volet=137
+nomkit=lasuresealkit
+gdb=lasureseal
+cls=LASURESEALKIT
+chemin=addons/mandelkrafter/ai/kits/lasure/lasureseal.gd
+resume=metier lasureseal : Lasures de moule : registre canonique signe pour la famille lasure, acteur direct du volet 137.

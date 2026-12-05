@@ -1,0 +1,10 @@
+kit=13598
+ver=14597
+den=14000
+lot=1360.7
+volet=136
+nomkit=iridiumguardkit
+gdb=iridiumguard
+cls=IRIDIUMGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/iridium/iridiumguard.gd
+resume=metier iridiumguard : Iridiums de molette : sentinelle a seuils avec reprise mesuree pour la famille iridium, acteur direct du volet 136.

@@ -5,11 +5,12 @@ extends RefCounted
 
 const PLAFOND: int = 32
 var config: Dictionary = {}
+var horloge: Callable = Callable()
 var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_structuredout_parse(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", "")).strip_edges()
+	var texte: String = str(args.get("texte", "")).strip_edges()
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte requis"}
@@ -22,8 +23,8 @@ func _t_structuredout_parse(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "json valide : " + str(d.keys().size()) + " cle(s)", "error": ""}
 
 func _t_structuredout_validate(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", "")).strip_edges()
-	var schema: String = String(args.get("schema", "")).strip_edges()
+	var texte: String = str(args.get("texte", "")).strip_edges()
+	var schema: String = str(args.get("schema", "")).strip_edges()
 	if texte == "" or schema == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte et schema requis (schema : cle:type, ...)"}
@@ -93,7 +94,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		pass
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -110,7 +111,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -147,6 +148,6 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 

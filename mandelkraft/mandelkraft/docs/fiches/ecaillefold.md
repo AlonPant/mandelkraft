@@ -1,0 +1,10 @@
+kit=13378
+ver=14377
+den=14000
+lot=1338.7
+volet=134
+nomkit=ecaillefoldkit
+gdb=ecaillefold
+cls=ECAILLEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/ecaille/ecaillefold.gd
+resume=metier ecaillefold : Ecailles de four : pliage de cas identiques avec consommation pour la famille ecaille, acteur direct du volet 134.

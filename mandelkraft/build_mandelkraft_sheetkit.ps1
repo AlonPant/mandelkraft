@@ -135,7 +135,7 @@ extends RefCounted
 const PLAFOND: int = 256
 
 func run(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("path", ""))
+	var chemin: String = str(args.get("path", ""))
 	if chemin == "":
 		return {"ok": false, "error": "argument path manquant"}
 	if not FileAccess.file_exists(chemin):
@@ -146,7 +146,7 @@ func run(args: Dictionary) -> Dictionary:
 		return {"ok": false, "error": "frame_w et frame_h doivent etre >= 1"}
 	var marge: int = int(args.get("marge", 0))
 	var espacement: int = int(args.get("espacement", 0))
-	var dest: String = String(args.get("dest", ""))
+	var dest: String = str(args.get("dest", ""))
 	if dest == "":
 		dest = chemin.get_base_dir().path_join("frames")
 	var img: Image = Image.load_from_file(chemin)
@@ -182,7 +182,7 @@ func run(args: Dictionary) -> Dictionary:
 	var lignes_txt: PackedStringArray = PackedStringArray()
 	lignes_txt.append(str(ecrites.size()) + " frame(s) ecrite(s) dans " + dest)
 	for v in ecrites:
-		lignes_txt.append("  " + String(v))
+		lignes_txt.append("  " + str(v))
 	return {"ok": true, "frames": Array(ecrites), "resultat": "\n".join(lignes_txt)}
 
 ## ecriture atomique : tmp puis rename.

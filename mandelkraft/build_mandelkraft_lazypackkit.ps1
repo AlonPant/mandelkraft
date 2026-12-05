@@ -54,17 +54,17 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_lazypack_probe(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("chemin", "")).strip_edges()
+	var chemin: String = str(args.get("chemin", "")).strip_edges()
 	if chemin == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "chemin manquant"}
 	if registre.has(chemin):
 		var e: Dictionary = registre[chemin]
-		var texte: String = "ressource declaree : " + chemin + " - etat " + String(e.get("etat", "partielle"))
+		var texte: String = "ressource declaree : " + chemin + " - etat " + str(e.get("etat", "partielle"))
 		return {"ok": true, "resultat": texte, "error": "", "ressource": e}
 	if not FileAccess.file_exists(chemin):
 		stats["refus"] = int(stats["refus"]) + 1
@@ -85,7 +85,7 @@ func _t_lazypack_probe(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "ressource sondee sans contenu : " + chemin + " - " + str(taille) + " octet(s)", "error": "", "ressource": entree}
 
 func _t_lazypack_load(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("chemin", "")).strip_edges()
+	var chemin: String = str(args.get("chemin", "")).strip_edges()
 	if chemin == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "chemin manquant"}
@@ -93,7 +93,7 @@ func _t_lazypack_load(args: Dictionary) -> Dictionary:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "ressource non sondee : probe d abord"}
 	var e: Dictionary = registre[chemin]
-	if String(e.get("etat", "")) == "chargee":
+	if str(e.get("etat", "")) == "chargee":
 		return {"ok": true, "resultat": "deja chargee : " + chemin, "error": ""}
 	e["etat"] = "chargee"
 	e["charge"] = _horodatage()
@@ -108,7 +108,7 @@ func _journaliser(operation: String, chemin: String) -> void:
 
 func _t_lazypack_purge(args: Dictionary) -> Dictionary:
 	## retire une ressource du registre, ou toutes si tout : true.
-	var chemin: String = String(args.get("chemin", "")).strip_edges()
+	var chemin: String = str(args.get("chemin", "")).strip_edges()
 	var tout: bool = bool(args.get("tout", false))
 	if not tout and chemin == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -134,7 +134,7 @@ func _t_lazypack_export(args: Dictionary) -> Dictionary:
 
 func _t_lazypack_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -152,7 +152,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "registre": registre, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("registre") and typeof(d["registre"]) == TYPE_DICTIONARY:
 		registre = d["registre"]
@@ -181,11 +181,11 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -194,7 +194,7 @@ func rapport() -> String:
 	var partielles: int = 0
 	var chargees: int = 0
 	for c: String in registre.keys():
-		if String((registre[c] as Dictionary).get("etat", "")) == "chargee":
+		if str((registre[c] as Dictionary).get("etat", "")) == "chargee":
 			chargees += 1
 		else:
 			partielles += 1
@@ -312,7 +312,7 @@ func test_probe_sans_contenu() -> bool:
 	if not bool(r.get("ok", false)):
 		return false
 	var e: Dictionary = r.get("ressource", {}) as Dictionary
-	if String(e.get("etat", "")) != "partielle":
+	if str(e.get("etat", "")) != "partielle":
 		return false
 	if int(e.get("taille", -1)) != 32:
 		return false
@@ -324,7 +324,7 @@ func test_load_apres_probe() -> bool:
 	var r: Dictionary = k.run({"action": "lazypack_load", "chemin": chemin})
 	if not bool(r.get("ok", false)):
 		return false
-	if String((k.registre[chemin] as Dictionary).get("etat", "")) != "chargee":
+	if str((k.registre[chemin] as Dictionary).get("etat", "")) != "chargee":
 		return false
 	return true
 
@@ -379,12 +379,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "lazypack_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: LazyPack = LazyPack.new("user://t_lazypackkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "lazypack_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "lazypack_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,10 @@
+kit=13785
+ver=14784
+den=14000
+lot=1379.4
+volet=138
+nomkit=natronlogkit
+gdb=natronlog
+cls=NATRONLOGKIT
+chemin=addons/mandelkrafter/ai/kits/natron/natronlog.gd
+resume=metier natronlog : Natrons de plomb : journal avec rotation et lecture rejouable pour la famille natron, acteur direct du volet 138.

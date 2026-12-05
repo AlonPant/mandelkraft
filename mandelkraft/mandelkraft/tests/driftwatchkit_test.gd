@@ -34,7 +34,7 @@ func test_track_et_report() -> bool:
 	var k: DriftWatch = _k()
 	k.run({"action": "driftwatch_track", "metrique": "longueur", "valeur": 100, "periode": "p0"})
 	var r: Dictionary = k.run({"action": "driftwatch_report", "metrique": "longueur"})
-	if not String(r.get("resultat", "")).contains("p0 : moyenne 100"):
+	if not str(r.get("resultat", "")).contains("p0 : moyenne 100"):
 		return false
 	return true
 
@@ -43,7 +43,7 @@ func test_moyenne_par_periode() -> bool:
 	k.run({"action": "driftwatch_track", "metrique": "m", "valeur": 100, "periode": "p0"})
 	k.run({"action": "driftwatch_track", "metrique": "m", "valeur": 200, "periode": "p0"})
 	var r: Dictionary = k.run({"action": "driftwatch_report", "metrique": "m"})
-	if not String(r.get("resultat", "")).contains("moyenne 150"):
+	if not str(r.get("resultat", "")).contains("moyenne 150"):
 		return false
 	return true
 
@@ -54,7 +54,7 @@ func test_derive_alerte() -> bool:
 	var r: Dictionary = k.run({"action": "driftwatch_report", "metrique": "m"})
 	if not bool(r.get("derivee", true)):
 		return false
-	if not String(r.get("resultat", "")).contains("ALERTE derive"):
+	if not str(r.get("resultat", "")).contains("ALERTE derive"):
 		return false
 	return true
 
@@ -70,7 +70,7 @@ func test_pas_de_derive() -> bool:
 func test_metrique_inconnue() -> bool:
 	var k: DriftWatch = _k()
 	var r: Dictionary = k.run({"action": "driftwatch_report", "metrique": "zz"})
-	if not String(r.get("resultat", "")).contains("aucune mesure"):
+	if not str(r.get("resultat", "")).contains("aucune mesure"):
 		return false
 	return true
 
@@ -102,12 +102,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "driftwatch_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: DriftWatch = DriftWatch.new("user://t_driftwatchkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "driftwatch_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "driftwatch_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

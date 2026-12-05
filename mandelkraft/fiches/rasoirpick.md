@@ -1,0 +1,1 @@
+kit: 25959\nvolet: 260\nlot: 2596\nnomkit: rasoirpickkit\ngdb: rasoirpick\nchemin: ia/rasoir/rasoirpick.gd\nversion: 26958\nden: 26000\nresume: Rasoirs de barbier : echantillonneur selectif pondere pour la famille rasoir, acteur direct du volet 260.\noutils: rasoirpick_run, rasoirpick_report\n

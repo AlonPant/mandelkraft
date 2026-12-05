@@ -23,29 +23,29 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_provenance_lookup(args: Dictionary) -> Dictionary:
 	## declare la provenance d un fichier : fichier, monolithe, version, mission.
-	var fichier: String = String(args.get("fichier", ""))
-	var monolithe: String = String(args.get("monolithe", ""))
+	var fichier: String = str(args.get("fichier", ""))
+	var monolithe: String = str(args.get("monolithe", ""))
 	if fichier == "" or monolithe == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "fichier ou monolithe manquant"}
 	if registre.size() >= PLAFOND_REGISTRE and not registre.has(fichier):
 		return {"ok": false, "resultat": "", "error": "plafond de registre atteint"}
-	var entree: Dictionary = {"monolithe": monolithe, "version": String(args.get("version", "v1-2")), "mission": String(args.get("mission", "")), "date": _horodatage()}
+	var entree: Dictionary = {"monolithe": monolithe, "version": str(args.get("version", "v1-2")), "mission": str(args.get("mission", "")), "date": _horodatage()}
 	if registre.has(fichier):
 		(registre[fichier] as Array).append(entree)
 	else:
 		registre[fichier] = [entree]
 	_sauver()
-	return {"ok": true, "resultat": fichier + " <- " + monolithe + " (" + String(entree["version"]) + ")", "error": ""}
+	return {"ok": true, "resultat": fichier + " <- " + monolithe + " (" + str(entree["version"]) + ")", "error": ""}
 
 func _t_provenance_report(args: Dictionary) -> Dictionary:
 	## rapport par fichier : derniere provenance connue.
-	var fichier: String = String(args.get("fichier", ""))
+	var fichier: String = str(args.get("fichier", ""))
 	if fichier == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "fichier manquant"}
@@ -55,9 +55,9 @@ func _t_provenance_report(args: Dictionary) -> Dictionary:
 	var derniere: Dictionary = historique[historique.size() - 1]
 	var lignes: Array = []
 	lignes.append("fichier : " + fichier)
-	lignes.append("monolithe : " + String(derniere.get("monolithe", "")))
-	lignes.append("version : " + String(derniere.get("version", "")))
-	lignes.append("mission : " + String(derniere.get("mission", "")))
+	lignes.append("monolithe : " + str(derniere.get("monolithe", "")))
+	lignes.append("version : " + str(derniere.get("version", "")))
+	lignes.append("mission : " + str(derniere.get("mission", "")))
 	lignes.append("revisions : " + str(historique.size()))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
@@ -95,7 +95,7 @@ if not bool(r1.get("ok", false)):
 	echecs += 1
 	notes.append("declaration attendue")
 var r2: Dictionary = run({"action": "provenance_report", "fichier": "a.gd"})
-if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).contains("streamloadkit"):
+if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("streamloadkit"):
 	echecs += 1
 	notes.append("rapport attendu")
 var r3: Dictionary = run({"action": "provenance_report", "fichier": "zz.gd"})
@@ -117,7 +117,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "registre": registre, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("registre") and typeof(d["registre"]) == TYPE_DICTIONARY:
 		registre = d["registre"]
@@ -131,7 +131,7 @@ func _t_provenance_export(args: Dictionary) -> Dictionary:
 
 func _t_provenance_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

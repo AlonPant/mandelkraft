@@ -82,13 +82,13 @@ func _code_lettre(c: String) -> String:
 	return ""
 
 func run(args: Dictionary) -> Dictionary:
-	var nom: String = String(args.get("nom", "")).to_upper().strip_edges()
+	var nom: String = str(args.get("nom", "")).to_upper().strip_edges()
 	if nom == "":
 		return {"ok": false, "error": "argument nom requis"}
 	var premier: String = ""
 	var codes: PackedStringArray = PackedStringArray()
 	for c in nom:
-		var cl: String = String(c)
+		var cl: String = str(c)
 		if cl < "A" or cl > "Z":
 			continue
 		if premier == "":
@@ -97,13 +97,13 @@ func run(args: Dictionary) -> Dictionary:
 		var code: String = _code_lettre(cl)
 		if code == "":
 			continue
-		if codes.is_empty() or String(codes[codes.size() - 1]) != code:
+		if codes.is_empty() or str(codes[codes.size() - 1]) != code:
 			codes.append(code)
 	var s: String = premier
 	for code in codes:
 		if s.length() >= 4:
 			break
-		s += String(code)
+		s += str(code)
 	while s.length() < 4:
 		s += "0"
 	return {"ok": true, "code": s, "resultat": nom + " -> " + s}
@@ -112,17 +112,17 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"nom": "Robert"})
-	if String(r.get("code", "")) != "R163":
+	if str(r.get("code", "")) != "R163":
 		echecs += 1
-		notes.append("Robert : attendu R163, obtenu " + String(r.get("code", "")))
+		notes.append("Robert : attendu R163, obtenu " + str(r.get("code", "")))
 	var r2: Dictionary = run({"nom": "Rupert"})
-	if String(r2.get("code", "")) != "R163":
+	if str(r2.get("code", "")) != "R163":
 		echecs += 1
 		notes.append("Rupert : attendu R163 (homophone de Robert)")
 	var r3: Dictionary = run({"nom": "Ashcraft"})
-	if String(r3.get("code", "")) != "A261":
+	if str(r3.get("code", "")) != "A261":
 		echecs += 1
-		notes.append("Ashcraft : attendu A261, obtenu " + String(r3.get("code", "")))
+		notes.append("Ashcraft : attendu A261, obtenu " + str(r3.get("code", "")))
 	var e1: Dictionary = run({"nom": ""})
 	if bool(e1.get("ok", true)):
 		echecs += 1
@@ -154,13 +154,13 @@ func run(args: Dictionary) -> Dictionary:
 	var sx: RefCounted = load("res://addons/mandelkrafter/ai/tools/soundex.gd").new()
 	var groupes: Dictionary = {}
 	for n in brut as Array:
-		var nom: String = String(n).strip_edges()
+		var nom: String = str(n).strip_edges()
 		if nom == "":
 			continue
 		var r: Dictionary = sx.call("run", {"nom": nom})
 		if not bool(r.get("ok", false)):
 			continue
-		var code: String = String(r.get("code", ""))
+		var code: String = str(r.get("code", ""))
 		if not groupes.has(code):
 			groupes[code] = []
 		(groupes[code] as Array).append(nom)
@@ -168,7 +168,7 @@ func run(args: Dictionary) -> Dictionary:
 	for code in groupes:
 		var g: Array = groupes[code]
 		if (g as Array).size() >= 2:
-			doublons.append({"code": String(code), "noms": g})
+			doublons.append({"code": str(code), "noms": g})
 	doublons.sort_custom(_compare_groupes)
 	return {"ok": true, "groupes": doublons, "n_groupes": doublons.size(), "resultat": str(doublons.size()) + " groupe(s) de doublons phonetiques"}
 

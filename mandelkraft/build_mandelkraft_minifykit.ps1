@@ -51,12 +51,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_minify_run(args: Dictionary) -> Dictionary:
 	## minifie un texte : espaces multiples, indentation, commentaires si retire_commentaires.
-	var texte: String = String(args.get("texte", ""))
+	var texte: String = str(args.get("texte", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte manquant"}
@@ -135,7 +135,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "gains": gains, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("gains") and typeof(d["gains"]) == TYPE_ARRAY:
 		gains = d["gains"]
@@ -149,7 +149,7 @@ func _t_minify_export(args: Dictionary) -> Dictionary:
 
 func _t_minify_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -234,28 +234,28 @@ func _k() -> Minify:
 func test_espaces_reduits() -> bool:
 	var k: Minify = _k()
 	var r: Dictionary = k.run({"action": "minify_run", "texte": "var  a  =  1"})
-	if String(r.get("texte", "")) != "var a = 1":
+	if str(r.get("texte", "")) != "var a = 1":
 		return false
 	return true
 
 func test_lignes_vides_retirees() -> bool:
 	var k: Minify = _k()
 	var r: Dictionary = k.run({"action": "minify_run", "texte": "a\n\n\nb"})
-	if String(r.get("texte", "")) != "a\nb":
+	if str(r.get("texte", "")) != "a\nb":
 		return false
 	return true
 
 func test_commentaires_conserves() -> bool:
 	var k: Minify = _k()
 	var r: Dictionary = k.run({"action": "minify_run", "texte": "# note\na"})
-	if not String(r.get("texte", "")).contains("# note"):
+	if not str(r.get("texte", "")).contains("# note"):
 		return false
 	return true
 
 func test_commentaires_retires() -> bool:
 	var k: Minify = _k()
 	var r: Dictionary = k.run({"action": "minify_run", "texte": "# note\na", "retire_commentaires": true})
-	if String(r.get("texte", "")).contains("#"):
+	if str(r.get("texte", "")).contains("#"):
 		return false
 	return true
 
@@ -294,12 +294,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "minify_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Minify = Minify.new("user://t_minifykit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "minify_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "minify_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

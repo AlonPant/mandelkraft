@@ -47,14 +47,14 @@ func test_retires() -> bool:
 func test_inchange() -> bool:
 	var k: ToolDiff = _k()
 	var r: Dictionary = k.run({"action": "tooldiff_compare", "avant": ["a", "b"], "apres": ["a", "b"]})
-	if not String(r.get("resultat", "")).contains("inchanges : 2"):
+	if not str(r.get("resultat", "")).contains("inchanges : 2"):
 		return false
 	return true
 
 func test_incoherence_dispatch() -> bool:
 	var k: ToolDiff = _k()
 	var r: Dictionary = k.run({"action": "tooldiff_compare", "avant": [], "apres": ["a", "b"], "dispatch": ["a"]})
-	if not String(r.get("resultat", "")).contains("INCOHERENCE") or not String(r.get("resultat", "")).contains("b"):
+	if not str(r.get("resultat", "")).contains("INCOHERENCE") or not str(r.get("resultat", "")).contains("b"):
 		return false
 	return true
 
@@ -93,12 +93,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "tooldiff_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ToolDiff = ToolDiff.new("user://t_tooldiffkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "tooldiff_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "tooldiff_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

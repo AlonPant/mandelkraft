@@ -1,0 +1,1 @@
+kit: 25984\nvolet: 260\nlot: 2599\nnomkit: rayongatekit\ngdb: rayongate\nchemin: ia/rayon/rayongate.gd\nversion: 26983\nden: 26000\nresume: Rayons de miel : porte d acces avec erreurs explicites et reprise a la barre pour la famille rayon, acteur direct du volet 260.\noutils: rayongate_run, rayongate_report\n

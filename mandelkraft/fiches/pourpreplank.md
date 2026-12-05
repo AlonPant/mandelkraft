@@ -1,0 +1,1 @@
+kit: 25764\nvolet: 258\nlot: 2577\nnomkit: pourpreplankkit\ngdb: pourpreplank\nchemin: ia/pourpre/pourpreplank.gd\nversion: 26763\nden: 26000\nresume: Pourpres de cardinal : cadre de resultats planifies et revus pour la famille pourpre, acteur direct du volet 258.\noutils: pourpreplank_run, pourpreplank_report\n

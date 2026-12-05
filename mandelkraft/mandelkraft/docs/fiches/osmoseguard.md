@@ -1,0 +1,10 @@
+kit=13843
+ver=14842
+den=14000
+lot=1385.2
+volet=139
+nomkit=osmoseguardkit
+gdb=osmoseguard
+cls=OSMOSEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/osmose/osmoseguard.gd
+resume=metier osmoseguard : Osmoses de presse : sentinelle a seuils avec reprise mesuree pour la famille osmose, acteur direct du volet 139.

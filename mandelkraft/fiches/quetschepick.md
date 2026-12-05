@@ -1,0 +1,1 @@
+kit: 25895\nvolet: 259\nlot: 2590\nnomkit: quetschepickkit\ngdb: quetschepick\nchemin: ia/quetsche/quetschepick.gd\nversion: 26894\nden: 26000\nresume: Quetsches de lorraine : echantillonneur selectif pondere pour la famille quetsche, acteur direct du volet 259.\noutils: quetschepick_run, quetschepick_report\n

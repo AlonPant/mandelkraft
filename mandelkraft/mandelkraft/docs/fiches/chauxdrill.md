@@ -1,0 +1,10 @@
+kit=13254
+ver=14253
+den=14000
+lot=1326.3
+volet=133
+nomkit=chauxdrillkit
+gdb=chauxdrill
+cls=CHAUXDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/chaux/chauxdrill.gd
+resume=metier chauxdrill : Chaux de ciseau : exercice complet de bout en bout avec rapport pour la famille chaux, acteur direct du volet 133.

@@ -1,0 +1,10 @@
+kit=13026
+ver=14025
+den=14000
+lot=1303.5
+volet=131
+nomkit=indigoledgerkit
+gdb=indigoledger
+cls=INDIGOLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/indigo/indigoledger.gd
+resume=metier indigoledger : Indigos de portail : etat des evenements horodate pour la famille indigo, acteur direct du volet 131.

@@ -1,0 +1,10 @@
+kit=13666
+ver=14665
+den=14000
+lot=1367.5
+volet=137
+nomkit=linairegatekit
+gdb=linairegate
+cls=LINAIREGATEKIT
+chemin=addons/mandelkrafter/ai/kits/linaire/linairegate.gd
+resume=metier linairegate : Linaires de niveau : porte d acces avec erreurs explicites et reprise a la barre pour la famille linaire, acteur direct du volet 137.

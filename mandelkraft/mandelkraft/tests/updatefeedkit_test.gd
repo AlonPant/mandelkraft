@@ -9,29 +9,29 @@ func test_updatefeed_publish() -> String:
 	_wipe()
 	var k: UpdateFeed = UpdateFeed.new("user://t_updatefeedkit/updatefeed_publish.json")
 	var r: Dictionary = k.run({"version": "1.0.1", "empreinte": "abc", "action": "updatefeed_publish"})
-	if not bool(r.get("ok", false)): return "updatefeed_publish : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "updatefeed_publish : " + str(r.get("error", ""))
 	return ""
 func test_updatefeed_check() -> String:
 	_wipe()
 	var k: UpdateFeed = UpdateFeed.new("user://t_updatefeedkit/updatefeed_check.json")
 	k.run({"version": "1.0.1", "empreinte": "abc"})
 	var r: Dictionary = k.run({"empreinte": "abc", "action": "updatefeed_check"})
-	if not bool(r.get("ok", false)): return "updatefeed_check : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "updatefeed_check : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: UpdateFeed = UpdateFeed.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: UpdateFeed = UpdateFeed.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: UpdateFeed = UpdateFeed.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -71,7 +71,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_updatefeedkit/persist.json"
 	var k1: UpdateFeed = UpdateFeed.new(chemin)
 	var r: Dictionary = k1.run({"version": "1.0.1", "empreinte": "abc", "action": "updatefeed_publish"})
-	if not bool(r.get("ok", false)): return "persistence : updatefeed_publish en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : updatefeed_publish en echec : " + str(r.get("error", ""))
 	var k2: UpdateFeed = UpdateFeed.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

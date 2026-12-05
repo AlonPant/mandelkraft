@@ -52,14 +52,14 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_agentexplain_why(args: Dictionary) -> Dictionary:
 	## explique une action : decision, outil, fichier ; format court, plafond.
-	var decision: String = String(args.get("decision", ""))
-	var outil: String = String(args.get("outil", ""))
-	var fichier: String = String(args.get("fichier", ""))
+	var decision: String = str(args.get("decision", ""))
+	var outil: String = str(args.get("outil", ""))
+	var fichier: String = str(args.get("fichier", ""))
 	if decision == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "decision manquante"}
@@ -109,7 +109,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "agentexplain_why", "decision": "tri des fichiers", "outil": "fileclasskit", "fichier": "a.gd"})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("POURQUOI : tri des fichiers"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("POURQUOI : tri des fichiers"):
 	echecs += 1
 	notes.append("explication attendue")
 var r2: Dictionary = run({"action": "agentexplain_why", "decision": ""})
@@ -135,7 +135,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("journal") and typeof(d["journal"]) == TYPE_ARRAY:
 		journal = d["journal"]
@@ -149,7 +149,7 @@ func _t_agentexplain_export(args: Dictionary) -> Dictionary:
 
 func _t_agentexplain_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -234,7 +234,7 @@ func _k() -> AgentExplain:
 func test_explication_complete() -> bool:
 	var k: AgentExplain = _k()
 	var r: Dictionary = k.run({"action": "agentexplain_why", "decision": "d", "outil": "o", "fichier": "f"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("POURQUOI : d") or not texte.contains("outil : o") or not texte.contains("fichier : f"):
 		return false
 	return true
@@ -242,7 +242,7 @@ func test_explication_complete() -> bool:
 func test_decision_seule() -> bool:
 	var k: AgentExplain = _k()
 	var r: Dictionary = k.run({"action": "agentexplain_why", "decision": "d"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if texte.contains("outil :") or texte.contains("fichier :"):
 		return false
 	return true
@@ -275,7 +275,7 @@ func test_journal() -> bool:
 	var k: AgentExplain = _k()
 	k.run({"action": "agentexplain_why", "decision": "d1"})
 	k.run({"action": "agentexplain_why", "decision": "d2"})
-	if not String(rapport()).contains("journal : 2/"):
+	if not str(rapport()).contains("journal : 2/"):
 		return false
 	return true
 
@@ -300,12 +300,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agentexplain_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentExplain = AgentExplain.new("user://t_agentexplainkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agentexplain_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agentexplain_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

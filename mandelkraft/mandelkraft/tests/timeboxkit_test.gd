@@ -33,14 +33,14 @@ func _k() -> TimeBox:
 func test_creation() -> bool:
 	var k: TimeBox = _k()
 	var r: Dictionary = k.run({"action": "timebox_set", "tache": "t", "budget": 15})
-	if not String(r.get("resultat", "")).contains("0/15"):
+	if not str(r.get("resultat", "")).contains("0/15"):
 		return false
 	return true
 
 func test_defaut() -> bool:
 	var k: TimeBox = _k()
 	var r: Dictionary = k.run({"action": "timebox_set", "tache": "t"})
-	if not String(r.get("resultat", "")).contains("0/" + str(BUDGET_DEFAUT)):
+	if not str(r.get("resultat", "")).contains("0/" + str(BUDGET_DEFAUT)):
 		return false
 	return true
 
@@ -55,7 +55,7 @@ func test_consome_maj() -> bool:
 	var k: TimeBox = _k()
 	k.run({"action": "timebox_set", "tache": "t", "budget": 10})
 	var r: Dictionary = k.run({"action": "timebox_set", "tache": "t", "consomme": 4})
-	if not String(r.get("resultat", "")).contains("4/10"):
+	if not str(r.get("resultat", "")).contains("4/10"):
 		return false
 	return true
 
@@ -63,7 +63,7 @@ func test_alerte_depassement() -> bool:
 	var k: TimeBox = _k()
 	k.run({"action": "timebox_set", "tache": "t", "budget": 10, "consomme": 10})
 	var r: Dictionary = k.run({"action": "timebox_status", "tache": "t"})
-	if not String(r.get("resultat", "")).contains("ALERTE") or int(r.get("alertes", 0)) != 1:
+	if not str(r.get("resultat", "")).contains("ALERTE") or int(r.get("alertes", 0)) != 1:
 		return false
 	return true
 
@@ -72,7 +72,7 @@ func test_bilan_global() -> bool:
 	k.run({"action": "timebox_set", "tache": "a", "budget": 10})
 	k.run({"action": "timebox_set", "tache": "b", "budget": 20})
 	var r: Dictionary = k.run({"action": "timebox_status"})
-	if not String(r.get("resultat", "")).contains("a :") or not String(r.get("resultat", "")).contains("b :"):
+	if not str(r.get("resultat", "")).contains("a :") or not str(r.get("resultat", "")).contains("b :"):
 		return false
 	return true
 
@@ -97,12 +97,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "timebox_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: TimeBox = TimeBox.new("user://t_timeboxkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "timebox_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "timebox_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

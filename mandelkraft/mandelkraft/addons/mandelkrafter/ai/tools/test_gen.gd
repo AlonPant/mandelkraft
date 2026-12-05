@@ -48,11 +48,11 @@ func gen_squelette(nom_classe: String, fonctions: Dictionary) -> String:
 	lignes.append("# Squelette genere pour " + nom_classe + " : completer chaque test.")
 	lignes.append("")
 	for i: int in range(noms.size()):
-		var nom: String = String(noms[i])
+		var nom: String = str(noms[i])
 		var marqueur: String = ""
 		if statiques.has(nom):
 			marqueur = " (statique)"
-		var p: String = String(params.get(nom, ""))
+		var p: String = str(params.get(nom, ""))
 		lignes.append("func test_" + nom + "() -> String:")
 		lignes.append("\t# " + nom + marqueur + " params : " + p)
 		lignes.append("\treturn \"TODO " + nom + "\"")
@@ -120,6 +120,6 @@ func _scan_rec(dossier_scan: String, profondeur: int, sortie_dir: String, inclur
 				if bool(r.get("ok", false)):
 					res["generes"] = int(res["generes"]) + 1
 				else:
-					res["erreurs"].append(chemin + " : " + String(r.get("error", "")))
+					res["erreurs"].append(chemin + " : " + str(r.get("error", "")))
 		nom = dir.get_next()
 	dir.list_dir_end()

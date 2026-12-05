@@ -36,6 +36,7 @@ from collections import Counter
 RE_HERESTRING = re.compile(r"^\s*(?:\[[A-Za-z_][\w\.\[\]]*\])?\s*\$([A-Za-z_][A-Za-z0-9_]*)\s*=\s*@([\'\"])\s*$")
 RE_SCALAIRE = re.compile(r"^\s*(?:\[[A-Za-z_][\w\.\[\]]*\])?\s*\$([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+?)\s*$")
 RE_CALL = re.compile(r"Write-FileUtf8(Kraft)?\s+([^\n]+)")
+RE_WRITEALL = re.compile(r"\[System\.IO\.File\]::WriteAllText\(\s*(\$[A-Za-z_][A-Za-z0-9_]*|\"[^\"]*\")\s*,\s*(\$[A-Za-z_][A-Za-z0-9_]*|\"[^\"]*\")")
 RE_VAR = re.compile(r"^\$([A-Za-z_][A-Za-z0-9_]*)$")
 RE_DOLLAR = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)")
 
@@ -116,7 +117,10 @@ class Simulateur:
             return "@KIT@/mandelkrafter"
         if len(expr) >= 2 and expr[0] in "\"'" and expr[-1] == expr[0]:
             if expr[0] == '"':
-                return desescape(expr[1:-1])
+                valeur = desescape(expr[1:-1])
+                if "$" in valeur:
+                    valeur = self.interpoler_powershell(valeur, env)
+                return valeur
             return expr[1:-1].replace("''", "'")
         if RE_VAR.match(expr):
             return env.get(expr[1:])
@@ -148,6 +152,23 @@ class Simulateur:
             if isinstance(table, dict) and cle in table:
                 return table[cle]
         return None
+
+    # ------------------------------------------------------------------
+    # interpolation des variables dans une chaine double-quotee PowerShell
+    # ------------------------------------------------------------------
+    def interpoler_powershell(self, valeur, env):
+        if "$(" in valeur:
+            return None
+        def remplacer(m):
+            nom = m.group(1)
+            v = env.get(nom)
+            if not isinstance(v, str):
+                raise KeyError(nom)
+            return v
+        try:
+            return re.sub(r"\$([A-Za-z_][A-Za-z0-9_]*)", remplacer, valeur)
+        except KeyError:
+            return None
 
     def split_plus(self, expr):
         morceaux = []
@@ -239,8 +260,13 @@ class Simulateur:
             return None, False
         if len(expr) >= 2 and expr[0] in "\"'" and expr[-1] == expr[0]:
             if expr[0] == '"':
-                return desescape(expr[1:-1]), True
-            return expr[1:-1].replace("''", "'"), True
+                valeur = desescape(expr[1:-1])
+                if "$" in valeur:
+                    valeur = self.interpoler_powershell(valeur, env)
+                    if valeur is None:
+                        return None, False
+                return valeur, True
+
         return None, False
 
     def cloquant(self, expr):
@@ -378,6 +404,16 @@ class Simulateur:
             if args.startswith("{"):
                 continue
             self.traiter_appel(args, kraft, env, herestrings, tableaux, racine, cible, nom_ps, hashtables)
+        for m in RE_WRITEALL.finditer(texte2):
+            chemin_val = self.resoudre_expr(m.group(1), env, nom_ps)
+            contenu_val = self.resoudre_expr(m.group(2), env, nom_ps)
+            if chemin_val is None or contenu_val is None:
+                continue
+            if not isinstance(contenu_val, str) or not contenu_val.strip():
+                continue
+            if "$" in chemin_val:
+                continue
+            self.ecrire_fichier(self.chemin_absolu(cible, chemin_val), contenu_val, True)
         self.stats["monolithes_traites"] += 1
 
     def retirer_foreach(self, texte):
@@ -481,9 +517,12 @@ class Simulateur:
         while parties and parties[0] in ("@KIT@", "@PROJET@"):
             parties.pop(0)
         rel = "/".join(parties)
-        if rel.startswith("mandelkraft/mandelkraft/"):
-            rel = rel[len("mandelkraft/mandelkraft/"):]
-        return os.path.normpath(os.path.join(base, rel))
+        final = os.path.normpath(os.path.join(base, rel))
+        projet_norm = os.path.normpath(os.path.join(self.kit, "mandelkraft"))
+        fantome = os.path.join(projet_norm, "mandelkraft")
+        while final == fantome or final.startswith(fantome + os.sep):
+            final = projet_norm + final[len(fantome):]
+        return final
 
     def traiter_appel(self, args, kraft, env, herestrings, tableaux, racine, cible, nom_ps, hashtables):
         args = args.strip().rstrip(";")

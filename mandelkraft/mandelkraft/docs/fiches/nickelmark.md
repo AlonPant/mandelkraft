@@ -1,0 +1,10 @@
+kit=13797
+ver=14796
+den=14000
+lot=1380.6
+volet=138
+nomkit=nickelmarkkit
+gdb=nickelmark
+cls=NICKELMARKKIT
+chemin=addons/mandelkrafter/ai/kits/nickel/nickelmark.gd
+resume=metier nickelmark : Nickels de pochette : marqueur et recherche rapide par empreinte pour la famille nickel, acteur direct du volet 138.

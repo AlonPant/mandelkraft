@@ -1,0 +1,10 @@
+kit=13279
+ver=14278
+den=14000
+lot=1328.8
+volet=133
+nomkit=cinabremarkkit
+gdb=cinabremark
+cls=CINABREMARKKIT
+chemin=addons/mandelkrafter/ai/kits/cinabre/cinabremark.gd
+resume=metier cinabremark : Cinabres de clavier : marqueur et recherche rapide par empreinte pour la famille cinabre, acteur direct du volet 133.

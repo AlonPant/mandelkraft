@@ -140,7 +140,7 @@ class MetierBudget:
 		for i: int in range(lignes.size()):
 			if i > 0:
 				texte += "\n"
-			texte += String(lignes[i])
+			texte += str(lignes[i])
 		return texte
 
 class MetierBudget2:
@@ -174,7 +174,7 @@ class MetierBudget2:
 		var i: int = lignes.size()
 		while i > 0:
 			i -= 1
-			var ligne: String = String(lignes[i])
+			var ligne: String = str(lignes[i])
 			var coute: int = estimate_tokens(ligne)
 			if coute > b:
 				ligne = truncate_block(ligne, b)
@@ -301,12 +301,12 @@ class MetierBudget3:
 			lignes.append("modeles retenus (budget " + str(DEFAULT_BUDGET_MO) + " Mo) :")
 			for i: int in range(rec.size()):
 				var e: Dictionary = rec[i] as Dictionary
-				lignes.append("  " + String(e.get("nom", "")) + " : " + str(int(e.get("total_mo", 0))) + " Mo")
+				lignes.append("  " + str(e.get("nom", "")) + " : " + str(int(e.get("total_mo", 0))) + " Mo")
 		var texte: String = ""
 		for i: int in range(lignes.size()):
 			if i > 0:
 				texte += "\n"
-			texte += String(lignes[i])
+			texte += str(lignes[i])
 		return texte
 
 class MetierBudget4:
@@ -377,9 +377,9 @@ class MetierBudget4:
 		if typeof(data) != TYPE_DICTIONARY:
 			return
 		for k in (data as Dictionary).keys():
-			var nom: String = String(k)
+			var nom: String = str(k)
 			var d: Dictionary = (data as Dictionary)[k] as Dictionary
-			_comptes[nom] = {"sel": String(d.get("sel", "")), "empreinte": String(d.get("empreinte", ""))}
+			_comptes[nom] = {"sel": str(d.get("sel", "")), "empreinte": str(d.get("empreinte", ""))}
 
 	func register_account(nom: String, motdepasse: String) -> Dictionary:
 		var out: Dictionary = {"ok": false, "error": ""}
@@ -409,10 +409,10 @@ class MetierBudget4:
 		if not _comptes.has(nom):
 			return false
 		var d: Dictionary = _comptes[nom] as Dictionary
-		var sel_hex: String = String(d.get("sel", ""))
+		var sel_hex: String = str(d.get("sel", ""))
 		if sel_hex == "":
 			return false
-		return _hash(sel_hex + motdepasse) == String(d.get("empreinte", ""))
+		return _hash(sel_hex + motdepasse) == str(d.get("empreinte", ""))
 
 	func has_account(nom: String) -> bool:
 		return _comptes.has(nom)
@@ -444,46 +444,46 @@ func _t_budget_run(args: Dictionary) -> Dictionary:
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("budget_run : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "budget_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "budget_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_budget_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierBudget2 = MetierBudget2.new()
 	var a: Dictionary = {}
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("budget_bilan : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "budget_bilan : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "budget_bilan : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -511,8 +511,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : budget_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : budget_bilan refuse"}
-	var va: String = String(ra.get("resultat", ""))
-	var vb: String = String(rb.get("resultat", ""))
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -521,7 +521,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("probe", PROBE)).strip_edges()
+	var brut: String = str(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -530,11 +530,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = String(morceaux[cg])
+		var tok: String = str(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if String(ws[wi]) != "":
+			if str(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -549,11 +549,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["budget_run", "budget_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"budget_run": "_t_budget_run", "budget_bilan": "_t_budget_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = String(args.get("valeur", ""))
+	var valeur: String = str(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -569,14 +569,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + String(journal[i]))
+		lignes.append(str(i + 1) + " : " + str(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges()
+	var motif: String = str(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -620,11 +620,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -650,27 +650,34 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
 func _sauver() -> bool:
 	return true
+func _empreinte(txt: String) -> int:
+	var total: int = 0
+	var i: int = 0
+	while i < txt.length():
+		total = int((total * 31 + txt.unicode_at(i)) % 2147483647)
+		i += 1
+	return total
 func self_test() -> String:
 	var plan: Array = [[{"action": "budget_run"}, true], [{"action": "budget_bilan"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "budget_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
@@ -691,76 +698,76 @@ extends RefCounted
 func test_budget_run() -> String:
 	var k: Budget = Budget.new()
 	var r: Dictionary = k.run({"action": "budget_run"})
-	if not bool(r.get("ok", false)): return "budget_run : " + String(r.get("error", ""))
-	if String(r.get("resultat", "")).strip_edges() == "":
+	if not bool(r.get("ok", false)): return "budget_run : " + str(r.get("error", ""))
+	if str(r.get("resultat", "")).strip_edges() == "":
 		return "budget_run : resultat vide"
 	return ""
 func test_budget_bilan() -> String:
 	var k: Budget = Budget.new()
 	var r: Dictionary = k.run({"action": "budget_bilan"})
-	if not bool(r.get("ok", false)): return "budget_bilan : " + String(r.get("error", ""))
-	if String(r.get("resultat", "")).strip_edges() == "":
+	if not bool(r.get("ok", false)): return "budget_bilan : " + str(r.get("error", ""))
+	if str(r.get("resultat", "")).strip_edges() == "":
 		return "budget_bilan : resultat vide"
 	return ""
 func test_configurer() -> String:
 	var k: Budget = Budget.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
-	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("mode = strict"):
-		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
 	var k: Budget = Budget.new()
 	k.run({"action": "budget_run"})
 	var r: Dictionary = k.run({"action": "journal"})
-	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("evenement"):
-		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
 	var k: Budget = Budget.new()
 	k.run({"action": "budget_run"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v18b-1072"):
-		return "export_etat sans version : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v18b-1072"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_export_json() -> String:
 	var k: Budget = Budget.new()
 	k.run({"action": "budget_run"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if String(r.get("resultat", "")).substr(0, 1) != "{":
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if str(r.get("resultat", "")).substr(0, 1) != "{":
 		return "export_etat : JSON inattendu"
 	return ""
 func test_recherche() -> String:
 	var k: Budget = Budget.new()
 	k.run({"action": "budget_run"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "budget_run"})
-	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("budget_run"):
-		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("budget_run"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_recherche_vide() -> String:
 	var k: Budget = Budget.new()
 	var r: Dictionary = k.run({"action": "recherche", "motif": "zz_inexistant_zz"})
-	if not bool(r.get("ok", false)): return "recherche vide : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("0 correspondance(s)"):
-		return "recherche vide : comptage inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche vide : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("0 correspondance(s)"):
+		return "recherche vide : comptage inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
 	var k: Budget = Budget.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v18b-1072"):
-		return "version inattendue : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v18b-1072"):
+		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
 	var k: Budget = Budget.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["budget_run", "budget_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "reset", "version"]:
-		if not String(r.get("resultat", "")).contains(outil):
+		if not str(r.get("resultat", "")).contains(outil):
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
@@ -806,14 +813,14 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"action": "budget_run"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
 	var k: Budget = Budget.new()
 	k.run({"action": "budget_run"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
@@ -830,34 +837,34 @@ func test_journal_borne() -> String:
 func test_statistiques() -> String:
 	var k: Budget = Budget.new()
 	var r: Dictionary = k.run({"action": "statistiques"})
-	if not bool(r.get("ok", false)): return "statistiques : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("actions : 0"):
-		return "statistiques : compteur inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("taux de reussite : 0 %"):
-		return "statistiques : taux inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "statistiques : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("actions : 0"):
+		return "statistiques : compteur inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("taux de reussite : 0 %"):
+		return "statistiques : taux inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_paliers() -> String:
 	var k: Budget = Budget.new()
 	var r: Dictionary = k.run({"action": "paliers"})
-	if not bool(r.get("ok", false)): return "paliers : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("plafond : 128"):
-		return "paliers : plafond absent : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "paliers : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plafond : 128"):
+		return "paliers : plafond absent : " + str(r.get("resultat", ""))
 	return ""
 func test_audit() -> String:
 	var k: Budget = Budget.new()
 	var r: Dictionary = k.run({"action": "audit"})
-	if not bool(r.get("ok", false)): return "audit : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("tout conforme"):
-		return "audit : verifications incompletes : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "audit : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("tout conforme"):
+		return "audit : verifications incompletes : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage() -> String:
 	var k: Budget = Budget.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
-	if not bool(r.get("ok", false)): return "calibrage : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("items : 3"):
-		return "calibrage : items inattendus : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("mots : 8"):
-		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("items : 3"):
+		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("mots : 8"):
+		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
 	var k: Budget = Budget.new()
@@ -869,7 +876,7 @@ func test_actions_complete() -> String:
 	for a: String in ["budget_run", "budget_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
 		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + String(r.get("error", ""))
+			return "action " + a + " en echec : " + str(r.get("error", ""))
 	return ""
 func test_plafond() -> String:
 	var k: Budget = Budget.new()

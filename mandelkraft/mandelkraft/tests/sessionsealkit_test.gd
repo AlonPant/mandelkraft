@@ -6,7 +6,7 @@ var k2: SessionSeal = SessionSeal.new()
 func test_sessionseal_seal() -> String:
 	var r: Dictionary = k2.run("sessionseal_seal", {"fichiers": "a.gd,b.gd"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec sessionseal_seal"))
+		return str(r.get("error", "echec sessionseal_seal"))
 	return ""
 
 func test_sessionseal_verify() -> String:
@@ -15,37 +15,37 @@ func test_sessionseal_verify() -> String:
 		return "setup sessionseal_seal;fichiers=a.gd,b.gd en echec"
 	var r: Dictionary = k2.run("sessionseal_verify", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec sessionseal_verify"))
+		return str(r.get("error", "echec sessionseal_verify"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:

@@ -122,7 +122,7 @@ static func shared() -> RefCounted:
 
 func _init() -> void:
 	for k in DEFAULT_CHAINS:
-		_chains[String(k)] = (DEFAULT_CHAINS[k] as Array).duplicate()
+		_chains[str(k)] = (DEFAULT_CHAINS[k] as Array).duplicate()
 
 func register_chain(tache: String, modeles: Array) -> Dictionary:
 	var out: Dictionary = {"ok": false, "error": ""}
@@ -133,7 +133,7 @@ func register_chain(tache: String, modeles: Array) -> Dictionary:
 		out["error"] = "chaine de 1 a " + str(MAX_MODELS) + " modeles attendue"
 		return out
 	for m in modeles:
-		var nom: String = String(m)
+		var nom: String = str(m)
 		if nom.is_empty() or nom.length() > 64:
 			out["error"] = "nom de modele vide ou trop long (64 maximum)"
 			return out
@@ -152,18 +152,18 @@ func chain_for(tache: String) -> Array:
 	return []
 
 func pick(tache: String, charge: int = 0) -> Dictionary:
+	var rang: int = 0
+	var degrade: bool = false
 	var out: Dictionary = {"ok": false, "error": "", "model": "", "rang": 0, "degrade": false}
 	var chaine: Array = chain_for(tache)
 	if (chaine as Array).is_empty():
 		out["error"] = "aucune chaine pour la tache : " + tache
 		return out
-	var rang: int = 0
-	var degrade: bool = false
 	if int(charge) >= CHARGE_SEUIL and (chaine as Array).size() > 1:
 		degrade = true
 		rang = 1
 	while rang < (chaine as Array).size():
-		var candidat: String = String(chaine[rang])
+		var candidat: String = str(chaine[rang])
 		var cle: String = tache + "|" + candidat
 		if int(_failures.get(cle, 0)) < FAIL_LIMIT:
 			out["ok"] = true
@@ -190,8 +190,8 @@ func reset_failures(tache: String) -> int:
 	var remis: int = 0
 	var cles: Array = []
 	for k in _failures:
-		if tache.is_empty() or String(k).begins_with(tache + "|"):
-			cles.append(String(k))
+		if tache.is_empty() or str(k).begins_with(tache + "|"):
+			cles.append(str(k))
 	for k in cles:
 		_failures.erase(k)
 		remis += 1
@@ -228,8 +228,8 @@ func test_chaine_defaut() -> String:
 	var r: RefCounted = _mr()
 	var p: Dictionary = r.call("pick", "tache_inconnue", 0)
 	if not bool(p.get("ok", false)):
-		return "la chaine par defaut devrait repondre : " + String(p.get("error", ""))
-	if String(p.get("model", "")) != "qwen2.5-coder:1.5b":
+		return "la chaine par defaut devrait repondre : " + str(p.get("error", ""))
+	if str(p.get("model", "")) != "qwen2.5-coder:1.5b":
 		return "modele de tete de la chaine par defaut attendu"
 	if bool(p.get("degrade", true)):
 		return "aucune degradation attendue a charge nulle"
@@ -239,9 +239,9 @@ func test_register_et_pick() -> String:
 	var r: RefCounted = _mr()
 	var reg: Dictionary = r.call("register_chain", "code", ["modele_a", "modele_b"])
 	if not bool(reg.get("ok", false)):
-		return "enregistrement attendu ok : " + String(reg.get("error", ""))
+		return "enregistrement attendu ok : " + str(reg.get("error", ""))
 	var p: Dictionary = r.call("pick", "code", 10)
-	if not bool(p.get("ok", false)) or String(p.get("model", "")) != "modele_a":
+	if not bool(p.get("ok", false)) or str(p.get("model", "")) != "modele_a":
 		return "le modele de tete de la chaine code est attendu"
 	if int(p.get("rang", -1)) != 0:
 		return "rang 0 attendu"
@@ -266,7 +266,7 @@ func test_plafond_chaines() -> String:
 	while i < 15:
 		var reg: Dictionary = r.call("register_chain", "tache_" + str(i), ["modele_x"])
 		if not bool(reg.get("ok", false)):
-			return "les 15 chaines supplementaires devraient passer : " + String(reg.get("error", ""))
+			return "les 15 chaines supplementaires devraient passer : " + str(reg.get("error", ""))
 		i += 1
 	var trop: Dictionary = r.call("register_chain", "tache_en_trop", ["modele_x"])
 	if bool(trop.get("ok", true)):
@@ -275,7 +275,7 @@ func test_plafond_chaines() -> String:
 	if not bool(remp.get("ok", false)):
 		return "remplacer une chaine existante devrait rester possible"
 	var p: Dictionary = r.call("pick", "tache_0", 0)
-	if String(p.get("model", "")) != "modele_y":
+	if str(p.get("model", "")) != "modele_y":
 		return "la chaine remplacee devrait etre utilisee"
 	return ""
 
@@ -284,14 +284,14 @@ func test_degradation_charge() -> String:
 	r.call("register_chain", "code", ["modele_a", "modele_b", "modele_c"])
 	var p: Dictionary = r.call("pick", "code", 80)
 	if not bool(p.get("ok", false)):
-		return "pick attendu ok : " + String(p.get("error", ""))
-	if String(p.get("model", "")) != "modele_b" or not bool(p.get("degrade", false)):
+		return "pick attendu ok : " + str(p.get("error", ""))
+	if str(p.get("model", "")) != "modele_b" or not bool(p.get("degrade", false)):
 		return "a charge 80 le modele suivant est attendu (degradation)"
 	var p2: Dictionary = r.call("pick", "code", 70)
-	if String(p2.get("model", "")) != "modele_b":
+	if str(p2.get("model", "")) != "modele_b":
 		return "le seuil de degradation est attendu a 70"
 	var p3: Dictionary = r.call("pick", "code", 69)
-	if String(p3.get("model", "")) != "modele_a":
+	if str(p3.get("model", "")) != "modele_a":
 		return "a charge 69 le modele de tete est attendu"
 	return ""
 
@@ -306,7 +306,7 @@ func test_ecartement_echecs() -> String:
 	if not ecarte:
 		return "le 3e echec consecutif devrait ecarter le modele"
 	var p: Dictionary = r.call("pick", "code", 0)
-	if String(p.get("model", "")) != "modele_b":
+	if str(p.get("model", "")) != "modele_b":
 		return "le modele sain devrait etre choisi apres ecartement"
 	return ""
 
@@ -319,7 +319,7 @@ func test_reset_failures() -> String:
 	if n != 1:
 		return "1 cle d echec remise a zero attendue, obtenu : " + str(n)
 	var p: Dictionary = r.call("pick", "code", 0)
-	if String(p.get("model", "")) != "modele_a":
+	if str(p.get("model", "")) != "modele_a":
 		return "le modele devrait revenir en tete apres reset"
 	return ""
 
@@ -546,11 +546,11 @@ func run_all() -> Dictionary:
 	var passes: int = 0
 	var echecs: Array = []
 	for t: Array in tests:
-		var r: String = String(t[1].call())
+		var r: String = str(t[1].call())
 		if r == "":
 			passes += 1
 		else:
-			echecs.append(String(t[0]) + " : " + r)
+			echecs.append(str(t[0]) + " : " + r)
 	return {"total": tests.size(), "passes": passes, "echecs": echecs.size(), "echoues": echecs}
 '@
 Write-FileUtf8 "$TargetDir/tests/backoff_policy_test.gd" $BackoffPolicyTest
@@ -600,6 +600,7 @@ func configure(categorie: String, max_minute: int, max_heure: int) -> Dictionary
 	return out
 
 func allow(categorie: String) -> Dictionary:
+	var minute: int = 0
 	var out: Dictionary = {"ok": false, "error": "", "minute": 0, "heure": 0}
 	if not _limites.has(categorie):
 		out["error"] = "categorie non configuree : " + categorie
@@ -612,7 +613,6 @@ func allow(categorie: String) -> Dictionary:
 		if int(e) >= seuil_h:
 			gardes.append(int(e))
 	_history[categorie] = gardes
-	var minute: int = 0
 	var seuil_m: int = maintenant - 60000
 	for e in gardes:
 		if int(e) >= seuil_m:
@@ -635,15 +635,15 @@ func allow(categorie: String) -> Dictionary:
 	return out
 
 func usage(categorie: String) -> Dictionary:
+	var minute: int = 0
+	var heure: int = 0
 	var out: Dictionary = {"ok": false, "error": "", "minute": 0, "heure": 0, "max_minute": 0, "max_heure": 0}
 	if not _limites.has(categorie):
 		out["error"] = "categorie non configuree : " + categorie
 		return out
 	var maintenant: int = _msec()
-	var minute: int = 0
 	var seuil_m: int = maintenant - 60000
 	var seuil_h: int = maintenant - 3600000
-	var heure: int = 0
 	for e in (_history[categorie] as Array):
 		if int(e) >= seuil_h:
 			heure += 1
@@ -675,8 +675,8 @@ func report() -> String:
 		return "quotas : aucune categorie configuree."
 	var lignes: Array = []
 	for c in categories():
-		var u: Dictionary = usage(String(c))
-		lignes.append(String(c) + " : " + str(int(u.get("minute", 0))) + "/" + str(int(u.get("max_minute", 0))) + " par minute, " + str(int(u.get("heure", 0))) + "/" + str(int(u.get("max_heure", 0))) + " par heure")
+		var u: Dictionary = usage(str(c))
+		lignes.append(str(c) + " : " + str(int(u.get("minute", 0))) + "/" + str(int(u.get("max_minute", 0))) + " par minute, " + str(int(u.get("heure", 0))) + "/" + str(int(u.get("max_heure", 0))) + " par heure")
 	return "quotas : " + " ; ".join(lignes)
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/rate_limiter.gd" $RateLimiter
@@ -720,7 +720,7 @@ func test_quota_minute() -> String:
 	var a3: Dictionary = r.call("allow", "cloud")
 	if bool(a3.get("ok", true)):
 		return "le 3e appel dans la minute devrait etre refuse"
-	if not String(a3.get("error", "")).contains("minute"):
+	if not str(a3.get("error", "")).contains("minute"):
 		return "l erreur devrait mentionner le quota minute"
 	return ""
 
@@ -747,7 +747,7 @@ func test_quota_heure() -> String:
 	var a3: Dictionary = r.call("allow", "export")
 	if bool(a3.get("ok", true)):
 		return "le 3e appel de l heure devrait etre refuse"
-	if not String(a3.get("error", "")).contains("heure"):
+	if not str(a3.get("error", "")).contains("heure"):
 		return "l erreur devrait mentionner le quota heure"
 	return ""
 
@@ -786,9 +786,9 @@ func test_categories_et_report() -> String:
 	r.call("configure", "b", 5, 5)
 	r.call("configure", "a", 5, 5)
 	var cats: Array = r.call("categories")
-	if cats.size() != 2 or String(cats[0]) != "a":
+	if cats.size() != 2 or str(cats[0]) != "a":
 		return "les categories devraient etre triees"
-	var texte: String = String(r.call("report"))
+	var texte: String = str(r.call("report"))
 	if texte.is_empty() or not texte.contains("a :"):
 		return "un rapport lisible est attendu"
 	return ""
@@ -968,7 +968,7 @@ func generate_completion(prompt_id: String, prompt: String, model: String = "") 
 	if model != "":
 		chosen = model
 	var parsed: Array = _parse_host()
-	var host_name: String = String(parsed[0])
+	var host_name: String = str(parsed[0])
 	var host_port: int = int(parsed[1])
 	_http = HTTPClient.new()
 	var err: int = _http.connect_to_host(host_name, host_port)
@@ -1077,7 +1077,7 @@ func _parse_stream_line(line: String) -> void:
 	var parsed: Variant = json.data
 	if parsed is Dictionary:
 		data = parsed
-	var token: String = String(data.get("response", ""))
+	var token: String = str(data.get("response", ""))
 	if token != "":
 		_full += token
 		token_received.emit(_prompt_id, token)
@@ -1152,7 +1152,7 @@ func _on_models_done(_result: int, code: int, _headers: PackedStringArray, body:
 	var models: Array = data.get("models", [])
 	for m in models:
 		var md: Dictionary = m
-		names.append(String(md.get("name", "")))
+		names.append(str(md.get("name", "")))
 	models_listed.emit(names)
 '@
 $OllamaClientPath = "$TargetDir/servers/ollama/ollama_client.gd"
@@ -1281,7 +1281,7 @@ func _on_done(_result: int, code: int, _headers: PackedStringArray, body: Packed
 		var parts: Array = content.get("parts", [])
 		if parts.size() > 0:
 			var part: Dictionary = parts[0]
-			text_out = String(part.get("text", ""))
+			text_out = str(part.get("text", ""))
 	state_changed.emit(true, "saga en ligne")
 	token_received.emit(_prompt_id, text_out)
 	response_received.emit(_prompt_id, text_out)
@@ -1459,7 +1459,7 @@ func _consume(chunk: PackedByteArray) -> void:
 		var info: Dictionary = parse_sse_line(line)
 		if not bool(info.get("valid", false)):
 			continue
-		var delta: String = String(info.get("text", ""))
+		var delta: String = str(info.get("text", ""))
 		if delta != "":
 			_full += delta
 			token_received.emit(_prompt_id, delta)
@@ -1492,7 +1492,7 @@ func parse_sse_line(line: String) -> Dictionary:
 		var cval: Variant = candidates[0]
 		if cval is Dictionary:
 			cand = cval
-			var finish: String = String(cand.get("finishReason", ""))
+			var finish: String = str(cand.get("finishReason", ""))
 			if finish != "":
 				done = true
 			var content: Dictionary = {}
@@ -1504,7 +1504,7 @@ func parse_sse_line(line: String) -> Dictionary:
 					var part: Dictionary = {}
 					if p is Dictionary:
 						part = p
-						delta += String(part.get("text", ""))
+						delta += str(part.get("text", ""))
 	return {"valid": true, "text": delta, "done": done}
 
 func _flush_buffer() -> void:
@@ -1514,7 +1514,7 @@ func _flush_buffer() -> void:
 	_buffer = PackedByteArray()
 	var info: Dictionary = parse_sse_line(text)
 	if bool(info.get("valid", false)):
-		var delta: String = String(info.get("text", ""))
+		var delta: String = str(info.get("text", ""))
 		if delta != "":
 			_full += delta
 			token_received.emit(_prompt_id, delta)
@@ -1553,7 +1553,7 @@ var errors: Array = []
 
 func _noter_erreur(msg: String) -> void:
 	## recepteur nomme du signal error_occurred (jamais de lambda).
-	errors.append(String(msg))
+	errors.append(str(msg))
 
 func _make_client() -> Node:
 	var script: GDScript = load("res://servers/llm/saga_stream.gd")
@@ -1569,8 +1569,8 @@ func test_sse_delta_texte() -> String:
 	var info: Dictionary = client.parse_sse_line(line)
 	if not bool(info.get("valid", false)):
 		return "une ligne sse correcte devrait etre valide"
-	if String(info.get("text", "")) != "bonjour":
-		return "delta attendu bonjour, obtenu : " + String(info.get("text", ""))
+	if str(info.get("text", "")) != "bonjour":
+		return "delta attendu bonjour, obtenu : " + str(info.get("text", ""))
 	return ""
 
 func test_sse_fin_de_generation() -> String:
@@ -1581,7 +1581,7 @@ func test_sse_fin_de_generation() -> String:
 	var info: Dictionary = client.parse_sse_line(line)
 	if not bool(info.get("done", false)):
 		return "un fragment avec finishReason devrait marquer la fin"
-	if String(info.get("text", "")) != "ok":
+	if str(info.get("text", "")) != "ok":
 		return "le texte du fragment final devrait etre conserve"
 	return ""
 
@@ -1603,8 +1603,8 @@ func test_sse_fragment_multiparts() -> String:
 		return "saga_stream.gd introuvable"
 	var line: String = "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"a\"},{\"text\":\"b\"}]}}]}"
 	var info: Dictionary = client.parse_sse_line(line)
-	if String(info.get("text", "")) != "ab":
-		return "les parts multiples devraient se concatener, obtenu : " + String(info.get("text", ""))
+	if str(info.get("text", "")) != "ab":
+		return "les parts multiples devraient se concatener, obtenu : " + str(info.get("text", ""))
 	return ""
 
 func test_chemin_requete_sse() -> String:
@@ -1632,7 +1632,7 @@ func test_cle_absente_refusee() -> String:
 	client.generate_completion("t_cle", "coucou")
 	if errors.is_empty():
 		return "une cle absente devrait emettre error_occurred"
-	var msg: String = String(errors[0])
+	var msg: String = str(errors[0])
 	if not msg.contains("cle"):
 		return "le message d erreur devrait mentionner la cle : " + msg
 	return ""
@@ -1925,7 +1925,7 @@ func test_ferme_autorise() -> String:
 	var cb: RefCounted = _cb(3, 60)
 	if not bool(cb.call("autorise")):
 		return "un coupe-circuit neuf devrait autoriser"
-	if String(cb.get("etat")) != "ferme":
+	if str(cb.get("etat")) != "ferme":
 		return "etat initial attendu : ferme"
 	return ""
 
@@ -1938,7 +1938,7 @@ func test_ouverture_apres_seuil() -> String:
 	cb.call("echec")
 	if bool(cb.call("autorise")):
 		return "3 echecs devraient ouvrir le circuit"
-	if String(cb.get("etat")) != "ouvert":
+	if str(cb.get("etat")) != "ouvert":
 		return "etat attendu : ouvert"
 	return ""
 
@@ -1950,7 +1950,7 @@ func test_sonde_apres_repos() -> String:
 	_t += 60
 	if not bool(cb.call("autorise")):
 		return "apres le repos, une sonde devrait etre autorisee"
-	if String(cb.get("etat")) != "mi_ouvert":
+	if str(cb.get("etat")) != "mi_ouvert":
 		return "etat attendu : mi_ouvert"
 	return ""
 
@@ -1960,7 +1960,7 @@ func test_succes_referme() -> String:
 	_t += 60
 	cb.call("autorise")
 	cb.call("succes")
-	if String(cb.get("etat")) != "ferme":
+	if str(cb.get("etat")) != "ferme":
 		return "un succes en mi_ouvert devrait refermer"
 	if int(cb.get("echecs")) != 0:
 		return "le compteur d echecs devrait etre remis a zero"
@@ -1972,7 +1972,7 @@ func test_echec_en_sonde_rouvre() -> String:
 	_t += 60
 	cb.call("autorise")
 	cb.call("echec")
-	if String(cb.get("etat")) != "ouvert":
+	if str(cb.get("etat")) != "ouvert":
 		return "un echec en mi_ouvert devrait rouvrir"
 	if bool(cb.call("autorise")):
 		return "le circuit rouvert devrait refuser"
@@ -1985,7 +1985,7 @@ func test_succes_reset_compteur() -> String:
 	cb.call("succes")
 	cb.call("echec")
 	cb.call("echec")
-	if String(cb.get("etat")) == "ouvert":
+	if str(cb.get("etat")) == "ouvert":
 		return "apres un succes, 2 nouveaux echecs ne devraient pas suffire"
 	return ""
 

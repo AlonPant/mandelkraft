@@ -90,7 +90,7 @@ func rappel(cle: String):
 func contient(cle: String, x: int, y: int) -> bool:
 	if not _elements.has(cle): return false
 	var e: Dictionary = _elements[cle]
-	if String(e["genre"]) == "point": return int(e["x"]) == x and int(e["y"]) == y
+	if str(e["genre"]) == "point": return int(e["x"]) == x and int(e["y"]) == y
 	return x >= int(e["x"]) and x < int(e["x"]) + int(e["l"]) and y >= int(e["y"]) and y < int(e["y"]) + int(e["h"])
 func proches(x: int, y: int, rayon: int) -> Array:
 	var resultats: Array = []
@@ -100,7 +100,7 @@ func proches(x: int, y: int, rayon: int) -> Array:
 		var e: Dictionary = _elements[cle]
 		var dx: int = int(e["x"]) - x
 		var dy: int = int(e["y"]) - y
-		if dx * dx + dy * dy <= rayon * rayon: resultats.append(String(cle))
+		if dx * dx + dy * dy <= rayon * rayon: resultats.append(str(cle))
 	return resultats
 func oublie(cle: String) -> bool:
 	if not _elements.has(cle): return false
@@ -111,7 +111,7 @@ func rapport() -> Dictionary:
 	var points: int = 0
 	var zones: int = 0
 	for cle in _elements.keys():
-		if String(_elements[cle]["genre"]) == "point": points = points + 1
+		if str(_elements[cle]["genre"]) == "point": points = points + 1
 		else: zones = zones + 1
 	return {"total": _elements.size(), "plafond": ELEMENTS_MAX, "points": points, "zones": zones, "notes": _nb_notes}
 func sauve_etat() -> bool:
@@ -145,15 +145,15 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["note_point", "note_zone", "rappel", "contient", "proches", "oublie", "rapport", "sauve_etat", "charge_etat", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func posmem_ops_outil(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
+	var action: String = str(args.get("action", ""))
 	if action == "note_point":
-		var fait: bool = note_point(String(args.get("cle", "")), int(args.get("x", 0)), int(args.get("y", 0)))
+		var fait: bool = note_point(str(args.get("cle", "")), int(args.get("x", 0)), int(args.get("y", 0)))
 		return {"ok": fait, "resultat": fait, "error": ""}
 	if action == "note_zone":
-		var fait_zone: bool = note_zone(String(args.get("cle", "")), int(args.get("x", 0)), int(args.get("y", 0)), int(args.get("l", 0)), int(args.get("h", 0)))
+		var fait_zone: bool = note_zone(str(args.get("cle", "")), int(args.get("x", 0)), int(args.get("y", 0)), int(args.get("l", 0)), int(args.get("h", 0)))
 		return {"ok": fait_zone, "resultat": fait_zone, "error": ""}
 	if action == "proches":
 		var trouves: Array = proches(int(args.get("x", 0)), int(args.get("y", 0)), int(args.get("rayon", 0)))
@@ -162,12 +162,12 @@ func posmem_ops_outil(args: Dictionary) -> Dictionary:
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"rapport": rapport, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "note_point": return note_point(String(args.get("cle", "")), int(args.get("x", 0)), int(args.get("y", 0)))
-	if action == "note_zone": return note_zone(String(args.get("cle", "")), int(args.get("x", 0)), int(args.get("y", 0)), int(args.get("l", 0)), int(args.get("h", 0)))
-	if action == "rappel": return rappel(String(args.get("cle", "")))
-	if action == "contient": return contient(String(args.get("cle", "")), int(args.get("x", 0)), int(args.get("y", 0)))
+	if action == "note_point": return note_point(str(args.get("cle", "")), int(args.get("x", 0)), int(args.get("y", 0)))
+	if action == "note_zone": return note_zone(str(args.get("cle", "")), int(args.get("x", 0)), int(args.get("y", 0)), int(args.get("l", 0)), int(args.get("h", 0)))
+	if action == "rappel": return rappel(str(args.get("cle", "")))
+	if action == "contient": return contient(str(args.get("cle", "")), int(args.get("x", 0)), int(args.get("y", 0)))
 	if action == "proches": return proches(int(args.get("x", 0)), int(args.get("y", 0)), int(args.get("rayon", 0)))
-	if action == "oublie": return oublie(String(args.get("cle", "")))
+	if action == "oublie": return oublie(str(args.get("cle", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -184,14 +184,14 @@ func test_points() -> bool:
 	var frache = get_script().new()
 	var ok: bool = frache.note_point("bouton_ok", 10, 20) and not frache.note_point("", 0, 0) and not frache.note_point("hors", COORD_MAX + 1, 0)
 	var p = frache.rappel("bouton_ok")
-	ok = ok and (p is Dictionary) and String(p["genre"]) == "point" and int(p["x"]) == 10 and int(p["y"]) == 20
+	ok = ok and (p is Dictionary) and str(p["genre"]) == "point" and int(p["x"]) == 10 and int(p["y"]) == 20
 	ok = ok and frache.note_point("bouton_ok", 30, 40) and int(frache.rappel("bouton_ok")["x"]) == 30
 	return ok and frache.rappel("absente") == null
 func test_zones() -> bool:
 	var frache = get_script().new()
 	var ok: bool = frache.note_zone("panneau", 100, 100, 50, 30) and not frache.note_zone("mauvais", 0, 0, 0, 30) and not frache.note_zone("mauvais2", 0, 0, 50, 0)
 	var z = frache.rappel("panneau")
-	ok = ok and (z is Dictionary) and String(z["genre"]) == "zone" and int(z["l"]) == 50 and int(z["h"]) == 30
+	ok = ok and (z is Dictionary) and str(z["genre"]) == "zone" and int(z["l"]) == 50 and int(z["h"]) == 30
 	return ok and frache.oublie("panneau") and not frache.oublie("panneau") and frache.rappel("panneau") == null
 func test_contient() -> bool:
 	var frache = get_script().new()
@@ -205,7 +205,7 @@ func test_proches() -> bool:
 	frache.note_point("a", 0, 0)
 	frache.note_point("b", 3, 4)
 	frache.note_point("c", 100, 100)
-	var ok: bool = frache.proches(0, 0, 0).size() == 1 and String(frache.proches(0, 0, 0)[0]) == "a"
+	var ok: bool = frache.proches(0, 0, 0).size() == 1 and str(frache.proches(0, 0, 0)[0]) == "a"
 	ok = ok and frache.proches(0, 0, 5).size() == 2 and frache.proches(0, 0, 200).size() == 3
 	return ok and frache.proches(0, 0, -1).is_empty() and frache.proches(500, 500, 10).is_empty()
 func test_plafonds() -> bool:
@@ -238,7 +238,7 @@ func test_run() -> bool:
 	var mauvais = frache.run("posmem_ops", {"action": "inconnue"})
 	ok = ok and (mauvais is Dictionary) and not bool(mauvais["ok"]) and frache.run("posmem_ops", {}).has("error")
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and noms.has("note_zone") and noms.has(String(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
+	ok = ok and noms.has("note_zone") and noms.has(str(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
 	return ok and int(frache.run("rapport", {})["total"]) == 1 and frache.run("contient", {"cle": "k", "x": 1, "y": 2}) == true and frache.run("oublie", {"cle": "k"}) == true
 '@
 $DocMd = @'

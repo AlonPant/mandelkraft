@@ -1,0 +1,10 @@
+kit=13895
+ver=14894
+den=14000
+lot=1390.4
+volet=139
+nomkit=peltrepickkit
+gdb=peltrepick
+cls=PELTREPICKKIT
+chemin=addons/mandelkrafter/ai/kits/peltre/peltrepick.gd
+resume=metier peltrepick : Peltres de sapin : echantillonneur selectif pondere pour la famille peltre, acteur direct du volet 139.

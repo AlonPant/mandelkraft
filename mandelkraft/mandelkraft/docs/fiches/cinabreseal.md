@@ -1,0 +1,10 @@
+kit=13274
+ver=14273
+den=14000
+lot=1328.3
+volet=133
+nomkit=cinabresealkit
+gdb=cinabreseal
+cls=CINABRESEALKIT
+chemin=addons/mandelkrafter/ai/kits/cinabre/cinabreseal.gd
+resume=metier cinabreseal : Cinabres de clavier : registre canonique signe pour la famille cinabre, acteur direct du volet 133.

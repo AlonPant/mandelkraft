@@ -234,7 +234,8 @@ _T_	return true
 
 $GD_BLOCS_SOURCE = @"
 
-_T_# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
+_T_
+# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
 _T_func _trier(liste: Array, champ: String) -> Array:
 _T_	var sortie: Array = []
 _T_	var numerique: bool = champ == "id"
@@ -494,7 +495,8 @@ _T_	var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "tota
 _T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 _T_	return res
 
-_T_# --- handler _h_run v1.7 : statistiques bornees avec mediane et ecart type ---
+_T_
+# --- handler _h_run v1.7 : statistiques bornees avec mediane et ecart type ---
 _T_func _h_run(args: Dictionary) -> Dictionary:
 _T_	var base: Array = entrees
 _T_	var fournies: Variant = args.get("items")

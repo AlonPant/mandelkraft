@@ -1,0 +1,10 @@
+kit=13003
+ver=14002
+den=14000
+lot=1301.2
+volet=131
+nomkit=iceberglogkit
+gdb=iceberglog
+cls=ICEBERGLOGKIT
+chemin=addons/mandelkrafter/ai/kits/iceberg/iceberglog.gd
+resume=metier iceberglog : Icebergs de piton : journal avec rotation et lecture rejouable pour la famille iceberg, acteur direct du volet 131.

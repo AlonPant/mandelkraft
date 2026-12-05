@@ -1,0 +1,10 @@
+kit=13055
+ver=14054
+den=14000
+lot=1306.4
+volet=131
+nomkit=jouetplankkit
+gdb=jouetplank
+cls=JOUETPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/jouet/jouetplank.gd
+resume=metier jouetplank : Jouets de prisme : cadre de resultats planifies et revus pour la famille jouet, acteur direct du volet 131.

@@ -54,7 +54,7 @@ func test_taille_seuil() -> bool:
 func test_rapport_par_scene() -> bool:
 	var k: SceneMetrics = _k()
 	var r: Dictionary = k.run({"action": "scenemetrics_report", "scenes": {"a": {"noeuds": 1, "ressources": 0, "taille": 10, "profondeur": 1}, "b": {"noeuds": 2, "ressources": 0, "taille": 20, "profondeur": 1}}})
-	if not String(r.get("resultat", "")).contains("scenes : 2/"):
+	if not str(r.get("resultat", "")).contains("scenes : 2/"):
 		return false
 	return true
 
@@ -71,7 +71,7 @@ func test_plafond() -> bool:
 	for i: int in range(100):
 		scenes["s" + str(i)] = {"noeuds": 1, "ressources": 0, "taille": 1, "profondeur": 1}
 	var r: Dictionary = k.run({"action": "scenemetrics_report", "scenes": scenes})
-	if not String(r.get("resultat", "")).contains("scenes : " + str(PLAFOND_SCENES) + "/"):
+	if not str(r.get("resultat", "")).contains("scenes : " + str(PLAFOND_SCENES) + "/"):
 		return false
 	return true
 
@@ -96,12 +96,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "scenemetrics_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: SceneMetrics = SceneMetrics.new("user://t_scenemetricskit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "scenemetrics_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "scenemetrics_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

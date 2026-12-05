@@ -1,0 +1,10 @@
+kit=13755
+ver=14754
+den=14000
+lot=1376.4
+volet=138
+nomkit=mosaiqueplankkit
+gdb=mosaiqueplank
+cls=MOSAIQUEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/mosaique/mosaiqueplank.gd
+resume=metier mosaiqueplank : Mosaiques de pinceau : cadre de resultats planifies et revus pour la famille mosaique, acteur direct du volet 138.

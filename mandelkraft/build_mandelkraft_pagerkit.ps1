@@ -63,7 +63,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _nb_pages() -> int:
@@ -74,7 +74,7 @@ func _nb_pages() -> int:
 
 func _t_pager_open(args: Dictionary) -> Dictionary:
 	## ouvre un texte (liste de lignes ou texte multi-lignes) ; page demandee optionnelle.
-	var contenu: String = String(args.get("texte", ""))
+	var contenu: String = str(args.get("texte", ""))
 	if contenu == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte manquant"}
@@ -94,13 +94,13 @@ func _t_pager_open(args: Dictionary) -> Dictionary:
 
 func _t_pager_search(args: Dictionary) -> Dictionary:
 	## cherche une chaine dans le texte ouvert ; renvoie les numeros de lignes (plafond 20).
-	var motif: String = String(args.get("motif", ""))
+	var motif: String = str(args.get("motif", ""))
 	if motif == "" or texte.is_empty():
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "motif manquant ou texte non ouvert"}
 	var trouves: Array = []
 	for i: int in range(texte.size()):
-		if String(texte[i]).contains(motif):
+		if str(texte[i]).contains(motif):
 			trouves.append(str(i + 1))
 			if trouves.size() >= 20:
 				break
@@ -141,11 +141,11 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "pager_open", "texte": "l1\nl2\nl3"})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("page 1/1"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("page 1/1"):
 	echecs += 1
 	notes.append("page unique attendue")
 var r2: Dictionary = run({"action": "pager_search", "motif": "l2"})
-if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).contains("lignes : 2"):
+if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("lignes : 2"):
 	echecs += 1
 	notes.append("recherche attendue")
 var r3: Dictionary = run({"action": "pager_open", "texte": ""})
@@ -167,7 +167,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "texte": texte, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("texte") and typeof(d["texte"]) == TYPE_ARRAY:
 		texte = d["texte"]
@@ -181,7 +181,7 @@ func _t_pager_export(args: Dictionary) -> Dictionary:
 
 func _t_pager_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -266,7 +266,7 @@ func _k() -> Pager:
 func test_une_page() -> bool:
 	var k: Pager = _k()
 	var r: Dictionary = k.run({"action": "pager_open", "texte": "a\nb"})
-	if not String(r.get("resultat", "")).contains("page 1/1"):
+	if not str(r.get("resultat", "")).contains("page 1/1"):
 		return false
 	return true
 
@@ -276,7 +276,7 @@ func test_plusieurs_pages() -> bool:
 	for i: int in range(45):
 		gros += "l" + str(i) + "\n"
 	var r: Dictionary = k.run({"action": "pager_open", "texte": gros})
-	if not String(r.get("resultat", "")).contains("page 1/3"):
+	if not str(r.get("resultat", "")).contains("page 1/3"):
 		return false
 	return true
 
@@ -286,7 +286,7 @@ func test_page_demandee() -> bool:
 	for i: int in range(45):
 		gros += "l" + str(i) + "\n"
 	var r: Dictionary = k.run({"action": "pager_open", "texte": gros, "page": 1})
-	if not String(r.get("resultat", "")).contains("page 2/3"):
+	if not str(r.get("resultat", "")).contains("page 2/3"):
 		return false
 	return true
 
@@ -294,7 +294,7 @@ func test_recherche_trouvee() -> bool:
 	var k: Pager = _k()
 	k.run({"action": "pager_open", "texte": "alpha\nbeta"})
 	var r: Dictionary = k.run({"action": "pager_search", "motif": "beta"})
-	if not String(r.get("resultat", "")).contains("lignes : 2"):
+	if not str(r.get("resultat", "")).contains("lignes : 2"):
 		return false
 	return true
 
@@ -302,7 +302,7 @@ func test_recherche_absente() -> bool:
 	var k: Pager = _k()
 	k.run({"action": "pager_open", "texte": "alpha"})
 	var r: Dictionary = k.run({"action": "pager_search", "motif": "omega"})
-	if not String(r.get("resultat", "")).contains("aucune occurrence"):
+	if not str(r.get("resultat", "")).contains("aucune occurrence"):
 		return false
 	return true
 
@@ -334,12 +334,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "pager_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Pager = Pager.new("user://t_pagerkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "pager_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "pager_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

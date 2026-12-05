@@ -1,0 +1,10 @@
+kit=13240
+ver=14239
+den=14000
+lot=1324.9
+volet=133
+nomkit=cardaminelogkit
+gdb=cardaminelog
+cls=CARDAMINELOGKIT
+chemin=addons/mandelkrafter/ai/kits/cardamine/cardaminelog.gd
+resume=metier cardaminelog : Cardamines de chaudron : journal avec rotation et lecture rejouable pour la famille cardamine, acteur direct du volet 133.

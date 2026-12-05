@@ -1,0 +1,10 @@
+kit=14006
+ver=15005
+den=15000
+lot=1401.5
+volet=141
+nomkit=radiummarkkit
+gdb=radiummark
+cls=RADIUMMARKKIT
+chemin=addons/mandelkrafter/ai/kits/radium/radiummark.gd
+resume=metier radiummark : Radiums de thym : marqueur et recherche rapide par empreinte pour la famille radium, acteur direct du volet 141.

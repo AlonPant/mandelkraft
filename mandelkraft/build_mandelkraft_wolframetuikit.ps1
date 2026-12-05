@@ -70,7 +70,7 @@ func ecrire_journal(impact: String) -> void:
 
 func configurer(options: Dictionary) -> String:
 	if options.has("canal"):
-		canal = String(options["canal"])
+		canal = str(options["canal"])
 	if options.has("plafond"):
 		var plafond: int = int(options["plafond"])
 		if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
@@ -85,7 +85,7 @@ func configurer(options: Dictionary) -> String:
 func _h_wolframetui_run(args: Dictionary) -> String:
 	var etiquette: String = "sans-etiquette"
 	if args.has("etiquette"):
-		etiquette = String(args["etiquette"])
+		etiquette = str(args["etiquette"])
 	var empreinte: int = hash_probe(etiquette)
 	etat["derniere"] = etiquette
 	etat["empreinte"] = empreinte
@@ -97,7 +97,7 @@ func _h_wolframetui_run(args: Dictionary) -> String:
 func _h_wolframetui_report(args: Dictionary) -> String:
 	var sujet: String = "etat"
 	if args.has("sujet"):
-		sujet = String(args["sujet"])
+		sujet = str(args["sujet"])
 	ecrire_journal("exec " + OUTIL_2)
 	return "report wolframetui " + sujet + " jetons " + str(etat.size())
 
@@ -130,7 +130,7 @@ func hash_probe(texte: String) -> int:
 func run(args: Dictionary) -> String:
 	var action: String = ""
 	if args.has("action"):
-		action = String(args["action"])
+		action = str(args["action"])
 	if action == OUTIL_1:
 		return _h_wolframetui_run(args)
 	if action == OUTIL_2:
@@ -156,7 +156,7 @@ func recherche_motif(motif: String) -> int:
 		return -1
 	var touches: int = 0
 	for clef in etat.keys():
-		if String(clef).find(motif) >= 0:
+		if str(clef).find(motif) >= 0:
 			touches += 1
 	return touches
 
@@ -175,7 +175,7 @@ func joindre(lignes: Array) -> String:
 	while idx < lignes.size():
 		if idx > 0:
 			sortie += String.chr(10)
-		sortie += String(lignes[idx])
+		sortie += str(lignes[idx])
 		idx += 1
 	return sortie
 
@@ -218,7 +218,7 @@ func reservation_clef(clef: String, valeur: String) -> String:
 func liste_clefs(prefixe: String) -> Array:
 	var sortie: Array = []
 	for clef in etat.keys():
-		if String(clef).begins_with(prefixe):
+		if str(clef).begins_with(prefixe):
 			sortie.append(clef)
 	return sortie
 
@@ -262,7 +262,7 @@ func memo_lineaire(profondeur: int) -> Array:
 func fusion_prefixes(prefixes: Array) -> Dictionary:
 	var sortie: Dictionary = {}
 	for prefixe in prefixes:
-		sortie["fusion_" + String(prefixe)] = empreinte_fiche() + String(prefixe).length()
+		sortie["fusion_" + str(prefixe)] = empreinte_fiche() + str(prefixe).length()
 	return sortie
 
 func empreinte_fiche() -> int:
@@ -354,7 +354,7 @@ func test_reset_export() -> String:
 	if avant.has("cle_test"):
 		return "ECHEC cle_test"
 	var sortie: Dictionary = reset()
-	if String(sortie["reset"]) != KIT_NOM:
+	if str(sortie["reset"]) != KIT_NOM:
 		return "ECHEC reset"
 	return "OK reset"
 
@@ -400,7 +400,7 @@ func self_test() -> Dictionary:
 	rapport["extension_6"] = test_extension_6()
 	var ok: int = 0
 	for clef in rapport.keys():
-		if String(rapport[clef]).begins_with("OK"):
+		if str(rapport[clef]).begins_with("OK"):
 			ok += 1
 	rapport["score"] = str(ok) + "/12"
 	return rapport

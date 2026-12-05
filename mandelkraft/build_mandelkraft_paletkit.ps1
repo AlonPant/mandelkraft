@@ -66,7 +66,7 @@ extends RefCounted
 const MAX_ECHANTILLONS: int = 4096
 
 func run(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("path", ""))
+	var chemin: String = str(args.get("path", ""))
 	if chemin == "":
 		return {"ok": false, "error": "argument path manquant"}
 	if not FileAccess.file_exists(chemin):
@@ -109,7 +109,7 @@ func run(args: Dictionary) -> Dictionary:
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append(str(couleurs.size()) + " couleur(s) dominante(s) de " + chemin + " (" + str(total) + " echantillons)")
 	for v in couleurs:
-		lignes.append("  " + String(v))
+		lignes.append("  " + str(v))
 	return {"ok": true, "couleurs": Array(couleurs), "resultat": "\n".join(lignes)}
 
 ## comparateur nomme (convention : pas de lambda).
@@ -131,7 +131,7 @@ func self_test() -> Dictionary:
 	elif (r.get("couleurs", []) as Array).is_empty():
 		echecs += 1
 		notes.append("extract : aucune couleur")
-	elif not String((r.get("couleurs", []) as Array)[0]).begins_with("#ff0000"):
+	elif not str((r.get("couleurs", []) as Array)[0]).begins_with("#ff0000"):
 		echecs += 1
 		notes.append("extract : rouge attendu en premier")
 	var e1: Dictionary = run({"path": "user://zk_absent.png"})
@@ -153,10 +153,10 @@ extends RefCounted
 ## gradient (snippet Gradient). Reutilise palette_extract. ascii pur.
 
 func run(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("path", ""))
+	var chemin: String = str(args.get("path", ""))
 	if chemin == "":
 		return {"ok": false, "error": "argument path manquant"}
-	var format: String = String(args.get("format", "txt"))
+	var format: String = str(args.get("format", "txt"))
 	if not ["gd", "txt", "gradient"].has(format):
 		return {"ok": false, "error": "format inconnu : " + format + " (gd, txt, gradient)"}
 	var pe_path: String = "res://addons/mandelkrafter/ai/tools/palette_extract.gd"
@@ -165,27 +165,27 @@ func run(args: Dictionary) -> Dictionary:
 	var pe: RefCounted = load(pe_path).new()
 	var ex: Dictionary = pe.call("run", {"path": chemin, "n": int(args.get("n", 6))})
 	if not bool(ex.get("ok", false)):
-		return {"ok": false, "error": String(ex.get("error", "extraction impossible"))}
+		return {"ok": false, "error": str(ex.get("error", "extraction impossible"))}
 	var hexs: PackedStringArray = PackedStringArray()
 	for v in ex.get("couleurs", []) as Array:
-		hexs.append(String(v).split(" ")[0])
-	var nom: String = String(args.get("nom", "PALETTE"))
+		hexs.append(str(v).split(" ")[0])
+	var nom: String = str(args.get("nom", "PALETTE"))
 	var lignes: PackedStringArray = PackedStringArray()
 	match format:
 		"txt":
 			for v in hexs:
-				lignes.append(String(v))
+				lignes.append(str(v))
 		"gd":
 			var couleurs_gd: PackedStringArray = PackedStringArray()
 			for v in hexs:
-				couleurs_gd.append("Color(\"" + String(v) + "\")")
+				couleurs_gd.append("Color(\"" + str(v) + "\")")
 			lignes.append("const " + nom.to_upper() + ": PackedColorArray = PackedColorArray([" + ", ".join(couleurs_gd) + "])")
 		"gradient":
 			lignes.append("var g := Gradient.new()")
 			var n: int = hexs.size()
 			for i in range(n):
 				var offset: float = 0.0 if n == 1 else float(i) / float(n - 1)
-				lignes.append("g.add_point(" + str(snappedf(offset, 0.001)) + ", Color(\"" + String(hexs[i]) + "\"))")
+				lignes.append("g.add_point(" + str(snappedf(offset, 0.001)) + ", Color(\"" + str(hexs[i]) + "\"))")
 	var resultat: String = "\n".join(lignes)
 	return {"ok": true, "format": format, "couleurs": Array(hexs), "resultat": resultat}
 
@@ -199,7 +199,7 @@ func self_test() -> Dictionary:
 	img.save_png(tmp)
 	for format in ["txt", "gd", "gradient"]:
 		var r: Dictionary = run({"path": tmp, "format": format, "n": 2})
-		if not bool(r.get("ok", false)) or String(r.get("resultat", "")) == "":
+		if not bool(r.get("ok", false)) or str(r.get("resultat", "")) == "":
 			echecs += 1
 			notes.append("export " + format + " : echec")
 	var e1: Dictionary = run({"path": tmp, "format": "csv"})

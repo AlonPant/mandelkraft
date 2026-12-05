@@ -1,0 +1,10 @@
+kit=13671
+ver=14670
+den=14000
+lot=1368
+volet=137
+nomkit=luteciumledgerkit
+gdb=luteciumledger
+cls=LUTECIUMLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/lutecium/luteciumledger.gd
+resume=metier luteciumledger : Luteciums de panier : etat des evenements horodate pour la famille lutecium, acteur direct du volet 137.

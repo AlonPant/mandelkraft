@@ -31,7 +31,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func classe_de(taille: int) -> String:
@@ -42,7 +42,7 @@ func classe_de(taille: int) -> String:
 	return "gros"
 
 func _t_slab_alloc(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	var taille: int = int(args.get("taille", 0))
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -63,7 +63,7 @@ func _t_slab_alloc(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "alloue : " + cle + " en classe " + classe, "error": "", "classe": classe}
 
 func _t_slab_free(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "" or not allocations.has(cle):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "allocation inconnue : " + cle}
@@ -74,7 +74,7 @@ func _t_slab_free(args: Dictionary) -> Dictionary:
 
 func _liberer(cle: String) -> void:
 	var e: Dictionary = allocations[cle]
-	var classe: String = String(e.get("classe", "petit"))
+	var classe: String = str(e.get("classe", "petit"))
 	occupation[classe] = int(occupation[classe]) - int(e.get("taille", 0))
 	if int(occupation[classe]) < 0:
 		occupation[classe] = 0
@@ -107,12 +107,12 @@ func _t_slab_top(args: Dictionary) -> Dictionary:
 	var totaux: Array = []
 	for c: String in allocations.keys():
 		var e: Dictionary = allocations[c]
-		totaux.append({"cle": c, "taille": int(e.get("taille", 0)), "classe": String(e.get("classe", ""))})
+		totaux.append({"cle": c, "taille": int(e.get("taille", 0)), "classe": str(e.get("classe", ""))})
 	totaux.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("taille", 0)) > int(b.get("taille", 0)))
 	var lignes: Array = []
 	for i: int in range(mini(nombre, totaux.size())):
 		var t: Dictionary = totaux[i]
-		lignes.append(String(t.get("cle", "")) + " : " + str(int(t.get("taille", 0))) + " octet(s) en classe " + String(t.get("classe", "")))
+		lignes.append(str(t.get("cle", "")) + " : " + str(int(t.get("taille", 0))) + " octet(s) en classe " + str(t.get("classe", "")))
 	var texte: String = "top allocations par taille decroissante : " + (", ".join(lignes) if not lignes.is_empty() else "aucune")
 	return {"ok": true, "resultat": texte, "error": "", "top": lignes}
 
@@ -122,7 +122,7 @@ func _t_slab_export(args: Dictionary) -> Dictionary:
 
 func _t_slab_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -140,7 +140,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "allocations": allocations, "entrees": entrees, "occupation": occupation, "defrags": defrags}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("allocations") and typeof(d["allocations"]) == TYPE_DICTIONARY:
 		allocations = d["allocations"]
@@ -175,11 +175,11 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r

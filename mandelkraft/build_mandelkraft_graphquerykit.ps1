@@ -28,13 +28,13 @@ var noeuds: Array = []
 var liens: Array = []
 var journal: Array = []
 func _t_graphquery_run(args: Dictionary) -> Dictionary:
-	var noeuds_txt: String = String(args.get("noeuds", "")).strip_edges()
-	var liens_txt: String = String(args.get("liens", "")).strip_edges()
+	var noeuds_txt: String = str(args.get("noeuds", "")).strip_edges()
+	var liens_txt: String = str(args.get("liens", "")).strip_edges()
 	if noeuds_txt != "":
 		noeuds = noeuds_txt.split(",")
 	if liens_txt != "":
 		liens = liens_txt.split(",")
-	var motif: String = String(args.get("motif", "")).strip_edges()
+	var motif: String = str(args.get("motif", "")).strip_edges()
 	var profondeur: int = clamp(int(args.get("profondeur", 1)), 1, 16)
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -49,16 +49,16 @@ func _t_graphquery_run(args: Dictionary) -> Dictionary:
 		for courant: String in frontiere:
 			for lien: String in liens:
 				var bouts: Array = lien.split(">")
-				if bouts.size() == 2 and String(bouts[0]) == courant and not trouves.has(String(bouts[1])):
-					trouves[String(bouts[1])] = true
+				if bouts.size() == 2 and str(bouts[0]) == courant and not trouves.has(str(bouts[1])):
+					trouves[str(bouts[1])] = true
 					if suivante.size() < PLAFOND:
-						suivante.append(String(bouts[1]))
+						suivante.append(str(bouts[1]))
 		frontiere = suivante
 	var noms: Array = trouves.keys()
 	noms.sort()
 	return {"ok": true, "resultat": "correspondances : " + ", ".join(noms) + " (" + str(noms.size()) + " noeud(s))", "error": ""}
 func _t_graphquery_plan(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges()
+	var motif: String = str(args.get("motif", "")).strip_edges()
 	var profondeur: int = clamp(int(args.get("profondeur", 1)), 1, 16)
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -66,8 +66,8 @@ func _t_graphquery_plan(args: Dictionary) -> Dictionary:
 	entrees.append("plan@" + motif)
 	return {"ok": true, "resultat": "plan : motif " + motif + ", profondeur " + str(profondeur) + ", plafond " + str(PLAFOND) + " resultats", "error": ""}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
-	var valeur: String = String(args.get("valeur", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
+	var valeur: String = str(args.get("valeur", "")).strip_edges()
 	if cle == "" or valeur == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle et valeur requises"}
@@ -84,7 +84,7 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < total:
-		lignes.append(String(journal[i]).split(" ", true, 1)[1])
+		lignes.append(str(journal[i]).split(" ", true, 1)[1])
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(total) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
@@ -94,17 +94,17 @@ func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "chemin": chemin, "config": config, "stats": stats, "entrees": entrees.size(), "journal": journal.size()}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges().to_lower()
+	var motif: String = str(args.get("motif", "")).strip_edges().to_lower()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "motif requis"}
 	var trouves: Array = []
 	for e: String in entrees:
-		if String(e).to_lower().contains(motif):
-			trouves.append("entree : " + String(e))
+		if str(e).to_lower().contains(motif):
+			trouves.append("entree : " + str(e))
 	for j: String in journal:
-		if String(j).to_lower().contains(motif):
-			trouves.append("evenement : " + String(j).split(" ", true, 1)[1])
+		if str(j).to_lower().contains(motif):
+			trouves.append("evenement : " + str(j).split(" ", true, 1)[1])
 	var suite: String = ""
 	if trouves.size() > 0:
 		suite = "\n" + "\n".join(trouves)
@@ -136,11 +136,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -166,7 +166,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -178,15 +178,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "graphquery_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
@@ -200,62 +200,62 @@ extends RefCounted
 func test_graphquery_run() -> String:
 	var k: GraphQuery = GraphQuery.new()
 	var r: Dictionary = k.run({"noeuds": "a,b,c", "liens": "a>b,b>c", "motif": "a", "profondeur": 2, "action": "graphquery_run"})
-	if not bool(r.get("ok", false)): return "graphquery_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("correspondances"):
-		return "graphquery_run : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "graphquery_run : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("correspondances"):
+		return "graphquery_run : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_graphquery_plan() -> String:
 	var k: GraphQuery = GraphQuery.new()
 	k.run({"noeuds": "a,b,c", "liens": "a>b,b>c", "motif": "a", "profondeur": 2, "action": "graphquery_run"})
 	var r: Dictionary = k.run({"motif": "a", "profondeur": 2, "action": "graphquery_plan"})
-	if not bool(r.get("ok", false)): return "graphquery_plan : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("plan :"):
-		return "graphquery_plan : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "graphquery_plan : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plan :"):
+		return "graphquery_plan : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: GraphQuery = GraphQuery.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
-	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("mode = strict"):
-		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
 	var k: GraphQuery = GraphQuery.new()
 	k.run({"noeuds": "a,b,c", "liens": "a>b,b>c", "motif": "a", "profondeur": 2, "action": "graphquery_run"})
 	var r: Dictionary = k.run({"action": "journal"})
-	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("evenement"):
-		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
 	var k: GraphQuery = GraphQuery.new()
 	k.run({"noeuds": "a,b,c", "liens": "a>b,b>c", "motif": "a", "profondeur": 2, "action": "graphquery_run"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v9-845"):
-		return "export_etat sans version : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-845"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_recherche() -> String:
 	var k: GraphQuery = GraphQuery.new()
 	k.run({"noeuds": "a,b,c", "liens": "a>b,b>c", "motif": "a", "profondeur": 2, "action": "graphquery_run"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "graphquery_run"})
-	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("correspondance"):
-		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("correspondance"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
 	var k: GraphQuery = GraphQuery.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v9-845"):
-		return "version inattendue : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-845"):
+		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
 	var k: GraphQuery = GraphQuery.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["graphquery_run", "graphquery_plan", "configurer", "journal", "export_etat", "recherche"]:
-		if not String(r.get("resultat", "")).contains(outil):
+		if not str(r.get("resultat", "")).contains(outil):
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
@@ -294,14 +294,14 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"noeuds": "a,b,c", "liens": "a>b,b>c", "motif": "a", "profondeur": 2, "action": "graphquery_run"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
 	var k: GraphQuery = GraphQuery.new()
 	k.run({"noeuds": "a,b,c", "liens": "a>b,b>c", "motif": "a", "profondeur": 2, "action": "graphquery_run"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""

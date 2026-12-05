@@ -1,0 +1,1 @@
+kit: 25876\nvolet: 259\nlot: 2588\nnomkit: quartzlogkit\ngdb: quartzlog\nchemin: ia/quartz/quartzlog.gd\nversion: 26875\nden: 26000\nresume: Quartz de filon : journal avec rotation et lecture rejouable pour la famille quartz, acteur direct du volet 259.\noutils: quartzlog_run, quartzlog_report\n

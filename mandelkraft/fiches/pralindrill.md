@@ -1,0 +1,1 @@
+kit: 25781\nvolet: 258\nlot: 2579\nnomkit: pralindrillkit\ngdb: pralindrill\nchemin: ia/pralin/pralindrill.gd\nversion: 26780\nden: 26000\nresume: Pralins de chocolaterie : exercice complet de bout en bout avec rapport pour la famille pralin, acteur direct du volet 258.\noutils: pralindrill_run, pralindrill_report\n

@@ -1,0 +1,10 @@
+kit=13732
+ver=14731
+den=14000
+lot=1374.1
+volet=138
+nomkit=molybdenefoldkit
+gdb=molybdenefold
+cls=MOLYBDENEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/molybdene/molybdenefold.gd
+resume=metier molybdenefold : Molybdenes de perche : pliage de cas identiques avec consommation pour la famille molybdene, acteur direct du volet 138.

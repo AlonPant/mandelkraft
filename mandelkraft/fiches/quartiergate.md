@@ -1,0 +1,1 @@
+kit: 25866\nvolet: 259\nlot: 2587\nnomkit: quartiergatekit\ngdb: quartiergate\nchemin: ia/quartier/quartiergate.gd\nversion: 26865\nden: 26000\nresume: Quartiers de caserne : porte d acces avec erreurs explicites et reprise a la barre pour la famille quartier, acteur direct du volet 259.\noutils: quartiergate_run, quartiergate_report\n

@@ -1,0 +1,1 @@
+kit: 25890\nvolet: 259\nlot: 2589\nnomkit: quenouilleledgerkit\ngdb: quenouilleledger\nchemin: ia/quenouille/quenouilleledger.gd\nversion: 26889\nden: 26000\nresume: Quenouilles de fileuse : etat des evenements horodate pour la famille quenouille, acteur direct du volet 259.\noutils: quenouilleledger_run, quenouilleledger_report\n

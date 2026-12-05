@@ -234,7 +234,8 @@ _T_	return true
 
 $GD_BLOCS_SOURCE = @"
 
-_T_# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
+_T_
+# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
 _T_func _trier(liste: Array, champ: String) -> Array:
 _T_	var sortie: Array = []
 _T_	var numerique: bool = champ == "id"
@@ -494,7 +495,8 @@ _T_	var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "tota
 _T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 _T_	return res
 
-_T_# --- handler _h_list v1.7 : liste pagee, filtree, triee ---
+_T_
+# --- handler _h_list v1.7 : liste pagee, filtree, triee ---
 _T_func _h_list(args: Dictionary) -> Dictionary:
 _T_	var page: int = _en_int(args.get("page"), 1)
 _T_	if page < 1:
@@ -534,7 +536,8 @@ _T_	var objet: Dictionary = {"page": page, "total": total, "tri": tri, "filtre":
 _T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 _T_	return res
 
-_T_# --- handler _h_check v1.7 : audit de coherence sur seuil persiste ---
+_T_
+# --- handler _h_check v1.7 : audit de coherence sur seuil persiste ---
 _T_func _h_check(args: Dictionary) -> Dictionary:
 _T_	var mise_a_jour: bool = false
 _T_	var seuil_demande: String = _en_str(args.get("seuil"))

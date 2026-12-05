@@ -1,0 +1,10 @@
+kit=13280
+ver=14279
+den=14000
+lot=1328.9
+volet=133
+nomkit=cinabreguardkit
+gdb=cinabreguard
+cls=CINABREGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/cinabre/cinabreguard.gd
+resume=metier cinabreguard : Cinabres de clavier : sentinelle a seuils avec reprise mesuree pour la famille cinabre, acteur direct du volet 133.

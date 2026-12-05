@@ -23,7 +23,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_inputcheck_audit(args: Dictionary) -> Dictionary:
@@ -44,7 +44,7 @@ func _t_inputcheck_audit(args: Dictionary) -> Dictionary:
 			manquantes.append(a)
 	var par_touche: Dictionary = {}
 	for a: String in touches:
-		var t: String = String(touches[a])
+		var t: String = str(touches[a])
 		if not par_touche.has(t):
 			par_touche[t] = []
 		par_touche[t].append(a)
@@ -118,7 +118,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -130,7 +130,7 @@ func _t_inputcheck_export(args: Dictionary) -> Dictionary:
 
 func _t_inputcheck_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

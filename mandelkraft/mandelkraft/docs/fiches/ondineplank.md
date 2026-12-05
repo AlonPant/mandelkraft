@@ -1,0 +1,10 @@
+kit=13828
+ver=14827
+den=14000
+lot=1383.7
+volet=139
+nomkit=ondineplankkit
+gdb=ondineplank
+cls=ONDINEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/ondine/ondineplank.gd
+resume=metier ondineplank : Ondines de pointe : cadre de resultats planifies et revus pour la famille ondine, acteur direct du volet 139.

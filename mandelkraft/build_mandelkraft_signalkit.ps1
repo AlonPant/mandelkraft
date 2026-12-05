@@ -73,7 +73,7 @@ var _re_emit_direct: RegEx = RegEx.new()
 var _re_connect: RegEx = RegEx.new()
 
 func run(args: Dictionary) -> Dictionary:
-	var cible: String = String(args.get("path", "res://addons/mandelkrafter/ai/"))
+	var cible: String = str(args.get("path", "res://addons/mandelkrafter/ai/"))
 	if cible == "":
 		cible = "res://addons/mandelkrafter/ai/"
 	if _re_decl.compile("^\\s*signal\\s+([a-zA-Z_][a-zA-Z_0-9]*)") != OK:
@@ -96,12 +96,12 @@ func run(args: Dictionary) -> Dictionary:
 	for fichier in fichiers:
 		if total >= PLAFOND_OCCURRENCES:
 			break
-		total = _scan_fichier(String(fichier), entrees, total)
+		total = _scan_fichier(str(fichier), entrees, total)
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append(str(fichiers.size()) + " fichier(s) : " + str(total) + " occurrence(s) signal")
 	for e in entrees:
 		var entree: Dictionary = e
-		lignes.append("  " + String(entree.get("fichier", "")) + ":" + str(entree.get("ligne", 0)) + " " + String(entree.get("type", "")) + " " + String(entree.get("signal", "")))
+		lignes.append("  " + str(entree.get("fichier", "")) + ":" + str(entree.get("ligne", 0)) + " " + str(entree.get("type", "")) + " " + str(entree.get("signal", "")))
 	return {"ok": true, "entrees": entrees, "total": total, "resultat": "\n".join(lignes)}
 
 func _liste_gd(dossier: String, fichiers: PackedStringArray) -> void:
@@ -115,7 +115,7 @@ func _liste_gd(dossier: String, fichiers: PackedStringArray) -> void:
 	noms.sort()
 	sous_dossiers.sort()
 	for n in noms:
-		if String(n).ends_with(".gd") and fichiers.size() < PLAFOND_FICHIERS:
+		if str(n).ends_with(".gd") and fichiers.size() < PLAFOND_FICHIERS:
 			fichiers.append(dossier.path_join(n))
 	for d in sous_dossiers:
 		_liste_gd(dossier.path_join(d), fichiers)
@@ -140,7 +140,7 @@ func _scan_fichier(chemin: String, entrees: Array, total: int) -> int:
 				if total >= PLAFOND_OCCURRENCES:
 					f.close()
 					return total
-				entrees.append({"fichier": chemin, "ligne": ligne_no, "type": String(paire[0]), "signal": m.get_string(1)})
+				entrees.append({"fichier": chemin, "ligne": ligne_no, "type": str(paire[0]), "signal": m.get_string(1)})
 				total += 1
 	f.close()
 	return total
@@ -176,25 +176,25 @@ extends RefCounted
 const PLAFOND: int = 100
 
 func run(args: Dictionary) -> Dictionary:
-	var cible: String = String(args.get("path", "res://addons/mandelkrafter/ai/"))
+	var cible: String = str(args.get("path", "res://addons/mandelkrafter/ai/"))
 	var ss_path: String = "res://addons/mandelkrafter/ai/tools/signal_scan.gd"
 	if not ResourceLoader.exists(ss_path):
 		return {"ok": false, "error": "module signal_scan absent (executez build_mandelkraft_signalkit.ps1)"}
 	var ss: RefCounted = load(ss_path).new()
 	var scan: Dictionary = ss.call("run", {"path": cible})
 	if not bool(scan.get("ok", false)):
-		return {"ok": false, "error": String(scan.get("error", "scan impossible"))}
+		return {"ok": false, "error": str(scan.get("error", "scan impossible"))}
 	var index: Dictionary = {}
 	for e in scan.get("entrees", []) as Array:
 		var entree: Dictionary = e
-		var nom_signal: String = String(entree.get("signal", ""))
+		var nom_signal: String = str(entree.get("signal", ""))
 		if nom_signal == "":
 			continue
 		if not index.has(nom_signal):
 			index[nom_signal] = {"declare": PackedStringArray(), "emis": PackedStringArray(), "connecte": PackedStringArray()}
 		var fiche: Dictionary = index[nom_signal]
-		var type: String = String(entree.get("type", ""))
-		var ref: String = String(entree.get("fichier", "")) + ":" + str(entree.get("ligne", 0))
+		var type: String = str(entree.get("type", ""))
+		var ref: String = str(entree.get("fichier", "")) + ":" + str(entree.get("ligne", 0))
 		var cle: String = "declare"
 		if type == "emis" or type == "emis_direct":
 			cle = "emis"
@@ -203,15 +203,15 @@ func run(args: Dictionary) -> Dictionary:
 		(fiche[cle] as PackedStringArray).append(ref)
 	var noms: PackedStringArray = PackedStringArray()
 	for nom_signal in index:
-		noms.append(String(nom_signal))
+		noms.append(str(nom_signal))
 	noms.sort_custom(_tri_alpha)
 	if noms.size() > PLAFOND:
 		noms = noms.slice(0, PLAFOND)
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append(str(noms.size()) + " signal(aux)")
 	for nom_signal in noms:
-		var fiche: Dictionary = index[nom_signal]
-		lignes.append("  signal " + String(nom_signal) + " :")
+		fiche = index[nom_signal]
+		lignes.append("  signal " + str(nom_signal) + " :")
 		lignes.append("    declare  : " + (", ".join(fiche.get("declare", PackedStringArray())) if (fiche.get("declare", PackedStringArray()) as PackedStringArray).size() > 0 else "-"))
 		lignes.append("    emis     : " + (", ".join(fiche.get("emis", PackedStringArray())) if (fiche.get("emis", PackedStringArray()) as PackedStringArray).size() > 0 else "-"))
 		lignes.append("    connecte : " + (", ".join(fiche.get("connecte", PackedStringArray())) if (fiche.get("connecte", PackedStringArray()) as PackedStringArray).size() > 0 else "-"))

@@ -89,9 +89,9 @@ func actions(maintenant_ms: int) -> Dictionary:
 	var compression: Array = []
 	var archivage: Array = []
 	for cle in _elements.keys():
-		var niveau_actuel: String = niveau(String(cle), maintenant_ms)
-		if niveau_actuel == "tiede": compression.append(String(cle))
-		elif niveau_actuel == "froid": archivage.append(String(cle))
+		var niveau_actuel: String = niveau(str(cle), maintenant_ms)
+		if niveau_actuel == "tiede": compression.append(str(cle))
+		elif niveau_actuel == "froid": archivage.append(str(cle))
 	return {"compression": compression, "archivage": archivage}
 func oublie(cle: String) -> bool:
 	if not _elements.has(cle): return false
@@ -103,7 +103,7 @@ func rapport(maintenant_ms: int) -> Dictionary:
 	var tiedes: int = 0
 	var froids: int = 0
 	for cle in _elements.keys():
-		var niveau_actuel: String = niveau(String(cle), maintenant_ms)
+		var niveau_actuel: String = niveau(str(cle), maintenant_ms)
 		if niveau_actuel == "chaud": chauds = chauds + 1
 		elif niveau_actuel == "tiede": tiedes = tiedes + 1
 		else: froids = froids + 1
@@ -139,15 +139,15 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["enregistre", "touche", "niveau", "actions", "oublie", "rapport", "sauve_etat", "charge_etat", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func memcool_ops_outil(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
+	var action: String = str(args.get("action", ""))
 	if action == "enregistre":
-		var fait: bool = enregistre(String(args.get("cle", "")), int(args.get("maintenant_ms", 0)))
+		var fait: bool = enregistre(str(args.get("cle", "")), int(args.get("maintenant_ms", 0)))
 		return {"ok": fait, "resultat": fait, "error": ""}
 	if action == "niveau":
-		var niveau_actuel: String = niveau(String(args.get("cle", "")), int(args.get("maintenant_ms", 0)))
+		var niveau_actuel: String = niveau(str(args.get("cle", "")), int(args.get("maintenant_ms", 0)))
 		return {"ok": niveau_actuel != "absent", "resultat": niveau_actuel, "error": ""}
 	if action == "actions":
 		var plan: Dictionary = actions(int(args.get("maintenant_ms", 0)))
@@ -156,11 +156,11 @@ func memcool_ops_outil(args: Dictionary) -> Dictionary:
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"sauve_etat": sauve_etat, "charge_etat": charge_etat, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "enregistre": return enregistre(String(args.get("cle", "")), int(args.get("maintenant_ms", 0)))
-	if action == "touche": return touche(String(args.get("cle", "")), int(args.get("maintenant_ms", 0)))
-	if action == "niveau": return niveau(String(args.get("cle", "")), int(args.get("maintenant_ms", 0)))
+	if action == "enregistre": return enregistre(str(args.get("cle", "")), int(args.get("maintenant_ms", 0)))
+	if action == "touche": return touche(str(args.get("cle", "")), int(args.get("maintenant_ms", 0)))
+	if action == "niveau": return niveau(str(args.get("cle", "")), int(args.get("maintenant_ms", 0)))
 	if action == "actions": return actions(int(args.get("maintenant_ms", 0)))
-	if action == "oublie": return oublie(String(args.get("cle", "")))
+	if action == "oublie": return oublie(str(args.get("cle", "")))
 	if action == "rapport": return rapport(int(args.get("maintenant_ms", 0)))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
@@ -199,8 +199,8 @@ func test_actions() -> bool:
 	frache.enregistre("tiede", 0)
 	frache.enregistre("chaud", 0)
 	var plan: Dictionary = frache.actions(TIEDE_MS)
-	var ok: bool = (plan["archivage"] as Array).size() == 1 and String((plan["archivage"] as Array)[0]) == "froid"
-	ok = ok and (plan["compression"] as Array).size() == 1 and String((plan["compression"] as Array)[0]) == "tiede"
+	var ok: bool = (plan["archivage"] as Array).size() == 1 and str((plan["archivage"] as Array)[0]) == "froid"
+	ok = ok and (plan["compression"] as Array).size() == 1 and str((plan["compression"] as Array)[0]) == "tiede"
 	var r: Dictionary = frache.rapport(TIEDE_MS)
 	return ok and int(r["froids"]) == 1 and int(r["tiedes"]) == 1 and int(r["chauds"]) == 1 and int(r["total"]) == 3
 func test_plafonds() -> bool:
@@ -224,14 +224,14 @@ func test_run() -> bool:
 	var r = frache.run("memcool_ops", {"action": "enregistre", "cle": "k", "maintenant_ms": 500})
 	var ok: bool = (r is Dictionary) and bool(r["ok"])
 	var n = frache.run("memcool_ops", {"action": "niveau", "cle": "k", "maintenant_ms": 600})
-	ok = ok and (n is Dictionary) and bool(n["ok"]) and String(n["resultat"]) == "chaud"
+	ok = ok and (n is Dictionary) and bool(n["ok"]) and str(n["resultat"]) == "chaud"
 	var a = frache.run("memcool_ops", {"action": "actions", "maintenant_ms": TIEDE_MS})
 	ok = ok and (a is Dictionary) and (a["resultat"] is Dictionary) and (a["resultat"]["archivage"] as Array).size() == 1
 	var mauvais = frache.run("memcool_ops", {"action": "inconnue"})
 	ok = ok and (mauvais is Dictionary) and not bool(mauvais["ok"]) and frache.run("memcool_ops", {}).has("error")
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and noms.has("enregistre") and noms.has(String(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
-	return ok and String(frache.run("niveau", {"cle": "k", "maintenant_ms": 600})) == "chaud" and frache.run("oublie", {"cle": "k"}) == true and int(frache.run("rapport", {"maintenant_ms": 0})["total"]) == 0
+	ok = ok and noms.has("enregistre") and noms.has(str(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
+	return ok and str(frache.run("niveau", {"cle": "k", "maintenant_ms": 600})) == "chaud" and frache.run("oublie", {"cle": "k"}) == true and int(frache.run("rapport", {"maintenant_ms": 0})["total"]) == 0
 '@
 $DocMd = @'
 # MemCool (memcoolkit) - kit 708/800, volet 8 lot 1, socle v6.0. Resume : refroidissement progressif : chaud puis tiede puis froid selon inactivite

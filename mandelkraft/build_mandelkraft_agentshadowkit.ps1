@@ -62,13 +62,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_agentshadow_start(args: Dictionary) -> Dictionary:
 	## enregistre la proposition de l agent ombre pour une etape ; l agent reel agit a cote.
-	var etape: String = String(args.get("etape", ""))
-	var proposition: String = String(args.get("proposition", ""))
+	var etape: String = str(args.get("etape", ""))
+	var proposition: String = str(args.get("proposition", ""))
 	if etape == "" or proposition == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "etape ou proposition manquante"}
@@ -81,12 +81,12 @@ func _t_agentshadow_start(args: Dictionary) -> Dictionary:
 
 func _t_agentshadow_report(args: Dictionary) -> Dictionary:
 	## compare la proposition ombre a l action reelle d une etape ; compte l ecart.
-	var etape: String = String(args.get("etape", ""))
-	var reel: String = String(args.get("reel", ""))
+	var etape: String = str(args.get("etape", ""))
+	var reel: String = str(args.get("reel", ""))
 	if etape == "" or not propositions.has(etape):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "etape inconnue ou manquante"}
-	var ombre: String = String(propositions[etape])
+	var ombre: String = str(propositions[etape])
 	var ecart: bool = ombre != reel
 	if ecart and ecarts.size() < PLAFOND_ECARTS:
 		ecarts.append(etape)
@@ -155,7 +155,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "propositions": propositions, "ecarts": ecarts, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("propositions") and typeof(d["propositions"]) == TYPE_DICTIONARY:
 		propositions = d["propositions"]
@@ -171,7 +171,7 @@ func _t_agentshadow_export(args: Dictionary) -> Dictionary:
 
 func _t_agentshadow_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -256,7 +256,7 @@ func _k() -> AgentShadow:
 func test_proposition() -> bool:
 	var k: AgentShadow = _k()
 	var r: Dictionary = k.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p"})
-	if not String(r.get("resultat", "")).contains("e1"):
+	if not str(r.get("resultat", "")).contains("e1"):
 		return false
 	return true
 
@@ -294,7 +294,7 @@ func test_rapport_ecarts() -> bool:
 	var k: AgentShadow = _k()
 	k.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p1"})
 	k.run({"action": "agentshadow_report", "etape": "e1", "reel": "p2"})
-	if not String(k.rapport()).contains("ecarts : 1/"):
+	if not str(k.rapport()).contains("ecarts : 1/"):
 		return false
 	return true
 
@@ -319,12 +319,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agentshadow_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentShadow = AgentShadow.new("user://t_agentshadowkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agentshadow_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agentshadow_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

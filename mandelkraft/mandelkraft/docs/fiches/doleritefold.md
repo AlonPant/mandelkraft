@@ -1,0 +1,10 @@
+kit=13360
+ver=14359
+den=14000
+lot=1336.9
+volet=134
+nomkit=doleritefoldkit
+gdb=doleritefold
+cls=DOLERITEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/dolerite/doleritefold.gd
+resume=metier doleritefold : Dolerites de flacon : pliage de cas identiques avec consommation pour la famille dolerite, acteur direct du volet 134.

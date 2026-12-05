@@ -72,7 +72,7 @@ const PLAFOND_TEXTE: int = 2000
 const PLAFOND_NGRAMS: int = 5000
 
 func run(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", ""))
+	var texte: String = str(args.get("texte", ""))
 	var n: int = clampi(int(args.get("n", 3)), 1, 8)
 	if texte == "":
 		return {"ok": false, "error": "argument texte requis"}
@@ -81,7 +81,7 @@ func run(args: Dictionary) -> Dictionary:
 	var epure: String = ""
 	var dernier_espace: bool = true
 	for c in texte.to_lower():
-		var cl: String = String(c)
+		var cl: String = str(c)
 		if (cl >= "a" and cl <= "z") or (cl >= "0" and cl <= "9"):
 			epure += cl
 			dernier_espace = false
@@ -103,7 +103,7 @@ func self_test() -> Dictionary:
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"texte": "abcd", "n": 2})
 	var g: Array = r.get("ngrams", []) as Array
-	if g.size() != 3 or String(g[0]) != "ab" or String(g[2]) != "cd":
+	if g.size() != 3 or str(g[0]) != "ab" or str(g[2]) != "cd":
 		echecs += 1
 		notes.append("abcd n=2 : attendu [ab, bc, cd], obtenu " + str(g))
 	var r2: Dictionary = run({"texte": "a  b", "n": 1})
@@ -130,8 +130,8 @@ extends RefCounted
 ## Calcul pur : aucune ecriture fichier. ascii pur, typage strict.
 
 func run(args: Dictionary) -> Dictionary:
-	var t1: String = String(args.get("texte1", ""))
-	var t2: String = String(args.get("texte2", ""))
+	var t1: String = str(args.get("texte1", ""))
+	var t2: String = str(args.get("texte2", ""))
 	var n: int = clampi(int(args.get("n", 3)), 1, 8)
 	if t1 == "" or t2 == "":
 		return {"ok": false, "error": "arguments texte1 et texte2 requis"}
@@ -144,13 +144,13 @@ func run(args: Dictionary) -> Dictionary:
 		return r2
 	var s1: Dictionary = {}
 	for g in r1.get("ngrams", []) as Array:
-		s1[String(g)] = true
+		s1[str(g)] = true
 	var s2: Dictionary = {}
 	for g in r2.get("ngrams", []) as Array:
-		s2[String(g)] = true
+		s2[str(g)] = true
 	var inter: int = 0
 	for g in s1:
-		if s2.has(String(g)):
+		if s2.has(str(g)):
 			inter += 1
 	var union: int = s1.size() + s2.size() - inter
 	var jaccard: float = 0.0 if union == 0 else float(inter) / float(union)

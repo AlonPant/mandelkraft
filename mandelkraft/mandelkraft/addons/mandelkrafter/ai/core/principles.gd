@@ -23,19 +23,19 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_principles_list(args: Dictionary) -> Dictionary:
 	## liste les principes verrouilles.
 	var lignes: Array = []
 	for i: int in range(PRINCIPES.size()):
-		lignes.append(str(i + 1) + ". " + String(PRINCIPES[i]))
+		lignes.append(str(i + 1) + ". " + str(PRINCIPES[i]))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": "", "principes": PRINCIPES}
 
 func _t_principles_check(args: Dictionary) -> Dictionary:
 	## verifie la conformite d une livraison : local, marque, ascii, plafonds, tests (booleans).
-	var nom: String = String(args.get("livraison", ""))
+	var nom: String = str(args.get("livraison", ""))
 	if nom == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "livraison manquante"}
@@ -115,7 +115,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "verifications": verifications, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("verifications") and typeof(d["verifications"]) == TYPE_ARRAY:
 		verifications = d["verifications"]
@@ -129,7 +129,7 @@ func _t_principles_export(args: Dictionary) -> Dictionary:
 
 func _t_principles_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

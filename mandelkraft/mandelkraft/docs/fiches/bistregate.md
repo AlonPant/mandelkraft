@@ -1,0 +1,10 @@
+kit=13175
+ver=14174
+den=14000
+lot=1318.4
+volet=132
+nomkit=bistregatekit
+gdb=bistregate
+cls=BISTREGATEKIT
+chemin=addons/mandelkrafter/ai/kits/bistre/bistregate.gd
+resume=metier bistregate : Bistres de brouette : porte d acces avec erreurs explicites et reprise a la barre pour la famille bistre, acteur direct du volet 132.

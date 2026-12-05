@@ -1,0 +1,10 @@
+kit=13840
+ver=14839
+den=14000
+lot=1384.9
+volet=139
+nomkit=opalinelogkit
+gdb=opalinelog
+cls=OPALINELOGKIT
+chemin=addons/mandelkrafter/ai/kits/opaline/opalinelog.gd
+resume=metier opalinelog : Opalines de pourpre : journal avec rotation et lecture rejouable pour la famille opaline, acteur direct du volet 139.

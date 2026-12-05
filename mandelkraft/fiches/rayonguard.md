@@ -1,0 +1,1 @@
+kit: 25989\nvolet: 260\nlot: 2599\nnomkit: rayonguardkit\ngdb: rayonguard\nchemin: ia/rayon/rayonguard.gd\nversion: 26988\nden: 26000\nresume: Rayons de miel : sentinelle a seuils avec reprise mesuree pour la famille rayon, acteur direct du volet 260.\noutils: rayonguard_run, rayonguard_report\n

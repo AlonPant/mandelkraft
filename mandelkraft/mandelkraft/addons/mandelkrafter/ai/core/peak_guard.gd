@@ -30,11 +30,11 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_peakguard_submit(args: Dictionary) -> Dictionary:
-	var nom: String = String(args.get("nom", "")).strip_edges()
+	var nom: String = str(args.get("nom", "")).strip_edges()
 	var cout: int = int(args.get("cout", 0))
 	var urgente: bool = bool(args.get("urgente", false))
 	if nom == "":
@@ -106,7 +106,7 @@ func _t_peakguard_drain(args: Dictionary) -> Dictionary:
 			normales.append(op)
 	for op: Dictionary in urgentes + normales:
 		consomme += int(op.get("cout", 0))
-		traitees.append(String(op.get("nom", "")))
+		traitees.append(str(op.get("nom", "")))
 	file = []
 	unites_traitees += consomme
 	_journaliser("drain", str(consomme))
@@ -119,7 +119,7 @@ func _t_peakguard_export(args: Dictionary) -> Dictionary:
 
 func _t_peakguard_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -137,7 +137,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "file": file, "entrees": entrees, "pics_evites": pics_evites, "unites_traitees": unites_traitees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("file") and typeof(d["file"]) == TYPE_ARRAY:
 		file = d["file"]
@@ -172,11 +172,11 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r

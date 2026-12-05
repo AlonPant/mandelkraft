@@ -1,0 +1,10 @@
+kit=13455
+ver=14454
+den=14000
+lot=1346.4
+volet=135
+nomkit=galuchatplankkit
+gdb=galuchatplank
+cls=GALUCHATPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/galuchat/galuchatplank.gd
+resume=metier galuchatplank : Galuchats de gramme : cadre de resultats planifies et revus pour la famille galuchat, acteur direct du volet 135.

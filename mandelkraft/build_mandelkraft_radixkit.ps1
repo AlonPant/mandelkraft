@@ -77,7 +77,7 @@ func romain(n: int) -> Dictionary:
 	var centaines: Array = ["", "C", "CC", "CCC", "CD", "D", "DC", "DCC", "DCCC", "CM"]
 	var dizaines: Array = ["", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC"]
 	var unites: Array = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
-	var res: String = String(milliers[n / 1000]) + String(centaines[(n % 1000) / 100]) + String(dizaines[(n % 100) / 10]) + String(unites[n % 10])
+	var res: String = str(milliers[n / 1000]) + str(centaines[(n % 1000) / 100]) + str(dizaines[(n % 100) / 10]) + str(unites[n % 10])
 	return {"ok": true, "resultat": res, "error": ""}
 
 func depuis_romain(s: String) -> Dictionary:
@@ -110,8 +110,8 @@ func bits(n: int) -> int:
 
 func report(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
-		return "radix_convert : erreur (" + String(r.get("error", "")) + ")"
-	return "radix_convert : " + String(r.get("resultat", ""))
+		return "radix_convert : erreur (" + str(r.get("error", "")) + ")"
+	return "radix_convert : " + str(r.get("resultat", ""))
 '@
 
 $RadixToolTest = @'
@@ -120,21 +120,21 @@ extends RefCounted
 func test_dec_vers_hex() -> String:
 	var k: RadixTool = RadixTool.new()
 	var r: Dictionary = k.convert("255", 10, 16)
-	if not bool(r["ok"]) or String(r["resultat"]) != "ff":
+	if not bool(r["ok"]) or str(r["resultat"]) != "ff":
 		return "255 dec devrait donner ff"
 	return ""
 
 func test_bin_vers_dec() -> String:
 	var k: RadixTool = RadixTool.new()
 	var r: Dictionary = k.convert("1010", 2, 10)
-	if not bool(r["ok"]) or String(r["resultat"]) != "10":
+	if not bool(r["ok"]) or str(r["resultat"]) != "10":
 		return "1010 bin devrait donner 10"
 	return ""
 
 func test_base36() -> String:
 	var k: RadixTool = RadixTool.new()
 	var r: Dictionary = k.convert("zz", 36, 10)
-	if not bool(r["ok"]) or String(r["resultat"]) != "1295":
+	if not bool(r["ok"]) or str(r["resultat"]) != "1295":
 		return "zz base 36 devrait donner 1295"
 	return ""
 
@@ -155,7 +155,7 @@ func test_base_invalide() -> String:
 func test_romain() -> String:
 	var k: RadixTool = RadixTool.new()
 	var r: Dictionary = k.romain(1994)
-	if not bool(r["ok"]) or String(r["resultat"]) != "MCMXCIV":
+	if not bool(r["ok"]) or str(r["resultat"]) != "MCMXCIV":
 		return "1994 devrait donner MCMXCIV"
 	var r2: Dictionary = k.depuis_romain("MCMXCIV")
 	if not bool(r2["ok"]) or int(r2["resultat"]) != 1994:
@@ -171,7 +171,7 @@ func test_bits() -> String:
 func test_negatif() -> String:
 	var k: RadixTool = RadixTool.new()
 	var r: Dictionary = k.convert("-ff", 16, 10)
-	if not bool(r["ok"]) or String(r["resultat"]) != "-255":
+	if not bool(r["ok"]) or str(r["resultat"]) != "-255":
 		return "valeur negative mal convertie"
 	return ""
 '@

@@ -1,0 +1,10 @@
+kit=13448
+ver=14447
+den=14000
+lot=1345.7
+volet=135
+nomkit=galbanumgatekit
+gdb=galbanumgate
+cls=GALBANUMGATEKIT
+chemin=addons/mandelkrafter/ai/kits/galbanum/galbanumgate.gd
+resume=metier galbanumgate : Galbanums de gouache : porte d acces avec erreurs explicites et reprise a la barre pour la famille galbanum, acteur direct du volet 135.

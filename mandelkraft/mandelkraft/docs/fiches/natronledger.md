@@ -1,0 +1,10 @@
+kit=13790
+ver=14789
+den=14000
+lot=1379.9
+volet=138
+nomkit=natronledgerkit
+gdb=natronledger
+cls=NATRONLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/natron/natronledger.gd
+resume=metier natronledger : Natrons de plomb : etat des evenements horodate pour la famille natron, acteur direct du volet 138.

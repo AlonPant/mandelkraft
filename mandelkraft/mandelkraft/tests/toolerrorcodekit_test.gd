@@ -42,7 +42,7 @@ func test_messages() -> bool:
 	var k: ToolErrorCode = _k()
 	k.run({"action": "toolerrorcode_add", "tool": "t", "code": "E1", "message_fr": "probleme", "message_en": "issue", "remede": "corriger"})
 	var r: Dictionary = k.run({"action": "toolerrorcode_lookup", "tool": "t", "code": "E1"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("probleme") or not texte.contains("issue") or not texte.contains("corriger"):
 		return false
 	return true
@@ -67,7 +67,7 @@ func test_champs_optionnels_vides() -> bool:
 	if not bool(r.get("ok", false)):
 		return false
 	var l: Dictionary = k.run({"action": "toolerrorcode_lookup", "tool": "t", "code": "E2"})
-	if not String(l.get("resultat", "")).contains("fr : "):
+	if not str(l.get("resultat", "")).contains("fr : "):
 		return false
 	return true
 
@@ -99,12 +99,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "toolerrorcode_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ToolErrorCode = ToolErrorCode.new("user://t_toolerrorcodekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "toolerrorcode_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "toolerrorcode_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,1 @@
+kit: 25981\nvolet: 260\nlot: 2599\nnomkit: rayondrillkit\ngdb: rayondrill\nchemin: ia/rayon/rayondrill.gd\nversion: 26980\nden: 26000\nresume: Rayons de miel : exercice complet de bout en bout avec rapport pour la famille rayon, acteur direct du volet 260.\noutils: rayondrill_run, rayondrill_report\n

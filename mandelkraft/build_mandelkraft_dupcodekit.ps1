@@ -52,7 +52,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _normaliser(texte: String) -> Array:
@@ -74,7 +74,7 @@ func _t_dupcode_scan(args: Dictionary) -> Dictionary:
 	var blocs: Dictionary = {}
 	var nb: int = 0
 	for f: String in fichiers:
-		var lignes: Array = _normaliser(String(fichiers[f]))
+		var lignes: Array = _normaliser(str(fichiers[f]))
 		var i: int = 0
 		while i + TAILLE_BLOC <= lignes.size() and nb < PLAFOND_BLOCS:
 			var cle: String = "\n".join(lignes.slice(i, i + TAILLE_BLOC))
@@ -91,7 +91,7 @@ func _t_dupcode_scan(args: Dictionary) -> Dictionary:
 			continue
 		for a: int in range(fs.size()):
 			for b: int in range(a + 1, fs.size()):
-				paires.append(String(fs[a]) + " <-> " + String(fs[b]))
+				paires.append(str(fs[a]) + " <-> " + str(fs[b]))
 	paires.sort()
 	var uniques: Array = []
 	for p: String in paires:
@@ -162,7 +162,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -174,7 +174,7 @@ func _t_dupcode_export(args: Dictionary) -> Dictionary:
 
 func _t_dupcode_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -294,7 +294,7 @@ func test_trois_fichiers() -> bool:
 func test_lecture_seule() -> bool:
 	var k: DupCode = _k()
 	k.run({"action": "dupcode_scan", "fichiers": {"a": "l1\nl2\nl3\nl4\n", "b": "l1\nl2\nl3\nl4\n"}})
-	if not String(k.rapport()).contains("DupCode"):
+	if not str(k.rapport()).contains("DupCode"):
 		return false
 	return true
 
@@ -319,12 +319,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "dupcode_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: DupCode = DupCode.new("user://t_dupcodekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "dupcode_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "dupcode_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _chemin_vers_etapes(chemin: String) -> Array:
@@ -67,7 +67,7 @@ func _chemin_vers_etapes(chemin: String) -> Array:
 
 func _t_jsonpath_query(args: Dictionary) -> Dictionary:
 	## interroge un document : chemin "a.b.0.*", document Dictionary/Array.
-	var chemin: String = String(args.get("chemin", ""))
+	var chemin: String = str(args.get("chemin", ""))
 	var document: Variant = args.get("document", null)
 	if chemin == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -79,10 +79,10 @@ func _t_jsonpath_query(args: Dictionary) -> Dictionary:
 	for etape: Dictionary in _chemin_vers_etapes(chemin):
 		var suivants: Array = []
 		for c: Variant in courants:
-			match String(etape["type"]):
+			match str(etape["type"]):
 				"cle":
-					if c is Dictionary and (c as Dictionary).has(String(etape["valeur"])):
-					suivants.append((c as Dictionary)[String(etape["valeur"])])
+					if c is Dictionary and (c as Dictionary).has(str(etape["valeur"])):
+					suivants.append((c as Dictionary)[str(etape["valeur"])])
 				"indice":
 					if c is Array and int(etape["valeur"]) < (c as Array).size():
 					suivants.append((c as Array)[int(etape["valeur"])])
@@ -138,7 +138,7 @@ func self_test() -> Dictionary:
 	var notes: PackedStringArray = PackedStringArray()
 var doc: Dictionary = {"a": {"b": [10, 20, 30]}}
 var r1: Dictionary = run({"action": "jsonpath_query", "chemin": "a.b.1", "document": doc})
-if not bool(r1.get("ok", false)) or String(r1.get("resultat", "")) != "20":
+if not bool(r1.get("ok", false)) or str(r1.get("resultat", "")) != "20":
 	echecs += 1
 	notes.append("extraction par indice attendue")
 var r2: Dictionary = run({"action": "jsonpath_query", "chemin": "a.z", "document": doc})
@@ -164,7 +164,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "requetes": requetes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("requetes") and typeof(d["requetes"]) == TYPE_ARRAY:
 		requetes = d["requetes"]
@@ -178,7 +178,7 @@ func _t_jsonpath_export(args: Dictionary) -> Dictionary:
 
 func _t_jsonpath_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -263,14 +263,14 @@ func _k() -> JsonPath:
 func test_cle_simple() -> bool:
 	var k: JsonPath = _k()
 	var r: Dictionary = k.run({"action": "jsonpath_query", "chemin": "a", "document": {"a": 5}})
-	if String(r.get("resultat", "")) != "5":
+	if str(r.get("resultat", "")) != "5":
 		return false
 	return true
 
 func test_indice() -> bool:
 	var k: JsonPath = _k()
 	var r: Dictionary = k.run({"action": "jsonpath_query", "chemin": "l.0", "document": {"l": ["x", "y"]}})
-	if String(r.get("resultat", "")) != "x":
+	if str(r.get("resultat", "")) != "x":
 		return false
 	return true
 
@@ -323,12 +323,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "jsonpath_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: JsonPath = JsonPath.new("user://t_jsonpathkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "jsonpath_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "jsonpath_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -379,7 +379,7 @@ func set_langue(l: String) -> bool:
 	var v: String = l.strip_edges().to_lower()
 	var pack: RefCounted = _lang_pack()
 	if pack != null:
-		var eff: String = String(pack.call("set_langue", v))
+		var eff: String = str(pack.call("set_langue", v))
 		if eff != v:
 			return false
 		langue = v
@@ -392,12 +392,12 @@ func set_langue(l: String) -> bool:
 func t(cle: String) -> String:
 	var pack: RefCounted = _lang_pack()
 	if pack != null and bool(pack.call("has_key", cle)):
-		return String(pack.call("t", cle))
+		return str(pack.call("t", cle))
 	var dico: Dictionary = FR
 	if langue == "en":
 		dico = EN
 	if dico.has(cle):
-		return String(dico[cle])
+		return str(dico[cle])
 	return cle
 
 func t2(cle: String, detail: String) -> String:
@@ -427,7 +427,7 @@ func _make() -> RefCounted:
 
 func test_fr_defaut() -> String:
 	var m: RefCounted = _make()
-	var t: String = String(m.call("t", "undo"))
+	var t: String = str(m.call("t", "undo"))
 	if t == "" or t == "undo":
 		return "la cle undo devrait avoir un texte francais"
 	return ""
@@ -436,7 +436,7 @@ func test_en() -> String:
 	var m: RefCounted = _make()
 	if not bool(m.call("set_langue", "en")):
 		return "la langue en devrait etre acceptee"
-	var t: String = String(m.call("t", "undo"))
+	var t: String = str(m.call("t", "undo"))
 	if t == "" or t == "undo":
 		return "la cle undo devrait avoir un texte anglais"
 	return ""
@@ -451,29 +451,29 @@ func test_langue_invalide() -> String:
 
 func test_cle_absente() -> String:
 	var m: RefCounted = _make()
-	var t: String = String(m.call("t", "cle_absente_zzz"))
+	var t: String = str(m.call("t", "cle_absente_zzz"))
 	if t != "cle_absente_zzz":
 		return "une cle absente devrait renvoyer la cle"
 	return ""
 
 func test_cles_erreurs() -> String:
 	var m: RefCounted = _make()
-	var t: String = String(m.call("t", "err_module"))
+	var t: String = str(m.call("t", "err_module"))
 	if t == "" or t == "err_module":
 		return "la cle err_module devrait avoir un texte francais"
 	if not bool(m.call("set_langue", "en")):
 		return "la langue en devrait etre acceptee"
-	var te: String = String(m.call("t", "err_module"))
+	var te: String = str(m.call("t", "err_module"))
 	if te == t:
 		return "la cle err_module devrait changer selon la langue"
 	return ""
 
 func test_t2() -> String:
 	var m: RefCounted = _make()
-	var s: String = String(m.call("t2", "err_json", "ligne 12"))
+	var s: String = str(m.call("t2", "err_json", "ligne 12"))
 	if not s.contains("structure json invalide") or not s.contains("ligne 12"):
 		return "t2 devrait concatener message localise et detail"
-	var s2: String = String(m.call("t2", "sys_demarrage", ""))
+	var s2: String = str(m.call("t2", "sys_demarrage", ""))
 	if s2.contains(" : "):
 		return "t2 sans detail ne devrait pas ajouter de separateur"
 	return ""
@@ -485,12 +485,12 @@ func test_pont_langpack() -> String:
 	var m: RefCounted = _make()
 	if not bool(m.call("set_langue", "en")):
 		return "la langue en devrait etre acceptee (pont langkit actif ou non)"
-	var te: String = String(m.call("t", "executer"))
+	var te: String = str(m.call("t", "executer"))
 	if te != "run the typed task or command":
 		return "la cle executer devrait rester servie en anglais via le pont : " + te
 	if bool(m.call("set_langue", "de")):
 		return "une langue inconnue devrait etre refusee"
-	var tf: String = String(m.call("t", "telem"))
+	var tf: String = str(m.call("t", "telem"))
 	if tf == "telem":
 		return "la nouvelle cle telem devrait etre servie"
 	return ""

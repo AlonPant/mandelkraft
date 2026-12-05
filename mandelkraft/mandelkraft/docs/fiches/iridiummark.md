@@ -1,0 +1,10 @@
+kit=13597
+ver=14596
+den=14000
+lot=1360.6
+volet=136
+nomkit=iridiummarkkit
+gdb=iridiummark
+cls=IRIDIUMMARKKIT
+chemin=addons/mandelkrafter/ai/kits/iridium/iridiummark.gd
+resume=metier iridiummark : Iridiums de molette : marqueur et recherche rapide par empreinte pour la famille iridium, acteur direct du volet 136.

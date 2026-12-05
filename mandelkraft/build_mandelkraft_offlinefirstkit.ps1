@@ -52,15 +52,15 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_offlinefirst_audit(args: Dictionary) -> Dictionary:
 	## declare le chemin hors ligne d une fonctionnalite, ou audite la couverture si aucune declaration.
-	var nom: String = String(args.get("fonctionnalite", "")).strip_edges()
+	var nom: String = str(args.get("fonctionnalite", "")).strip_edges()
 	if nom == "":
 		return _audit_couverture()
-	var chemin: String = String(args.get("chemin", "")).strip_edges()
+	var chemin: String = str(args.get("chemin", "")).strip_edges()
 	if not CHEMINS_VALIDES.has(chemin):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "chemin invalide (valides : " + ", ".join(CHEMINS_VALIDES) + ")"}
@@ -77,7 +77,7 @@ func _audit_couverture() -> Dictionary:
 	var degrade: int = 0
 	var refuse: int = 0
 	for n: String in fonctionnalites:
-		var c: String = String(fonctionnalites[n])
+		var c: String = str(fonctionnalites[n])
 		if c == "local":
 			local += 1
 		elif c == "degrade":
@@ -148,7 +148,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "fonctionnalites": fonctionnalites, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("fonctionnalites") and typeof(d["fonctionnalites"]) == TYPE_DICTIONARY:
 		fonctionnalites = d["fonctionnalites"]
@@ -162,7 +162,7 @@ func _t_offlinefirst_export(args: Dictionary) -> Dictionary:
 
 func _t_offlinefirst_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -247,7 +247,7 @@ func _k() -> OfflineFirst:
 func test_declaration() -> bool:
 	var k: OfflineFirst = _k()
 	var r: Dictionary = k.run({"action": "offlinefirst_audit", "fonctionnalite": "chat", "chemin": "local"})
-	if not String(r.get("resultat", "")).contains("chat : local"):
+	if not str(r.get("resultat", "")).contains("chat : local"):
 		return false
 	return true
 
@@ -264,7 +264,7 @@ func test_couverture() -> bool:
 	k.run({"action": "offlinefirst_audit", "fonctionnalite": "b", "chemin": "degrade"})
 	k.run({"action": "offlinefirst_audit", "fonctionnalite": "c", "chemin": "refuse"})
 	var r: Dictionary = k.run({"action": "offlinefirst_audit"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("local : 1, degrade : 1, refuse : 1"):
 		return false
 	return true
@@ -273,21 +273,21 @@ func test_couverture_pleine() -> bool:
 	var k: OfflineFirst = _k()
 	k.run({"action": "offlinefirst_audit", "fonctionnalite": "a", "chemin": "local"})
 	var r: Dictionary = k.run({"action": "offlinefirst_audit"})
-	if not String(r.get("resultat", "")).contains("100%"):
+	if not str(r.get("resultat", "")).contains("100%"):
 		return false
 	return true
 
 func test_audit_vide() -> bool:
 	var k: OfflineFirst = _k()
 	var r: Dictionary = k.run({"action": "offlinefirst_audit"})
-	if not String(r.get("resultat", "")).contains("aucune fonctionnalite declaree"):
+	if not str(r.get("resultat", "")).contains("aucune fonctionnalite declaree"):
 		return false
 	return true
 
 func test_fonctionnalite_vide() -> bool:
 	var k: OfflineFirst = _k()
 	var r: Dictionary = k.run({"action": "offlinefirst_audit", "fonctionnalite": "", "chemin": "local"})
-	if bool(r.get("ok", true)) or r.has("couverture") == false and String(r.get("resultat", "")).contains("chat"):
+	if bool(r.get("ok", true)) or r.has("couverture") == false and str(r.get("resultat", "")).contains("chat"):
 		return false
 	return true
 
@@ -296,7 +296,7 @@ func test_persistence() -> bool:
 	var k1: OfflineFirst = OfflineFirst.new(chemin_etat, Callable())
 	k1.run({"action": "offlinefirst_audit", "fonctionnalite": "chat", "chemin": "local"})
 	var k2: OfflineFirst = OfflineFirst.new(chemin_etat, Callable())
-	if String(k2.fonctionnalites.get("chat", "")) != "local":
+	if str(k2.fonctionnalites.get("chat", "")) != "local":
 		return false
 	return true
 
@@ -312,12 +312,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "offlinefirst_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: OfflineFirst = OfflineFirst.new("user://t_offlinefirstkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "offlinefirst_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "offlinefirst_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

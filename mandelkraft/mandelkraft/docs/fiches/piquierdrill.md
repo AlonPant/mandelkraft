@@ -1,0 +1,10 @@
+kit=13927
+ver=14926
+den=14000
+lot=1393.6
+volet=140
+nomkit=piquierdrillkit
+gdb=piquierdrill
+cls=PIQUIERDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/piquier/piquierdrill.gd
+resume=metier piquierdrill : Piquiers de silo : exercice complet de bout en bout avec rapport pour la famille piquier, acteur direct du volet 140.

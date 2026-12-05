@@ -1,0 +1,10 @@
+kit=13810
+ver=14809
+den=14000
+lot=1381.9
+volet=139
+nomkit=nitrateplankkit
+gdb=nitrateplank
+cls=NITRATEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/nitrate/nitrateplank.gd
+resume=metier nitrateplank : Nitrates de poele : cadre de resultats planifies et revus pour la famille nitrate, acteur direct du volet 139.

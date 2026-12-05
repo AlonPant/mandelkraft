@@ -70,12 +70,12 @@ const PLAFOND: int = 512
 const NIVEAUX: String = " .:-=+*@"
 
 func run(args: Dictionary) -> Dictionary:
+	var valeurs: PackedFloat64Array = PackedFloat64Array()
 	var brut: Variant = args.get("valeurs", [])
 	if not (brut is Array) or (brut as Array).is_empty():
 		return {"ok": false, "error": "argument valeurs manquant ou vide"}
 	if (brut as Array).size() > PLAFOND:
 		return {"ok": false, "error": "plafond de " + str(PLAFOND) + " valeurs depasse"}
-	var valeurs: PackedFloat64Array = PackedFloat64Array()
 	for v in brut as Array:
 		if not (v is float) and not (v is int):
 			return {"ok": false, "error": "valeur non numerique : " + str(v)}
@@ -95,11 +95,11 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"valeurs": [0, 1, 2, 3, 4, 5, 6, 7]})
-	if String(r.get("ligne", "")) != " .:-=+*@":
+	if str(r.get("ligne", "")) != " .:-=+*@":
 		echecs += 1
-		notes.append("echelle complete : attendu ' .:-=+*@', obtenu '" + String(r.get("ligne", "")) + "'")
+		notes.append("echelle complete : attendu ' .:-=+*@', obtenu '" + str(r.get("ligne", "")) + "'")
 	var r2: Dictionary = run({"valeurs": [5, 5, 5]})
-	if String(r2.get("ligne", "")) != "   ":
+	if str(r2.get("ligne", "")) != "   ":
 		echecs += 1
 		notes.append("valeurs constantes : attendu espaces")
 	var e1: Dictionary = run({"valeurs": ["x"]})
@@ -124,8 +124,8 @@ func run(args: Dictionary) -> Dictionary:
 	var valeur: float = float(args.get("valeur", 0.0))
 	var maximum: float = float(args.get("max", 100.0))
 	var largeur: int = clampi(int(args.get("largeur", 40)), 10, 80)
-	var plein: String = String(args.get("plein", "#"))
-	var vide: String = String(args.get("vide", "-"))
+	var plein: String = str(args.get("plein", "#"))
+	var vide: String = str(args.get("vide", "-"))
 	if maximum <= 0.0:
 		return {"ok": false, "error": "max doit etre strictement positif"}
 	if plein.length() != 1 or vide.length() != 1:
@@ -141,16 +141,16 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"valeur": 42, "max": 100, "largeur": 10})
-	var b: String = String(r.get("barre", ""))
+	var b: String = str(r.get("barre", ""))
 	if not b.begins_with("[####------]") or not b.ends_with("42%"):
 		echecs += 1
 		notes.append("42% : barre incorrecte : " + b)
 	var r2: Dictionary = run({"valeur": 150, "max": 100, "largeur": 10})
-	if not String(r2.get("barre", "")).contains("[##########]"):
+	if not str(r2.get("barre", "")).contains("[##########]"):
 		echecs += 1
 		notes.append("ratio sature : doit etre borne a 100%")
 	var r3: Dictionary = run({"valeur": -5, "max": 100, "largeur": 10})
-	if not String(r3.get("barre", "")).contains("[----------]"):
+	if not str(r3.get("barre", "")).contains("[----------]"):
 		echecs += 1
 		notes.append("ratio negatif : doit etre borne a 0%")
 	var e1: Dictionary = run({"valeur": 1, "max": 0})

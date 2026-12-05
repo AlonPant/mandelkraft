@@ -1,0 +1,10 @@
+kit=13173
+ver=14172
+den=14000
+lot=1318.2
+volet=132
+nomkit=bistreplankkit
+gdb=bistreplank
+cls=BISTREPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/bistre/bistreplank.gd
+resume=metier bistreplank : Bistres de brouette : cadre de resultats planifies et revus pour la famille bistre, acteur direct du volet 132.

@@ -1,0 +1,1 @@
+kit: 25966\nvolet: 260\nlot: 2597\nnomkit: roseegatekit\ngdb: roseegate\nchemin: ia/rosee/roseegate.gd\nversion: 26965\nden: 26000\nresume: Rosees de matin : porte d acces avec erreurs explicites et reprise a la barre pour la famille rosee, acteur direct du volet 260.\noutils: roseegate_run, roseegate_report\n

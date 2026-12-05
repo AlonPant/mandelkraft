@@ -1,0 +1,10 @@
+kit=13851
+ver=14850
+den=14000
+lot=1386
+volet=139
+nomkit=ozonemarkkit
+gdb=ozonemark
+cls=OZONEMARKKIT
+chemin=addons/mandelkrafter/ai/kits/ozone/ozonemark.gd
+resume=metier ozonemark : Ozones de pupitre : marqueur et recherche rapide par empreinte pour la famille ozone, acteur direct du volet 139.

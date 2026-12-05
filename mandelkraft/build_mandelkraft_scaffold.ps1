@@ -145,7 +145,7 @@ func generate(kind: String, cls_name: String, base_dir: String = DEFAULT_DIR) ->
 		tpl = TPL_AUTOLOAD
 	var content: String = ""
 	for line in tpl:
-		var l: String = String(line)
+		var l: String = str(line)
 		l = l.replace("%NAME%", n).replace("%SNAKE%", snake).replace("%DIR%", base_dir).replace("%SCRIPT%", path)
 		content += l + "\n"
 	var wf: FileAccess = FileAccess.open(path, FileAccess.WRITE)
@@ -160,7 +160,7 @@ func generate(kind: String, cls_name: String, base_dir: String = DEFAULT_DIR) ->
 			return {"ok": false, "error": "refus d ecrasement, scene deja presente : " + scene_path}
 		var scene_content: String = ""
 		for line2 in TPL_SCENE:
-			var l2: String = String(line2)
+			var l2: String = str(line2)
 			l2 = l2.replace("%NAME%", n).replace("%SNAKE%", snake).replace("%SCRIPT%", path)
 			scene_content += l2 + "\n"
 		var wf2: FileAccess = FileAccess.open(scene_path, FileAccess.WRITE)
@@ -183,14 +183,14 @@ func to_snake(cls_name: String) -> String:
 	## conversion CamelCase -> snake_case (ExempleClasse -> exemple_classe).
 	var out: String = ""
 	for i in range(0, cls_name.length()):
-		var ch: String = String(cls_name[i])
+		var ch: String = str(cls_name[i])
 		var upper: bool = ch != ch.to_lower() and ch == ch.to_upper()
 		if upper and i > 0:
-			var prev: String = String(cls_name[i - 1])
+			var prev: String = str(cls_name[i - 1])
 			var prev_upper: bool = prev != prev.to_lower() and prev == prev.to_upper()
 			var next_c: String = ""
 			if i + 1 < cls_name.length():
-				next_c = String(cls_name[i + 1])
+				next_c = str(cls_name[i + 1])
 			var next_lower: bool = next_c != "" and next_c == next_c.to_lower() and next_c != next_c.to_upper()
 			if not prev_upper or next_lower:
 				out += "_"
@@ -208,7 +208,7 @@ func _check_syntax(path: String) -> String:
 	var checker: Node = tree.root.get_node_or_null("/root/AICmd")
 	if checker == null:
 		return "OK (verifieur absent)"
-	return String(checker.call("check_script", path))
+	return str(checker.call("check_script", path))
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/scaffold_gen.gd" $ScaffoldGen
 
@@ -232,14 +232,14 @@ func _sg() -> RefCounted:
 func _wipe() -> void:
 	if DirAccess.dir_exists_absolute(OUT_DIR):
 		for f in GEN_FILES:
-			DirAccess.remove_absolute(OUT_DIR + String(f))
+			DirAccess.remove_absolute(OUT_DIR + str(f))
 		DirAccess.remove_absolute(OUT_DIR)
 
 func test_gabarit_node() -> String:
 	_wipe()
 	var sg: RefCounted = _sg()
 	var r1: Dictionary = sg.call("generate", "node", "ExempleNode", OUT_DIR)
-	if not bool(r1.get("ok", false)) or String(r1.get("path", "")) != OUT_DIR + "exemple_node.gd":
+	if not bool(r1.get("ok", false)) or str(r1.get("path", "")) != OUT_DIR + "exemple_node.gd":
 		return "gabarit node : " + str(r1)
 	return ""
 
@@ -349,7 +349,7 @@ func list() -> Array:
 	return sorties
 
 func get_tpl(nom: String) -> String:
-	return String(_items.get(nom, ""))
+	return str(_items.get(nom, ""))
 
 func remove(nom: String) -> bool:
 	if _items.has(nom):
@@ -362,7 +362,7 @@ func count() -> int:
 	return _items.size()
 
 func variables(nom: String) -> Array:
-	var contenu: String = String(_items.get(nom, ""))
+	var contenu: String = str(_items.get(nom, ""))
 	if contenu == "":
 		return []
 	var reg: RegEx = RegEx.new()
@@ -377,7 +377,7 @@ func variables(nom: String) -> Array:
 	return sorties
 
 func render(nom: String, variables: Dictionary) -> Dictionary:
-	var contenu: String = String(_items.get(nom, ""))
+	var contenu: String = str(_items.get(nom, ""))
 	if contenu == "":
 		return {"ok": false, "error": "gabarit inconnu : " + nom, "texte": "", "inutiles": []}
 	var requises: Array = variables(nom)
@@ -391,24 +391,24 @@ func render(nom: String, variables: Dictionary) -> Dictionary:
 	for cle in requises:
 		var reg: RegEx = RegEx.new()
 		reg.compile("\\{\\{" + cle + "\\}\\}")
-		texte = reg.sub(texte, String(variables.get(cle, "")), true)
+		texte = reg.sub(texte, str(variables.get(cle, "")), true)
 	var inutiles: Array = []
 	for cle in variables:
-		if not requises.has(String(cle)):
-			inutiles.append(String(cle))
+		if not requises.has(str(cle)):
+			inutiles.append(str(cle))
 	inutiles.sort()
 	return {"ok": true, "error": "", "texte": texte, "inutiles": inutiles}
 
 func write_render(nom: String, variables: Dictionary, chemin: String) -> Dictionary:
 	var rendu: Dictionary = render(nom, variables)
 	if not bool(rendu.get("ok", false)):
-		return {"ok": false, "error": String(rendu.get("error", "")), "total": 0}
+		return {"ok": false, "error": str(rendu.get("error", "")), "total": 0}
 	DirAccess.make_dir_recursive_absolute(chemin.get_base_dir())
 	var tmp: String = chemin + ".tmp"
 	var fw: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
 	if fw == null:
 		return {"ok": false, "error": "ecriture impossible : " + chemin, "total": 0}
-	fw.store_string(String(rendu.get("texte", "")))
+	fw.store_string(str(rendu.get("texte", "")))
 	fw.close()
 	DirAccess.remove_absolute(chemin)
 	DirAccess.rename_absolute(tmp, chemin)
@@ -424,7 +424,7 @@ func load_user() -> void:
 	var donnees: Variant = JSON.parse_string(contenu)
 	if donnees is Dictionary:
 		for c in donnees:
-			_items[String(c)] = String(donnees[c])
+			_items[str(c)] = str(donnees[c])
 
 func _sauver() -> void:
 	var tmp: String = chemin_fichier + ".tmp"
@@ -489,7 +489,7 @@ func test_add_et_remplacement() -> String:
 		return "le remplacement du meme nom devrait reussir"
 	if int(s.call("count")) != 1:
 		return "le meme nom devrait remplacer et non dupliquer"
-	if String(s.call("get_tpl", "scene")) != "contenu v2 {{nom_scene}}":
+	if str(s.call("get_tpl", "scene")) != "contenu v2 {{nom_scene}}":
 		return "le contenu remplace devrait etre relu"
 	_wipe()
 	return ""
@@ -503,7 +503,7 @@ func test_nom_et_contenu_invalides() -> String:
 	var r2: Dictionary = s.call("add", "bon_nom", "   ")
 	if bool(r2.get("ok", true)):
 		return "un contenu vide devrait etre refuse"
-	if not String(r.get("error", "")).contains("invalide"):
+	if not str(r.get("error", "")).contains("invalide"):
 		return "l erreur de nom devrait etre explicite"
 	_wipe()
 	return ""
@@ -521,7 +521,7 @@ func test_plafond() -> String:
 	var r2: Dictionary = s.call("add", "tpl_128", "en trop")
 	if bool(r2.get("ok", true)):
 		return "le 129e gabarit devrait etre refuse"
-	if not String(r2.get("error", "")).contains("plafond"):
+	if not str(r2.get("error", "")).contains("plafond"):
 		return "l erreur de plafond devrait etre explicite"
 	_wipe()
 	return ""
@@ -532,7 +532,7 @@ func test_list_et_remove() -> String:
 	s.call("add", "zeta", "z")
 	s.call("add", "alpha", "a")
 	var l: Array = s.call("list")
-	if String(l[0]) != "alpha" or String(l[1]) != "zeta":
+	if str(l[0]) != "alpha" or str(l[1]) != "zeta":
 		return "la liste devrait etre triee"
 	if not s.call("remove", "zeta"):
 		return "remove devrait reussir pour un nom connu"
@@ -550,7 +550,7 @@ func test_variables_detectees() -> String:
 	var v: Array = s.call("variables", "rapport")
 	if v.size() != 2:
 		return "2 variables distinctes attendues (doublon supprime)"
-	if String(v[0]) != "nom" or String(v[1]) != "score":
+	if str(v[0]) != "nom" or str(v[1]) != "score":
 		return "les variables devraient suivre l ordre d apparition"
 	if s.call("variables", "inconnu").size() != 0:
 		return "un gabarit inconnu devrait donner une liste vide"
@@ -564,8 +564,8 @@ func test_render() -> String:
 	var r: Dictionary = s.call("render", "rapport", {"nom": "jules", "score": 42})
 	if not bool(r.get("ok", false)):
 		return "le rendu devrait reussir"
-	if String(r.get("texte", "")) != "bonjour jules, score 42":
-		return "rendu inattendu : " + String(r.get("texte", ""))
+	if str(r.get("texte", "")) != "bonjour jules, score 42":
+		return "rendu inattendu : " + str(r.get("texte", ""))
 	var r2: Dictionary = s.call("render", "rapport", {"nom": "jules", "score": 1, "extra": "x"})
 	if r2.get("inutiles", []).size() != 1:
 		return "la variable inutile devrait etre signalee"
@@ -582,9 +582,9 @@ func test_variables_manquantes() -> String:
 	var r: Dictionary = s.call("render", "rapport", {"nom": "jules"})
 	if bool(r.get("ok", true)):
 		return "une variable manquante devrait refuser le rendu"
-	if not String(r.get("error", "")).contains("score"):
+	if not str(r.get("error", "")).contains("score"):
 		return "l erreur devrait citer la variable manquante"
-	if String(r.get("texte", "")) != "":
+	if str(r.get("texte", "")) != "":
 		return "aucun texte ne devrait etre produit"
 	_wipe()
 	return ""
@@ -643,7 +643,7 @@ func register_step(nom: String, etape: Callable) -> bool:
 	if _steps.size() >= MAX_STEPS:
 		return false
 	for s: Dictionary in _steps:
-		if String(s.get("nom", "")) == nom:
+		if str(s.get("nom", "")) == nom:
 			return false
 	_steps.append({"nom": nom, "etape": etape})
 	return true
@@ -658,7 +658,7 @@ func run() -> int:
 	_results = []
 	var echecs: int = 0
 	for s: Dictionary in _steps:
-		var nom: String = String(s.get("nom", ""))
+		var nom: String = str(s.get("nom", ""))
 		var etape: Callable = s.get("etape", Callable()) as Callable
 		var t0: int = Time.get_ticks_usec()
 		var message: String = ""
@@ -701,12 +701,12 @@ func get_report() -> String:
 	## rapport lisible : une ligne par etape, marque OK / ECHEC, duree ms.
 	var lignes: PackedStringArray = PackedStringArray()
 	for r: Dictionary in _results:
-		var nom: String = String(r.get("nom", ""))
+		var nom: String = str(r.get("nom", ""))
 		var ms: int = int(r.get("ms", 0))
 		if bool(r.get("ok", false)):
 			lignes.append("[OK] " + nom + " (" + str(ms) + " ms)")
 		else:
-			lignes.append("[ECHEC] " + nom + " (" + str(ms) + " ms) : " + String(r.get("message", "")))
+			lignes.append("[ECHEC] " + nom + " (" + str(ms) + " ms) : " + str(r.get("message", "")))
 	return "\n".join(lignes)
 
 func checkpoint(label: String) -> String:
@@ -810,7 +810,7 @@ func test_run_ok() -> String:
 		return "results devrait contenir 2 entrees"
 	if int(bm.call("failure_count")) != 0:
 		return "failure_count devrait valoir 0"
-	if not String(bm.call("get_report")).contains("[OK] a"):
+	if not str(bm.call("get_report")).contains("[OK] a"):
 		return "le rapport devrait marquer l etape a comme OK"
 	return ""
 
@@ -822,7 +822,7 @@ func test_run_echec() -> String:
 		return "run devrait rendre 1 echec"
 	if int(bm.call("failure_count")) != 1:
 		return "failure_count devrait valoir 1"
-	var rapport: String = String(bm.call("get_report"))
+	var rapport: String = str(bm.call("get_report"))
 	if not rapport.contains("[ECHEC] mal") or not rapport.contains("boom"):
 		return "le rapport devrait contenir l echec et son message"
 	return ""
@@ -832,7 +832,7 @@ func test_type_inattendu() -> String:
 	bm.call("register_step", "nombre", Callable(self, "_etape_nombre"))
 	if int(bm.call("run")) != 1:
 		return "une etape qui ne rend pas une chaine devrait echouer"
-	if not String(bm.call("get_report")).contains("type de retour inattendu"):
+	if not str(bm.call("get_report")).contains("type de retour inattendu"):
 		return "le rapport devrait expliquer le type inattendu"
 	return ""
 
@@ -843,7 +843,7 @@ func test_ordre() -> String:
 	bm.call("register_step", "b", Callable(self, "_etape_note").bind("b", trace))
 	bm.call("register_step", "c", Callable(self, "_etape_note").bind("c", trace))
 	bm.call("run")
-	if trace.size() != 3 or String(trace[0]) != "a" or String(trace[1]) != "b" or String(trace[2]) != "c":
+	if trace.size() != 3 or str(trace[0]) != "a" or str(trace[1]) != "b" or str(trace[2]) != "c":
 		return "les etapes devraient s executer dans l ordre d enregistrement"
 	return ""
 
@@ -854,7 +854,7 @@ func test_checkpoint_avec_session() -> String:
 	var faux: FauxSession = FauxSession.new()
 	bm.set("session", faux)
 	var v: Variant = bm.call("checkpoint", "demarrage IDE")
-	if not (v is String) or not String(v).contains("demarrage IDE"):
+	if not (v is String) or not str(v).contains("demarrage IDE"):
 		return "checkpoint devrait rendre un horodatage + libelle"
 	if faux.coups != 1:
 		return "le gestionnaire de session devrait avoir ete appele"
@@ -863,13 +863,13 @@ func test_checkpoint_avec_session() -> String:
 func test_checkpoint_refus() -> String:
 	var bm: RefCounted = _make_manager()
 	bm.set("session", FauxRefus.new())
-	if not String(bm.call("checkpoint", "x")).contains("(checkpoint refuse)"):
+	if not str(bm.call("checkpoint", "x")).contains("(checkpoint refuse)"):
 		return "un refus du gestionnaire de session devrait etre signale"
 	return ""
 
 func test_checkpoint_sans_session() -> String:
 	var bm: RefCounted = _make_manager()
-	if not String(bm.call("checkpoint", "x")).contains("x"):
+	if not str(bm.call("checkpoint", "x")).contains("x"):
 		return "sans session, checkpoint devrait rendre l horodatage seul"
 	return ""
 '@

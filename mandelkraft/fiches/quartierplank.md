@@ -1,0 +1,1 @@
+kit: 25864\nvolet: 259\nlot: 2587\nnomkit: quartierplankkit\ngdb: quartierplank\nchemin: ia/quartier/quartierplank.gd\nversion: 26863\nden: 26000\nresume: Quartiers de caserne : cadre de resultats planifies et revus pour la famille quartier, acteur direct du volet 259.\noutils: quartierplank_run, quartierplank_report\n

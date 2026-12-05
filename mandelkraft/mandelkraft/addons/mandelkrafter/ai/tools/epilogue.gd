@@ -24,12 +24,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_epilogue_build(args: Dictionary) -> Dictionary:
 	## declare le bilan d un volet : volet, livres (nb), total (nb) ; ou une lecon.
-	var volet: String = String(args.get("volet", ""))
+	var volet: String = str(args.get("volet", ""))
 	if volet != "":
 		if not VOLETS.has(volet):
 			stats["refus"] = int(stats["refus"]) + 1
@@ -39,7 +39,7 @@ func _t_epilogue_build(args: Dictionary) -> Dictionary:
 		var b: Dictionary = bilans[volet]
 		var complet: bool = int(b["livres"]) >= int(b["total"])
 		return {"ok": true, "resultat": volet + " : " + str(b["livres"]) + "/" + str(b["total"]) + (" COMPLETE" if complet else " EN COURS"), "error": ""}
-	var lecon: String = String(args.get("lecon", ""))
+	var lecon: String = str(args.get("lecon", ""))
 	if lecon != "":
 		if lecons.size() >= 64:
 			return {"ok": false, "resultat": "", "error": "plafond de lecons atteint"}
@@ -85,7 +85,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "epilogue_build", "volet": "volet5", "livres": 100, "total": 100})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("COMPLETE"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("COMPLETE"):
 	echecs += 1
 	notes.append("volet complet attendu")
 var r2: Dictionary = run({"action": "epilogue_build", "volet": "volet9", "livres": 1})
@@ -111,7 +111,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "bilans": bilans, "lecons": lecons, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("bilans") and typeof(d["bilans"]) == TYPE_DICTIONARY:
 		bilans = d["bilans"]
@@ -127,7 +127,7 @@ func _t_epilogue_export(args: Dictionary) -> Dictionary:
 
 func _t_epilogue_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

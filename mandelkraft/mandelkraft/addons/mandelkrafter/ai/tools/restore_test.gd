@@ -5,11 +5,12 @@ extends RefCounted
 
 const PLAFOND: int = 1000000
 var config: Dictionary = {}
+var horloge: Callable = Callable()
 var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_restoretest_run(args: Dictionary) -> Dictionary:
-	var archive: String = String(args.get("archive", "")).strip_edges()
+	var archive: String = str(args.get("archive", "")).strip_edges()
 	if archive == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "archive requise"}
@@ -53,7 +54,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		pass
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -68,7 +69,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -105,6 +106,6 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 

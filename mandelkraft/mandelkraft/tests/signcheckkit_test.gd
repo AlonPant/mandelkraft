@@ -9,29 +9,29 @@ func test_signcheck_make() -> String:
 	_wipe()
 	var k: SignCheck = SignCheck.new("user://t_signcheckkit/signcheck_make.json")
 	var r: Dictionary = k.run({"contenu": "fichier1 fichier2", "action": "signcheck_make"})
-	if not bool(r.get("ok", false)): return "signcheck_make : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "signcheck_make : " + str(r.get("error", ""))
 	return ""
 func test_signcheck_verify() -> String:
 	_wipe()
 	var k: SignCheck = SignCheck.new("user://t_signcheckkit/signcheck_verify.json")
 	k.run({"contenu": "fichier1 fichier2"})
 	var r: Dictionary = k.run({"contenu": "fichier1 fichier2", "action": "signcheck_verify"})
-	if not bool(r.get("ok", false)): return "signcheck_verify : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "signcheck_verify : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: SignCheck = SignCheck.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: SignCheck = SignCheck.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: SignCheck = SignCheck.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -71,7 +71,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_signcheckkit/persist.json"
 	var k1: SignCheck = SignCheck.new(chemin)
 	var r: Dictionary = k1.run({"contenu": "fichier1 fichier2", "action": "signcheck_make"})
-	if not bool(r.get("ok", false)): return "persistence : signcheck_make en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : signcheck_make en echec : " + str(r.get("error", ""))
 	var k2: SignCheck = SignCheck.new(chemin)
 	if not (bool(k2.config.has("manifeste"))):
 		return "persistence : etat perdu apres rechargement"

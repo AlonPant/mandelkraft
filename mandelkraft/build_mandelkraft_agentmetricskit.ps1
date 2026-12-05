@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_agentmetrics_report(args: Dictionary) -> Dictionary:
@@ -118,7 +118,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "agentmetrics_report", "metriques": {"a1": {"tours": 5, "outils": 3, "erreurs": 1, "succes": 4, "duree_ms": 900}}})
-if not bool(r1.get("ok", false)) or String(r1.get("meilleur", "")) != "a1":
+if not bool(r1.get("ok", false)) or str(r1.get("meilleur", "")) != "a1":
 	echecs += 1
 	notes.append("meilleur agent attendu")
 var r2: Dictionary = run({"action": "agentmetrics_report", "metriques": {}})
@@ -126,7 +126,7 @@ if bool(r2.get("ok", true)):
 	echecs += 1
 	notes.append("rapport vide accepte")
 var r3: Dictionary = run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 2, "erreurs": 0}, "b": {"succes": 1, "erreurs": 3}}})
-if not bool(r3.get("ok", false)) or String(r3.get("meilleur", "")) != "a":
+if not bool(r3.get("ok", false)) or str(r3.get("meilleur", "")) != "a":
 	echecs += 1
 	notes.append("comparaison attendue : a devant b")
 	var rex: Dictionary = run({"action": "agentmetrics_export"})
@@ -144,7 +144,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -156,7 +156,7 @@ func _t_agentmetrics_export(args: Dictionary) -> Dictionary:
 
 func _t_agentmetrics_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -241,21 +241,21 @@ func _k() -> AgentMetrics:
 func test_rapport_simple() -> bool:
 	var k: AgentMetrics = _k()
 	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {"a": {"tours": 1, "outils": 1, "erreurs": 0, "succes": 1, "duree_ms": 10}}})
-	if not String(r.get("resultat", "")).contains("a : 1 tours"):
+	if not str(r.get("resultat", "")).contains("a : 1 tours"):
 		return false
 	return true
 
 func test_meilleur() -> bool:
 	var k: AgentMetrics = _k()
 	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 5, "erreurs": 0}, "b": {"succes": 1, "erreurs": 0}}})
-	if String(r.get("meilleur", "")) != "a":
+	if str(r.get("meilleur", "")) != "a":
 		return false
 	return true
 
 func test_score_negatif() -> bool:
 	var k: AgentMetrics = _k()
 	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 1, "erreurs": 5}, "b": {"succes": 0, "erreurs": 1}}})
-	if String(r.get("meilleur", "")) != "b":
+	if str(r.get("meilleur", "")) != "b":
 		return false
 	return true
 
@@ -269,7 +269,7 @@ func test_rapport_vide() -> bool:
 func test_comparaison() -> bool:
 	var k: AgentMetrics = _k()
 	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 1, "erreurs": 0}, "b": {"succes": 1, "erreurs": 0}}})
-	if not String(r.get("resultat", "")).contains("agents : 2/"):
+	if not str(r.get("resultat", "")).contains("agents : 2/"):
 		return false
 	return true
 
@@ -279,7 +279,7 @@ func test_plafond() -> bool:
 	for i: int in range(50):
 		m["a" + str(i)] = {"succes": 1, "erreurs": 0}
 	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": m})
-	if not String(r.get("resultat", "")).contains("agents : " + str(PLAFOND_AGENTS) + "/"):
+	if not str(r.get("resultat", "")).contains("agents : " + str(PLAFOND_AGENTS) + "/"):
 		return false
 	return true
 
@@ -304,12 +304,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agentmetrics_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentMetrics = AgentMetrics.new("user://t_agentmetricskit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agentmetrics_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agentmetrics_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

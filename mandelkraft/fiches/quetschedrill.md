@@ -1,0 +1,1 @@
+kit: 25900\nvolet: 259\nlot: 2590\nnomkit: quetschedrillkit\ngdb: quetschedrill\nchemin: ia/quetsche/quetschedrill.gd\nversion: 26899\nden: 26000\nresume: Quetsches de lorraine : exercice complet de bout en bout avec rapport pour la famille quetsche, acteur direct du volet 259.\noutils: quetschedrill_run, quetschedrill_report\n

@@ -1,0 +1,10 @@
+kit=14077
+ver=15076
+den=15000
+lot=1408.6
+volet=141
+nomkit=satinpickkit
+gdb=satinpick
+cls=SATINPICKKIT
+chemin=addons/mandelkrafter/ai/kits/satin/satinpick.gd
+resume=metier satinpick : Satins de vase : echantillonneur selectif pondere pour la famille satin, acteur direct du volet 141.

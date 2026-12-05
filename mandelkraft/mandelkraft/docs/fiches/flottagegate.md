@@ -1,0 +1,10 @@
+kit=13402
+ver=14401
+den=14000
+lot=1341.1
+volet=135
+nomkit=flottagegatekit
+gdb=flottagegate
+cls=FLOTTAGEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/flottage/flottagegate.gd
+resume=metier flottagegate : Flottages de fourreau : porte d acces avec erreurs explicites et reprise a la barre pour la famille flottage, acteur direct du volet 135.

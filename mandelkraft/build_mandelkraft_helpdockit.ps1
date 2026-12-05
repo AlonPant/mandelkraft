@@ -72,10 +72,10 @@ func charger() -> bool:
 				for k in (donnees as Dictionary).keys():
 					var v: Variant = (donnees as Dictionary)[k]
 					if v is String:
-						entrees[String(k)] = String(v)
+						entrees[str(k)] = str(v)
 					elif v is Dictionary:
 						var d: Dictionary = v
-						entrees[String(k)] = String(d.get("texte", ""))
+						entrees[str(k)] = str(d.get("texte", ""))
 			return true
 	return false
 
@@ -108,7 +108,7 @@ func retirer(cle: String) -> String:
 	return "retire : " + k
 
 func voir(cle: String) -> String:
-	return String(entrees.get(cle.to_lower(), "cle inconnue : " + cle))
+	return str(entrees.get(cle.to_lower(), "cle inconnue : " + cle))
 
 func chercher(requete: String, limite: int = 5) -> Array:
 	if requete.is_empty():
@@ -116,7 +116,7 @@ func chercher(requete: String, limite: int = 5) -> Array:
 	var mots: PackedStringArray = requete.to_lower().to_lower().split(" ", false)
 	var scores: Dictionary = {}
 	for k in entrees.keys():
-		var texte: String = (String(k) + " " + String(entrees[k])).to_lower()
+		var texte: String = (str(k) + " " + str(entrees[k])).to_lower()
 		var score: int = 0
 		for m in mots:
 			if texte.contains(m):
@@ -151,14 +151,14 @@ func _tool() -> RefCounted:
 func _nettoyer() -> void:
 	if DirAccess.dir_exists_absolute(DIR_TEST):
 		for f in DirAccess.get_files_at(DIR_TEST):
-			DirAccess.remove_absolute(DIR_TEST + String(f))
+			DirAccess.remove_absolute(DIR_TEST + str(f))
 		DirAccess.remove_absolute(DIR_TEST)
 
 func test_base_integree() -> String:
 	_nettoyer()
 	var t: RefCounted = _tool()
 	t.call("charger")
-	if String(t.call("voir", "tests")).is_empty():
+	if str(t.call("voir", "tests")).is_empty():
 		return "base integree : entree tests attendue"
 	return ""
 
@@ -169,7 +169,7 @@ func test_ajouter_voir() -> String:
 	var r: String = t.call("ajouter", "MonConcept", "explication de test")
 	if not r.begins_with("ajoute"):
 		return "ajouter : " + r
-	if String(t.call("voir", "monconcept")) != "explication de test":
+	if str(t.call("voir", "monconcept")) != "explication de test":
 		return "voir : texte attendu"
 	return ""
 
@@ -188,7 +188,7 @@ func test_persistance() -> String:
 	t.call("ajouter", "persiste", "valeur")
 	var t2: RefCounted = _tool()
 	t2.call("charger")
-	if String(t2.call("voir", "persiste")) != "valeur":
+	if str(t2.call("voir", "persiste")) != "valeur":
 		return "persistance : entree attendue apres rechargement"
 	return ""
 
@@ -211,7 +211,7 @@ func test_chercher() -> String:
 	t.call("charger")
 	t.call("ajouter", "reseau", "enet hub serveur client port")
 	var r: Array = t.call("chercher", "enet port", 5)
-	if r.is_empty() or String(r[0]) != "reseau":
+	if r.is_empty() or str(r[0]) != "reseau":
 		return "chercher : entree reseau attendue en premier"
 	return ""
 
@@ -339,9 +339,9 @@ func texte_pour(chemin: String) -> String:
 	var e: Variant = entrees.get(chemin, null)
 	if e is Dictionary:
 		var d: Dictionary = e
-		var t: String = String(d.get(langue, ""))
+		var t: String = str(d.get(langue, ""))
 		if t.is_empty():
-			t = String(d.get("fr", d.get("en", "")))
+			t = str(d.get("fr", d.get("en", "")))
 		return t
 	return ""
 
@@ -356,7 +356,7 @@ func appliquer(racine: Node) -> int:
 	if racine == null:
 		return 0
 	var n: int = 0
-	var t: String = texte_pour(String(racine.get_path()))
+	var t: String = texte_pour(str(racine.get_path()))
 	if t != "" and racine is Control:
 		(racine as Control).tooltip_text = t
 		n += 1
@@ -388,7 +388,7 @@ func _tool() -> RefCounted:
 func _nettoyer() -> void:
 	if DirAccess.dir_exists_absolute(DIR_TEST):
 		for f in DirAccess.get_files_at(DIR_TEST):
-			DirAccess.remove_absolute(DIR_TEST + String(f))
+			DirAccess.remove_absolute(DIR_TEST + str(f))
 		DirAccess.remove_absolute(DIR_TEST)
 
 func test_definir() -> String:
@@ -414,10 +414,10 @@ func test_texte_fr_en() -> String:
 	t.call("charger")
 	t.call("definir", "/a/b", "Bonjour", "Hello")
 	t.call("set_langue", "fr")
-	if String(t.call("texte_pour", "/a/b")) != "Bonjour":
+	if str(t.call("texte_pour", "/a/b")) != "Bonjour":
 		return "fr attendu"
 	t.call("set_langue", "en")
-	if String(t.call("texte_pour", "/a/b")) != "Hello":
+	if str(t.call("texte_pour", "/a/b")) != "Hello":
 		return "en attendu"
 	return ""
 
@@ -427,7 +427,7 @@ func test_repli() -> String:
 	t.call("charger")
 	t.call("definir", "/a/c", "Seul", "")
 	t.call("set_langue", "en")
-	if String(t.call("texte_pour", "/a/c")) != "Seul":
+	if str(t.call("texte_pour", "/a/c")) != "Seul":
 		return "repli fr attendu quand en vide"
 	return ""
 
@@ -446,7 +446,7 @@ func test_persistance() -> String:
 	t.call("definir", "/p/q", "Per", "Keep")
 	var t2: RefCounted = _tool()
 	t2.call("charger")
-	if String(t2.call("texte_pour", "/p/q")) != "Per":
+	if str(t2.call("texte_pour", "/p/q")) != "Per":
 		return "persistance : entree attendue"
 	return ""
 
@@ -466,7 +466,7 @@ func test_langue_invalide() -> String:
 	var t: RefCounted = _tool()
 	t.call("charger")
 	t.call("set_langue", "de")
-	if String(t.get("langue")) == "de":
+	if str(t.get("langue")) == "de":
 		return "langue invalide : refus attendu"
 	return ""
 '@

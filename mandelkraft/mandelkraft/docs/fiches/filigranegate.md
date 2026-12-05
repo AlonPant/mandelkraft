@@ -1,0 +1,10 @@
+kit=13393
+ver=14392
+den=14000
+lot=1340.2
+volet=134
+nomkit=filigranegatekit
+gdb=filigranegate
+cls=FILIGRANEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/filigrane/filigranegate.gd
+resume=metier filigranegate : Filigranes de fournaise : porte d acces avec erreurs explicites et reprise a la barre pour la famille filigrane, acteur direct du volet 134.

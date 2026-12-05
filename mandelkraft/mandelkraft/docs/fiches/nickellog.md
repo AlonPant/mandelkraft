@@ -1,0 +1,10 @@
+kit=13794
+ver=14793
+den=14000
+lot=1380.3
+volet=138
+nomkit=nickellogkit
+gdb=nickellog
+cls=NICKELLOGKIT
+chemin=addons/mandelkrafter/ai/kits/nickel/nickellog.gd
+resume=metier nickellog : Nickels de pochette : journal avec rotation et lecture rejouable pour la famille nickel, acteur direct du volet 138.

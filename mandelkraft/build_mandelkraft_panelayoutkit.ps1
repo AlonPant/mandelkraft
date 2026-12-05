@@ -93,7 +93,7 @@ func _sauver(donnees: Dictionary) -> bool:
 	return true
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "lister"))
+	var action: String = str(args.get("action", "lister"))
 	match action:
 		"lister":
 			var donnees: Dictionary = _charger()
@@ -101,7 +101,7 @@ func run(args: Dictionary) -> Dictionary:
 			noms.sort()
 			return {"ok": true, "noms": noms, "resultat": str(noms.size()) + " disposition(s) : " + (", ".join(noms) if not noms.is_empty() else "(aucune)")}
 		"save":
-			var nom: String = String(args.get("nom", "")).strip_edges()
+			var nom: String = str(args.get("nom", "")).strip_edges()
 			if nom == "":
 				return {"ok": false, "error": "argument nom manquant"}
 			var disposition: Variant = args.get("disposition", null)
@@ -110,7 +110,7 @@ func run(args: Dictionary) -> Dictionary:
 			var serialise: String = JSON.stringify(disposition)
 			if serialise.length() > DISPO_MAX:
 				return {"ok": false, "error": "disposition trop grande (max " + str(DISPO_MAX) + " caracteres serialises)"}
-			var donnees: Dictionary = _charger()
+			donnees = _charger()
 			if not donnees.has(nom) and donnees.size() >= PLAFOND:
 				return {"ok": false, "error": "plafond de " + str(PLAFOND) + " dispositions atteint"}
 			donnees[nom] = disposition
@@ -118,18 +118,18 @@ func run(args: Dictionary) -> Dictionary:
 				return {"ok": false, "error": "sauvegarde impossible : " + FICHIER}
 			return {"ok": true, "resultat": "disposition \"" + nom + "\" enregistree (" + str(serialise.length()) + " caracteres)"}
 		"load":
-			var nom_l: String = String(args.get("nom", "")).strip_edges()
+			var nom_l: String = str(args.get("nom", "")).strip_edges()
 			if nom_l == "":
 				return {"ok": false, "error": "argument nom manquant"}
-			var donnees: Dictionary = _charger()
+			donnees = _charger()
 			if not donnees.has(nom_l):
 				return {"ok": false, "error": "disposition inconnue : " + nom_l}
 			return {"ok": true, "disposition": donnees[nom_l], "resultat": "disposition \"" + nom_l + "\" chargee"}
 		"supprimer":
-			var nom_s: String = String(args.get("nom", "")).strip_edges()
+			var nom_s: String = str(args.get("nom", "")).strip_edges()
 			if nom_s == "":
 				return {"ok": false, "error": "argument nom manquant"}
-			var donnees: Dictionary = _charger()
+			donnees = _charger()
 			if donnees.erase(nom_s):
 				if not _sauver(donnees):
 					return {"ok": false, "error": "sauvegarde impossible : " + FICHIER}
@@ -153,7 +153,7 @@ func self_test() -> Dictionary:
 		notes.append("load : echec")
 	else:
 		var chargee: Dictionary = l1["disposition"]
-		if String(chargee.get("panneau_gauche", "")) != "explorateur":
+		if str(chargee.get("panneau_gauche", "")) != "explorateur":
 			echecs += 1
 			notes.append("load : contenu incorrect")
 	var li: Dictionary = run({"action": "lister"})
@@ -197,14 +197,14 @@ func run(args: Dictionary) -> Dictionary:
 	var supprimees: PackedStringArray = PackedStringArray()
 	var modifiees: PackedStringArray = PackedStringArray()
 	for cle in da.keys():
-		var c: String = String(cle)
+		var c: String = str(cle)
 		if not db.has(c):
 			supprimees.append(c)
 		elif _en_json(da[c]) != _en_json(db[c]):
 			modifiees.append(c)
 	for cle in db.keys():
-		if not da.has(String(cle)):
-			ajoutees.append(String(cle))
+		if not da.has(str(cle)):
+			ajoutees.append(str(cle))
 	ajoutees.sort()
 	supprimees.sort()
 	modifiees.sort()

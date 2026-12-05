@@ -1,0 +1,10 @@
+kit=13508
+ver=14507
+den=14000
+lot=1351.7
+volet=136
+nomkit=goudronledgerkit
+gdb=goudronledger
+cls=GOUDRONLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/goudron/goudronledger.gd
+resume=metier goudronledger : Goudrons de laque : etat des evenements horodate pour la famille goudron, acteur direct du volet 136.

@@ -16,14 +16,14 @@ func _parse_contenu(txt: String) -> Dictionary:
 		d[morceaux[0]] = morceaux[1]
 	return d
 func _t_watchdir_snap(args: Dictionary) -> Dictionary:
-	var d: Dictionary = _parse_contenu(String(args.get("contenu", "")).strip_edges())
+	var d: Dictionary = _parse_contenu(str(args.get("contenu", "")).strip_edges())
 	if d.is_empty():
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "contenu attendu : contenu=a.gd:1,b.gd:2"}
 	instantane = d
 	return {"ok": true, "resultat": "instantane pose : " + str(d.size()) + " fichier(s)", "error": ""}
 func _t_watchdir_diff(args: Dictionary) -> Dictionary:
-	var d: Dictionary = _parse_contenu(String(args.get("contenu", "")).strip_edges())
+	var d: Dictionary = _parse_contenu(str(args.get("contenu", "")).strip_edges())
 	if d.is_empty():
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "contenu attendu : contenu=a.gd:1,b.gd:2"}
@@ -34,7 +34,7 @@ func _t_watchdir_diff(args: Dictionary) -> Dictionary:
 	for cle: String in d.keys():
 		if not instantane.has(cle):
 			ajoutes.append(cle)
-		elif String(instantane[cle]) != String(d[cle]):
+		elif str(instantane[cle]) != str(d[cle]):
 			modifies.append(cle)
 	for cle: String in instantane.keys():
 		if not d.has(cle):
@@ -66,11 +66,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -87,7 +87,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -99,7 +99,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
 	return ""

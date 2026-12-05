@@ -9,28 +9,28 @@ func test_gcadvisor_report() -> String:
 	_wipe()
 	var k: GcAdvisor = GcAdvisor.new("user://t_gcadvisorkit/gcadvisor_report.json")
 	var r: Dictionary = k.run({"action": "gcadvisor_report"})
-	if not bool(r.get("ok", false)): return "gcadvisor_report : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "gcadvisor_report : " + str(r.get("error", ""))
 	return ""
 func test_gcadvisor_reset() -> String:
 	_wipe()
 	var k: GcAdvisor = GcAdvisor.new("user://t_gcadvisorkit/gcadvisor_reset.json")
 	var r: Dictionary = k.run({"action": "gcadvisor_reset"})
-	if not bool(r.get("ok", false)): return "gcadvisor_reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "gcadvisor_reset : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: GcAdvisor = GcAdvisor.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: GcAdvisor = GcAdvisor.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: GcAdvisor = GcAdvisor.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -70,7 +70,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_gcadvisorkit/persist.json"
 	var k1: GcAdvisor = GcAdvisor.new(chemin)
 	var r: Dictionary = k1.run({"action": "gcadvisor_report"})
-	if not bool(r.get("ok", false)): return "persistence : gcadvisor_report en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : gcadvisor_report en echec : " + str(r.get("error", ""))
 	var k2: GcAdvisor = GcAdvisor.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

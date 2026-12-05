@@ -1,0 +1,10 @@
+kit=13043
+ver=14042
+den=14000
+lot=1305.2
+volet=131
+nomkit=ingletonguardkit
+gdb=ingletonguard
+cls=INGLETONGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/ingleton/ingletonguard.gd
+resume=metier ingletonguard : Ingletons de pralin : sentinelle a seuils avec reprise mesuree pour la famille ingleton, acteur direct du volet 131.

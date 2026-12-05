@@ -1,0 +1,10 @@
+kit=13421
+ver=14420
+den=14000
+lot=1343
+volet=135
+nomkit=gadouelogkit
+gdb=gadouelog
+cls=GADOUELOGKIT
+chemin=addons/mandelkrafter/ai/kits/gadoue/gadouelog.gd
+resume=metier gadouelog : Gadoues de girouette : journal avec rotation et lecture rejouable pour la famille gadoue, acteur direct du volet 135.

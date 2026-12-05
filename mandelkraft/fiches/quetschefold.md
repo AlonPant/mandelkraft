@@ -1,0 +1,1 @@
+kit: 25896\nvolet: 259\nlot: 2590\nnomkit: quetschefoldkit\ngdb: quetschefold\nchemin: ia/quetsche/quetschefold.gd\nversion: 26895\nden: 26000\nresume: Quetsches de lorraine : pliage de cas identiques avec consommation pour la famille quetsche, acteur direct du volet 259.\noutils: quetschefold_run, quetschefold_report\n

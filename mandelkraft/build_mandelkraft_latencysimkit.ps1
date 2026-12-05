@@ -52,7 +52,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_latencysim_run(args: Dictionary) -> Dictionary:
@@ -68,7 +68,7 @@ func _t_latencysim_run(args: Dictionary) -> Dictionary:
 	var coupures: int = 0
 	for i: int in range(etapes.size()):
 		var e: Dictionary = etapes[i]
-		var type: String = String(e.get("type", "fixe"))
+		var type: String = str(e.get("type", "fixe"))
 		if type == "coupure":
 			coupures += 1
 			lignes.append(str(i + 1) + ". coupure")
@@ -143,7 +143,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_resultat": dernier_resultat, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -155,7 +155,7 @@ func _t_latencysim_export(args: Dictionary) -> Dictionary:
 
 func _t_latencysim_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -302,12 +302,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "latencysim_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: LatencySim = LatencySim.new("user://t_latencysimkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "latencysim_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "latencysim_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

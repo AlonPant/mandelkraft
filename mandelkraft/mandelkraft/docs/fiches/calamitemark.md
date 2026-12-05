@@ -1,0 +1,10 @@
+kit=13215
+ver=14214
+den=14000
+lot=1322.4
+volet=133
+nomkit=calamitemarkkit
+gdb=calamitemark
+cls=CALAMITEMARKKIT
+chemin=addons/mandelkrafter/ai/kits/calamite/calamitemark.gd
+resume=metier calamitemark : Calamites de chariot : marqueur et recherche rapide par empreinte pour la famille calamite, acteur direct du volet 133.

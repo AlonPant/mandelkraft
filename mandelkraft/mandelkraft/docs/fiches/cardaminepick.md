@@ -1,0 +1,10 @@
+kit=13231
+ver=14230
+den=14000
+lot=1324
+volet=133
+nomkit=cardaminepickkit
+gdb=cardaminepick
+cls=CARDAMINEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/cardamine/cardaminepick.gd
+resume=metier cardaminepick : Cardamines de chaudron : echantillonneur selectif pondere pour la famille cardamine, acteur direct du volet 133.

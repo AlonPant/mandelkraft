@@ -1,0 +1,10 @@
+kit=13070
+ver=14069
+den=14000
+lot=1307.9
+volet=131
+nomkit=kimonomarkkit
+gdb=kimonomark
+cls=KIMONOMARKKIT
+chemin=addons/mandelkrafter/ai/kits/kimono/kimonomark.gd
+resume=metier kimonomark : Kimonos de pulpe : marqueur et recherche rapide par empreinte pour la famille kimono, acteur direct du volet 131.

@@ -234,7 +234,8 @@ _T_	return true
 
 $GD_BLOCS_SOURCE = @"
 
-_T_# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
+_T_
+# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
 _T_func _trier(liste: Array, champ: String) -> Array:
 _T_	var sortie: Array = []
 _T_	var numerique: bool = champ == "id"
@@ -494,7 +495,8 @@ _T_	var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "tota
 _T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 _T_	return res
 
-_T_# --- handler _h_build v1.7 : os build borne compose depuis les entrees ---
+_T_
+# --- handler _h_build v1.7 : os build borne compose depuis les entrees ---
 _T_func _h_build(args: Dictionary) -> Dictionary:
 _T_	var echafaudage: Array = []
 _T_	var i: int = 0
@@ -521,7 +523,8 @@ _T_	var objet: Dictionary = {"nom": nom_os, "briques": echafaudage.size(), "poid
 _T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 _T_	return res
 
-_T_# --- handler _h_check v1.7 : audit de coherence sur seuil persiste ---
+_T_
+# --- handler _h_check v1.7 : audit de coherence sur seuil persiste ---
 _T_func _h_check(args: Dictionary) -> Dictionary:
 _T_	var mise_a_jour: bool = false
 _T_	var seuil_demande: String = _en_str(args.get("seuil"))

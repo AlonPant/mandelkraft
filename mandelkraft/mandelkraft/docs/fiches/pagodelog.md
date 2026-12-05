@@ -1,0 +1,10 @@
+kit=13867
+ver=14866
+den=14000
+lot=1387.6
+volet=139
+nomkit=pagodelogkit
+gdb=pagodelog
+cls=PAGODELOGKIT
+chemin=addons/mandelkrafter/ai/kits/pagode/pagodelog.gd
+resume=metier pagodelog : Pagodes de rasoir : journal avec rotation et lecture rejouable pour la famille pagode, acteur direct du volet 139.

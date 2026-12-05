@@ -1,0 +1,10 @@
+kit=13855
+ver=14854
+den=14000
+lot=1386.4
+volet=139
+nomkit=ozoneplankkit
+gdb=ozoneplank
+cls=OZONEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/ozone/ozoneplank.gd
+resume=metier ozoneplank : Ozones de pupitre : cadre de resultats planifies et revus pour la famille ozone, acteur direct du volet 139.

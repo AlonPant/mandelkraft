@@ -1,0 +1,10 @@
+kit=13696
+ver=14695
+den=14000
+lot=1370.5
+volet=137
+nomkit=manganitefoldkit
+gdb=manganitefold
+cls=MANGANITEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/manganite/manganitefold.gd
+resume=metier manganitefold : Manganites de paravent : pliage de cas identiques avec consommation pour la famille manganite, acteur direct du volet 137.

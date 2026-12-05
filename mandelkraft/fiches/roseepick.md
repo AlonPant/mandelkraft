@@ -1,0 +1,1 @@
+kit: 25968\nvolet: 260\nlot: 2597\nnomkit: roseepickkit\ngdb: roseepick\nchemin: ia/rosee/roseepick.gd\nversion: 26967\nden: 26000\nresume: Rosees de matin : echantillonneur selectif pondere pour la famille rosee, acteur direct du volet 260.\noutils: roseepick_run, roseepick_report\n

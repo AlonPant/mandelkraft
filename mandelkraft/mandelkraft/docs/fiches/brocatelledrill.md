@@ -1,0 +1,10 @@
+kit=13181
+ver=14180
+den=14000
+lot=1319
+volet=132
+nomkit=brocatelledrillkit
+gdb=brocatelledrill
+cls=BROCATELLEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/brocatelle/brocatelledrill.gd
+resume=metier brocatelledrill : Brocatelles de calepin : exercice complet de bout en bout avec rapport pour la famille brocatelle, acteur direct du volet 132.

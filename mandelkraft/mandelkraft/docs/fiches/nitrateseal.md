@@ -1,0 +1,10 @@
+kit=13801
+ver=14800
+den=14000
+lot=1381
+volet=139
+nomkit=nitratesealkit
+gdb=nitrateseal
+cls=NITRATESEALKIT
+chemin=addons/mandelkrafter/ai/kits/nitrate/nitrateseal.gd
+resume=metier nitrateseal : Nitrates de poele : registre canonique signe pour la famille nitrate, acteur direct du volet 139.

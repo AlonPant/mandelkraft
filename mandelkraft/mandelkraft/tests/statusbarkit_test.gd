@@ -9,28 +9,28 @@ func test_statusbar_set() -> String:
 	_wipe()
 	var k: StatusBarKit = StatusBarKit.new("user://t_statusbarkit/statusbar_set.json")
 	var r: Dictionary = k.run({"indicateur": "ollama", "valeur": "pret", "action": "statusbar_set"})
-	if not bool(r.get("ok", false)): return "statusbar_set : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "statusbar_set : " + str(r.get("error", ""))
 	return ""
 func test_statusbar_list() -> String:
 	_wipe()
 	var k: StatusBarKit = StatusBarKit.new("user://t_statusbarkit/statusbar_list.json")
 	var r: Dictionary = k.run({"action": "statusbar_list"})
-	if not bool(r.get("ok", false)): return "statusbar_list : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "statusbar_list : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: StatusBarKit = StatusBarKit.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: StatusBarKit = StatusBarKit.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: StatusBarKit = StatusBarKit.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -70,7 +70,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_statusbarkit/persist.json"
 	var k1: StatusBarKit = StatusBarKit.new(chemin)
 	var r: Dictionary = k1.run({"indicateur": "ollama", "valeur": "pret", "action": "statusbar_set"})
-	if not bool(r.get("ok", false)): return "persistence : statusbar_set en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : statusbar_set en echec : " + str(r.get("error", ""))
 	var k2: StatusBarKit = StatusBarKit.new(chemin)
 	if not (bool(k2.config.has("ollama"))):
 		return "persistence : etat perdu apres rechargement"

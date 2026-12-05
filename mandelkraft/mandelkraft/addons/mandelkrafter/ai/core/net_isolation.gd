@@ -26,12 +26,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_netisolation_check(args: Dictionary) -> Dictionary:
 	## declare un point d appel (autorise ou non) ou verifie l etat d isolation.
-	var point: String = String(args.get("point", "")).strip_edges()
+	var point: String = str(args.get("point", "")).strip_edges()
 	if point == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "point manquant"}
@@ -115,7 +115,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "points": points, "fuites": fuites, "mode_isole": mode_isole, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("points") and typeof(d["points"]) == TYPE_DICTIONARY:
 		points = d["points"]
@@ -133,7 +133,7 @@ func _t_netisolation_export(args: Dictionary) -> Dictionary:
 
 func _t_netisolation_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

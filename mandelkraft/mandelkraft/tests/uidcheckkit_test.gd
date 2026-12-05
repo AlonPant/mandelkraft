@@ -47,7 +47,7 @@ func test_doublon() -> bool:
 func test_uid_invalide() -> bool:
 	var k: UidCheck = _k()
 	var r: Dictionary = k.run({"action": "uidcheck_scan", "fichiers": {"a": "xyz"}})
-	if not String(r.get("resultat", "")).contains("invalides : 1"):
+	if not str(r.get("resultat", "")).contains("invalides : 1"):
 		return false
 	return true
 
@@ -93,12 +93,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "uidcheck_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: UidCheck = UidCheck.new("user://t_uidcheckkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "uidcheck_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "uidcheck_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

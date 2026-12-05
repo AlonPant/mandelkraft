@@ -1,0 +1,10 @@
+kit=13662
+ver=14661
+den=14000
+lot=1367.1
+volet=137
+nomkit=linaireledgerkit
+gdb=linaireledger
+cls=LINAIRELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/linaire/linaireledger.gd
+resume=metier linaireledger : Linaires de niveau : etat des evenements horodate pour la famille linaire, acteur direct du volet 137.

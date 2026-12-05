@@ -54,7 +54,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_connpool_set(args: Dictionary) -> Dictionary:
@@ -162,7 +162,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "pool": pool, "acquisitions": acquisitions, "creations": creations, "refus_pool": refus_pool, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("pool") and typeof(d["pool"]) == TYPE_DICTIONARY:
 		pool = d["pool"]
@@ -182,7 +182,7 @@ func _t_connpool_export(args: Dictionary) -> Dictionary:
 
 func _t_connpool_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -267,7 +267,7 @@ func _k() -> ConnPool:
 func test_set_plafond() -> bool:
 	var k: ConnPool = _k()
 	var r: Dictionary = k.run({"action": "connpool_set", "plafond": 3})
-	if not String(r.get("resultat", "")).contains("plafond par hote : 3"):
+	if not str(r.get("resultat", "")).contains("plafond par hote : 3"):
 		return false
 	return true
 
@@ -306,7 +306,7 @@ func test_stats() -> bool:
 	k.acquisition("h1")
 	k.acquisition("h1")
 	var r: Dictionary = k.run({"action": "connpool_stats"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("acquisitions : 2") or not texte.contains("creations : 1"):
 		return false
 	return true
@@ -332,12 +332,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "connpool_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ConnPool = ConnPool.new("user://t_connpoolkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "connpool_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "connpool_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

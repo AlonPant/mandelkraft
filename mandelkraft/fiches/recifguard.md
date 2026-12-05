@@ -1,0 +1,1 @@
+kit: 25998\nvolet: 260\nlot: 2600\nnomkit: recifguardkit\ngdb: recifguard\nchemin: ia/recif/recifguard.gd\nversion: 26997\nden: 26000\nresume: Recifs de corail : sentinelle a seuils avec reprise mesuree pour la famille recif, acteur direct du volet 260.\noutils: recifguard_run, recifguard_report\n

@@ -1,0 +1,10 @@
+kit=13210
+ver=14209
+den=14000
+lot=1321.9
+volet=133
+nomkit=cadmiumplankkit
+gdb=cadmiumplank
+cls=CADMIUMPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/cadmium/cadmiumplank.gd
+resume=metier cadmiumplank : Cadmiums de canon : cadre de resultats planifies et revus pour la famille cadmium, acteur direct du volet 133.

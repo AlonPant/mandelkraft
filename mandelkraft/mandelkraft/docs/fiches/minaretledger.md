@@ -1,0 +1,10 @@
+kit=13717
+ver=14716
+den=14000
+lot=1372.6
+volet=138
+nomkit=minaretledgerkit
+gdb=minaretledger
+cls=MINARETLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/minaret/minaretledger.gd
+resume=metier minaretledger : Minarets de pastille : etat des evenements horodate pour la famille minaret, acteur direct du volet 138.

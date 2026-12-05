@@ -1,0 +1,1 @@
+kit: 25789\nvolet: 258\nlot: 2579\nnomkit: pralinguardkit\ngdb: pralinguard\nchemin: ia/pralin/pralinguard.gd\nversion: 26788\nden: 26000\nresume: Pralins de chocolaterie : sentinelle a seuils avec reprise mesuree pour la famille pralin, acteur direct du volet 258.\noutils: pralinguard_run, pralinguard_report\n

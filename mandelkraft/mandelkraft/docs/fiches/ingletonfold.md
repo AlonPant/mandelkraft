@@ -1,0 +1,10 @@
+kit=13041
+ver=14040
+den=14000
+lot=1305
+volet=131
+nomkit=ingletonfoldkit
+gdb=ingletonfold
+cls=INGLETONFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/ingleton/ingletonfold.gd
+resume=metier ingletonfold : Ingletons de pralin : pliage de cas identiques avec consommation pour la famille ingleton, acteur direct du volet 131.

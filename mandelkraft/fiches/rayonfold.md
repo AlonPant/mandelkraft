@@ -1,0 +1,1 @@
+kit: 25987\nvolet: 260\nlot: 2599\nnomkit: rayonfoldkit\ngdb: rayonfold\nchemin: ia/rayon/rayonfold.gd\nversion: 26986\nden: 26000\nresume: Rayons de miel : pliage de cas identiques avec consommation pour la famille rayon, acteur direct du volet 260.\noutils: rayonfold_run, rayonfold_report\n

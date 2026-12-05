@@ -1,0 +1,6 @@
+[SAMPLEBANKKIT - integration v1.7 (fiche 1276, lot 128)]
+agentcorekit : dispatcher Nom == 'SAMPLEBANKKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/sample_bank.gd')
+TOOL samplebank_add -> _h_append (mode add, plafond 256)
+TOOL samplebank_report -> _h_report
+cmdkit COMMANDS : /samplebankkit
+i18n fr/en : 2 cles 'SAMPLEBANKKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

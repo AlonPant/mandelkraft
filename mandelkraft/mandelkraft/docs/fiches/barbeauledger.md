@@ -1,0 +1,10 @@
+kit=13162
+ver=14161
+den=14000
+lot=1317.1
+volet=132
+nomkit=barbeauledgerkit
+gdb=barbeauledger
+cls=BARBEAULEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/barbeau/barbeauledger.gd
+resume=metier barbeauledger : Barbeaux de braise : etat des evenements horodate pour la famille barbeau, acteur direct du volet 132.

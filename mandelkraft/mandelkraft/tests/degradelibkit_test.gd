@@ -34,7 +34,7 @@ func test_declare_et_status() -> bool:
 	var k: DegradeLib = _k()
 	k.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": "d"})
 	var r: Dictionary = k.run({"action": "degradelib_status"})
-	if not String(r.get("resultat", "")).contains("s1 : normal"):
+	if not str(r.get("resultat", "")).contains("s1 : normal"):
 		return false
 	return true
 
@@ -42,7 +42,7 @@ func test_declencher_et_annonce() -> bool:
 	var k: DegradeLib = _k()
 	k.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": "d"})
 	var r: Dictionary = k.run({"action": "degradelib_declencher", "service": "s1"})
-	if not String(r.get("resultat", "")).begins_with("ANNONCE"):
+	if not str(r.get("resultat", "")).begins_with("ANNONCE"):
 		return false
 	return true
 
@@ -51,7 +51,7 @@ func test_double_declenchement() -> bool:
 	k.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": "d"})
 	k.run({"action": "degradelib_declencher", "service": "s1"})
 	var r: Dictionary = k.run({"action": "degradelib_declencher", "service": "s1"})
-	if not String(r.get("resultat", "")).contains("deja en mode degrade"):
+	if not str(r.get("resultat", "")).contains("deja en mode degrade"):
 		return false
 	return true
 
@@ -61,7 +61,7 @@ func test_restaurer() -> bool:
 	k.run({"action": "degradelib_declencher", "service": "s1"})
 	k.run({"action": "degradelib_restaurer", "service": "s1"})
 	var r: Dictionary = k.run({"action": "degradelib_status", "service": "s1"})
-	if not String(r.get("resultat", "")).contains("s1 : normal"):
+	if not str(r.get("resultat", "")).contains("s1 : normal"):
 		return false
 	return true
 
@@ -86,7 +86,7 @@ func test_declenchements_comptes() -> bool:
 	k.run({"action": "degradelib_restaurer", "service": "s1"})
 	k.run({"action": "degradelib_declencher", "service": "s1"})
 	var r: Dictionary = k.run({"action": "degradelib_status", "service": "s1"})
-	if not String(r.get("resultat", "")).contains("declenchements : 2"):
+	if not str(r.get("resultat", "")).contains("declenchements : 2"):
 		return false
 	return true
 
@@ -111,12 +111,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "degradelib_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: DegradeLib = DegradeLib.new("user://t_degradelibkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "degradelib_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "degradelib_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

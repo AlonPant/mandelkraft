@@ -1,0 +1,10 @@
+kit=13526
+ver=14525
+den=14000
+lot=1353.5
+volet=136
+nomkit=grenatledgerkit
+gdb=grenatledger
+cls=GRENATLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/grenat/grenatledger.gd
+resume=metier grenatledger : Grenats de lavoir : etat des evenements horodate pour la famille grenat, acteur direct du volet 136.

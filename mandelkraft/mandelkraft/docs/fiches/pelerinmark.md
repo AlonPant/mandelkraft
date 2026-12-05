@@ -1,0 +1,10 @@
+kit=13888
+ver=14887
+den=14000
+lot=1389.7
+volet=139
+nomkit=pelerinmarkkit
+gdb=pelerinmark
+cls=PELERINMARKKIT
+chemin=addons/mandelkrafter/ai/kits/pelerin/pelerinmark.gd
+resume=metier pelerinmark : Pelerins de salon : marqueur et recherche rapide par empreinte pour la famille pelerin, acteur direct du volet 139.

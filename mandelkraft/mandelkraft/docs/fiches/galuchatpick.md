@@ -1,0 +1,10 @@
+kit=13459
+ver=14458
+den=14000
+lot=1346.8
+volet=135
+nomkit=galuchatpickkit
+gdb=galuchatpick
+cls=GALUCHATPICKKIT
+chemin=addons/mandelkrafter/ai/kits/galuchat/galuchatpick.gd
+resume=metier galuchatpick : Galuchats de gramme : echantillonneur selectif pondere pour la famille galuchat, acteur direct du volet 135.

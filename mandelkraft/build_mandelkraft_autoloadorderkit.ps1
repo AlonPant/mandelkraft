@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_autoloadorder_check(args: Dictionary) -> Dictionary:
@@ -140,7 +140,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -152,7 +152,7 @@ func _t_autoloadorder_export(args: Dictionary) -> Dictionary:
 
 func _t_autoloadorder_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -251,7 +251,7 @@ func test_ordre_incoherent() -> bool:
 func test_dependance_absente() -> bool:
 	var k: AutoloadOrder = _k()
 	var r: Dictionary = k.run({"action": "autoloadorder_check", "ordre": ["a"], "dependances": {"a": ["fantome"]}})
-	if not String(r.get("resultat", "")).contains("n est pas un autoload"):
+	if not str(r.get("resultat", "")).contains("n est pas un autoload"):
 		return false
 	return true
 
@@ -272,7 +272,7 @@ func test_check_vide() -> bool:
 func test_ordre_affiche() -> bool:
 	var k: AutoloadOrder = _k()
 	var r: Dictionary = k.run({"action": "autoloadorder_check", "ordre": ["a", "b"], "dependances": {"b": ["a"]}})
-	if not String(r.get("resultat", "")).contains("ordre : a, b"):
+	if not str(r.get("resultat", "")).contains("ordre : a, b"):
 		return false
 	return true
 
@@ -297,12 +297,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "autoloadorder_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AutoloadOrder = AutoloadOrder.new("user://t_autoloadorderkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "autoloadorder_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "autoloadorder_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

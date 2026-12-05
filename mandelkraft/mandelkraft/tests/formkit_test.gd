@@ -6,7 +6,7 @@ var k2: FormKit = FormKit.new()
 func test_form_build() -> String:
 	var r: Dictionary = k2.run("form_build", {"champs": "nom:texte,age:nombre"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec form_build"))
+		return str(r.get("error", "echec form_build"))
 	return ""
 
 func test_form_validate() -> String:
@@ -15,37 +15,37 @@ func test_form_validate() -> String:
 		return "setup form_build;champs=nom:texte,age:nombre en echec"
 	var r: Dictionary = k2.run("form_validate", {"valeurs": "nom:mk,age:30"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec form_validate"))
+		return str(r.get("error", "echec form_validate"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:

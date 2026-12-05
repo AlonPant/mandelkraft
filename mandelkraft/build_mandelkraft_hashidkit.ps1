@@ -52,13 +52,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_hashid_make(args: Dictionary) -> Dictionary:
 	## fabrique un id court : type (fichier, mission, tool) + contenu.
-	var type: String = String(args.get("type", ""))
-	var contenu: String = String(args.get("contenu", ""))
+	var type: String = str(args.get("type", ""))
+	var contenu: String = str(args.get("contenu", ""))
 	if not PREFIXES.has(type):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "type inconnu (fichier, mission, tool)"}
@@ -66,8 +66,8 @@ func _t_hashid_make(args: Dictionary) -> Dictionary:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "contenu manquant"}
 	var empreinte: String = contenu.md5_text().substr(0, LONGUEUR_EMPREINTE)
-	var ident: String = String(PREFIXES[type]) + "-" + empreinte
-	if ids.has(ident) and String(ids[ident]) != contenu:
+	var ident: String = str(PREFIXES[type]) + "-" + empreinte
+	if ids.has(ident) and str(ids[ident]) != contenu:
 		return {"ok": false, "resultat": "", "error": "collision d empreinte sur " + ident}
 	ids[ident] = contenu
 	_sauver()
@@ -103,7 +103,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
-if not bool(r1.get("ok", false)) or not String(r1.get("id", "")).begins_with("f-"):
+if not bool(r1.get("ok", false)) or not str(r1.get("id", "")).begins_with("f-"):
 	echecs += 1
 	notes.append("id fichier attendu")
 var r2: Dictionary = run({"action": "hashid_make", "type": "zz", "contenu": "x"})
@@ -111,7 +111,7 @@ if bool(r2.get("ok", true)):
 	echecs += 1
 	notes.append("type inconnu accepte")
 var r3: Dictionary = run({"action": "hashid_make", "type": "mission", "contenu": "m1"})
-if not bool(r3.get("ok", false)) or not String(r3.get("id", "")).begins_with("m-"):
+if not bool(r3.get("ok", false)) or not str(r3.get("id", "")).begins_with("m-"):
 	echecs += 1
 	notes.append("id mission attendu")
 	var rex: Dictionary = run({"action": "hashid_export"})
@@ -129,7 +129,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "ids": ids, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("ids") and typeof(d["ids"]) == TYPE_DICTIONARY:
 		ids = d["ids"]
@@ -143,7 +143,7 @@ func _t_hashid_export(args: Dictionary) -> Dictionary:
 
 func _t_hashid_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -228,21 +228,21 @@ func _k() -> HashId:
 func test_prefixe_fichier() -> bool:
 	var k: HashId = _k()
 	var r: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
-	if not String(r.get("id", "")).begins_with("f-"):
+	if not str(r.get("id", "")).begins_with("f-"):
 		return false
 	return true
 
 func test_prefixe_mission() -> bool:
 	var k: HashId = _k()
 	var r: Dictionary = k.run({"action": "hashid_make", "type": "mission", "contenu": "m1"})
-	if not String(r.get("id", "")).begins_with("m-"):
+	if not str(r.get("id", "")).begins_with("m-"):
 		return false
 	return true
 
 func test_prefixe_tool() -> bool:
 	var k: HashId = _k()
 	var r: Dictionary = k.run({"action": "hashid_make", "type": "tool", "contenu": "t1"})
-	if not String(r.get("id", "")).begins_with("t-"):
+	if not str(r.get("id", "")).begins_with("t-"):
 		return false
 	return true
 
@@ -250,7 +250,7 @@ func test_deterministe() -> bool:
 	var k: HashId = _k()
 	var r1: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
 	var r2: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
-	if String(r1.get("id", "")) != String(r2.get("id", "")):
+	if str(r1.get("id", "")) != str(r2.get("id", "")):
 		return false
 	return true
 
@@ -264,7 +264,7 @@ func test_type_inconnu() -> bool:
 func test_longueur() -> bool:
 	var k: HashId = _k()
 	var r: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
-	if String(r.get("id", "")).length() != 2 + LONGUEUR_EMPREINTE:
+	if str(r.get("id", "")).length() != 2 + LONGUEUR_EMPREINTE:
 		return false
 	return true
 
@@ -289,12 +289,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "hashid_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: HashId = HashId.new("user://t_hashidkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "hashid_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "hashid_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

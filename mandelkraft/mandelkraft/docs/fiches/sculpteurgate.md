@@ -1,0 +1,10 @@
+kit=14093
+ver=15092
+den=15000
+lot=1410.2
+volet=141
+nomkit=sculpteurgatekit
+gdb=sculpteurgate
+cls=SCULPTEURGATEKIT
+chemin=addons/mandelkrafter/ai/kits/sculpteur/sculpteurgate.gd
+resume=metier sculpteurgate : Sculpteurs de vitrail : porte d acces avec erreurs explicites et reprise a la barre pour la famille sculpteur, acteur direct du volet 141.

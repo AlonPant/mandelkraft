@@ -24,15 +24,15 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_offlinefirst_audit(args: Dictionary) -> Dictionary:
 	## declare le chemin hors ligne d une fonctionnalite, ou audite la couverture si aucune declaration.
-	var nom: String = String(args.get("fonctionnalite", "")).strip_edges()
+	var nom: String = str(args.get("fonctionnalite", "")).strip_edges()
 	if nom == "":
 		return _audit_couverture()
-	var chemin: String = String(args.get("chemin", "")).strip_edges()
+	var chemin: String = str(args.get("chemin", "")).strip_edges()
 	if not CHEMINS_VALIDES.has(chemin):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "chemin invalide (valides : " + ", ".join(CHEMINS_VALIDES) + ")"}
@@ -49,7 +49,7 @@ func _audit_couverture() -> Dictionary:
 	var degrade: int = 0
 	var refuse: int = 0
 	for n: String in fonctionnalites:
-		var c: String = String(fonctionnalites[n])
+		var c: String = str(fonctionnalites[n])
 		if c == "local":
 			local += 1
 		elif c == "degrade":
@@ -120,7 +120,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "fonctionnalites": fonctionnalites, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("fonctionnalites") and typeof(d["fonctionnalites"]) == TYPE_DICTIONARY:
 		fonctionnalites = d["fonctionnalites"]
@@ -134,7 +134,7 @@ func _t_offlinefirst_export(args: Dictionary) -> Dictionary:
 
 func _t_offlinefirst_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

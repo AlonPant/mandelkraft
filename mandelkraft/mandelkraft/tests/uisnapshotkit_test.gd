@@ -9,28 +9,28 @@ func test_uisnap_take() -> String:
 	_wipe()
 	var k: UiSnapshot = UiSnapshot.new("user://t_uisnapshotkit/uisnap_take.json")
 	var r: Dictionary = k.run({"panneaux": "agent,editeur", "action": "uisnap_take"})
-	if not bool(r.get("ok", false)): return "uisnap_take : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "uisnap_take : " + str(r.get("error", ""))
 	return ""
 func test_uisnap_last() -> String:
 	_wipe()
 	var k: UiSnapshot = UiSnapshot.new("user://t_uisnapshotkit/uisnap_last.json")
 	var r: Dictionary = k.run({"action": "uisnap_last"})
-	if not bool(r.get("ok", false)): return "uisnap_last : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "uisnap_last : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: UiSnapshot = UiSnapshot.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: UiSnapshot = UiSnapshot.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: UiSnapshot = UiSnapshot.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -70,7 +70,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_uisnapshotkit/persist.json"
 	var k1: UiSnapshot = UiSnapshot.new(chemin)
 	var r: Dictionary = k1.run({"panneaux": "agent,editeur", "action": "uisnap_take"})
-	if not bool(r.get("ok", false)): return "persistence : uisnap_take en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : uisnap_take en echec : " + str(r.get("error", ""))
 	var k2: UiSnapshot = UiSnapshot.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

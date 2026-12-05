@@ -23,7 +23,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_projectsettings_audit(args: Dictionary) -> Dictionary:
@@ -43,7 +43,7 @@ func _t_projectsettings_audit(args: Dictionary) -> Dictionary:
 		nb += 1
 		if not connues.has(c):
 			inconnues.append(c)
-		elif defauts.has(c) and String(defauts[c]) == String(cles[c]):
+		elif defauts.has(c) and str(defauts[c]) == str(cles[c]):
 			inutiles.append(c)
 	var sections: Dictionary = {}
 	for c: String in cles:
@@ -109,7 +109,7 @@ if not bool(r2.get("ok", false)) or int(r2.get("inconnues", []).size()) != 1:
 	echecs += 1
 	notes.append("cle inconnue attendue")
 var r3: Dictionary = run({"action": "projectsettings_audit", "cles": {"a/b": "defaut"}, "connues": ["a/b"], "defauts": {"a/b": "defaut"}})
-if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("defaut inutiles : 1"):
+if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("defaut inutiles : 1"):
 	echecs += 1
 	notes.append("valeur par defaut inutile attendue")
 	var rex: Dictionary = run({"action": "projectsettings_export"})
@@ -127,7 +127,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -139,7 +139,7 @@ func _t_projectsettings_export(args: Dictionary) -> Dictionary:
 
 func _t_projectsettings_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

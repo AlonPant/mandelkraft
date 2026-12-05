@@ -1,0 +1,10 @@
+kit=14080
+ver=15079
+den=15000
+lot=1408.9
+volet=141
+nomkit=satinguardkit
+gdb=satinguard
+cls=SATINGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/satin/satinguard.gd
+resume=metier satinguard : Satins de vase : sentinelle a seuils avec reprise mesuree pour la famille satin, acteur direct du volet 141.

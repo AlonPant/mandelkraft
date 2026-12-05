@@ -1,0 +1,10 @@
+kit=13505
+ver=14504
+den=14000
+lot=1351.4
+volet=136
+nomkit=goudronfoldkit
+gdb=goudronfold
+cls=GOUDRONFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/goudron/goudronfold.gd
+resume=metier goudronfold : Goudrons de laque : pliage de cas identiques avec consommation pour la famille goudron, acteur direct du volet 136.

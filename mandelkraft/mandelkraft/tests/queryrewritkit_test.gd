@@ -33,21 +33,21 @@ func _k() -> QueryRewrit:
 func test_expansion() -> bool:
 	var k: QueryRewrit = _k()
 	var r: Dictionary = k.run({"action": "queryrewrit_rewrite", "requete": "bug rendu", "type": "expansion"})
-	if String(r.get("reecrite", "")) != "bug rendu details exemples":
+	if str(r.get("reecrite", "")) != "bug rendu details exemples":
 		return false
 	return true
 
 func test_simplification() -> bool:
 	var k: QueryRewrit = _k()
 	var r: Dictionary = k.run({"action": "queryrewrit_rewrite", "requete": "mot1 mot2 mot3 mot4 mot5", "type": "simplification"})
-	if String(r.get("reecrite", "")) != "mot1 mot2 mot3":
+	if str(r.get("reecrite", "")) != "mot1 mot2 mot3":
 		return false
 	return true
 
 func test_correction() -> bool:
 	var k: QueryRewrit = _k()
 	var r: Dictionary = k.run({"action": "queryrewrit_rewrite", "requete": "bug   rendu  ici", "type": "correction"})
-	if String(r.get("reecrite", "")) != "bug rendu ici":
+	if str(r.get("reecrite", "")) != "bug rendu ici":
 		return false
 	return true
 
@@ -70,7 +70,7 @@ func test_adoption_mesuree() -> bool:
 	k.run({"action": "queryrewrit_rewrite", "requete": "a", "type": "expansion", "adopte": true})
 	k.run({"action": "queryrewrit_rewrite", "requete": "b", "type": "expansion", "adopte": false})
 	var r: Dictionary = k.run({"action": "queryrewrit_stats"})
-	if not String(r.get("resultat", "")).contains("expansion : 1/2 (50 pourcent)"):
+	if not str(r.get("resultat", "")).contains("expansion : 1/2 (50 pourcent)"):
 		return false
 	return true
 
@@ -95,12 +95,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "queryrewrit_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: QueryRewrit = QueryRewrit.new("user://t_queryrewritkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "queryrewrit_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "queryrewrit_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

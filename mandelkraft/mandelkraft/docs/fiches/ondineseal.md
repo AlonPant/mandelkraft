@@ -1,0 +1,10 @@
+kit=13829
+ver=14828
+den=14000
+lot=1383.8
+volet=139
+nomkit=ondinesealkit
+gdb=ondineseal
+cls=ONDINESEALKIT
+chemin=addons/mandelkrafter/ai/kits/ondine/ondineseal.gd
+resume=metier ondineseal : Ondines de pointe : registre canonique signe pour la famille ondine, acteur direct du volet 139.

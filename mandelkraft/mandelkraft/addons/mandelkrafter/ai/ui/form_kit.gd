@@ -12,7 +12,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_form_build(args: Dictionary) -> Dictionary:
-	var champs: String = String(args.get("champs", "")).strip_edges()
+	var champs: String = str(args.get("champs", "")).strip_edges()
 	if champs == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "champs requis (nom:type, ...)"}
@@ -37,7 +37,7 @@ func _t_form_validate(args: Dictionary) -> Dictionary:
 	if not config.has("formulaire"):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "aucun formulaire : lancer form_build d abord"}
-	var valeurs: String = String(args.get("valeurs", "")).strip_edges()
+	var valeurs: String = str(args.get("valeurs", "")).strip_edges()
 	var formulaire: Dictionary = config["formulaire"]
 	var erreurs: Array = []
 	for seg: String in valeurs.split(","):
@@ -51,7 +51,7 @@ func _t_form_validate(args: Dictionary) -> Dictionary:
 		if not formulaire.has(nom):
 			erreurs.append("champ inconnu : " + nom)
 			continue
-		if String(formulaire[nom]) == "nombre" and not valeur.is_valid_int():
+		if str(formulaire[nom]) == "nombre" and not valeur.is_valid_int():
 			erreurs.append(nom + " : nombre attendu")
 	for nom: String in formulaire:
 		var trouve: bool = false
@@ -114,7 +114,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -151,7 +151,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

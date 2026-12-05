@@ -23,12 +23,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_minify_run(args: Dictionary) -> Dictionary:
 	## minifie un texte : espaces multiples, indentation, commentaires si retire_commentaires.
-	var texte: String = String(args.get("texte", ""))
+	var texte: String = str(args.get("texte", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte manquant"}
@@ -107,7 +107,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "gains": gains, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("gains") and typeof(d["gains"]) == TYPE_ARRAY:
 		gains = d["gains"]
@@ -121,7 +121,7 @@ func _t_minify_export(args: Dictionary) -> Dictionary:
 
 func _t_minify_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

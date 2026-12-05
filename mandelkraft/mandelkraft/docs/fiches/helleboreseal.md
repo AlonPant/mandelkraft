@@ -1,0 +1,10 @@
+kit=13547
+ver=14546
+den=14000
+lot=1355.6
+volet=136
+nomkit=helleboresealkit
+gdb=helleboreseal
+cls=HELLEBORESEALKIT
+chemin=addons/mandelkrafter/ai/kits/hellebore/helleboreseal.gd
+resume=metier helleboreseal : Hellebores de lumiere : registre canonique signe pour la famille hellebore, acteur direct du volet 136.

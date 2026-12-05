@@ -1,0 +1,10 @@
+kit=13885
+ver=14884
+den=14000
+lot=1389.4
+volet=139
+nomkit=pelerinlogkit
+gdb=pelerinlog
+cls=PELERINLOGKIT
+chemin=addons/mandelkrafter/ai/kits/pelerin/pelerinlog.gd
+resume=metier pelerinlog : Pelerins de salon : journal avec rotation et lecture rejouable pour la famille pelerin, acteur direct du volet 139.

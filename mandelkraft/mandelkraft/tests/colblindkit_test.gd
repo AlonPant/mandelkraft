@@ -2,62 +2,62 @@ extends RefCounted
 func test_colblind_apply() -> String:
 	var k: ColBlind = ColBlind.new()
 	var r: Dictionary = k.run({"type": "deuteranopie", "action": "colblind_apply"})
-	if not bool(r.get("ok", false)): return "colblind_apply : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("palette appliquee"):
-		return "colblind_apply : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "colblind_apply : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("palette appliquee"):
+		return "colblind_apply : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_colblind_check() -> String:
 	var k: ColBlind = ColBlind.new()
 	k.run({"type": "deuteranopie", "action": "colblind_apply"})
 	var r: Dictionary = k.run({"couleur1": "#ff0000", "couleur2": "#00ff00", "action": "colblind_check"})
-	if not bool(r.get("ok", false)): return "colblind_check : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("contraste suffisant"):
-		return "colblind_check : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "colblind_check : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("contraste suffisant"):
+		return "colblind_check : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: ColBlind = ColBlind.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
-	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("mode = strict"):
-		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
 	var k: ColBlind = ColBlind.new()
 	k.run({"type": "deuteranopie", "action": "colblind_apply"})
 	var r: Dictionary = k.run({"action": "journal"})
-	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("evenement"):
-		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
 	var k: ColBlind = ColBlind.new()
 	k.run({"type": "deuteranopie", "action": "colblind_apply"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v9-856"):
-		return "export_etat sans version : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-856"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_recherche() -> String:
 	var k: ColBlind = ColBlind.new()
 	k.run({"type": "deuteranopie", "action": "colblind_apply"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "colblind_apply"})
-	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("correspondance"):
-		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("correspondance"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
 	var k: ColBlind = ColBlind.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v9-856"):
-		return "version inattendue : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-856"):
+		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
 	var k: ColBlind = ColBlind.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["colblind_apply", "colblind_check", "configurer", "journal", "export_etat", "recherche"]:
-		if not String(r.get("resultat", "")).contains(outil):
+		if not str(r.get("resultat", "")).contains(outil):
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
@@ -96,14 +96,14 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"type": "deuteranopie", "action": "colblind_apply"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
 	var k: ColBlind = ColBlind.new()
 	k.run({"type": "deuteranopie", "action": "colblind_apply"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""

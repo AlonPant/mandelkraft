@@ -51,14 +51,14 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_agentonboard_brief(args: Dictionary) -> Dictionary:
 	## construit le brief minimal : etat, conventions, tache ; taille mesuree contre le plafond.
-	var etat: String = String(args.get("etat", ""))
+	var etat: String = str(args.get("etat", ""))
 	var conventions: Array = args.get("conventions", [])
-	var tache: String = String(args.get("tache", ""))
+	var tache: String = str(args.get("tache", ""))
 	if etat == "" or tache == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "etat et tache requis"}
@@ -111,7 +111,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "agentonboard_brief", "etat": "projet ok", "conventions": ["tabs"], "tache": "kit 471"})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("[BRIEF] tache : kit 471"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("[BRIEF] tache : kit 471"):
 	echecs += 1
 	notes.append("brief attendu")
 var r2: Dictionary = run({"action": "agentonboard_brief", "etat": "", "tache": "x"})
@@ -137,7 +137,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_brief": dernier_brief, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -149,7 +149,7 @@ func _t_agentonboard_export(args: Dictionary) -> Dictionary:
 
 func _t_agentonboard_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -234,7 +234,7 @@ func _k() -> AgentOnboard:
 func test_brief_complet() -> bool:
 	var k: AgentOnboard = _k()
 	var r: Dictionary = k.run({"action": "agentonboard_brief", "etat": "ok", "conventions": ["c1"], "tache": "t"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("etat : ok") or not texte.contains("conventions : c1") or not texte.contains("tache : t"):
 		return false
 	return true
@@ -242,7 +242,7 @@ func test_brief_complet() -> bool:
 func test_brief_minimal() -> bool:
 	var k: AgentOnboard = _k()
 	var r: Dictionary = k.run({"action": "agentonboard_brief", "etat": "ok", "tache": "t"})
-	if not String(r.get("resultat", "")).contains("[BRIEF]"):
+	if not str(r.get("resultat", "")).contains("[BRIEF]"):
 		return false
 	return true
 
@@ -273,7 +273,7 @@ func test_plafond() -> bool:
 	for i: int in range(300):
 		gros += "x"
 	var r: Dictionary = k.run({"action": "agentonboard_brief", "etat": gros, "tache": gros})
-	if String(r.get("alerte", "x")) == "":
+	if str(r.get("alerte", "x")) == "":
 		return false
 	return true
 
@@ -298,12 +298,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agentonboard_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentOnboard = AgentOnboard.new("user://t_agentonboardkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agentonboard_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agentonboard_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

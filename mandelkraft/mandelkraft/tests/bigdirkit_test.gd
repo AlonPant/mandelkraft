@@ -68,7 +68,7 @@ func test_scan_vide() -> bool:
 func test_pas_dautomatique() -> bool:
 	var k: BigDir = _k()
 	var r: Dictionary = k.run({"action": "bigdir_scan", "comptages": {"d": 999}})
-	if not String(r.get("resultat", "")).contains("decision humaine"):
+	if not str(r.get("resultat", "")).contains("decision humaine"):
 		return false
 	return true
 
@@ -93,12 +93,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "bigdir_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: BigDir = BigDir.new("user://t_bigdirkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "bigdir_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "bigdir_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

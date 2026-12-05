@@ -1,0 +1,10 @@
+kit=13961
+ver=14960
+den=14000
+lot=1397
+volet=140
+nomkit=pomadeguardkit
+gdb=pomadeguard
+cls=POMADEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/pomade/pomadeguard.gd
+resume=metier pomadeguard : Pomades de tamis : sentinelle a seuils avec reprise mesuree pour la famille pomade, acteur direct du volet 140.

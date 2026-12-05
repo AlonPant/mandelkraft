@@ -1,0 +1,10 @@
+kit=14007
+ver=15006
+den=15000
+lot=1401.6
+volet=141
+nomkit=radiumguardkit
+gdb=radiumguard
+cls=RADIUMGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/radium/radiumguard.gd
+resume=metier radiumguard : Radiums de thym : sentinelle a seuils avec reprise mesuree pour la famille radium, acteur direct du volet 141.

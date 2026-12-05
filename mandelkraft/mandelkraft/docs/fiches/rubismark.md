@@ -1,0 +1,10 @@
+kit=14033
+ver=15032
+den=15000
+lot=1404.2
+volet=141
+nomkit=rubismarkkit
+gdb=rubismark
+cls=RUBISMARKKIT
+chemin=addons/mandelkrafter/ai/kits/rubis/rubismark.gd
+resume=metier rubismark : Rubis de tourneur : marqueur et recherche rapide par empreinte pour la famille rubis, acteur direct du volet 141.

@@ -74,7 +74,7 @@ func test_rotation() -> bool:
 	k.run({"action": "agentshift_define", "nom": "b", "debut": 0, "fin": 23, "plafond": 1})
 	k.run({"action": "agentshift_status", "heure": 10})
 	var r: Dictionary = k.run({"action": "agentshift_status", "heure": 10})
-	if not String(r.get("resultat", "")).contains("agent de fond :"):
+	if not str(r.get("resultat", "")).contains("agent de fond :"):
 		return false
 	return true
 
@@ -99,12 +99,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agentshift_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentShift = AgentShift.new("user://t_agentshiftkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agentshift_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agentshift_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

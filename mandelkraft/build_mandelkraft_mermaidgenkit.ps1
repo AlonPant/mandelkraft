@@ -52,7 +52,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_mermaidgen_render(args: Dictionary) -> Dictionary:
@@ -67,9 +67,9 @@ func _t_mermaidgen_render(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("graph TD")
 	for n: String in noeuds:
-		lignes.append("  " + String(n))
+		lignes.append("  " + str(n))
 	for a: String in aretes:
-		var arete: String = String(a)
+		var arete: String = str(a)
 		if not arete.contains("->"):
 			return {"ok": false, "resultat": "", "error": "arete invalide (attendu a->b)"}
 		var parties: PackedStringArray = arete.split("->")
@@ -108,7 +108,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "mermaidgen_render", "noeuds": ["A", "B"], "aretes": ["A->B"]})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("graph TD"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("graph TD"):
 	echecs += 1
 	notes.append("rendu mermaid attendu")
 var r2: Dictionary = run({"action": "mermaidgen_render", "noeuds": [], "aretes": []})
@@ -134,7 +134,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "rendus": rendus, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("rendus") and typeof(d["rendus"]) == TYPE_ARRAY:
 		rendus = d["rendus"]
@@ -148,7 +148,7 @@ func _t_mermaidgen_export(args: Dictionary) -> Dictionary:
 
 func _t_mermaidgen_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -233,14 +233,14 @@ func _k() -> MermaidGen:
 func test_entete() -> bool:
 	var k: MermaidGen = _k()
 	var r: Dictionary = k.run({"action": "mermaidgen_render", "noeuds": ["A"], "aretes": []})
-	if not String(r.get("resultat", "")).begins_with("graph TD"):
+	if not str(r.get("resultat", "")).begins_with("graph TD"):
 		return false
 	return true
 
 func test_arete() -> bool:
 	var k: MermaidGen = _k()
 	var r: Dictionary = k.run({"action": "mermaidgen_render", "noeuds": ["A", "B"], "aretes": ["A->B"]})
-	if not String(r.get("resultat", "")).contains("A --> B"):
+	if not str(r.get("resultat", "")).contains("A --> B"):
 		return false
 	return true
 
@@ -272,7 +272,7 @@ func test_compteur() -> bool:
 	var k: MermaidGen = _k()
 	k.run({"action": "mermaidgen_render", "noeuds": ["A"], "aretes": []})
 	k.run({"action": "mermaidgen_render", "noeuds": ["B"], "aretes": []})
-	if not String(k.rapport()).contains("rendus : 2"):
+	if not str(k.rapport()).contains("rendus : 2"):
 		return false
 	return true
 
@@ -297,12 +297,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "mermaidgen_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: MermaidGen = MermaidGen.new("user://t_mermaidgenkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "mermaidgen_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "mermaidgen_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

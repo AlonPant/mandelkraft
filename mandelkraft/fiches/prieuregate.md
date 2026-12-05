@@ -1,0 +1,1 @@
+kit: 25793\nvolet: 258\nlot: 2580\nnomkit: prieuregatekit\ngdb: prieuregate\nchemin: ia/prieure/prieuregate.gd\nversion: 26792\nden: 26000\nresume: Prieures de chapitre : porte d acces avec erreurs explicites et reprise a la barre pour la famille prieure, acteur direct du volet 258.\noutils: prieuregate_run, prieuregate_report\n

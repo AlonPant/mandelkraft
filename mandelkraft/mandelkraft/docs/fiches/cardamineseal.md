@@ -1,0 +1,10 @@
+kit=13238
+ver=14237
+den=14000
+lot=1324.7
+volet=133
+nomkit=cardaminesealkit
+gdb=cardamineseal
+cls=CARDAMINESEALKIT
+chemin=addons/mandelkrafter/ai/kits/cardamine/cardamineseal.gd
+resume=metier cardamineseal : Cardamines de chaudron : registre canonique signe pour la famille cardamine, acteur direct du volet 133.

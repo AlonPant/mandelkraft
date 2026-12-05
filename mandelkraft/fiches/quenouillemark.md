@@ -1,0 +1,1 @@
+kit: 25888\nvolet: 259\nlot: 2589\nnomkit: quenouillemarkkit\ngdb: quenouillemark\nchemin: ia/quenouille/quenouillemark.gd\nversion: 26887\nden: 26000\nresume: Quenouilles de fileuse : marqueur et recherche rapide par empreinte pour la famille quenouille, acteur direct du volet 259.\noutils: quenouillemark_run, quenouillemark_report\n

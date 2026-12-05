@@ -2,29 +2,29 @@ extends RefCounted
 func test_packedop_ops() -> String:
 	var k: PackedOp = PackedOp.new()
 	var r: Dictionary = k.run({"op": "rotation", "valeurs": "1,2,3,4", "action": "packedop_ops"})
-	if not bool(r.get("ok", false)): return "packedop_ops : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "packedop_ops : " + str(r.get("error", ""))
 	return ""
 func test_capacites() -> String:
 	var k: PackedOp = PackedOp.new()
 	var r: Dictionary = k.run({"action": "capacites"})
-	if not bool(r.get("ok", false)): return "capacites : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("plafond"): return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"): return "err refus"
+	if not bool(r.get("ok", false)): return "capacites : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plafond"): return "err plafond"
+	if not str(r.get("resultat", "")).contains("refus"): return "err refus"
 	return ""
 func test_version() -> String:
 	var k: PackedOp = PackedOp.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: PackedOp = PackedOp.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: PackedOp = PackedOp.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	var k: PackedOp = PackedOp.new()
@@ -60,6 +60,6 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"op": "rotation", "valeurs": "1,2,3,4", "action": "packedop_ops"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""

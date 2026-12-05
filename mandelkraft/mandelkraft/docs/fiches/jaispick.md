@@ -1,0 +1,10 @@
+kit=13604
+ver=14603
+den=14000
+lot=1361.3
+volet=137
+nomkit=jaispickkit
+gdb=jaispick
+cls=JAISPICKKIT
+chemin=addons/mandelkrafter/ai/kits/jais/jaispick.gd
+resume=metier jaispick : Jais de moraine : echantillonneur selectif pondere pour la famille jais, acteur direct du volet 137.

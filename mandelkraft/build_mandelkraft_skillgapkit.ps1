@@ -37,7 +37,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_skillgap_report(args: Dictionary) -> Dictionary:
-	var tache: String = String(args.get("tache", "")).strip_edges()
+	var tache: String = str(args.get("tache", "")).strip_edges()
 	if tache == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tache requise"}
@@ -50,7 +50,7 @@ func _t_skillgap_report(args: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var ouverts: int = 0
 	for e: Dictionary in entrees:
-		if String(e.get("statut", "")) == "ouvert":
+		if str(e.get("statut", "")) == "ouvert":
 			ouverts += 1
 	return "ecarts ouverts : " + str(ouverts) + "/" + str(entrees.size()) + " (plafond " + str(PLAFOND) + ")"
 
@@ -104,7 +104,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -130,7 +130,7 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "SkillGap v6-66 lot 32 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
+func detail_rapport_bis() -> String:
 	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
 
 func self_test() -> String:
@@ -141,7 +141,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -187,43 +187,43 @@ var k2: SkillGap = SkillGap.new()
 func test_skillgap_report() -> String:
 	var r: Dictionary = k2.run("skillgap_report", {"tache": "compilation croisee"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec skillgap_report"))
+		return str(r.get("error", "echec skillgap_report"))
 	return ""
 
 func test_skillgap_plan() -> String:
 	var r: Dictionary = k2.run("skillgap_plan", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec skillgap_plan"))
+		return str(r.get("error", "echec skillgap_plan"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:

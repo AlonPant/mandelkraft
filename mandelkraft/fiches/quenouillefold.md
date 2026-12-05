@@ -1,0 +1,1 @@
+kit: 25887\nvolet: 259\nlot: 2589\nnomkit: quenouillefoldkit\ngdb: quenouillefold\nchemin: ia/quenouille/quenouillefold.gd\nversion: 26886\nden: 26000\nresume: Quenouilles de fileuse : pliage de cas identiques avec consommation pour la famille quenouille, acteur direct du volet 259.\noutils: quenouillefold_run, quenouillefold_report\n

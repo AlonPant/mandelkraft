@@ -12,8 +12,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_permrole_grant(args: Dictionary) -> Dictionary:
-	var role: String = String(args.get("role", "")).strip_edges()
-	var outil: String = String(args.get("outil", "")).strip_edges()
+	var role: String = str(args.get("role", "")).strip_edges()
+	var outil: String = str(args.get("outil", "")).strip_edges()
 	if not ROLES.has(role):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "role inconnu : " + role + " (roles : " + ", ".join(ROLES) + ")"}
@@ -30,8 +30,8 @@ func _t_permrole_grant(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "outil autorise : " + role + " -> " + outil, "error": ""}
 
 func _t_permrole_check(args: Dictionary) -> Dictionary:
-	var role: String = String(args.get("role", "")).strip_edges()
-	var outil: String = String(args.get("outil", "")).strip_edges()
+	var role: String = str(args.get("role", "")).strip_edges()
+	var outil: String = str(args.get("outil", "")).strip_edges()
 	if not ROLES.has(role) or outil == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "role et outil requis"}
@@ -95,7 +95,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -132,7 +132,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

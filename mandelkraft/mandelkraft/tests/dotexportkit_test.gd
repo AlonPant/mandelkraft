@@ -33,7 +33,7 @@ func _k() -> DotExport:
 func test_rendu_simple() -> bool:
 	var k: DotExport = _k()
 	var r: Dictionary = k.run({"action": "dotexport_render", "noeuds": ["a"], "aretes": []})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("digraph G {") or not texte.contains("  a;") or not texte.contains("}"):
 		return false
 	return true
@@ -41,7 +41,7 @@ func test_rendu_simple() -> bool:
 func test_arete() -> bool:
 	var k: DotExport = _k()
 	var r: Dictionary = k.run({"action": "dotexport_render", "noeuds": ["a", "b"], "aretes": ["a->b"]})
-	if not String(r.get("resultat", "")).contains("a -> b;"):
+	if not str(r.get("resultat", "")).contains("a -> b;"):
 		return false
 	return true
 
@@ -73,7 +73,7 @@ func test_compteur_rendus() -> bool:
 	var k: DotExport = _k()
 	k.run({"action": "dotexport_render", "noeuds": ["a"], "aretes": []})
 	k.run({"action": "dotexport_render", "noeuds": ["b"], "aretes": []})
-	if not String(k.rapport()).contains("rendus : 2"):
+	if not str(k.rapport()).contains("rendus : 2"):
 		return false
 	return true
 
@@ -98,12 +98,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "dotexport_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: DotExport = DotExport.new("user://t_dotexportkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "dotexport_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "dotexport_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,10 @@
+kit=13694
+ver=14693
+den=14000
+lot=1370.3
+volet=137
+nomkit=manganitelogkit
+gdb=manganitelog
+cls=MANGANITELOGKIT
+chemin=addons/mandelkrafter/ai/kits/manganite/manganitelog.gd
+resume=metier manganitelog : Manganites de paravent : journal avec rotation et lecture rejouable pour la famille manganite, acteur direct du volet 137.

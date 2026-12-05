@@ -33,7 +33,7 @@ func _k() -> Provenance:
 func test_declaration() -> bool:
 	var k: Provenance = _k()
 	var r: Dictionary = k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1"})
-	if not String(r.get("resultat", "")).contains("f.gd <- m1"):
+	if not str(r.get("resultat", "")).contains("f.gd <- m1"):
 		return false
 	return true
 
@@ -48,7 +48,7 @@ func test_rapport() -> bool:
 	var k: Provenance = _k()
 	k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1", "version": "v2", "mission": "mx"})
 	var r: Dictionary = k.run({"action": "provenance_report", "fichier": "f.gd"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("monolithe : m1") or not texte.contains("version : v2") or not texte.contains("mission : mx"):
 		return false
 	return true
@@ -58,7 +58,7 @@ func test_historique() -> bool:
 	k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1"})
 	k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m2"})
 	var r: Dictionary = k.run({"action": "provenance_report", "fichier": "f.gd"})
-	if not String(r.get("resultat", "")).contains("revisions : 2") or not String(r.get("resultat", "")).contains("monolithe : m2"):
+	if not str(r.get("resultat", "")).contains("revisions : 2") or not str(r.get("resultat", "")).contains("monolithe : m2"):
 		return false
 	return true
 
@@ -72,7 +72,7 @@ func test_sans_provenance() -> bool:
 func test_registre_taille() -> bool:
 	var k: Provenance = _k()
 	k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1"})
-	if not String(k.rapport()).contains("fichiers suivis : 1/"):
+	if not str(k.rapport()).contains("fichiers suivis : 1/"):
 		return false
 	return true
 
@@ -97,12 +97,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "provenance_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Provenance = Provenance.new("user://t_provenancekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "provenance_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "provenance_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

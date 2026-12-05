@@ -34,7 +34,7 @@ func test_save_et_pick() -> bool:
 	var k: ModelRecipe = _k()
 	k.run({"action": "modelrecipe_save", "tache": "patch", "modele": "m1", "sampling": "temp=0.1"})
 	var r: Dictionary = k.run({"action": "modelrecipe_pick", "tache": "patch"})
-	if String(r.get("resultat", "")).find("m1") == -1:
+	if str(r.get("resultat", "")).find("m1") == -1:
 		return false
 	return true
 
@@ -64,7 +64,7 @@ func test_outils_comptes() -> bool:
 	var k: ModelRecipe = _k()
 	k.run({"action": "modelrecipe_save", "tache": "t", "modele": "m", "sampling": "s", "outils": ["a", "b", "c"]})
 	var r: Dictionary = k.run({"action": "modelrecipe_pick", "tache": "t"})
-	if not String(r.get("resultat", "")).contains("3 outil(s)"):
+	if not str(r.get("resultat", "")).contains("3 outil(s)"):
 		return false
 	return true
 
@@ -73,7 +73,7 @@ func test_report() -> bool:
 	k.run({"action": "modelrecipe_save", "tache": "a", "modele": "m1", "sampling": "s"})
 	k.run({"action": "modelrecipe_save", "tache": "b", "modele": "m2", "sampling": "s"})
 	var r: Dictionary = k.run({"action": "modelrecipe_report"})
-	if not String(r.get("resultat", "")).contains("a : m1 v1"):
+	if not str(r.get("resultat", "")).contains("a : m1 v1"):
 		return false
 	return true
 
@@ -98,12 +98,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "modelrecipe_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ModelRecipe = ModelRecipe.new("user://t_modelrecipekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "modelrecipe_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "modelrecipe_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

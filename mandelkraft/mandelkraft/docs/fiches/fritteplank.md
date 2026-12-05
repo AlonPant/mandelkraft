@@ -1,0 +1,10 @@
+kit=13419
+ver=14418
+den=14000
+lot=1342.8
+volet=135
+nomkit=fritteplankkit
+gdb=fritteplank
+cls=FRITTEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/fritte/fritteplank.gd
+resume=metier fritteplank : Frittes de gamboge : cadre de resultats planifies et revus pour la famille fritte, acteur direct du volet 135.

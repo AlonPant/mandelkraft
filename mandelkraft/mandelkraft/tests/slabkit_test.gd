@@ -37,7 +37,7 @@ func test_alloc_par_classe() -> bool:
 	var r3: Dictionary = k.run({"action": "slab_alloc", "cle": "c", "taille": 9000})
 	if not (bool(r1.get("ok", false)) and bool(r2.get("ok", false)) and bool(r3.get("ok", false))):
 		return false
-	if String(r1.get("classe", "")) != "petit" or String(r2.get("classe", "")) != "moyen" or String(r3.get("classe", "")) != "gros":
+	if str(r1.get("classe", "")) != "petit" or str(r2.get("classe", "")) != "moyen" or str(r3.get("classe", "")) != "gros":
 		return false
 	return true
 
@@ -107,12 +107,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "slab_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Slab = Slab.new("user://t_slabkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "slab_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "slab_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

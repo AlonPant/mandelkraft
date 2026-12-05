@@ -1,0 +1,10 @@
+kit=13714
+ver=14713
+den=14000
+lot=1372.3
+volet=138
+nomkit=minaretfoldkit
+gdb=minaretfold
+cls=MINARETFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/minaret/minaretfold.gd
+resume=metier minaretfold : Minarets de pastille : pliage de cas identiques avec consommation pour la famille minaret, acteur direct du volet 138.

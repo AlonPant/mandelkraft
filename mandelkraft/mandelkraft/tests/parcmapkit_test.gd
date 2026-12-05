@@ -2,72 +2,72 @@ extends RefCounted
 func test_parcmap_run() -> String:
 	var k: ParcMap = ParcMap.new()
 	var r: Dictionary = k.run({"action": "parcmap_run"})
-	if not bool(r.get("ok", false)): return "parcmap_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(3 role(s))"):
-		return "parcmap_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("volet neuf : 20"):
-		return "parcmap_run : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "parcmap_run : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("(3 role(s))"):
+		return "parcmap_run : resultat inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("volet neuf : 20"):
+		return "parcmap_run : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_parcmap_report() -> String:
 	var k: ParcMap = ParcMap.new()
 	var r: Dictionary = k.run({"action": "parcmap_report"})
-	if not bool(r.get("ok", false)): return "parcmap_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("groupes : 3"):
-		return "parcmap_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("somme totale : 44"):
-		return "parcmap_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("total : 3 point(s)"):
-		return "parcmap_report : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "parcmap_report : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("groupes : 3"):
+		return "parcmap_report : resultat inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("somme totale : 44"):
+		return "parcmap_report : resultat inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("total : 3 point(s)"):
+		return "parcmap_report : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: ParcMap = ParcMap.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
-	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("mode = strict"):
-		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
 	var k: ParcMap = ParcMap.new()
 	k.run({"action": "parcmap_run"})
 	var r: Dictionary = k.run({"action": "journal"})
-	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("evenement"):
-		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
 	var k: ParcMap = ParcMap.new()
 	k.run({"action": "parcmap_run"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v18b-2790"):
-		return "export_etat sans version : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v18b-2790"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_recherche() -> String:
 	var k: ParcMap = ParcMap.new()
 	k.run({"action": "parcmap_run"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "parcmap_run"})
-	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("parcmap_run"):
-		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("parcmap_run"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	var rf: Dictionary = k.run({"action": "action_inexistante"})
 	var rj: Dictionary = k.run({"action": "recherche", "motif": "refus"})
-	if not bool(rj.get("ok", false)): return "recherche : " + String(rj.get("error", ""))
-	if not String(rj.get("resultat", "")).contains("refus action_inexistante"):
-		return "recherche : refus non journalise : " + String(rj.get("resultat", ""))
+	if not bool(rj.get("ok", false)): return "recherche : " + str(rj.get("error", ""))
+	if not str(rj.get("resultat", "")).contains("refus action_inexistante"):
+		return "recherche : refus non journalise : " + str(rj.get("resultat", ""))
 	return ""
 func test_version() -> String:
 	var k: ParcMap = ParcMap.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v18b-2790"):
-		return "version inattendue : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v18b-2790"):
+		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
 	var k: ParcMap = ParcMap.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["parcmap_run", "parcmap_report", "configurer", "journal", "export_etat", "recherche"]:
-		if not String(r.get("resultat", "")).contains(outil):
+		if not str(r.get("resultat", "")).contains(outil):
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
@@ -78,8 +78,8 @@ func test_reset() -> String:
 	if t != "etat reinitialise":
 		return "reset : " + t
 	var ex: Dictionary = k.run({"action": "export_etat"})
-	if not bool(ex.get("ok", false)): return "reset : export : " + String(ex.get("error", ""))
-	if String(ex.get("resultat", "")).contains("cle_test"): return "reset : cle_test encore presente"
+	if not bool(ex.get("ok", false)): return "reset : export : " + str(ex.get("error", ""))
+	if str(ex.get("resultat", "")).contains("cle_test"): return "reset : cle_test encore presente"
 	return ""
 func test_action_inconnue() -> String:
 	var k: ParcMap = ParcMap.new()
@@ -109,62 +109,62 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"action": "parcmap_run"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
 	var k: ParcMap = ParcMap.new()
 	k.run({"action": "parcmap_run"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
 func test_statistiques() -> String:
 	var k: ParcMap = ParcMap.new()
 	var r: Dictionary = k.run({"action": "statistiques"})
-	if not bool(r.get("ok", false)): return "statistiques : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("actions : 0"):
-		return "statistiques : compteur inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("taux de reussite : 0 %"):
-		return "statistiques : taux inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "statistiques : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("actions : 0"):
+		return "statistiques : compteur inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("taux de reussite : 0 %"):
+		return "statistiques : taux inattendu : " + str(r.get("resultat", ""))
 	var k2: ParcMap = ParcMap.new()
 	k2.run({"action": "parcmap_run"})
 	var rk: Dictionary = k2.run({"action": "statistiques"})
-	if not bool(rk.get("ok", false)): return "statistiques : " + String(rk.get("error", ""))
-	if not String(rk.get("resultat", "")).contains("actions : 1"):
-		return "statistiques : compteur actions inattendu : " + String(rk.get("resultat", ""))
+	if not bool(rk.get("ok", false)): return "statistiques : " + str(rk.get("error", ""))
+	if not str(rk.get("resultat", "")).contains("actions : 1"):
+		return "statistiques : compteur actions inattendu : " + str(rk.get("resultat", ""))
 	return ""
 func test_paliers() -> String:
 	var k: ParcMap = ParcMap.new()
 	var r: Dictionary = k.run({"action": "paliers"})
-	if not bool(r.get("ok", false)): return "paliers : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("plafond : 128"):
-		return "paliers : plafond absent : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("cible : 1"):
-		return "paliers : cible absente : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "paliers : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plafond : 128"):
+		return "paliers : plafond absent : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("cible : 1"):
+		return "paliers : cible absente : " + str(r.get("resultat", ""))
 	return ""
 func test_audit() -> String:
 	var k: ParcMap = ParcMap.new()
 	var r: Dictionary = k.run({"action": "audit"})
-	if not bool(r.get("ok", false)): return "audit : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("tout conforme"):
-		return "audit : verifications incompletes : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("caracteres"):
-		return "audit : caracteres absent : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "audit : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("tout conforme"):
+		return "audit : verifications incompletes : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("caracteres"):
+		return "audit : caracteres absent : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage() -> String:
 	var k: ParcMap = ParcMap.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
-	if not bool(r.get("ok", false)): return "calibrage : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("items : 3"):
-		return "calibrage : items inattendus : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("mots : 6"):
-		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus long : volet neuf:20"):
-		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : volet dix:15"):
-		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("items : 3"):
+		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("mots : 6"):
+		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("plus long : volet neuf:20"):
+		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("plus court : volet dix:15"):
+		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
 	var k: ParcMap = ParcMap.new()
@@ -176,17 +176,17 @@ func test_actions_complete() -> String:
 	for a: String in ["parcmap_run", "parcmap_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
 		if not bool(r.get("ok", false)):
-			return "actions : " + a + " refusee : " + String(r.get("error", ""))
+			return "actions : " + a + " refusee : " + str(r.get("error", ""))
 	return ""
 func test_export_json() -> String:
 	var k: ParcMap = ParcMap.new()
 	k.run({"action": "parcmap_run"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_json : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("\"version\""):
+	if not bool(r.get("ok", false)): return "export_json : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("\"version\""):
 		return "export_json : cle version absente"
-	if not String(r.get("resultat", "")).contains("\"actions\":1"):
-		return "export_json : compteur actions absent : " + String(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("\"actions\":1"):
+		return "export_json : compteur actions absent : " + str(r.get("resultat", ""))
 	return ""
 func test_journal_borne() -> String:
 	var k: ParcMap = ParcMap.new()

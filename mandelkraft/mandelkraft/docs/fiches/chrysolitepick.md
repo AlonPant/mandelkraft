@@ -1,0 +1,10 @@
+kit=13268
+ver=14267
+den=14000
+lot=1327.7
+volet=133
+nomkit=chrysolitepickkit
+gdb=chrysolitepick
+cls=CHRYSOLITEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/chrysolite/chrysolitepick.gd
+resume=metier chrysolitepick : Chrysolites de claustra : echantillonneur selectif pondere pour la famille chrysolite, acteur direct du volet 133.

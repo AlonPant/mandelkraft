@@ -24,7 +24,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_mermaidgen_render(args: Dictionary) -> Dictionary:
@@ -39,9 +39,9 @@ func _t_mermaidgen_render(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("graph TD")
 	for n: String in noeuds:
-		lignes.append("  " + String(n))
+		lignes.append("  " + str(n))
 	for a: String in aretes:
-		var arete: String = String(a)
+		var arete: String = str(a)
 		if not arete.contains("->"):
 			return {"ok": false, "resultat": "", "error": "arete invalide (attendu a->b)"}
 		var parties: PackedStringArray = arete.split("->")
@@ -80,7 +80,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "mermaidgen_render", "noeuds": ["A", "B"], "aretes": ["A->B"]})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("graph TD"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("graph TD"):
 	echecs += 1
 	notes.append("rendu mermaid attendu")
 var r2: Dictionary = run({"action": "mermaidgen_render", "noeuds": [], "aretes": []})
@@ -106,7 +106,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "rendus": rendus, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("rendus") and typeof(d["rendus"]) == TYPE_ARRAY:
 		rendus = d["rendus"]
@@ -120,7 +120,7 @@ func _t_mermaidgen_export(args: Dictionary) -> Dictionary:
 
 func _t_mermaidgen_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

@@ -27,11 +27,11 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_memregress_snapshot(args: Dictionary) -> Dictionary:
-	var version: String = String(args.get("version", "")).strip_edges()
+	var version: String = str(args.get("version", "")).strip_edges()
 	var empreinte: int = int(args.get("empreinte", -1))
 	if version == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -48,8 +48,8 @@ func _t_memregress_snapshot(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "instantane " + version + " : " + str(empreinte), "error": ""}
 
 func _t_memregress_compare(args: Dictionary) -> Dictionary:
-	var v1: String = String(args.get("v1", "")).strip_edges()
-	var v2: String = String(args.get("v2", "")).strip_edges()
+	var v1: String = str(args.get("v1", "")).strip_edges()
+	var v2: String = str(args.get("v2", "")).strip_edges()
 	if not instantanes.has(v1) or not instantanes.has(v2):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant : " + v1 + " / " + v2}
@@ -116,7 +116,7 @@ func _t_memregress_export(args: Dictionary) -> Dictionary:
 
 func _t_memregress_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -134,7 +134,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "instantanes": instantanes, "config": config, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("instantanes") and typeof(d["instantanes"]) == TYPE_DICTIONARY:
 		instantanes = d["instantanes"]
@@ -165,11 +165,11 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r

@@ -52,12 +52,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_visionrefresh_run(args: Dictionary) -> Dictionary:
 	## passe de vision : declare un objectif et son etat (atteint:true/false), puis rapport des ecarts.
-	var nom: String = String(args.get("objectif", ""))
+	var nom: String = str(args.get("objectif", ""))
 	if nom == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "objectif manquant"}
@@ -115,7 +115,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "visionrefresh_run", "objectif": "o1", "atteint": true})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("aucun ecart"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("aucun ecart"):
 	echecs += 1
 	notes.append("pas d ecart attendu")
 var r2: Dictionary = run({"action": "visionrefresh_run", "objectif": ""})
@@ -141,7 +141,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "objectifs": objectifs, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("objectifs") and typeof(d["objectifs"]) == TYPE_DICTIONARY:
 		objectifs = d["objectifs"]
@@ -155,7 +155,7 @@ func _t_visionrefresh_export(args: Dictionary) -> Dictionary:
 
 func _t_visionrefresh_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -240,14 +240,14 @@ func _k() -> VisionRefresh:
 func test_objectif_atteint() -> bool:
 	var k: VisionRefresh = _k()
 	var r: Dictionary = k.run({"action": "visionrefresh_run", "objectif": "o", "atteint": true})
-	if not String(r.get("resultat", "")).contains("atteints : 1"):
+	if not str(r.get("resultat", "")).contains("atteints : 1"):
 		return false
 	return true
 
 func test_ecart() -> bool:
 	var k: VisionRefresh = _k()
 	var r: Dictionary = k.run({"action": "visionrefresh_run", "objectif": "o", "atteint": false})
-	if not String(r.get("resultat", "")).contains("ecarts : o"):
+	if not str(r.get("resultat", "")).contains("ecarts : o"):
 		return false
 	return true
 
@@ -256,7 +256,7 @@ func test_propositions_plafonnees() -> bool:
 	for i: int in range(8):
 		k.run({"action": "visionrefresh_run", "objectif": "o" + str(i), "atteint": false})
 	var r: Dictionary = k.run({"action": "visionrefresh_run", "objectif": "oz", "atteint": false})
-	if not String(r.get("resultat", "")).contains("propositions (5)"):
+	if not str(r.get("resultat", "")).contains("propositions (5)"):
 		return false
 	return true
 
@@ -264,7 +264,7 @@ func test_aucun_ecart() -> bool:
 	var k: VisionRefresh = _k()
 	k.run({"action": "visionrefresh_run", "objectif": "o", "atteint": true})
 	var r: Dictionary = k.run({"action": "visionrefresh_run", "objectif": "p", "atteint": true})
-	if not String(r.get("resultat", "")).contains("aucun ecart"):
+	if not str(r.get("resultat", "")).contains("aucun ecart"):
 		return false
 	return true
 
@@ -279,7 +279,7 @@ func test_maj_objectif() -> bool:
 	var k: VisionRefresh = _k()
 	k.run({"action": "visionrefresh_run", "objectif": "o", "atteint": false})
 	var r: Dictionary = k.run({"action": "visionrefresh_run", "objectif": "o", "atteint": true})
-	if not String(r.get("resultat", "")).contains("aucun ecart"):
+	if not str(r.get("resultat", "")).contains("aucun ecart"):
 		return false
 	return true
 
@@ -304,12 +304,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "visionrefresh_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: VisionRefresh = VisionRefresh.new("user://t_visionrefreshkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "visionrefresh_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "visionrefresh_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -24,12 +24,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_netconfig_get(args: Dictionary) -> Dictionary:
 	## lit une cle de configuration reseau.
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle manquante"}
@@ -39,14 +39,14 @@ func _t_netconfig_get(args: Dictionary) -> Dictionary:
 
 func _t_netconfig_set(args: Dictionary) -> Dictionary:
 	## ecrit une cle de configuration reseau (cle valide requise, valeur validee).
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if not CLES_VALIDES.has(cle):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle invalide : " + cle + " (valides : " + ", ".join(CLES_VALIDES) + ")"}
 	if valeurs.size() >= PLAFOND_CLES and not valeurs.has(cle):
 		return {"ok": false, "resultat": "", "error": "plafond cles atteint"}
 	if cle == "endpoint":
-		var v: String = String(args.get("valeur", "")).strip_edges()
+		var v: String = str(args.get("valeur", "")).strip_edges()
 		if v == "" or not v.begins_with("http"):
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "endpoint invalide (http... requis)"}
@@ -130,7 +130,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "valeurs": valeurs, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("valeurs") and typeof(d["valeurs"]) == TYPE_DICTIONARY:
 		valeurs = d["valeurs"]
@@ -144,7 +144,7 @@ func _t_netconfig_export(args: Dictionary) -> Dictionary:
 
 func _t_netconfig_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

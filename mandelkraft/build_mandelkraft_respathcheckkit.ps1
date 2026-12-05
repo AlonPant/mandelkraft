@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_respathcheck_scan(args: Dictionary) -> Dictionary:
@@ -69,7 +69,7 @@ func _t_respathcheck_scan(args: Dictionary) -> Dictionary:
 			if nb >= PLAFOND_REFS:
 				break
 			nb += 1
-			var chemin: String = String(p)
+			var chemin: String = str(p)
 			if chemin == "" or not chemin.begins_with("res://"):
 				cassees.append(f + " : " + chemin)
 			elif not existantes.has(chemin):
@@ -141,7 +141,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -153,7 +153,7 @@ func _t_respathcheck_export(args: Dictionary) -> Dictionary:
 
 func _t_respathcheck_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -273,7 +273,7 @@ func test_scan_vide() -> bool:
 func test_comptage() -> bool:
 	var k: ResPathCheck = _k()
 	var r: Dictionary = k.run({"action": "respathcheck_scan", "references": {"a": ["res://1", "res://2"]}, "existantes": ["res://1", "res://2"]})
-	if not String(r.get("resultat", "")).contains("references : 2/"):
+	if not str(r.get("resultat", "")).contains("references : 2/"):
 		return false
 	return true
 
@@ -298,12 +298,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "respathcheck_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ResPathCheck = ResPathCheck.new("user://t_respathcheckkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "respathcheck_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "respathcheck_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

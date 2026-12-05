@@ -52,13 +52,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_confusion_record(args: Dictionary) -> Dictionary:
 	## enregistre un verdict predit et le resultat reel.
-	var predite: String = String(args.get("predite", "")).strip_edges()
-	var reelle: String = String(args.get("reelle", "")).strip_edges()
+	var predite: String = str(args.get("predite", "")).strip_edges()
+	var reelle: String = str(args.get("reelle", "")).strip_edges()
 	if predite == "" or reelle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "predite et reelle requises"}
@@ -159,7 +159,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "matrice": matrice, "total": total, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("matrice") and typeof(d["matrice"]) == TYPE_DICTIONARY:
 		matrice = d["matrice"]
@@ -175,7 +175,7 @@ func _t_confusion_export(args: Dictionary) -> Dictionary:
 
 func _t_confusion_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -260,14 +260,14 @@ func _k() -> Confusion:
 func test_record_correct() -> bool:
 	var k: Confusion = _k()
 	var r: Dictionary = k.run({"action": "confusion_record", "predite": "bug", "reelle": "bug"})
-	if not String(r.get("resultat", "")).contains("correct"):
+	if not str(r.get("resultat", "")).contains("correct"):
 		return false
 	return true
 
 func test_record_confondu() -> bool:
 	var k: Confusion = _k()
 	var r: Dictionary = k.run({"action": "confusion_record", "predite": "perf", "reelle": "bug"})
-	if not String(r.get("resultat", "")).contains("confondu"):
+	if not str(r.get("resultat", "")).contains("confondu"):
 		return false
 	return true
 
@@ -284,7 +284,7 @@ func test_taux_par_classe() -> bool:
 	k.run({"action": "confusion_record", "predite": "bug", "reelle": "bug"})
 	k.run({"action": "confusion_record", "predite": "perf", "reelle": "bug"})
 	var r: Dictionary = k.run({"action": "confusion_report"})
-	if not String(r.get("resultat", "")).contains("bug : 66.7 pourcent"):
+	if not str(r.get("resultat", "")).contains("bug : 66.7 pourcent"):
 		return false
 	return true
 
@@ -292,14 +292,14 @@ func test_classes_confondues_listees() -> bool:
 	var k: Confusion = _k()
 	k.run({"action": "confusion_record", "predite": "perf", "reelle": "bug"})
 	var r: Dictionary = k.run({"action": "confusion_report"})
-	if not String(r.get("resultat", "")).contains("classes confondues : perf|bug (1)"):
+	if not str(r.get("resultat", "")).contains("classes confondues : perf|bug (1)"):
 		return false
 	return true
 
 func test_report_vide() -> bool:
 	var k: Confusion = _k()
 	var r: Dictionary = k.run({"action": "confusion_report"})
-	if not String(r.get("resultat", "")).contains("aucune classification"):
+	if not str(r.get("resultat", "")).contains("aucune classification"):
 		return false
 	return true
 
@@ -324,12 +324,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "confusion_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Confusion = Confusion.new("user://t_confusionkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "confusion_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "confusion_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

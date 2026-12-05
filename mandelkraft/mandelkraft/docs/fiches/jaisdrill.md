@@ -1,0 +1,10 @@
+kit=13609
+ver=14608
+den=14000
+lot=1361.8
+volet=137
+nomkit=jaisdrillkit
+gdb=jaisdrill
+cls=JAISDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/jais/jaisdrill.gd
+resume=metier jaisdrill : Jais de moraine : exercice complet de bout en bout avec rapport pour la famille jais, acteur direct du volet 137.

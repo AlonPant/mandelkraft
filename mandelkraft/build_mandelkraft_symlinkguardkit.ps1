@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_symlinkguard_scan(args: Dictionary) -> Dictionary:
@@ -65,7 +65,7 @@ func _t_symlinkguard_scan(args: Dictionary) -> Dictionary:
 	var boucles: Array = []
 	var hors_projet: Array = []
 	for lien: String in liens:
-		var cible: String = String(liens[lien])
+		var cible: String = str(liens[lien])
 		var vu: Dictionary = {lien: true}
 		var courant: String = cible
 		var profondeur: int = 0
@@ -75,7 +75,7 @@ func _t_symlinkguard_scan(args: Dictionary) -> Dictionary:
 					boucles.append(lien)
 				break
 			vu[courant] = true
-			courant = String(liens[courant])
+			courant = str(liens[courant])
 			profondeur += 1
 		if cible.begins_with("..") or cible.begins_with("/") or cible.contains("://"):
 			if not hors_projet.has(lien):
@@ -143,7 +143,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "liens": liens, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("liens") and typeof(d["liens"]) == TYPE_DICTIONARY:
 		liens = d["liens"]
@@ -157,7 +157,7 @@ func _t_symlinkguard_export(args: Dictionary) -> Dictionary:
 
 func _t_symlinkguard_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -242,7 +242,7 @@ func _k() -> SymlinkGuard:
 func test_inventaire() -> bool:
 	var k: SymlinkGuard = _k()
 	var r: Dictionary = k.run({"action": "symlinkguard_scan", "liens": {"a": "b"}})
-	if not String(r.get("resultat", "")).contains("liens : 1/"):
+	if not str(r.get("resultat", "")).contains("liens : 1/"):
 		return false
 	return true
 
@@ -277,7 +277,7 @@ func test_scan_vide() -> bool:
 func test_lecture_seule() -> bool:
 	var k: SymlinkGuard = _k()
 	k.run({"action": "symlinkguard_scan", "liens": {"a": "b", "b": "a"}})
-	if not String(k.rapport()).contains("stats") or k.liens.size() != 2:
+	if not str(k.rapport()).contains("stats") or k.liens.size() != 2:
 		return false
 	return true
 
@@ -302,12 +302,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "symlinkguard_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: SymlinkGuard = SymlinkGuard.new("user://t_symlinkguardkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "symlinkguard_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "symlinkguard_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

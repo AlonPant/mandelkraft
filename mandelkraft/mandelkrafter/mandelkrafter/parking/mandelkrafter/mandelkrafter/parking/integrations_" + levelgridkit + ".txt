@@ -1,0 +1,6 @@
+[LEVELGRIDKIT - integration v1.7 (fiche 1224, lot 123)]
+agentcorekit : dispatcher Nom == 'LEVELGRIDKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/level_grid.gd')
+TOOL levelgrid_set -> _h_set (mode add, plafond 256)
+TOOL levelgrid_check -> _h_check
+cmdkit COMMANDS : /levelgridkit
+i18n fr/en : 2 cles 'LEVELGRIDKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

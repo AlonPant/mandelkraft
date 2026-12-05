@@ -1,0 +1,1 @@
+kit: 25857\nvolet: 259\nlot: 2586\nnomkit: quadrillagegatekit\ngdb: quadrillagegate\nchemin: ia/quadrillage/quadrillagegate.gd\nversion: 26856\nden: 26000\nresume: Quadrillages de plan : porte d acces avec erreurs explicites et reprise a la barre pour la famille quadrillage, acteur direct du volet 259.\noutils: quadrillagegate_run, quadrillagegate_report\n

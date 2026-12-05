@@ -1,0 +1,10 @@
+kit=14020
+ver=15019
+den=15000
+lot=1402.9
+volet=141
+nomkit=ramettesealkit
+gdb=rametteseal
+cls=RAMETTESEALKIT
+chemin=addons/mandelkrafter/ai/kits/ramette/rametteseal.gd
+resume=metier rametteseal : Ramettes de tiroir : registre canonique signe pour la famille ramette, acteur direct du volet 141.

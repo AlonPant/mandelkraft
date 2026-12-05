@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_scriptattach_scan(args: Dictionary) -> Dictionary:
@@ -68,12 +68,12 @@ func _t_scriptattach_scan(args: Dictionary) -> Dictionary:
 		if nb >= PLAFOND_ATTACHES:
 			break
 		nb += 1
-		var s: String = String(attaches[n])
+		var s: String = str(attaches[n])
 		if not scripts.has(s):
 			invalides.append(n + " : " + s + " (script inconnu)")
 	var vus: Dictionary = {}
 	for n: String in attaches:
-		vus[String(attaches[n])] = true
+		vus[str(attaches[n])] = true
 	var orphelins: Array = []
 	for s: String in scripts:
 		if not vus.has(s):
@@ -81,7 +81,7 @@ func _t_scriptattach_scan(args: Dictionary) -> Dictionary:
 	var manquants: Array = []
 	for n: String in attendus:
 		if not attaches.has(n):
-			manquants.append(n + " : " + String(attendus[n]) + " attendu")
+			manquants.append(n + " : " + str(attendus[n]) + " attendu")
 	var lignes: Array = []
 	lignes.append("attaches : " + str(nb) + "/" + str(PLAFOND_ATTACHES))
 	lignes.append("invalides : " + str(invalides.size()))
@@ -150,7 +150,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -162,7 +162,7 @@ func _t_scriptattach_export(args: Dictionary) -> Dictionary:
 
 func _t_scriptattach_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -275,14 +275,14 @@ func test_orphelin_avec_attaches() -> bool:
 func test_attendu_manquant() -> bool:
 	var k: ScriptAttach = _k()
 	var r: Dictionary = k.run({"action": "scriptattach_scan", "attaches": {}, "scripts": ["res://a.gd"], "attendus": {"Root": "res://a.gd"}})
-	if not String(r.get("resultat", "")).contains("attendus manquants : 1"):
+	if not str(r.get("resultat", "")).contains("attendus manquants : 1"):
 		return false
 	return true
 
 func test_attendu_present() -> bool:
 	var k: ScriptAttach = _k()
 	var r: Dictionary = k.run({"action": "scriptattach_scan", "attaches": {"Root": "res://a.gd"}, "scripts": ["res://a.gd"], "attendus": {"Root": "res://a.gd"}})
-	if not String(r.get("resultat", "")).contains("attendus manquants : 0"):
+	if not str(r.get("resultat", "")).contains("attendus manquants : 0"):
 		return false
 	return true
 
@@ -307,12 +307,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "scriptattach_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ScriptAttach = ScriptAttach.new("user://t_scriptattachkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "scriptattach_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "scriptattach_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

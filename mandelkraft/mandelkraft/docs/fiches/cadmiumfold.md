@@ -1,0 +1,10 @@
+kit=13205
+ver=14204
+den=14000
+lot=1321.4
+volet=133
+nomkit=cadmiumfoldkit
+gdb=cadmiumfold
+cls=CADMIUMFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/cadmium/cadmiumfold.gd
+resume=metier cadmiumfold : Cadmiums de canon : pliage de cas identiques avec consommation pour la famille cadmium, acteur direct du volet 133.

@@ -1,0 +1,10 @@
+kit=13399
+ver=14398
+den=14000
+lot=1340.8
+volet=134
+nomkit=filigraneledgerkit
+gdb=filigraneledger
+cls=FILIGRANELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/filigrane/filigraneledger.gd
+resume=metier filigraneledger : Filigranes de fournaise : etat des evenements horodate pour la famille filigrane, acteur direct du volet 134.

@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _est_snake_case(nom: String) -> bool:
@@ -79,18 +79,18 @@ func _t_signaldecl_scan(args: Dictionary) -> Dictionary:
 			break
 		nb += 1
 		for sig: String in declares[s]:
-			if not _est_snake_case(String(sig)):
-				conventions.append(s + " : " + String(sig) + " (snake_case attendu)")
+			if not _est_snake_case(str(sig)):
+				conventions.append(s + " : " + str(sig) + " (snake_case attendu)")
 		var em: Array = emissions.get(s, [])
 		for sig: String in declares[s]:
 			if not em.has(sig):
-				jamais_emis.append(s + " : " + String(sig))
+				jamais_emis.append(s + " : " + str(sig))
 	var sans_declaration: Array = []
 	for s: String in emissions:
 		for sig: String in emissions[s]:
 			var ds: Array = declares.get(s, [])
 			if not ds.has(sig):
-				sans_declaration.append(s + " : " + String(sig))
+				sans_declaration.append(s + " : " + str(sig))
 	var lignes: Array = []
 	lignes.append("scripts : " + str(nb) + "/" + str(PLAFOND_SCRIPTS))
 	lignes.append("conventions : " + str(conventions.size()))
@@ -159,7 +159,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -171,7 +171,7 @@ func _t_signaldecl_export(args: Dictionary) -> Dictionary:
 
 func _t_signaldecl_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -316,12 +316,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "signaldecl_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: SignalDecl = SignalDecl.new("user://t_signaldeclkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "signaldecl_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "signaldecl_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

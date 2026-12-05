@@ -60,19 +60,19 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_principles_list(args: Dictionary) -> Dictionary:
 	## liste les principes verrouilles.
 	var lignes: Array = []
 	for i: int in range(PRINCIPES.size()):
-		lignes.append(str(i + 1) + ". " + String(PRINCIPES[i]))
+		lignes.append(str(i + 1) + ". " + str(PRINCIPES[i]))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": "", "principes": PRINCIPES}
 
 func _t_principles_check(args: Dictionary) -> Dictionary:
 	## verifie la conformite d une livraison : local, marque, ascii, plafonds, tests (booleans).
-	var nom: String = String(args.get("livraison", ""))
+	var nom: String = str(args.get("livraison", ""))
 	if nom == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "livraison manquante"}
@@ -152,7 +152,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "verifications": verifications, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("verifications") and typeof(d["verifications"]) == TYPE_ARRAY:
 		verifications = d["verifications"]
@@ -166,7 +166,7 @@ func _t_principles_export(args: Dictionary) -> Dictionary:
 
 func _t_principles_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -251,7 +251,7 @@ func _k() -> Principles:
 func test_liste_principes() -> bool:
 	var k: Principles = _k()
 	var r: Dictionary = k.run({"action": "principles_list"})
-	if not String(r.get("resultat", "")).contains("1. 100 pourcent local"):
+	if not str(r.get("resultat", "")).contains("1. 100 pourcent local"):
 		return false
 	return true
 
@@ -265,7 +265,7 @@ func test_conforme() -> bool:
 func test_violation_ascii() -> bool:
 	var k: Principles = _k()
 	var r: Dictionary = k.run({"action": "principles_check", "livraison": "l", "ascii": false})
-	if bool(r.get("conforme", true)) or not String(r.get("resultat", "")).contains("ascii pur"):
+	if bool(r.get("conforme", true)) or not str(r.get("resultat", "")).contains("ascii pur"):
 		return false
 	return true
 
@@ -287,7 +287,7 @@ func test_compteur() -> bool:
 	var k: Principles = _k()
 	k.run({"action": "principles_check", "livraison": "l1"})
 	k.run({"action": "principles_check", "livraison": "l2"})
-	if not String(k.rapport()).contains("verifications : 2"):
+	if not str(k.rapport()).contains("verifications : 2"):
 		return false
 	return true
 
@@ -312,12 +312,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "principles_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Principles = Principles.new("user://t_principleskit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "principles_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "principles_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

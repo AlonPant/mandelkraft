@@ -48,7 +48,7 @@ func test_frequence() -> bool:
 func test_apples_ensemble() -> bool:
 	var k: ToolGraph = _k()
 	var r: Dictionary = k.run({"action": "toolgraph_build", "sequence": ["a", "b", "a"]})
-	if not String(r.get("resultat", "")).contains("a, b"):
+	if not str(r.get("resultat", "")).contains("a, b"):
 		return false
 	return true
 
@@ -95,12 +95,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "toolgraph_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ToolGraph = ToolGraph.new("user://t_toolgraphkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "toolgraph_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "toolgraph_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

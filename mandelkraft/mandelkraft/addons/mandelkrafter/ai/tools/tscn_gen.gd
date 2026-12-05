@@ -49,18 +49,18 @@ func gen_avec_enfant(type_racine: String, nom_scene: String, type_enfant: String
 	return texte
 
 func gen_spec(spec: Dictionary) -> String:
-	var type_racine: String = String(spec.get("type", ""))
-	var nom_scene: String = String(spec.get("nom", ""))
-	var script_path: String = String(spec.get("script", ""))
+	var type_racine: String = str(spec.get("type", ""))
+	var nom_scene: String = str(spec.get("nom", ""))
+	var script_path: String = str(spec.get("script", ""))
 	var texte: String = gen_scene(type_racine, nom_scene, script_path)
 	if texte == "":
 		return ""
 	var enfants: Array = spec.get("enfants", [])
 	for i: int in range(enfants.size()):
 		var e: Dictionary = enfants[i]
-		var te: String = String(e.get("type", ""))
-		var ne: String = String(e.get("nom", ""))
-		var parent: String = String(e.get("parent", "."))
+		var te: String = str(e.get("type", ""))
+		var ne: String = str(e.get("nom", ""))
+		var parent: String = str(e.get("parent", "."))
 		if not _type_valide(te):
 			return ""
 		if ne.is_empty() or not ne.is_valid_identifier():
@@ -85,8 +85,8 @@ func gen_avec_sub(type_racine: String, nom_scene: String, prop: String, type_sub
 	var cles: Array = props_sub.keys()
 	cles.sort()
 	for i: int in range(cles.size()):
-		var cle: String = String(cles[i])
-		lignes.append(cle + " = " + String(props_sub[cle]))
+		var cle: String = str(cles[i])
+		lignes.append(cle + " = " + str(props_sub[cle]))
 	lignes.append("")
 	lignes.append("[node name=\"" + nom_scene + "\" type=\"" + type_racine + "\"]")
 	lignes.append(prop + " = SubResource(\"1_sub\")")
@@ -109,7 +109,7 @@ func validate(texte: String) -> Dictionary:
 	if texte.is_empty():
 		return {"ok": false, "erreurs": ["texte vide"]}
 	var lignes: Array = texte.split("\n")
-	var prem: String = String(lignes[0])
+	var prem: String = str(lignes[0])
 	if not prem.begins_with("[gd_scene"):
 		erreurs.append("entete gd_scene manquant")
 	var ob: int = texte.count("[")
@@ -121,7 +121,7 @@ func validate(texte: String) -> Dictionary:
 	var nb_node: int = 0
 	var premier_node: bool = true
 	for i: int in range(lignes.size()):
-		var l: String = String(lignes[i])
+		var l: String = str(lignes[i])
 		if l.begins_with("[ext_resource"):
 			nb_ext += 1
 		elif l.begins_with("[sub_resource"):

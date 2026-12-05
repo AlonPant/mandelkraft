@@ -1,0 +1,10 @@
+kit=13765
+ver=14764
+den=14000
+lot=1377.4
+volet=138
+nomkit=nacellesealkit
+gdb=nacelleseal
+cls=NACELLESEALKIT
+chemin=addons/mandelkrafter/ai/kits/nacelle/nacelleseal.gd
+resume=metier nacelleseal : Nacelles de pivert : registre canonique signe pour la famille nacelle, acteur direct du volet 138.

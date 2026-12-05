@@ -82,7 +82,7 @@ func _parse(v: String) -> Dictionary:
 		return {}
 	var nums: Array = []
 	for p in parts:
-		if not String(p).is_valid_int():
+		if not str(p).is_valid_int():
 			return {}
 		nums.append(int(p))
 	return {"nums": nums, "pre": pre}
@@ -129,7 +129,7 @@ func _compare(v1: Dictionary, v2: Dictionary) -> int:
 			return -1
 		if int(n1[k]) > int(n2[k]):
 			return 1
-	return _compare_pre(String(v1["pre"]), String(v2["pre"]))
+	return _compare_pre(str(v1["pre"]), str(v2["pre"]))
 
 func _joindre(vals: Array) -> String:
 	var txt: String = ""
@@ -138,9 +138,9 @@ func _joindre(vals: Array) -> String:
 	return txt.substr(0, maxi(0, txt.length() - 2))
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "compare"))
-	var a: String = String(args.get("a", ""))
-	var b: String = String(args.get("b", ""))
+	var action: String = str(args.get("action", "compare"))
+	var a: String = str(args.get("a", ""))
+	var b: String = str(args.get("b", ""))
 	match action:
 		"valide":
 			if _parse(a).is_empty():
@@ -150,7 +150,7 @@ func run(args: Dictionary) -> Dictionary:
 			var nums: Dictionary = _parse(a)
 			if nums.is_empty():
 				return {"ok": false, "error": "version invalide : " + a}
-			var niveau: String = String(args.get("niveau", "patch"))
+			var niveau: String = str(args.get("niveau", "patch"))
 			var idx: int = 2
 			if niveau == "major":
 				idx = 0
@@ -173,10 +173,10 @@ func run(args: Dictionary) -> Dictionary:
 				return {"ok": true, "resultat": a + " > " + b}
 			return {"ok": true, "resultat": a + " == " + b}
 		"intervalle":
-			var vi: Dictionary = _parse(String(args.get("version", "")))
+			var vi: Dictionary = _parse(str(args.get("version", "")))
 			if vi.is_empty():
-				return {"ok": false, "error": "version invalide : " + String(args.get("version", ""))}
-			var spec: String = String(args.get("intervalle", "")).strip_edges()
+				return {"ok": false, "error": "version invalide : " + str(args.get("version", ""))}
+			var spec: String = str(args.get("intervalle", "")).strip_edges()
 			if spec == "":
 				return {"ok": false, "error": "argument intervalle manquant"}
 			var ok_i: bool = false
@@ -193,8 +193,8 @@ func run(args: Dictionary) -> Dictionary:
 			else:
 				var op: String = ""
 				for candidat in [">=", "<=", ">", "<", "="]:
-					if spec.begins_with(String(candidat)):
-						op = String(candidat)
+					if spec.begins_with(str(candidat)):
+						op = str(candidat)
 						break
 				if op == "":
 					return {"ok": false, "error": "intervalle invalide : " + spec + " (^, ~, >=, <=, >, <, =)"}
@@ -212,11 +212,11 @@ func run(args: Dictionary) -> Dictionary:
 					ok_i = cc < 0
 				else:
 					ok_i = cc == 0
-			return {"ok": true, "appartient": ok_i, "resultat": (spec + " accepte " if ok_i else spec + " refuse ") + String(args.get("version", ""))}
+			return {"ok": true, "appartient": ok_i, "resultat": (spec + " accepte " if ok_i else spec + " refuse ") + str(args.get("version", ""))}
 		"tri":
 			var liste: Variant = args.get("versions", [])
 			if liste is String:
-				var lp: PackedStringArray = String(liste).split(",", false)
+				var lp: PackedStringArray = str(liste).split(",", false)
 				var arr: Array = []
 				for x2 in lp:
 					arr.append(x2)
@@ -226,8 +226,8 @@ func run(args: Dictionary) -> Dictionary:
 				return {"ok": false, "error": "argument versions manquant"}
 			for i in range(versions.size()):
 				for j in range(i + 1, versions.size()):
-					var va: Dictionary = _parse(String(versions[i]))
-					var vb: Dictionary = _parse(String(versions[j]))
+					var va: Dictionary = _parse(str(versions[i]))
+					var vb: Dictionary = _parse(str(versions[j]))
 					if va.is_empty() or vb.is_empty():
 						return {"ok": false, "error": "version invalide dans la liste"}
 					if _compare(va, vb) < 0:
@@ -242,19 +242,19 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var t1: Dictionary = run({"a": "1.2.3", "b": "1.10.0"})
-	if not String(t1.get("resultat", "")).contains("1.2.3 <"):
+	if not str(t1.get("resultat", "")).contains("1.2.3 <"):
 		echecs += 1
 		notes.append("compare : 1.2.3 devrait etre < 1.10.0")
 	var t2: Dictionary = run({"a": "1.0.0-alpha", "b": "1.0.0"})
-	if not String(t2.get("resultat", "")).contains("1.0.0-alpha <"):
+	if not str(t2.get("resultat", "")).contains("1.0.0-alpha <"):
 		echecs += 1
 		notes.append("pre-version : 1.0.0-alpha devrait etre < 1.0.0")
 	var t3: Dictionary = run({"a": "1.0.0-alpha.2", "b": "1.0.0-alpha.10"})
-	if not String(t3.get("resultat", "")).contains("alpha.2 <"):
+	if not str(t3.get("resultat", "")).contains("alpha.2 <"):
 		echecs += 1
 		notes.append("pre-version numerique : alpha.2 < alpha.10 attendu")
 	var t4: Dictionary = run({"action": "bump", "a": "1.2.3", "niveau": "minor"})
-	if String(t4.get("resultat", "")) != "1.3.0":
+	if str(t4.get("resultat", "")) != "1.3.0":
 		echecs += 1
 		notes.append("bump minor : 1.3.0 attendu")
 	var t5: Dictionary = run({"action": "intervalle", "version": "1.9.9", "intervalle": "^1.2.0"})
@@ -266,7 +266,7 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("intervalle ^1.2.0 devrait refuser 2.0.0")
 	var t7: Dictionary = run({"action": "tri", "versions": "1.0.0,2.0.0,1.5.2,0.9.9"})
-	if String(t7.get("resultat", "")) != "2.0.0, 1.5.2, 1.0.0, 0.9.9":
+	if str(t7.get("resultat", "")) != "2.0.0, 1.5.2, 1.0.0, 0.9.9":
 		echecs += 1
 		notes.append("tri decroissant incorrect")
 	return {"ok": echecs == 0, "tests": 7, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(7 - echecs) + "/7 tests reussis"}
@@ -300,7 +300,7 @@ func _valide(v: String) -> bool:
 	if parts.size() != 3:
 		return false
 	for p in parts:
-		if not String(p).is_valid_int():
+		if not str(p).is_valid_int():
 			return false
 	return true
 
@@ -347,9 +347,9 @@ func _ecrire_atomique(chemin: String, contenu: String) -> bool:
 	return true
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "lire"))
-	var chemin: String = String(args.get("chemin", CHEMIN_VERSION))
-	var chemin_journal: String = String(args.get("chemin_journal", CHEMIN_JOURNAL))
+	var action: String = str(args.get("action", "lire"))
+	var chemin: String = str(args.get("chemin", CHEMIN_VERSION))
+	var chemin_journal: String = str(args.get("chemin_journal", CHEMIN_JOURNAL))
 	match action:
 		"lire":
 			if not FileAccess.file_exists(chemin):
@@ -361,7 +361,7 @@ func run(args: Dictionary) -> Dictionary:
 			f.close()
 			return {"ok": true, "version": v, "resultat": v}
 		"definir":
-			var v2: String = String(args.get("version", "")).strip_edges()
+			var v2: String = str(args.get("version", "")).strip_edges()
 			if v2 == "":
 				return {"ok": false, "error": "argument version manquant"}
 			if not _valide(v2):
@@ -380,7 +380,7 @@ func run(args: Dictionary) -> Dictionary:
 			fr.close()
 			if not _valide(actuelle):
 				return {"ok": false, "error": "version actuelle invalide : " + actuelle}
-			var niveau: String = String(args.get("niveau", "patch"))
+			var niveau: String = str(args.get("niveau", "patch"))
 			if not ["major", "minor", "patch"].has(niveau):
 				return {"ok": false, "error": "niveau inconnu : " + niveau + " (major, minor, patch)"}
 			var nouvelle: String = _bump(actuelle, niveau)
@@ -415,15 +415,15 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("definir : ecriture impossible")
 	var r2: Dictionary = run({"action": "lire", "chemin": chemin_t, "chemin_journal": journal_t})
-	if not bool(r2.get("ok", false)) or String(r2.get("version", "")) != "1.2.3":
+	if not bool(r2.get("ok", false)) or str(r2.get("version", "")) != "1.2.3":
 		echecs += 1
 		notes.append("lire : aller-retour incorrect")
 	var r3: Dictionary = run({"action": "bump", "niveau": "minor", "chemin": chemin_t, "chemin_journal": journal_t})
-	if not bool(r3.get("ok", false)) or String(r3.get("version", "")) != "1.3.0":
+	if not bool(r3.get("ok", false)) or str(r3.get("version", "")) != "1.3.0":
 		echecs += 1
 		notes.append("bump minor : 1.3.0 attendu")
 	var r4: Dictionary = run({"action": "bump", "niveau": "major", "chemin": chemin_t, "chemin_journal": journal_t})
-	if not bool(r4.get("ok", false)) or String(r4.get("version", "")) != "2.0.0":
+	if not bool(r4.get("ok", false)) or str(r4.get("version", "")) != "2.0.0":
 		echecs += 1
 		notes.append("bump major : 2.0.0 attendu")
 	var e1: Dictionary = run({"action": "definir", "version": "pas-une-version", "chemin": chemin_t, "chemin_journal": journal_t})

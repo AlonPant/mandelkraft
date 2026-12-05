@@ -1,0 +1,10 @@
+kit=13629
+ver=14628
+den=14000
+lot=1363.8
+volet=137
+nomkit=kerosenesealkit
+gdb=keroseneseal
+cls=KEROSENESEALKIT
+chemin=addons/mandelkrafter/ai/kits/kerosene/keroseneseal.gd
+resume=metier keroseneseal : Kerosenes de moucharabieh : registre canonique signe pour la famille kerosene, acteur direct du volet 137.

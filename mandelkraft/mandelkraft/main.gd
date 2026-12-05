@@ -15,6 +15,6 @@ func _ready() -> void:
 		return
 	var r: Dictionary = base.call("run", {"action": "base_run"}) as Dictionary
 	if bool(r.get("ok", false)):
-		print("Mandelkraft : " + String(r.get("resultat", "")))
+		print("Mandelkraft : " + str(r.get("resultat", "")))
 	else:
-		print("Mandelkraft : erreur socle : " + String(r.get("error", "")))
+		print("Mandelkraft : erreur socle : " + str(r.get("error", "")))

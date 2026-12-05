@@ -5,7 +5,7 @@ extends Node
 var _kit: RefCounted = null
 
 func _ready() -> void:
-	var cible: String = String(get_meta("cible", ""))
+	var cible: String = str(get_meta("cible", ""))
 	if cible == "":
 		return
 	var s: GDScript = load(cible) as GDScript
@@ -18,6 +18,6 @@ func _ready() -> void:
 	if _kit == null:
 		return
 	if _kit.has_method("self_test"):
-		var r: String = String(_kit.call("self_test"))
+		var r: String = str(_kit.call("self_test"))
 		if r != "":
 			push_warning("scnegen : self_test en echec : " + cible + " : " + r)

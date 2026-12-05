@@ -1,0 +1,10 @@
+kit=13076
+ver=14075
+den=14000
+lot=1308.5
+volet=131
+nomkit=laitonlogkit
+gdb=laitonlog
+cls=LAITONLOGKIT
+chemin=addons/mandelkrafter/ai/kits/laiton/laitonlog.gd
+resume=metier laitonlog : Laitons de rocade : journal avec rotation et lecture rejouable pour la famille laiton, acteur direct du volet 131.

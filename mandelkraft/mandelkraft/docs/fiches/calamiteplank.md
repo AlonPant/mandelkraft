@@ -1,0 +1,10 @@
+kit=13219
+ver=14218
+den=14000
+lot=1322.8
+volet=133
+nomkit=calamiteplankkit
+gdb=calamiteplank
+cls=CALAMITEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/calamite/calamiteplank.gd
+resume=metier calamiteplank : Calamites de chariot : cadre de resultats planifies et revus pour la famille calamite, acteur direct du volet 133.

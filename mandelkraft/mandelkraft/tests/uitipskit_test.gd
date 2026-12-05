@@ -9,28 +9,28 @@ func test_uitips_next() -> String:
 	_wipe()
 	var k: UiTips = UiTips.new("user://t_uitipskit/uitips_next.json")
 	var r: Dictionary = k.run({"action": "uitips_next"})
-	if not bool(r.get("ok", false)): return "uitips_next : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "uitips_next : " + str(r.get("error", ""))
 	return ""
 func test_uitips_set() -> String:
 	_wipe()
 	var k: UiTips = UiTips.new("user://t_uitipskit/uitips_set.json")
 	var r: Dictionary = k.run({"delai_s": "8", "action": "uitips_set"})
-	if not bool(r.get("ok", false)): return "uitips_set : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "uitips_set : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: UiTips = UiTips.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: UiTips = UiTips.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: UiTips = UiTips.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -70,7 +70,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_uitipskit/persist.json"
 	var k1: UiTips = UiTips.new(chemin)
 	var r: Dictionary = k1.run({"delai_s": "8", "action": "uitips_set"})
-	if not bool(r.get("ok", false)): return "persistence : uitips_set en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : uitips_set en echec : " + str(r.get("error", ""))
 	var k2: UiTips = UiTips.new(chemin)
 	if not (int(k2.config["delai_s"]) == 8):
 		return "persistence : etat perdu apres rechargement"

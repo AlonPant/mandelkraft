@@ -1,0 +1,10 @@
+kit=13021
+ver=14020
+den=14000
+lot=1303
+volet=131
+nomkit=indigologkit
+gdb=indigolog
+cls=INDIGOLOGKIT
+chemin=addons/mandelkrafter/ai/kits/indigo/indigolog.gd
+resume=metier indigolog : Indigos de portail : journal avec rotation et lecture rejouable pour la famille indigo, acteur direct du volet 131.

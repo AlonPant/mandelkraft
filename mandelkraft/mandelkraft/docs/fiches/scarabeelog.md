@@ -1,0 +1,10 @@
+kit=14085
+ver=15084
+den=15000
+lot=1409.4
+volet=141
+nomkit=scarabeelogkit
+gdb=scarabeelog
+cls=SCARABEELOGKIT
+chemin=addons/mandelkrafter/ai/kits/scarabee/scarabeelog.gd
+resume=metier scarabeelog : Scarabees de vigne : journal avec rotation et lecture rejouable pour la famille scarabee, acteur direct du volet 141.

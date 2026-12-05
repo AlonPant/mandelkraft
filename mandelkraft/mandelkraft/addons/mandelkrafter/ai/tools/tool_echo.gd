@@ -23,12 +23,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolecho_call(args: Dictionary) -> Dictionary:
 	## simule un appel de TOOL : verifie les cles attendues des arguments, renvoie une reponse factice conforme, sans effet reel.
-	var tool: String = String(args.get("tool", "")).strip_edges()
+	var tool: String = str(args.get("tool", "")).strip_edges()
 	var arguments: Dictionary = args.get("arguments", {}) as Dictionary
 	var attendus: Array = args.get("attendus", []) as Array
 	if tool == "":
@@ -46,7 +46,7 @@ func _t_toolecho_call(args: Dictionary) -> Dictionary:
 		journal.pop_front()
 	journal.append({"tool": tool, "conforme": conforme, "horodatage": _horodatage()})
 	_sauver()
-	var texte: String = ("reponse conforme : " + String(reponse["resultat"])) if conforme else ("reponse non conforme : " + String(reponse["error"]))
+	var texte: String = ("reponse conforme : " + str(reponse["resultat"])) if conforme else ("reponse non conforme : " + str(reponse["error"]))
 	return {"ok": true, "resultat": texte, "error": "", "reponse": reponse, "sans_effet": true}
 
 const ACTIONS: Array = ["toolecho_call", "toolecho_export", "toolecho_import", "aide", "reset", "version"]
@@ -79,7 +79,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "toolecho_call", "tool": "patch", "arguments": {"fichier": "a"}, "attendus": ["fichier"]})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("conforme"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("conforme"):
 	echecs += 1
 	notes.append("echo conforme attendu")
 var r2: Dictionary = run({"action": "toolecho_call", "tool": ""})
@@ -87,7 +87,7 @@ if bool(r2.get("ok", true)):
 	echecs += 1
 	notes.append("tool vide accepte")
 var r3: Dictionary = run({"action": "toolecho_call", "tool": "x", "arguments": {}, "attendus": ["a"]})
-if String(r3.get("resultat", "")).contains("conforme"):
+if str(r3.get("resultat", "")).contains("conforme"):
 	echecs += 1
 	notes.append("cle manquante non detectee")
 	var rex: Dictionary = run({"action": "toolecho_export"})
@@ -105,7 +105,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("journal") and typeof(d["journal"]) == TYPE_ARRAY:
 		journal = d["journal"]
@@ -119,7 +119,7 @@ func _t_toolecho_export(args: Dictionary) -> Dictionary:
 
 func _t_toolecho_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

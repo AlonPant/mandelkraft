@@ -51,7 +51,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [torsadegate_plan, torsadegate_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["torsadegate_plan", "torsadegate_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -78,7 +78,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -136,7 +136,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -146,15 +146,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier torsadegate : portillons lampion : portillons D : torsadelogs")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/portillon de renfort pour torsades de couchant/torsadegate.gd")
 	lignes.append("commande : /torsadegate")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -165,8 +165,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -216,18 +216,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil torsadegate_plan : boucle probe deterministic, etat et plafond rendus
 func _h_torsadegate_plan(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("torsadegate_plan complete", "boucle " + str(boucle))
@@ -235,7 +235,7 @@ func _h_torsadegate_plan(args: Dictionary) -> Dictionary:
 
 # outil torsadegate_report : rapport r2 enrichi, modes complet resume minimal
 func _h_torsadegate_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -251,7 +251,7 @@ func _h_torsadegate_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes torsadegate_plan torsadegate_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "torsadegate_plan"))
+	var methode: String = str(args.get("methode", "torsadegate_plan"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "torsadegate_plan":
 		sortie = _h_torsadegate_plan(args)
@@ -273,7 +273,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -369,7 +369,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:

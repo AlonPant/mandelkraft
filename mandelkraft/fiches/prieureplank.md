@@ -1,0 +1,1 @@
+kit: 25791\nvolet: 258\nlot: 2580\nnomkit: prieureplankkit\ngdb: prieureplank\nchemin: ia/prieure/prieureplank.gd\nversion: 26790\nden: 26000\nresume: Prieures de chapitre : cadre de resultats planifies et revus pour la famille prieure, acteur direct du volet 258.\noutils: prieureplank_run, prieureplank_report\n

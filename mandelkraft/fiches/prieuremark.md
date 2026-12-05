@@ -1,0 +1,1 @@
+kit: 25797\nvolet: 258\nlot: 2580\nnomkit: prieuremarkkit\ngdb: prieuremark\nchemin: ia/prieure/prieuremark.gd\nversion: 26796\nden: 26000\nresume: Prieures de chapitre : marqueur et recherche rapide par empreinte pour la famille prieure, acteur direct du volet 258.\noutils: prieuremark_run, prieuremark_report\n

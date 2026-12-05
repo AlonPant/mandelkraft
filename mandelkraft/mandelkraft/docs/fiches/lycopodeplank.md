@@ -1,0 +1,10 @@
+kit=13682
+ver=14681
+den=14000
+lot=1369.1
+volet=137
+nomkit=lycopodeplankkit
+gdb=lycopodeplank
+cls=LYCOPODEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/lycopode/lycopodeplank.gd
+resume=metier lycopodeplank : Lycopodes de papier : cadre de resultats planifies et revus pour la famille lycopode, acteur direct du volet 137.

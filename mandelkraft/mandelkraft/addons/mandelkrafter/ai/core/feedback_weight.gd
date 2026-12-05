@@ -28,13 +28,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_feedbackweight_update(args: Dictionary) -> Dictionary:
 	## met a jour le poids d une lecon : confirme fait monter, infirme fait descendre.
-	var texte: String = String(args.get("texte", "")).strip_edges()
-	var event: String = String(args.get("event", "")).strip_edges()
+	var texte: String = str(args.get("texte", "")).strip_edges()
+	var event: String = str(args.get("event", "")).strip_edges()
 	var pas: int = int(args.get("pas", PAS_DEFAUT))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -50,7 +50,7 @@ func _t_feedbackweight_update(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var l: Dictionary = lecons[c] as Dictionary
-		if String(l.get("texte", "")) == texte:
+		if str(l.get("texte", "")) == texte:
 			lid = c
 			break
 	if lid == "":
@@ -77,11 +77,11 @@ func _t_feedbackweight_list(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var l: Dictionary = lecons[c] as Dictionary
-		liste.append({"id": c, "texte": String(l.get("texte", "")), "poids": int(l.get("poids", 0))})
+		liste.append({"id": c, "texte": str(l.get("texte", "")), "poids": int(l.get("poids", 0))})
 	liste.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["poids"]) > int(b["poids"]))
 	var lignes: Array = []
 	for e: Dictionary in liste:
-		lignes.append(String(e["id"]) + " (" + str(int(e["poids"])) + ") : " + String(e["texte"]))
+		lignes.append(str(e["id"]) + " (" + str(int(e["poids"])) + ") : " + str(e["texte"]))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 func _t_feedbackweight_decay(args: Dictionary) -> Dictionary:
@@ -156,7 +156,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "lecons": lecons, "compteur": compteur, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("lecons") and typeof(d["lecons"]) == TYPE_DICTIONARY:
 		lecons = d["lecons"]
@@ -172,7 +172,7 @@ func _t_feedbackweight_export(args: Dictionary) -> Dictionary:
 
 func _t_feedbackweight_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

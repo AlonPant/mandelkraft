@@ -68,7 +68,7 @@ func test_scan_vide() -> bool:
 func test_comptage() -> bool:
 	var k: ResPathCheck = _k()
 	var r: Dictionary = k.run({"action": "respathcheck_scan", "references": {"a": ["res://1", "res://2"]}, "existantes": ["res://1", "res://2"]})
-	if not String(r.get("resultat", "")).contains("references : 2/"):
+	if not str(r.get("resultat", "")).contains("references : 2/"):
 		return false
 	return true
 
@@ -93,12 +93,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "respathcheck_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ResPathCheck = ResPathCheck.new("user://t_respathcheckkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "respathcheck_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "respathcheck_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,10 @@
+kit=13118
+ver=14117
+den=14000
+lot=1312.7
+volet=132
+nomkit=anilinedrillkit
+gdb=anilinedrill
+cls=ANILINEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/aniline/anilinedrill.gd
+resume=metier anilinedrill : Anilines de banc : exercice complet de bout en bout avec rapport pour la famille aniline, acteur direct du volet 132.

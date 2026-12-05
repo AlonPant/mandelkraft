@@ -84,7 +84,7 @@ func _evince() -> void:
 	for cle in _vignettes.keys():
 		var v: Dictionary = _vignettes[cle]
 		var score: int = int(v["hits"]) * 1000000000 + int(v["ms"])
-		if meilleur < 0 or score < meilleur: meilleur = score; cible = String(cle)
+		if meilleur < 0 or score < meilleur: meilleur = score; cible = str(cle)
 	if cible != "":
 		_vignettes.erase(cible)
 		_nb_evictions = _nb_evictions + 1
@@ -100,7 +100,7 @@ func cherche(motif: String) -> Array:
 	var motif_bas: String = motif.to_lower()
 	for cle in _vignettes.keys():
 		if resultats.size() >= CHERCHE_MAX: break
-		if String(_vignettes[cle]["description"]).to_lower().find(motif_bas) >= 0: resultats.append(String(cle))
+		if str(_vignettes[cle]["description"]).to_lower().find(motif_bas) >= 0: resultats.append(str(cle))
 	return resultats
 func oublie(cle: String) -> bool:
 	if not _vignettes.has(cle): return false
@@ -110,21 +110,21 @@ func oublie(cle: String) -> bool:
 func retention(nb: int) -> int:
 	if nb < 0 or nb >= _vignettes.size(): return 0
 	var triees: Array = []
-	for cle in _vignettes.keys(): triees.append({"cle": String(cle), "ms": int(_vignettes[cle]["ms"])})
+	for cle in _vignettes.keys(): triees.append({"cle": str(cle), "ms": int(_vignettes[cle]["ms"])})
 	triees.sort_custom(func(a, b): return int(a["ms"]) > int(b["ms"]))
 	var gardees: Dictionary = {}
 	for i in range(nb): gardees[triees[i]["cle"]] = true
 	var cles: Array = _vignettes.keys()
 	var evincees: int = 0
 	for cle in cles:
-		if not gardees.has(String(cle)):
+		if not gardees.has(str(cle)):
 			_vignettes.erase(cle)
 			evincees = evincees + 1
 	_nb_evictions = _nb_evictions + evincees
 	return evincees
 func rapport() -> Dictionary:
 	var somme_desc: int = 0
-	for cle in _vignettes.keys(): somme_desc = somme_desc + String(_vignettes[cle]["description"]).length()
+	for cle in _vignettes.keys(): somme_desc = somme_desc + str(_vignettes[cle]["description"]).length()
 	var moyenne: int = 0
 	if _vignettes.size() > 0: moyenne = somme_desc / _vignettes.size()
 	return {"total": _vignettes.size(), "plafond": VIGNETTES_MAX, "depots": _nb_depots, "evictions": _nb_evictions, "description_moyenne": moyenne}
@@ -159,24 +159,24 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["depose", "lit", "cherche", "oublie", "retention", "rapport", "sauve_etat", "charge_etat", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func imgmem_ops_outil(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
+	var action: String = str(args.get("action", ""))
 	if action == "depose":
-		var fait: bool = depose(String(args.get("cle", "")), int(args.get("largeur", 0)), int(args.get("hauteur", 0)), String(args.get("description", "")))
+		var fait: bool = depose(str(args.get("cle", "")), int(args.get("largeur", 0)), int(args.get("hauteur", 0)), str(args.get("description", "")))
 		return {"ok": fait, "resultat": fait, "error": ""}
 	if action == "cherche":
-		var trouves: Array = cherche(String(args.get("motif", "")))
+		var trouves: Array = cherche(str(args.get("motif", "")))
 		return {"ok": true, "resultat": trouves, "error": ""}
 	return {"ok": false, "resultat": null, "error": "action inconnue"}
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"rapport": rapport, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "depose": return depose(String(args.get("cle", "")), int(args.get("largeur", 0)), int(args.get("hauteur", 0)), String(args.get("description", "")))
-	if action == "lit": return lit(String(args.get("cle", "")))
-	if action == "cherche": return cherche(String(args.get("motif", "")))
-	if action == "oublie": return oublie(String(args.get("cle", "")))
+	if action == "depose": return depose(str(args.get("cle", "")), int(args.get("largeur", 0)), int(args.get("hauteur", 0)), str(args.get("description", "")))
+	if action == "lit": return lit(str(args.get("cle", "")))
+	if action == "cherche": return cherche(str(args.get("motif", "")))
+	if action == "oublie": return oublie(str(args.get("cle", "")))
 	if action == "retention": return retention(int(args.get("nb", 0)))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
@@ -195,13 +195,13 @@ func test_depose() -> bool:
 	var ok: bool = frache.depose("img_a", 32, 32, "bouton rond bleu") and not frache.depose("", 32, 32, "x") and not frache.depose("img_b", 0, 32, "x")
 	ok = ok and not frache.depose("img_c", 32, 32, "x".repeat(DESCRIPTION_MAX + 1))
 	var v = frache.lit("img_a")
-	ok = ok and (v is Dictionary) and int(v["largeur"]) == 32 and String(v["description"]) == "bouton rond bleu"
+	ok = ok and (v is Dictionary) and int(v["largeur"]) == 32 and str(v["description"]) == "bouton rond bleu"
 	return ok and frache.lit("absente") == null and int(v["hits"]) == 1
 func test_recherche() -> bool:
 	var frache = get_script().new()
 	frache.depose("a", 8, 8, "fenetre principale")
 	frache.depose("b", 8, 8, "bouton quitter")
-	var ok: bool = frache.cherche("FENETRE").size() == 1 and String(frache.cherche("fenetre")[0]) == "a"
+	var ok: bool = frache.cherche("FENETRE").size() == 1 and str(frache.cherche("fenetre")[0]) == "a"
 	ok = ok and frache.cherche("").is_empty() and frache.cherche("zz").is_empty()
 	return ok and frache.oublie("b") and not frache.oublie("b") and frache.cherche("bouton").is_empty()
 func test_retention() -> bool:
@@ -227,7 +227,7 @@ func test_persistence() -> bool:
 	var autre = get_script().new()
 	var n: int = autre.charge_etat()
 	var v = autre.lit("persiste")
-	return n == 1 and (v is Dictionary) and String(v["description"]) == "epingle" and autre.charge_etat() == 1
+	return n == 1 and (v is Dictionary) and str(v["description"]) == "epingle" and autre.charge_etat() == 1
 func test_run() -> bool:
 	var frache = get_script().new()
 	var r = frache.run("imgmem_ops", {"action": "depose", "cle": "k", "largeur": 8, "hauteur": 8, "description": "test"})
@@ -237,7 +237,7 @@ func test_run() -> bool:
 	var mauvais = frache.run("imgmem_ops", {"action": "inconnue"})
 	ok = ok and (mauvais is Dictionary) and not bool(mauvais["ok"]) and frache.run("imgmem_ops", {}).has("error")
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and noms.has("depose") and noms.has(String(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
+	ok = ok and noms.has("depose") and noms.has(str(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
 	return ok and int(frache.run("rapport", {})["total"]) == 1 and frache.run("retention", {"nb": 0}) == 0 and frache.run("oublie", {"cle": "k"}) == true
 '@
 $DocMd = @'

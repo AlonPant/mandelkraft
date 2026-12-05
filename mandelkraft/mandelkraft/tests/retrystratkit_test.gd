@@ -2,27 +2,27 @@ extends RefCounted
 func test_retrystrat_decide() -> String:
 	var k: RetryStrat = RetryStrat.new()
 	var r: Dictionary = k.run({"erreur": "reseau", "essais": "2", "action": "retrystrat_decide"})
-	if not bool(r.get("ok", false)): return "retrystrat_decide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "retrystrat_decide : " + str(r.get("error", ""))
 	return ""
 func test_retrystrat_stats() -> String:
 	var k: RetryStrat = RetryStrat.new()
 	var r: Dictionary = k.run({"action": "retrystrat_stats"})
-	if not bool(r.get("ok", false)): return "retrystrat_stats : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "retrystrat_stats : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: RetryStrat = RetryStrat.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: RetryStrat = RetryStrat.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: RetryStrat = RetryStrat.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	var k: RetryStrat = RetryStrat.new()
@@ -59,6 +59,6 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"erreur": "reseau", "essais": "2", "action": "retrystrat_decide"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""

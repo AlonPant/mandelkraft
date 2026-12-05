@@ -1,0 +1,10 @@
+kit=13965
+ver=14964
+den=14000
+lot=1397.4
+volet=140
+nomkit=pomadesealkit
+gdb=pomadeseal
+cls=POMADESEALKIT
+chemin=addons/mandelkrafter/ai/kits/pomade/pomadeseal.gd
+resume=metier pomadeseal : Pomades de tamis : registre canonique signe pour la famille pomade, acteur direct du volet 140.

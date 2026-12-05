@@ -119,7 +119,7 @@ func _collecter(noeud: Dictionary, prefixe: String, sortie: Array) -> void:
 	var cles: Array = enfants.keys()
 	cles.sort()
 	for i: int in range(cles.size()):
-		_collecter(enfants[cles[i]], prefixe + String(cles[i]), sortie)
+		_collecter(enfants[cles[i]], prefixe + str(cles[i]), sortie)
 
 func rapport() -> String:
 	return "trie pret : " + str(_nb) + " mot(s) enregistre(s)"
@@ -196,7 +196,7 @@ func test_mots_tries() -> String:
 	var m: Array = t.mots()
 	if m.size() != 3:
 		return "la liste devrait contenir 3 mots"
-	if String(m[0]) != "chat" or String(m[1]) != "cheval" or String(m[2]) != "chien":
+	if str(m[0]) != "chat" or str(m[1]) != "cheval" or str(m[2]) != "chien":
 		return "la liste devrait etre triee : chat, cheval, chien"
 	return ""
 
@@ -225,7 +225,7 @@ func test_vide() -> String:
 func test_rapport() -> String:
 	var t: TrieIndex = _c()
 	t.ajouter("chat")
-	if String(t.rapport()).find("1 mot") < 0:
+	if str(t.rapport()).find("1 mot") < 0:
 		return "le rapport devrait annoncer 1 mot"
 	return ""
 '@

@@ -1,0 +1,10 @@
+kit=13143
+ver=14142
+den=14000
+lot=1315.2
+volet=132
+nomkit=auburnguardkit
+gdb=auburnguard
+cls=AUBURNGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/auburn/auburnguard.gd
+resume=metier auburnguard : Auburns de billot : sentinelle a seuils avec reprise mesuree pour la famille auburn, acteur direct du volet 132.

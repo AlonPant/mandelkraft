@@ -1,0 +1,1 @@
+kit: 25882\nvolet: 259\nlot: 2589\nnomkit: quenouilleplankkit\ngdb: quenouilleplank\nchemin: ia/quenouille/quenouilleplank.gd\nversion: 26881\nden: 26000\nresume: Quenouilles de fileuse : cadre de resultats planifies et revus pour la famille quenouille, acteur direct du volet 259.\noutils: quenouilleplank_run, quenouilleplank_report\n

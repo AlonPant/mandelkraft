@@ -1,0 +1,10 @@
+kit=13466
+ver=14465
+den=14000
+lot=1347.5
+volet=135
+nomkit=gaudriolegatekit
+gdb=gaudriolegate
+cls=GAUDRIOLEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/gaudriole/gaudriolegate.gd
+resume=metier gaudriolegate : Gaudrioles de greffe : porte d acces avec erreurs explicites et reprise a la barre pour la famille gaudriole, acteur direct du volet 135.

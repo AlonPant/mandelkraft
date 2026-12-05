@@ -24,13 +24,13 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_shaderprecomp_warm(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("chemin", "")).strip_edges()
-	var empreinte: String = String(args.get("empreinte", "")).strip_edges()
+	var chemin: String = str(args.get("chemin", "")).strip_edges()
+	var empreinte: String = str(args.get("empreinte", "")).strip_edges()
 	if chemin == "" or empreinte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "args attendus : chemin=<fichier>;empreinte=<hash>"}
 	var action: String = "saute"
-	if String(config.get(chemin, "")) != empreinte:
+	if str(config.get(chemin, "")) != empreinte:
 		action = "rechauffe"
 		config[chemin] = empreinte
 	if journal.size() >= PLAFOND:
@@ -44,7 +44,7 @@ func detail_rapport() -> String:
 func _t_shaderprecomp_report(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": rapport(), "error": ""}
 const ACTIONS: Array = ["shaderprecomp_warm", "shaderprecomp_report", "aide", "reset", "version"]
-const METHODS: Dictionary = {"shaderprecomp_warm": "_t_shaderprecomp_warm", "shaderprecomp_report": "_t_shaderprecomp_report", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+const METHODS: Dictionary = {"shaderprecomp_warm": "_t_shaderprecomp_warm", "shaderprecomp_report": "_t_shaderprecomp_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -62,11 +62,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -85,7 +85,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -126,7 +126,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
 	return ""
@@ -144,28 +144,28 @@ func test_shaderprecomp_warm() -> String:
 	_wipe()
 	var k: ShaderPrecomp = ShaderPrecomp.new("user://t_shaderprecompkit/shaderprecomp_warm.json")
 	var r: Dictionary = k.run({"chemin": "a.gdshader", "empreinte": "aa", "action": "shaderprecomp_warm"})
-	if not bool(r.get("ok", false)): return "shaderprecomp_warm : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "shaderprecomp_warm : " + str(r.get("error", ""))
 	return ""
 func test_shaderprecomp_report() -> String:
 	_wipe()
 	var k: ShaderPrecomp = ShaderPrecomp.new("user://t_shaderprecompkit/shaderprecomp_report.json")
 	var r: Dictionary = k.run({"action": "shaderprecomp_report"})
-	if not bool(r.get("ok", false)): return "shaderprecomp_report : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "shaderprecomp_report : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: ShaderPrecomp = ShaderPrecomp.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: ShaderPrecomp = ShaderPrecomp.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: ShaderPrecomp = ShaderPrecomp.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -205,7 +205,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_shaderprecompkit/persist.json"
 	var k1: ShaderPrecomp = ShaderPrecomp.new(chemin)
 	var r: Dictionary = k1.run({"chemin": "a.gdshader", "empreinte": "aa", "action": "shaderprecomp_warm"})
-	if not bool(r.get("ok", false)): return "persistence : shaderprecomp_warm en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : shaderprecomp_warm en echec : " + str(r.get("error", ""))
 	var k2: ShaderPrecomp = ShaderPrecomp.new(chemin)
 	if not (bool(k2.config.has("a.gdshader"))):
 		return "persistence : etat perdu apres rechargement"

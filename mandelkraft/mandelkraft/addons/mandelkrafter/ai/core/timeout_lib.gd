@@ -28,12 +28,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_timeoutlib_get(args: Dictionary) -> Dictionary:
 	## renvoie le delai declare pour un type d operation (defaut si inconnu).
-	var type: String = String(args.get("type", "")).strip_edges()
+	var type: String = str(args.get("type", "")).strip_edges()
 	if type == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "type manquant"}
@@ -44,7 +44,7 @@ func _t_timeoutlib_get(args: Dictionary) -> Dictionary:
 
 func _t_timeoutlib_set(args: Dictionary) -> Dictionary:
 	## declare ou revisite le delai d un type d operation, borne par DELAI_MIN et DELAI_MAX.
-	var type: String = String(args.get("type", "")).strip_edges()
+	var type: String = str(args.get("type", "")).strip_edges()
 	var delai: int = int(args.get("delai", DELAI_DEFAUT))
 	if type == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -58,7 +58,7 @@ func _t_timeoutlib_set(args: Dictionary) -> Dictionary:
 
 func _t_timeoutlib_observer(args: Dictionary) -> Dictionary:
 	## enregistre une duree observee pour un type et signale si la moyenne depasse le seuil.
-	var type: String = String(args.get("type", "")).strip_edges()
+	var type: String = str(args.get("type", "")).strip_edges()
 	var duree: int = int(args.get("duree", -1))
 	if type == "" or duree < 0:
 		stats["refus"] = int(stats["refus"]) + 1
@@ -73,7 +73,7 @@ func _t_timeoutlib_observer(args: Dictionary) -> Dictionary:
 	var somme: int = 0
 	var n: int = 0
 	for o: Dictionary in observations:
-		if String(o.get("type", "")) == type:
+		if str(o.get("type", "")) == type:
 			somme += int(o.get("duree", 0))
 			n += 1
 	if n == 0:
@@ -93,7 +93,7 @@ func _t_timeoutlib_report(args: Dictionary) -> Dictionary:
 	var alertes: Array = []
 	var vus: Dictionary = {}
 	for o: Dictionary in observations:
-		var t: String = String(o.get("type", ""))
+		var t: String = str(o.get("type", ""))
 		if vus.has(t):
 			continue
 		vus[t] = true
@@ -103,7 +103,7 @@ func _t_timeoutlib_report(args: Dictionary) -> Dictionary:
 		var somme: int = 0
 		var n: int = 0
 		for o2: Dictionary in observations:
-			if String(o2.get("type", "")) == t:
+			if str(o2.get("type", "")) == t:
 				somme += int(o2.get("duree", 0))
 				n += 1
 		if n > 0 and float(somme) / float(n) * 100.0 > float(delai * SEUIL_ALERTE):
@@ -172,7 +172,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "delais": delais, "observations": observations, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("delais") and typeof(d["delais"]) == TYPE_DICTIONARY:
 		delais = d["delais"]
@@ -188,7 +188,7 @@ func _t_timeoutlib_export(args: Dictionary) -> Dictionary:
 
 func _t_timeoutlib_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

@@ -1,0 +1,1 @@
+kit: 25884\nvolet: 259\nlot: 2589\nnomkit: quenouillegatekit\ngdb: quenouillegate\nchemin: ia/quenouille/quenouillegate.gd\nversion: 26883\nden: 26000\nresume: Quenouilles de fileuse : porte d acces avec erreurs explicites et reprise a la barre pour la famille quenouille, acteur direct du volet 259.\noutils: quenouillegate_run, quenouillegate_report\n

@@ -1,0 +1,10 @@
+kit=13892
+ver=14891
+den=14000
+lot=1390.1
+volet=139
+nomkit=peltresealkit
+gdb=peltreseal
+cls=PELTRESEALKIT
+chemin=addons/mandelkrafter/ai/kits/peltre/peltreseal.gd
+resume=metier peltreseal : Peltres de sapin : registre canonique signe pour la famille peltre, acteur direct du volet 139.

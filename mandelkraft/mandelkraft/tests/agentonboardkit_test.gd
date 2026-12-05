@@ -33,7 +33,7 @@ func _k() -> AgentOnboard:
 func test_brief_complet() -> bool:
 	var k: AgentOnboard = _k()
 	var r: Dictionary = k.run({"action": "agentonboard_brief", "etat": "ok", "conventions": ["c1"], "tache": "t"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("etat : ok") or not texte.contains("conventions : c1") or not texte.contains("tache : t"):
 		return false
 	return true
@@ -41,7 +41,7 @@ func test_brief_complet() -> bool:
 func test_brief_minimal() -> bool:
 	var k: AgentOnboard = _k()
 	var r: Dictionary = k.run({"action": "agentonboard_brief", "etat": "ok", "tache": "t"})
-	if not String(r.get("resultat", "")).contains("[BRIEF]"):
+	if not str(r.get("resultat", "")).contains("[BRIEF]"):
 		return false
 	return true
 
@@ -72,7 +72,7 @@ func test_plafond() -> bool:
 	for i: int in range(300):
 		gros += "x"
 	var r: Dictionary = k.run({"action": "agentonboard_brief", "etat": gros, "tache": gros})
-	if String(r.get("alerte", "x")) == "":
+	if str(r.get("alerte", "x")) == "":
 		return false
 	return true
 
@@ -97,12 +97,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agentonboard_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentOnboard = AgentOnboard.new("user://t_agentonboardkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agentonboard_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agentonboard_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

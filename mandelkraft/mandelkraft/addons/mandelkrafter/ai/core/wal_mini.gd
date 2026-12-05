@@ -11,9 +11,9 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_walmini_append(args: Dictionary) -> Dictionary:
-	var operation: String = String(args.get("operation", "")).strip_edges()
-	var cle: String = String(args.get("cle", "")).strip_edges()
-	var valeur: String = String(args.get("valeur", "")).strip_edges()
+	var operation: String = str(args.get("operation", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
+	var valeur: String = str(args.get("valeur", "")).strip_edges()
 	if operation != "set" or cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "operation set et cle requis"}
@@ -29,7 +29,7 @@ func _t_walmini_replay(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "journal vide : rien a rejouer"}
 	var etat: Dictionary = config.get("etat", {})
 	for e: Dictionary in entrees:
-		etat[String(e.get("cle", ""))] = String(e.get("valeur", ""))
+		etat[str(e.get("cle", ""))] = str(e.get("valeur", ""))
 	config["etat"] = etat
 	var n: int = entrees.size()
 	_sauver()
@@ -85,7 +85,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -122,7 +122,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

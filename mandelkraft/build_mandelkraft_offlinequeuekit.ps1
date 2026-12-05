@@ -53,12 +53,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_offlinequeue_enqueue(args: Dictionary) -> Dictionary:
 	## met une requete en attente : charge + priorite (0 = haute ... 9 = basse).
-	var charge: String = String(args.get("charge", "")).strip_edges()
+	var charge: String = str(args.get("charge", "")).strip_edges()
 	var priorite: int = int(args.get("priorite", 5))
 	if charge == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -82,11 +82,11 @@ func _t_offlinequeue_flush(args: Dictionary) -> Dictionary:
 		var pb: int = int(b.get("priorite", 5))
 		if pa != pb:
 			return pa < pb
-		return String(a.get("horodatage", "")) < String(b.get("horodatage", "")))
+		return str(a.get("horodatage", "")) < str(b.get("horodatage", "")))
 	var charges: Array = []
 	for e: Dictionary in tri:
-		charges.append(String(e.get("charge", "")))
-		journal.append("flush : " + String(e.get("charge", "")))
+		charges.append(str(e.get("charge", "")))
+		journal.append("flush : " + str(e.get("charge", "")))
 	file.clear()
 	_sauver()
 	return {"ok": true, "resultat": "vidange : " + ", ".join(charges), "error": "", "traitees": int(charges.size())}
@@ -149,7 +149,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "file": file, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("file") and typeof(d["file"]) == TYPE_ARRAY:
 		file = d["file"]
@@ -165,7 +165,7 @@ func _t_offlinequeue_export(args: Dictionary) -> Dictionary:
 
 func _t_offlinequeue_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -260,14 +260,14 @@ func test_ordre_priorite() -> bool:
 	k.run({"action": "offlinequeue_enqueue", "charge": "basse", "priorite": 9})
 	k.run({"action": "offlinequeue_enqueue", "charge": "haute", "priorite": 0})
 	var r: Dictionary = k.run({"action": "offlinequeue_flush"})
-	if not String(r.get("resultat", "")).begins_with("vidange : haute"):
+	if not str(r.get("resultat", "")).begins_with("vidange : haute"):
 		return false
 	return true
 
 func test_file_vide() -> bool:
 	var k: OfflineQueue = _k()
 	var r: Dictionary = k.run({"action": "offlinequeue_flush"})
-	if not String(r.get("resultat", "")).contains("file vide"):
+	if not str(r.get("resultat", "")).contains("file vide"):
 		return false
 	return true
 
@@ -315,12 +315,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "offlinequeue_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: OfflineQueue = OfflineQueue.new("user://t_offlinequeuekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "offlinequeue_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "offlinequeue_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -120,16 +120,16 @@ class MetierLangPack:
 		## de la langue, puis base fr, puis la cle elle-meme).
 		var pack: Dictionary = _pack_courant()
 		if pack.has(cle):
-			return String(pack[cle])
+			return str(pack[cle])
 		var base: Dictionary = BASE_FR
 		if langue == "en":
 			base = BASE_EN
 		if langue == "es":
 			base = BASE_ES
 		if base.has(cle):
-			return String(base[cle])
+			return str(base[cle])
 		if BASE_FR.has(cle):
-			return String(BASE_FR[cle])
+			return str(BASE_FR[cle])
 		return cle
 
 	func t2(cle: String, detail: String) -> String:
@@ -167,7 +167,7 @@ class MetierLangPack:
 			return false
 		var pack: Dictionary = {}
 		for cle in (data as Dictionary).keys():
-			pack[String(cle)] = String((data as Dictionary)[cle])
+			pack[str(cle)] = str((data as Dictionary)[cle])
 		_packs[c] = pack
 		return true
 
@@ -278,13 +278,13 @@ class MetierLangPack2:
 				changements["indentation"] += 1
 			sorties.append(reformatee)
 			i += 1
-		while sorties.size() > 0 and String(sorties[sorties.size() - 1]) == "":
+		while sorties.size() > 0 and str(sorties[sorties.size() - 1]) == "":
 			sorties.pop_back()
 		var texte: String = ""
 		for j: int in range(sorties.size()):
 			if j > 0:
 				texte += "\n"
-			texte += String(sorties[j])
+			texte += str(sorties[j])
 		texte += "\n"
 		var modifie: bool = texte != source
 		if modifie:
@@ -327,14 +327,14 @@ class MetierLangPack2:
 		f.close()
 		var r: Dictionary = format_source(source)
 		if not bool(r.get("ok", false)):
-			last_report = String(r.get("error", ""))
+			last_report = str(r.get("error", ""))
 			return r
 		if bool(r.get("modifie", false)):
 			var fw: FileAccess = FileAccess.open(chemin, FileAccess.WRITE)
 			if fw == null:
 				last_report = "ecriture impossible : " + chemin
 				return {"ok": false, "error": "ecriture impossible : " + chemin, "modifie": false, "changements": {}}
-			fw.store_string(String(r.get("texte", "")))
+			fw.store_string(str(r.get("texte", "")))
 			fw.close()
 		last_report = "formate : " + chemin + " (" + _resume_changements(r.get("changements", {})) + ")"
 		return {"ok": true, "error": "", "chemin": chemin, "modifie": bool(r.get("modifie", false)), "changements": r.get("changements", {})}
@@ -348,7 +348,7 @@ class MetierLangPack2:
 		var modifies: int = 0
 		var erreurs: int = 0
 		for i: int in range(fichiers.size()):
-			var r: Dictionary = format_file(String(fichiers[i]))
+			var r: Dictionary = format_file(str(fichiers[i]))
 			if not bool(r.get("ok", false)):
 				erreurs += 1
 			elif bool(r.get("modifie", false)):
@@ -381,7 +381,7 @@ class MetierLangPack2:
 
 	func report(r: Dictionary) -> String:
 		if not bool(r.get("ok", false)):
-			return "ECHEC : " + String(r.get("error", ""))
+			return "ECHEC : " + str(r.get("error", ""))
 		if r.has("fichiers"):
 			return "OK : " + str(int(r.get("fichiers", 0))) + " fichier(s), " + str(int(r.get("modifies", 0))) + " modifie(s), " + str(int(r.get("erreurs", 0))) + " erreur(s)"
 		if not bool(r.get("modifie", false)):
@@ -401,46 +401,46 @@ func _t_langpack_run(args: Dictionary) -> Dictionary:
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("langpack_run : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "langpack_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "langpack_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_langpack_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierLangPack2 = MetierLangPack2.new()
 	var a: Dictionary = {}
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("langpack_bilan : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "langpack_bilan : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "langpack_bilan : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -468,8 +468,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : langpack_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : langpack_bilan refuse"}
-	var va: String = String(ra.get("resultat", ""))
-	var vb: String = String(rb.get("resultat", ""))
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -478,7 +478,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("probe", PROBE)).strip_edges()
+	var brut: String = str(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -487,11 +487,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = String(morceaux[cg])
+		var tok: String = str(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if String(ws[wi]) != "":
+			if str(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -506,11 +506,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["langpack_run", "langpack_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"langpack_run": "_t_langpack_run", "langpack_bilan": "_t_langpack_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = String(args.get("valeur", ""))
+	var valeur: String = str(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -526,14 +526,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + String(journal[i]))
+		lignes.append(str(i + 1) + " : " + str(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges()
+	var motif: String = str(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -577,11 +577,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -607,7 +607,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -619,15 +619,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "langpack_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

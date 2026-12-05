@@ -1,0 +1,1 @@
+kit: 25985\nvolet: 260\nlot: 2599\nnomkit: rayonlogkit\ngdb: rayonlog\nchemin: ia/rayon/rayonlog.gd\nversion: 26984\nden: 26000\nresume: Rayons de miel : journal avec rotation et lecture rejouable pour la famille rayon, acteur direct du volet 260.\noutils: rayonlog_run, rayonlog_report\n

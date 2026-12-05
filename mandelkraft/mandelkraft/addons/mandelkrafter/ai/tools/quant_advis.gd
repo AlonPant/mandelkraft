@@ -6,11 +6,12 @@ extends RefCounted
 const PLAFOND: int = 16
 const NIVEAUX: Dictionary = {"Q4_K_M": 4.5, "Q5_K_M": 5.5, "Q8_0": 8.5}
 var config: Dictionary = {}
+var horloge: Callable = Callable()
 var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_quantadvis_recommend(args: Dictionary) -> Dictionary:
-	var modele: String = String(args.get("modele", "")).strip_edges()
+	var modele: String = str(args.get("modele", "")).strip_edges()
 	var ram_mo: int = clampi(int(args.get("ram_mo", 2000)), 256, 65536)
 	if modele == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -69,7 +70,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		pass
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -84,7 +85,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -121,6 +122,6 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 

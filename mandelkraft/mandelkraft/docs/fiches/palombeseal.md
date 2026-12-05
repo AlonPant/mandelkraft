@@ -1,0 +1,10 @@
+kit=13874
+ver=14873
+den=14000
+lot=1388.3
+volet=139
+nomkit=palombesealkit
+gdb=palombeseal
+cls=PALOMBESEALKIT
+chemin=addons/mandelkrafter/ai/kits/palombe/palombeseal.gd
+resume=metier palombeseal : Palombes de rideau : registre canonique signe pour la famille palombe, acteur direct du volet 139.

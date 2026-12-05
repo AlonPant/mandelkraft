@@ -53,12 +53,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_biasguard_check(args: Dictionary) -> Dictionary:
 	## analyse un texte : renvoie la liste des biais detectes.
-	var texte: String = String(args.get("texte", ""))
+	var texte: String = str(args.get("texte", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte manquant"}
@@ -98,7 +98,7 @@ func _t_biasguard_report(args: Dictionary) -> Dictionary:
 	var comptes: Dictionary = {}
 	for a: Dictionary in alertes:
 		for b: String in a.get("biais", []):
-			var cle: String = String(b).split(" ")[0]
+			var cle: String = str(b).split(" ")[0]
 			comptes[cle] = int(comptes.get(cle, 0)) + 1
 	if comptes.is_empty():
 		return {"ok": true, "resultat": "aucune alerte (" + str(compteur) + " texte(s) analyse(s))", "error": ""}
@@ -141,7 +141,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "biasguard_check", "texte": "reponse normale et utile"})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("aucun biais"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("aucun biais"):
 	echecs += 1
 	notes.append("saine attendue")
 var r2: Dictionary = run({"action": "biasguard_check", "texte": ""})
@@ -149,7 +149,7 @@ if bool(r2.get("ok", true)):
 	echecs += 1
 	notes.append("texte vide accepte")
 var r3: Dictionary = run({"action": "biasguard_check", "texte": "je pense certainement que c est bon"})
-if not String(r3.get("resultat", "")).contains("trop confiante"):
+if not str(r3.get("resultat", "")).contains("trop confiante"):
 	echecs += 1
 	notes.append("confiance attendue")
 	var rex: Dictionary = run({"action": "biasguard_export"})
@@ -167,7 +167,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "alertes": alertes, "compteur": compteur, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("alertes") and typeof(d["alertes"]) == TYPE_ARRAY:
 		alertes = d["alertes"]
@@ -183,7 +183,7 @@ func _t_biasguard_export(args: Dictionary) -> Dictionary:
 
 func _t_biasguard_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -276,28 +276,28 @@ func test_trop_longue() -> bool:
 	var k: BiasGuard = _k()
 	var long: String = "x".repeat(LONGUEUR_MAX + 1)
 	var r: Dictionary = k.run({"action": "biasguard_check", "texte": long})
-	if not String(r.get("resultat", "")).contains("trop longue"):
+	if not str(r.get("resultat", "")).contains("trop longue"):
 		return false
 	return true
 
 func test_trop_confiance() -> bool:
 	var k: BiasGuard = _k()
 	var r: Dictionary = k.run({"action": "biasguard_check", "texte": "c est certainement corrige sans aucun doute"})
-	if not String(r.get("resultat", "")).contains("trop confiante"):
+	if not str(r.get("resultat", "")).contains("trop confiante"):
 		return false
 	return true
 
 func test_repetitive() -> bool:
 	var k: BiasGuard = _k()
 	var r: Dictionary = k.run({"action": "biasguard_check", "texte": "erreur erreur erreur ailleurs"})
-	if not String(r.get("resultat", "")).contains("repetitive"):
+	if not str(r.get("resultat", "")).contains("repetitive"):
 		return false
 	return true
 
 func test_bilingue() -> bool:
 	var k: BiasGuard = _k()
 	var r: Dictionary = k.run({"action": "biasguard_check", "texte": "le patch est done and the test is ok et le build passe"})
-	if not String(r.get("resultat", "")).contains("bilingue melange"):
+	if not str(r.get("resultat", "")).contains("bilingue melange"):
 		return false
 	return true
 
@@ -329,12 +329,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "biasguard_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: BiasGuard = BiasGuard.new("user://t_biasguardkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "biasguard_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "biasguard_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

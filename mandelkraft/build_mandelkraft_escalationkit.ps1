@@ -54,12 +54,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_escalation_define(args: Dictionary) -> Dictionary:
 	## declare une regle d escalade : domaine + niveau maximal + echecs requis pour monter.
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	var niveau_max: int = int(args.get("niveau_max", NIVEAU_MAX))
 	var echecs_requis: int = int(args.get("echecs_requis", 2))
 	if domaine == "":
@@ -79,7 +79,7 @@ func _t_escalation_define(args: Dictionary) -> Dictionary:
 
 func _t_escalation_raise(args: Dictionary) -> Dictionary:
 	## signale un echec : monte d un niveau quand les echecs repetes atteignent le seuil.
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	if domaine == "" or not niveaux.has(domaine):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "domaine inconnu : " + domaine}
@@ -169,7 +169,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "niveaux": niveaux, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("niveaux") and typeof(d["niveaux"]) == TYPE_DICTIONARY:
 		niveaux = d["niveaux"]
@@ -185,7 +185,7 @@ func _t_escalation_export(args: Dictionary) -> Dictionary:
 
 func _t_escalation_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -271,7 +271,7 @@ func test_define_et_status() -> bool:
 	var k: Escalation = _k()
 	k.run({"action": "escalation_define", "domaine": "d", "niveau_max": 3, "echecs_requis": 2})
 	var r: Dictionary = k.run({"action": "escalation_status"})
-	if not String(r.get("resultat", "")).contains("d : niveau 1/3"):
+	if not str(r.get("resultat", "")).contains("d : niveau 1/3"):
 		return false
 	return true
 
@@ -294,7 +294,7 @@ func test_plafond_niveau_max() -> bool:
 	k.run({"action": "escalation_raise", "domaine": "d"})
 	k.run({"action": "escalation_raise", "domaine": "d"})
 	var r: Dictionary = k.run({"action": "escalation_status"})
-	if not String(r.get("resultat", "")).contains("d : niveau 2/2"):
+	if not str(r.get("resultat", "")).contains("d : niveau 2/2"):
 		return false
 	return true
 
@@ -316,7 +316,7 @@ func test_domaine_inconnu() -> bool:
 func test_status_vide() -> bool:
 	var k: Escalation = _k()
 	var r: Dictionary = k.run({"action": "escalation_status"})
-	if not String(r.get("resultat", "")).contains("aucune escalade"):
+	if not str(r.get("resultat", "")).contains("aucune escalade"):
 		return false
 	return true
 
@@ -349,12 +349,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "escalation_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Escalation = Escalation.new("user://t_escalationkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "escalation_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "escalation_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,10 @@
+kit=13580
+ver=14579
+den=14000
+lot=1358.9
+volet=136
+nomkit=ibisguardkit
+gdb=ibisguard
+cls=IBISGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/ibis/ibisguard.gd
+resume=metier ibisguard : Ibis de marbre : sentinelle a seuils avec reprise mesuree pour la famille ibis, acteur direct du volet 136.

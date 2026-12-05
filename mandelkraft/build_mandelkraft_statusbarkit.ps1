@@ -22,8 +22,8 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_statusbar_set(args: Dictionary) -> Dictionary:
-	var indicateur: String = String(args.get("indicateur", "")).strip_edges()
-	var valeur: String = String(args.get("valeur", "")).strip_edges()
+	var indicateur: String = str(args.get("indicateur", "")).strip_edges()
+	var valeur: String = str(args.get("valeur", "")).strip_edges()
 	if indicateur == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "args attendus : indicateur=<nom>;valeur=<texte>"}
@@ -43,7 +43,7 @@ func _t_statusbar_list(args: Dictionary) -> Dictionary:
 	if parties.is_empty(): return {"ok": true, "resultat": "(vide)", "error": ""}
 	return {"ok": true, "resultat": "\n".join(parties), "error": ""}
 const ACTIONS: Array = ["statusbar_set", "statusbar_list", "aide", "reset", "version"]
-const METHODS: Dictionary = {"statusbar_set": "_t_statusbar_set", "statusbar_list": "_t_statusbar_list", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+const METHODS: Dictionary = {"statusbar_set": "_t_statusbar_set", "statusbar_list": "_t_statusbar_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -61,11 +61,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -84,7 +84,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -126,7 +126,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
@@ -145,28 +145,28 @@ func test_statusbar_set() -> String:
 	_wipe()
 	var k: StatusBarKit = StatusBarKit.new("user://t_statusbarkit/statusbar_set.json")
 	var r: Dictionary = k.run({"indicateur": "ollama", "valeur": "pret", "action": "statusbar_set"})
-	if not bool(r.get("ok", false)): return "statusbar_set : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "statusbar_set : " + str(r.get("error", ""))
 	return ""
 func test_statusbar_list() -> String:
 	_wipe()
 	var k: StatusBarKit = StatusBarKit.new("user://t_statusbarkit/statusbar_list.json")
 	var r: Dictionary = k.run({"action": "statusbar_list"})
-	if not bool(r.get("ok", false)): return "statusbar_list : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "statusbar_list : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: StatusBarKit = StatusBarKit.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: StatusBarKit = StatusBarKit.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: StatusBarKit = StatusBarKit.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -206,7 +206,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_statusbarkit/persist.json"
 	var k1: StatusBarKit = StatusBarKit.new(chemin)
 	var r: Dictionary = k1.run({"indicateur": "ollama", "valeur": "pret", "action": "statusbar_set"})
-	if not bool(r.get("ok", false)): return "persistence : statusbar_set en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : statusbar_set en echec : " + str(r.get("error", ""))
 	var k2: StatusBarKit = StatusBarKit.new(chemin)
 	if not (bool(k2.config.has("ollama"))):
 		return "persistence : etat perdu apres rechargement"

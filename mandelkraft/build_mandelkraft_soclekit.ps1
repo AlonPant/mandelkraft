@@ -131,7 +131,7 @@ func test_transition_interdite() -> String:
 	var a: Dictionary = f.call("avance", 0, 1)
 	if bool(a.get("ok", false)):
 		return "une transition non declaree devrait etre interdite"
-	if String(a.get("error", "")) != "transition interdite":
+	if str(a.get("error", "")) != "transition interdite":
 		return "l erreur devrait nommer la transition interdite : " + str(a)
 	return ""
 
@@ -151,7 +151,7 @@ func test_machine_non_construite() -> String:
 	var a: Dictionary = f.call("avance", 0, 0)
 	if bool(a.get("ok", false)):
 		return "avance sur machine non construite devrait echouer"
-	if String(a.get("error", "")) != "machine non construite":
+	if str(a.get("error", "")) != "machine non construite":
 		return "l erreur devrait nommer la machine non construite : " + str(a)
 	return ""
 
@@ -350,7 +350,7 @@ func recherche(requete: PackedFloat32Array, index: Array, k: int) -> Dictionary:
 		var v: PackedFloat32Array = index[idx] as PackedFloat32Array
 		var s: Dictionary = score(requete, v)
 		if not bool(s.get("ok", false)):
-			return {"ok": false, "resultats": [], "error": String(s.get("error", "")) + " (vecteur " + str(idx) + ")"}
+			return {"ok": false, "resultats": [], "error": str(s.get("error", "")) + " (vecteur " + str(idx) + ")"}
 		resultats.append({"index": idx, "score": float(s.get("score", 0.0))})
 	resultats.sort_custom(_tri_score_desc)
 	var limite: int = k
@@ -433,7 +433,7 @@ func test_dimensions_incompatibles() -> String:
 	var r: Dictionary = k.call("recherche", PackedFloat32Array([1.0, 0.0]), [PackedFloat32Array([1.0, 0.0, 0.0])], 1)
 	if bool(r.get("ok", false)):
 		return "une dimension incompatible devrait etre refusee"
-	if String(r.get("error", "")).find("vecteur 0") < 0:
+	if str(r.get("error", "")).find("vecteur 0") < 0:
 		return "l erreur devrait nommer le vecteur fautif : " + str(r)
 	return ""
 

@@ -1,0 +1,1 @@
+kit: 25877\nvolet: 259\nlot: 2588\nnomkit: quartzpickkit\ngdb: quartzpick\nchemin: ia/quartz/quartzpick.gd\nversion: 26876\nden: 26000\nresume: Quartz de filon : echantillonneur selectif pondere pour la famille quartz, acteur direct du volet 259.\noutils: quartzpick_run, quartzpick_report\n

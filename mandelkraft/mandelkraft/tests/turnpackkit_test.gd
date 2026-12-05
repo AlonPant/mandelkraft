@@ -2,27 +2,27 @@ extends RefCounted
 func test_turnpack_build() -> String:
 	var k: TurnPack = TurnPack.new()
 	var r: Dictionary = k.run({"systeme": "s", "contexte": "c", "consigne": "f", "action": "turnpack_build"})
-	if not bool(r.get("ok", false)): return "turnpack_build : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "turnpack_build : " + str(r.get("error", ""))
 	return ""
 func test_turnpack_diff() -> String:
 	var k: TurnPack = TurnPack.new()
 	var r: Dictionary = k.run({"empreinte_a": "aa", "empreinte_b": "aa", "action": "turnpack_diff"})
-	if not bool(r.get("ok", false)): return "turnpack_diff : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "turnpack_diff : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: TurnPack = TurnPack.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: TurnPack = TurnPack.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: TurnPack = TurnPack.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	var k: TurnPack = TurnPack.new()
@@ -59,6 +59,6 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"systeme": "s", "contexte": "c", "consigne": "f", "action": "turnpack_build"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""

@@ -52,7 +52,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_fshealth_check(args: Dictionary) -> Dictionary:
@@ -143,7 +143,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -155,7 +155,7 @@ func _t_fshealth_export(args: Dictionary) -> Dictionary:
 
 func _t_fshealth_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -247,7 +247,7 @@ func test_volume_sain() -> bool:
 func test_espace_faible() -> bool:
 	var k: FsHealth = _k()
 	var r: Dictionary = k.run({"action": "fshealth_check", "volumes": {"c": {"libre": 50, "total": 1000, "erreurs": 0, "acces_ms": 10}}})
-	if not String(String(r.get("resultat", ""))).contains("espace libre < 10%"):
+	if not str(str(r.get("resultat", ""))).contains("espace libre < 10%"):
 		return false
 	return true
 
@@ -275,7 +275,7 @@ func test_check_vide() -> bool:
 func test_plusieurs_volumes() -> bool:
 	var k: FsHealth = _k()
 	var r: Dictionary = k.run({"action": "fshealth_check", "volumes": {"c": {"libre": 500, "total": 1000, "erreurs": 0, "acces_ms": 10}, "d": {"libre": 10, "total": 1000, "erreurs": 0, "acces_ms": 10}}})
-	if not String(r.get("resultat", "")).contains("volumes : 2"):
+	if not str(r.get("resultat", "")).contains("volumes : 2"):
 		return false
 	return true
 
@@ -300,12 +300,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "fshealth_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: FsHealth = FsHealth.new("user://t_fshealthkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "fshealth_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "fshealth_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -62,8 +62,8 @@ extends RefCounted
 ## (%XX -> octets, '+' -> espace optionnel). ascii pur, typage strict.
 
 func run(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", ""))
-	var mode: String = String(args.get("mode", "encode"))
+	var texte: String = str(args.get("texte", ""))
+	var mode: String = str(args.get("mode", "encode"))
 	match mode:
 		"encode":
 			return {"ok": true, "texte": _encode(texte), "resultat": _encode(texte)}
@@ -129,7 +129,7 @@ extends RefCounted
 ## fragment. Decomposition par operations de chaine. ascii pur.
 
 func run(args: Dictionary) -> Dictionary:
-	var url: String = String(args.get("url", ""))
+	var url: String = str(args.get("url", ""))
 	if url == "":
 		return {"ok": false, "error": "argument url manquant"}
 	var fragment: String = ""
@@ -163,17 +163,17 @@ func run(args: Dictionary) -> Dictionary:
 	var params: Dictionary = {}
 	if query != "":
 		for morceau in query.split("&"):
-			var egal: int = String(morceau).find("=")
+			var egal: int = str(morceau).find("=")
 			if egal >= 0:
-				params[String(morceau).substr(0, egal)] = String(morceau).substr(egal + 1)
-			elif String(morceau) != "":
-				params[String(morceau)] = ""
+				params[str(morceau).substr(0, egal)] = str(morceau).substr(egal + 1)
+			elif str(morceau) != "":
+				params[str(morceau)] = ""
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append("scheme=" + scheme + " host=" + host + " port=" + (port if port != "" else "-"))
 	lignes.append("path=" + path + " fragment=" + (fragment if fragment != "" else "-"))
 	lignes.append("params : " + str(params.size()))
 	for cle in params:
-		lignes.append("  " + String(cle) + " = " + String(params[cle]))
+		lignes.append("  " + str(cle) + " = " + str(params[cle]))
 	return {"ok": true, "scheme": scheme, "host": host, "port": port, "path": path, "fragment": fragment, "params": params, "resultat": "\n".join(lignes)}
 
 func self_test() -> Dictionary:
@@ -184,14 +184,14 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("parse : echec")
 	else:
-		if String(r.get("scheme", "")) != "https" or String(r.get("host", "")) != "exemple.test" or String(r.get("port", "")) != "8443":
+		if str(r.get("scheme", "")) != "https" or str(r.get("host", "")) != "exemple.test" or str(r.get("port", "")) != "8443":
 			echecs += 1
 			notes.append("parse : composants incorrects")
-		if String(r.get("path", "")) != "/chemin/page" or String(r.get("fragment", "")) != "ancre":
+		if str(r.get("path", "")) != "/chemin/page" or str(r.get("fragment", "")) != "ancre":
 			echecs += 1
 			notes.append("parse : path/fragment incorrects")
 		var params: Dictionary = r.get("params", {})
-		if params.size() != 2 or String(params.get("y", "")) != "deux":
+		if params.size() != 2 or str(params.get("y", "")) != "deux":
 			echecs += 1
 			notes.append("parse : params incorrects")
 	var e1: Dictionary = run({"url": ""})

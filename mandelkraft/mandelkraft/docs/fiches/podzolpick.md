@@ -1,0 +1,10 @@
+kit=13959
+ver=14958
+den=14000
+lot=1396.8
+volet=140
+nomkit=podzolpickkit
+gdb=podzolpick
+cls=PODZOLPICKKIT
+chemin=addons/mandelkrafter/ai/kits/podzol/podzolpick.gd
+resume=metier podzolpick : Podzols de tablier : echantillonneur selectif pondere pour la famille podzol, acteur direct du volet 140.

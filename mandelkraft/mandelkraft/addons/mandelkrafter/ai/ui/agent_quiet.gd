@@ -23,7 +23,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_agentquiet_set(args: Dictionary) -> Dictionary:
@@ -32,7 +32,7 @@ func _t_agentquiet_set(args: Dictionary) -> Dictionary:
 		muettes.clear()
 		_sauver()
 		return {"ok": true, "resultat": "toutes les categories restaurees", "error": ""}
-	var cat: String = String(args.get("categorie", ""))
+	var cat: String = str(args.get("categorie", ""))
 	if not CATEGORIES.has(cat):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "categorie inconnue (progres, rappels, details)"}
@@ -83,7 +83,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "agentquiet_set", "categorie": "progres", "muette": true})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("muet"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("muet"):
 	echecs += 1
 	notes.append("categorie muette attendue")
 var r2: Dictionary = run({"action": "agentquiet_set", "categorie": "inconnue", "muette": true})
@@ -109,7 +109,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "muettes": muettes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("muettes") and typeof(d["muettes"]) == TYPE_ARRAY:
 		muettes = d["muettes"]
@@ -123,7 +123,7 @@ func _t_agentquiet_export(args: Dictionary) -> Dictionary:
 
 func _t_agentquiet_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

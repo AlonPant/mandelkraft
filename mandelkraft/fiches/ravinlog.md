@@ -1,0 +1,1 @@
+kit: 25976\nvolet: 260\nlot: 2598\nnomkit: ravinlogkit\ngdb: ravinlog\nchemin: ia/ravin/ravinlog.gd\nversion: 26975\nden: 26000\nresume: Ravins de causse : journal avec rotation et lecture rejouable pour la famille ravin, acteur direct du volet 260.\noutils: ravinlog_run, ravinlog_report\n

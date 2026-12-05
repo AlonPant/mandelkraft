@@ -1,0 +1,10 @@
+kit=13145
+ver=14144
+den=14000
+lot=1315.4
+volet=132
+nomkit=auburndrillkit
+gdb=auburndrill
+cls=AUBURNDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/auburn/auburndrill.gd
+resume=metier auburndrill : Auburns de billot : exercice complet de bout en bout avec rapport pour la famille auburn, acteur direct du volet 132.

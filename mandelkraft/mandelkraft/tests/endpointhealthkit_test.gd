@@ -51,7 +51,7 @@ func test_degrade() -> bool:
 func test_aucune_donnee() -> bool:
 	var k: EndpointHealth = _k()
 	var r: Dictionary = k.run({"action": "endpointhealth_status", "endpoint": "inconnu"})
-	if not String(r.get("resultat", "")).contains("aucune donnee"):
+	if not str(r.get("resultat", "")).contains("aucune donnee"):
 		return false
 	return true
 
@@ -67,7 +67,7 @@ func test_rapport() -> bool:
 	k.sonder("a", true, 5)
 	k.sonder("b", true, 5)
 	var r: Dictionary = k.run({"action": "endpointhealth_report"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("a :") or not texte.contains("b :"):
 		return false
 	return true
@@ -75,7 +75,7 @@ func test_rapport() -> bool:
 func test_rapport_vide() -> bool:
 	var k: EndpointHealth = _k()
 	var r: Dictionary = k.run({"action": "endpointhealth_report"})
-	if not String(r.get("resultat", "")).contains("aucun endpoint sonde"):
+	if not str(r.get("resultat", "")).contains("aucun endpoint sonde"):
 		return false
 	return true
 
@@ -100,12 +100,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "endpointhealth_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: EndpointHealth = EndpointHealth.new("user://t_endpointhealthkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "endpointhealth_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "endpointhealth_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,10 @@
+kit=13966
+ver=14965
+den=14000
+lot=1397.5
+volet=140
+nomkit=pomadegatekit
+gdb=pomadegate
+cls=POMADEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/pomade/pomadegate.gd
+resume=metier pomadegate : Pomades de tamis : porte d acces avec erreurs explicites et reprise a la barre pour la famille pomade, acteur direct du volet 140.

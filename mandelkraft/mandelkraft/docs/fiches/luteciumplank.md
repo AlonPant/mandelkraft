@@ -1,0 +1,10 @@
+kit=13673
+ver=14672
+den=14000
+lot=1368.2
+volet=137
+nomkit=luteciumplankkit
+gdb=luteciumplank
+cls=LUTECIUMPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/lutecium/luteciumplank.gd
+resume=metier luteciumplank : Luteciums de panier : cadre de resultats planifies et revus pour la famille lutecium, acteur direct du volet 137.

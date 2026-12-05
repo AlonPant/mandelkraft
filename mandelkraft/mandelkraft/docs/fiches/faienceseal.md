@@ -1,0 +1,10 @@
+kit=13383
+ver=14382
+den=14000
+lot=1339.2
+volet=134
+nomkit=faiencesealkit
+gdb=faienceseal
+cls=FAIENCESEALKIT
+chemin=addons/mandelkrafter/ai/kits/faience/faienceseal.gd
+resume=metier faienceseal : Faiences de fourche : registre canonique signe pour la famille faience, acteur direct du volet 134.

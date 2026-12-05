@@ -235,7 +235,7 @@ func _emit(inst: Array) -> int:
 	_prog.append(inst)
 	return _prog.size() - 1
 func _compile_noeud(noeud: Dictionary) -> bool:
-	var t: String = String(noeud["t"])
+	var t: String = str(noeud["t"])
 	if t == "vide": return true
 	if t == "char":
 		return _emit(["char", int(noeud["c"])]) >= 0
@@ -288,7 +288,7 @@ func _compile_noeud(noeud: Dictionary) -> bool:
 			_prog[l1][2] = _prog.size()
 		else:
 			for i in range(maxi - mini):
-				var s: int = _emit(["split", -1, -1])
+				s = _emit(["split", -1, -1])
 				if s < 0: return false
 				var corps2: int = _prog.size()
 				if not _compile_noeud(enfant): return false
@@ -322,7 +322,7 @@ func compile(motif: String) -> Dictionary:
 func _ajoute_etat(pc: int, etats: Dictionary, longueur: int, pos: int) -> void:
 	if etats.has(pc): return
 	var inst: Array = _prog[pc]
-	var op: String = String(inst[0])
+	var op: String = str(inst[0])
 	if op == "jmp":
 		_ajoute_etat(int(inst[1]), etats, longueur, pos)
 		return
@@ -341,7 +341,7 @@ func _avance(etats: Dictionary, caractere: int, longueur: int, pos: int) -> Dict
 	var suivants: Dictionary = {}
 	for e in etats.keys():
 		var inst: Array = _prog[int(e)]
-		var op: String = String(inst[0])
+		var op: String = str(inst[0])
 		if op == "char":
 			if int(inst[1]) == caractere: _ajoute_etat(int(e) + 1, suivants, longueur, pos)
 		elif op == "any":
@@ -375,8 +375,8 @@ func cherche(motif: String, texte: String) -> Dictionary:
 func stats() -> Dictionary:
 	return {"compilations": _compilations, "motif_max": MOTIF_MAX, "programme_max": PROGRAMME_MAX, "version": VERSION}
 func regexmini_match(arguments: Dictionary) -> Dictionary:
-	var motif: String = String(arguments.get("motif", ""))
-	var texte: String = String(arguments.get("texte", ""))
+	var motif: String = str(arguments.get("motif", ""))
+	var texte: String = str(arguments.get("texte", ""))
 	return cherche(motif, texte)
 func aide() -> Array:
 	var entrees_aide: Array = [
@@ -387,13 +387,13 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["compile", "cherche", "stats", "aide", "version", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"stats": stats, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "compile": return compile(String(args.get("motif", "")))
-	if action == "cherche": return cherche(String(args.get("motif", "")), String(args.get("texte", "")))
+	if action == "compile": return compile(str(args.get("motif", "")))
+	if action == "cherche": return cherche(str(args.get("motif", "")), str(args.get("texte", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -407,7 +407,7 @@ func self_test() -> bool:
 		ok = ok and call(essai)
 	return ok
 func _est_ok(resultat: Dictionary, attendu: String) -> bool:
-	return bool(resultat["ok"]) and bool(resultat["trouve"]) and String(resultat["match"]) == attendu
+	return bool(resultat["ok"]) and bool(resultat["trouve"]) and str(resultat["match"]) == attendu
 func test_litteral() -> bool:
 	var frache = get_script().new()
 	var r: Dictionary = frache.cherche("abc", "xxabcyy")
@@ -466,7 +466,7 @@ func test_erreurs() -> bool:
 func test_run() -> bool:
 	var frache = get_script().new()
 	var r: Dictionary = frache.run("regexmini_match", {"motif": "b+", "texte": "abbb"})
-	var ok: bool = bool(r["ok"]) and bool(r["trouve"]) and String(r["match"]) == "bbb"
+	var ok: bool = bool(r["ok"]) and bool(r["trouve"]) and str(r["match"]) == "bbb"
 	var c: Dictionary = frache.run("compile", {"motif": "a?"})
 	ok = ok and bool(c["ok"]) and int(c["instructions"]) > 0 and frache.run("version", {}) == "6.0"
 	return ok and frache.actions_disponibles().has("regexmini_match") and not frache.aide().is_empty() and frache.run("inconnu", {}) == null

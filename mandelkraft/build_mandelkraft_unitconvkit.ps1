@@ -76,9 +76,9 @@ const FAMILLES: Dictionary = {
 func _trouver_famille(u: String) -> String:
 	var u_n: String = u.strip_edges().to_lower()
 	for f_v in FAMILLES.keys():
-		var table: Dictionary = FAMILLES[String(f_v)]
+		var table: Dictionary = FAMILLES[str(f_v)]
 		if table.has(u_n):
-			return String(f_v)
+			return str(f_v)
 	return ""
 
 func _convertir_lineaire(valeur: float, de: String, vers: String, table: Dictionary) -> float:
@@ -106,21 +106,21 @@ func _formater(valeur: float) -> String:
 	return "%.4f" % valeur
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "convertir"))
+	var action: String = str(args.get("action", "convertir"))
 	match action:
 		"lister":
 			var lignes: PackedStringArray = PackedStringArray()
 			for f_v in FAMILLES.keys():
-				var table: Dictionary = FAMILLES[String(f_v)]
+				var table: Dictionary = FAMILLES[str(f_v)]
 				var unites: PackedStringArray = PackedStringArray()
 				for u_v in table.keys():
-					unites.append(String(u_v))
-				lignes.append(String(f_v) + " : " + ", ".join(unites))
+					unites.append(str(u_v))
+				lignes.append(str(f_v) + " : " + ", ".join(unites))
 			lignes.append("temperature : c, f, k")
 			return {"ok": true, "familles": FAMILLES.keys(), "resultat": "\n".join(lignes)}
 		"convertir":
-			var de: String = String(args.get("de", ""))
-			var vers: String = String(args.get("vers", ""))
+			var de: String = str(args.get("de", ""))
+			var vers: String = str(args.get("vers", ""))
 			if de == "" or vers == "":
 				return {"ok": false, "error": "arguments de / vers manquants"}
 			var valeur: float = float(args.get("valeur", 0.0))
@@ -170,7 +170,7 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("familles differentes acceptees")
 	var l1: Dictionary = run({"action": "lister"})
-	if not bool(l1.get("ok", false)) or String(l1.get("resultat", "")) == "":
+	if not bool(l1.get("ok", false)) or str(l1.get("resultat", "")) == "":
 		echecs += 1
 		notes.append("lister : resultat vide")
 	return {"ok": echecs == 0, "tests": 7, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(7 - echecs) + "/7 tests reussis"}
@@ -193,7 +193,7 @@ func _taille(octets: float) -> Dictionary:
 	while v >= 1024.0 and i < unites.size() - 1:
 		v /= 1024.0
 		i += 1
-	return {"valeur": v, "unite": String(unites[i])}
+	return {"valeur": v, "unite": str(unites[i])}
 
 func _duree(ms: float) -> Dictionary:
 	if ms < 1000.0:
@@ -222,28 +222,28 @@ func _formater(valeur: float) -> String:
 	return "%.1f" % valeur
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "taille"))
+	var action: String = str(args.get("action", "taille"))
 	match action:
 		"taille":
 			var octets: float = float(args.get("octets", args.get("valeur", 0.0)))
 			if octets < 0.0:
 				return {"ok": false, "error": "octets negatif"}
 			var t: Dictionary = _taille(octets)
-			var txt: String = _formater(float(t["valeur"])) + " " + String(t["unite"])
+			var txt: String = _formater(float(t["valeur"])) + " " + str(t["unite"])
 			return {"ok": true, "texte": txt, "resultat": txt}
 		"duree":
 			var ms: float = float(args.get("ms", args.get("valeur", 0.0)))
 			if ms < 0.0:
 				return {"ok": false, "error": "duree negative"}
 			var d: Dictionary = _duree(ms)
-			var txt_d: String = _formater(float(d["valeur"])) + " " + String(d["unite"])
+			var txt_d: String = _formater(float(d["valeur"])) + " " + str(d["unite"])
 			return {"ok": true, "texte": txt_d, "resultat": txt_d}
 		"nombre":
 			var n: float = float(args.get("n", args.get("valeur", 0.0)))
 			var nb: Dictionary = _nombre(n)
 			var txt_n: String = _formater(float(nb["valeur"]))
-			if String(nb["unite"]) != "":
-				txt_n += " " + String(nb["unite"])
+			if str(nb["unite"]) != "":
+				txt_n += " " + str(nb["unite"])
 			return {"ok": true, "texte": txt_n, "resultat": txt_n}
 		_:
 			return {"ok": false, "error": "action inconnue : " + action + " (taille, duree, nombre)"}
@@ -252,27 +252,27 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var t1: Dictionary = run({"action": "taille", "octets": 2048})
-	if String(t1.get("texte", "")) != "2 Kio":
+	if str(t1.get("texte", "")) != "2 Kio":
 		echecs += 1
 		notes.append("taille 2048 != 2 Kio")
 	var t2: Dictionary = run({"action": "taille", "octets": 1048576})
-	if String(t2.get("texte", "")) != "1 Mio":
+	if str(t2.get("texte", "")) != "1 Mio":
 		echecs += 1
 		notes.append("taille 1048576 != 1 Mio")
 	var t3: Dictionary = run({"action": "duree", "ms": 90000})
-	if String(t3.get("texte", "")) != "1.5 min":
+	if str(t3.get("texte", "")) != "1.5 min":
 		echecs += 1
 		notes.append("duree 90000 ms != 1.5 min")
 	var t4: Dictionary = run({"action": "duree", "ms": 500})
-	if String(t4.get("texte", "")) != "500 ms":
+	if str(t4.get("texte", "")) != "500 ms":
 		echecs += 1
 		notes.append("duree 500 ms incorrecte")
 	var t5: Dictionary = run({"action": "nombre", "n": 2500})
-	if String(t5.get("texte", "")) != "2.5 k":
+	if str(t5.get("texte", "")) != "2.5 k":
 		echecs += 1
 		notes.append("nombre 2500 != 2.5 k")
 	var t6: Dictionary = run({"action": "nombre", "n": 42})
-	if String(t6.get("texte", "")) != "42":
+	if str(t6.get("texte", "")) != "42":
 		echecs += 1
 		notes.append("nombre 42 incorrecte")
 	var e1: Dictionary = run({"action": "taille", "octets": -5})

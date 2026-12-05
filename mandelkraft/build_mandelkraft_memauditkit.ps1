@@ -107,7 +107,7 @@ func run(args: Dictionary) -> Dictionary:
 	if stores.is_empty():
 		return {"ok": false, "error": "aucun store fourni"}
 	var orphelins: Array = args.get("orphelins", []) as Array
-	var chemin: String = String(args.get("store", STORE_DEFAUT))
+	var chemin: String = str(args.get("store", STORE_DEFAUT))
 	var t: int = _maintenant(args)
 	var inventaire: Dictionary = {}
 	var lignes: Array = []
@@ -230,7 +230,7 @@ func _lire_store(chemin: String) -> Dictionary:
 	return {}
 
 func run(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("store", STORE_DEFAUT))
+	var chemin: String = str(args.get("store", STORE_DEFAUT))
 	var audits: Array = _lire_store(chemin).get("audits", []) as Array
 	if audits.size() < 2:
 		return {"ok": false, "error": "il faut au moins deux audits pour comparer"}
@@ -318,7 +318,7 @@ func self_test() -> Dictionary:
 	if deltas_r4.has("vieux") or int((deltas_r4.get("cache", {}) as Dictionary).get("entrees", 0)) != 2:
 		echecs += 1
 		notes.append("store disparu : vieux hors deltas, cache +2 attendus")
-	if String(r4.get("resultat", "")).find("vieux : store disparu") < 0:
+	if str(r4.get("resultat", "")).find("vieux : store disparu") < 0:
 		echecs += 1
 		notes.append("store disparu : ligne de rapport attendue")
 	var disparus_r4: Array = r4.get("orphelins_disparus", []) as Array

@@ -1,0 +1,10 @@
+kit=13769
+ver=14768
+den=14000
+lot=1377.8
+volet=138
+nomkit=nacellefoldkit
+gdb=nacellefold
+cls=NACELLEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/nacelle/nacellefold.gd
+resume=metier nacellefold : Nacelles de pivert : pliage de cas identiques avec consommation pour la famille nacelle, acteur direct du volet 138.

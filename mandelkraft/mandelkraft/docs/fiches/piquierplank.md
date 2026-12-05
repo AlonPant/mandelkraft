@@ -1,0 +1,10 @@
+kit=13928
+ver=14927
+den=14000
+lot=1393.7
+volet=140
+nomkit=piquierplankkit
+gdb=piquierplank
+cls=PIQUIERPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/piquier/piquierplank.gd
+resume=metier piquierplank : Piquiers de silo : cadre de resultats planifies et revus pour la famille piquier, acteur direct du volet 140.

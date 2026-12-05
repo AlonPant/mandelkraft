@@ -51,14 +51,14 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_degradelib_declare(args: Dictionary) -> Dictionary:
 	## declare un service : mode normal + mode degrade (fonctionnalite reduite ou alternative).
-	var service: String = String(args.get("service", "")).strip_edges()
-	var normal: String = String(args.get("normal", "")).strip_edges()
-	var degrade: String = String(args.get("degrade", "")).strip_edges()
+	var service: String = str(args.get("service", "")).strip_edges()
+	var normal: String = str(args.get("normal", "")).strip_edges()
+	var degrade: String = str(args.get("degrade", "")).strip_edges()
 	if service == "" or normal == "" or degrade == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "service, normal et degrade requis"}
@@ -70,23 +70,23 @@ func _t_degradelib_declare(args: Dictionary) -> Dictionary:
 
 func _t_degradelib_declencher(args: Dictionary) -> Dictionary:
 	## bascule un service en mode degrade et annonce le changement.
-	var service: String = String(args.get("service", "")).strip_edges()
+	var service: String = str(args.get("service", "")).strip_edges()
 	if service == "" or not services.has(service):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "service inconnu : " + service}
 	var s: Dictionary = services[service] as Dictionary
-	if String(s.get("etat", "normal")) == "degrade":
+	if str(s.get("etat", "normal")) == "degrade":
 		return {"ok": true, "resultat": "service deja en mode degrade : " + service, "error": ""}
 	s["etat"] = "degrade"
 	s["declenchements"] = int(s.get("declenchements", 0)) + 1
 	services[service] = s
 	_sauver()
-	var annonce: String = "ANNONCE : " + service + " passe en mode degrade (alternative : " + String(s.get("degrade", "")) + ")"
+	var annonce: String = "ANNONCE : " + service + " passe en mode degrade (alternative : " + str(s.get("degrade", "")) + ")"
 	return {"ok": true, "resultat": annonce, "error": ""}
 
 func _t_degradelib_restaurer(args: Dictionary) -> Dictionary:
 	## retour au mode normal pour un service.
-	var service: String = String(args.get("service", "")).strip_edges()
+	var service: String = str(args.get("service", "")).strip_edges()
 	if service == "" or not services.has(service):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "service inconnu : " + service}
@@ -100,7 +100,7 @@ func _t_degradelib_status(args: Dictionary) -> Dictionary:
 	## etat de tous les services, filtre optionnel par service.
 	if services.is_empty():
 		return {"ok": true, "resultat": "aucun service declare", "error": ""}
-	var filtre: String = String(args.get("service", ""))
+	var filtre: String = str(args.get("service", ""))
 	var lignes: Array = []
 	var cles: Array = services.keys()
 	cles.sort()
@@ -108,7 +108,7 @@ func _t_degradelib_status(args: Dictionary) -> Dictionary:
 		if filtre != "" and c != filtre:
 			continue
 		var s: Dictionary = services[c] as Dictionary
-		lignes.append(c + " : " + String(s.get("etat", "?")) + " (degrade : " + String(s.get("degrade", "")) + ", declenchements : " + str(int(s.get("declenchements", 0))) + ")")
+		lignes.append(c + " : " + str(s.get("etat", "?")) + " (degrade : " + str(s.get("degrade", "")) + ", declenchements : " + str(int(s.get("declenchements", 0))) + ")")
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 const ACTIONS: Array = ["degradelib_declare", "degradelib_declencher", "degradelib_restaurer", "degradelib_status", "degradelib_export", "degradelib_import", "aide", "reset", "version"]
@@ -145,7 +145,7 @@ if not bool(r1.get("ok", false)):
 	echecs += 1
 	notes.append("declare en echec")
 var r2: Dictionary = run({"action": "degradelib_declencher", "service": "recherche"})
-if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).begins_with("ANNONCE"):
+if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).begins_with("ANNONCE"):
 	echecs += 1
 	notes.append("annonce attendue")
 var r3: Dictionary = run({"action": "degradelib_declencher", "service": "inconnu"})
@@ -167,7 +167,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "services": services, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("services") and typeof(d["services"]) == TYPE_DICTIONARY:
 		services = d["services"]
@@ -181,7 +181,7 @@ func _t_degradelib_export(args: Dictionary) -> Dictionary:
 
 func _t_degradelib_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -267,7 +267,7 @@ func test_declare_et_status() -> bool:
 	var k: DegradeLib = _k()
 	k.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": "d"})
 	var r: Dictionary = k.run({"action": "degradelib_status"})
-	if not String(r.get("resultat", "")).contains("s1 : normal"):
+	if not str(r.get("resultat", "")).contains("s1 : normal"):
 		return false
 	return true
 
@@ -275,7 +275,7 @@ func test_declencher_et_annonce() -> bool:
 	var k: DegradeLib = _k()
 	k.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": "d"})
 	var r: Dictionary = k.run({"action": "degradelib_declencher", "service": "s1"})
-	if not String(r.get("resultat", "")).begins_with("ANNONCE"):
+	if not str(r.get("resultat", "")).begins_with("ANNONCE"):
 		return false
 	return true
 
@@ -284,7 +284,7 @@ func test_double_declenchement() -> bool:
 	k.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": "d"})
 	k.run({"action": "degradelib_declencher", "service": "s1"})
 	var r: Dictionary = k.run({"action": "degradelib_declencher", "service": "s1"})
-	if not String(r.get("resultat", "")).contains("deja en mode degrade"):
+	if not str(r.get("resultat", "")).contains("deja en mode degrade"):
 		return false
 	return true
 
@@ -294,7 +294,7 @@ func test_restaurer() -> bool:
 	k.run({"action": "degradelib_declencher", "service": "s1"})
 	k.run({"action": "degradelib_restaurer", "service": "s1"})
 	var r: Dictionary = k.run({"action": "degradelib_status", "service": "s1"})
-	if not String(r.get("resultat", "")).contains("s1 : normal"):
+	if not str(r.get("resultat", "")).contains("s1 : normal"):
 		return false
 	return true
 
@@ -319,7 +319,7 @@ func test_declenchements_comptes() -> bool:
 	k.run({"action": "degradelib_restaurer", "service": "s1"})
 	k.run({"action": "degradelib_declencher", "service": "s1"})
 	var r: Dictionary = k.run({"action": "degradelib_status", "service": "s1"})
-	if not String(r.get("resultat", "")).contains("declenchements : 2"):
+	if not str(r.get("resultat", "")).contains("declenchements : 2"):
 		return false
 	return true
 
@@ -344,12 +344,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "degradelib_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: DegradeLib = DegradeLib.new("user://t_degradelibkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "degradelib_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "degradelib_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,10 @@
+kit=13731
+ver=14730
+den=14000
+lot=1374
+volet=138
+nomkit=molybdenepickkit
+gdb=molybdenepick
+cls=MOLYBDENEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/molybdene/molybdenepick.gd
+resume=metier molybdenepick : Molybdenes de perche : echantillonneur selectif pondere pour la famille molybdene, acteur direct du volet 138.

@@ -1,0 +1,10 @@
+kit=13783
+ver=14782
+den=14000
+lot=1379.2
+volet=138
+nomkit=natronsealkit
+gdb=natronseal
+cls=NATRONSEALKIT
+chemin=addons/mandelkrafter/ai/kits/natron/natronseal.gd
+resume=metier natronseal : Natrons de plomb : registre canonique signe pour la famille natron, acteur direct du volet 138.

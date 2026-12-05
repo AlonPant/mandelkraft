@@ -1,0 +1,1 @@
+kit: 25879\nvolet: 259\nlot: 2588\nnomkit: quartzmarkkit\ngdb: quartzmark\nchemin: ia/quartz/quartzmark.gd\nversion: 26878\nden: 26000\nresume: Quartz de filon : marqueur et recherche rapide par empreinte pour la famille quartz, acteur direct du volet 259.\noutils: quartzmark_run, quartzmark_report\n

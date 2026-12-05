@@ -60,12 +60,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_timebox_set(args: Dictionary) -> Dictionary:
 	## declare ou met a jour une boite : tache, budget (minutes), consomme optionnel.
-	var tache: String = String(args.get("tache", ""))
+	var tache: String = str(args.get("tache", ""))
 	if tache == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tache manquante"}
@@ -82,7 +82,7 @@ func _t_timebox_set(args: Dictionary) -> Dictionary:
 
 func _t_timebox_status(args: Dictionary) -> Dictionary:
 	## bilan des boites : restant, alerte si consomme >= budget.
-	var tache: String = String(args.get("tache", ""))
+	var tache: String = str(args.get("tache", ""))
 	var cibles: Array = []
 	if tache == "":
 		for t: String in boites.keys():
@@ -133,7 +133,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "timebox_set", "tache": "tri", "budget": 20, "consomme": 5})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("5/20"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("5/20"):
 	echecs += 1
 	notes.append("boite attendue")
 var r2: Dictionary = run({"action": "timebox_set", "tache": "x", "budget": 0})
@@ -159,7 +159,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "boites": boites, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("boites") and typeof(d["boites"]) == TYPE_DICTIONARY:
 		boites = d["boites"]
@@ -173,7 +173,7 @@ func _t_timebox_export(args: Dictionary) -> Dictionary:
 
 func _t_timebox_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -258,14 +258,14 @@ func _k() -> TimeBox:
 func test_creation() -> bool:
 	var k: TimeBox = _k()
 	var r: Dictionary = k.run({"action": "timebox_set", "tache": "t", "budget": 15})
-	if not String(r.get("resultat", "")).contains("0/15"):
+	if not str(r.get("resultat", "")).contains("0/15"):
 		return false
 	return true
 
 func test_defaut() -> bool:
 	var k: TimeBox = _k()
 	var r: Dictionary = k.run({"action": "timebox_set", "tache": "t"})
-	if not String(r.get("resultat", "")).contains("0/" + str(BUDGET_DEFAUT)):
+	if not str(r.get("resultat", "")).contains("0/" + str(BUDGET_DEFAUT)):
 		return false
 	return true
 
@@ -280,7 +280,7 @@ func test_consome_maj() -> bool:
 	var k: TimeBox = _k()
 	k.run({"action": "timebox_set", "tache": "t", "budget": 10})
 	var r: Dictionary = k.run({"action": "timebox_set", "tache": "t", "consomme": 4})
-	if not String(r.get("resultat", "")).contains("4/10"):
+	if not str(r.get("resultat", "")).contains("4/10"):
 		return false
 	return true
 
@@ -288,7 +288,7 @@ func test_alerte_depassement() -> bool:
 	var k: TimeBox = _k()
 	k.run({"action": "timebox_set", "tache": "t", "budget": 10, "consomme": 10})
 	var r: Dictionary = k.run({"action": "timebox_status", "tache": "t"})
-	if not String(r.get("resultat", "")).contains("ALERTE") or int(r.get("alertes", 0)) != 1:
+	if not str(r.get("resultat", "")).contains("ALERTE") or int(r.get("alertes", 0)) != 1:
 		return false
 	return true
 
@@ -297,7 +297,7 @@ func test_bilan_global() -> bool:
 	k.run({"action": "timebox_set", "tache": "a", "budget": 10})
 	k.run({"action": "timebox_set", "tache": "b", "budget": 20})
 	var r: Dictionary = k.run({"action": "timebox_status"})
-	if not String(r.get("resultat", "")).contains("a :") or not String(r.get("resultat", "")).contains("b :"):
+	if not str(r.get("resultat", "")).contains("a :") or not str(r.get("resultat", "")).contains("b :"):
 		return false
 	return true
 
@@ -322,12 +322,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "timebox_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: TimeBox = TimeBox.new("user://t_timeboxkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "timebox_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "timebox_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

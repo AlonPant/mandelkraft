@@ -1,5 +1,6 @@
 class_name ArchiveliteKit
 extends RefCounted
+var horloge: Callable = Callable()
 
 # ArchiveLite : archive legere en memoire. Entrees nommees
 # horodatees via une horloge injectable ; purge des entrees

@@ -1,0 +1,1 @@
+kit: 25798\nvolet: 258\nlot: 2580\nnomkit: prieureguardkit\ngdb: prieureguard\nchemin: ia/prieure/prieureguard.gd\nversion: 26797\nden: 26000\nresume: Prieures de chapitre : sentinelle a seuils avec reprise mesuree pour la famille prieure, acteur direct du volet 258.\noutils: prieureguard_run, prieureguard_report\n

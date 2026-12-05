@@ -1,0 +1,10 @@
+kit=13100
+ver=14099
+den=14000
+lot=1310.9
+volet=131
+nomkit=lauzedrillkit
+gdb=lauzedrill
+cls=LAUZEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/lauze/lauzedrill.gd
+resume=metier lauzedrill : Lauzes de tuilerie : exercice complet de bout en bout avec rapport pour la famille lauze, acteur direct du volet 131.

@@ -26,14 +26,14 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _moyenne_periode(metrique: String, periode: String) -> float:
 	var somme: float = 0.0
 	var n: int = 0
 	for m: Dictionary in mesures:
-		if String(m.get("metrique", "")) == metrique and String(m.get("periode", "")) == periode:
+		if str(m.get("metrique", "")) == metrique and str(m.get("periode", "")) == periode:
 			somme += float(m.get("valeur", 0))
 			n += 1
 	if n == 0:
@@ -42,9 +42,9 @@ func _moyenne_periode(metrique: String, periode: String) -> float:
 
 func _t_driftwatch_track(args: Dictionary) -> Dictionary:
 	## enregistre une mesure : metrique + valeur + periode.
-	var metrique: String = String(args.get("metrique", "")).strip_edges()
+	var metrique: String = str(args.get("metrique", "")).strip_edges()
 	var valeur: int = int(args.get("valeur", -1))
-	var periode: String = String(args.get("periode", "p0")).strip_edges()
+	var periode: String = str(args.get("periode", "p0")).strip_edges()
 	if metrique == "" or valeur < 0:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "metrique et valeur (>= 0) requises"}
@@ -56,14 +56,14 @@ func _t_driftwatch_track(args: Dictionary) -> Dictionary:
 
 func _t_driftwatch_report(args: Dictionary) -> Dictionary:
 	## compare les periodes d une metrique : alerte si l ecart depasse le seuil.
-	var metrique: String = String(args.get("metrique", "")).strip_edges()
+	var metrique: String = str(args.get("metrique", "")).strip_edges()
 	if metrique == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "metrique manquante"}
 	var periodes: Array = []
 	for m: Dictionary in mesures:
-		if String(m.get("metrique", "")) == metrique and not periodes.has(String(m.get("periode", ""))):
-			periodes.append(String(m.get("periode", "")))
+		if str(m.get("metrique", "")) == metrique and not periodes.has(str(m.get("periode", ""))):
+			periodes.append(str(m.get("periode", "")))
 	if periodes.is_empty():
 		return {"ok": true, "resultat": "aucune mesure pour " + metrique, "error": ""}
 	periodes.sort()
@@ -149,7 +149,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "mesures": mesures, "alertes": alertes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("mesures") and typeof(d["mesures"]) == TYPE_ARRAY:
 		mesures = d["mesures"]
@@ -165,7 +165,7 @@ func _t_driftwatch_export(args: Dictionary) -> Dictionary:
 
 func _t_driftwatch_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

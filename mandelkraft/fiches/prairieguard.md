@@ -1,0 +1,1 @@
+kit: 25780\nvolet: 258\nlot: 2578\nnomkit: prairieguardkit\ngdb: prairieguard\nchemin: ia/prairie/prairieguard.gd\nversion: 26779\nden: 26000\nresume: Prairies de fauche : sentinelle a seuils avec reprise mesuree pour la famille prairie, acteur direct du volet 258.\noutils: prairieguard_run, prairieguard_report\n

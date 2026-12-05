@@ -1,0 +1,1 @@
+kit: 25977\nvolet: 260\nlot: 2598\nnomkit: ravinpickkit\ngdb: ravinpick\nchemin: ia/ravin/ravinpick.gd\nversion: 26976\nden: 26000\nresume: Ravins de causse : echantillonneur selectif pondere pour la famille ravin, acteur direct du volet 260.\noutils: ravinpick_run, ravinpick_report\n

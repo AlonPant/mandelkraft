@@ -1,0 +1,1 @@
+kit: 25869\nvolet: 259\nlot: 2587\nnomkit: quartierfoldkit\ngdb: quartierfold\nchemin: ia/quartier/quartierfold.gd\nversion: 26868\nden: 26000\nresume: Quartiers de caserne : pliage de cas identiques avec consommation pour la famille quartier, acteur direct du volet 259.\noutils: quartierfold_run, quartierfold_report\n

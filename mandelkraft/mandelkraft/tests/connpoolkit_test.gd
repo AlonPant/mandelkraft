@@ -33,7 +33,7 @@ func _k() -> ConnPool:
 func test_set_plafond() -> bool:
 	var k: ConnPool = _k()
 	var r: Dictionary = k.run({"action": "connpool_set", "plafond": 3})
-	if not String(r.get("resultat", "")).contains("plafond par hote : 3"):
+	if not str(r.get("resultat", "")).contains("plafond par hote : 3"):
 		return false
 	return true
 
@@ -72,7 +72,7 @@ func test_stats() -> bool:
 	k.acquisition("h1")
 	k.acquisition("h1")
 	var r: Dictionary = k.run({"action": "connpool_stats"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("acquisitions : 2") or not texte.contains("creations : 1"):
 		return false
 	return true
@@ -98,12 +98,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "connpool_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ConnPool = ConnPool.new("user://t_connpoolkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "connpool_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "connpool_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

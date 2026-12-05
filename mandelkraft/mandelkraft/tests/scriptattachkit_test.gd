@@ -61,14 +61,14 @@ func test_orphelin_avec_attaches() -> bool:
 func test_attendu_manquant() -> bool:
 	var k: ScriptAttach = _k()
 	var r: Dictionary = k.run({"action": "scriptattach_scan", "attaches": {}, "scripts": ["res://a.gd"], "attendus": {"Root": "res://a.gd"}})
-	if not String(r.get("resultat", "")).contains("attendus manquants : 1"):
+	if not str(r.get("resultat", "")).contains("attendus manquants : 1"):
 		return false
 	return true
 
 func test_attendu_present() -> bool:
 	var k: ScriptAttach = _k()
 	var r: Dictionary = k.run({"action": "scriptattach_scan", "attaches": {"Root": "res://a.gd"}, "scripts": ["res://a.gd"], "attendus": {"Root": "res://a.gd"}})
-	if not String(r.get("resultat", "")).contains("attendus manquants : 0"):
+	if not str(r.get("resultat", "")).contains("attendus manquants : 0"):
 		return false
 	return true
 
@@ -93,12 +93,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "scriptattach_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ScriptAttach = ScriptAttach.new("user://t_scriptattachkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "scriptattach_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "scriptattach_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

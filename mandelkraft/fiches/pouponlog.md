@@ -1,0 +1,1 @@
+kit: 25758\nvolet: 258\nlot: 2576\nnomkit: pouponlogkit\ngdb: pouponlog\nchemin: ia/poupon/pouponlog.gd\nversion: 26757\nden: 26000\nresume: Poupons de figurine : journal avec rotation et lecture rejouable pour la famille poupon, acteur direct du volet 258.\noutils: pouponlog_run, pouponlog_report\n

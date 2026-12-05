@@ -1,0 +1,10 @@
+kit=13435
+ver=14434
+den=14000
+lot=1344.4
+volet=135
+nomkit=gaiacledgerkit
+gdb=gaiacledger
+cls=GAIACLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/gaiac/gaiacledger.gd
+resume=metier gaiacledger : Gaiacs de glu : etat des evenements horodate pour la famille gaiac, acteur direct du volet 135.

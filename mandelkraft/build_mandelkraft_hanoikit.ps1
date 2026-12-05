@@ -194,11 +194,11 @@ func self_test() -> Dictionary:
 	if lignes.size() != 6:
 		echecs += 1
 		notes.append("attendu 3 lignes de tours + pied + legendes, obtenu " + str(lignes.size()))
-	if not String(lignes[0]).contains("==="):
+	if not str(lignes[0]).contains("==="):
 		echecs += 1
 		notes.append("etape 0 : disque 3 attendu sur A")
 	var r2: Dictionary = run({"disques": 3, "etape": 7})
-	if not String((r2.get("dessin", "") as String).split("\n")[0]).contains("==="):
+	if not str((r2.get("dessin", "") as String).split("\n")[0]).contains("==="):
 		echecs += 1
 		notes.append("etape finale : disque 2 attendu sur C")
 	var e1: Dictionary = run({"disques": 3, "etape": 99})

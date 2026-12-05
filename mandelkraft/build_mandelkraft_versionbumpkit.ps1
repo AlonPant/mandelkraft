@@ -22,8 +22,8 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_versionbump_bump(args: Dictionary) -> Dictionary:
-	var version: String = String(args.get("version", "")).strip_edges()
-	var niveau: String = String(args.get("niveau", "")).strip_edges().to_lower()
+	var version: String = str(args.get("version", "")).strip_edges()
+	var niveau: String = str(args.get("niveau", "")).strip_edges().to_lower()
 	if version == "" or (niveau != "majeur" and niveau != "mineur" and niveau != "patch"):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "args attendus : version=<semver>;niveau=majeur|mineur|patch"}
@@ -61,7 +61,7 @@ func _t_versionbump_history(args: Dictionary) -> Dictionary:
 	if parties.is_empty(): return {"ok": true, "resultat": "(vide)", "error": ""}
 	return {"ok": true, "resultat": "\n".join(parties), "error": ""}
 const ACTIONS: Array = ["versionbump_bump", "versionbump_history", "aide", "reset", "version"]
-const METHODS: Dictionary = {"versionbump_bump": "_t_versionbump_bump", "versionbump_history": "_t_versionbump_history", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+const METHODS: Dictionary = {"versionbump_bump": "_t_versionbump_bump", "versionbump_history": "_t_versionbump_history", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -79,11 +79,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -102,7 +102,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -143,7 +143,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
@@ -162,28 +162,28 @@ func test_versionbump_bump() -> String:
 	_wipe()
 	var k: VersionBump = VersionBump.new("user://t_versionbumpkit/versionbump_bump.json")
 	var r: Dictionary = k.run({"version": "1.2.3", "niveau": "patch", "action": "versionbump_bump"})
-	if not bool(r.get("ok", false)): return "versionbump_bump : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "versionbump_bump : " + str(r.get("error", ""))
 	return ""
 func test_versionbump_history() -> String:
 	_wipe()
 	var k: VersionBump = VersionBump.new("user://t_versionbumpkit/versionbump_history.json")
 	var r: Dictionary = k.run({"action": "versionbump_history"})
-	if not bool(r.get("ok", false)): return "versionbump_history : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "versionbump_history : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: VersionBump = VersionBump.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: VersionBump = VersionBump.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: VersionBump = VersionBump.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -223,7 +223,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_versionbumpkit/persist.json"
 	var k1: VersionBump = VersionBump.new(chemin)
 	var r: Dictionary = k1.run({"version": "1.2.3", "niveau": "patch", "action": "versionbump_bump"})
-	if not bool(r.get("ok", false)): return "persistence : versionbump_bump en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : versionbump_bump en echec : " + str(r.get("error", ""))
 	var k2: VersionBump = VersionBump.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

@@ -1,0 +1,10 @@
+kit=13661
+ver=14660
+den=14000
+lot=1367
+volet=137
+nomkit=linaireguardkit
+gdb=linaireguard
+cls=LINAIREGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/linaire/linaireguard.gd
+resume=metier linaireguard : Linaires de niveau : sentinelle a seuils avec reprise mesuree pour la famille linaire, acteur direct du volet 137.

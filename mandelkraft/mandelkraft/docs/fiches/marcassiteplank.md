@@ -1,0 +1,10 @@
+kit=13710
+ver=14709
+den=14000
+lot=1371.9
+volet=138
+nomkit=marcassiteplankkit
+gdb=marcassiteplank
+cls=MARCASSITEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/marcassite/marcassiteplank.gd
+resume=metier marcassiteplank : Marcassites de parquet : cadre de resultats planifies et revus pour la famille marcassite, acteur direct du volet 138.

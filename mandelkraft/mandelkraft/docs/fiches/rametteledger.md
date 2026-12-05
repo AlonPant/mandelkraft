@@ -1,0 +1,10 @@
+kit=14017
+ver=15016
+den=15000
+lot=1402.6
+volet=141
+nomkit=rametteledgerkit
+gdb=rametteledger
+cls=RAMETTELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/ramette/rametteledger.gd
+resume=metier rametteledger : Ramettes de tiroir : etat des evenements horodate pour la famille ramette, acteur direct du volet 141.

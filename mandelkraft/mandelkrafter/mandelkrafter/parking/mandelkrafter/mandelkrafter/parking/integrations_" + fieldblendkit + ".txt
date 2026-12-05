@@ -1,0 +1,6 @@
+[FIELDBLENDKIT - integration v1.7 (fiche 1238, lot 124)]
+agentcorekit : dispatcher Nom == 'FIELDBLENDKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/field_blend.gd')
+TOOL fieldblend_set -> _h_set (mode add, plafond 256)
+TOOL fieldblend_report -> _h_report
+cmdkit COMMANDS : /fieldblendkit
+i18n fr/en : 2 cles 'FIELDBLENDKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

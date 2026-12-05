@@ -1,0 +1,10 @@
+kit=13380
+ver=14379
+den=14000
+lot=1338.9
+volet=134
+nomkit=ecailleguardkit
+gdb=ecailleguard
+cls=ECAILLEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/ecaille/ecailleguard.gd
+resume=metier ecailleguard : Ecailles de four : sentinelle a seuils avec reprise mesuree pour la famille ecaille, acteur direct du volet 134.

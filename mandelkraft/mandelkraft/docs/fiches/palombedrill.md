@@ -1,0 +1,10 @@
+kit=13872
+ver=14871
+den=14000
+lot=1388.1
+volet=139
+nomkit=palombedrillkit
+gdb=palombedrill
+cls=PALOMBEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/palombe/palombedrill.gd
+resume=metier palombedrill : Palombes de rideau : exercice complet de bout en bout avec rapport pour la famille palombe, acteur direct du volet 139.

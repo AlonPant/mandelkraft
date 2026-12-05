@@ -38,7 +38,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_procwall_set(args: Dictionary) -> Dictionary:
-	var executable: String = String(args.get("executable", "")).strip_edges()
+	var executable: String = str(args.get("executable", "")).strip_edges()
 	if executable == "" or executable.length() > 60 or executable.contains(".."):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "executable requis (60 car max, sans remontee)"}
@@ -50,7 +50,7 @@ func _t_procwall_set(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "executable autorise : " + executable, "error": ""}
 
 func _t_procwall_check(args: Dictionary) -> Dictionary:
-	var executable: String = String(args.get("executable", "")).strip_edges()
+	var executable: String = str(args.get("executable", "")).strip_edges()
 	if executable == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "executable requis"}
@@ -113,7 +113,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -150,7 +150,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -196,43 +196,43 @@ var k2: ProcWall = ProcWall.new()
 func test_procwall_set() -> String:
 	var r: Dictionary = k2.run("procwall_set", {"executable": "ollama.exe"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec procwall_set"))
+		return str(r.get("error", "echec procwall_set"))
 	return ""
 
 func test_procwall_check() -> String:
 	var r: Dictionary = k2.run("procwall_check", {"executable": "ollama.exe"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec procwall_check"))
+		return str(r.get("error", "echec procwall_check"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:

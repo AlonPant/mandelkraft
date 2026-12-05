@@ -1,0 +1,10 @@
+kit=13912
+ver=14911
+den=14000
+lot=1392.1
+volet=140
+nomkit=petrolelogkit
+gdb=petrolelog
+cls=PETROLELOGKIT
+chemin=addons/mandelkrafter/ai/kits/petrole/petrolelog.gd
+resume=metier petrolelog : Petroles de sechoir : journal avec rotation et lecture rejouable pour la famille petrole, acteur direct du volet 140.

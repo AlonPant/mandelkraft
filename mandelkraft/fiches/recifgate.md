@@ -1,0 +1,1 @@
+kit: 25993\nvolet: 260\nlot: 2600\nnomkit: recifgatekit\ngdb: recifgate\nchemin: ia/recif/recifgate.gd\nversion: 26992\nden: 26000\nresume: Recifs de corail : porte d acces avec erreurs explicites et reprise a la barre pour la famille recif, acteur direct du volet 260.\noutils: recifgate_run, recifgate_report\n

@@ -60,12 +60,12 @@ func ecrire(cle: String, valeur: String) -> bool:
 		return false
 	_memoire[cle] = valeur
 	if _memoire.size() > PLAFOND:
-		var premiere: String = String(_memoire.keys()[0])
+		var premiere: String = str(_memoire.keys()[0])
 		_memoire.erase(premiere)
 	return true
 func lire(cle: String) -> String:
 	if _memoire.has(cle):
-		return String(_memoire[cle])
+		return str(_memoire[cle])
 	return ""
 func taille() -> int:
 	return _memoire.size()
@@ -133,9 +133,9 @@ func generer(prompt: String) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "requete impossible"}
 	var reponse: Array = await requete.request_completed
 	requete.queue_free()
-	var donnees: Variant = JSON.parse_string(String((reponse[3] as PackedByteArray).get_string_from_utf8()))
+	var donnees: Variant = JSON.parse_string(str((reponse[3] as PackedByteArray).get_string_from_utf8()))
 	if donnees is Dictionary and donnees.has("response"):
-		return {"ok": true, "resultat": String(donnees["response"]), "error": ""}
+		return {"ok": true, "resultat": str(donnees["response"]), "error": ""}
 	return {"ok": false, "resultat": "", "error": "reponse ollama illisible"}
 func bilan() -> Dictionary:
 	return {"ok": true, "resultat": {"en_ligne": en_ligne, "modele": modele, "url": url_base}, "error": ""}
@@ -208,7 +208,7 @@ func liste() -> Array:
 	return _exports.keys()
 func chemin_de(nom: String) -> String:
 	if _exports.has(nom):
-		return String(_exports[nom])
+		return str(_exports[nom])
 	return ""
 func compter() -> int:
 	return _exports.size()

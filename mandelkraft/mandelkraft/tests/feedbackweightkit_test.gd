@@ -65,7 +65,7 @@ func test_list_tri_decroissant() -> bool:
 	k.run({"action": "feedbackweight_update", "texte": "faible", "event": "infirme"})
 	k.run({"action": "feedbackweight_update", "texte": "fort", "event": "confirme"})
 	var r: Dictionary = k.run({"action": "feedbackweight_list"})
-	var lignes: PackedStringArray = String(r.get("resultat", "")).split("\n")
+	var lignes: PackedStringArray = str(r.get("resultat", "")).split("\n")
 	if lignes.size() != 2 or not lignes[0].contains("fort"):
 		return false
 	return true
@@ -73,7 +73,7 @@ func test_list_tri_decroissant() -> bool:
 func test_list_vide() -> bool:
 	var k: FeedbackWeight = _k()
 	var r: Dictionary = k.run({"action": "feedbackweight_list"})
-	if not String(r.get("resultat", "")).contains("aucune lecon"):
+	if not str(r.get("resultat", "")).contains("aucune lecon"):
 		return false
 	return true
 
@@ -107,12 +107,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "feedbackweight_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: FeedbackWeight = FeedbackWeight.new("user://t_feedbackweightkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "feedbackweight_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "feedbackweight_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

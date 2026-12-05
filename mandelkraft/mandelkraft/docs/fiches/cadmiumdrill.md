@@ -1,0 +1,10 @@
+kit=13209
+ver=14208
+den=14000
+lot=1321.8
+volet=133
+nomkit=cadmiumdrillkit
+gdb=cadmiumdrill
+cls=CADMIUMDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/cadmium/cadmiumdrill.gd
+resume=metier cadmiumdrill : Cadmiums de canon : exercice complet de bout en bout avec rapport pour la famille cadmium, acteur direct du volet 133.

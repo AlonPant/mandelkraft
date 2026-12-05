@@ -1,0 +1,10 @@
+kit=13332
+ver=14331
+den=14000
+lot=1334.1
+volet=134
+nomkit=diabasefoldkit
+gdb=diabasefold
+cls=DIABASEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/diabase/diabasefold.gd
+resume=metier diabasefold : Diabases de cuir : pliage de cas identiques avec consommation pour la famille diabase, acteur direct du volet 134.

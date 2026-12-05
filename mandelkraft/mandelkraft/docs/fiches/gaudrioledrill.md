@@ -1,0 +1,10 @@
+kit=13463
+ver=14462
+den=14000
+lot=1347.2
+volet=135
+nomkit=gaudrioledrillkit
+gdb=gaudrioledrill
+cls=GAUDRIOLEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/gaudriole/gaudrioledrill.gd
+resume=metier gaudrioledrill : Gaudrioles de greffe : exercice complet de bout en bout avec rapport pour la famille gaudriole, acteur direct du volet 135.

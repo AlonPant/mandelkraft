@@ -1,0 +1,10 @@
+kit=13172
+ver=14171
+den=14000
+lot=1318.1
+volet=132
+nomkit=bistredrillkit
+gdb=bistredrill
+cls=BISTREDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/bistre/bistredrill.gd
+resume=metier bistredrill : Bistres de brouette : exercice complet de bout en bout avec rapport pour la famille bistre, acteur direct du volet 132.

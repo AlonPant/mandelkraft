@@ -1,0 +1,10 @@
+kit=13045
+ver=14044
+den=14000
+lot=1305.4
+volet=131
+nomkit=ingletondrillkit
+gdb=ingletondrill
+cls=INGLETONDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/ingleton/ingletondrill.gd
+resume=metier ingletondrill : Ingletons de pralin : exercice complet de bout en bout avec rapport pour la famille ingleton, acteur direct du volet 131.

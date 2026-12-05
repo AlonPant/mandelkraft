@@ -33,14 +33,14 @@ func _k() -> Confusion:
 func test_record_correct() -> bool:
 	var k: Confusion = _k()
 	var r: Dictionary = k.run({"action": "confusion_record", "predite": "bug", "reelle": "bug"})
-	if not String(r.get("resultat", "")).contains("correct"):
+	if not str(r.get("resultat", "")).contains("correct"):
 		return false
 	return true
 
 func test_record_confondu() -> bool:
 	var k: Confusion = _k()
 	var r: Dictionary = k.run({"action": "confusion_record", "predite": "perf", "reelle": "bug"})
-	if not String(r.get("resultat", "")).contains("confondu"):
+	if not str(r.get("resultat", "")).contains("confondu"):
 		return false
 	return true
 
@@ -57,7 +57,7 @@ func test_taux_par_classe() -> bool:
 	k.run({"action": "confusion_record", "predite": "bug", "reelle": "bug"})
 	k.run({"action": "confusion_record", "predite": "perf", "reelle": "bug"})
 	var r: Dictionary = k.run({"action": "confusion_report"})
-	if not String(r.get("resultat", "")).contains("bug : 66.7 pourcent"):
+	if not str(r.get("resultat", "")).contains("bug : 66.7 pourcent"):
 		return false
 	return true
 
@@ -65,14 +65,14 @@ func test_classes_confondues_listees() -> bool:
 	var k: Confusion = _k()
 	k.run({"action": "confusion_record", "predite": "perf", "reelle": "bug"})
 	var r: Dictionary = k.run({"action": "confusion_report"})
-	if not String(r.get("resultat", "")).contains("classes confondues : perf|bug (1)"):
+	if not str(r.get("resultat", "")).contains("classes confondues : perf|bug (1)"):
 		return false
 	return true
 
 func test_report_vide() -> bool:
 	var k: Confusion = _k()
 	var r: Dictionary = k.run({"action": "confusion_report"})
-	if not String(r.get("resultat", "")).contains("aucune classification"):
+	if not str(r.get("resultat", "")).contains("aucune classification"):
 		return false
 	return true
 
@@ -97,12 +97,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "confusion_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Confusion = Confusion.new("user://t_confusionkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "confusion_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "confusion_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -31,12 +31,13 @@ extends RefCounted
 
 const PLAFOND: int = 64
 var config: Dictionary = {}
+var horloge: Callable = Callable()
 var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_testcleanup_check(args: Dictionary) -> Dictionary:
-	var test: String = String(args.get("test", "")).strip_edges()
-	var residus: String = String(args.get("residus", "")).strip_edges()
+	var test: String = str(args.get("test", "")).strip_edges()
+	var residus: String = str(args.get("residus", "")).strip_edges()
 	if test == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "test requis"}
@@ -85,7 +86,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		pass
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -100,7 +101,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -137,7 +138,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 '@
@@ -150,37 +151,37 @@ var k2: TestCleanup = TestCleanup.new()
 func test_testcleanup_check() -> String:
 	var r: Dictionary = k2.run("testcleanup_check", {"test": "memorchkit", "residus": "a.tmp,b.log"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec testcleanup_check"))
+		return str(r.get("error", "echec testcleanup_check"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -208,7 +209,7 @@ func test_stats() -> String:
 func test_determinisme() -> String:
 	var r1: Dictionary = k2.run("testcleanup_check", {"test": "memorchkit", "residus": "a.tmp,b.log"})
 	var r2: Dictionary = k2.run("testcleanup_check", {"test": "memorchkit", "residus": "a.tmp,b.log"})
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "resultat non deterministe"
 	return ""
 

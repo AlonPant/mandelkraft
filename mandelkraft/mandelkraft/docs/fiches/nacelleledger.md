@@ -1,0 +1,10 @@
+kit=13762
+ver=14761
+den=14000
+lot=1377.1
+volet=138
+nomkit=nacelleledgerkit
+gdb=nacelleledger
+cls=NACELLELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/nacelle/nacelleledger.gd
+resume=metier nacelleledger : Nacelles de pivert : etat des evenements horodate pour la famille nacelle, acteur direct du volet 138.

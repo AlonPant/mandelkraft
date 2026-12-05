@@ -1,0 +1,10 @@
+kit=13257
+ver=14256
+den=14000
+lot=1326.6
+volet=133
+nomkit=chauxgatekit
+gdb=chauxgate
+cls=CHAUXGATEKIT
+chemin=addons/mandelkrafter/ai/kits/chaux/chauxgate.gd
+resume=metier chauxgate : Chaux de ciseau : porte d acces avec erreurs explicites et reprise a la barre pour la famille chaux, acteur direct du volet 133.

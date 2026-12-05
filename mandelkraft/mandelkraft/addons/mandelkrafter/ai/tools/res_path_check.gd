@@ -23,7 +23,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_respathcheck_scan(args: Dictionary) -> Dictionary:
@@ -41,7 +41,7 @@ func _t_respathcheck_scan(args: Dictionary) -> Dictionary:
 			if nb >= PLAFOND_REFS:
 				break
 			nb += 1
-			var chemin: String = String(p)
+			var chemin: String = str(p)
 			if chemin == "" or not chemin.begins_with("res://"):
 				cassees.append(f + " : " + chemin)
 			elif not existantes.has(chemin):
@@ -113,7 +113,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -125,7 +125,7 @@ func _t_respathcheck_export(args: Dictionary) -> Dictionary:
 
 func _t_respathcheck_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

@@ -1,0 +1,10 @@
+kit=13353
+ver=14352
+den=14000
+lot=1336.2
+volet=134
+nomkit=doleriteledgerkit
+gdb=doleriteledger
+cls=DOLERITELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/dolerite/doleriteledger.gd
+resume=metier doleriteledger : Dolerites de flacon : etat des evenements horodate pour la famille dolerite, acteur direct du volet 134.

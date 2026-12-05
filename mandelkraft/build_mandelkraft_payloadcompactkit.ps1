@@ -54,12 +54,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_payloadcompact_pack(args: Dictionary) -> Dictionary:
 	## compacte une charge : blocs (lignes) repetes remplaces par un marqueur de repetition.
-	var charge: String = String(args.get("charge", ""))
+	var charge: String = str(args.get("charge", ""))
 	if charge == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "charge manquante"}
@@ -125,7 +125,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "payloadcompact_pack", "charge": "ligne longue numero un\nligne longue numero un\nautre"})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("[repete]"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("[repete]"):
 	echecs += 1
 	notes.append("deduplication attendue")
 var r2: Dictionary = run({"action": "payloadcompact_pack", "charge": ""})
@@ -151,7 +151,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "historique": historique, "octets_avant": octets_avant, "octets_apres": octets_apres, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("historique") and typeof(d["historique"]) == TYPE_ARRAY:
 		historique = d["historique"]
@@ -169,7 +169,7 @@ func _t_payloadcompact_export(args: Dictionary) -> Dictionary:
 
 func _t_payloadcompact_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -254,14 +254,14 @@ func _k() -> PayloadCompact:
 func test_deduplication() -> bool:
 	var k: PayloadCompact = _k()
 	var r: Dictionary = k.run({"action": "payloadcompact_pack", "charge": "bloc repetition test\nbloc repetition test\nfin"})
-	if not String(r.get("resultat", "")).contains("[repete]"):
+	if not str(r.get("resultat", "")).contains("[repete]"):
 		return false
 	return true
 
 func test_court_non_deduplique() -> bool:
 	var k: PayloadCompact = _k()
 	var r: Dictionary = k.run({"action": "payloadcompact_pack", "charge": "court\ncourt\nfin"})
-	if String(r.get("resultat", "")).contains("[repete]"):
+	if str(r.get("resultat", "")).contains("[repete]"):
 		return false
 	return true
 
@@ -282,7 +282,7 @@ func test_charge_vide() -> bool:
 func test_stats_vides() -> bool:
 	var k: PayloadCompact = _k()
 	var r: Dictionary = k.run({"action": "payloadcompact_stats"})
-	if not String(r.get("resultat", "")).contains("aucun compactage"):
+	if not str(r.get("resultat", "")).contains("aucun compactage"):
 		return false
 	return true
 
@@ -290,7 +290,7 @@ func test_stats_cumulees() -> bool:
 	var k: PayloadCompact = _k()
 	k.run({"action": "payloadcompact_pack", "charge": "bloc repetition test\nbloc repetition test"})
 	var r: Dictionary = k.run({"action": "payloadcompact_stats"})
-	if not String(r.get("resultat", "")).contains("1 charge(s)"):
+	if not str(r.get("resultat", "")).contains("1 charge(s)"):
 		return false
 	return true
 
@@ -315,12 +315,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "payloadcompact_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: PayloadCompact = PayloadCompact.new("user://t_payloadcompactkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "payloadcompact_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "payloadcompact_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

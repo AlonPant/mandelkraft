@@ -103,21 +103,21 @@ func _ecrire_atomique(chemin: String, donnees: Dictionary) -> bool:
 	return true
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
-	var chemin: String = String(args.get("store", STORE_DEFAUT))
+	var action: String = str(args.get("action", ""))
+	var chemin: String = str(args.get("store", STORE_DEFAUT))
 	var racine: Dictionary = _lire_store(chemin)
 	var epingles: Dictionary = racine.get("epingles", {}) as Dictionary
 	if action == "ajouter":
-		var cle: String = String(args.get("cle", ""))
+		var cle: String = str(args.get("cle", ""))
 		if cle == "":
 			return {"ok": false, "error": "cle manquante"}
 		if epingles.has(cle):
 			return {"ok": false, "error": "entree deja epinglee : " + cle}
 		if epingles.size() >= PLAFOND_EPINGLES:
 			return {"ok": false, "error": "plafond de " + str(PLAFOND_EPINGLES) + " epingles atteint"}
-		epingles[cle] = {"motif": String(args.get("motif", "")), "horodatage": _maintenant(args)}
+		epingles[cle] = {"motif": str(args.get("motif", "")), "horodatage": _maintenant(args)}
 	elif action == "retirer":
-		var cle_r: String = String(args.get("cle", ""))
+		var cle_r: String = str(args.get("cle", ""))
 		if not epingles.has(cle_r):
 			return {"ok": false, "error": "entree non epinglee : " + cle_r}
 		epingles.erase(cle_r)
@@ -170,7 +170,7 @@ func self_test() -> Dictionary:
 	var r7: Dictionary = run({"action": "ajouter", "cle": "pref", "motif": "reglages utilisateur", "store": chemin, "maintenant": 2000})
 	var store_r7: Dictionary = _lire_store(chemin).get("epingles", {}) as Dictionary
 	var pref_r7: Dictionary = store_r7.get("pref", {}) as Dictionary
-	if not bool(r7.get("ok", false)) or String(pref_r7.get("motif", "")) != "reglages utilisateur":
+	if not bool(r7.get("ok", false)) or str(pref_r7.get("motif", "")) != "reglages utilisateur":
 		echecs += 1
 		notes.append("motif : enregistrement attendu")
 	var gros: Dictionary = {"epingles": {}}
@@ -218,7 +218,7 @@ func _lire_store(chemin: String) -> Dictionary:
 	return {}
 
 func run(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("store", STORE_DEFAUT))
+	var chemin: String = str(args.get("store", STORE_DEFAUT))
 	var epingles: Dictionary = _lire_store(chemin).get("epingles", {}) as Dictionary
 	var cles: Array = []
 	for cle in epingles.keys():
@@ -230,20 +230,20 @@ func run(args: Dictionary) -> Dictionary:
 		if compteur >= PLAFOND_LISTE:
 			break
 		var e: Dictionary = epingles[cle] as Dictionary
-		liste.append({"cle": cle, "motif": String(e.get("motif", ""))})
+		liste.append({"cle": cle, "motif": str(e.get("motif", ""))})
 		compteur += 1
 	var evictions: Array = args.get("evictions", []) as Array
 	var protegees: Array = []
 	var libres: Array = []
 	for ev in evictions:
-		var cle_ev: String = String(ev)
+		var cle_ev: String = str(ev)
 		if epingles.has(cle_ev):
 			protegees.append(cle_ev)
 		else:
 			libres.append(cle_ev)
 	var lignes: Array = []
 	for l in liste:
-		lignes.append(String(l.get("cle", "")) + " (" + String(l.get("motif", "")) + ")")
+		lignes.append(str(l.get("cle", "")) + " (" + str(l.get("motif", "")) + ")")
 	if evictions.size() > 0:
 		lignes.append("evictions protegees : " + str(protegees.size()) + ", libres : " + str(libres.size()))
 	return {"ok": true, "epingles": liste, "total": epingles.size(), "protegees": protegees, "libres": libres, "resultat": "\n".join(lignes) if lignes.size() > 0 else "aucune epingle"}
@@ -278,17 +278,17 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("evictions : bilan protege, autre libre attendus")
 	var epingles: Array = r2.get("epingles", []) as Array
-	if epingles.size() != 2 or String((epingles[0] as Dictionary).get("cle", "")) != "bilan":
+	if epingles.size() != 2 or str((epingles[0] as Dictionary).get("cle", "")) != "bilan":
 		echecs += 1
 		notes.append("liste triee : bilan attendu en premier")
-	if String(r1.get("resultat", "")) != "aucune epingle":
+	if str(r1.get("resultat", "")) != "aucune epingle":
 		echecs += 1
 		notes.append("store absent : rapport aucune epingle attendu")
-	if String(r2.get("resultat", "")).find("bilan (permanent)") < 0:
+	if str(r2.get("resultat", "")).find("bilan (permanent)") < 0:
 		echecs += 1
 		notes.append("rapport : motif entre parentheses attendu")
 	var r2b: Dictionary = run({"store": chemin})
-	if String(r2b.get("resultat", "")).find("evictions protegees") >= 0:
+	if str(r2b.get("resultat", "")).find("evictions protegees") >= 0:
 		echecs += 1
 		notes.append("sans evictions : pas de ligne de bilan attendue")
 	var gros: Dictionary = {"epingles": {}}
@@ -308,7 +308,7 @@ func self_test() -> Dictionary:
 	ft.close()
 	var r4: Dictionary = run({"store": chemin})
 	var liste_r4: Array = r4.get("epingles", []) as Array
-	if String((liste_r4[0] as Dictionary).get("cle", "")) != "azerty":
+	if str((liste_r4[0] as Dictionary).get("cle", "")) != "azerty":
 		echecs += 1
 		notes.append("tri alphabetique : azerty attendu en premier")
 	DirAccess.remove_absolute(chemin)

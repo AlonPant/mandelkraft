@@ -1,0 +1,10 @@
+kit=13918
+ver=14917
+den=14000
+lot=1392.7
+volet=140
+nomkit=petroledrillkit
+gdb=petroledrill
+cls=PETROLEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/petrole/petroledrill.gd
+resume=metier petroledrill : Petroles de sechoir : exercice complet de bout en bout avec rapport pour la famille petrole, acteur direct du volet 140.

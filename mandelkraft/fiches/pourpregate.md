@@ -1,0 +1,1 @@
+kit: 25766\nvolet: 258\nlot: 2577\nnomkit: pourpregatekit\ngdb: pourpregate\nchemin: ia/pourpre/pourpregate.gd\nversion: 26765\nden: 26000\nresume: Pourpres de cardinal : porte d acces avec erreurs explicites et reprise a la barre pour la famille pourpre, acteur direct du volet 258.\noutils: pourpregate_run, pourpregate_report\n

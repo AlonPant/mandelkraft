@@ -47,7 +47,7 @@ func test_ordre_incoherent() -> bool:
 func test_dependance_absente() -> bool:
 	var k: AutoloadOrder = _k()
 	var r: Dictionary = k.run({"action": "autoloadorder_check", "ordre": ["a"], "dependances": {"a": ["fantome"]}})
-	if not String(r.get("resultat", "")).contains("n est pas un autoload"):
+	if not str(r.get("resultat", "")).contains("n est pas un autoload"):
 		return false
 	return true
 
@@ -68,7 +68,7 @@ func test_check_vide() -> bool:
 func test_ordre_affiche() -> bool:
 	var k: AutoloadOrder = _k()
 	var r: Dictionary = k.run({"action": "autoloadorder_check", "ordre": ["a", "b"], "dependances": {"b": ["a"]}})
-	if not String(r.get("resultat", "")).contains("ordre : a, b"):
+	if not str(r.get("resultat", "")).contains("ordre : a, b"):
 		return false
 	return true
 
@@ -93,12 +93,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "autoloadorder_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AutoloadOrder = AutoloadOrder.new("user://t_autoloadorderkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "autoloadorder_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "autoloadorder_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

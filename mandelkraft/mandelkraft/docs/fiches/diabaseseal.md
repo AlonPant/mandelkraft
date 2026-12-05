@@ -1,0 +1,10 @@
+kit=13338
+ver=14337
+den=14000
+lot=1334.7
+volet=134
+nomkit=diabasesealkit
+gdb=diabaseseal
+cls=DIABASESEALKIT
+chemin=addons/mandelkrafter/ai/kits/diabase/diabaseseal.gd
+resume=metier diabaseseal : Diabases de cuir : registre canonique signe pour la famille diabase, acteur direct du volet 134.

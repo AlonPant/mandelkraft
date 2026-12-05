@@ -33,14 +33,14 @@ func _k() -> Lineage:
 func test_sans_dependance() -> bool:
 	var k: Lineage = _k()
 	var r: Dictionary = k.run({"action": "lineage_build", "module": "a", "requiert": []})
-	if not String(r.get("resultat", "")).contains("aucune dependance"):
+	if not str(r.get("resultat", "")).contains("aucune dependance"):
 		return false
 	return true
 
 func test_dependance() -> bool:
 	var k: Lineage = _k()
 	var r: Dictionary = k.run({"action": "lineage_build", "module": "b", "requiert": ["a"]})
-	if not String(r.get("resultat", "")).contains("requiert : a"):
+	if not str(r.get("resultat", "")).contains("requiert : a"):
 		return false
 	return true
 
@@ -96,12 +96,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "lineage_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Lineage = Lineage.new("user://t_lineagekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "lineage_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "lineage_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

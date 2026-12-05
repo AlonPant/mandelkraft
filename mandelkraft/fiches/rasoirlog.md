@@ -1,0 +1,1 @@
+kit: 25958\nvolet: 260\nlot: 2596\nnomkit: rasoirlogkit\ngdb: rasoirlog\nchemin: ia/rasoir/rasoirlog.gd\nversion: 26957\nden: 26000\nresume: Rasoirs de barbier : journal avec rotation et lecture rejouable pour la famille rasoir, acteur direct du volet 260.\noutils: rasoirlog_run, rasoirlog_report\n

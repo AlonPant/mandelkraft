@@ -1,0 +1,10 @@
+kit=13626
+ver=14625
+den=14000
+lot=1363.5
+volet=137
+nomkit=keroseneledgerkit
+gdb=keroseneledger
+cls=KEROSENELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/kerosene/keroseneledger.gd
+resume=metier keroseneledger : Kerosenes de moucharabieh : etat des evenements horodate pour la famille kerosene, acteur direct du volet 137.

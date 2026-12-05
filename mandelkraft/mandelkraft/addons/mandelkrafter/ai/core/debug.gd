@@ -28,6 +28,7 @@ class MetierDebugKit:
 	const MAX_DEPTH: int = 12
 
 	func audit_dir(root: String) -> Dictionary:
+		var problems: Array = []
 		var out: Dictionary = {"ok": false, "error": "", "files": 0, "problems": []}
 		var src: String = root.strip_edges()
 		if src == "":
@@ -36,7 +37,6 @@ class MetierDebugKit:
 		if not DirAccess.dir_exists_absolute(src):
 			out["error"] = "dossier introuvable : " + src
 			return out
-		var problems: Array = []
 		var counter: Dictionary = {"files": 0}
 		_audit_walk(src, problems, counter, 0)
 		out["ok"] = true
@@ -104,14 +104,14 @@ class MetierDebugKit:
 		return out
 
 	func autoloads_report(root_node: Node) -> Dictionary:
+		var presents: Array = []
+		var absents: Array = []
 		var out: Dictionary = {"ok": false, "error": "", "presents": [], "absents": []}
 		if root_node == null:
 			out["error"] = "noeud racine absent"
 			return out
-		var presents: Array = []
-		var absents: Array = []
 		for a_name in EXPECTED_AUTOLOADS:
-			var n: String = String(a_name)
+			var n: String = str(a_name)
 			if root_node.get_node_or_null(n) != null:
 				presents.append(n)
 			else:
@@ -251,8 +251,8 @@ class MetierDebugKit2:
 	func _verif_fichiers() -> Dictionary:
 		var manquants: Array = []
 		for c in fichiers_critiques:
-			if not ResourceLoader.exists(String(c)) and not FileAccess.file_exists(String(c)):
-				manquants.append(String(c))
+			if not ResourceLoader.exists(str(c)) and not FileAccess.file_exists(str(c)):
+				manquants.append(str(c))
 		if manquants.is_empty():
 			return {"nom": "fichiers", "ok": true, "detail": str(fichiers_critiques.size()) + " fichiers critiques presents"}
 		return {"nom": "fichiers", "ok": false, "detail": "manquants : " + ", ".join(manquants)}
@@ -272,7 +272,7 @@ class MetierDebugKit2:
 			var cb: Callable = _checks[n] as Callable
 			var r: Variant = cb.call()
 			var detail: String = str(r)
-			checks.append({"nom": "perso:" + String(n), "ok": detail == "", "detail": detail})
+			checks.append({"nom": "perso:" + str(n), "ok": detail == "", "detail": detail})
 		var echecs: int = 0
 		for c in checks:
 			var d: Dictionary = c as Dictionary
@@ -290,7 +290,7 @@ class MetierDebugKit2:
 			var marque: String = "OK  "
 			if not bool(d.get("ok", false)):
 				marque = "ECHEC"
-			lignes.append(marque + " " + String(d.get("nom", "")) + " : " + String(d.get("detail", "")))
+			lignes.append(marque + " " + str(d.get("nom", "")) + " : " + str(d.get("detail", "")))
 		var bilan: String = "environnement : " + str(checks.size()) + " verifications, " + str(int(r.get("echecs", 0))) + " echec(s)"
 		return bilan + "\n" + "\n".join(lignes)
 
@@ -369,11 +369,12 @@ class MetierDebugKit3:
 	func providers() -> Array:
 		var out: Array = []
 		for k in _providers:
-			out.append(String(k))
+			out.append(str(k))
 		out.sort()
 		return out
 
 	func snapshot() -> Dictionary:
+		var octets: int = 0
 		var out: Dictionary = {"ok": false, "error": "", "cles": 0, "octets": 0}
 		var etat: Dictionary = {}
 		for k in _providers:
@@ -382,7 +383,7 @@ class MetierDebugKit3:
 				continue
 			var v: Variant = c.call()
 			if typeof(v) == TYPE_DICTIONARY or typeof(v) == TYPE_STRING or typeof(v) == TYPE_INT or typeof(v) == TYPE_FLOAT or typeof(v) == TYPE_BOOL:
-				etat[String(k)] = v
+				etat[str(k)] = v
 		var tmp: String = chemin_fichier + ".tmp"
 		var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
 		if f == null:
@@ -397,7 +398,6 @@ class MetierDebugKit3:
 			return out
 		out["ok"] = true
 		out["cles"] = etat.size()
-		var octets: int = 0
 		var fv: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
 		if fv != null:
 			octets = fv.get_length()
@@ -482,27 +482,27 @@ class MetierDebugKit4:
 		var re_const: RegEx = _re("^\\s*const\\s+(\\w+)")
 		for line in lines:
 			var m: RegExMatch = re_class.search(line)
-			if m != null and String(out["class"]) == "":
-				out["class"] = String(m.get_string(1))
+			if m != null and str(out["class"]) == "":
+				out["class"] = str(m.get_string(1))
 			m = re_ext.search(line)
-			if m != null and String(out["extends"]) == "":
-				out["extends"] = String(m.get_string(1))
+			if m != null and str(out["extends"]) == "":
+				out["extends"] = str(m.get_string(1))
 			m = re_func.search(line)
 			if m != null:
-				(out["functions"] as Array).append(String(m.get_string(1)))
+				(out["functions"] as Array).append(str(m.get_string(1)))
 			m = re_sig.search(line)
 			if m != null:
-				(out["signals"] as Array).append(String(m.get_string(1)))
+				(out["signals"] as Array).append(str(m.get_string(1)))
 			m = re_var.search(line)
 			if m != null:
-				(out["vars"] as Array).append(String(m.get_string(1)))
+				(out["vars"] as Array).append(str(m.get_string(1)))
 			else:
 				m = re_evar.search(line)
 				if m != null:
-					(out["vars"] as Array).append(String(m.get_string(1)))
+					(out["vars"] as Array).append(str(m.get_string(1)))
 			m = re_const.search(line)
 			if m != null:
-				(out["consts"] as Array).append(String(m.get_string(1)))
+				(out["consts"] as Array).append(str(m.get_string(1)))
 		return out
 
 	static func list_symbols_file(path: String) -> String:
@@ -516,10 +516,10 @@ class MetierDebugKit4:
 		f.close()
 		var s: Dictionary = extract_symbols(code)
 		var out: String = "symboles de " + path + " :"
-		if String(s["class"]) != "":
-			out += "\nclasse : " + String(s["class"])
-		if String(s["extends"]) != "":
-			out += "\nherite : " + String(s["extends"])
+		if str(s["class"]) != "":
+			out += "\nclasse : " + str(s["class"])
+		if str(s["extends"]) != "":
+			out += "\nherite : " + str(s["extends"])
 		out += "\nfonctions (" + str((s["functions"] as Array).size()) + ") : " + _join(s["functions"])
 		out += "\nsignaux (" + str((s["signals"] as Array).size()) + ") : " + _join(s["signals"])
 		out += "\nvariables (" + str((s["vars"] as Array).size()) + ") : " + _join(s["vars"])
@@ -532,34 +532,34 @@ class MetierDebugKit4:
 		var owners: Dictionary = {}
 		var codes: Dictionary = {}
 		for fp in files:
-			var path: String = String(fp)
+			var path: String = str(fp)
 			var code: String = _read(path)
 			codes[path] = code
 			var s: Dictionary = extract_symbols(code)
 			for group in ["functions", "signals", "vars", "consts"]:
 				for sym in (s[group] as Array):
-					var key: String = String(sym)
+					var key: String = str(sym)
 					if not owners.has(key):
 						owners[key] = []
 					(owners[key] as Array).append(path)
 		var report: String = "carte des dependances (" + str(files.size()) + " fichiers .gd) :\n"
 		for fp in files:
-			var path: String = String(fp)
-			var code: String = String(codes[path])
+			var path: String = str(fp)
+			var code: String = str(codes[path])
 			var deps: Dictionary = {}
 			for key in owners.keys():
 				var owners_list: Array = owners[key]
 				if owners_list.size() > 1:
 					continue
-				var def_file: String = String(owners_list[0])
+				var def_file: String = str(owners_list[0])
 				if def_file == path:
 					continue
-				if code.contains(String(key)):
+				if code.contains(str(key)):
 					deps[def_file] = true
 			if deps.size() > 0:
 				var names: PackedStringArray = PackedStringArray()
 				for d in deps.keys():
-					names.append(String(d))
+					names.append(str(d))
 				names.sort()
 				report += "- " + path + " depend de : " + ", ".join(names) + "\n"
 			if report.length() > MAX_REPORT:
@@ -570,7 +570,7 @@ class MetierDebugKit4:
 	static func _join(arr: Variant) -> String:
 		var names: PackedStringArray = PackedStringArray()
 		for x in arr:
-			names.append(String(x))
+			names.append(str(x))
 		if names.is_empty():
 			return "(aucun)"
 		return ", ".join(names)
@@ -703,6 +703,9 @@ class MetierDebugKit6:
 	const LOG_PROJECT: String = "res://../project_final_log.txt"
 
 	func scan_file(path: String) -> Dictionary:
+		var lignes: int = 0
+		var erreurs: int = 0
+		var infos: int = 0
 		var out: Dictionary = {"ok": false, "error": "", "lignes": 0, "erreurs": 0, "infos": 0, "dernieres_erreurs": []}
 		var src: String = path.strip_edges()
 		if src == "":
@@ -716,9 +719,6 @@ class MetierDebugKit6:
 			out["error"] = "lecture impossible : " + src
 			return out
 		var dernieres: Array = []
-		var lignes: int = 0
-		var erreurs: int = 0
-		var infos: int = 0
 		while not f.eof_reached():
 			var line: String = f.get_line()
 			if line == "" and f.eof_reached():
@@ -744,7 +744,7 @@ class MetierDebugKit6:
 		var journaux: Dictionary = {}
 		var echecs: int = 0
 		for c in chemins:
-			var chemin: String = String(c)
+			var chemin: String = str(c)
 			var r: Dictionary = scan_file(chemin)
 			journaux[chemin] = r
 			if bool(r.get("ok", false)) and int(r.get("erreurs", 0)) > 0:
@@ -754,7 +754,7 @@ class MetierDebugKit6:
 
 	func summary(r: Dictionary) -> String:
 		if not bool(r.get("ok", false)):
-			return "journal illisible : " + String(r.get("error", ""))
+			return "journal illisible : " + str(r.get("error", ""))
 		return "lignes=" + str(int(r.get("lignes", 0))) + " erreurs=" + str(int(r.get("erreurs", 0))) + " infos=" + str(int(r.get("infos", 0)))
 
 class MetierDebugKit7:
@@ -800,6 +800,7 @@ class MetierDebugKit7:
 		dir.list_dir_end()
 
 	func measure(root: String) -> Dictionary:
+		var top: Array = []
 		var out: Dictionary = {"ok": false, "error": "", "octets": 0, "fichiers": 0, "top": []}
 		var src: String = root.strip_edges()
 		if src == "":
@@ -811,11 +812,10 @@ class MetierDebugKit7:
 		_tailles = {}
 		var compteur: Dictionary = {"fichiers": 0, "octets": 0}
 		_walk(src, compteur, 0)
-		var top: Array = []
 		var cles: Array = _tailles.keys()
 		cles.sort_custom(Callable(self, "_taille_decroissante"))
 		for i: int in range(mini(MAX_TOP, cles.size())):
-			var chemin: String = String(cles[i])
+			var chemin: String = str(cles[i])
 			top.append({"fichier": chemin, "octets": int(_tailles[chemin])})
 		out["ok"] = true
 		out["octets"] = int(compteur["octets"])
@@ -825,12 +825,12 @@ class MetierDebugKit7:
 
 	func report(r: Dictionary) -> String:
 		if not bool(r.get("ok", false)):
-			return "mesure impossible : " + String(r.get("error", ""))
+			return "mesure impossible : " + str(r.get("error", ""))
 		var lignes: Array = []
 		lignes.append("dossier : " + str(int(r.get("octets", 0))) + " octets, " + str(int(r.get("fichiers", 0))) + " fichiers")
 		for t in (r.get("top", []) as Array):
 			var d: Dictionary = t as Dictionary
-			lignes.append("  " + String(d.get("fichier", "")) + " : " + str(int(d.get("octets", 0))) + " octets")
+			lignes.append("  " + str(d.get("fichier", "")) + " : " + str(int(d.get("octets", 0))) + " octets")
 		return "\n".join(lignes)
 
 
@@ -846,46 +846,46 @@ func _t_debugkit_run(args: Dictionary) -> Dictionary:
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("debugkit_run : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "debugkit_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "debugkit_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_debugkit_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierDebugKit2 = MetierDebugKit2.new()
 	var a: Dictionary = {}
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("debugkit_bilan : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "debugkit_bilan : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "debugkit_bilan : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -913,8 +913,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : debugkit_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : debugkit_bilan refuse"}
-	var va: String = String(ra.get("resultat", ""))
-	var vb: String = String(rb.get("resultat", ""))
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -923,7 +923,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("probe", PROBE)).strip_edges()
+	var brut: String = str(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -932,11 +932,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = String(morceaux[cg])
+		var tok: String = str(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if String(ws[wi]) != "":
+			if str(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -951,11 +951,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["debugkit_run", "debugkit_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"debugkit_run": "_t_debugkit_run", "debugkit_bilan": "_t_debugkit_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = String(args.get("valeur", ""))
+	var valeur: String = str(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -971,14 +971,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + String(journal[i]))
+		lignes.append(str(i + 1) + " : " + str(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges()
+	var motif: String = str(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -1022,11 +1022,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -1052,7 +1052,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -1064,15 +1064,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "debugkit_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

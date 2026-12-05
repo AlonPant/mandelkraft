@@ -1,0 +1,10 @@
+kit=13550
+ver=14549
+den=14000
+lot=1355.9
+volet=136
+nomkit=helleborepickkit
+gdb=helleborepick
+cls=HELLEBOREPICKKIT
+chemin=addons/mandelkrafter/ai/kits/hellebore/helleborepick.gd
+resume=metier helleborepick : Hellebores de lumiere : echantillonneur selectif pondere pour la famille hellebore, acteur direct du volet 136.

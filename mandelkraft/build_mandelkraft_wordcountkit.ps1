@@ -88,13 +88,13 @@ func top_mots(r: Dictionary, n: int = 10) -> Array:
 	var freq: Dictionary = r.get("freq", {})
 	var entrees: Array = []
 	for k: Variant in freq.keys():
-		entrees.append({"mot": String(k), "n": int(freq.get(k, 0))})
+		entrees.append({"mot": str(k), "n": int(freq.get(k, 0))})
 	entrees.sort_custom(Callable(self, "_tri_freq"))
 	return entrees.slice(0, clampi(n, 1, 100))
 
 func report(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
-		return "wc : ERREUR : " + String(r.get("error", ""))
+		return "wc : ERREUR : " + str(r.get("error", ""))
 	return "wc : " + str(int(r.get("mots", 0))) + " mots, " + str(int(r.get("lignes", 0))) + " lignes, " + str(int(r.get("caracteres", 0))) + " caracteres, " + str(int(r.get("uniques", 0))) + " mots uniques"
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/word_count.gd" $WordCount
@@ -149,7 +149,7 @@ func test_top_mots() -> String:
 	if top.size() != 2:
 		return "top de 2 attendu"
 	var premier: Dictionary = top[0]
-	if String(premier.get("mot", "")) != "le" or int(premier.get("n", 0)) != 3:
+	if str(premier.get("mot", "")) != "le" or int(premier.get("n", 0)) != 3:
 		return "le mot le plus frequent devrait etre le (x3) : " + str(premier)
 	return ""
 
@@ -178,18 +178,18 @@ func test_fichier_absent() -> String:
 	var r: Dictionary = w.call("count_fichier", "user://mk_wordcountkit_test/absent.txt")
 	if bool(r.get("ok", false)):
 		return "un fichier absent devrait echouer"
-	if not String(r.get("error", "")).contains("absent"):
+	if not str(r.get("error", "")).contains("absent"):
 		return "l erreur devrait expliquer l absence : " + str(r)
 	return ""
 
 func test_report() -> String:
 	var w: RefCounted = _fresh()
-	var rep: String = String(w.call("report", {"ok": false, "error": "test"}))
+	var rep: String = str(w.call("report", {"ok": false, "error": "test"}))
 	if not rep.contains("ERREUR"):
 		return "le report d erreur devrait expliquer"
 	var r: Dictionary = w.call("count_texte", "un deux trois")
-	if not String(w.call("report", r)).contains("3 mots"):
-		return "le report devrait citer le nombre de mots : " + String(w.call("report", r))
+	if not str(w.call("report", r)).contains("3 mots"):
+		return "le report devrait citer le nombre de mots : " + str(w.call("report", r))
 	return ""
 '@
 Write-FileUtf8 "$TargetDir/tests/word_count_test.gd" $WordCountTest
@@ -211,8 +211,8 @@ var last_report: String = ""
 
 func _extension(nom: String) -> String:
 	for ext in EXTENSIONS:
-		if nom.ends_with(String(ext)):
-			return String(ext)
+		if nom.ends_with(str(ext)):
+			return str(ext)
 	return ""
 
 func _compte_fichier(chemin: String, ext: String, par_ext: Dictionary, total: Array) -> void:
@@ -272,11 +272,11 @@ func count(dossier: String) -> Dictionary:
 
 func report(res: Dictionary) -> String:
 	if not bool(res.get("ok", false)):
-		last_report = "erreur : " + String(res.get("error", ""))
+		last_report = "erreur : " + str(res.get("error", ""))
 		return last_report
 	var exts: Array = []
 	for ext in res.get("par_ext", {}).keys():
-		exts.append(String(ext))
+		exts.append(str(ext))
 	exts.sort()
 	var tries: Array = []
 	while exts.size() > 0:
@@ -415,14 +415,14 @@ func test_rapport() -> String:
 	_ecrire("k.gd", "a\n")
 	var l: RefCounted = _mod()
 	var r: Dictionary = l.call("count", TMP)
-	var rep: String = String(l.call("report", r))
+	var rep: String = str(l.call("report", r))
 	if not rep.contains(".gd"):
 		return "le rapport devrait citer l extension .gd"
 	return ""
 
 func _init() -> void:
 	var echecs: Array = []
-	for m in [
+	for m in [:
 		"test_dossier_absent", "test_comptage_simple", "test_extension_non_suivie",
 		"test_plusieurs_extensions", "test_lignes_avec_espaces", "test_total_global",
 		"test_fichiers_compte", "test_rapport"
@@ -570,7 +570,7 @@ func test_tri_alphabetique() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("dedoublonne", "c\na\nb", false, "alphabetique")
 	var lignes: Array = r.get("lignes", [])
-	if String(lignes[0]) != "a":
+	if str(lignes[0]) != "a":
 		return "tri : a attendu en premier"
 	return ""
 
@@ -578,7 +578,7 @@ func test_tri_frequence() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("dedoublonne", "z\nz\na", false, "frequence")
 	var lignes: Array = r.get("lignes", [])
-	if String(lignes[0]) != "z":
+	if str(lignes[0]) != "z":
 		return "tri frequence : z attendu en premier"
 	return ""
 
@@ -601,8 +601,8 @@ func test_extras() -> String:
 func test_report() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("dedoublonne", "a\na", false, "alphabetique")
-	if String(t.call("report", r)) != "unique : 1 / 2":
-		return "report : inattendu " + String(t.call("report", r))
+	if str(t.call("report", r)) != "unique : 1 / 2":
+		return "report : inattendu " + str(t.call("report", r))
 	return ""
 '@
 Write-FileUtf8 "$TargetDir/tests/uniq_tool_test.gd" $UniqToolTest

@@ -1,0 +1,1 @@
+kit: 25872\nvolet: 259\nlot: 2588\nnomkit: quartzdrillkit\ngdb: quartzdrill\nchemin: ia/quartz/quartzdrill.gd\nversion: 26871\nden: 26000\nresume: Quartz de filon : exercice complet de bout en bout avec rapport pour la famille quartz, acteur direct du volet 259.\noutils: quartzdrill_run, quartzdrill_report\n

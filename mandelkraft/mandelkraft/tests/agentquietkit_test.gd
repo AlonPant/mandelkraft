@@ -33,7 +33,7 @@ func _k() -> AgentQuiet:
 func test_set_muette() -> bool:
 	var k: AgentQuiet = _k()
 	var r: Dictionary = k.run({"action": "agentquiet_set", "categorie": "progres", "muette": true})
-	if not String(r.get("resultat", "")).contains("progres : muet"):
+	if not str(r.get("resultat", "")).contains("progres : muet"):
 		return false
 	return true
 
@@ -41,7 +41,7 @@ func test_set_audible() -> bool:
 	var k: AgentQuiet = _k()
 	k.run({"action": "agentquiet_set", "categorie": "progres", "muette": true})
 	var r: Dictionary = k.run({"action": "agentquiet_set", "categorie": "progres", "muette": false})
-	if not String(r.get("resultat", "")).contains("audible"):
+	if not str(r.get("resultat", "")).contains("audible"):
 		return false
 	return true
 
@@ -56,7 +56,7 @@ func test_status() -> bool:
 	var k: AgentQuiet = _k()
 	k.run({"action": "agentquiet_set", "categorie": "details", "muette": true})
 	var r: Dictionary = k.run({"action": "agentquiet_status"})
-	if not String(r.get("resultat", "")).contains("muettes : 1/3"):
+	if not str(r.get("resultat", "")).contains("muettes : 1/3"):
 		return false
 	return true
 
@@ -64,7 +64,7 @@ func test_essentiel_toujours() -> bool:
 	var k: AgentQuiet = _k()
 	k.run({"action": "agentquiet_set", "categorie": "progres", "muette": true})
 	var r: Dictionary = k.run({"action": "agentquiet_status"})
-	if not String(r.get("resultat", "")).contains("essentiel : toujours affiche"):
+	if not str(r.get("resultat", "")).contains("essentiel : toujours affiche"):
 		return false
 	return true
 
@@ -98,12 +98,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agentquiet_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentQuiet = AgentQuiet.new("user://t_agentquietkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agentquiet_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agentquiet_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

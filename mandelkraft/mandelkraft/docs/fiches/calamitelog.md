@@ -1,0 +1,10 @@
+kit=13212
+ver=14211
+den=14000
+lot=1322.1
+volet=133
+nomkit=calamitelogkit
+gdb=calamitelog
+cls=CALAMITELOGKIT
+chemin=addons/mandelkrafter/ai/kits/calamite/calamitelog.gd
+resume=metier calamitelog : Calamites de chariot : journal avec rotation et lecture rejouable pour la famille calamite, acteur direct du volet 133.

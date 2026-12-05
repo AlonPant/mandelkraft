@@ -1,0 +1,10 @@
+kit=13650
+ver=14649
+den=14000
+lot=1365.9
+volet=137
+nomkit=lichenpickkit
+gdb=lichenpick
+cls=LICHENPICKKIT
+chemin=addons/mandelkrafter/ai/kits/lichen/lichenpick.gd
+resume=metier lichenpick : Lichens de moulin : echantillonneur selectif pondere pour la famille lichen, acteur direct du volet 137.

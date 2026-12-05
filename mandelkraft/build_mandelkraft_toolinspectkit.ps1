@@ -51,36 +51,36 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolinspect_show(args: Dictionary) -> Dictionary:
 	## affiche le dernier appel d un TOOL (arguments, resultat, duree).
-	var tool: String = String(args.get("tool", "")).strip_edges()
+	var tool: String = str(args.get("tool", "")).strip_edges()
 	if tool == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tool manquant"}
 	for i: int in range(historique.size() - 1, -1, -1):
 		var e: Dictionary = historique[i]
-		if String(e.get("tool", "")) == tool:
+		if str(e.get("tool", "")) == tool:
 			var lignes: Array = []
-			lignes.append(tool + " (dernier appel " + String(e.get("horodatage", "")) + ")")
+			lignes.append(tool + " (dernier appel " + str(e.get("horodatage", "")) + ")")
 			lignes.append("arguments : " + str(e.get("arguments", {})))
-			lignes.append("resultat : " + String(e.get("resultat", "")))
+			lignes.append("resultat : " + str(e.get("resultat", "")))
 			lignes.append("duree : " + str(int(e.get("duree", 0))) + " ms")
 			return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 	return {"ok": false, "resultat": "", "error": "aucun appel enregistre pour " + tool}
 
 func _t_toolinspect_replay(args: Dictionary) -> Dictionary:
 	## rejoue le dernier appel d un TOOL hors effet : renvoie les arguments sans les executer.
-	var tool: String = String(args.get("tool", "")).strip_edges()
+	var tool: String = str(args.get("tool", "")).strip_edges()
 	if tool == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tool manquant"}
 	for i: int in range(historique.size() - 1, -1, -1):
 		var e: Dictionary = historique[i]
-		if String(e.get("tool", "")) == tool:
-			return {"ok": true, "resultat": "replay (hors effet) : " + String(e.get("tool", "")) + " " + str(e.get("arguments", {})), "error": "", "arguments": e.get("arguments", {})}
+		if str(e.get("tool", "")) == tool:
+			return {"ok": true, "resultat": "replay (hors effet) : " + str(e.get("tool", "")) + " " + str(e.get("arguments", {})), "error": "", "arguments": e.get("arguments", {})}
 	return {"ok": false, "resultat": "", "error": "aucun appel a rejouer pour " + tool}
 
 func enregistrer_appel(tool: String, arguments: Dictionary, resultat: String, duree: int) -> void:
@@ -123,7 +123,7 @@ func self_test() -> Dictionary:
 	var notes: PackedStringArray = PackedStringArray()
 enregistrer_appel("patch", {"fichier": "a.txt"}, "OK: ecrit", 12)
 var r1: Dictionary = run({"action": "toolinspect_show", "tool": "patch"})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("OK: ecrit"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("OK: ecrit"):
 	echecs += 1
 	notes.append("show attendu")
 var r2: Dictionary = run({"action": "toolinspect_replay", "tool": "patch"})
@@ -149,7 +149,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "historique": historique, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("historique") and typeof(d["historique"]) == TYPE_ARRAY:
 		historique = d["historique"]
@@ -163,7 +163,7 @@ func _t_toolinspect_export(args: Dictionary) -> Dictionary:
 
 func _t_toolinspect_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -250,7 +250,7 @@ func test_show_dernier() -> bool:
 	k.enregistrer_appel("t", {"a": 1}, "OK: r1", 5)
 	k.enregistrer_appel("t", {"a": 2}, "OK: r2", 6)
 	var r: Dictionary = k.run({"action": "toolinspect_show", "tool": "t"})
-	if not String(r.get("resultat", "")).contains("r2"):
+	if not str(r.get("resultat", "")).contains("r2"):
 		return false
 	return true
 
@@ -258,7 +258,7 @@ func test_replay_arguments() -> bool:
 	var k: ToolInspect = _k()
 	k.enregistrer_appel("t", {"fichier": "x"}, "OK", 1)
 	var r: Dictionary = k.run({"action": "toolinspect_replay", "tool": "t"})
-	if String(r.get("arguments", {}).get("fichier", "")) != "x":
+	if str(r.get("arguments", {}).get("fichier", "")) != "x":
 		return false
 	return true
 
@@ -283,7 +283,7 @@ func test_plafond() -> bool:
 	if k.historique.size() != PLAFOND_HISTORIQUE:
 		return false
 	var r: Dictionary = k.run({"action": "toolinspect_show", "tool": "t"})
-	if not String(r.get("resultat", "")).contains("139"):
+	if not str(r.get("resultat", "")).contains("139"):
 		return false
 	return true
 
@@ -315,12 +315,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "toolinspect_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ToolInspect = ToolInspect.new("user://t_toolinspectkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "toolinspect_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "toolinspect_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

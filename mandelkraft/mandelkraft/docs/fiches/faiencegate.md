@@ -1,0 +1,10 @@
+kit=13384
+ver=14383
+den=14000
+lot=1339.3
+volet=134
+nomkit=faiencegatekit
+gdb=faiencegate
+cls=FAIENCEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/faience/faiencegate.gd
+resume=metier faiencegate : Faiences de fourche : porte d acces avec erreurs explicites et reprise a la barre pour la famille faience, acteur direct du volet 134.

@@ -52,12 +52,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_blindspot_visiter(args: Dictionary) -> Dictionary:
 	## enregistre une visite de fichier (compteur).
-	var chemin: String = String(args.get("chemin", "")).strip_edges()
+	var chemin: String = str(args.get("chemin", "")).strip_edges()
 	if chemin == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "chemin manquant"}
@@ -143,7 +143,7 @@ if not bool(r1.get("ok", false)):
 	echecs += 1
 	notes.append("visiter en echec")
 var r2: Dictionary = run({"action": "blindspot_scan", "inventaire": ["res://a.gd", "res://b.gd"]})
-if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).contains("b.gd"):
+if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("b.gd"):
 	echecs += 1
 	notes.append("scan attendu b.gd")
 var r3: Dictionary = run({"action": "blindspot_scan", "inventaire": []})
@@ -165,7 +165,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "visites": visites, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("visites") and typeof(d["visites"]) == TYPE_DICTIONARY:
 		visites = d["visites"]
@@ -179,7 +179,7 @@ func _t_blindspot_export(args: Dictionary) -> Dictionary:
 
 func _t_blindspot_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -265,7 +265,7 @@ func test_visiter_et_scan() -> bool:
 	var k: BlindSpot = _k()
 	k.run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
 	var r: Dictionary = k.run({"action": "blindspot_scan", "inventaire": ["res://a.gd", "res://b.gd"]})
-	if String(r.get("resultat", "")) != "propositions d exploration : res://b.gd":
+	if str(r.get("resultat", "")) != "propositions d exploration : res://b.gd":
 		return false
 	return true
 
@@ -273,7 +273,7 @@ func test_scan_sans_angle_mort() -> bool:
 	var k: BlindSpot = _k()
 	k.run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
 	var r: Dictionary = k.run({"action": "blindspot_scan", "inventaire": ["res://a.gd"]})
-	if not String(r.get("resultat", "")).contains("aucun angle mort"):
+	if not str(r.get("resultat", "")).contains("aucun angle mort"):
 		return false
 	return true
 
@@ -304,7 +304,7 @@ func test_compteur_visites() -> bool:
 	k.run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
 	k.run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
 	var r: Dictionary = k.run({"action": "blindspot_report"})
-	if not String(r.get("resultat", "")).contains("res://a.gd : 2 visite(s)"):
+	if not str(r.get("resultat", "")).contains("res://a.gd : 2 visite(s)"):
 		return false
 	return true
 
@@ -329,12 +329,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "blindspot_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: BlindSpot = BlindSpot.new("user://t_blindspotkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "blindspot_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "blindspot_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

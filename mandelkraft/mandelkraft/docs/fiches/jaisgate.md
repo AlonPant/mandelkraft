@@ -1,0 +1,10 @@
+kit=13602
+ver=14601
+den=14000
+lot=1361.1
+volet=137
+nomkit=jaisgatekit
+gdb=jaisgate
+cls=JAISGATEKIT
+chemin=addons/mandelkrafter/ai/kits/jais/jaisgate.gd
+resume=metier jaisgate : Jais de moraine : porte d acces avec erreurs explicites et reprise a la barre pour la famille jais, acteur direct du volet 137.

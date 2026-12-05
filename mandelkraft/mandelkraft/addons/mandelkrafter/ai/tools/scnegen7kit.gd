@@ -27,7 +27,7 @@ func type_resolu(base: String, carte: Dictionary) -> String:
 		if FAMILLE_RESSOURCE.has(courant): return "RESSOURCE"
 		if FAMILLE_ARBITRE.has(courant): return "ARBITRE"
 		if not carte.has(courant): return "RESSOURCE"
-		courant = String(carte[courant])
+		courant = str(carte[courant])
 		if courant == "": return "RESSOURCE"
 	return "RESSOURCE"
 

@@ -1,0 +1,10 @@
+kit=13293
+ver=14292
+den=14000
+lot=1330.2
+volet=133
+nomkit=cochenillegatekit
+gdb=cochenillegate
+cls=COCHENILLEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/cochenille/cochenillegate.gd
+resume=metier cochenillegate : Cochenilles de coffre : porte d acces avec erreurs explicites et reprise a la barre pour la famille cochenille, acteur direct du volet 133.

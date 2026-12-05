@@ -116,6 +116,8 @@ func find_path(grille: PackedInt32Array, largeur: int, hauteur: int, depart: Vec
 	## rend {ok, chemin, cout, explores} ou {ok: false, error}. chemin =
 	## Array de Vector2i (depart et arrivee inclus), cout = somme des
 	## couts de deplacement, explores = nombre de cases developpees.
+	var explores: int = 0
+	var chemin: Array = []
 	var out: Dictionary = {"ok": false, "error": "", "chemin": [], "cout": 0.0, "explores": 0}
 	if largeur <= 0 or hauteur <= 0 or grille.size() != largeur * hauteur:
 		out["error"] = "dimensions incoherentes"
@@ -146,7 +148,6 @@ func find_path(grille: PackedInt32Array, largeur: int, hauteur: int, depart: Vec
 	var dirs: Array = DIRS_4
 	if diagonal:
 		dirs = DIRS_8
-	var explores: int = 0
 	var trouve: bool = false
 	while heap.size() > 0:
 		var cur: int = _heap_pop(heap)
@@ -182,7 +183,6 @@ func find_path(grille: PackedInt32Array, largeur: int, hauteur: int, depart: Vec
 	if not trouve:
 		out["error"] = "aucun chemin"
 		return out
-	var chemin: Array = []
 	var cur2: int = a_idx
 	while cur2 != -1:
 		chemin.append(Vector2i(cur2 % largeur, int(float(cur2) / float(largeur))))
@@ -266,7 +266,7 @@ func test_ligne_droite() -> String:
 		i += 1
 	var r: Dictionary = pf.call("find_path", g, 5, 1, Vector2i(0, 0), Vector2i(4, 0))
 	if not bool(r.get("ok", false)):
-		return "chemin attendu ok : " + String(r.get("error", ""))
+		return "chemin attendu ok : " + str(r.get("error", ""))
 	var chemin: Array = r.get("chemin", [])
 	if chemin.size() != 5:
 		return "5 cases attendues, obtenu : " + str(chemin.size())
@@ -279,10 +279,10 @@ func test_contournement() -> String:
 	var lignes: PackedStringArray = PackedStringArray(["...", ".#.", "..."])
 	var pg: Dictionary = pf.call("parse_grid", lignes)
 	if not bool(pg.get("ok", false)):
-		return "parse attendu ok : " + String(pg.get("error", ""))
+		return "parse attendu ok : " + str(pg.get("error", ""))
 	var r: Dictionary = pf.call("find_path", pg.get("grille", PackedInt32Array()), int(pg.get("largeur", 0)), int(pg.get("hauteur", 0)), Vector2i(0, 1), Vector2i(2, 1))
 	if not bool(r.get("ok", false)):
-		return "chemin attendu ok : " + String(r.get("error", ""))
+		return "chemin attendu ok : " + str(r.get("error", ""))
 	var chemin: Array = r.get("chemin", [])
 	if chemin.size() != 5:
 		return "contournement attendu en 5 cases, obtenu : " + str(chemin.size())
@@ -297,7 +297,7 @@ func test_inaccessible() -> String:
 	var r: Dictionary = pf.call("find_path", pg.get("grille", PackedInt32Array()), int(pg.get("largeur", 0)), int(pg.get("hauteur", 0)), Vector2i(0, 1), Vector2i(2, 1))
 	if bool(r.get("ok", true)):
 		return "aucun chemin ne devrait exister"
-	if String(r.get("error", "")) != "aucun chemin":
+	if str(r.get("error", "")) != "aucun chemin":
 		return "erreur attendue : aucun chemin"
 	return ""
 
@@ -307,7 +307,7 @@ func test_diagonale() -> String:
 	var pg: Dictionary = pf.call("parse_grid", lignes)
 	var r: Dictionary = pf.call("find_path", pg.get("grille", PackedInt32Array()), int(pg.get("largeur", 0)), int(pg.get("hauteur", 0)), Vector2i(0, 1), Vector2i(2, 1), true)
 	if not bool(r.get("ok", false)):
-		return "chemin diagonal attendu ok : " + String(r.get("error", ""))
+		return "chemin diagonal attendu ok : " + str(r.get("error", ""))
 	var chemin: Array = r.get("chemin", [])
 	if chemin.size() != 3:
 		return "chemin diagonal attendu en 3 cases, obtenu : " + str(chemin.size())
@@ -321,7 +321,7 @@ func test_couts() -> String:
 	var pg: Dictionary = pf.call("parse_grid", lignes)
 	var r: Dictionary = pf.call("find_path", pg.get("grille", PackedInt32Array()), int(pg.get("largeur", 0)), int(pg.get("hauteur", 0)), Vector2i(0, 1), Vector2i(2, 1))
 	if not bool(r.get("ok", false)):
-		return "chemin attendu ok : " + String(r.get("error", ""))
+		return "chemin attendu ok : " + str(r.get("error", ""))
 	if float(r.get("cout", 0.0)) != 4.0:
 		return "le detour par la ligne 0 (cout 4) devrait gagner contre la case a 9"
 	var chemin: Array = r.get("chemin", [])
@@ -335,7 +335,7 @@ func test_parse_grid() -> String:
 	var pf: RefCounted = _pf()
 	var pg: Dictionary = pf.call("parse_grid", PackedStringArray([".9.", ".#."]))
 	if not bool(pg.get("ok", false)):
-		return "parse attendu ok : " + String(pg.get("error", ""))
+		return "parse attendu ok : " + str(pg.get("error", ""))
 	if int(pg.get("largeur", 0)) != 3 or int(pg.get("hauteur", 0)) != 2:
 		return "dimensions attendues 3x2"
 	var g: PackedInt32Array = pg.get("grille", PackedInt32Array())
@@ -400,7 +400,7 @@ func _sous_sequence(aiguille: String, botte: String) -> bool:
 	if aiguille == "":
 		return false
 	for c in botte:
-		if pos < aiguille.length() and String(c) == String(aiguille[pos]):
+		if pos < aiguille.length() and str(c) == str(aiguille[pos]):
 			pos += 1
 	return pos == aiguille.length()
 
@@ -427,7 +427,7 @@ func index_fichiers(chemins: Array) -> int:
 	for c in chemins:
 		if _index.size() >= PLAFOND_CHEMINS:
 			break
-		var chemin: String = String(c)
+		var chemin: String = str(c)
 		if chemin != "":
 			_index.append(chemin)
 	return _index.size()
@@ -464,9 +464,9 @@ func find(fragment: String) -> Dictionary:
 		return {"ok": false, "error": "fragment vide", "resultats": [], "taille": _index.size()}
 	var resultats: Array = []
 	for chemin in _index:
-		var s: int = _score(f, String(chemin))
+		var s: int = _score(f, str(chemin))
 		if s > 0:
-			resultats.append({"chemin": String(chemin), "score": s})
+			resultats.append({"chemin": str(chemin), "score": s})
 	resultats.sort_custom(Callable(self, "_tri_score"))
 	if resultats.size() > TOP:
 		resultats = resultats.slice(0, TOP)
@@ -476,7 +476,7 @@ func _tri_score(a: Dictionary, b: Dictionary) -> bool:
 	var sa: int = int(a.get("score", 0))
 	var sb: int = int(b.get("score", 0))
 	if sa == sb:
-		return String(a.get("chemin", "")) < String(b.get("chemin", ""))
+		return str(a.get("chemin", "")) < str(b.get("chemin", ""))
 	return sa > sb
 
 func taille_index() -> int:
@@ -484,12 +484,12 @@ func taille_index() -> int:
 
 func report(res: Dictionary) -> String:
 	if not bool(res.get("ok", false)):
-		return "erreur : " + String(res.get("error", ""))
+		return "erreur : " + str(res.get("error", ""))
 	var lignes: Array = []
 	lignes.append("index : " + str(int(res.get("taille", 0))) + " chemin(s)")
 	for r in res.get("resultats", []):
 		var rd: Dictionary = r
-		lignes.append(String(rd.get("chemin", "?")) + " (score " + str(int(rd.get("score", 0))) + ")")
+		lignes.append(str(rd.get("chemin", "?")) + " (score " + str(int(rd.get("score", 0))) + ")")
 	return "\n".join(lignes)
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/quick_open.gd" $QuickOpen
@@ -525,7 +525,7 @@ func test_correspondance_exacte_nom() -> String:
 	if res.is_empty():
 		return "le chemin devrait etre trouve"
 	var rd: Dictionary = res[0]
-	if String(rd.get("chemin", "")) != "res://scripts/joueur.gd":
+	if str(rd.get("chemin", "")) != "res://scripts/joueur.gd":
 		return "le mauvais chemin est renvoye en premier"
 	return ""
 
@@ -564,7 +564,7 @@ func test_top_trie() -> String:
 	if res.size() < 2:
 		return "au moins deux resultats attendus"
 	var premier: Dictionary = res[0]
-	if String(premier.get("chemin", "")) != "res://aaa.gd":
+	if str(premier.get("chemin", "")) != "res://aaa.gd":
 		return "le nom exact court devrait etre premier (meilleur score)"
 	return ""
 
@@ -572,14 +572,14 @@ func test_rapport() -> String:
 	var q: RefCounted = _mod()
 	q.call("index_fichiers", ["res://a.gd"])
 	var r: Dictionary = q.call("find", "a.gd")
-	var rep: String = String(q.call("report", r))
+	var rep: String = str(q.call("report", r))
 	if not rep.contains("res://a.gd"):
 		return "le rapport devrait citer le chemin"
 	return ""
 
 func _init() -> void:
 	var echecs: Array = []
-	for m in [
+	for m in [:
 		"test_fragment_vide", "test_index_fourni", "test_correspondance_exacte_nom",
 		"test_sous_sequence", "test_insensible_casse", "test_aucun_resultat",
 		"test_top_trie", "test_rapport"
@@ -672,7 +672,7 @@ func norm(chemin: String, base: String) -> Dictionary:
 		if m == ".":
 			continue
 		if m == "..":
-			if pile.size() > 0 and String(pile[pile.size() - 1]) != "..":
+			if pile.size() > 0 and str(pile[pile.size() - 1]) != "..":
 				pile.pop_back()
 			continue
 		pile.append(m)
@@ -700,8 +700,8 @@ func relatif(p: String, base: String) -> Dictionary:
 	var rb: Dictionary = norm(base, "")
 	if not bool(rb.get("ok", false)):
 		return rb
-	var chemin: String = String(r.get("chemin", ""))
-	var racine: String = String(rb.get("chemin", ""))
+	var chemin: String = str(r.get("chemin", ""))
+	var racine: String = str(rb.get("chemin", ""))
 	if racine == "" or not chemin.begins_with(racine):
 		return {"ok": false, "error": "hors de la base", "chemin": chemin}
 	var reste2: String = chemin.substr(racine.length())
@@ -710,7 +710,7 @@ func relatif(p: String, base: String) -> Dictionary:
 	return {"ok": true, "error": "", "chemin": reste2}
 
 func report(r: Dictionary) -> String:
-	return "chemin : " + String(r.get("chemin", ""))
+	return "chemin : " + str(r.get("chemin", ""))
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/path_tool.gd" $PathTool
 
@@ -726,29 +726,29 @@ func _tool() -> RefCounted:
 func test_jointure_relative() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("norm", "scripts/main.gd", "res://projet")
-	if String(r.get("chemin", "")) != "res://projet/scripts/main.gd":
-		return "jointure : inattendu " + String(r.get("chemin", ""))
+	if str(r.get("chemin", "")) != "res://projet/scripts/main.gd":
+		return "jointure : inattendu " + str(r.get("chemin", ""))
 	return ""
 
 func test_absolu_inchange() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("norm", "res://a/b.gd", "res://x")
-	if String(r.get("chemin", "")) != "res://a/b.gd":
-		return "absolu : inattendu " + String(r.get("chemin", ""))
+	if str(r.get("chemin", "")) != "res://a/b.gd":
+		return "absolu : inattendu " + str(r.get("chemin", ""))
 	return ""
 
 func test_double_slash() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("norm", "res://a//b/./c.gd", "")
-	if String(r.get("chemin", "")) != "res://a/b/c.gd":
-		return "slash : inattendu " + String(r.get("chemin", ""))
+	if str(r.get("chemin", "")) != "res://a/b/c.gd":
+		return "slash : inattendu " + str(r.get("chemin", ""))
 	return ""
 
 func test_parent() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("norm", "res://a/b/../c.gd", "")
-	if String(r.get("chemin", "")) != "res://a/c.gd":
-		return "parent : inattendu " + String(r.get("chemin", ""))
+	if str(r.get("chemin", "")) != "res://a/c.gd":
+		return "parent : inattendu " + str(r.get("chemin", ""))
 	return ""
 
 func test_vide_refuse() -> String:
@@ -760,23 +760,23 @@ func test_vide_refuse() -> String:
 
 func test_extension() -> String:
 	var t: RefCounted = _tool()
-	if String(t.call("extension", "res://a/B.GD")) != "gd":
+	if str(t.call("extension", "res://a/B.GD")) != "gd":
 		return "extension : attendu gd"
-	if String(t.call("extension", "res://a/sans")) != "":
+	if str(t.call("extension", "res://a/sans")) != "":
 		return "extension : attendu vide"
 	return ""
 
 func test_relatif() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("relatif", "res://projet/scripts/x.gd", "res://projet")
-	if String(r.get("chemin", "")) != "scripts/x.gd":
-		return "relatif : inattendu " + String(r.get("chemin", ""))
+	if str(r.get("chemin", "")) != "scripts/x.gd":
+		return "relatif : inattendu " + str(r.get("chemin", ""))
 	return ""
 
 func test_report() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("norm", "res://a.gd", "")
-	var rep: String = String(t.call("report", r))
+	var rep: String = str(t.call("report", r))
 	if rep != "chemin : res://a.gd":
 		return "report : inattendu " + rep
 	return ""

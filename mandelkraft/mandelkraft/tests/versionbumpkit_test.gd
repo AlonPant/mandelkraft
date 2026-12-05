@@ -9,28 +9,28 @@ func test_versionbump_bump() -> String:
 	_wipe()
 	var k: VersionBump = VersionBump.new("user://t_versionbumpkit/versionbump_bump.json")
 	var r: Dictionary = k.run({"version": "1.2.3", "niveau": "patch", "action": "versionbump_bump"})
-	if not bool(r.get("ok", false)): return "versionbump_bump : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "versionbump_bump : " + str(r.get("error", ""))
 	return ""
 func test_versionbump_history() -> String:
 	_wipe()
 	var k: VersionBump = VersionBump.new("user://t_versionbumpkit/versionbump_history.json")
 	var r: Dictionary = k.run({"action": "versionbump_history"})
-	if not bool(r.get("ok", false)): return "versionbump_history : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "versionbump_history : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: VersionBump = VersionBump.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: VersionBump = VersionBump.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: VersionBump = VersionBump.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -70,7 +70,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_versionbumpkit/persist.json"
 	var k1: VersionBump = VersionBump.new(chemin)
 	var r: Dictionary = k1.run({"version": "1.2.3", "niveau": "patch", "action": "versionbump_bump"})
-	if not bool(r.get("ok", false)): return "persistence : versionbump_bump en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : versionbump_bump en echec : " + str(r.get("error", ""))
 	var k2: VersionBump = VersionBump.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

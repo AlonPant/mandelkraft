@@ -1,0 +1,10 @@
+kit=13999
+ver=14998
+den=14000
+lot=1400.8
+volet=140
+nomkit=pyriteledgerkit
+gdb=pyriteledger
+cls=PYRITELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/pyrite/pyriteledger.gd
+resume=metier pyriteledger : Pyrites de tertre : etat des evenements horodate pour la famille pyrite, acteur direct du volet 140.

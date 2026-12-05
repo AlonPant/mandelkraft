@@ -5,12 +5,13 @@ extends RefCounted
 
 const PLAFOND: int = 64
 var config: Dictionary = {}
+var horloge: Callable = Callable()
 var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_bisect_run(args: Dictionary) -> Dictionary:
-	var inst: String = String(args.get("instantanes", "")).strip_edges()
-	var res: String = String(args.get("resultats", "")).strip_edges()
+	var inst: String = str(args.get("instantanes", "")).strip_edges()
+	var res: String = str(args.get("resultats", "")).strip_edges()
 	if inst == "" or res == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantanes et resultats requis (virgules)"}
@@ -32,12 +33,12 @@ func _t_bisect_run(args: Dictionary) -> Dictionary:
 	var pas: int = 0
 	while debut < fin and pas < 16:
 		var milieu: int = (debut + fin) / 2
-		if String(res_arr[milieu]) == "ok":
+		if str(res_arr[milieu]) == "ok":
 			debut = milieu + 1
 		else:
 			fin = milieu
 		pas += 1
-	return {"ok": true, "resultat": "instantane fautif : " + String(noms[fin]) + " (" + str(pas) + " pas de dichotomie)", "error": ""}
+	return {"ok": true, "resultat": "instantane fautif : " + str(noms[fin]) + " (" + str(pas) + " pas de dichotomie)", "error": ""}
 
 func version() -> String:
 	return "bisectkit v6-66"
@@ -72,7 +73,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		pass
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -87,7 +88,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -124,6 +125,6 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 

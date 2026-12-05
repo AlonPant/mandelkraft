@@ -1,0 +1,10 @@
+kit=13142
+ver=14141
+den=14000
+lot=1315.1
+volet=132
+nomkit=auburnmarkkit
+gdb=auburnmark
+cls=AUBURNMARKKIT
+chemin=addons/mandelkrafter/ai/kits/auburn/auburnmark.gd
+resume=metier auburnmark : Auburns de billot : marqueur et recherche rapide par empreinte pour la famille auburn, acteur direct du volet 132.

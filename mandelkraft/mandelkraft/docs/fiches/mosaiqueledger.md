@@ -1,0 +1,10 @@
+kit=13753
+ver=14752
+den=14000
+lot=1376.2
+volet=138
+nomkit=mosaiqueledgerkit
+gdb=mosaiqueledger
+cls=MOSAIQUELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/mosaique/mosaiqueledger.gd
+resume=metier mosaiqueledger : Mosaiques de pinceau : etat des evenements horodate pour la famille mosaique, acteur direct du volet 138.

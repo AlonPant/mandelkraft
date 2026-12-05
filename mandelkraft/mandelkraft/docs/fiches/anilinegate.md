@@ -1,0 +1,10 @@
+kit=13111
+ver=14110
+den=14000
+lot=1312
+volet=132
+nomkit=anilinegatekit
+gdb=anilinegate
+cls=ANILINEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/aniline/anilinegate.gd
+resume=metier anilinegate : Anilines de banc : porte d acces avec erreurs explicites et reprise a la barre pour la famille aniline, acteur direct du volet 132.

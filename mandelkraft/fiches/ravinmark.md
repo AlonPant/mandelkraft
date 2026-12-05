@@ -1,0 +1,1 @@
+kit: 25979\nvolet: 260\nlot: 2598\nnomkit: ravinmarkkit\ngdb: ravinmark\nchemin: ia/ravin/ravinmark.gd\nversion: 26978\nden: 26000\nresume: Ravins de causse : marqueur et recherche rapide par empreinte pour la famille ravin, acteur direct du volet 260.\noutils: ravinmark_run, ravinmark_report\n

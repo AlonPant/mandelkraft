@@ -54,14 +54,14 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_policy_add(args: Dictionary) -> Dictionary:
 	## declare une politique : domaine + condition + action.
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
-	var condition: String = String(args.get("condition", "")).strip_edges()
-	var action: String = String(args.get("action", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
+	var condition: String = str(args.get("condition", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if domaine == "" or condition == "" or action == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "domaine, condition et action requis"}
@@ -78,23 +78,23 @@ func _t_policy_add(args: Dictionary) -> Dictionary:
 
 func _t_policy_list(args: Dictionary) -> Dictionary:
 	## liste les politiques, filtre par domaine optionnel.
-	var filtre: String = String(args.get("domaine", ""))
+	var filtre: String = str(args.get("domaine", ""))
 	var lignes: Array = []
 	var cles: Array = politiques.keys()
 	cles.sort()
 	for c: String in cles:
 		var p: Dictionary = politiques[c] as Dictionary
-		if filtre != "" and String(p.get("domaine", "")) != filtre:
+		if filtre != "" and str(p.get("domaine", "")) != filtre:
 			continue
-		lignes.append(c + " -> " + String(p.get("action", "")) + " (v" + str(int(p.get("version", 1))) + ")")
+		lignes.append(c + " -> " + str(p.get("action", "")) + " (v" + str(int(p.get("version", 1))) + ")")
 	if lignes.is_empty():
 		return {"ok": true, "resultat": "aucune politique" if filtre == "" else "aucune politique pour " + filtre, "error": ""}
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 func _t_policy_check(args: Dictionary) -> Dictionary:
 	## verifie une decision : renvoie l action de la premiere politique du domaine dont la condition est contenue.
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
-	var decision: String = String(args.get("decision", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
+	var decision: String = str(args.get("decision", "")).strip_edges()
 	if domaine == "" or decision == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "domaine et decision requis"}
@@ -102,19 +102,19 @@ func _t_policy_check(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var p: Dictionary = politiques[c] as Dictionary
-		if String(p.get("domaine", "")) != domaine:
+		if str(p.get("domaine", "")) != domaine:
 			continue
-		if decision.contains(String(p.get("condition", ""))):
+		if decision.contains(str(p.get("condition", ""))):
 			if applications.size() >= PLAFOND_JOURNAL:
 				applications.pop_front()
 			applications.append({"cle": c, "decision": decision, "horodatage": _horodatage()})
 			_sauver()
-			return {"ok": true, "resultat": "action : " + String(p.get("action", "")), "error": "", "action": String(p.get("action", ""))}
+			return {"ok": true, "resultat": "action : " + str(p.get("action", "")), "error": "", "action": str(p.get("action", ""))}
 	return {"ok": true, "resultat": "aucune politique applicable", "error": ""}
 
 func _t_policy_remove(args: Dictionary) -> Dictionary:
 	## supprime une politique par cle domaine:condition.
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "" or not politiques.has(cle):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle inconnue : " + cle}
@@ -158,7 +158,7 @@ if not bool(r1.get("ok", false)):
 	echecs += 1
 	notes.append("add en echec")
 var r2: Dictionary = run({"action": "policy_check", "domaine": "ecriture", "decision": "patch gros fichier"})
-if not bool(r2.get("ok", false)) or String(r2.get("action", "")) != "demander":
+if not bool(r2.get("ok", false)) or str(r2.get("action", "")) != "demander":
 	echecs += 1
 	notes.append("check attendu demander")
 var r3: Dictionary = run({"action": "policy_add", "domaine": "", "condition": "a", "action": "b"})
@@ -180,7 +180,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "politiques": politiques, "applications": applications, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("politiques") and typeof(d["politiques"]) == TYPE_DICTIONARY:
 		politiques = d["politiques"]
@@ -196,7 +196,7 @@ func _t_policy_export(args: Dictionary) -> Dictionary:
 
 func _t_policy_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -282,7 +282,7 @@ func test_add_et_check() -> bool:
 	var k: Policy = _k()
 	k.run({"action": "policy_add", "domaine": "ecriture", "condition": "gros", "action": "demander"})
 	var r: Dictionary = k.run({"action": "policy_check", "domaine": "ecriture", "decision": "patch gros fichier"})
-	if String(r.get("action", "")) != "demander":
+	if str(r.get("action", "")) != "demander":
 		return false
 	return true
 
@@ -290,7 +290,7 @@ func test_check_sans_match() -> bool:
 	var k: Policy = _k()
 	k.run({"action": "policy_add", "domaine": "ecriture", "condition": "gros", "action": "demander"})
 	var r: Dictionary = k.run({"action": "policy_check", "domaine": "ecriture", "decision": "petit fichier"})
-	if not String(r.get("resultat", "")).contains("aucune politique"):
+	if not str(r.get("resultat", "")).contains("aucune politique"):
 		return false
 	return true
 
@@ -298,7 +298,7 @@ func test_versionnement() -> bool:
 	var k: Policy = _k()
 	k.run({"action": "policy_add", "domaine": "d", "condition": "c", "action": "a1"})
 	var r: Dictionary = k.run({"action": "policy_add", "domaine": "d", "condition": "c", "action": "a2"})
-	if not String(r.get("resultat", "")).contains("v2"):
+	if not str(r.get("resultat", "")).contains("v2"):
 		return false
 	return true
 
@@ -314,9 +314,9 @@ func test_liste_filtre() -> bool:
 	k.run({"action": "policy_add", "domaine": "a", "condition": "c1", "action": "x"})
 	k.run({"action": "policy_add", "domaine": "b", "condition": "c2", "action": "y"})
 	var r: Dictionary = k.run({"action": "policy_list", "domaine": "b"})
-	if not String(r.get("resultat", "")).contains("b:c2"):
+	if not str(r.get("resultat", "")).contains("b:c2"):
 		return false
-	if String(r.get("resultat", "")).contains("a:c1"):
+	if str(r.get("resultat", "")).contains("a:c1"):
 		return false
 	return true
 
@@ -360,12 +360,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "policy_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Policy = Policy.new("user://t_policykit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "policy_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "policy_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

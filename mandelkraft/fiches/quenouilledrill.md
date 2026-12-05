@@ -1,0 +1,1 @@
+kit: 25881\nvolet: 259\nlot: 2589\nnomkit: quenouilledrillkit\ngdb: quenouilledrill\nchemin: ia/quenouille/quenouilledrill.gd\nversion: 26880\nden: 26000\nresume: Quenouilles de fileuse : exercice complet de bout en bout avec rapport pour la famille quenouille, acteur direct du volet 259.\noutils: quenouilledrill_run, quenouilledrill_report\n

@@ -1,0 +1,1 @@
+kit: 25765\nvolet: 258\nlot: 2577\nnomkit: pourpresealkit\ngdb: pourpreseal\nchemin: ia/pourpre/pourpreseal.gd\nversion: 26764\nden: 26000\nresume: Pourpres de cardinal : registre canonique signe pour la famille pourpre, acteur direct du volet 258.\noutils: pourpreseal_run, pourpreseal_report\n

@@ -1,0 +1,10 @@
+kit=13180
+ver=14179
+den=14000
+lot=1318.9
+volet=132
+nomkit=bistreguardkit
+gdb=bistreguard
+cls=BISTREGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/bistre/bistreguard.gd
+resume=metier bistreguard : Bistres de brouette : sentinelle a seuils avec reprise mesuree pour la famille bistre, acteur direct du volet 132.

@@ -1,0 +1,10 @@
+kit=13244
+ver=14243
+den=14000
+lot=1325.3
+volet=133
+nomkit=carnationledgerkit
+gdb=carnationledger
+cls=CARNATIONLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/carnation/carnationledger.gd
+resume=metier carnationledger : Carnations de cheminee : etat des evenements horodate pour la famille carnation, acteur direct du volet 133.

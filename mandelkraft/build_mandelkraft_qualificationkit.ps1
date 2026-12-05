@@ -61,19 +61,19 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_qualification_build(args: Dictionary) -> Dictionary:
 	## rassemble les preuves d un monolithe : nom, tests (nb), verdict, empreinte, jules (bool).
-	var nom: String = String(args.get("monolithe", ""))
+	var nom: String = str(args.get("monolithe", ""))
 	if nom == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "monolithe manquant"}
 	var dossier: Dictionary = {
 		"tests": int(args.get("tests", 0)),
-		"verdict": String(args.get("verdict", "")),
-		"empreinte": String(args.get("empreinte", "")),
+		"verdict": str(args.get("verdict", "")),
+		"empreinte": str(args.get("empreinte", "")),
 		"jules": bool(args.get("jules", false)),
 		"date": _horodatage()
 	}
@@ -85,7 +85,7 @@ func _t_qualification_build(args: Dictionary) -> Dictionary:
 
 func _t_qualification_show(args: Dictionary) -> Dictionary:
 	## rapport de conformite d un dossier : preuves presentes ou manquantes.
-	var nom: String = String(args.get("monolithe", ""))
+	var nom: String = str(args.get("monolithe", ""))
 	if not dossiers.has(nom):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "dossier inconnu"}
@@ -93,9 +93,9 @@ func _t_qualification_show(args: Dictionary) -> Dictionary:
 	var manquantes: Array = []
 	if int(d.get("tests", 0)) <= 0:
 		manquantes.append("tests")
-	if String(d.get("verdict", "")) == "":
+	if str(d.get("verdict", "")) == "":
 		manquantes.append("verdict")
-	if String(d.get("empreinte", "")) == "":
+	if str(d.get("empreinte", "")) == "":
 		manquantes.append("empreinte")
 	if not bool(d.get("jules", false)):
 		manquantes.append("jules")
@@ -162,7 +162,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dossiers": dossiers, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("dossiers") and typeof(d["dossiers"]) == TYPE_DICTIONARY:
 		dossiers = d["dossiers"]
@@ -176,7 +176,7 @@ func _t_qualification_export(args: Dictionary) -> Dictionary:
 
 func _t_qualification_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -292,7 +292,7 @@ func test_liste_manquantes() -> bool:
 	var k: Qualification = _k()
 	k.run({"action": "qualification_build", "monolithe": "m"})
 	var r: Dictionary = k.run({"action": "qualification_show", "monolithe": "m"})
-	if not String(r.get("resultat", "")).contains("tests") or not String(r.get("resultat", "")).contains("jules"):
+	if not str(r.get("resultat", "")).contains("tests") or not str(r.get("resultat", "")).contains("jules"):
 		return false
 	return true
 
@@ -326,12 +326,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "qualification_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Qualification = Qualification.new("user://t_qualificationkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "qualification_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "qualification_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

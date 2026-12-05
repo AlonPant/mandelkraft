@@ -5,13 +5,14 @@ extends RefCounted
 
 const PLAFOND: int = 64
 var config: Dictionary = {}
+var horloge: Callable = Callable()
 var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_merge3_run(args: Dictionary) -> Dictionary:
-	var base: String = String(args.get("base", ""))
-	var notre: String = String(args.get("notre", ""))
-	var leur: String = String(args.get("leur", ""))
+	var base: String = str(args.get("base", ""))
+	var notre: String = str(args.get("notre", ""))
+	var leur: String = str(args.get("leur", ""))
 	if base.strip_edges() == "" or notre.strip_edges() == "" or leur.strip_edges() == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "base, notre et leur requis (lignes separees par des virgules)"}
@@ -72,7 +73,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		pass
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -87,7 +88,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -124,6 +125,6 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 

@@ -1,0 +1,10 @@
+kit=13426
+ver=14425
+den=14000
+lot=1343.5
+volet=135
+nomkit=gadoueledgerkit
+gdb=gadoueledger
+cls=GADOUELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/gadoue/gadoueledger.gd
+resume=metier gadoueledger : Gadoues de girouette : etat des evenements horodate pour la famille gadoue, acteur direct du volet 135.

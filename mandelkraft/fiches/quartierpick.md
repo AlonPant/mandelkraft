@@ -1,0 +1,1 @@
+kit: 25868\nvolet: 259\nlot: 2587\nnomkit: quartierpickkit\ngdb: quartierpick\nchemin: ia/quartier/quartierpick.gd\nversion: 26867\nden: 26000\nresume: Quartiers de caserne : echantillonneur selectif pondere pour la famille quartier, acteur direct du volet 259.\noutils: quartierpick_run, quartierpick_report\n

@@ -1,0 +1,1 @@
+kit: 25970\nvolet: 260\nlot: 2597\nnomkit: roseemarkkit\ngdb: roseemark\nchemin: ia/rosee/roseemark.gd\nversion: 26969\nden: 26000\nresume: Rosees de matin : marqueur et recherche rapide par empreinte pour la famille rosee, acteur direct du volet 260.\noutils: roseemark_run, roseemark_report\n

@@ -62,6 +62,7 @@ function Write-FileUtf8 {
 $core = @'
 class_name StallwatchKit
 extends RefCounted
+var horloge: Callable = Callable()
 
 # StallWatch : detecteur de blocage. Une valeur de progression
 # avancee a la main ; l horloge injectable donne le temps. Si la

@@ -1,0 +1,10 @@
+kit=13490
+ver=14489
+den=14000
+lot=1349.9
+volet=135
+nomkit=globigerineledgerkit
+gdb=globigerineledger
+cls=GLOBIGERINELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/globigerine/globigerineledger.gd
+resume=metier globigerineledger : Globigerines de huche : etat des evenements horodate pour la famille globigerine, acteur direct du volet 135.

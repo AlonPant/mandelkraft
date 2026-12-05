@@ -1,0 +1,10 @@
+kit=13562
+ver=14561
+den=14000
+lot=1357.1
+volet=136
+nomkit=hordeledgerkit
+gdb=hordeledger
+cls=HORDELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/horde/hordeledger.gd
+resume=metier hordeledger : Hordes de maquette : etat des evenements horodate pour la famille horde, acteur direct du volet 136.

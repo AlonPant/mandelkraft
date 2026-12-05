@@ -165,10 +165,10 @@ func snapshot() -> Dictionary:
 	## instantane complet : {nom: {moyenne, dernier, echantillons, compteur}}.
 	var out: Dictionary = {}
 	for cle in _buffers.keys():
-		var nom: String = String(cle)
+		var nom: String = str(cle)
 		out[nom] = {"moyenne": mean(nom), "dernier": last(nom), "echantillons": count(nom)}
 	for cle2 in _counters.keys():
-		var nom2: String = String(cle2)
+		var nom2: String = str(cle2)
 		if out.has(nom2):
 			(out[nom2] as Dictionary)["compteur"] = int(_counters[cle2])
 		else:
@@ -180,7 +180,7 @@ func report() -> String:
 	var snap: Dictionary = snapshot()
 	var lignes: PackedStringArray = PackedStringArray()
 	for cle in snap.keys():
-		var nom: String = String(cle)
+		var nom: String = str(cle)
 		var e: Dictionary = snap[cle]
 		if (e as Dictionary).has("compteur"):
 			lignes.append(nom + " : compteur " + str(int((e as Dictionary)["compteur"])))
@@ -230,7 +230,7 @@ func reset(nom: String) -> bool:
 func metrics() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
 	for cle in _buffers.keys():
-		out.append(String(cle))
+		out.append(str(cle))
 	return out
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/telemetry.gd" $TelemTelemetry
@@ -342,7 +342,7 @@ func test_dump() -> String:
 	DirAccess.make_dir_recursive_absolute(TMP)
 	var r2: Dictionary = t.call("dump", TMP + "telemetry.json")
 	if not bool(r2.get("ok", false)):
-		return "vidage attendu ok : " + String(r2.get("error", ""))
+		return "vidage attendu ok : " + str(r2.get("error", ""))
 	var f: FileAccess = FileAccess.open(TMP + "telemetry.json", FileAccess.READ)
 	if f == null:
 		return "le fichier vide devrait exister"
@@ -421,7 +421,7 @@ func events() -> Array:
 func top(n: int) -> Array:
 	var out: Array = []
 	for k in _compteurs:
-		out.append({"evenement": String(k), "compte": int(_compteurs[k])})
+		out.append({"evenement": str(k), "compte": int(_compteurs[k])})
 	out.sort_custom(Callable(self, "_tri_compte"))
 	if n >= 0 and n < out.size():
 		out = out.slice(0, n)
@@ -471,7 +471,7 @@ func report() -> String:
 	var lignes: Array = []
 	for e in top(10):
 		var ed: Dictionary = e as Dictionary
-		lignes.append(String(ed.get("evenement", "")) + " : " + str(int(ed.get("compte", 0))))
+		lignes.append(str(ed.get("evenement", "")) + " : " + str(int(ed.get("compte", 0))))
 	if lignes.is_empty():
 		return "metriques : aucun evenement."
 	return "metriques : " + " ; ".join(lignes)
@@ -515,9 +515,9 @@ func test_top_trie() -> String:
 	var t: Array = m.call("top", 2)
 	if t.size() != 2:
 		return "top 2 attendu"
-	if String((t[0] as Dictionary).get("evenement", "")) != "b":
+	if str((t[0] as Dictionary).get("evenement", "")) != "b":
 		return "le compte le plus eleve devrait venir en premier"
-	if String((t[1] as Dictionary).get("evenement", "")) != "c":
+	if str((t[1] as Dictionary).get("evenement", "")) != "c":
 		return "le second devrait suivre l ordre decroissant"
 	return ""
 
@@ -589,11 +589,11 @@ func test_reset_et_report() -> String:
 	m.call("reset")
 	if m.call("counter", "x") != 0:
 		return "apres reset les compteurs devraient etre vides"
-	var texte: String = String(m.call("report"))
+	var texte: String = str(m.call("report"))
 	if not texte.contains("aucun evenement"):
 		return "le rapport devrait signaler l absence d evenements"
 	m.call("record", "y")
-	if not String(m.call("report")).contains("y : 1"):
+	if not str(m.call("report")).contains("y : 1"):
 		return "le rapport devrait lister les evenements"
 	_wipe()
 	return ""
@@ -649,7 +649,7 @@ func read(niveau_min: String, limite: int) -> Array:
 	while i > 0 and out.size() < n:
 		i -= 1
 		var e: Dictionary = _ring[i]
-		if LEVELS.find(String(e.get("niveau", "debug"))) >= idx_min:
+		if LEVELS.find(str(e.get("niveau", "debug"))) >= idx_min:
 			out.push_front(e)
 	return out
 
@@ -665,7 +665,7 @@ func stats() -> String:
 		if f != null:
 			taille = int(f.get_length())
 			f.close()
-	return "journal : " + str(_ring.size()) + " entree(s) en memoire, " + str(taille) + " octets sur disque, niveau minimal " + String(LEVELS[clampi(min_level, 0, LEVELS.size() - 1)])
+	return "journal : " + str(_ring.size()) + " entree(s) en memoire, " + str(taille) + " octets sur disque, niveau minimal " + str(LEVELS[clampi(min_level, 0, LEVELS.size() - 1)])
 
 func clear() -> void:
 	## vide le tampon et supprime le fichier de journal.
@@ -715,7 +715,7 @@ func test_write_et_ring() -> String:
 	if int(k.call("entry_count")) != 1:
 		return "le tampon devrait contenir 1 entree"
 	var e: Dictionary = r.get("entree", {})
-	if String(e.get("niveau", "")) != "info" or String(e.get("msg", "")) != "demarrage du banc":
+	if str(e.get("niveau", "")) != "info" or str(e.get("msg", "")) != "demarrage du banc":
 		return "l entree devrait conserver le niveau et le message"
 	if int(e.get("thread", -1)) < 0:
 		return "l entree devrait porter un identifiant de thread"
@@ -727,7 +727,7 @@ func test_niveau_inconnu() -> String:
 	var r: Dictionary = k.call("write", "critique", "test")
 	if bool(r.get("ok", true)):
 		return "un niveau inconnu devrait etre refuse"
-	if not String(r.get("error", "")).contains("niveau inconnu"):
+	if not str(r.get("error", "")).contains("niveau inconnu"):
 		return "l erreur devrait nommer le probleme"
 	k.call("clear")
 	return ""
@@ -755,7 +755,7 @@ func test_rotation() -> String:
 	if int(k.call("entry_count")) != 500:
 		return "le tampon circulaire devrait plafonner a 500"
 	var dernieres: Array = k.call("read", "info", 1)
-	if dernieres.size() != 1 or not String((dernieres[0] as Dictionary).get("msg", "")).contains("ligne 504"):
+	if dernieres.size() != 1 or not str((dernieres[0] as Dictionary).get("msg", "")).contains("ligne 504"):
 		return "la derniere entree devrait etre conservee"
 	k.call("clear")
 	return ""
@@ -772,7 +772,7 @@ func test_lecture() -> String:
 	if graves.size() != 2:
 		return "la lecture warning devrait rendre 2 entrees"
 	var une: Array = k.call("read", "error", 10)
-	if une.size() != 1 or String((une[0] as Dictionary).get("msg", "")) != "trois":
+	if une.size() != 1 or str((une[0] as Dictionary).get("msg", "")) != "trois":
 		return "la lecture error devrait rendre la bonne entree"
 	k.call("clear")
 	return ""
@@ -859,14 +859,14 @@ func tail(path: String, lines: int) -> Dictionary:
 func read_sources(filter_errors: bool) -> Dictionary:
 	var out: Dictionary = {"ok": true, "error": "", "parts": {}}
 	for key in sources.keys():
-		var k: String = String(key)
-		var path: String = String(sources[k])
+		var k: String = str(key)
+		var path: String = str(sources[k])
 		if not FileAccess.file_exists(path):
 			continue
 		var t: Dictionary = tail(path, MAX_LINES)
 		if not bool(t.get("ok", false)):
 			continue
-		var text: String = String(t.get("text", ""))
+		var text: String = str(t.get("text", ""))
 		if filter_errors:
 			text = errors_of(text)
 			if text == "":
@@ -927,7 +927,7 @@ func run(ops: Array, handlers: Dictionary) -> Dictionary:
 			out["error"] = "operation " + str(i) + " : dictionnaire attendu"
 			break
 		var op: Dictionary = op_v
-		var target: String = String(op.get("target", ""))
+		var target: String = str(op.get("target", ""))
 		if target != "" and not snapshots.has(target):
 			snapshots[target] = handlers["snapshot"].call(target)
 		var res: Variant = exec.call(op)
@@ -938,14 +938,14 @@ func run(ops: Array, handlers: Dictionary) -> Dictionary:
 		if not bool(resd.get("ok", false)):
 			out["ok"] = false
 			out["failed_index"] = i
-			out["error"] = "operation " + str(i) + " (" + String(op.get("outil", "?")) + ") : " + String(resd.get("error", ""))
+			out["error"] = "operation " + str(i) + " (" + str(op.get("outil", "?")) + ") : " + str(resd.get("error", ""))
 			break
 		out["executed"] = i + 1
 		i += 1
 	if not bool(out["ok"]):
 		var restored: bool = true
 		for target in snapshots.keys():
-			var r: Variant = handlers["restore"].call(String(target), snapshots[target])
+			var r: Variant = handlers["restore"].call(str(target), snapshots[target])
 			if (r is Dictionary) and not bool((r as Dictionary).get("ok", false)):
 				restored = false
 		out["rolled_back"] = true
@@ -998,7 +998,7 @@ func is_confined(path: String, roots: PackedStringArray) -> bool:
 			return false
 	var found: bool = false
 	for r in roots:
-		var root: String = normalize(String(r))
+		var root: String = normalize(str(r))
 		if root != "" and p.begins_with(root):
 			found = true
 	return found
@@ -1010,8 +1010,8 @@ func check_write(path: String, roots: PackedStringArray, protected_parts: Array 
 		out["error"] = "ecriture hors des racines autorisees : " + p
 		return out
 	for pr in protected_parts:
-		if p.contains(String(pr)):
-			out["error"] = "chemin protege : " + String(pr)
+		if p.contains(str(pr)):
+			out["error"] = "chemin protege : " + str(pr)
 			return out
 	out["ok"] = true
 	return out
@@ -1050,7 +1050,7 @@ func test_tail_fichier_absent() -> String:
 	_clean()
 	if bool(r.get("ok", true)):
 		return "un journal absent devrait echouer"
-	if not String(r.get("error", "")).contains("introuvable"):
+	if not str(r.get("error", "")).contains("introuvable"):
 		return "l erreur devrait mentionner le journal introuvable"
 	return ""
 
@@ -1061,8 +1061,8 @@ func test_tail_extrait() -> String:
 	var r: Dictionary = m.call("tail", path, 10)
 	_clean()
 	if not bool(r.get("ok", false)):
-		return "tail attendu ok : " + String(r.get("error", ""))
-	var text: String = String(r.get("text", ""))
+		return "tail attendu ok : " + str(r.get("error", ""))
+	var text: String = str(r.get("text", ""))
 	if not text.contains("ligne 29"):
 		return "la derniere ligne devrait etre presente"
 	if text.contains("ligne 5\n"):
@@ -1111,7 +1111,7 @@ class FakeHandlers extends RefCounted:
 			return {"ok": false, "error": "echec simule"}
 		return {"ok": true, "error": ""}
 	func snapshot(target: String) -> String:
-		return String(files.get(target, ""))
+		return str(files.get(target, ""))
 	func restore(target: String, content: String) -> Dictionary:
 		files[target] = content
 		return {"ok": true, "error": ""}
@@ -1124,7 +1124,7 @@ func test_handlers_absents() -> String:
 	var r: Dictionary = m.call("run", [{"outil": "x"}], {})
 	if bool(r.get("ok", true)):
 		return "des handlers absents devraient etre refusses"
-	if not String(r.get("error", "")).contains("handlers"):
+	if not str(r.get("error", "")).contains("handlers"):
 		return "l erreur devrait mentionner les handlers"
 	return ""
 
@@ -1144,7 +1144,7 @@ func test_sequence_reussie() -> String:
 	var ops: Array = [{"outil": "a", "target": "res://x.gd"}, {"outil": "b", "target": "res://y.gd"}]
 	var r: Dictionary = m.call("run", ops, {"exec": Callable(h, "exec"), "snapshot": Callable(h, "snapshot"), "restore": Callable(h, "restore")})
 	if not bool(r.get("ok", false)):
-		return "sequence attendue ok : " + String(r.get("error", ""))
+		return "sequence attendue ok : " + str(r.get("error", ""))
 	if int(r.get("executed", 0)) != 2:
 		return "2 operations executees attendues"
 	if bool(r.get("rolled_back", true)):
@@ -1215,7 +1215,7 @@ func test_protection_project() -> String:
 		return "le dossier .godot devrait etre protege"
 	var r3: Dictionary = m.call("check_write", "res://scripts/x.gd", roots)
 	if not bool(r3.get("ok", false)):
-		return "un script ordinaire devrait passer : " + String(r3.get("error", ""))
+		return "un script ordinaire devrait passer : " + str(r3.get("error", ""))
 	return ""
 '@
 Write-FileUtf8 "$TargetDir/tests/path_guard_test.gd" $PathGuardTest
@@ -1257,7 +1257,7 @@ func add(texte: String, tags: String = "") -> Dictionary:
 		contenu = contenu.substr(0, MAX_TEXTE)
 	var props: Array = []
 	for morceau in tags.split(","):
-		var mot: String = String(morceau).strip_edges().to_lower()
+		var mot: String = str(morceau).strip_edges().to_lower()
 		if mot != "" and not props.has(mot):
 			props.append(mot)
 	var id: int = _id_suivant
@@ -1295,7 +1295,7 @@ func search(mot: String) -> Array:
 	while i >= 0:
 		var e: Dictionary = _items[i] as Dictionary
 		var tags_txt: String = ",".join(e.get("tags", []) as Array)
-		if mot_bas == "" or String(e.get("texte", "")).to_lower().contains(mot_bas) or tags_txt.contains(mot_bas):
+		if mot_bas == "" or str(e.get("texte", "")).to_lower().contains(mot_bas) or tags_txt.contains(mot_bas):
 			sorties.append(e)
 		i -= 1
 	return sorties
@@ -1325,7 +1325,7 @@ func export_markdown(chemin: String) -> Dictionary:
 	var i: int = _items.size() - 1
 	while i >= 0:
 		var e: Dictionary = _items[i] as Dictionary
-		var ligne: String = "- [" + str(int(e.get("id", 0))) + "] " + String(e.get("texte", ""))
+		var ligne: String = "- [" + str(int(e.get("id", 0))) + "] " + str(e.get("texte", ""))
 		var tags: Array = e.get("tags", []) as Array
 		if tags.size() > 0:
 			ligne += " (" + ", ".join(tags) + ")"
@@ -1366,7 +1366,7 @@ func report() -> String:
 	for i: int in range(_items.size()):
 		var e: Dictionary = _items[i] as Dictionary
 		for t in e.get("tags", []) as Array:
-			tags[String(t)] = int(tags.get(String(t), 0)) + 1
+			tags[str(t)] = int(tags.get(str(t), 0)) + 1
 	return str(_items.size()) + " entree(s) (plafond " + str(PLAFOND) + "), " + str(tags.size()) + " tag(s) distinct(s), fichier : " + chemin_fichier
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/journal_store.gd" $JournalStore
@@ -1440,7 +1440,7 @@ func test_vide_refuse() -> String:
 	var r: Dictionary = s.call("add", "   ", "")
 	if bool(r.get("ok", true)):
 		return "un texte vide devrait etre refuse"
-	if not String(r.get("error", "")).contains("vide"):
+	if not str(r.get("error", "")).contains("vide"):
 		return "l erreur devrait etre explicite"
 	if int(s.call("count")) != 0:
 		return "aucune entree ne devrait exister"
@@ -1458,7 +1458,7 @@ func test_tags_plies() -> String:
 	var tags: Array = e.get("tags", [])
 	if tags.size() != 2:
 		return "les tags vides et doublons devraient partir, obtenu : " + str(tags.size())
-	if String(tags[1]) != "urgent":
+	if str(tags[1]) != "urgent":
 		return "le tag urgent devrait etre plie en minuscules"
 	_wipe()
 	return ""
@@ -1472,7 +1472,7 @@ func test_plafond() -> String:
 		return "le plafond de 256 devrait tenir"
 	var l: Array = s.call("list", 256)
 	var derniere: Dictionary = l[l.size() - 1] as Dictionary
-	if not String(derniere.get("texte", "")).contains("entree 3"):
+	if not str(derniere.get("texte", "")).contains("entree 3"):
 		return "les plus anciennes devraient partir d abord"
 	_wipe()
 	return ""
@@ -1537,7 +1537,7 @@ func test_export_et_rapport() -> String:
 	f.close()
 	if not txt.contains("entree exportee") or not txt.contains("travail, urgent"):
 		return "l export devrait contenir le texte et les tags"
-	var rep: String = String(s.call("report"))
+	var rep: String = str(s.call("report"))
 	if not rep.contains("1 entree"):
 		return "le rapport devrait compter les entrees"
 	_wipe()

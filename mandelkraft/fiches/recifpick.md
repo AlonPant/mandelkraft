@@ -1,0 +1,1 @@
+kit: 25995\nvolet: 260\nlot: 2600\nnomkit: recifpickkit\ngdb: recifpick\nchemin: ia/recif/recifpick.gd\nversion: 26994\nden: 26000\nresume: Recifs de corail : echantillonneur selectif pondere pour la famille recif, acteur direct du volet 260.\noutils: recifpick_run, recifpick_report\n

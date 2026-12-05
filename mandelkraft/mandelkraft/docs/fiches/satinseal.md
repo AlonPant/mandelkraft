@@ -1,0 +1,10 @@
+kit=14074
+ver=15073
+den=15000
+lot=1408.3
+volet=141
+nomkit=satinsealkit
+gdb=satinseal
+cls=SATINSEALKIT
+chemin=addons/mandelkrafter/ai/kits/satin/satinseal.gd
+resume=metier satinseal : Satins de vase : registre canonique signe pour la famille satin, acteur direct du volet 141.

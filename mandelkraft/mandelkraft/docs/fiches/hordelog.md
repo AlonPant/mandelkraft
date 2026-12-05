@@ -1,0 +1,10 @@
+kit=13567
+ver=14566
+den=14000
+lot=1357.6
+volet=136
+nomkit=hordelogkit
+gdb=hordelog
+cls=HORDELOGKIT
+chemin=addons/mandelkrafter/ai/kits/horde/hordelog.gd
+resume=metier hordelog : Hordes de maquette : journal avec rotation et lecture rejouable pour la famille horde, acteur direct du volet 136.

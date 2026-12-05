@@ -1,0 +1,10 @@
+kit=14062
+ver=15061
+den=15000
+lot=1407.1
+volet=141
+nomkit=sarcloirledgerkit
+gdb=sarcloirledger
+cls=SARCLOIRLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/sarcloir/sarcloirledger.gd
+resume=metier sarcloirledger : Sarcloirs de trou : etat des evenements horodate pour la famille sarcloir, acteur direct du volet 141.

@@ -68,9 +68,9 @@ extends RefCounted
 const PLAFOND: int = 5000
 
 func run(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", ""))
+	var texte: String = str(args.get("texte", ""))
 	var largeur: int = int(args.get("largeur", 80))
-	var retrait: String = String(args.get("retrait", ""))
+	var retrait: String = str(args.get("retrait", ""))
 	if largeur < 10 or largeur > 500:
 		return {"ok": false, "error": "largeur hors bornes (10..500)"}
 	var mots: PackedStringArray = texte.replace("\n", " \n ").split(" ", false)
@@ -101,9 +101,9 @@ func run(args: Dictionary) -> Dictionary:
 	var sorties: PackedStringArray = PackedStringArray()
 	for i in range(lignes.size()):
 		if i == 0 or retrait == "":
-			sorties.append(String(lignes[i]))
+			sorties.append(str(lignes[i]))
 		else:
-			sorties.append(retrait + String(lignes[i]))
+			sorties.append(retrait + str(lignes[i]))
 	var rendu: String = "\n".join(sorties)
 	return {"ok": true, "lignes": Array(sorties), "resultat": rendu}
 
@@ -116,11 +116,11 @@ func self_test() -> Dictionary:
 		notes.append("wrap : echec")
 	else:
 		for l in (r.get("lignes", []) as Array):
-			if String(l).length() > 12:
+			if str(l).length() > 12:
 				echecs += 1
-				notes.append("wrap : ligne trop longue : " + String(l))
+				notes.append("wrap : ligne trop longue : " + str(l))
 	var r2: Dictionary = run({"texte": "abcdefghij", "largeur": 10})
-	if String(r2.get("resultat", "")) != "abcdefghij":
+	if str(r2.get("resultat", "")) != "abcdefghij":
 		echecs += 1
 		notes.append("wrap : mot exactement a la largeur")
 	var e1: Dictionary = run({"texte": "x", "largeur": 5})
@@ -141,7 +141,7 @@ extends RefCounted
 ## typage strict.
 
 func run(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", ""))
+	var texte: String = str(args.get("texte", ""))
 	var max_chars: int = int(args.get("max", 40))
 	var milieu: bool = bool(args.get("milieu", false))
 	if max_chars < 5 or max_chars > 10000:
@@ -160,16 +160,16 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"texte": "abcdefghij", "max": 8})
-	if String(r.get("texte", "")) != "abcde...":
+	if str(r.get("texte", "")) != "abcde...":
 		echecs += 1
-		notes.append("fin : attendu abcde..., obtenu " + String(r.get("texte", "")))
+		notes.append("fin : attendu abcde..., obtenu " + str(r.get("texte", "")))
 	var r2: Dictionary = run({"texte": "abcdefghij", "max": 8, "milieu": true})
-	var t2: String = String(r2.get("texte", ""))
+	var t2: String = str(r2.get("texte", ""))
 	if t2.length() != 8 or not t2.contains("..."):
 		echecs += 1
 		notes.append("milieu : longueur ou ellipsis incorrects : " + t2)
 	var r3: Dictionary = run({"texte": "court", "max": 40})
-	if String(r3.get("texte", "")) != "court":
+	if str(r3.get("texte", "")) != "court":
 		echecs += 1
 		notes.append("court : ne doit pas etre tronque")
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}

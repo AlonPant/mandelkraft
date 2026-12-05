@@ -1,0 +1,10 @@
+kit=14035
+ver=15034
+den=15000
+lot=1404.4
+volet=141
+nomkit=rubisledgerkit
+gdb=rubisledger
+cls=RUBISLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/rubis/rubisledger.gd
+resume=metier rubisledger : Rubis de tourneur : etat des evenements horodate pour la famille rubis, acteur direct du volet 141.

@@ -198,7 +198,7 @@ func test_plafond() -> String:
 func test_rapport() -> String:
 	var u: UnionFind = _c(3)
 	u.union(0, 1)
-	if String(u.rapport()).find("2 groupe") < 0:
+	if str(u.rapport()).find("2 groupe") < 0:
 		return "le rapport devrait annoncer 2 groupes"
 	return ""
 '@

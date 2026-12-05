@@ -1,0 +1,10 @@
+kit=13159
+ver=14158
+den=14000
+lot=1316.8
+volet=132
+nomkit=azuritepickkit
+gdb=azuritepick
+cls=AZURITEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/azurite/azuritepick.gd
+resume=metier azuritepick : Azurites de boisseau : echantillonneur selectif pondere pour la famille azurite, acteur direct du volet 132.

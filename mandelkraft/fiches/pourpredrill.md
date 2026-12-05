@@ -1,0 +1,1 @@
+kit: 25763\nvolet: 258\nlot: 2577\nnomkit: pourpredrillkit\ngdb: pourpredrill\nchemin: ia/pourpre/pourpredrill.gd\nversion: 26762\nden: 26000\nresume: Pourpres de cardinal : exercice complet de bout en bout avec rapport pour la famille pourpre, acteur direct du volet 258.\noutils: pourpredrill_run, pourpredrill_report\n

@@ -62,12 +62,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_settingscenter_list(args: Dictionary) -> Dictionary:
 	## inventaire : tous les reglages, ou recherche par sous-chaine.
-	var filtre: String = String(args.get("filtre", ""))
+	var filtre: String = str(args.get("filtre", ""))
 	var lignes: Array = []
 	for r: String in reglages.keys():
 		if filtre == "" or r.contains(filtre):
@@ -78,7 +78,7 @@ func _t_settingscenter_list(args: Dictionary) -> Dictionary:
 
 func _t_settingscenter_set(args: Dictionary) -> Dictionary:
 	## modifie un reglage : cle, valeur, valide:true obligatoire (modification validee par l utilisateur).
-	var cle: String = String(args.get("cle", ""))
+	var cle: String = str(args.get("cle", ""))
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle manquante"}
@@ -88,12 +88,12 @@ func _t_settingscenter_set(args: Dictionary) -> Dictionary:
 	if reglages.size() >= PLAFOND_REGLAGES and not reglages.has(cle):
 		return {"ok": false, "resultat": "", "error": "plafond de reglages atteint"}
 	var ancienne: String = str(reglages.get(cle, ""))
-	reglages[cle] = String(args.get("valeur", ""))
+	reglages[cle] = str(args.get("valeur", ""))
 	if journal.size() >= PLAFOND_JOURNAL:
 		journal.pop_front()
-	journal.append(_horodatage() + " " + cle + " : " + ancienne + " -> " + String(reglages[cle]))
+	journal.append(_horodatage() + " " + cle + " : " + ancienne + " -> " + str(reglages[cle]))
 	_sauver()
-	return {"ok": true, "resultat": cle + " = " + String(reglages[cle]), "error": ""}
+	return {"ok": true, "resultat": cle + " = " + str(reglages[cle]), "error": ""}
 
 const ACTIONS: Array = ["settingscenter_list", "settingscenter_set", "settingscenter_export", "settingscenter_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"settingscenter_list": "_t_settingscenter_list", "settingscenter_set": "_t_settingscenter_set", "settingscenter_export": "_t_settingscenter_export", "settingscenter_import": "_t_settingscenter_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
@@ -127,7 +127,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "settingscenter_set", "cle": "delai", "valeur": "30", "valide": true})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("delai = 30"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("delai = 30"):
 	echecs += 1
 	notes.append("reglage attendu")
 var r2: Dictionary = run({"action": "settingscenter_set", "cle": "delai", "valeur": "60"})
@@ -135,7 +135,7 @@ if bool(r2.get("ok", true)):
 	echecs += 1
 	notes.append("modification non validee acceptee")
 var r3: Dictionary = run({"action": "settingscenter_list"})
-if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("delai = 30"):
+if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("delai = 30"):
 	echecs += 1
 	notes.append("inventaire attendu")
 	var rex: Dictionary = run({"action": "settingscenter_export"})
@@ -153,7 +153,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "reglages": reglages, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("reglages") and typeof(d["reglages"]) == TYPE_DICTIONARY:
 		reglages = d["reglages"]
@@ -169,7 +169,7 @@ func _t_settingscenter_export(args: Dictionary) -> Dictionary:
 
 func _t_settingscenter_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -254,7 +254,7 @@ func _k() -> SettingsCenter:
 func test_set_valide() -> bool:
 	var k: SettingsCenter = _k()
 	var r: Dictionary = k.run({"action": "settingscenter_set", "cle": "c", "valeur": "v", "valide": true})
-	if not String(r.get("resultat", "")).contains("c = v"):
+	if not str(r.get("resultat", "")).contains("c = v"):
 		return false
 	return true
 
@@ -269,7 +269,7 @@ func test_inventaire() -> bool:
 	var k: SettingsCenter = _k()
 	k.run({"action": "settingscenter_set", "cle": "a", "valeur": "1", "valide": true})
 	var r: Dictionary = k.run({"action": "settingscenter_list"})
-	if not String(r.get("resultat", "")).contains("a = 1"):
+	if not str(r.get("resultat", "")).contains("a = 1"):
 		return false
 	return true
 
@@ -278,7 +278,7 @@ func test_recherche() -> bool:
 	k.run({"action": "settingscenter_set", "cle": "delai_max", "valeur": "5", "valide": true})
 	k.run({"action": "settingscenter_set", "cle": "theme", "valeur": "sombre", "valide": true})
 	var r: Dictionary = k.run({"action": "settingscenter_list", "filtre": "delai"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("delai_max = 5") or texte.contains("theme"):
 		return false
 	return true
@@ -294,7 +294,7 @@ func test_journal() -> bool:
 	var k: SettingsCenter = _k()
 	k.run({"action": "settingscenter_set", "cle": "c", "valeur": "1", "valide": true})
 	k.run({"action": "settingscenter_set", "cle": "c", "valeur": "2", "valide": true})
-	if not String(k.rapport()).contains("journal : 2/"):
+	if not str(k.rapport()).contains("journal : 2/"):
 		return false
 	return true
 
@@ -319,12 +319,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "settingscenter_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: SettingsCenter = SettingsCenter.new("user://t_settingscenterkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "settingscenter_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "settingscenter_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

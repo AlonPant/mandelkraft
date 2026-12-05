@@ -60,29 +60,29 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_provenance_lookup(args: Dictionary) -> Dictionary:
 	## declare la provenance d un fichier : fichier, monolithe, version, mission.
-	var fichier: String = String(args.get("fichier", ""))
-	var monolithe: String = String(args.get("monolithe", ""))
+	var fichier: String = str(args.get("fichier", ""))
+	var monolithe: String = str(args.get("monolithe", ""))
 	if fichier == "" or monolithe == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "fichier ou monolithe manquant"}
 	if registre.size() >= PLAFOND_REGISTRE and not registre.has(fichier):
 		return {"ok": false, "resultat": "", "error": "plafond de registre atteint"}
-	var entree: Dictionary = {"monolithe": monolithe, "version": String(args.get("version", "v1-2")), "mission": String(args.get("mission", "")), "date": _horodatage()}
+	var entree: Dictionary = {"monolithe": monolithe, "version": str(args.get("version", "v1-2")), "mission": str(args.get("mission", "")), "date": _horodatage()}
 	if registre.has(fichier):
 		(registre[fichier] as Array).append(entree)
 	else:
 		registre[fichier] = [entree]
 	_sauver()
-	return {"ok": true, "resultat": fichier + " <- " + monolithe + " (" + String(entree["version"]) + ")", "error": ""}
+	return {"ok": true, "resultat": fichier + " <- " + monolithe + " (" + str(entree["version"]) + ")", "error": ""}
 
 func _t_provenance_report(args: Dictionary) -> Dictionary:
 	## rapport par fichier : derniere provenance connue.
-	var fichier: String = String(args.get("fichier", ""))
+	var fichier: String = str(args.get("fichier", ""))
 	if fichier == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "fichier manquant"}
@@ -92,9 +92,9 @@ func _t_provenance_report(args: Dictionary) -> Dictionary:
 	var derniere: Dictionary = historique[historique.size() - 1]
 	var lignes: Array = []
 	lignes.append("fichier : " + fichier)
-	lignes.append("monolithe : " + String(derniere.get("monolithe", "")))
-	lignes.append("version : " + String(derniere.get("version", "")))
-	lignes.append("mission : " + String(derniere.get("mission", "")))
+	lignes.append("monolithe : " + str(derniere.get("monolithe", "")))
+	lignes.append("version : " + str(derniere.get("version", "")))
+	lignes.append("mission : " + str(derniere.get("mission", "")))
 	lignes.append("revisions : " + str(historique.size()))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
@@ -132,7 +132,7 @@ if not bool(r1.get("ok", false)):
 	echecs += 1
 	notes.append("declaration attendue")
 var r2: Dictionary = run({"action": "provenance_report", "fichier": "a.gd"})
-if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).contains("streamloadkit"):
+if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("streamloadkit"):
 	echecs += 1
 	notes.append("rapport attendu")
 var r3: Dictionary = run({"action": "provenance_report", "fichier": "zz.gd"})
@@ -154,7 +154,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "registre": registre, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("registre") and typeof(d["registre"]) == TYPE_DICTIONARY:
 		registre = d["registre"]
@@ -168,7 +168,7 @@ func _t_provenance_export(args: Dictionary) -> Dictionary:
 
 func _t_provenance_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -253,7 +253,7 @@ func _k() -> Provenance:
 func test_declaration() -> bool:
 	var k: Provenance = _k()
 	var r: Dictionary = k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1"})
-	if not String(r.get("resultat", "")).contains("f.gd <- m1"):
+	if not str(r.get("resultat", "")).contains("f.gd <- m1"):
 		return false
 	return true
 
@@ -268,7 +268,7 @@ func test_rapport() -> bool:
 	var k: Provenance = _k()
 	k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1", "version": "v2", "mission": "mx"})
 	var r: Dictionary = k.run({"action": "provenance_report", "fichier": "f.gd"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("monolithe : m1") or not texte.contains("version : v2") or not texte.contains("mission : mx"):
 		return false
 	return true
@@ -278,7 +278,7 @@ func test_historique() -> bool:
 	k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1"})
 	k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m2"})
 	var r: Dictionary = k.run({"action": "provenance_report", "fichier": "f.gd"})
-	if not String(r.get("resultat", "")).contains("revisions : 2") or not String(r.get("resultat", "")).contains("monolithe : m2"):
+	if not str(r.get("resultat", "")).contains("revisions : 2") or not str(r.get("resultat", "")).contains("monolithe : m2"):
 		return false
 	return true
 
@@ -292,7 +292,7 @@ func test_sans_provenance() -> bool:
 func test_registre_taille() -> bool:
 	var k: Provenance = _k()
 	k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1"})
-	if not String(k.rapport()).contains("fichiers suivis : 1/"):
+	if not str(k.rapport()).contains("fichiers suivis : 1/"):
 		return false
 	return true
 
@@ -317,12 +317,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "provenance_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Provenance = Provenance.new("user://t_provenancekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "provenance_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "provenance_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

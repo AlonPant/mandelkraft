@@ -1,0 +1,10 @@
+kit=13469
+ver=14468
+den=14000
+lot=1347.8
+volet=135
+nomkit=gaudriolefoldkit
+gdb=gaudriolefold
+cls=GAUDRIOLEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/gaudriole/gaudriolefold.gd
+resume=metier gaudriolefold : Gaudrioles de greffe : pliage de cas identiques avec consommation pour la famille gaudriole, acteur direct du volet 135.

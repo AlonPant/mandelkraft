@@ -33,7 +33,7 @@ func _k() -> CbVis:
 func test_vision_valide() -> bool:
 	var k: CbVis = _k()
 	var r: Dictionary = k.run({"action": "cbvis_check", "vision": "deuteranopie", "couleurs": ["ff0000", "0000ff"]})
-	if not String(r.get("resultat", "")).contains("vision : deuteranopie"):
+	if not str(r.get("resultat", "")).contains("vision : deuteranopie"):
 		return false
 	return true
 
@@ -93,12 +93,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "cbvis_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: CbVis = CbVis.new("user://t_cbviskit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "cbvis_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "cbvis_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

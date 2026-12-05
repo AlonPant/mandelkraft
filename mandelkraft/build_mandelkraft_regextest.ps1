@@ -70,8 +70,8 @@ extends RefCounted
 const PLAFOND: int = 200
 
 func run(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", ""))
-	var texte: String = String(args.get("texte", ""))
+	var motif: String = str(args.get("motif", ""))
+	var texte: String = str(args.get("texte", ""))
 	if motif == "":
 		return {"ok": false, "error": "argument motif manquant"}
 	var re: RegEx = RegEx.new()
@@ -84,14 +84,14 @@ func run(args: Dictionary) -> Dictionary:
 			break
 		var groupes: PackedStringArray = PackedStringArray()
 		for i in range(m.get_group_count()):
-			groupes.append(String(m.get_string(i + 1)))
+			groupes.append(str(m.get_string(i + 1)))
 		matches.append({"texte": m.get_string(), "debut": m.get_start(), "groupes": Array(groupes)})
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append(str(matches.size()) + " match(es) pour " + motif)
 	for i in range(matches.size()):
 		var match_i: Dictionary = matches[i]
-		var ligne: String = "  [" + str(match_i.get("debut", 0)) + "] " + String(match_i.get("texte", ""))
-		var groupes: Array = match_i.get("groupes", [])
+		var ligne: String = "  [" + str(match_i.get("debut", 0)) + "] " + str(match_i.get("texte", ""))
+		groupes = match_i.get("groupes", [])
 		if not groupes.is_empty():
 			ligne += "  groupes : " + ", ".join(groupes)
 		lignes.append(ligne)
@@ -129,8 +129,8 @@ extends RefCounted
 const PLAFOND: int = 200
 
 func run(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", ""))
-	var texte: String = String(args.get("texte", ""))
+	var motif: String = str(args.get("motif", ""))
+	var texte: String = str(args.get("texte", ""))
 	if motif == "":
 		return {"ok": false, "error": "argument motif manquant"}
 	var re: RegEx = RegEx.new()
@@ -153,7 +153,7 @@ func run(args: Dictionary) -> Dictionary:
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append(str(segments.size()) + " segment(s), " + str(separateurs.size()) + " separateur(s)" + (" (plafond atteint)" if tronque else ""))
 	for i in range(segments.size()):
-		lignes.append("  [" + str(i) + "] " + String(segments[i]))
+		lignes.append("  [" + str(i) + "] " + str(segments[i]))
 	return {"ok": true, "segments": Array(segments), "separateurs": Array(separateurs), "tronque": tronque, "resultat": "\n".join(lignes)}
 
 func self_test() -> Dictionary:

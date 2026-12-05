@@ -1,0 +1,1 @@
+kit: 25858\nvolet: 259\nlot: 2586\nnomkit: quadrillagelogkit\ngdb: quadrillagelog\nchemin: ia/quadrillage/quadrillagelog.gd\nversion: 26857\nden: 26000\nresume: Quadrillages de plan : journal avec rotation et lecture rejouable pour la famille quadrillage, acteur direct du volet 259.\noutils: quadrillagelog_run, quadrillagelog_report\n

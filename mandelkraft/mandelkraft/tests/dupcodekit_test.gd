@@ -68,7 +68,7 @@ func test_trois_fichiers() -> bool:
 func test_lecture_seule() -> bool:
 	var k: DupCode = _k()
 	k.run({"action": "dupcode_scan", "fichiers": {"a": "l1\nl2\nl3\nl4\n", "b": "l1\nl2\nl3\nl4\n"}})
-	if not String(k.rapport()).contains("DupCode"):
+	if not str(k.rapport()).contains("DupCode"):
 		return false
 	return true
 
@@ -93,12 +93,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "dupcode_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: DupCode = DupCode.new("user://t_dupcodekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "dupcode_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "dupcode_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

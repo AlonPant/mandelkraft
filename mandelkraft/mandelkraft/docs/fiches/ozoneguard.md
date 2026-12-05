@@ -1,0 +1,10 @@
+kit=13852
+ver=14851
+den=14000
+lot=1386.1
+volet=139
+nomkit=ozoneguardkit
+gdb=ozoneguard
+cls=OZONEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/ozone/ozoneguard.gd
+resume=metier ozoneguard : Ozones de pupitre : sentinelle a seuils avec reprise mesuree pour la famille ozone, acteur direct du volet 139.

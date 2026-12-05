@@ -52,13 +52,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_assumption_add(args: Dictionary) -> Dictionary:
 	## declare une hypothese : texte + impact attendu si elle est fausse.
-	var texte: String = String(args.get("texte", "")).strip_edges()
-	var impact: String = String(args.get("impact", "")).strip_edges()
+	var texte: String = str(args.get("texte", "")).strip_edges()
+	var impact: String = str(args.get("impact", "")).strip_edges()
 	if texte == "" or impact == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte et impact requis"}
@@ -72,7 +72,7 @@ func _t_assumption_add(args: Dictionary) -> Dictionary:
 
 func _t_assumption_check(args: Dictionary) -> Dictionary:
 	## verifie ou invalide une hypothese par id.
-	var hid: String = String(args.get("id", "")).strip_edges()
+	var hid: String = str(args.get("id", "")).strip_edges()
 	var valide: bool = bool(args.get("valide", false))
 	if hid == "" or not hypotheses.has(hid):
 		stats["refus"] = int(stats["refus"]) + 1
@@ -81,8 +81,8 @@ func _t_assumption_check(args: Dictionary) -> Dictionary:
 	h["etat"] = "verifiee" if valide else "invalide"
 	hypotheses[hid] = h
 	_sauver()
-	var texte: String = "hypothese " + hid + (" verifiee" if valide else " INVALIDE - impact : " + String(h.get("impact", "")))
-	return {"ok": true, "resultat": texte, "error": "", "etat": String(h["etat"])}
+	var texte: String = "hypothese " + hid + (" verifiee" if valide else " INVALIDE - impact : " + str(h.get("impact", "")))
+	return {"ok": true, "resultat": texte, "error": "", "etat": str(h["etat"])}
 
 func _t_assumption_report(args: Dictionary) -> Dictionary:
 	## rapport : hypotheses par etat, invalides listees avec impact.
@@ -95,13 +95,13 @@ func _t_assumption_report(args: Dictionary) -> Dictionary:
 	var invalides: Array = []
 	for c: String in cles:
 		var h: Dictionary = hypotheses[c] as Dictionary
-		var etat: String = String(h.get("etat", ""))
+		var etat: String = str(h.get("etat", ""))
 		if etat == "en_attente":
 			en_attente += 1
 		elif etat == "verifiee":
 			verifiees += 1
 		else:
-			invalides.append(c + " (impact : " + String(h.get("impact", "")) + ")")
+			invalides.append(c + " (impact : " + str(h.get("impact", "")) + ")")
 	var texte: String = "en attente : " + str(en_attente) + " - verifiees : " + str(verifiees) + " - invalides : " + str(invalides.size())
 	if not invalides.is_empty():
 		texte += "\n" + "\n".join(invalides)
@@ -147,7 +147,7 @@ if bool(r2.get("ok", true)):
 	echecs += 1
 	notes.append("texte vide accepte")
 var r3: Dictionary = run({"action": "assumption_check", "id": "h1", "valide": false})
-if not bool(r3.get("ok", false)) or String(r3.get("etat", "")) != "invalide":
+if not bool(r3.get("ok", false)) or str(r3.get("etat", "")) != "invalide":
 	echecs += 1
 	notes.append("invalidation attendue")
 	var rex: Dictionary = run({"action": "assumption_export"})
@@ -165,7 +165,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "hypotheses": hypotheses, "compteur": compteur, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("hypotheses") and typeof(d["hypotheses"]) == TYPE_DICTIONARY:
 		hypotheses = d["hypotheses"]
@@ -181,7 +181,7 @@ func _t_assumption_export(args: Dictionary) -> Dictionary:
 
 func _t_assumption_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -267,7 +267,7 @@ func test_add_ids_sequentiels() -> bool:
 	var k: Assumption = _k()
 	var r1: Dictionary = k.run({"action": "assumption_add", "texte": "a", "impact": "i"})
 	var r2: Dictionary = k.run({"action": "assumption_add", "texte": "b", "impact": "j"})
-	if String(r1.get("id", "")) != "h1" or String(r2.get("id", "")) != "h2":
+	if str(r1.get("id", "")) != "h1" or str(r2.get("id", "")) != "h2":
 		return false
 	return true
 
@@ -275,7 +275,7 @@ func test_verifier() -> bool:
 	var k: Assumption = _k()
 	k.run({"action": "assumption_add", "texte": "a", "impact": "i"})
 	var r: Dictionary = k.run({"action": "assumption_check", "id": "h1", "valide": true})
-	if String(r.get("etat", "")) != "verifiee":
+	if str(r.get("etat", "")) != "verifiee":
 		return false
 	return true
 
@@ -283,7 +283,7 @@ func test_invalider_et_impact() -> bool:
 	var k: Assumption = _k()
 	k.run({"action": "assumption_add", "texte": "a", "impact": "patch echoue"})
 	var r: Dictionary = k.run({"action": "assumption_check", "id": "h1", "valide": false})
-	if not String(r.get("resultat", "")).contains("impact : patch echoue"):
+	if not str(r.get("resultat", "")).contains("impact : patch echoue"):
 		return false
 	return true
 
@@ -304,7 +304,7 @@ func test_add_incomplet() -> bool:
 func test_report_vide() -> bool:
 	var k: Assumption = _k()
 	var r: Dictionary = k.run({"action": "assumption_report"})
-	if not String(r.get("resultat", "")).contains("aucune hypothese"):
+	if not str(r.get("resultat", "")).contains("aucune hypothese"):
 		return false
 	return true
 
@@ -315,7 +315,7 @@ func test_report_etats() -> bool:
 	k.run({"action": "assumption_check", "id": "h1", "valide": true})
 	k.run({"action": "assumption_check", "id": "h2", "valide": false})
 	var r: Dictionary = k.run({"action": "assumption_report"})
-	if not String(r.get("resultat", "")).contains("verifiees : 1 - invalides : 1"):
+	if not str(r.get("resultat", "")).contains("verifiees : 1 - invalides : 1"):
 		return false
 	return true
 
@@ -340,12 +340,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "assumption_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Assumption = Assumption.new("user://t_assumptionkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "assumption_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "assumption_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

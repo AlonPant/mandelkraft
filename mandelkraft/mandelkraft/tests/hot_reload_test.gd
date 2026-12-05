@@ -110,7 +110,7 @@ func test_recharger_valide() -> String:
 	var hr: HotReload = HotReload.new()
 	var r: Dictionary = hr.recharger(chemin)
 	if not bool(r.get("ok", false)):
-		return "rechargement valide devrait reussir : " + String(r.get("error", ""))
+		return "rechargement valide devrait reussir : " + str(r.get("error", ""))
 	if hr.nb_ok != 1:
 		return "statistique ok attendue a 1"
 	_wipe()

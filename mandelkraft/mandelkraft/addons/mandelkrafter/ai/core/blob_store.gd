@@ -11,7 +11,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_blobstore_put(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", ""))
+	var texte: String = str(args.get("texte", ""))
 	if texte.strip_edges() == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte requis"}
@@ -34,7 +34,7 @@ func _t_blobstore_put(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "blob stocke (" + empreinte + ")", "error": ""}
 
 func _t_blobstore_get(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", "")).strip_edges()
+	var texte: String = str(args.get("texte", "")).strip_edges()
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte requis (empreinte recalculee)"}
@@ -43,7 +43,7 @@ func _t_blobstore_get(args: Dictionary) -> Dictionary:
 	if not blobs.has(empreinte):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "blob absent : " + empreinte}
-	return {"ok": true, "resultat": "contenu (" + empreinte + ") : " + String(blobs[empreinte]), "error": ""}
+	return {"ok": true, "resultat": "contenu (" + empreinte + ") : " + str(blobs[empreinte]), "error": ""}
 
 func _t_blobstore_gc(args: Dictionary) -> Dictionary:
 	var blobs: Dictionary = config.get("blobs", {})
@@ -109,7 +109,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -146,7 +146,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

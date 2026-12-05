@@ -27,12 +27,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_streak_record(args: Dictionary) -> Dictionary:
 	## enregistre le resultat d une mission (reussie ou non) et son type.
-	var type_tache: String = String(args.get("type_tache", "")).strip_edges()
+	var type_tache: String = str(args.get("type_tache", "")).strip_edges()
 	var reussie: bool = bool(args.get("reussie", false))
 	if type_tache == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -55,7 +55,7 @@ func _t_streak_report(args: Dictionary) -> Dictionary:
 	## serie courante, meilleure serie, interruptions, taux par type.
 	var par_type: Dictionary = {}
 	for h: Dictionary in historique:
-		var t: String = String(h.get("type_tache", "?"))
+		var t: String = str(h.get("type_tache", "?"))
 		if not par_type.has(t):
 			par_type[t] = {"total": 0, "ok": 0}
 		par_type[t]["total"] = int(par_type[t]["total"]) + 1
@@ -136,7 +136,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "serie_courante": serie_courante, "meilleure_serie": meilleure_serie, "interruptions": interruptions, "historique": historique, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("serie_courante") and typeof(d["serie_courante"]) == TYPE_INT:
 		serie_courante = int(d["serie_courante"])
@@ -156,7 +156,7 @@ func _t_streak_export(args: Dictionary) -> Dictionary:
 
 func _t_streak_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

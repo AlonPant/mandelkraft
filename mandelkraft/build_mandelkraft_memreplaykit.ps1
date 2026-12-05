@@ -131,12 +131,12 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["enregistre", "coherence", "rejoue", "etape", "vide", "rapport", "sauve_etat", "charge_etat", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func memreplay_ops_outil(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
+	var action: String = str(args.get("action", ""))
 	if action == "enregistre":
-		var fait: bool = enregistre(int(args.get("t", 0)), String(args.get("etat", "")))
+		var fait: bool = enregistre(int(args.get("t", 0)), str(args.get("etat", "")))
 		return {"ok": fait, "resultat": fait, "error": ""}
 	if action == "rejoue":
 		var rapport_rejoue: Dictionary = rejoue()
@@ -145,7 +145,7 @@ func memreplay_ops_outil(args: Dictionary) -> Dictionary:
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"coherence": coherence, "rejoue": rejoue, "vide": vide, "rapport": rapport, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "enregistre": return enregistre(int(args.get("t", 0)), String(args.get("etat", "")))
+	if action == "enregistre": return enregistre(int(args.get("t", 0)), str(args.get("etat", "")))
 	if action == "etape": return etape(int(args.get("i", -1)))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
@@ -163,7 +163,7 @@ func test_enregistre() -> bool:
 	var frache = get_script().new()
 	var ok: bool = frache.enregistre(100, "debut") and not frache.enregistre(150, "  ") and not frache.enregistre(200, "x".repeat(ETAT_MAX + 1)) and not frache.enregistre(-1, "negatif")
 	ok = ok and frache.enregistre(50, "retour") and int(frache.etape(1)["t"]) == 100
-	ok = ok and frache.enregistre(200, " fin ") and String(frache.etape(2)["etat"]) == "fin"
+	ok = ok and frache.enregistre(200, " fin ") and str(frache.etape(2)["etat"]) == "fin"
 	return ok and int(frache.rapport()["etapes"]) == 3
 func test_coherence() -> bool:
 	var frache = get_script().new()
@@ -177,7 +177,7 @@ func test_coherence() -> bool:
 func test_rejoue() -> bool:
 	var frache = get_script().new()
 	var vide_r = frache.rejoue()
-	var ok: bool = (vide_r is Dictionary) and not bool(vide_r["ok"]) and String(vide_r["error"]) == "aucune etape"
+	var ok: bool = (vide_r is Dictionary) and not bool(vide_r["ok"]) and str(vide_r["error"]) == "aucune etape"
 	frache.enregistre(1000, "etape un")
 	frache.enregistre(3500, "etape deux")
 	var r: Dictionary = frache.rejoue()
@@ -187,10 +187,10 @@ func test_etape() -> bool:
 	var frache = get_script().new()
 	frache.enregistre(5, "unique")
 	var e = frache.etape(0)
-	var ok: bool = (e is Dictionary) and int(e["t"]) == 5 and String(e["etat"]) == "unique"
+	var ok: bool = (e is Dictionary) and int(e["t"]) == 5 and str(e["etat"]) == "unique"
 	ok = ok and frache.etape(1) == null and frache.etape(-2) == null
 	e["etat"] = "modifie"
-	return ok and String(frache.etape(0)["etat"]) == "unique"
+	return ok and str(frache.etape(0)["etat"]) == "unique"
 func test_plafonds() -> bool:
 	var frache = get_script().new()
 	for i in range(ETAPES_MAX):
@@ -207,7 +207,7 @@ func test_persistence() -> bool:
 		return false
 	var autre = get_script().new()
 	var n: int = autre.charge_etat()
-	return n == 2 and String(autre.etape(1)["etat"]) == "aussi" and bool(autre.rejoue()["coherent"]) and autre.charge_etat() == 2
+	return n == 2 and str(autre.etape(1)["etat"]) == "aussi" and bool(autre.rejoue()["coherent"]) and autre.charge_etat() == 2
 func test_run() -> bool:
 	var frache = get_script().new()
 	var r = frache.run("memreplay_ops", {"action": "enregistre", "t": 100, "etat": "essai"})
@@ -217,7 +217,7 @@ func test_run() -> bool:
 	var mauvais = frache.run("memreplay_ops", {"action": "inconnue"})
 	ok = ok and (mauvais is Dictionary) and not bool(mauvais["ok"]) and frache.run("memreplay_ops", {}).has("error")
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and noms.has("enregistre") and noms.has(String(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
+	ok = ok and noms.has("enregistre") and noms.has(str(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
 	return ok and frache.run("enregistre", {"t": 200, "etat": "suite"}) == true and frache.run("coherence", {}) == true and int(frache.run("rapport", {})["etapes"]) == 2
 '@
 $DocMd = @'

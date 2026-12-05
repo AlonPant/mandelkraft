@@ -33,7 +33,7 @@ func _k() -> AgentShadow:
 func test_proposition() -> bool:
 	var k: AgentShadow = _k()
 	var r: Dictionary = k.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p"})
-	if not String(r.get("resultat", "")).contains("e1"):
+	if not str(r.get("resultat", "")).contains("e1"):
 		return false
 	return true
 
@@ -71,7 +71,7 @@ func test_rapport_ecarts() -> bool:
 	var k: AgentShadow = _k()
 	k.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p1"})
 	k.run({"action": "agentshadow_report", "etape": "e1", "reel": "p2"})
-	if not String(k.rapport()).contains("ecarts : 1/"):
+	if not str(k.rapport()).contains("ecarts : 1/"):
 		return false
 	return true
 
@@ -96,12 +96,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agentshadow_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentShadow = AgentShadow.new("user://t_agentshadowkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agentshadow_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agentshadow_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

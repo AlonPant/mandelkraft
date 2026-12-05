@@ -1,0 +1,1 @@
+kit: 25861\nvolet: 259\nlot: 2587\nnomkit: quartierguardkit\ngdb: quartierguard\nchemin: ia/quartier/quartierguard.gd\nversion: 26860\nden: 26000\nresume: Quartiers de caserne : sentinelle a seuils avec reprise mesuree pour la famille quartier, acteur direct du volet 259.\noutils: quartierguard_run, quartierguard_report\n

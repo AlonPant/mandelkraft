@@ -1,0 +1,1 @@
+kit: 25897\nvolet: 259\nlot: 2590\nnomkit: quetschemarkkit\ngdb: quetschemark\nchemin: ia/quetsche/quetschemark.gd\nversion: 26896\nden: 26000\nresume: Quetsches de lorraine : marqueur et recherche rapide par empreinte pour la famille quetsche, acteur direct du volet 259.\noutils: quetschemark_run, quetschemark_report\n

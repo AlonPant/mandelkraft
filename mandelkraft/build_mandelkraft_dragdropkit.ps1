@@ -38,8 +38,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_dragdrop_register(args: Dictionary) -> Dictionary:
-	var zone: String = String(args.get("zone", "")).strip_edges()
-	var accepte: String = String(args.get("accepte", "")).strip_edges()
+	var zone: String = str(args.get("zone", "")).strip_edges()
+	var accepte: String = str(args.get("accepte", "")).strip_edges()
 	if zone == "" or zone.length() > 24:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "zone requise (24 car max)"}
@@ -109,7 +109,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -135,7 +135,7 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "DragDrop v6-66 lot 37 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
+func detail_rapport_bis() -> String:
 	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
 
 func self_test() -> String:
@@ -146,7 +146,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -192,43 +192,43 @@ var k2: DragDrop = DragDrop.new()
 func test_dragdrop_register() -> String:
 	var r: Dictionary = k2.run("dragdrop_register", {"zone": "editeur", "accepte": "fichiers"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec dragdrop_register"))
+		return str(r.get("error", "echec dragdrop_register"))
 	return ""
 
 func test_dragdrop_list() -> String:
 	var r: Dictionary = k2.run("dragdrop_list", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec dragdrop_list"))
+		return str(r.get("error", "echec dragdrop_list"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:

@@ -1,0 +1,1 @@
+kit: 25885\nvolet: 259\nlot: 2589\nnomkit: quenouillelogkit\ngdb: quenouillelog\nchemin: ia/quenouille/quenouillelog.gd\nversion: 26884\nden: 26000\nresume: Quenouilles de fileuse : journal avec rotation et lecture rejouable pour la famille quenouille, acteur direct du volet 259.\noutils: quenouillelog_run, quenouillelog_report\n

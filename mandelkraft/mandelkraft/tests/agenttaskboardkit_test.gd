@@ -33,7 +33,7 @@ func _k() -> AgentTaskBoard:
 func test_affichage() -> bool:
 	var k: AgentTaskBoard = _k()
 	var r: Dictionary = k.run({"action": "agenttaskboard_show", "taches": [{"titre": "t", "agent": "a", "statut": "a_faire", "progres": 0}]})
-	if not String(r.get("resultat", "")).contains("[a_faire] t (a) : 0%"):
+	if not str(r.get("resultat", "")).contains("[a_faire] t (a) : 0%"):
 		return false
 	return true
 
@@ -48,7 +48,7 @@ func test_statuts_comptes() -> bool:
 func test_statut_inconnu() -> bool:
 	var k: AgentTaskBoard = _k()
 	var r: Dictionary = k.run({"action": "agenttaskboard_show", "taches": [{"titre": "x", "statut": "zzz"}]})
-	if not String(r.get("resultat", "")).contains("inconnu : 1"):
+	if not str(r.get("resultat", "")).contains("inconnu : 1"):
 		return false
 	return true
 
@@ -65,14 +65,14 @@ func test_plafond() -> bool:
 	for i: int in range(50):
 		taches.append({"titre": "t" + str(i), "statut": "a_faire"})
 	var r: Dictionary = k.run({"action": "agenttaskboard_show", "taches": taches})
-	if not String(r.get("resultat", "")).contains("taches affichees : " + str(PLAFOND_AFFICHAGE) + "/"):
+	if not str(r.get("resultat", "")).contains("taches affichees : " + str(PLAFOND_AFFICHAGE) + "/"):
 		return false
 	return true
 
 func test_progres() -> bool:
 	var k: AgentTaskBoard = _k()
 	var r: Dictionary = k.run({"action": "agenttaskboard_show", "taches": [{"titre": "t", "statut": "en_cours", "progres": 75}]})
-	if not String(r.get("resultat", "")).contains(": 75%"):
+	if not str(r.get("resultat", "")).contains(": 75%"):
 		return false
 	return true
 
@@ -97,12 +97,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agenttaskboard_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentTaskBoard = AgentTaskBoard.new("user://t_agenttaskboardkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agenttaskboard_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agenttaskboard_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

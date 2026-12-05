@@ -1,0 +1,1 @@
+kit: 25862\nvolet: 259\nlot: 2587\nnomkit: quartierledgerkit\ngdb: quartierledger\nchemin: ia/quartier/quartierledger.gd\nversion: 26861\nden: 26000\nresume: Quartiers de caserne : etat des evenements horodate pour la famille quartier, acteur direct du volet 259.\noutils: quartierledger_run, quartierledger_report\n

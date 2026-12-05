@@ -1,0 +1,10 @@
+kit=13141
+ver=14140
+den=14000
+lot=1315
+volet=132
+nomkit=auburnfoldkit
+gdb=auburnfold
+cls=AUBURNFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/auburn/auburnfold.gd
+resume=metier auburnfold : Auburns de billot : pliage de cas identiques avec consommation pour la famille auburn, acteur direct du volet 132.

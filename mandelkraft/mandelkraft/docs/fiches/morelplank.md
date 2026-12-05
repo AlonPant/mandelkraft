@@ -1,0 +1,10 @@
+kit=13746
+ver=14745
+den=14000
+lot=1375.5
+volet=138
+nomkit=morelplankkit
+gdb=morelplank
+cls=MORELPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/morel/morelplank.gd
+resume=metier morelplank : Morels de pince : cadre de resultats planifies et revus pour la famille morel, acteur direct du volet 138.

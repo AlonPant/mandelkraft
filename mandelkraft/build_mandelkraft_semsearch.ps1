@@ -88,7 +88,7 @@ func index_dir(root_path: String = "res://", force: bool = false) -> Dictionary:
 		files = files.slice(0, MAX_FILES)
 	var changed: int = 0
 	for fp in files:
-		var path: String = String(fp)
+		var path: String = str(fp)
 		var mtime: int = FileAccess.get_modified_time(path)
 		if not force and _mtimes.has(path) and int(_mtimes[path]) == mtime:
 			continue
@@ -131,11 +131,11 @@ func search(query: String, limit: int = DEFAULT_LIMIT) -> Array:
 		var sd: Dictionary = s
 		var cd2: Dictionary = _chunks[int(sd["i"])]
 		out.append({
-			"file": String(cd2["file"]),
-			"func": String(cd2["func"]),
+			"file": str(cd2["file"]),
+			"func": str(cd2["func"]),
 			"ligne": int(cd2["ligne"]),
 			"score": snappedf(float(sd["score"]), 0.01),
-			"extrait": String(cd2["texte"]).substr(0, EXTRAIT_LEN).replace("\n", " ")
+			"extrait": str(cd2["texte"]).substr(0, EXTRAIT_LEN).replace("\n", " ")
 		})
 	return out
 
@@ -216,7 +216,7 @@ func _remove_file_chunks(path: String) -> void:
 	var kept: Array = []
 	for c in _chunks:
 		var cd: Dictionary = c
-		if String(cd["file"]) == path:
+		if str(cd["file"]) == path:
 			var toks: Dictionary = cd["tokens"]
 			for t in toks.keys():
 				var dfn: int = int(_df.get(t, 0)) - 1
@@ -300,7 +300,7 @@ func _wipe() -> void:
 func _setup() -> RefCounted:
 	_wipe()
 	DirAccess.make_dir_recursive_absolute(TEST_DIR)
-	_write("alpha.gd", "extends RefCounted\n## outil de regroupement de donnees\n\nfunc group_items(items: Array) -> Dictionary:\n\tvar out: Dictionary = {}\n\tfor it in items:\n\t\tout[String(it)] = true\n\treturn out\n")
+	_write("alpha.gd", "extends RefCounted\n## outil de regroupement de donnees\n\nfunc group_items(items: Array) -> Dictionary:\n\tvar out: Dictionary = {}\n\tfor it in items:\n\t\tout[str(it)] = true\n\treturn out\n")
 	_write("beta.gd", "extends RefCounted\n## exportation d archives\n\nfunc save_archive(path: String, data: Dictionary) -> bool:\n\tvar f: FileAccess = FileAccess.open(path, FileAccess.WRITE)\n\tif f == null:\n\t\treturn false\n\tf.store_string(JSON.stringify(data))\n\tf.close()\n\treturn true\n")
 	var si: RefCounted = _si()
 	si.call("index_dir", TEST_DIR, true)
@@ -316,7 +316,7 @@ func test_indexation() -> String:
 func test_recherche_terme() -> String:
 	var si: RefCounted = _setup()
 	var hits: Array = si.call("search", "archive", 5)
-	if (hits as Array).is_empty() or String((hits[0] as Dictionary).get("file", "")) != TEST_DIR + "beta.gd":
+	if (hits as Array).is_empty() or str((hits[0] as Dictionary).get("file", "")) != TEST_DIR + "beta.gd":
 		return "recherche archive"
 	return ""
 
@@ -366,7 +366,7 @@ func test_fragments_apres_refresh() -> String:
 
 func test_resume() -> String:
 	var si: RefCounted = _setup()
-	var ok: bool = String(si.call("summary")).contains("fichier(s)")
+	var ok: bool = str(si.call("summary")).contains("fichier(s)")
 	_wipe()
 	if not ok:
 		return "resume"
@@ -463,9 +463,9 @@ func search(query: String, limit: int = DEFAULT_LIMIT) -> Array:
 	var keep: int = clampi(limit, 1, 30)
 	var hits: Array = []
 	for e in _entries():
-		var s: float = fuzzy_score(q, String(e))
+		var s: float = fuzzy_score(q, str(e))
 		if s > 0.0:
-			hits.append({"cmd": String(e), "score": s})
+			hits.append({"cmd": str(e), "score": s})
 	hits.sort_custom(_desc_score)
 	if hits.size() > keep:
 		hits = hits.slice(0, keep)
@@ -497,10 +497,10 @@ func count() -> int:
 func _entries() -> Array:
 	var out: Array = []
 	for e in COMMANDS:
-		out.append(String(e))
+		out.append(str(e))
 	for e in _extra:
-		if not out.has(String(e)):
-			out.append(String(e))
+		if not out.has(str(e)):
+			out.append(str(e))
 	return out
 
 func _desc_score(a: Variant, b: Variant) -> bool:
@@ -525,8 +525,8 @@ func test_exact() -> String:
 	var hits: Array = m.call("search", "undo", 8)
 	if (hits as Array).is_empty():
 		return "undo devrait trouver au moins une entree"
-	if not String((hits[0] as Dictionary).get("cmd", "")).begins_with("/undo"):
-		return "la correspondance exacte devrait etre premiere : " + String((hits[0] as Dictionary).get("cmd", ""))
+	if not str((hits[0] as Dictionary).get("cmd", "")).begins_with("/undo"):
+		return "la correspondance exacte devrait etre premiere : " + str((hits[0] as Dictionary).get("cmd", ""))
 	return ""
 
 func test_sous_sequence() -> String:
@@ -534,7 +534,7 @@ func test_sous_sequence() -> String:
 	var hits: Array = m.call("search", "grph", 8)
 	if (hits as Array).is_empty():
 		return "grph devrait trouver /graph (sous-sequence)"
-	if not String((hits[0] as Dictionary).get("cmd", "")).begins_with("/graph"):
+	if not str((hits[0] as Dictionary).get("cmd", "")).begins_with("/graph"):
 		return "grph devrait classer /graph premier"
 	return ""
 
@@ -547,7 +547,7 @@ func test_aucune() -> String:
 func test_casse() -> String:
 	var m: RefCounted = _make()
 	var hits: Array = m.call("search", "TESTS", 8)
-	if (hits as Array).is_empty() or not String((hits[0] as Dictionary).get("cmd", "")).begins_with("/tests"):
+	if (hits as Array).is_empty() or not str((hits[0] as Dictionary).get("cmd", "")).begins_with("/tests"):
 		return "la recherche devrait etre insensible a la casse"
 	return ""
 
@@ -638,7 +638,7 @@ func latest(tag: String) -> Dictionary:
 	var out: Dictionary = {"trouve": false, "id": 0, "result": null}
 	for i in range(res.size() - 1, -1, -1):
 		var e: Dictionary = res[i]
-		if String(e.get("tag", "")) == tag:
+		if str(e.get("tag", "")) == tag:
 			out["trouve"] = true
 			out["id"] = int(e.get("id", 0))
 			out["result"] = e.get("result", null)
@@ -670,7 +670,7 @@ func _sem_work(ss: GDScript, root_path: String, force: bool) -> Dictionary:
 	## charge sur le fil principal (jamais de load dans le thread).
 	var si: RefCounted = ss.new()
 	var ix: Dictionary = si.call("index_dir", root_path, force)
-	return {"ok": bool(ix.get("ok", false)), "fichiers": int(ix.get("fichiers", 0)), "fragments": int(ix.get("fragments", 0)), "erreur": String(ix.get("erreur", ""))}
+	return {"ok": bool(ix.get("ok", false)), "fichiers": int(ix.get("fichiers", 0)), "fragments": int(ix.get("fragments", 0)), "erreur": str(ix.get("erreur", ""))}
 
 func _scan_work(root_path: String) -> Dictionary:
 	## audit de volume : parcours recursif des .gd (hors .godot et .git,
@@ -851,7 +851,7 @@ var last_report: String = ""
 
 func _extension_ok(nom: String) -> bool:
 	for ext in EXTENSIONS:
-		if nom.ends_with(String(ext)):
+		if nom.ends_with(str(ext)):
 			return true
 	return false
 
@@ -927,7 +927,7 @@ func search(motif: String, dossier: String, sensible_casse: bool = false) -> Dic
 
 func report(res: Dictionary) -> String:
 	if not bool(res.get("ok", false)):
-		last_report = "erreur : " + String(res.get("error", ""))
+		last_report = "erreur : " + str(res.get("error", ""))
 		return last_report
 	var lignes: Array = []
 	lignes.append("total : " + str(int(res.get("total", 0))) + " correspondance(s) dans " + str(int(res.get("fichiers", 0))) + " fichier(s)")
@@ -935,7 +935,7 @@ func report(res: Dictionary) -> String:
 		lignes.append("plafond de " + str(PLAFOND_RESULTATS) + " resultats atteint : affinez le motif")
 	for r in res.get("resultats", []):
 		var rd: Dictionary = r
-		lignes.append(String(rd.get("chemin", "?")) + ":" + str(int(rd.get("ligne", 0))) + " : " + String(rd.get("texte", "")))
+		lignes.append(str(rd.get("chemin", "?")) + ":" + str(int(rd.get("ligne", 0))) + " : " + str(rd.get("texte", "")))
 	last_report = "\n".join(lignes)
 	return last_report
 '@
@@ -1055,14 +1055,14 @@ func test_rapport() -> String:
 	_ecrire("f.gd", "zeta\nzeta\n")
 	var g: RefCounted = _mod()
 	var r: Dictionary = g.call("search", "zeta", TMP, false)
-	var rep: String = String(g.call("report", r))
+	var rep: String = str(g.call("report", r))
 	if not rep.contains("2 correspondance"):
 		return "le rapport devrait compter 2 correspondances"
 	return ""
 
 func _init() -> void:
 	var echecs: Array = []
-	for m in [
+	for m in [:
 		"test_motif_vide", "test_motif_invalide", "test_dossier_absent",
 		"test_correspondance_simple", "test_insensible_casse",
 		"test_sensible_casse", "test_extension_ignoree", "test_rapport"
@@ -1158,7 +1158,7 @@ func search(texte: String, limite: int = 5) -> Array:
 		var v: Dictionary = _vecs[id]
 		var s: float = cosinus(q, v)
 		if s > 0.0:
-			hits.append({"id": String(id), "score": snappedf(s, 0.001), "extrait": String(_texts[id]).substr(0, EXTRAIT_LEN)})
+			hits.append({"id": str(id), "score": snappedf(s, 0.001), "extrait": str(_texts[id]).substr(0, EXTRAIT_LEN)})
 	hits.sort_custom(_desc_score)
 	if hits.size() > keep:
 		hits = hits.slice(0, keep)
@@ -1172,7 +1172,7 @@ func save() -> Dictionary:
 		var pairs: Array = []
 		for d in v.keys():
 			pairs.append([int(d), float(v[d])])
-		doc[String(id)] = {"texte": String(_texts[id]), "vec": pairs}
+		doc[str(id)] = {"texte": str(_texts[id]), "vec": pairs}
 	var f: FileAccess = FileAccess.open(VEC_PATH, FileAccess.WRITE)
 	if f == null:
 		return {"ok": false, "error": "ecriture impossible : " + str(FileAccess.get_open_error())}
@@ -1206,8 +1206,8 @@ func load_index() -> Dictionary:
 			var pair: Array = pr
 			if pair.size() == 2:
 				v[int(pair[0])] = float(pair[1])
-		_vecs[String(id)] = v
-		_texts[String(id)] = String(e.get("texte", ""))
+		_vecs[str(id)] = v
+		_texts[str(id)] = str(e.get("texte", ""))
 	return {"ok": true, "count": _vecs.size(), "error": ""}
 
 # =====================================================================
@@ -1300,7 +1300,7 @@ func test_search_trie() -> String:
 	var hits: Array = m.call("search", "reseau sockets", 5)
 	if (hits as Array).is_empty():
 		return "la recherche devrait trouver le document reseau"
-	if String((hits[0] as Dictionary).get("id", "")) != "reseau":
+	if str((hits[0] as Dictionary).get("id", "")) != "reseau":
 		return "le document le plus proche devrait etre premier"
 	if float((hits[0] as Dictionary).get("score", 0.0)) <= 0.0:
 		return "le score devrait etre positif"
@@ -1337,7 +1337,7 @@ func test_persistance() -> String:
 	if not bool(l.get("ok", false)) or int(l.get("count", 0)) != 1:
 		return "le chargement devrait restituer 1 document : " + str(l)
 	var hits: Array = m2.call("search", "souvenirs", 5)
-	if (hits as Array).is_empty() or String((hits[0] as Dictionary).get("id", "")) != "memoire":
+	if (hits as Array).is_empty() or str((hits[0] as Dictionary).get("id", "")) != "memoire":
 		return "l index recharge devrait rester utilisable"
 	_wipe()
 	return ""

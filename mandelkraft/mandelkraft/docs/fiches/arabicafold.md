@@ -1,0 +1,10 @@
+kit=13132
+ver=14131
+den=14000
+lot=1314.1
+volet=132
+nomkit=arabicafoldkit
+gdb=arabicafold
+cls=ARABICAFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/arabica/arabicafold.gd
+resume=metier arabicafold : Arabicas de billard : pliage de cas identiques avec consommation pour la famille arabica, acteur direct du volet 132.

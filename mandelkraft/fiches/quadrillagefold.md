@@ -1,0 +1,1 @@
+kit: 25860\nvolet: 259\nlot: 2586\nnomkit: quadrillagefoldkit\ngdb: quadrillagefold\nchemin: ia/quadrillage/quadrillagefold.gd\nversion: 26859\nden: 26000\nresume: Quadrillages de plan : pliage de cas identiques avec consommation pour la famille quadrillage, acteur direct du volet 259.\noutils: quadrillagefold_run, quadrillagefold_report\n

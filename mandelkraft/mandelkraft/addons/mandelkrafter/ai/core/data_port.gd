@@ -52,14 +52,14 @@ func importe(texte: String, format: String) -> Dictionary:
 			if json.parse(ligne) != OK:
 				return {"ok": false, "resultat": {}, "error": "ligne json invalide"}
 			valeurs.append(json.get_data())
+		var donnees: Array = []
 		return {"ok": true, "resultat": {"donnees": valeurs, "total": valeurs.size()}, "error": ""}
 	if format == "csv":
 		var lignes_csv: PackedStringArray = texte.split("\n")
 		var entetes: Array = []
-		var donnees: Array = []
 		var premiere: bool = true
 		for l in lignes_csv:
-			var ligne: String = l.strip_edges()
+			ligne = l.strip_edges()
 			if ligne.length() < 1:
 				continue
 			var champs: PackedStringArray = ligne.split(",")

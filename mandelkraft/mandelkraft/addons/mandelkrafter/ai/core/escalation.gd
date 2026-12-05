@@ -26,12 +26,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_escalation_define(args: Dictionary) -> Dictionary:
 	## declare une regle d escalade : domaine + niveau maximal + echecs requis pour monter.
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	var niveau_max: int = int(args.get("niveau_max", NIVEAU_MAX))
 	var echecs_requis: int = int(args.get("echecs_requis", 2))
 	if domaine == "":
@@ -51,7 +51,7 @@ func _t_escalation_define(args: Dictionary) -> Dictionary:
 
 func _t_escalation_raise(args: Dictionary) -> Dictionary:
 	## signale un echec : monte d un niveau quand les echecs repetes atteignent le seuil.
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	if domaine == "" or not niveaux.has(domaine):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "domaine inconnu : " + domaine}
@@ -141,7 +141,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "niveaux": niveaux, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("niveaux") and typeof(d["niveaux"]) == TYPE_DICTIONARY:
 		niveaux = d["niveaux"]
@@ -157,7 +157,7 @@ func _t_escalation_export(args: Dictionary) -> Dictionary:
 
 func _t_escalation_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

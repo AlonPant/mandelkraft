@@ -1,0 +1,1 @@
+kit: 25786\nvolet: 258\nlot: 2579\nnomkit: pralinpickkit\ngdb: pralinpick\nchemin: ia/pralin/pralinpick.gd\nversion: 26785\nden: 26000\nresume: Pralins de chocolaterie : echantillonneur selectif pondere pour la famille pralin, acteur direct du volet 258.\noutils: pralinpick_run, pralinpick_report\n

@@ -17,7 +17,7 @@ func _t_uilog_read(args: Dictionary) -> Dictionary:
 	_sauver()
 	var lignes: Array = []
 	for e: Dictionary in entrees:
-		lignes.append(String(e.get("date", "?")) + " " + String(e.get("evenement", "?")))
+		lignes.append(str(e.get("date", "?")) + " " + str(e.get("evenement", "?")))
 	return {"ok": true, "resultat": "journal (" + str(entrees.size()) + " entree(s)) :" + char(10) + char(10).join(lignes), "error": ""}
 
 func _t_uilog_export(args: Dictionary) -> Dictionary:
@@ -25,7 +25,7 @@ func _t_uilog_export(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": "(aucune interaction a exporter)", "error": ""}
 	var lignes: Array = []
 	for e: Dictionary in entrees:
-		lignes.append(String(e.get("date", "?")) + " " + String(e.get("evenement", "?")))
+		lignes.append(str(e.get("date", "?")) + " " + str(e.get("evenement", "?")))
 	return {"ok": true, "resultat": "journal exporte :" + char(10) + char(10).join(lignes), "error": ""}
 
 func version() -> String:
@@ -78,7 +78,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -115,7 +115,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

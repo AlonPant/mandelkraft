@@ -31,11 +31,12 @@ extends RefCounted
 
 const PLAFOND: int = 64
 var config: Dictionary = {}
+var horloge: Callable = Callable()
 var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_streamparse_feed(args: Dictionary) -> Dictionary:
-	var bloc: String = String(args.get("bloc", ""))
+	var bloc: String = str(args.get("bloc", ""))
 	if bloc.strip_edges() == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "bloc requis"}
@@ -58,7 +59,7 @@ func _t_streamparse_feed(args: Dictionary) -> Dictionary:
 	lignes.append("evenements complets : " + str(evenements.size()))
 	var i: int = 0
 	while i < evenements.size():
-		lignes.append("- " + String(evenements[i]))
+		lignes.append("- " + str(evenements[i]))
 		i += 1
 	if tronque:
 		lignes.append("troncature detectee : ligne incomplete ignoree")
@@ -97,7 +98,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		pass
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -112,7 +113,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -149,7 +150,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 '@
@@ -162,37 +163,37 @@ var k2: StreamParse = StreamParse.new()
 func test_streamparse_feed() -> String:
 	var r: Dictionary = k2.run("streamparse_feed", {"bloc": "data: x=1/data: y=2/data: z="})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec streamparse_feed"))
+		return str(r.get("error", "echec streamparse_feed"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -220,7 +221,7 @@ func test_stats() -> String:
 func test_determinisme() -> String:
 	var r1: Dictionary = k2.run("streamparse_feed", {"bloc": "data: x=1/data: y=2/data: z="})
 	var r2: Dictionary = k2.run("streamparse_feed", {"bloc": "data: x=1/data: y=2/data: z="})
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "resultat non deterministe"
 	return ""
 

@@ -1,0 +1,10 @@
+kit=13559
+ver=14558
+den=14000
+lot=1356.8
+volet=136
+nomkit=hennepickkit
+gdb=hennepick
+cls=HENNEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/henne/hennepick.gd
+resume=metier hennepick : Hennes de manteau : echantillonneur selectif pondere pour la famille henne, acteur direct du volet 136.

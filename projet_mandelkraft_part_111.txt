@@ -27,18 +27,18 @@ build_mandelkraft_zipstreamkit.ps1 : lignes 8691 a 9124
 build_mandelkraft_zipverifkit.ps1 : lignes 9126 a 9559
 build_mandelkraft_zonesnapkit.ps1 : lignes 9561 a 9994
 build_mandelkraft_zonetilekit.ps1 : lignes 9996 a 10429
-build_mandelkraft_zoompanekit.ps1 : lignes 10431 a 11655
-build_mandelkraft_zoomregionkit.ps1 : lignes 11657 a 11963
-build_mandelkraft_zoukaldrillkit.ps1 : lignes 11965 a 12401
-build_mandelkraft_zoukalfoldkit.ps1 : lignes 12403 a 12839
-build_mandelkraft_zoukalgatekit.ps1 : lignes 12841 a 13277
-build_mandelkraft_zoukalguardkit.ps1 : lignes 13279 a 13715
-build_mandelkraft_zoukalledgerkit.ps1 : lignes 13717 a 14153
-build_mandelkraft_zoukallogkit.ps1 : lignes 14155 a 14591
-build_mandelkraft_zoukalmarkkit.ps1 : lignes 14593 a 15029
-build_mandelkraft_zoukalpickkit.ps1 : lignes 15031 a 15467
-build_mandelkraft_zoukalplankkit.ps1 : lignes 15469 a 15905
-build_mandelkraft_zoukalsealkit.ps1 : lignes 15907 a 16343
+build_mandelkraft_zoompanekit.ps1 : lignes 10431 a 11656
+build_mandelkraft_zoomregionkit.ps1 : lignes 11658 a 11964
+build_mandelkraft_zoukaldrillkit.ps1 : lignes 11966 a 12402
+build_mandelkraft_zoukalfoldkit.ps1 : lignes 12404 a 12840
+build_mandelkraft_zoukalgatekit.ps1 : lignes 12842 a 13278
+build_mandelkraft_zoukalguardkit.ps1 : lignes 13280 a 13716
+build_mandelkraft_zoukalledgerkit.ps1 : lignes 13718 a 14154
+build_mandelkraft_zoukallogkit.ps1 : lignes 14156 a 14592
+build_mandelkraft_zoukalmarkkit.ps1 : lignes 14594 a 15030
+build_mandelkraft_zoukalpickkit.ps1 : lignes 15032 a 15468
+build_mandelkraft_zoukalplankkit.ps1 : lignes 15470 a 15906
+build_mandelkraft_zoukalsealkit.ps1 : lignes 15908 a 16344
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -104,7 +104,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zincledger_run, zincledger_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zincledger_run", "zincledger_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -131,7 +131,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -189,7 +189,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -199,15 +199,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zincledger : livres zacaton : livres D : zincdrills. livre de suivi de zincs de galvanisation")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/livre de suivi de zincs de galvanisation/zincledger.gd")
 	lignes.append("commande : /zincledger")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -218,8 +218,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -269,18 +269,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zincledger_run : boucle probe deterministic, etat et plafond rendus
 func _h_zincledger_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zincledger_run complete", "boucle " + str(boucle))
@@ -288,7 +288,7 @@ func _h_zincledger_run(args: Dictionary) -> Dictionary:
 
 # outil zincledger_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zincledger_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -304,7 +304,7 @@ func _h_zincledger_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zincledger_run zincledger_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zincledger_run"))
+	var methode: String = str(args.get("methode", "zincledger_run"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zincledger_run":
 		sortie = _h_zincledger_run(args)
@@ -326,7 +326,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -422,7 +422,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -542,7 +542,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zinclog_sync, zinclog_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zinclog_sync", "zinclog_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -569,7 +569,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -627,7 +627,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -637,15 +637,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zinclog : journaux oscar : journaux D : zincpicks. journal de suivi de zincs de galvanisation")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/journal de suivi de zincs de galvanisation/zinclog.gd")
 	lignes.append("commande : /zinclog")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -656,8 +656,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -707,18 +707,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zinclog_sync : boucle probe deterministic, etat et plafond rendus
 func _h_zinclog_sync(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zinclog_sync complete", "boucle " + str(boucle))
@@ -726,7 +726,7 @@ func _h_zinclog_sync(args: Dictionary) -> Dictionary:
 
 # outil zinclog_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zinclog_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -742,7 +742,7 @@ func _h_zinclog_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zinclog_sync zinclog_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zinclog_sync"))
+	var methode: String = str(args.get("methode", "zinclog_sync"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zinclog_sync":
 		sortie = _h_zinclog_sync(args)
@@ -764,7 +764,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -860,7 +860,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -980,7 +980,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zincmark_plan, zincmark_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zincmark_plan", "zincmark_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -1007,7 +1007,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -1065,7 +1065,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -1075,15 +1075,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zincmark : balises jackdaw : balises D : zincguards. balise pluriel sur zincs de galvanisation")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/vue/zincmark.gd")
 	lignes.append("commande : /zincmark")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -1094,8 +1094,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -1145,18 +1145,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zincmark_plan : boucle probe deterministic, etat et plafond rendus
 func _h_zincmark_plan(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zincmark_plan complete", "boucle " + str(boucle))
@@ -1164,7 +1164,7 @@ func _h_zincmark_plan(args: Dictionary) -> Dictionary:
 
 # outil zincmark_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zincmark_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -1180,7 +1180,7 @@ func _h_zincmark_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zincmark_plan zincmark_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zincmark_plan"))
+	var methode: String = str(args.get("methode", "zincmark_plan"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zincmark_plan":
 		sortie = _h_zincmark_plan(args)
@@ -1202,7 +1202,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -1298,7 +1298,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -1418,7 +1418,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zincpick_run, zincpick_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zincpick_run", "zincpick_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -1445,7 +1445,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -1503,7 +1503,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -1513,15 +1513,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zincpick : cueillettes tassel : cueillettes D : zincfolds. cueillette de zincs de galvanisation du modele")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/cueillette de zincs de galvanisation du modele/zincpick.gd")
 	lignes.append("commande : /zincpick")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -1532,8 +1532,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -1583,18 +1583,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zincpick_run : boucle probe deterministic, etat et plafond rendus
 func _h_zincpick_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zincpick_run complete", "boucle " + str(boucle))
@@ -1602,7 +1602,7 @@ func _h_zincpick_run(args: Dictionary) -> Dictionary:
 
 # outil zincpick_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zincpick_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -1618,7 +1618,7 @@ func _h_zincpick_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zincpick_run zincpick_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zincpick_run"))
+	var methode: String = str(args.get("methode", "zincpick_run"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zincpick_run":
 		sortie = _h_zincpick_run(args)
@@ -1640,7 +1640,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -1736,7 +1736,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -1856,7 +1856,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zincplank_plan, zincplank_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zincplank_plan", "zincplank_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -1883,7 +1883,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -1941,7 +1941,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -1951,15 +1951,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zincplank : planches cloudberry : planches D : zincseals. plan pluriel sur zincs de galvanisation en tache de fond")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/plan pluriel sur zincs de galvanisation en tache de fond/zincplank.gd")
 	lignes.append("commande : /zincplank")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -1970,8 +1970,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -2021,18 +2021,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zincplank_plan : boucle probe deterministic, etat et plafond rendus
 func _h_zincplank_plan(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zincplank_plan complete", "boucle " + str(boucle))
@@ -2040,7 +2040,7 @@ func _h_zincplank_plan(args: Dictionary) -> Dictionary:
 
 # outil zincplank_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zincplank_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -2056,7 +2056,7 @@ func _h_zincplank_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zincplank_plan zincplank_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zincplank_plan"))
+	var methode: String = str(args.get("methode", "zincplank_plan"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zincplank_plan":
 		sortie = _h_zincplank_plan(args)
@@ -2078,7 +2078,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -2174,7 +2174,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -2294,7 +2294,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zincseal_set, zincseal_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zincseal_set", "zincseal_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -2321,7 +2321,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -2379,7 +2379,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -2389,15 +2389,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zincseal : sceaux bubil : sceaux D : zincgates. sceau pluriel sur zincs de galvanisation")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/vue/zincseal.gd")
 	lignes.append("commande : /zincseal")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -2408,8 +2408,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -2459,18 +2459,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zincseal_set : boucle probe deterministic, etat et plafond rendus
 func _h_zincseal_set(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zincseal_set complete", "boucle " + str(boucle))
@@ -2478,7 +2478,7 @@ func _h_zincseal_set(args: Dictionary) -> Dictionary:
 
 # outil zincseal_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zincseal_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -2494,7 +2494,7 @@ func _h_zincseal_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zincseal_set zincseal_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zincseal_set"))
+	var methode: String = str(args.get("methode", "zincseal_set"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zincseal_set":
 		sortie = _h_zincseal_set(args)
@@ -2516,7 +2516,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -2612,7 +2612,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -2765,7 +2765,7 @@ func tronquer_etat(source: Dictionary) -> Dictionary:
 	for clef in clefs:
 		if indice >= MAX_ETAT:
 			break
-		sortie[String(clef)] = source[clef]
+		sortie[str(clef)] = source[clef]
 		indice += 1
 	return sortie
 
@@ -2857,7 +2857,7 @@ func export_etat() -> String:
 	var clefs: Array = etat.keys()
 	clefs.sort()
 	for clef in clefs:
-		morceaux.append(String(clef) + "=" + String(etat[clef]))
+		morceaux.append(str(clef) + "=" + str(etat[clef]))
 	return saut.join(morceaux)
 
 func reset() -> void:
@@ -3041,7 +3041,7 @@ func test_extension_10() -> bool:
 func test_extension_11() -> bool:
 	var marqueur: String = "ext_mark_11"
 	configurer("marqueur", marqueur)
-	return String(etat["marqueur"]) == marqueur
+	return str(etat["marqueur"]) == marqueur
 
 func test_extension_12() -> bool:
 	var marqueur: String = "ext_mark_12"
@@ -3279,7 +3279,7 @@ func tronquer_etat(source: Dictionary) -> Dictionary:
 	for clef in clefs:
 		if indice >= MAX_ETAT:
 			break
-		sortie[String(clef)] = source[clef]
+		sortie[str(clef)] = source[clef]
 		indice += 1
 	return sortie
 
@@ -3371,7 +3371,7 @@ func export_etat() -> String:
 	var clefs: Array = etat.keys()
 	clefs.sort()
 	for clef in clefs:
-		morceaux.append(String(clef) + "=" + String(etat[clef]))
+		morceaux.append(str(clef) + "=" + str(etat[clef]))
 	return saut.join(morceaux)
 
 func reset() -> void:
@@ -3555,7 +3555,7 @@ func test_extension_10() -> bool:
 func test_extension_11() -> bool:
 	var marqueur: String = "ext_mark_11"
 	configurer("marqueur", marqueur)
-	return String(etat["marqueur"]) == marqueur
+	return str(etat["marqueur"]) == marqueur
 
 func test_extension_12() -> bool:
 	var marqueur: String = "ext_mark_12"
@@ -3793,7 +3793,7 @@ func tronquer_etat(source: Dictionary) -> Dictionary:
 	for clef in clefs:
 		if indice >= MAX_ETAT:
 			break
-		sortie[String(clef)] = source[clef]
+		sortie[str(clef)] = source[clef]
 		indice += 1
 	return sortie
 
@@ -3885,7 +3885,7 @@ func export_etat() -> String:
 	var clefs: Array = etat.keys()
 	clefs.sort()
 	for clef in clefs:
-		morceaux.append(String(clef) + "=" + String(etat[clef]))
+		morceaux.append(str(clef) + "=" + str(etat[clef]))
 	return saut.join(morceaux)
 
 func reset() -> void:
@@ -4069,7 +4069,7 @@ func test_extension_10() -> bool:
 func test_extension_11() -> bool:
 	var marqueur: String = "ext_mark_11"
 	configurer("marqueur", marqueur)
-	return String(etat["marqueur"]) == marqueur
+	return str(etat["marqueur"]) == marqueur
 
 func test_extension_12() -> bool:
 	var marqueur: String = "ext_mark_12"
@@ -4307,7 +4307,7 @@ func tronquer_etat(source: Dictionary) -> Dictionary:
 	for clef in clefs:
 		if indice >= MAX_ETAT:
 			break
-		sortie[String(clef)] = source[clef]
+		sortie[str(clef)] = source[clef]
 		indice += 1
 	return sortie
 
@@ -4399,7 +4399,7 @@ func export_etat() -> String:
 	var clefs: Array = etat.keys()
 	clefs.sort()
 	for clef in clefs:
-		morceaux.append(String(clef) + "=" + String(etat[clef]))
+		morceaux.append(str(clef) + "=" + str(etat[clef]))
 	return saut.join(morceaux)
 
 func reset() -> void:
@@ -4583,7 +4583,7 @@ func test_extension_10() -> bool:
 func test_extension_11() -> bool:
 	var marqueur: String = "ext_mark_11"
 	configurer("marqueur", marqueur)
-	return String(etat["marqueur"]) == marqueur
+	return str(etat["marqueur"]) == marqueur
 
 func test_extension_12() -> bool:
 	var marqueur: String = "ext_mark_12"
@@ -4821,7 +4821,7 @@ func tronquer_etat(source: Dictionary) -> Dictionary:
 	for clef in clefs:
 		if indice >= MAX_ETAT:
 			break
-		sortie[String(clef)] = source[clef]
+		sortie[str(clef)] = source[clef]
 		indice += 1
 	return sortie
 
@@ -4913,7 +4913,7 @@ func export_etat() -> String:
 	var clefs: Array = etat.keys()
 	clefs.sort()
 	for clef in clefs:
-		morceaux.append(String(clef) + "=" + String(etat[clef]))
+		morceaux.append(str(clef) + "=" + str(etat[clef]))
 	return saut.join(morceaux)
 
 func reset() -> void:
@@ -5097,7 +5097,7 @@ func test_extension_10() -> bool:
 func test_extension_11() -> bool:
 	var marqueur: String = "ext_mark_11"
 	configurer("marqueur", marqueur)
-	return String(etat["marqueur"]) == marqueur
+	return str(etat["marqueur"]) == marqueur
 
 func test_extension_12() -> bool:
 	var marqueur: String = "ext_mark_12"
@@ -5335,7 +5335,7 @@ func tronquer_etat(source: Dictionary) -> Dictionary:
 	for clef in clefs:
 		if indice >= MAX_ETAT:
 			break
-		sortie[String(clef)] = source[clef]
+		sortie[str(clef)] = source[clef]
 		indice += 1
 	return sortie
 
@@ -5427,7 +5427,7 @@ func export_etat() -> String:
 	var clefs: Array = etat.keys()
 	clefs.sort()
 	for clef in clefs:
-		morceaux.append(String(clef) + "=" + String(etat[clef]))
+		morceaux.append(str(clef) + "=" + str(etat[clef]))
 	return saut.join(morceaux)
 
 func reset() -> void:
@@ -5611,7 +5611,7 @@ func test_extension_10() -> bool:
 func test_extension_11() -> bool:
 	var marqueur: String = "ext_mark_11"
 	configurer("marqueur", marqueur)
-	return String(etat["marqueur"]) == marqueur
+	return str(etat["marqueur"]) == marqueur
 
 func test_extension_12() -> bool:
 	var marqueur: String = "ext_mark_12"
@@ -5849,7 +5849,7 @@ func tronquer_etat(source: Dictionary) -> Dictionary:
 	for clef in clefs:
 		if indice >= MAX_ETAT:
 			break
-		sortie[String(clef)] = source[clef]
+		sortie[str(clef)] = source[clef]
 		indice += 1
 	return sortie
 
@@ -5941,7 +5941,7 @@ func export_etat() -> String:
 	var clefs: Array = etat.keys()
 	clefs.sort()
 	for clef in clefs:
-		morceaux.append(String(clef) + "=" + String(etat[clef]))
+		morceaux.append(str(clef) + "=" + str(etat[clef]))
 	return saut.join(morceaux)
 
 func reset() -> void:
@@ -6125,7 +6125,7 @@ func test_extension_10() -> bool:
 func test_extension_11() -> bool:
 	var marqueur: String = "ext_mark_11"
 	configurer("marqueur", marqueur)
-	return String(etat["marqueur"]) == marqueur
+	return str(etat["marqueur"]) == marqueur
 
 func test_extension_12() -> bool:
 	var marqueur: String = "ext_mark_12"
@@ -6363,7 +6363,7 @@ func tronquer_etat(source: Dictionary) -> Dictionary:
 	for clef in clefs:
 		if indice >= MAX_ETAT:
 			break
-		sortie[String(clef)] = source[clef]
+		sortie[str(clef)] = source[clef]
 		indice += 1
 	return sortie
 
@@ -6455,7 +6455,7 @@ func export_etat() -> String:
 	var clefs: Array = etat.keys()
 	clefs.sort()
 	for clef in clefs:
-		morceaux.append(String(clef) + "=" + String(etat[clef]))
+		morceaux.append(str(clef) + "=" + str(etat[clef]))
 	return saut.join(morceaux)
 
 func reset() -> void:
@@ -6639,7 +6639,7 @@ func test_extension_10() -> bool:
 func test_extension_11() -> bool:
 	var marqueur: String = "ext_mark_11"
 	configurer("marqueur", marqueur)
-	return String(etat["marqueur"]) == marqueur
+	return str(etat["marqueur"]) == marqueur
 
 func test_extension_12() -> bool:
 	var marqueur: String = "ext_mark_12"
@@ -6877,7 +6877,7 @@ func tronquer_etat(source: Dictionary) -> Dictionary:
 	for clef in clefs:
 		if indice >= MAX_ETAT:
 			break
-		sortie[String(clef)] = source[clef]
+		sortie[str(clef)] = source[clef]
 		indice += 1
 	return sortie
 
@@ -6969,7 +6969,7 @@ func export_etat() -> String:
 	var clefs: Array = etat.keys()
 	clefs.sort()
 	for clef in clefs:
-		morceaux.append(String(clef) + "=" + String(etat[clef]))
+		morceaux.append(str(clef) + "=" + str(etat[clef]))
 	return saut.join(morceaux)
 
 func reset() -> void:
@@ -7153,7 +7153,7 @@ func test_extension_10() -> bool:
 func test_extension_11() -> bool:
 	var marqueur: String = "ext_mark_11"
 	configurer("marqueur", marqueur)
-	return String(etat["marqueur"]) == marqueur
+	return str(etat["marqueur"]) == marqueur
 
 func test_extension_12() -> bool:
 	var marqueur: String = "ext_mark_12"
@@ -7391,7 +7391,7 @@ func tronquer_etat(source: Dictionary) -> Dictionary:
 	for clef in clefs:
 		if indice >= MAX_ETAT:
 			break
-		sortie[String(clef)] = source[clef]
+		sortie[str(clef)] = source[clef]
 		indice += 1
 	return sortie
 
@@ -7483,7 +7483,7 @@ func export_etat() -> String:
 	var clefs: Array = etat.keys()
 	clefs.sort()
 	for clef in clefs:
-		morceaux.append(String(clef) + "=" + String(etat[clef]))
+		morceaux.append(str(clef) + "=" + str(etat[clef]))
 	return saut.join(morceaux)
 
 func reset() -> void:
@@ -7667,7 +7667,7 @@ func test_extension_10() -> bool:
 func test_extension_11() -> bool:
 	var marqueur: String = "ext_mark_11"
 	configurer("marqueur", marqueur)
-	return String(etat["marqueur"]) == marqueur
+	return str(etat["marqueur"]) == marqueur
 
 func test_extension_12() -> bool:
 	var marqueur: String = "ext_mark_12"
@@ -7895,7 +7895,7 @@ var _nb_ecrits: int = 0
 var _nb_expires: int = 0
 var _nb_evince: int = 0
 func _note(action: String, cle: String) -> void:
-	if not _historique.is_empty() and String(_historique[_historique.size() - 1]["a"]) == action and String(_historique[_historique.size() - 1]["c"]) == cle: return
+	if not _historique.is_empty() and str(_historique[_historique.size() - 1]["a"]) == action and str(_historique[_historique.size() - 1]["c"]) == cle: return
 	_historique.append({"a": action, "c": cle, "t": Time.get_ticks_msec()})
 	if _historique.size() > HISTORIQUE_MAX: _historique.pop_front()
 func historique() -> Array: return _historique.duplicate(true)
@@ -7914,7 +7914,7 @@ func _evince() -> void:
 	var meilleur: int = -1
 	for cle in _entrees.keys():
 		var score: int = int(_entrees[cle]["hits"]) * 1000000000 + int(_entrees[cle]["ms"])
-		if meilleur < 0 or score < meilleur: meilleur = score; cible = String(cle)
+		if meilleur < 0 or score < meilleur: meilleur = score; cible = str(cle)
 	if cible != "":
 		_entrees.erase(cible)
 		_nb_evince = _nb_evince + 1
@@ -7945,7 +7945,7 @@ func cherche(motif: String) -> Array:
 	if motif.is_empty(): return resultats
 	for cle in _entrees.keys():
 		if resultats.size() >= CHERCHE_MAX: break
-		if String(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
+		if str(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
 	return resultats
 func stats() -> Dictionary:
 	var lectures: int = 0
@@ -7962,7 +7962,7 @@ func stats() -> Dictionary:
 		age = age + (Time.get_ticks_msec() - ms)
 		if plus_ancien < 0 or ms < plus_ancien: plus_ancien = ms
 		if plus_recent < 0 or ms > plus_recent: plus_recent = ms
-		if hits > top_lectures: top_lectures = hits; top_cle = String(cle)
+		if hits > top_lectures: top_lectures = hits; top_cle = str(cle)
 	return {"total": _entrees.size(), "plafond": PLAFOND_ENTREES_MAX, "lectures": lectures, "ecrits": _nb_ecrits, "expires": _nb_expires, "evince": _nb_evince, "historique": _historique.size(), "plus_ancien_ms": plus_ancien, "plus_recent_ms": plus_recent, "age_moyen_ms": (age / _entrees.size()) if _entrees.size() > 0 else 0, "top_cle": top_cle, "top_lectures": top_lectures}
 func supprime(cle: String) -> bool:
 	if not _entrees.has(cle): return false
@@ -7985,8 +7985,8 @@ func batch(operations: Array) -> Array:
 	_batch_en_cours = true
 	var resultats: Array = []
 	for operation in operations:
-		var action: String = String(operation.get("action", ""))
-		var cle: String = String(operation.get("cle", ""))
+		var action: String = str(operation.get("action", ""))
+		var cle: String = str(operation.get("cle", ""))
 		if action == "ecrit": resultats.append(ecrit(cle, operation.get("valeur", null)))
 		elif action == "lit": resultats.append(lit(cle))
 		elif action == "supprime": resultats.append(supprime(cle))
@@ -8017,7 +8017,7 @@ func restore(etat: Dictionary) -> bool:
 		else:
 			entree = {"valeur": brut, "ms": 0, "hits": 0, "exp": 0}
 		_entrees[cle] = entree
-		emit_signal("change", "restore", String(cle))
+		emit_signal("change", "restore", str(cle))
 	return true
 func _somme_de(etat: Dictionary) -> int:
 	if etat.is_empty(): return 0
@@ -8026,7 +8026,7 @@ func _somme_de(etat: Dictionary) -> int:
 		var brut = etat[cle]
 		var hits: int = 0
 		if brut is Dictionary: hits = int(brut.get("hits", 0))
-		h = ((h ^ (String(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
+		h = ((h ^ (str(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
 	return h
 func sauve_etat() -> bool:
 	DirAccess.make_dir_recursive_absolute("user://mandelkraft")
@@ -8066,8 +8066,8 @@ func zipdrill_sync(args: Dictionary = {}) -> Dictionary:
 	var verrous: Array = []
 	for cle in args.keys():
 		var valeur = args[cle]
-		if valeur == null or (valeur is String and String(valeur).strip_edges().is_empty()):
-			verrous.append(String(cle))
+		if valeur == null or (valeur is String and str(valeur).strip_edges().is_empty()):
+			verrous.append(str(cle))
 	var etat2: Dictionary = etat.duplicate()
 	etat2["passages"] = passages
 	etat2["dernier"] = args.duplicate()
@@ -8101,18 +8101,18 @@ func test_extension_6() -> bool:
 func actions_disponibles() -> Array:
 	var noms: Array = ["ecrit", "lit", "cherche", "stats", "supprime", "batch", "compte", "cles", "dump", "restore", "sauve_etat", "charge_etat", "purge_expirees", "export_etat", "import_etat", "historique", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"compte": compte, "cles": cles, "dump": dump, "stats": stats, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "purge_expirees": purge_expirees, "export_etat": export_etat, "historique": historique, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "ecrit": return ecrit(String(args.get("cle", "")), args.get("valeur", null))
-	if action == "lit": return lit(String(args.get("cle", "")))
-	if action == "cherche": return cherche(String(args.get("motif", "")))
-	if action == "supprime": return supprime(String(args.get("cle", "")))
+	if action == "ecrit": return ecrit(str(args.get("cle", "")), args.get("valeur", null))
+	if action == "lit": return lit(str(args.get("cle", "")))
+	if action == "cherche": return cherche(str(args.get("motif", "")))
+	if action == "supprime": return supprime(str(args.get("cle", "")))
 	if action == "batch": return batch(args.get("operations", []))
 	if action == "restore": return restore(args.get("etat", {}))
-	if action == "import_etat": return import_etat(String(args.get("texte", "")))
+	if action == "import_etat": return import_etat(str(args.get("texte", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -8138,23 +8138,23 @@ func test_cycle() -> bool:
 	var recus: Array = []
 	frache.change.connect(func(kind, cle): recus.append(kind + ":" + cle))
 	frache.ecrit("e", 1)
-	ok = ok and frache.supprime("e") and recus.size() == 2 and String(recus[0]) == "ecrit:e" and String(recus[1]) == "supprime:e"
+	ok = ok and frache.supprime("e") and recus.size() == 2 and str(recus[0]) == "ecrit:e" and str(recus[1]) == "supprime:e"
 	var hist: Array = frache.historique()
 	var petit = get_script().new()
 	petit.ecrit("d", 1)
 	petit.ecrit("d", 2)
-	return ok and hist.size() == HISTORIQUE_MAX and String(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
+	return ok and hist.size() == HISTORIQUE_MAX and str(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
 func test_plafonds() -> bool:
 	var frache = get_script().new()
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -8166,7 +8166,7 @@ func test_stats() -> bool:
 	frache.ecrit("a", 1)
 	var copie: Dictionary = frache.dump()
 	copie["b"] = 2
-	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and String(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
+	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and str(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
 func test_persistence() -> bool:
 	var frache = get_script().new()
 	frache.restore({"b": 2, "c": {"valeur": 3, "ms": 5, "hits": 1}})
@@ -8194,8 +8194,8 @@ func test_run() -> bool:
 	var frache = get_script().new()
 	var ok: bool = true
 	for outil in OUTILS:
-		var nom: String = String(outil["nom"])
-		var genre: String = String(outil["genre"])
+		var nom: String = str(outil["nom"])
+		var genre: String = str(outil["genre"])
 		if genre == "ecrit":
 			ok = ok and frache.run(nom, {"valeur": 1})
 		else:
@@ -8204,7 +8204,7 @@ func test_run() -> bool:
 			ok = ok and (genre != "supprime" or resultat == true) and (genre != "lit" or resultat != null) and (genre != "process" or (resultat is Dictionary and resultat.has("ok")))
 	var liste: Array = frache.aide()
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(String(OUTILS[0]["nom"]))
+	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(str(OUTILS[0]["nom"]))
 	frache.run("ecrit", {"cle": "disque", "valeur": 9})
 	if not frache.run("sauve_etat", {}):
 		return false
@@ -8330,7 +8330,7 @@ var _nb_ecrits: int = 0
 var _nb_expires: int = 0
 var _nb_evince: int = 0
 func _note(action: String, cle: String) -> void:
-	if not _historique.is_empty() and String(_historique[_historique.size() - 1]["a"]) == action and String(_historique[_historique.size() - 1]["c"]) == cle: return
+	if not _historique.is_empty() and str(_historique[_historique.size() - 1]["a"]) == action and str(_historique[_historique.size() - 1]["c"]) == cle: return
 	_historique.append({"a": action, "c": cle, "t": Time.get_ticks_msec()})
 	if _historique.size() > HISTORIQUE_MAX: _historique.pop_front()
 func historique() -> Array: return _historique.duplicate(true)
@@ -8349,7 +8349,7 @@ func _evince() -> void:
 	var meilleur: int = -1
 	for cle in _entrees.keys():
 		var score: int = int(_entrees[cle]["hits"]) * 1000000000 + int(_entrees[cle]["ms"])
-		if meilleur < 0 or score < meilleur: meilleur = score; cible = String(cle)
+		if meilleur < 0 or score < meilleur: meilleur = score; cible = str(cle)
 	if cible != "":
 		_entrees.erase(cible)
 		_nb_evince = _nb_evince + 1
@@ -8380,7 +8380,7 @@ func cherche(motif: String) -> Array:
 	if motif.is_empty(): return resultats
 	for cle in _entrees.keys():
 		if resultats.size() >= CHERCHE_MAX: break
-		if String(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
+		if str(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
 	return resultats
 func stats() -> Dictionary:
 	var lectures: int = 0
@@ -8397,7 +8397,7 @@ func stats() -> Dictionary:
 		age = age + (Time.get_ticks_msec() - ms)
 		if plus_ancien < 0 or ms < plus_ancien: plus_ancien = ms
 		if plus_recent < 0 or ms > plus_recent: plus_recent = ms
-		if hits > top_lectures: top_lectures = hits; top_cle = String(cle)
+		if hits > top_lectures: top_lectures = hits; top_cle = str(cle)
 	return {"total": _entrees.size(), "plafond": PLAFOND_ENTREES_MAX, "lectures": lectures, "ecrits": _nb_ecrits, "expires": _nb_expires, "evince": _nb_evince, "historique": _historique.size(), "plus_ancien_ms": plus_ancien, "plus_recent_ms": plus_recent, "age_moyen_ms": (age / _entrees.size()) if _entrees.size() > 0 else 0, "top_cle": top_cle, "top_lectures": top_lectures}
 func supprime(cle: String) -> bool:
 	if not _entrees.has(cle): return false
@@ -8420,8 +8420,8 @@ func batch(operations: Array) -> Array:
 	_batch_en_cours = true
 	var resultats: Array = []
 	for operation in operations:
-		var action: String = String(operation.get("action", ""))
-		var cle: String = String(operation.get("cle", ""))
+		var action: String = str(operation.get("action", ""))
+		var cle: String = str(operation.get("cle", ""))
 		if action == "ecrit": resultats.append(ecrit(cle, operation.get("valeur", null)))
 		elif action == "lit": resultats.append(lit(cle))
 		elif action == "supprime": resultats.append(supprime(cle))
@@ -8452,7 +8452,7 @@ func restore(etat: Dictionary) -> bool:
 		else:
 			entree = {"valeur": brut, "ms": 0, "hits": 0, "exp": 0}
 		_entrees[cle] = entree
-		emit_signal("change", "restore", String(cle))
+		emit_signal("change", "restore", str(cle))
 	return true
 func _somme_de(etat: Dictionary) -> int:
 	if etat.is_empty(): return 0
@@ -8461,7 +8461,7 @@ func _somme_de(etat: Dictionary) -> int:
 		var brut = etat[cle]
 		var hits: int = 0
 		if brut is Dictionary: hits = int(brut.get("hits", 0))
-		h = ((h ^ (String(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
+		h = ((h ^ (str(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
 	return h
 func sauve_etat() -> bool:
 	DirAccess.make_dir_recursive_absolute("user://mandelkraft")
@@ -8501,8 +8501,8 @@ func zipledger_run(args: Dictionary = {}) -> Dictionary:
 	var verrous: Array = []
 	for cle in args.keys():
 		var valeur = args[cle]
-		if valeur == null or (valeur is String and String(valeur).strip_edges().is_empty()):
-			verrous.append(String(cle))
+		if valeur == null or (valeur is String and str(valeur).strip_edges().is_empty()):
+			verrous.append(str(cle))
 	var etat2: Dictionary = etat.duplicate()
 	etat2["passages"] = passages
 	etat2["dernier"] = args.duplicate()
@@ -8536,18 +8536,18 @@ func test_extension_6() -> bool:
 func actions_disponibles() -> Array:
 	var noms: Array = ["ecrit", "lit", "cherche", "stats", "supprime", "batch", "compte", "cles", "dump", "restore", "sauve_etat", "charge_etat", "purge_expirees", "export_etat", "import_etat", "historique", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"compte": compte, "cles": cles, "dump": dump, "stats": stats, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "purge_expirees": purge_expirees, "export_etat": export_etat, "historique": historique, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "ecrit": return ecrit(String(args.get("cle", "")), args.get("valeur", null))
-	if action == "lit": return lit(String(args.get("cle", "")))
-	if action == "cherche": return cherche(String(args.get("motif", "")))
-	if action == "supprime": return supprime(String(args.get("cle", "")))
+	if action == "ecrit": return ecrit(str(args.get("cle", "")), args.get("valeur", null))
+	if action == "lit": return lit(str(args.get("cle", "")))
+	if action == "cherche": return cherche(str(args.get("motif", "")))
+	if action == "supprime": return supprime(str(args.get("cle", "")))
 	if action == "batch": return batch(args.get("operations", []))
 	if action == "restore": return restore(args.get("etat", {}))
-	if action == "import_etat": return import_etat(String(args.get("texte", "")))
+	if action == "import_etat": return import_etat(str(args.get("texte", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -8573,23 +8573,23 @@ func test_cycle() -> bool:
 	var recus: Array = []
 	frache.change.connect(func(kind, cle): recus.append(kind + ":" + cle))
 	frache.ecrit("e", 1)
-	ok = ok and frache.supprime("e") and recus.size() == 2 and String(recus[0]) == "ecrit:e" and String(recus[1]) == "supprime:e"
+	ok = ok and frache.supprime("e") and recus.size() == 2 and str(recus[0]) == "ecrit:e" and str(recus[1]) == "supprime:e"
 	var hist: Array = frache.historique()
 	var petit = get_script().new()
 	petit.ecrit("d", 1)
 	petit.ecrit("d", 2)
-	return ok and hist.size() == HISTORIQUE_MAX and String(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
+	return ok and hist.size() == HISTORIQUE_MAX and str(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
 func test_plafonds() -> bool:
 	var frache = get_script().new()
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -8601,7 +8601,7 @@ func test_stats() -> bool:
 	frache.ecrit("a", 1)
 	var copie: Dictionary = frache.dump()
 	copie["b"] = 2
-	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and String(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
+	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and str(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
 func test_persistence() -> bool:
 	var frache = get_script().new()
 	frache.restore({"b": 2, "c": {"valeur": 3, "ms": 5, "hits": 1}})
@@ -8629,8 +8629,8 @@ func test_run() -> bool:
 	var frache = get_script().new()
 	var ok: bool = true
 	for outil in OUTILS:
-		var nom: String = String(outil["nom"])
-		var genre: String = String(outil["genre"])
+		var nom: String = str(outil["nom"])
+		var genre: String = str(outil["genre"])
 		if genre == "ecrit":
 			ok = ok and frache.run(nom, {"valeur": 1})
 		else:
@@ -8639,7 +8639,7 @@ func test_run() -> bool:
 			ok = ok and (genre != "supprime" or resultat == true) and (genre != "lit" or resultat != null) and (genre != "process" or (resultat is Dictionary and resultat.has("ok")))
 	var liste: Array = frache.aide()
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(String(OUTILS[0]["nom"]))
+	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(str(OUTILS[0]["nom"]))
 	frache.run("ecrit", {"cle": "disque", "valeur": 9})
 	if not frache.run("sauve_etat", {}):
 		return false
@@ -8765,7 +8765,7 @@ var _nb_ecrits: int = 0
 var _nb_expires: int = 0
 var _nb_evince: int = 0
 func _note(action: String, cle: String) -> void:
-	if not _historique.is_empty() and String(_historique[_historique.size() - 1]["a"]) == action and String(_historique[_historique.size() - 1]["c"]) == cle: return
+	if not _historique.is_empty() and str(_historique[_historique.size() - 1]["a"]) == action and str(_historique[_historique.size() - 1]["c"]) == cle: return
 	_historique.append({"a": action, "c": cle, "t": Time.get_ticks_msec()})
 	if _historique.size() > HISTORIQUE_MAX: _historique.pop_front()
 func historique() -> Array: return _historique.duplicate(true)
@@ -8784,7 +8784,7 @@ func _evince() -> void:
 	var meilleur: int = -1
 	for cle in _entrees.keys():
 		var score: int = int(_entrees[cle]["hits"]) * 1000000000 + int(_entrees[cle]["ms"])
-		if meilleur < 0 or score < meilleur: meilleur = score; cible = String(cle)
+		if meilleur < 0 or score < meilleur: meilleur = score; cible = str(cle)
 	if cible != "":
 		_entrees.erase(cible)
 		_nb_evince = _nb_evince + 1
@@ -8815,7 +8815,7 @@ func cherche(motif: String) -> Array:
 	if motif.is_empty(): return resultats
 	for cle in _entrees.keys():
 		if resultats.size() >= CHERCHE_MAX: break
-		if String(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
+		if str(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
 	return resultats
 func stats() -> Dictionary:
 	var lectures: int = 0
@@ -8832,7 +8832,7 @@ func stats() -> Dictionary:
 		age = age + (Time.get_ticks_msec() - ms)
 		if plus_ancien < 0 or ms < plus_ancien: plus_ancien = ms
 		if plus_recent < 0 or ms > plus_recent: plus_recent = ms
-		if hits > top_lectures: top_lectures = hits; top_cle = String(cle)
+		if hits > top_lectures: top_lectures = hits; top_cle = str(cle)
 	return {"total": _entrees.size(), "plafond": PLAFOND_ENTREES_MAX, "lectures": lectures, "ecrits": _nb_ecrits, "expires": _nb_expires, "evince": _nb_evince, "historique": _historique.size(), "plus_ancien_ms": plus_ancien, "plus_recent_ms": plus_recent, "age_moyen_ms": (age / _entrees.size()) if _entrees.size() > 0 else 0, "top_cle": top_cle, "top_lectures": top_lectures}
 func supprime(cle: String) -> bool:
 	if not _entrees.has(cle): return false
@@ -8855,8 +8855,8 @@ func batch(operations: Array) -> Array:
 	_batch_en_cours = true
 	var resultats: Array = []
 	for operation in operations:
-		var action: String = String(operation.get("action", ""))
-		var cle: String = String(operation.get("cle", ""))
+		var action: String = str(operation.get("action", ""))
+		var cle: String = str(operation.get("cle", ""))
 		if action == "ecrit": resultats.append(ecrit(cle, operation.get("valeur", null)))
 		elif action == "lit": resultats.append(lit(cle))
 		elif action == "supprime": resultats.append(supprime(cle))
@@ -8887,7 +8887,7 @@ func restore(etat: Dictionary) -> bool:
 		else:
 			entree = {"valeur": brut, "ms": 0, "hits": 0, "exp": 0}
 		_entrees[cle] = entree
-		emit_signal("change", "restore", String(cle))
+		emit_signal("change", "restore", str(cle))
 	return true
 func _somme_de(etat: Dictionary) -> int:
 	if etat.is_empty(): return 0
@@ -8896,7 +8896,7 @@ func _somme_de(etat: Dictionary) -> int:
 		var brut = etat[cle]
 		var hits: int = 0
 		if brut is Dictionary: hits = int(brut.get("hits", 0))
-		h = ((h ^ (String(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
+		h = ((h ^ (str(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
 	return h
 func sauve_etat() -> bool:
 	DirAccess.make_dir_recursive_absolute("user://mandelkraft")
@@ -8936,8 +8936,8 @@ func zipstream_run(args: Dictionary = {}) -> Dictionary:
 	var verrous: Array = []
 	for cle in args.keys():
 		var valeur = args[cle]
-		if valeur == null or (valeur is String and String(valeur).strip_edges().is_empty()):
-			verrous.append(String(cle))
+		if valeur == null or (valeur is String and str(valeur).strip_edges().is_empty()):
+			verrous.append(str(cle))
 	var etat2: Dictionary = etat.duplicate()
 	etat2["passages"] = passages
 	etat2["dernier"] = args.duplicate()
@@ -8971,18 +8971,18 @@ func test_extension_6() -> bool:
 func actions_disponibles() -> Array:
 	var noms: Array = ["ecrit", "lit", "cherche", "stats", "supprime", "batch", "compte", "cles", "dump", "restore", "sauve_etat", "charge_etat", "purge_expirees", "export_etat", "import_etat", "historique", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"compte": compte, "cles": cles, "dump": dump, "stats": stats, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "purge_expirees": purge_expirees, "export_etat": export_etat, "historique": historique, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "ecrit": return ecrit(String(args.get("cle", "")), args.get("valeur", null))
-	if action == "lit": return lit(String(args.get("cle", "")))
-	if action == "cherche": return cherche(String(args.get("motif", "")))
-	if action == "supprime": return supprime(String(args.get("cle", "")))
+	if action == "ecrit": return ecrit(str(args.get("cle", "")), args.get("valeur", null))
+	if action == "lit": return lit(str(args.get("cle", "")))
+	if action == "cherche": return cherche(str(args.get("motif", "")))
+	if action == "supprime": return supprime(str(args.get("cle", "")))
 	if action == "batch": return batch(args.get("operations", []))
 	if action == "restore": return restore(args.get("etat", {}))
-	if action == "import_etat": return import_etat(String(args.get("texte", "")))
+	if action == "import_etat": return import_etat(str(args.get("texte", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -9008,23 +9008,23 @@ func test_cycle() -> bool:
 	var recus: Array = []
 	frache.change.connect(func(kind, cle): recus.append(kind + ":" + cle))
 	frache.ecrit("e", 1)
-	ok = ok and frache.supprime("e") and recus.size() == 2 and String(recus[0]) == "ecrit:e" and String(recus[1]) == "supprime:e"
+	ok = ok and frache.supprime("e") and recus.size() == 2 and str(recus[0]) == "ecrit:e" and str(recus[1]) == "supprime:e"
 	var hist: Array = frache.historique()
 	var petit = get_script().new()
 	petit.ecrit("d", 1)
 	petit.ecrit("d", 2)
-	return ok and hist.size() == HISTORIQUE_MAX and String(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
+	return ok and hist.size() == HISTORIQUE_MAX and str(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
 func test_plafonds() -> bool:
 	var frache = get_script().new()
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -9036,7 +9036,7 @@ func test_stats() -> bool:
 	frache.ecrit("a", 1)
 	var copie: Dictionary = frache.dump()
 	copie["b"] = 2
-	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and String(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
+	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and str(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
 func test_persistence() -> bool:
 	var frache = get_script().new()
 	frache.restore({"b": 2, "c": {"valeur": 3, "ms": 5, "hits": 1}})
@@ -9064,8 +9064,8 @@ func test_run() -> bool:
 	var frache = get_script().new()
 	var ok: bool = true
 	for outil in OUTILS:
-		var nom: String = String(outil["nom"])
-		var genre: String = String(outil["genre"])
+		var nom: String = str(outil["nom"])
+		var genre: String = str(outil["genre"])
 		if genre == "ecrit":
 			ok = ok and frache.run(nom, {"valeur": 1})
 		else:
@@ -9074,7 +9074,7 @@ func test_run() -> bool:
 			ok = ok and (genre != "supprime" or resultat == true) and (genre != "lit" or resultat != null) and (genre != "process" or (resultat is Dictionary and resultat.has("ok")))
 	var liste: Array = frache.aide()
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(String(OUTILS[0]["nom"]))
+	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(str(OUTILS[0]["nom"]))
 	frache.run("ecrit", {"cle": "disque", "valeur": 9})
 	if not frache.run("sauve_etat", {}):
 		return false
@@ -9200,7 +9200,7 @@ var _nb_ecrits: int = 0
 var _nb_expires: int = 0
 var _nb_evince: int = 0
 func _note(action: String, cle: String) -> void:
-	if not _historique.is_empty() and String(_historique[_historique.size() - 1]["a"]) == action and String(_historique[_historique.size() - 1]["c"]) == cle: return
+	if not _historique.is_empty() and str(_historique[_historique.size() - 1]["a"]) == action and str(_historique[_historique.size() - 1]["c"]) == cle: return
 	_historique.append({"a": action, "c": cle, "t": Time.get_ticks_msec()})
 	if _historique.size() > HISTORIQUE_MAX: _historique.pop_front()
 func historique() -> Array: return _historique.duplicate(true)
@@ -9219,7 +9219,7 @@ func _evince() -> void:
 	var meilleur: int = -1
 	for cle in _entrees.keys():
 		var score: int = int(_entrees[cle]["hits"]) * 1000000000 + int(_entrees[cle]["ms"])
-		if meilleur < 0 or score < meilleur: meilleur = score; cible = String(cle)
+		if meilleur < 0 or score < meilleur: meilleur = score; cible = str(cle)
 	if cible != "":
 		_entrees.erase(cible)
 		_nb_evince = _nb_evince + 1
@@ -9250,7 +9250,7 @@ func cherche(motif: String) -> Array:
 	if motif.is_empty(): return resultats
 	for cle in _entrees.keys():
 		if resultats.size() >= CHERCHE_MAX: break
-		if String(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
+		if str(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
 	return resultats
 func stats() -> Dictionary:
 	var lectures: int = 0
@@ -9267,7 +9267,7 @@ func stats() -> Dictionary:
 		age = age + (Time.get_ticks_msec() - ms)
 		if plus_ancien < 0 or ms < plus_ancien: plus_ancien = ms
 		if plus_recent < 0 or ms > plus_recent: plus_recent = ms
-		if hits > top_lectures: top_lectures = hits; top_cle = String(cle)
+		if hits > top_lectures: top_lectures = hits; top_cle = str(cle)
 	return {"total": _entrees.size(), "plafond": PLAFOND_ENTREES_MAX, "lectures": lectures, "ecrits": _nb_ecrits, "expires": _nb_expires, "evince": _nb_evince, "historique": _historique.size(), "plus_ancien_ms": plus_ancien, "plus_recent_ms": plus_recent, "age_moyen_ms": (age / _entrees.size()) if _entrees.size() > 0 else 0, "top_cle": top_cle, "top_lectures": top_lectures}
 func supprime(cle: String) -> bool:
 	if not _entrees.has(cle): return false
@@ -9290,8 +9290,8 @@ func batch(operations: Array) -> Array:
 	_batch_en_cours = true
 	var resultats: Array = []
 	for operation in operations:
-		var action: String = String(operation.get("action", ""))
-		var cle: String = String(operation.get("cle", ""))
+		var action: String = str(operation.get("action", ""))
+		var cle: String = str(operation.get("cle", ""))
 		if action == "ecrit": resultats.append(ecrit(cle, operation.get("valeur", null)))
 		elif action == "lit": resultats.append(lit(cle))
 		elif action == "supprime": resultats.append(supprime(cle))
@@ -9322,7 +9322,7 @@ func restore(etat: Dictionary) -> bool:
 		else:
 			entree = {"valeur": brut, "ms": 0, "hits": 0, "exp": 0}
 		_entrees[cle] = entree
-		emit_signal("change", "restore", String(cle))
+		emit_signal("change", "restore", str(cle))
 	return true
 func _somme_de(etat: Dictionary) -> int:
 	if etat.is_empty(): return 0
@@ -9331,7 +9331,7 @@ func _somme_de(etat: Dictionary) -> int:
 		var brut = etat[cle]
 		var hits: int = 0
 		if brut is Dictionary: hits = int(brut.get("hits", 0))
-		h = ((h ^ (String(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
+		h = ((h ^ (str(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
 	return h
 func sauve_etat() -> bool:
 	DirAccess.make_dir_recursive_absolute("user://mandelkraft")
@@ -9371,8 +9371,8 @@ func zipverif_set(args: Dictionary = {}) -> Dictionary:
 	var verrous: Array = []
 	for cle in args.keys():
 		var valeur = args[cle]
-		if valeur == null or (valeur is String and String(valeur).strip_edges().is_empty()):
-			verrous.append(String(cle))
+		if valeur == null or (valeur is String and str(valeur).strip_edges().is_empty()):
+			verrous.append(str(cle))
 	var etat2: Dictionary = etat.duplicate()
 	etat2["passages"] = passages
 	etat2["dernier"] = args.duplicate()
@@ -9406,18 +9406,18 @@ func test_extension_6() -> bool:
 func actions_disponibles() -> Array:
 	var noms: Array = ["ecrit", "lit", "cherche", "stats", "supprime", "batch", "compte", "cles", "dump", "restore", "sauve_etat", "charge_etat", "purge_expirees", "export_etat", "import_etat", "historique", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"compte": compte, "cles": cles, "dump": dump, "stats": stats, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "purge_expirees": purge_expirees, "export_etat": export_etat, "historique": historique, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "ecrit": return ecrit(String(args.get("cle", "")), args.get("valeur", null))
-	if action == "lit": return lit(String(args.get("cle", "")))
-	if action == "cherche": return cherche(String(args.get("motif", "")))
-	if action == "supprime": return supprime(String(args.get("cle", "")))
+	if action == "ecrit": return ecrit(str(args.get("cle", "")), args.get("valeur", null))
+	if action == "lit": return lit(str(args.get("cle", "")))
+	if action == "cherche": return cherche(str(args.get("motif", "")))
+	if action == "supprime": return supprime(str(args.get("cle", "")))
 	if action == "batch": return batch(args.get("operations", []))
 	if action == "restore": return restore(args.get("etat", {}))
-	if action == "import_etat": return import_etat(String(args.get("texte", "")))
+	if action == "import_etat": return import_etat(str(args.get("texte", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -9443,23 +9443,23 @@ func test_cycle() -> bool:
 	var recus: Array = []
 	frache.change.connect(func(kind, cle): recus.append(kind + ":" + cle))
 	frache.ecrit("e", 1)
-	ok = ok and frache.supprime("e") and recus.size() == 2 and String(recus[0]) == "ecrit:e" and String(recus[1]) == "supprime:e"
+	ok = ok and frache.supprime("e") and recus.size() == 2 and str(recus[0]) == "ecrit:e" and str(recus[1]) == "supprime:e"
 	var hist: Array = frache.historique()
 	var petit = get_script().new()
 	petit.ecrit("d", 1)
 	petit.ecrit("d", 2)
-	return ok and hist.size() == HISTORIQUE_MAX and String(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
+	return ok and hist.size() == HISTORIQUE_MAX and str(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
 func test_plafonds() -> bool:
 	var frache = get_script().new()
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -9471,7 +9471,7 @@ func test_stats() -> bool:
 	frache.ecrit("a", 1)
 	var copie: Dictionary = frache.dump()
 	copie["b"] = 2
-	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and String(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
+	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and str(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
 func test_persistence() -> bool:
 	var frache = get_script().new()
 	frache.restore({"b": 2, "c": {"valeur": 3, "ms": 5, "hits": 1}})
@@ -9499,8 +9499,8 @@ func test_run() -> bool:
 	var frache = get_script().new()
 	var ok: bool = true
 	for outil in OUTILS:
-		var nom: String = String(outil["nom"])
-		var genre: String = String(outil["genre"])
+		var nom: String = str(outil["nom"])
+		var genre: String = str(outil["genre"])
 		if genre == "ecrit":
 			ok = ok and frache.run(nom, {"valeur": 1})
 		else:
@@ -9509,7 +9509,7 @@ func test_run() -> bool:
 			ok = ok and (genre != "supprime" or resultat == true) and (genre != "lit" or resultat != null) and (genre != "process" or (resultat is Dictionary and resultat.has("ok")))
 	var liste: Array = frache.aide()
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(String(OUTILS[0]["nom"]))
+	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(str(OUTILS[0]["nom"]))
 	frache.run("ecrit", {"cle": "disque", "valeur": 9})
 	if not frache.run("sauve_etat", {}):
 		return false
@@ -9635,7 +9635,7 @@ var _nb_ecrits: int = 0
 var _nb_expires: int = 0
 var _nb_evince: int = 0
 func _note(action: String, cle: String) -> void:
-	if not _historique.is_empty() and String(_historique[_historique.size() - 1]["a"]) == action and String(_historique[_historique.size() - 1]["c"]) == cle: return
+	if not _historique.is_empty() and str(_historique[_historique.size() - 1]["a"]) == action and str(_historique[_historique.size() - 1]["c"]) == cle: return
 	_historique.append({"a": action, "c": cle, "t": Time.get_ticks_msec()})
 	if _historique.size() > HISTORIQUE_MAX: _historique.pop_front()
 func historique() -> Array: return _historique.duplicate(true)
@@ -9654,7 +9654,7 @@ func _evince() -> void:
 	var meilleur: int = -1
 	for cle in _entrees.keys():
 		var score: int = int(_entrees[cle]["hits"]) * 1000000000 + int(_entrees[cle]["ms"])
-		if meilleur < 0 or score < meilleur: meilleur = score; cible = String(cle)
+		if meilleur < 0 or score < meilleur: meilleur = score; cible = str(cle)
 	if cible != "":
 		_entrees.erase(cible)
 		_nb_evince = _nb_evince + 1
@@ -9685,7 +9685,7 @@ func cherche(motif: String) -> Array:
 	if motif.is_empty(): return resultats
 	for cle in _entrees.keys():
 		if resultats.size() >= CHERCHE_MAX: break
-		if String(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
+		if str(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
 	return resultats
 func stats() -> Dictionary:
 	var lectures: int = 0
@@ -9702,7 +9702,7 @@ func stats() -> Dictionary:
 		age = age + (Time.get_ticks_msec() - ms)
 		if plus_ancien < 0 or ms < plus_ancien: plus_ancien = ms
 		if plus_recent < 0 or ms > plus_recent: plus_recent = ms
-		if hits > top_lectures: top_lectures = hits; top_cle = String(cle)
+		if hits > top_lectures: top_lectures = hits; top_cle = str(cle)
 	return {"total": _entrees.size(), "plafond": PLAFOND_ENTREES_MAX, "lectures": lectures, "ecrits": _nb_ecrits, "expires": _nb_expires, "evince": _nb_evince, "historique": _historique.size(), "plus_ancien_ms": plus_ancien, "plus_recent_ms": plus_recent, "age_moyen_ms": (age / _entrees.size()) if _entrees.size() > 0 else 0, "top_cle": top_cle, "top_lectures": top_lectures}
 func supprime(cle: String) -> bool:
 	if not _entrees.has(cle): return false
@@ -9725,8 +9725,8 @@ func batch(operations: Array) -> Array:
 	_batch_en_cours = true
 	var resultats: Array = []
 	for operation in operations:
-		var action: String = String(operation.get("action", ""))
-		var cle: String = String(operation.get("cle", ""))
+		var action: String = str(operation.get("action", ""))
+		var cle: String = str(operation.get("cle", ""))
 		if action == "ecrit": resultats.append(ecrit(cle, operation.get("valeur", null)))
 		elif action == "lit": resultats.append(lit(cle))
 		elif action == "supprime": resultats.append(supprime(cle))
@@ -9757,7 +9757,7 @@ func restore(etat: Dictionary) -> bool:
 		else:
 			entree = {"valeur": brut, "ms": 0, "hits": 0, "exp": 0}
 		_entrees[cle] = entree
-		emit_signal("change", "restore", String(cle))
+		emit_signal("change", "restore", str(cle))
 	return true
 func _somme_de(etat: Dictionary) -> int:
 	if etat.is_empty(): return 0
@@ -9766,7 +9766,7 @@ func _somme_de(etat: Dictionary) -> int:
 		var brut = etat[cle]
 		var hits: int = 0
 		if brut is Dictionary: hits = int(brut.get("hits", 0))
-		h = ((h ^ (String(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
+		h = ((h ^ (str(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
 	return h
 func sauve_etat() -> bool:
 	DirAccess.make_dir_recursive_absolute("user://mandelkraft")
@@ -9806,8 +9806,8 @@ func zonesnap_sync(args: Dictionary = {}) -> Dictionary:
 	var verrous: Array = []
 	for cle in args.keys():
 		var valeur = args[cle]
-		if valeur == null or (valeur is String and String(valeur).strip_edges().is_empty()):
-			verrous.append(String(cle))
+		if valeur == null or (valeur is String and str(valeur).strip_edges().is_empty()):
+			verrous.append(str(cle))
 	var etat2: Dictionary = etat.duplicate()
 	etat2["passages"] = passages
 	etat2["dernier"] = args.duplicate()
@@ -9841,18 +9841,18 @@ func test_extension_6() -> bool:
 func actions_disponibles() -> Array:
 	var noms: Array = ["ecrit", "lit", "cherche", "stats", "supprime", "batch", "compte", "cles", "dump", "restore", "sauve_etat", "charge_etat", "purge_expirees", "export_etat", "import_etat", "historique", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"compte": compte, "cles": cles, "dump": dump, "stats": stats, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "purge_expirees": purge_expirees, "export_etat": export_etat, "historique": historique, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "ecrit": return ecrit(String(args.get("cle", "")), args.get("valeur", null))
-	if action == "lit": return lit(String(args.get("cle", "")))
-	if action == "cherche": return cherche(String(args.get("motif", "")))
-	if action == "supprime": return supprime(String(args.get("cle", "")))
+	if action == "ecrit": return ecrit(str(args.get("cle", "")), args.get("valeur", null))
+	if action == "lit": return lit(str(args.get("cle", "")))
+	if action == "cherche": return cherche(str(args.get("motif", "")))
+	if action == "supprime": return supprime(str(args.get("cle", "")))
 	if action == "batch": return batch(args.get("operations", []))
 	if action == "restore": return restore(args.get("etat", {}))
-	if action == "import_etat": return import_etat(String(args.get("texte", "")))
+	if action == "import_etat": return import_etat(str(args.get("texte", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -9878,23 +9878,23 @@ func test_cycle() -> bool:
 	var recus: Array = []
 	frache.change.connect(func(kind, cle): recus.append(kind + ":" + cle))
 	frache.ecrit("e", 1)
-	ok = ok and frache.supprime("e") and recus.size() == 2 and String(recus[0]) == "ecrit:e" and String(recus[1]) == "supprime:e"
+	ok = ok and frache.supprime("e") and recus.size() == 2 and str(recus[0]) == "ecrit:e" and str(recus[1]) == "supprime:e"
 	var hist: Array = frache.historique()
 	var petit = get_script().new()
 	petit.ecrit("d", 1)
 	petit.ecrit("d", 2)
-	return ok and hist.size() == HISTORIQUE_MAX and String(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
+	return ok and hist.size() == HISTORIQUE_MAX and str(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
 func test_plafonds() -> bool:
 	var frache = get_script().new()
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -9906,7 +9906,7 @@ func test_stats() -> bool:
 	frache.ecrit("a", 1)
 	var copie: Dictionary = frache.dump()
 	copie["b"] = 2
-	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and String(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
+	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and str(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
 func test_persistence() -> bool:
 	var frache = get_script().new()
 	frache.restore({"b": 2, "c": {"valeur": 3, "ms": 5, "hits": 1}})
@@ -9934,8 +9934,8 @@ func test_run() -> bool:
 	var frache = get_script().new()
 	var ok: bool = true
 	for outil in OUTILS:
-		var nom: String = String(outil["nom"])
-		var genre: String = String(outil["genre"])
+		var nom: String = str(outil["nom"])
+		var genre: String = str(outil["genre"])
 		if genre == "ecrit":
 			ok = ok and frache.run(nom, {"valeur": 1})
 		else:
@@ -9944,7 +9944,7 @@ func test_run() -> bool:
 			ok = ok and (genre != "supprime" or resultat == true) and (genre != "lit" or resultat != null) and (genre != "process" or (resultat is Dictionary and resultat.has("ok")))
 	var liste: Array = frache.aide()
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(String(OUTILS[0]["nom"]))
+	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(str(OUTILS[0]["nom"]))
 	frache.run("ecrit", {"cle": "disque", "valeur": 9})
 	if not frache.run("sauve_etat", {}):
 		return false
@@ -10070,7 +10070,7 @@ var _nb_ecrits: int = 0
 var _nb_expires: int = 0
 var _nb_evince: int = 0
 func _note(action: String, cle: String) -> void:
-	if not _historique.is_empty() and String(_historique[_historique.size() - 1]["a"]) == action and String(_historique[_historique.size() - 1]["c"]) == cle: return
+	if not _historique.is_empty() and str(_historique[_historique.size() - 1]["a"]) == action and str(_historique[_historique.size() - 1]["c"]) == cle: return
 	_historique.append({"a": action, "c": cle, "t": Time.get_ticks_msec()})
 	if _historique.size() > HISTORIQUE_MAX: _historique.pop_front()
 func historique() -> Array: return _historique.duplicate(true)
@@ -10089,7 +10089,7 @@ func _evince() -> void:
 	var meilleur: int = -1
 	for cle in _entrees.keys():
 		var score: int = int(_entrees[cle]["hits"]) * 1000000000 + int(_entrees[cle]["ms"])
-		if meilleur < 0 or score < meilleur: meilleur = score; cible = String(cle)
+		if meilleur < 0 or score < meilleur: meilleur = score; cible = str(cle)
 	if cible != "":
 		_entrees.erase(cible)
 		_nb_evince = _nb_evince + 1
@@ -10120,7 +10120,7 @@ func cherche(motif: String) -> Array:
 	if motif.is_empty(): return resultats
 	for cle in _entrees.keys():
 		if resultats.size() >= CHERCHE_MAX: break
-		if String(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
+		if str(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
 	return resultats
 func stats() -> Dictionary:
 	var lectures: int = 0
@@ -10137,7 +10137,7 @@ func stats() -> Dictionary:
 		age = age + (Time.get_ticks_msec() - ms)
 		if plus_ancien < 0 or ms < plus_ancien: plus_ancien = ms
 		if plus_recent < 0 or ms > plus_recent: plus_recent = ms
-		if hits > top_lectures: top_lectures = hits; top_cle = String(cle)
+		if hits > top_lectures: top_lectures = hits; top_cle = str(cle)
 	return {"total": _entrees.size(), "plafond": PLAFOND_ENTREES_MAX, "lectures": lectures, "ecrits": _nb_ecrits, "expires": _nb_expires, "evince": _nb_evince, "historique": _historique.size(), "plus_ancien_ms": plus_ancien, "plus_recent_ms": plus_recent, "age_moyen_ms": (age / _entrees.size()) if _entrees.size() > 0 else 0, "top_cle": top_cle, "top_lectures": top_lectures}
 func supprime(cle: String) -> bool:
 	if not _entrees.has(cle): return false
@@ -10160,8 +10160,8 @@ func batch(operations: Array) -> Array:
 	_batch_en_cours = true
 	var resultats: Array = []
 	for operation in operations:
-		var action: String = String(operation.get("action", ""))
-		var cle: String = String(operation.get("cle", ""))
+		var action: String = str(operation.get("action", ""))
+		var cle: String = str(operation.get("cle", ""))
 		if action == "ecrit": resultats.append(ecrit(cle, operation.get("valeur", null)))
 		elif action == "lit": resultats.append(lit(cle))
 		elif action == "supprime": resultats.append(supprime(cle))
@@ -10192,7 +10192,7 @@ func restore(etat: Dictionary) -> bool:
 		else:
 			entree = {"valeur": brut, "ms": 0, "hits": 0, "exp": 0}
 		_entrees[cle] = entree
-		emit_signal("change", "restore", String(cle))
+		emit_signal("change", "restore", str(cle))
 	return true
 func _somme_de(etat: Dictionary) -> int:
 	if etat.is_empty(): return 0
@@ -10201,7 +10201,7 @@ func _somme_de(etat: Dictionary) -> int:
 		var brut = etat[cle]
 		var hits: int = 0
 		if brut is Dictionary: hits = int(brut.get("hits", 0))
-		h = ((h ^ (String(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
+		h = ((h ^ (str(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
 	return h
 func sauve_etat() -> bool:
 	DirAccess.make_dir_recursive_absolute("user://mandelkraft")
@@ -10241,8 +10241,8 @@ func zonetile_sync(args: Dictionary = {}) -> Dictionary:
 	var verrous: Array = []
 	for cle in args.keys():
 		var valeur = args[cle]
-		if valeur == null or (valeur is String and String(valeur).strip_edges().is_empty()):
-			verrous.append(String(cle))
+		if valeur == null or (valeur is String and str(valeur).strip_edges().is_empty()):
+			verrous.append(str(cle))
 	var etat2: Dictionary = etat.duplicate()
 	etat2["passages"] = passages
 	etat2["dernier"] = args.duplicate()
@@ -10276,18 +10276,18 @@ func test_extension_6() -> bool:
 func actions_disponibles() -> Array:
 	var noms: Array = ["ecrit", "lit", "cherche", "stats", "supprime", "batch", "compte", "cles", "dump", "restore", "sauve_etat", "charge_etat", "purge_expirees", "export_etat", "import_etat", "historique", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"compte": compte, "cles": cles, "dump": dump, "stats": stats, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "purge_expirees": purge_expirees, "export_etat": export_etat, "historique": historique, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "ecrit": return ecrit(String(args.get("cle", "")), args.get("valeur", null))
-	if action == "lit": return lit(String(args.get("cle", "")))
-	if action == "cherche": return cherche(String(args.get("motif", "")))
-	if action == "supprime": return supprime(String(args.get("cle", "")))
+	if action == "ecrit": return ecrit(str(args.get("cle", "")), args.get("valeur", null))
+	if action == "lit": return lit(str(args.get("cle", "")))
+	if action == "cherche": return cherche(str(args.get("motif", "")))
+	if action == "supprime": return supprime(str(args.get("cle", "")))
 	if action == "batch": return batch(args.get("operations", []))
 	if action == "restore": return restore(args.get("etat", {}))
-	if action == "import_etat": return import_etat(String(args.get("texte", "")))
+	if action == "import_etat": return import_etat(str(args.get("texte", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -10313,23 +10313,23 @@ func test_cycle() -> bool:
 	var recus: Array = []
 	frache.change.connect(func(kind, cle): recus.append(kind + ":" + cle))
 	frache.ecrit("e", 1)
-	ok = ok and frache.supprime("e") and recus.size() == 2 and String(recus[0]) == "ecrit:e" and String(recus[1]) == "supprime:e"
+	ok = ok and frache.supprime("e") and recus.size() == 2 and str(recus[0]) == "ecrit:e" and str(recus[1]) == "supprime:e"
 	var hist: Array = frache.historique()
 	var petit = get_script().new()
 	petit.ecrit("d", 1)
 	petit.ecrit("d", 2)
-	return ok and hist.size() == HISTORIQUE_MAX and String(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
+	return ok and hist.size() == HISTORIQUE_MAX and str(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
 func test_plafonds() -> bool:
 	var frache = get_script().new()
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -10341,7 +10341,7 @@ func test_stats() -> bool:
 	frache.ecrit("a", 1)
 	var copie: Dictionary = frache.dump()
 	copie["b"] = 2
-	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and String(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
+	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and str(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
 func test_persistence() -> bool:
 	var frache = get_script().new()
 	frache.restore({"b": 2, "c": {"valeur": 3, "ms": 5, "hits": 1}})
@@ -10369,8 +10369,8 @@ func test_run() -> bool:
 	var frache = get_script().new()
 	var ok: bool = true
 	for outil in OUTILS:
-		var nom: String = String(outil["nom"])
-		var genre: String = String(outil["genre"])
+		var nom: String = str(outil["nom"])
+		var genre: String = str(outil["genre"])
 		if genre == "ecrit":
 			ok = ok and frache.run(nom, {"valeur": 1})
 		else:
@@ -10379,7 +10379,7 @@ func test_run() -> bool:
 			ok = ok and (genre != "supprime" or resultat == true) and (genre != "lit" or resultat != null) and (genre != "process" or (resultat is Dictionary and resultat.has("ok")))
 	var liste: Array = frache.aide()
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(String(OUTILS[0]["nom"]))
+	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(str(OUTILS[0]["nom"]))
 	frache.run("ecrit", {"cle": "disque", "valeur": 9})
 	if not frache.run("sauve_etat", {}):
 		return false
@@ -10825,8 +10825,8 @@ class MetierZoomPaneKit:
 
 		func _h_export(args: Dictionary) -> Dictionary:
 			var filtre: String = _en_str(args.get("filtre"))
-			var texte: String = "# id;valeur;categorie;date\n"
 			var n: int = 0
+			var texte: String = "# id;valeur;categorie;date\n"
 			var i: int = 0
 			while i < entrees.size() and n < MAX_ITEMS:
 				var elt: Variant = entrees[i]
@@ -10915,7 +10915,8 @@ class MetierZoomPaneKit:
 				return echec
 			var objet: Dictionary = {"cle": cle, "valeur": valeur, "taille": registre.size()}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+			return res
+# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
 		if methode == "":
@@ -11083,11 +11084,11 @@ class MetierZoomPaneKit:
 	var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
-		var action: String = String(args.get("action", "zoompanekit_new")).strip_edges()
+		var action: String = str(args.get("action", "zoompanekit_new")).strip_edges()
 		if action != "zoompanekit_new" and action != "zoompanekit_report":
 			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
 		if action == "zoompanekit_new":
-			var cible: String = String(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
+			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
 			if cible == "":
 				return {"ok": false, "resultat": "", "error": "cible vide"}
 			if items.size() >= 128:
@@ -11096,7 +11097,7 @@ class MetierZoomPaneKit:
 				items.append(cible)
 			else:
 				items.append(cible)
-			var origine: String = String(args.get("origine", ""))
+			var origine: String = str(args.get("origine", ""))
 			if origine != "":
 				liens[cible] = origine
 			return {"ok": true, "resultat": "zoompanekit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
@@ -11106,8 +11107,8 @@ class MetierZoomPaneKit:
 		lignes.append("liens : " + str(liens.size()))
 		var i: int = 0
 		while i < items.size() and i < 5:
-			var n: String = String(items[i])
-			if liens.has(n): n = n + " (" + String(liens[n]) + ")"
+			var n: String = str(items[i])
+			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
 			lignes.append("- " + n)
 			i += 1
 		if items.is_empty():
@@ -11117,10 +11118,10 @@ class MetierZoomPaneKit:
 	func self_test() -> Dictionary:
 		var r1: Dictionary = run({"action": "zoompanekit_new"})
 		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": String(r1.get("error", ""))}
+			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
 		var r2: Dictionary = run({"action": "zoompanekit_report"})
 		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": String(r2.get("error", ""))}
+			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
 		return {"ok": true, "resultat": "ZoomPaneKit sain", "error": ""}
 
 	func detail_rapport() -> String:
@@ -11140,13 +11141,13 @@ func _t_zoompane_set(args: Dictionary) -> Dictionary:
 	var defk: Array = ["cle", "valeur"]
 	var di: int = 0
 	while di < defk.size():
-		if not args.has(String(defk[di])):
-			a[String(defk[di])] = defauts[String(defk[di])]
+		if not args.has(str(defk[di])):
+			a[str(defk[di])] = defauts[str(defk[di])]
 		di += 1
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
@@ -11154,27 +11155,27 @@ func _t_zoompane_set(args: Dictionary) -> Dictionary:
 	var rep: String = ""
 	var ro: Variant = r.get("resultat", "")
 	if typeof(ro) == TYPE_STRING:
-		rep = String(ro)
+		rep = str(ro)
 	elif typeof(ro) == TYPE_DICTIONARY or typeof(ro) == TYPE_ARRAY:
 		rep = JSON.stringify(ro)
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "zoompane_set : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "zoompane_set : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_zoompane_report(args: Dictionary) -> Dictionary:
 	var met: MetierZoomPaneKit = MetierZoomPaneKit.new()
 	var a: Dictionary = {"methode": "report"}
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
@@ -11182,20 +11183,20 @@ func _t_zoompane_report(args: Dictionary) -> Dictionary:
 	var rep: String = ""
 	var ro: Variant = r.get("resultat", "")
 	if typeof(ro) == TYPE_STRING:
-		rep = String(ro)
+		rep = str(ro)
 	elif typeof(ro) == TYPE_DICTIONARY or typeof(ro) == TYPE_ARRAY:
 		rep = JSON.stringify(ro)
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "zoompane_report : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "zoompane_report : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -11225,8 +11226,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : zoompane_set refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : zoompane_report refuse"}
-	var va: String = String(ra.get("resultat", ""))
-	var vb: String = String(rb.get("resultat", ""))
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -11235,7 +11236,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("probe", PROBE)).strip_edges()
+	var brut: String = str(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -11245,11 +11246,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusCourt: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = String(morceaux[cg])
+		var tok: String = str(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if String(ws[wi]) != "":
+			if str(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -11267,11 +11268,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["zoompane_set", "zoompane_report", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"zoompane_set": "_t_zoompane_set", "zoompane_report": "_t_zoompane_report", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = String(args.get("valeur", ""))
+	var valeur: String = str(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -11287,14 +11288,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + String(journal[i]))
+		lignes.append(str(i + 1) + " : " + str(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges()
+	var motif: String = str(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -11338,11 +11339,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -11368,7 +11369,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -11380,15 +11381,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "zoompane_set"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
@@ -11411,87 +11412,87 @@ extends RefCounted
 func test_zoompane_set() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	var r: Dictionary = k.run({"action": "zoompane_set"})
-	if not bool(r.get("ok", false)): return "zoompane_set : " + String(r.get("error", ""))
-	if String(r.get("resultat", "")).strip_edges() == "":
+	if not bool(r.get("ok", false)): return "zoompane_set : " + str(r.get("error", ""))
+	if str(r.get("resultat", "")).strip_edges() == "":
 		return "zoompane_set : resultat vide"
 	var r2: Dictionary = k.run({"action": "zoompane_set", "cle": "zoompanekit_fiche"})
-	if not bool(r2.get("ok", false)): return "zoompane_set cible : " + String(r2.get("error", ""))
-	if not String(r2.get("resultat", "")).contains("effet"):
-		return "zoompane_set : effet absent : " + String(r2.get("resultat", ""))
+	if not bool(r2.get("ok", false)): return "zoompane_set cible : " + str(r2.get("error", ""))
+	if not str(r2.get("resultat", "")).contains("effet"):
+		return "zoompane_set : effet absent : " + str(r2.get("resultat", ""))
 	return ""
 func test_zoompane_report() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	var r: Dictionary = k.run({"action": "zoompane_report"})
-	if not bool(r.get("ok", false)): return "zoompane_report : " + String(r.get("error", ""))
-	if String(r.get("resultat", "")).strip_edges() == "":
+	if not bool(r.get("ok", false)): return "zoompane_report : " + str(r.get("error", ""))
+	if str(r.get("resultat", "")).strip_edges() == "":
 		return "zoompane_report : resultat vide"
-	if not String(r.get("resultat", "")).contains("effet"):
-		return "zoompane_report : effet absent : " + String(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("effet"):
+		return "zoompane_report : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
-	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("mode = strict"):
-		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	k.run({"action": "zoompane_set"})
 	var r: Dictionary = k.run({"action": "journal"})
-	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("evenement"):
-		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	k.run({"action": "zoompane_set"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v18b-2612"):
-		return "export_etat sans version : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v18b-2612"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_export_json() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	k.run({"action": "zoompane_set"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if String(r.get("resultat", "")).substr(0, 1) != "{":
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if str(r.get("resultat", "")).substr(0, 1) != "{":
 		return "export_etat : JSON inattendu"
 	return ""
 func test_recherche() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	k.run({"action": "zoompane_set"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "zoompane_set"})
-	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("zoompane_set"):
-		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("zoompane_set"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	var rf: Dictionary = k.run({"action": "action_inexistante"})
 	var rj: Dictionary = k.run({"action": "recherche", "motif": "refus"})
-	if not bool(rj.get("ok", false)): return "recherche : " + String(rj.get("error", ""))
-	if not String(rj.get("resultat", "")).contains("refus action_inexistante"):
-		return "recherche : refus non journalise : " + String(rj.get("resultat", ""))
+	if not bool(rj.get("ok", false)): return "recherche : " + str(rj.get("error", ""))
+	if not str(rj.get("resultat", "")).contains("refus action_inexistante"):
+		return "recherche : refus non journalise : " + str(rj.get("resultat", ""))
 	return ""
 func test_recherche_vide() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	var r: Dictionary = k.run({"action": "recherche", "motif": "zz_inexistant_zz"})
-	if not bool(r.get("ok", false)): return "recherche vide : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("0 correspondance(s)"):
-		return "recherche vide : comptage inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche vide : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("0 correspondance(s)"):
+		return "recherche vide : comptage inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v18b-2612"):
-		return "version inattendue : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v18b-2612"):
+		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["zoompane_set", "zoompane_report", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "reset", "version"]:
-		if not String(r.get("resultat", "")).contains(outil):
+		if not str(r.get("resultat", "")).contains(outil):
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
@@ -11502,8 +11503,8 @@ func test_reset() -> String:
 	if rep != "etat reinitialise":
 		return "reset : " + rep
 	var ex: Dictionary = k.run({"action": "export_etat"})
-	if not bool(ex.get("ok", false)): return "reset : export : " + String(ex.get("error", ""))
-	if String(ex.get("resultat", "")).contains("cle_test"): return "reset : cle_test encore presente"
+	if not bool(ex.get("ok", false)): return "reset : export : " + str(ex.get("error", ""))
+	if str(ex.get("resultat", "")).contains("cle_test"): return "reset : cle_test encore presente"
 	return ""
 	return ""
 func test_double_reset() -> String:
@@ -11541,14 +11542,14 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"action": "zoompane_set"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	k.run({"action": "zoompane_set"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
@@ -11565,48 +11566,48 @@ func test_journal_borne() -> String:
 func test_statistiques() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	var r: Dictionary = k.run({"action": "statistiques"})
-	if not bool(r.get("ok", false)): return "statistiques : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("actions : 0"):
-		return "statistiques : compteur inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("taux de reussite : 0 %"):
-		return "statistiques : taux inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "statistiques : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("actions : 0"):
+		return "statistiques : compteur inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("taux de reussite : 0 %"):
+		return "statistiques : taux inattendu : " + str(r.get("resultat", ""))
 	var k2: ZoomPaneKit = ZoomPaneKit.new()
 	k2.run({"action": "zoompane_set"})
 	var rk: Dictionary = k2.run({"action": "statistiques"})
-	if not bool(rk.get("ok", false)): return "statistiques 2 : " + String(rk.get("error", ""))
-	if not String(rk.get("resultat", "")).contains("actions : 1"):
-		return "statistiques : compteur actions inattendu : " + String(rk.get("resultat", ""))
+	if not bool(rk.get("ok", false)): return "statistiques 2 : " + str(rk.get("error", ""))
+	if not str(rk.get("resultat", "")).contains("actions : 1"):
+		return "statistiques : compteur actions inattendu : " + str(rk.get("resultat", ""))
 	return ""
 func test_paliers() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	var r: Dictionary = k.run({"action": "paliers"})
-	if not bool(r.get("ok", false)): return "paliers : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("plafond : 128"):
-		return "paliers : plafond absent : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("fiche : "):
-		return "paliers : fiche absente : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("commande : /"):
-		return "paliers : commande absente : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "paliers : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plafond : 128"):
+		return "paliers : plafond absent : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("fiche : "):
+		return "paliers : fiche absente : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("commande : /"):
+		return "paliers : commande absente : " + str(r.get("resultat", ""))
 	return ""
 func test_audit() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	var r: Dictionary = k.run({"action": "audit"})
-	if not bool(r.get("ok", false)): return "audit : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("tout conforme"):
-		return "audit : verifications incompletes : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("caracteres"):
-		return "audit : caracteres absent : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "audit : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("tout conforme"):
+		return "audit : verifications incompletes : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("caracteres"):
+		return "audit : caracteres absent : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
-	if not bool(r.get("ok", false)): return "calibrage : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("items : 3"):
-		return "calibrage : items inattendus : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("mots : 8"):
-		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : probe alpha"):
-		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("items : 3"):
+		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("mots : 8"):
+		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("plus court : probe alpha"):
+		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
@@ -11618,7 +11619,7 @@ func test_actions_complete() -> String:
 	for a: String in ["zoompane_set", "zoompane_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
 		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + String(r.get("error", ""))
+			return "action " + a + " en echec : " + str(r.get("error", ""))
 	return ""
 func test_plafond() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
@@ -11686,7 +11687,7 @@ var facteur: int = 1
 var cible: String = ""
 var journal: Array = []
 func _t_zoomregion_set(args: Dictionary) -> Dictionary:
-	var nom_zone: String = String(args.get("zone", "")).strip_edges()
+	var nom_zone: String = str(args.get("zone", "")).strip_edges()
 	facteur = clamp(int(args.get("facteur", 2)), 1, 8)
 	if nom_zone == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -11695,7 +11696,7 @@ func _t_zoomregion_set(args: Dictionary) -> Dictionary:
 	entrees.append("set@" + zone)
 	return {"ok": true, "resultat": "zoom configure : " + zone + " x" + str(facteur), "error": ""}
 func _t_zoomregion_follow(args: Dictionary) -> Dictionary:
-	var cible_demandee: String = String(args.get("cible", "")).strip_edges()
+	var cible_demandee: String = str(args.get("cible", "")).strip_edges()
 	if cible_demandee == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cible attendue"}
@@ -11706,8 +11707,8 @@ func _t_zoomregion_follow(args: Dictionary) -> Dictionary:
 	entrees.append("follow@" + cible)
 	return {"ok": true, "resultat": "suivi du focus : " + cible + " (zone " + zone + ", x" + str(facteur) + ")", "error": ""}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
-	var valeur: String = String(args.get("valeur", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
+	var valeur: String = str(args.get("valeur", "")).strip_edges()
 	if cle == "" or valeur == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle et valeur requises"}
@@ -11724,7 +11725,7 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < total:
-		lignes.append(String(journal[i]).split(" ", true, 1)[1])
+		lignes.append(str(journal[i]).split(" ", true, 1)[1])
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(total) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
@@ -11734,17 +11735,17 @@ func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "chemin": chemin, "config": config, "stats": stats, "entrees": entrees.size(), "journal": journal.size()}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges().to_lower()
+	var motif: String = str(args.get("motif", "")).strip_edges().to_lower()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "motif requis"}
 	var trouves: Array = []
 	for e: String in entrees:
-		if String(e).to_lower().contains(motif):
-			trouves.append("entree : " + String(e))
+		if str(e).to_lower().contains(motif):
+			trouves.append("entree : " + str(e))
 	for j: String in journal:
-		if String(j).to_lower().contains(motif):
-			trouves.append("evenement : " + String(j).split(" ", true, 1)[1])
+		if str(j).to_lower().contains(motif):
+			trouves.append("evenement : " + str(j).split(" ", true, 1)[1])
 	var suite: String = ""
 	if trouves.size() > 0:
 		suite = "\n" + "\n".join(trouves)
@@ -11777,11 +11778,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -11807,7 +11808,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -11819,15 +11820,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "zoomregion_set"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
@@ -11841,62 +11842,62 @@ extends RefCounted
 func test_zoomregion_set() -> String:
 	var k: ZoomRegion = ZoomRegion.new()
 	var r: Dictionary = k.run({"zone": "carte", "facteur": 2, "action": "zoomregion_set"})
-	if not bool(r.get("ok", false)): return "zoomregion_set : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("zoom configure"):
-		return "zoomregion_set : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "zoomregion_set : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("zoom configure"):
+		return "zoomregion_set : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_zoomregion_follow() -> String:
 	var k: ZoomRegion = ZoomRegion.new()
 	k.run({"zone": "carte", "facteur": 2, "action": "zoomregion_set"})
 	var r: Dictionary = k.run({"cible": "joueur", "action": "zoomregion_follow"})
-	if not bool(r.get("ok", false)): return "zoomregion_follow : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("suivi du focus"):
-		return "zoomregion_follow : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "zoomregion_follow : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("suivi du focus"):
+		return "zoomregion_follow : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: ZoomRegion = ZoomRegion.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
-	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("mode = strict"):
-		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
 	var k: ZoomRegion = ZoomRegion.new()
 	k.run({"zone": "carte", "facteur": 2, "action": "zoomregion_set"})
 	var r: Dictionary = k.run({"action": "journal"})
-	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("evenement"):
-		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
 	var k: ZoomRegion = ZoomRegion.new()
 	k.run({"zone": "carte", "facteur": 2, "action": "zoomregion_set"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v9-857"):
-		return "export_etat sans version : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-857"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_recherche() -> String:
 	var k: ZoomRegion = ZoomRegion.new()
 	k.run({"zone": "carte", "facteur": 2, "action": "zoomregion_set"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "zoomregion_set"})
-	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("correspondance"):
-		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("correspondance"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
 	var k: ZoomRegion = ZoomRegion.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v9-857"):
-		return "version inattendue : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-857"):
+		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
 	var k: ZoomRegion = ZoomRegion.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["zoomregion_set", "zoomregion_follow", "configurer", "journal", "export_etat", "recherche"]:
-		if not String(r.get("resultat", "")).contains(outil):
+		if not str(r.get("resultat", "")).contains(outil):
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
@@ -11935,14 +11936,14 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"zone": "carte", "facteur": 2, "action": "zoomregion_set"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
 	var k: ZoomRegion = ZoomRegion.new()
 	k.run({"zone": "carte", "facteur": 2, "action": "zoomregion_set"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
@@ -12016,7 +12017,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zoukaldrill_run, zoukaldrill_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zoukaldrill_run", "zoukaldrill_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -12043,7 +12044,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -12101,7 +12102,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -12111,15 +12112,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zoukaldrill : Zoukals de mer : exercice complet de bout en bout avec rapport pour la famille zoukal, acteur direct du volet 79")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukaldrill.gd")
 	lignes.append("commande : /zoukaldrill")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -12130,8 +12131,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -12181,18 +12182,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zoukaldrill_run : boucle probe deterministic, etat et plafond rendus
 func _h_zoukaldrill_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zoukaldrill_run complete", "boucle " + str(boucle))
@@ -12200,7 +12201,7 @@ func _h_zoukaldrill_run(args: Dictionary) -> Dictionary:
 
 # outil zoukaldrill_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zoukaldrill_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -12216,7 +12217,7 @@ func _h_zoukaldrill_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zoukaldrill_run zoukaldrill_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zoukaldrill_run"))
+	var methode: String = str(args.get("methode", "zoukaldrill_run"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zoukaldrill_run":
 		sortie = _h_zoukaldrill_run(args)
@@ -12238,7 +12239,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -12334,7 +12335,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -12454,7 +12455,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zoukalfold_run, zoukalfold_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zoukalfold_run", "zoukalfold_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -12481,7 +12482,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -12539,7 +12540,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -12549,15 +12550,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zoukalfold : Zoukals de mer : pliage de cas identiques avec consommation pour la famille zoukal, acteur direct du volet 79")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalfold.gd")
 	lignes.append("commande : /zoukalfold")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -12568,8 +12569,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -12619,18 +12620,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zoukalfold_run : boucle probe deterministic, etat et plafond rendus
 func _h_zoukalfold_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zoukalfold_run complete", "boucle " + str(boucle))
@@ -12638,7 +12639,7 @@ func _h_zoukalfold_run(args: Dictionary) -> Dictionary:
 
 # outil zoukalfold_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zoukalfold_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -12654,7 +12655,7 @@ func _h_zoukalfold_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zoukalfold_run zoukalfold_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zoukalfold_run"))
+	var methode: String = str(args.get("methode", "zoukalfold_run"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zoukalfold_run":
 		sortie = _h_zoukalfold_run(args)
@@ -12676,7 +12677,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -12772,7 +12773,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -12892,7 +12893,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zoukalgate_run, zoukalgate_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zoukalgate_run", "zoukalgate_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -12919,7 +12920,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -12977,7 +12978,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -12987,15 +12988,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zoukalgate : Zoukals de mer : porte d acces avec erreurs explicites et reprise a la barre pour la famille zoukal, acteur direct du volet 79")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalgate.gd")
 	lignes.append("commande : /zoukalgate")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -13006,8 +13007,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -13057,18 +13058,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zoukalgate_run : boucle probe deterministic, etat et plafond rendus
 func _h_zoukalgate_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zoukalgate_run complete", "boucle " + str(boucle))
@@ -13076,7 +13077,7 @@ func _h_zoukalgate_run(args: Dictionary) -> Dictionary:
 
 # outil zoukalgate_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zoukalgate_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -13092,7 +13093,7 @@ func _h_zoukalgate_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zoukalgate_run zoukalgate_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zoukalgate_run"))
+	var methode: String = str(args.get("methode", "zoukalgate_run"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zoukalgate_run":
 		sortie = _h_zoukalgate_run(args)
@@ -13114,7 +13115,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -13210,7 +13211,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -13330,7 +13331,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zoukalguard_run, zoukalguard_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zoukalguard_run", "zoukalguard_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -13357,7 +13358,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -13415,7 +13416,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -13425,15 +13426,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zoukalguard : Zoukals de mer : sentinelle a seuils avec reprise mesuree pour la famille zoukal, acteur direct du volet 79")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalguard.gd")
 	lignes.append("commande : /zoukalguard")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -13444,8 +13445,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -13495,18 +13496,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zoukalguard_run : boucle probe deterministic, etat et plafond rendus
 func _h_zoukalguard_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zoukalguard_run complete", "boucle " + str(boucle))
@@ -13514,7 +13515,7 @@ func _h_zoukalguard_run(args: Dictionary) -> Dictionary:
 
 # outil zoukalguard_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zoukalguard_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -13530,7 +13531,7 @@ func _h_zoukalguard_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zoukalguard_run zoukalguard_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zoukalguard_run"))
+	var methode: String = str(args.get("methode", "zoukalguard_run"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zoukalguard_run":
 		sortie = _h_zoukalguard_run(args)
@@ -13552,7 +13553,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -13648,7 +13649,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -13768,7 +13769,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zoukalledger_run, zoukalledger_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zoukalledger_run", "zoukalledger_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -13795,7 +13796,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -13853,7 +13854,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -13863,15 +13864,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zoukalledger : Zoukals de mer : etat des evenements horodate pour la famille zoukal, acteur direct du volet 79")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalledger.gd")
 	lignes.append("commande : /zoukalledger")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -13882,8 +13883,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -13933,18 +13934,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zoukalledger_run : boucle probe deterministic, etat et plafond rendus
 func _h_zoukalledger_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zoukalledger_run complete", "boucle " + str(boucle))
@@ -13952,7 +13953,7 @@ func _h_zoukalledger_run(args: Dictionary) -> Dictionary:
 
 # outil zoukalledger_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zoukalledger_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -13968,7 +13969,7 @@ func _h_zoukalledger_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zoukalledger_run zoukalledger_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zoukalledger_run"))
+	var methode: String = str(args.get("methode", "zoukalledger_run"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zoukalledger_run":
 		sortie = _h_zoukalledger_run(args)
@@ -13990,7 +13991,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -14086,7 +14087,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -14206,7 +14207,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zoukallog_run, zoukallog_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zoukallog_run", "zoukallog_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -14233,7 +14234,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -14291,7 +14292,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -14301,15 +14302,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zoukallog : Zoukals de mer : journal avec rotation et lecture rejouable pour la famille zoukal, acteur direct du volet 79")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukallog.gd")
 	lignes.append("commande : /zoukallog")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -14320,8 +14321,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -14371,18 +14372,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zoukallog_run : boucle probe deterministic, etat et plafond rendus
 func _h_zoukallog_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zoukallog_run complete", "boucle " + str(boucle))
@@ -14390,7 +14391,7 @@ func _h_zoukallog_run(args: Dictionary) -> Dictionary:
 
 # outil zoukallog_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zoukallog_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -14406,7 +14407,7 @@ func _h_zoukallog_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zoukallog_run zoukallog_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zoukallog_run"))
+	var methode: String = str(args.get("methode", "zoukallog_run"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zoukallog_run":
 		sortie = _h_zoukallog_run(args)
@@ -14428,7 +14429,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -14524,7 +14525,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -14644,7 +14645,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zoukalmark_run, zoukalmark_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zoukalmark_run", "zoukalmark_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -14671,7 +14672,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -14729,7 +14730,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -14739,15 +14740,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zoukalmark : Zoukals de mer : marqueur et recherche rapide par empreinte pour la famille zoukal, acteur direct du volet 79")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalmark.gd")
 	lignes.append("commande : /zoukalmark")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -14758,8 +14759,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -14809,18 +14810,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zoukalmark_run : boucle probe deterministic, etat et plafond rendus
 func _h_zoukalmark_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zoukalmark_run complete", "boucle " + str(boucle))
@@ -14828,7 +14829,7 @@ func _h_zoukalmark_run(args: Dictionary) -> Dictionary:
 
 # outil zoukalmark_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zoukalmark_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -14844,7 +14845,7 @@ func _h_zoukalmark_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zoukalmark_run zoukalmark_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zoukalmark_run"))
+	var methode: String = str(args.get("methode", "zoukalmark_run"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zoukalmark_run":
 		sortie = _h_zoukalmark_run(args)
@@ -14866,7 +14867,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -14962,7 +14963,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -15082,7 +15083,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zoukalpick_run, zoukalpick_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zoukalpick_run", "zoukalpick_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -15109,7 +15110,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -15167,7 +15168,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -15177,15 +15178,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zoukalpick : Zoukals de mer : echantillonneur selectif pondere pour la famille zoukal, acteur direct du volet 79")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalpick.gd")
 	lignes.append("commande : /zoukalpick")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -15196,8 +15197,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -15247,18 +15248,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zoukalpick_run : boucle probe deterministic, etat et plafond rendus
 func _h_zoukalpick_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zoukalpick_run complete", "boucle " + str(boucle))
@@ -15266,7 +15267,7 @@ func _h_zoukalpick_run(args: Dictionary) -> Dictionary:
 
 # outil zoukalpick_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zoukalpick_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -15282,7 +15283,7 @@ func _h_zoukalpick_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zoukalpick_run zoukalpick_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zoukalpick_run"))
+	var methode: String = str(args.get("methode", "zoukalpick_run"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zoukalpick_run":
 		sortie = _h_zoukalpick_run(args)
@@ -15304,7 +15305,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -15400,7 +15401,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -15520,7 +15521,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zoukalplank_run, zoukalplank_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zoukalplank_run", "zoukalplank_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -15547,7 +15548,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -15605,7 +15606,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -15615,15 +15616,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zoukalplank : Zoukals de mer : cadre de resultats planifies et revus pour la famille zoukal, acteur direct du volet 79")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalplank.gd")
 	lignes.append("commande : /zoukalplank")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -15634,8 +15635,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -15685,18 +15686,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zoukalplank_run : boucle probe deterministic, etat et plafond rendus
 func _h_zoukalplank_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zoukalplank_run complete", "boucle " + str(boucle))
@@ -15704,7 +15705,7 @@ func _h_zoukalplank_run(args: Dictionary) -> Dictionary:
 
 # outil zoukalplank_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zoukalplank_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -15720,7 +15721,7 @@ func _h_zoukalplank_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zoukalplank_run zoukalplank_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zoukalplank_run"))
+	var methode: String = str(args.get("methode", "zoukalplank_run"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zoukalplank_run":
 		sortie = _h_zoukalplank_run(args)
@@ -15742,7 +15743,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -15838,7 +15839,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:
@@ -15958,7 +15959,7 @@ const MIN_EXPORT_CLEFS: int = 4
 const PALIER_A: int = 16
 const PALIER_B: int = 48
 const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zoukalseal_run, zoukalseal_report, "plafond", "journal", "recherche", "reset"]
+const TESTS_DE_BASE: Array = ["zoukalseal_run", "zoukalseal_report", "plafond", "journal", "recherche", "reset"]
 
 enum EGlilogue { SAIN, TRONQUE, VIDE }
 enum EDetail { COMPLET, RESUME, MINIMAL }
@@ -15985,7 +15986,7 @@ func journaliser(message: String, detail: String) -> void:
 func tronquer_etat() -> void:
 	while int(etat.size()) > int(MAX_ETAT):
 		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
+		var premiere: String = str(cles[0])
 		if not etat.has(premiere):
 			return
 		etat.erase(premiere)
@@ -16043,7 +16044,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 	if not probes.has("plus_court"):
 		plusCourt = "probe alpha"
 	else:
-		plusCourt = String(probes["plus_court"])
+		plusCourt = str(probes["plus_court"])
 	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
 
 # detail_rapport r2 : enrichi avec lot et volet, finit par la commande
@@ -16053,15 +16054,15 @@ func detail_rapport() -> String:
 	lignes.append("resume : metier zoukalseal : Zoukals de mer : registre canonique signe pour la famille zoukal, acteur direct du volet 79")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/zoukal/zoukalseal.gd")
 	lignes.append("commande : /zoukalseal")
-	return String(String.chr(10)).join(lignes)
+	return str(String.chr(10)).join(lignes)
 
 # joindre : String.chr(10) obligatoire, jamais de concatenation systeme
 func joindre(lignes: Array) -> String:
 	var eol: String = String.chr(10)
 	var parties: Array = []
 	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
 
 # recherche_motif : refus d un motif vide, cles et valeurs explores
 func recherche_motif(motif: String) -> Array:
@@ -16072,8 +16073,8 @@ func recherche_motif(motif: String) -> Array:
 	var cles: Array = etat.keys()
 	cles.sort()
 	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
 	journaliser("recherche effectuee", motif)
 	return resultats
 
@@ -16123,18 +16124,18 @@ func configurer(entree: Dictionary) -> void:
 		journaliser("configurer complete", "vide")
 		return
 	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
+		etat[str(cle)] = entree[cle]
 	tronquer_etat()
 	journaliser("configurer complete", "clefs ajoutees")
 
 # outil zoukalseal_run : boucle probe deterministic, etat et plafond rendus
 func _h_zoukalseal_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
+	var semence: String = str(args.get("probe", "probe alpha"))
 	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
 	var detections: Array = []
 	for i in range(boucle):
 		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
 		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
 	tronquer_etat()
 	journaliser("zoukalseal_run complete", "boucle " + str(boucle))
@@ -16142,7 +16143,7 @@ func _h_zoukalseal_run(args: Dictionary) -> Dictionary:
 
 # outil zoukalseal_report : rapport r2 enrichi, modes complet resume minimal
 func _h_zoukalseal_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
+	var mode_txt: String = str(args.get("mode", "complet"))
 	var mode: int = int(EDetail.COMPLET)
 	if mode_txt == "resume":
 		mode = int(EDetail.RESUME)
@@ -16158,7 +16159,7 @@ func _h_zoukalseal_report(args: Dictionary) -> Dictionary:
 
 # dispatch run r2 : methodes zoukalseal_run zoukalseal_report configurer journal statistiques paliers calibrage export recherche reset aide
 func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zoukalseal_run"))
+	var methode: String = str(args.get("methode", "zoukalseal_run"))
 	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
 	if methode == "zoukalseal_run":
 		sortie = _h_zoukalseal_run(args)
@@ -16180,7 +16181,7 @@ func run(args: Dictionary) -> Dictionary:
 	elif methode == "export_etat":
 		sortie = export_etat()
 	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
 	elif methode == "reset":
 		sortie = reset(bool(args.get("profond", false)))
 	elif methode == "aide":
@@ -16276,7 +16277,7 @@ func test_recherche() -> bool:
 	var detections: Array = recherche_motif("probe_cible")
 	if detections.is_empty():
 		return false
-	return String(detections[0]) == "probe_cible"
+	return str(detections[0]) == "probe_cible"
 
 # test reset : profond sain, jamais de cle_test attendue
 func test_reset() -> bool:

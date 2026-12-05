@@ -1,0 +1,10 @@
+kit=14096
+ver=15095
+den=15000
+lot=1410.5
+volet=141
+nomkit=sculpteurfoldkit
+gdb=sculpteurfold
+cls=SCULPTEURFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/sculpteur/sculpteurfold.gd
+resume=metier sculpteurfold : Sculpteurs de vitrail : pliage de cas identiques avec consommation pour la famille sculpteur, acteur direct du volet 141.

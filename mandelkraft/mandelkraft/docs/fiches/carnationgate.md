@@ -1,0 +1,10 @@
+kit=13248
+ver=14247
+den=14000
+lot=1325.7
+volet=133
+nomkit=carnationgatekit
+gdb=carnationgate
+cls=CARNATIONGATEKIT
+chemin=addons/mandelkrafter/ai/kits/carnation/carnationgate.gd
+resume=metier carnationgate : Carnations de cheminee : porte d acces avec erreurs explicites et reprise a la barre pour la famille carnation, acteur direct du volet 133.

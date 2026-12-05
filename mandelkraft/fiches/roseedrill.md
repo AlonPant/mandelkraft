@@ -1,0 +1,1 @@
+kit: 25963\nvolet: 260\nlot: 2597\nnomkit: roseedrillkit\ngdb: roseedrill\nchemin: ia/rosee/roseedrill.gd\nversion: 26962\nden: 26000\nresume: Rosees de matin : exercice complet de bout en bout avec rapport pour la famille rosee, acteur direct du volet 260.\noutils: roseedrill_run, roseedrill_report\n

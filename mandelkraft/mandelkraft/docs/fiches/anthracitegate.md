@@ -1,0 +1,10 @@
+kit=13130
+ver=14129
+den=14000
+lot=1313.9
+volet=132
+nomkit=anthracitegatekit
+gdb=anthracitegate
+cls=ANTHRACITEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/anthracite/anthracitegate.gd
+resume=metier anthracitegate : Anthracites de batteur : porte d acces avec erreurs explicites et reprise a la barre pour la famille anthracite, acteur direct du volet 132.

@@ -5,12 +5,13 @@ extends RefCounted
 
 const PLAFOND: int = 64
 var config: Dictionary = {}
+var horloge: Callable = Callable()
 var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_jsondiff_diff(args: Dictionary) -> Dictionary:
-	var a: String = String(args.get("a", "")).strip_edges()
-	var b: String = String(args.get("b", "")).strip_edges()
+	var a: String = str(args.get("a", "")).strip_edges()
+	var b: String = str(args.get("b", "")).strip_edges()
 	if a == "" or b == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "a et b requis (objets JSON)"}
@@ -39,8 +40,8 @@ func _t_jsondiff_diff(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": char(10).join(lignes), "error": ""}
 
 func _t_jsondiff_apply(args: Dictionary) -> Dictionary:
-	var base: String = String(args.get("base", "")).strip_edges()
-	var operations: String = String(args.get("operations", "")).strip_edges()
+	var base: String = str(args.get("base", "")).strip_edges()
+	var operations: String = str(args.get("operations", "")).strip_edges()
 	if base == "" or operations == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "base et operations requis (operations : set:cle=valeur, del:cle)"}
@@ -98,7 +99,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		pass
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -115,7 +116,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -152,6 +153,6 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 

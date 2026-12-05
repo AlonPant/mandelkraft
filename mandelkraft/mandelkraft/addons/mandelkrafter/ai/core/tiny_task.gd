@@ -12,8 +12,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_tinytask_run(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", "")).strip_edges()
-	var tache: String = String(args.get("tache", "verdict")).strip_edges()
+	var texte: String = str(args.get("texte", "")).strip_edges()
+	var tache: String = str(args.get("tache", "verdict")).strip_edges()
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte requis"}
@@ -39,10 +39,10 @@ func _t_tinytask_run(args: Dictionary) -> Dictionary:
 		entrees.pop_at(0)
 	entrees.append({"date": _horodatage(), "tache": tache, "sortie": resultat.substr(0, 80)})
 	_sauver()
-	return {"ok": true, "resultat": resultat + " (micro-modele, repli : " + String(config.get("repli", "modele plus grand")) + ")", "error": ""}
+	return {"ok": true, "resultat": resultat + " (micro-modele, repli : " + str(config.get("repli", "modele plus grand")) + ")", "error": ""}
 
 func _t_tinytask_set(args: Dictionary) -> Dictionary:
-	var modele: String = String(args.get("modele", "")).strip_edges()
+	var modele: String = str(args.get("modele", "")).strip_edges()
 	if modele == "" or modele.length() > 40:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "modele de repli requis (40 car max)"}
@@ -100,7 +100,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -137,7 +137,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

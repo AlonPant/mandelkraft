@@ -1,0 +1,6 @@
+[OBSDRILLKIT - integration v1.7 (fiche 1260, lot 126)]
+agentcorekit : dispatcher Nom == 'OBSDRILLKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/obs_drill.gd')
+TOOL obsdrill_run -> _h_run (mode read, plafond 128)
+TOOL obsdrill_report -> _h_report
+cmdkit COMMANDS : /obsdrillkit
+i18n fr/en : 2 cles 'OBSDRILLKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

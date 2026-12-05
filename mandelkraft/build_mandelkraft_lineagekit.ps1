@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _cycle(depuis: String, cible: String, vus: Dictionary) -> bool:
@@ -67,14 +67,14 @@ func _cycle(depuis: String, cible: String, vus: Dictionary) -> bool:
 
 func _t_lineage_build(args: Dictionary) -> Dictionary:
 	## declare une dependance de creation : module, requiert (liste).
-	var module: String = String(args.get("module", ""))
+	var module: String = str(args.get("module", ""))
 	var requiert: Array = args.get("requiert", [])
 	if module == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "module manquant"}
 	var liste: Array = []
 	for r: String in requiert:
-		var nom: String = String(r)
+		var nom: String = str(r)
 		if nom == module:
 			return {"ok": false, "resultat": "", "error": "auto-dependance refusee"}
 		liste.append(nom)
@@ -124,7 +124,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "lineage_build", "module": "b", "requiert": ["a"]})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("requiert : a"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("requiert : a"):
 	echecs += 1
 	notes.append("dependance attendue")
 var r2: Dictionary = run({"action": "lineage_build", "module": "a", "requiert": ["b"]})
@@ -150,7 +150,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dependances": dependances, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("dependances") and typeof(d["dependances"]) == TYPE_DICTIONARY:
 		dependances = d["dependances"]
@@ -164,7 +164,7 @@ func _t_lineage_export(args: Dictionary) -> Dictionary:
 
 func _t_lineage_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -249,14 +249,14 @@ func _k() -> Lineage:
 func test_sans_dependance() -> bool:
 	var k: Lineage = _k()
 	var r: Dictionary = k.run({"action": "lineage_build", "module": "a", "requiert": []})
-	if not String(r.get("resultat", "")).contains("aucune dependance"):
+	if not str(r.get("resultat", "")).contains("aucune dependance"):
 		return false
 	return true
 
 func test_dependance() -> bool:
 	var k: Lineage = _k()
 	var r: Dictionary = k.run({"action": "lineage_build", "module": "b", "requiert": ["a"]})
-	if not String(r.get("resultat", "")).contains("requiert : a"):
+	if not str(r.get("resultat", "")).contains("requiert : a"):
 		return false
 	return true
 
@@ -312,12 +312,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "lineage_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Lineage = Lineage.new("user://t_lineagekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "lineage_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "lineage_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

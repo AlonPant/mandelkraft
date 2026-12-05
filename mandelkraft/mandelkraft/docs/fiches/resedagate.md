@@ -1,0 +1,10 @@
+kit=14030
+ver=15029
+den=15000
+lot=1403.9
+volet=141
+nomkit=resedagatekit
+gdb=resedagate
+cls=RESEDAGATEKIT
+chemin=addons/mandelkrafter/ai/kits/reseda/resedagate.gd
+resume=metier resedagate : Resedas de toile : porte d acces avec erreurs explicites et reprise a la barre pour la famille reseda, acteur direct du volet 141.

@@ -1,0 +1,10 @@
+kit=14024
+ver=15023
+den=15000
+lot=1403.3
+volet=141
+nomkit=resedamarkkit
+gdb=resedamark
+cls=RESEDAMARKKIT
+chemin=addons/mandelkrafter/ai/kits/reseda/resedamark.gd
+resume=metier resedamark : Resedas de toile : marqueur et recherche rapide par empreinte pour la famille reseda, acteur direct du volet 141.

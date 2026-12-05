@@ -51,12 +51,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolperf_record(args: Dictionary) -> Dictionary:
 	## enregistre la duree d un appel de TOOL.
-	var tool: String = String(args.get("tool", "")).strip_edges()
+	var tool: String = str(args.get("tool", "")).strip_edges()
 	var duree: int = int(args.get("duree", -1))
 	if tool == "" or duree < 0:
 		stats["refus"] = int(stats["refus"]) + 1
@@ -74,7 +74,7 @@ func _t_toolperf_report(args: Dictionary) -> Dictionary:
 	var sommes: Dictionary = {}
 	var comptes: Dictionary = {}
 	for m: Dictionary in mesures:
-		var t: String = String(m.get("tool", ""))
+		var t: String = str(m.get("tool", ""))
 		sommes[t] = int(sommes.get(t, 0)) + int(m.get("duree", 0))
 		comptes[t] = int(comptes.get(t, 0)) + 1
 	var liste: Array = []
@@ -85,7 +85,7 @@ func _t_toolperf_report(args: Dictionary) -> Dictionary:
 	liste.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["moyenne"]) > float(b["moyenne"]))
 	var lignes: Array = []
 	for e: Dictionary in liste:
-		lignes.append(String(e["tool"]) + " : " + str(snappedf(float(e["moyenne"]), 0.1)) + " ms (" + str(int(e["appels"])) + " appel(s))")
+		lignes.append(str(e["tool"]) + " : " + str(snappedf(float(e["moyenne"]), 0.1)) + " ms (" + str(int(e["appels"])) + " appel(s))")
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 const ACTIONS: Array = ["toolperf_record", "toolperf_report", "toolperf_export", "toolperf_import", "aide", "reset", "version"]
@@ -144,7 +144,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "mesures": mesures, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("mesures") and typeof(d["mesures"]) == TYPE_ARRAY:
 		mesures = d["mesures"]
@@ -158,7 +158,7 @@ func _t_toolperf_export(args: Dictionary) -> Dictionary:
 
 func _t_toolperf_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -245,7 +245,7 @@ func test_moyenne() -> bool:
 	k.run({"action": "toolperf_record", "tool": "a", "duree": 100})
 	k.run({"action": "toolperf_record", "tool": "a", "duree": 200})
 	var r: Dictionary = k.run({"action": "toolperf_report"})
-	if not String(r.get("resultat", "")).contains("a : 150 ms"):
+	if not str(r.get("resultat", "")).contains("a : 150 ms"):
 		return false
 	return true
 
@@ -254,7 +254,7 @@ func test_top_lents() -> bool:
 	k.run({"action": "toolperf_record", "tool": "rapide", "duree": 10})
 	k.run({"action": "toolperf_record", "tool": "lent", "duree": 900})
 	var r: Dictionary = k.run({"action": "toolperf_report"})
-	var lignes: PackedStringArray = String(r.get("resultat", "")).split("\n")
+	var lignes: PackedStringArray = str(r.get("resultat", "")).split("\n")
 	if not lignes[0].begins_with("lent :"):
 		return false
 	return true
@@ -276,7 +276,7 @@ func test_tool_manquant() -> bool:
 func test_report_vide() -> bool:
 	var k: ToolPerf = _k()
 	var r: Dictionary = k.run({"action": "toolperf_report"})
-	if not String(r.get("resultat", "")).contains("aucune mesure"):
+	if not str(r.get("resultat", "")).contains("aucune mesure"):
 		return false
 	return true
 
@@ -286,7 +286,7 @@ func test_appels_comptes() -> bool:
 	k.run({"action": "toolperf_record", "tool": "a", "duree": 20})
 	k.run({"action": "toolperf_record", "tool": "a", "duree": 30})
 	var r: Dictionary = k.run({"action": "toolperf_report"})
-	if not String(r.get("resultat", "")).contains("3 appel(s)"):
+	if not str(r.get("resultat", "")).contains("3 appel(s)"):
 		return false
 	return true
 
@@ -311,12 +311,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "toolperf_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ToolPerf = ToolPerf.new("user://t_toolperfkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "toolperf_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "toolperf_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

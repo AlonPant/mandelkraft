@@ -45,7 +45,7 @@ func _t_todo_done(args: Dictionary) -> Dictionary:
 	tache["fait"] = true
 	entrees[index - 1] = tache
 	_sauver()
-	return {"ok": true, "resultat": "tache faite : " + String(tache.get("texte", "?")), "error": ""}
+	return {"ok": true, "resultat": "tache faite : " + str(tache.get("texte", "?")), "error": ""}
 
 func version() -> String:
 	return "todokit v6-66"
@@ -90,7 +90,7 @@ func run(tool_name: String, args: Dictionary) -> Dictionary:
 func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 	match tool_name:
 		"todo_add":
-			var txt_todo_add: String = String(args.get("texte", "tache essai")).strip_edges()
+			var txt_todo_add: String = str(args.get("texte", "tache essai")).strip_edges()
 			if txt_todo_add == "":
 				stats["refus"] = int(stats["refus"]) + 1
 				return {"ok": false, "resultat": "", "error": "texte requis"}
@@ -107,7 +107,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -144,7 +144,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -190,7 +190,7 @@ var k2: TodoUi = TodoUi.new()
 func test_todo_add() -> String:
 	var r: Dictionary = k2.run("todo_add", {"texte": "tache essai"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec todo_add"))
+		return str(r.get("error", "echec todo_add"))
 	return ""
 
 func test_todo_done() -> String:
@@ -199,43 +199,43 @@ func test_todo_done() -> String:
 		return "setup todo_add;texte=tache essai en echec"
 	var r: Dictionary = k2.run("todo_done", {"index": "1"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec todo_done"))
+		return str(r.get("error", "echec todo_done"))
 	return ""
 
 func test_todo_list() -> String:
 	var r: Dictionary = k2.run("todo_list", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec todo_list"))
+		return str(r.get("error", "echec todo_list"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:

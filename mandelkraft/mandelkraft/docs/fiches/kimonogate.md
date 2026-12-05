@@ -1,0 +1,10 @@
+kit=13066
+ver=14065
+den=14000
+lot=1307.5
+volet=131
+nomkit=kimonogatekit
+gdb=kimonogate
+cls=KIMONOGATEKIT
+chemin=addons/mandelkrafter/ai/kits/kimono/kimonogate.gd
+resume=metier kimonogate : Kimonos de pulpe : porte d acces avec erreurs explicites et reprise a la barre pour la famille kimono, acteur direct du volet 131.

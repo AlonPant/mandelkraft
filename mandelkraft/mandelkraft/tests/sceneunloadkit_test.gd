@@ -9,28 +9,28 @@ func test_sceneunload_scan() -> String:
 	_wipe()
 	var k: SceneUnload = SceneUnload.new("user://t_sceneunloadkit/sceneunload_scan.json")
 	var r: Dictionary = k.run({"scenes": "res://a.tscn,res://b.tscn", "action": "sceneunload_scan"})
-	if not bool(r.get("ok", false)): return "sceneunload_scan : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "sceneunload_scan : " + str(r.get("error", ""))
 	return ""
 func test_sceneunload_free() -> String:
 	_wipe()
 	var k: SceneUnload = SceneUnload.new("user://t_sceneunloadkit/sceneunload_free.json")
 	var r: Dictionary = k.run({"inactif_min": "5", "action": "sceneunload_free"})
-	if not bool(r.get("ok", false)): return "sceneunload_free : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "sceneunload_free : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: SceneUnload = SceneUnload.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: SceneUnload = SceneUnload.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: SceneUnload = SceneUnload.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -70,7 +70,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_sceneunloadkit/persist.json"
 	var k1: SceneUnload = SceneUnload.new(chemin)
 	var r: Dictionary = k1.run({"inactif_min": "5", "action": "sceneunload_free"})
-	if not bool(r.get("ok", false)): return "persistence : sceneunload_free en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : sceneunload_free en echec : " + str(r.get("error", ""))
 	var k2: SceneUnload = SceneUnload.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

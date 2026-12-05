@@ -1,0 +1,1 @@
+kit: 25892\nvolet: 259\nlot: 2590\nnomkit: quetschesealkit\ngdb: quetscheseal\nchemin: ia/quetsche/quetscheseal.gd\nversion: 26891\nden: 26000\nresume: Quetsches de lorraine : registre canonique signe pour la famille quetsche, acteur direct du volet 259.\noutils: quetscheseal_run, quetscheseal_report\n

@@ -85,7 +85,7 @@ func _charger() -> PackedStringArray:
 	if donnees is Array:
 		for v in donnees as Array:
 			if v is String:
-				res.append(String(v))
+				res.append(str(v))
 	return res
 
 func _sauver(liste: PackedStringArray) -> bool:
@@ -97,7 +97,7 @@ func _sauver(liste: PackedStringArray) -> bool:
 		return false
 	var tableau: Array = []
 	for v in liste:
-		tableau.append(String(v))
+		tableau.append(str(v))
 	f.store_string(JSON.stringify(tableau))
 	f.close()
 	if not DirAccess.rename_absolute(tmp, FICHIER):
@@ -106,7 +106,7 @@ func _sauver(liste: PackedStringArray) -> bool:
 	return true
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "lister"))
+	var action: String = str(args.get("action", "lister"))
 	match action:
 		"lister":
 			var liste: PackedStringArray = _charger()
@@ -116,10 +116,10 @@ func run(args: Dictionary) -> Dictionary:
 				lignes.append("  " + str(i + 1) + ". " + liste[i])
 			return {"ok": true, "proteges": Array(liste), "resultat": "\n".join(lignes)}
 		"proteger":
-			var chemin: String = String(args.get("path", ""))
+			var chemin: String = str(args.get("path", ""))
 			if chemin == "":
 				return {"ok": false, "error": "argument path manquant"}
-			var liste: PackedStringArray = _charger()
+			liste = _charger()
 			if liste.has(chemin):
 				return {"ok": true, "resultat": "deja protege : " + chemin}
 			if liste.size() >= PLAFOND:
@@ -129,21 +129,21 @@ func run(args: Dictionary) -> Dictionary:
 				return {"ok": false, "error": "sauvegarde impossible : " + FICHIER}
 			return {"ok": true, "resultat": "fichier protege : " + chemin}
 		"liberer":
-			var chemin_l: String = String(args.get("path", ""))
+			var chemin_l: String = str(args.get("path", ""))
 			if chemin_l == "":
 				return {"ok": false, "error": "argument path manquant"}
-			var liste: PackedStringArray = _charger()
+			liste = _charger()
 			if not liste.has(chemin_l):
 				return {"ok": true, "resultat": "n etait pas protege : " + chemin_l}
 			var nouvelle: PackedStringArray = PackedStringArray()
 			for v in liste:
-				if String(v) != chemin_l:
-					nouvelle.append(String(v))
+				if str(v) != chemin_l:
+					nouvelle.append(str(v))
 			if not _sauver(nouvelle):
 				return {"ok": false, "error": "sauvegarde impossible : " + FICHIER}
 			return {"ok": true, "resultat": "protection levee : " + chemin_l}
 		"est_protege":
-			var chemin_e: String = String(args.get("path", ""))
+			var chemin_e: String = str(args.get("path", ""))
 			if chemin_e == "":
 				return {"ok": false, "error": "argument path manquant"}
 			var est: bool = _charger().has(chemin_e)
@@ -209,18 +209,18 @@ func _charger() -> PackedStringArray:
 	if donnees is Array:
 		for v in donnees as Array:
 			if v is String:
-				res.append(String(v))
+				res.append(str(v))
 	return res
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "rapport"))
+	var action: String = str(args.get("action", "rapport"))
 	var liste: PackedStringArray = _charger()
 	var existants: PackedStringArray = PackedStringArray()
 	var inexistants: PackedStringArray = PackedStringArray()
 	var doublons: PackedStringArray = PackedStringArray()
 	var vus: Dictionary = {}
 	for v in liste:
-		var c: String = String(v)
+		var c: String = str(v)
 		if vus.has(c):
 			doublons.append(c)
 			continue
@@ -234,7 +234,7 @@ func run(args: Dictionary) -> Dictionary:
 			return {"ok": true, "purges": 0, "resultat": "rien a purger"}
 		var nouvelle: PackedStringArray = PackedStringArray()
 		for v in liste:
-			var c: String = String(v)
+			var c: String = str(v)
 			if not inexistants.has(c) and not nouvelle.has(c):
 				nouvelle.append(c)
 		var parent: String = FICHIER.get_base_dir()
@@ -245,7 +245,7 @@ func run(args: Dictionary) -> Dictionary:
 			return {"ok": false, "error": "sauvegarde impossible : " + FICHIER}
 		var tableau: Array = []
 		for v in nouvelle:
-			tableau.append(String(v))
+			tableau.append(str(v))
 		f.store_string(JSON.stringify(tableau))
 		f.close()
 		if not DirAccess.rename_absolute(tmp_p, FICHIER):
@@ -255,11 +255,11 @@ func run(args: Dictionary) -> Dictionary:
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append(str(liste.size()) + " protection(s) : " + str(existants.size()) + " existante(s), " + str(inexistants.size()) + " inexistante(s), " + str(doublons.size()) + " doublon(s)")
 	for v in existants:
-		lignes.append("  OK       " + String(v))
+		lignes.append("  OK       " + str(v))
 	for v in inexistants:
-		lignes.append("  ABSENT   " + String(v))
+		lignes.append("  ABSENT   " + str(v))
 	for v in doublons:
-		lignes.append("  DOUBLON  " + String(v))
+		lignes.append("  DOUBLON  " + str(v))
 	return {"ok": true, "existants": Array(existants), "inexistants": Array(inexistants), "doublons": Array(doublons), "resultat": "\n".join(lignes)}
 
 func self_test() -> Dictionary:

@@ -43,14 +43,14 @@ func test_ordre_priorite() -> bool:
 	k.run({"action": "offlinequeue_enqueue", "charge": "basse", "priorite": 9})
 	k.run({"action": "offlinequeue_enqueue", "charge": "haute", "priorite": 0})
 	var r: Dictionary = k.run({"action": "offlinequeue_flush"})
-	if not String(r.get("resultat", "")).begins_with("vidange : haute"):
+	if not str(r.get("resultat", "")).begins_with("vidange : haute"):
 		return false
 	return true
 
 func test_file_vide() -> bool:
 	var k: OfflineQueue = _k()
 	var r: Dictionary = k.run({"action": "offlinequeue_flush"})
-	if not String(r.get("resultat", "")).contains("file vide"):
+	if not str(r.get("resultat", "")).contains("file vide"):
 		return false
 	return true
 
@@ -98,12 +98,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "offlinequeue_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: OfflineQueue = OfflineQueue.new("user://t_offlinequeuekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "offlinequeue_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "offlinequeue_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

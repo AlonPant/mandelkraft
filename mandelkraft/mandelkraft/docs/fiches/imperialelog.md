@@ -1,0 +1,10 @@
+kit=13012
+ver=14011
+den=14000
+lot=1302.1
+volet=131
+nomkit=imperialelogkit
+gdb=imperialelog
+cls=IMPERIALELOGKIT
+chemin=addons/mandelkrafter/ai/kits/imperiale/imperialelog.gd
+resume=metier imperialelog : Imperiales de platre : journal avec rotation et lecture rejouable pour la famille imperiale, acteur direct du volet 131.

@@ -1,0 +1,10 @@
+kit=13114
+ver=14113
+den=14000
+lot=1312.3
+volet=132
+nomkit=anilinefoldkit
+gdb=anilinefold
+cls=ANILINEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/aniline/anilinefold.gd
+resume=metier anilinefold : Anilines de banc : pliage de cas identiques avec consommation pour la famille aniline, acteur direct du volet 132.

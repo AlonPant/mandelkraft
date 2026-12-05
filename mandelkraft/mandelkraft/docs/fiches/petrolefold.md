@@ -1,0 +1,10 @@
+kit=13914
+ver=14913
+den=14000
+lot=1392.3
+volet=140
+nomkit=petrolefoldkit
+gdb=petrolefold
+cls=PETROLEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/petrole/petrolefold.gd
+resume=metier petrolefold : Petroles de sechoir : pliage de cas identiques avec consommation pour la famille petrole, acteur direct du volet 140.

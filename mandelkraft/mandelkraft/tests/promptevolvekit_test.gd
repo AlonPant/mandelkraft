@@ -33,16 +33,16 @@ func _k() -> PromptEvolve:
 func test_propose_reformulation() -> bool:
 	var k: PromptEvolve = _k()
 	var r: Dictionary = k.run({"action": "promptevolve_propose", "prompt": "ligne1\nligne2", "mutation": "reformulation"})
-	var c: Dictionary = k.candidats[String(r.get("id", ""))] as Dictionary
-	if not String(c.get("texte", "")).begins_with("REFORMULE:"):
+	var c: Dictionary = k.candidats[str(r.get("id", ""))] as Dictionary
+	if not str(c.get("texte", "")).begins_with("REFORMULE:"):
 		return false
 	return true
 
 func test_propose_reorder() -> bool:
 	var k: PromptEvolve = _k()
 	var r: Dictionary = k.run({"action": "promptevolve_propose", "prompt": "a\nb\nc", "mutation": "reorder"})
-	var c: Dictionary = k.candidats[String(r.get("id", ""))] as Dictionary
-	if String(c.get("texte", "")) != "c\nb\na":
+	var c: Dictionary = k.candidats[str(r.get("id", ""))] as Dictionary
+	if str(c.get("texte", "")) != "c\nb\na":
 		return false
 	return true
 
@@ -64,13 +64,13 @@ func test_gagnant_conditionne() -> bool:
 	var k: PromptEvolve = _k()
 	k.run({"action": "promptevolve_propose", "prompt": "p", "mutation": "reformulation"})
 	var r1: Dictionary = k.run({"action": "promptevolve_test", "id": "c1", "score_base": 3, "score_variante": 5, "valide": false})
-	if String(r1.get("etat", "")) != "ecarte":
+	if str(r1.get("etat", "")) != "ecarte":
 		return false
 	var r2: Dictionary = k.run({"action": "promptevolve_test", "id": "c1", "score_base": 3, "score_variante": 3, "valide": true})
-	if String(r2.get("etat", "")) != "ecarte":
+	if str(r2.get("etat", "")) != "ecarte":
 		return false
 	var r3: Dictionary = k.run({"action": "promptevolve_test", "id": "c1", "score_base": 3, "score_variante": 5, "valide": true})
-	if String(r3.get("etat", "")) != "gagnant":
+	if str(r3.get("etat", "")) != "gagnant":
 		return false
 	return true
 
@@ -115,12 +115,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "promptevolve_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: PromptEvolve = PromptEvolve.new("user://t_promptevolvekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "promptevolve_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "promptevolve_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

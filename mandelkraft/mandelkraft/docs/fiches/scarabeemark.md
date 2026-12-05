@@ -1,0 +1,10 @@
+kit=14088
+ver=15087
+den=15000
+lot=1409.7
+volet=141
+nomkit=scarabeemarkkit
+gdb=scarabeemark
+cls=SCARABEEMARKKIT
+chemin=addons/mandelkrafter/ai/kits/scarabee/scarabeemark.gd
+resume=metier scarabeemark : Scarabees de vigne : marqueur et recherche rapide par empreinte pour la famille scarabee, acteur direct du volet 141.

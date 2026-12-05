@@ -1,0 +1,1 @@
+kit: 25874\nvolet: 259\nlot: 2588\nnomkit: quartzsealkit\ngdb: quartzseal\nchemin: ia/quartz/quartzseal.gd\nversion: 26873\nden: 26000\nresume: Quartz de filon : registre canonique signe pour la famille quartz, acteur direct du volet 259.\noutils: quartzseal_run, quartzseal_report\n

@@ -1,0 +1,1 @@
+kit: 25965\nvolet: 260\nlot: 2597\nnomkit: roseesealkit\ngdb: roseeseal\nchemin: ia/rosee/roseeseal.gd\nversion: 26964\nden: 26000\nresume: Rosees de matin : registre canonique signe pour la famille rosee, acteur direct du volet 260.\noutils: roseeseal_run, roseeseal_report\n

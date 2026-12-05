@@ -1,0 +1,1 @@
+kit: 25779\nvolet: 258\nlot: 2578\nnomkit: prairiemarkkit\ngdb: prairiemark\nchemin: ia/prairie/prairiemark.gd\nversion: 26778\nden: 26000\nresume: Prairies de fauche : marqueur et recherche rapide par empreinte pour la famille prairie, acteur direct du volet 258.\noutils: prairiemark_run, prairiemark_report\n

@@ -23,7 +23,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _canal(v: int) -> int:
@@ -35,8 +35,8 @@ func _canal(v: int) -> int:
 
 func _t_colorscale_sample(args: Dictionary) -> Dictionary:
 	## echantillonne une echelle : hex depart, hex arrivee, nombre de points.
-	var depart: String = String(args.get("depart", ""))
-	var arrivee: String = String(args.get("arrivee", ""))
+	var depart: String = str(args.get("depart", ""))
+	var arrivee: String = str(args.get("arrivee", ""))
 	var nombre: int = int(args.get("nombre", 5))
 	if depart.length() != 6 or arrivee.length() != 6:
 		stats["refus"] = int(stats["refus"]) + 1
@@ -93,7 +93,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "colorscale_sample", "depart": "000000", "arrivee": "ffffff", "nombre": 3})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("000000"):
+if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("000000"):
 	echecs += 1
 	notes.append("echelle attendue")
 var r2: Dictionary = run({"action": "colorscale_sample", "depart": "zz", "arrivee": "ffffff", "nombre": 3})
@@ -119,7 +119,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "echelles": echelles, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("echelles") and typeof(d["echelles"]) == TYPE_ARRAY:
 		echelles = d["echelles"]
@@ -133,7 +133,7 @@ func _t_colorscale_export(args: Dictionary) -> Dictionary:
 
 func _t_colorscale_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

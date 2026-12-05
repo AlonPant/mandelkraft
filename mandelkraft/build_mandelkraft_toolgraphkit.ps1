@@ -52,7 +52,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolgraph_build(args: Dictionary) -> Dictionary:
@@ -65,7 +65,7 @@ func _t_toolgraph_build(args: Dictionary) -> Dictionary:
 		sequences.pop_front()
 	var noms: Array = []
 	for e in seq:
-		noms.append(String(e))
+		noms.append(str(e))
 	sequences.append(noms)
 	for i: int in range(noms.size() - 1):
 		var cle: String = noms[i] + " -> " + noms[i + 1]
@@ -147,7 +147,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "sequences": sequences, "aretes": aretes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("sequences") and typeof(d["sequences"]) == TYPE_ARRAY:
 		sequences = d["sequences"]
@@ -163,7 +163,7 @@ func _t_toolgraph_export(args: Dictionary) -> Dictionary:
 
 func _t_toolgraph_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -263,7 +263,7 @@ func test_frequence() -> bool:
 func test_apples_ensemble() -> bool:
 	var k: ToolGraph = _k()
 	var r: Dictionary = k.run({"action": "toolgraph_build", "sequence": ["a", "b", "a"]})
-	if not String(r.get("resultat", "")).contains("a, b"):
+	if not str(r.get("resultat", "")).contains("a, b"):
 		return false
 	return true
 
@@ -310,12 +310,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "toolgraph_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ToolGraph = ToolGraph.new("user://t_toolgraphkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "toolgraph_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "toolgraph_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

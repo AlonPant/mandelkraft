@@ -92,7 +92,7 @@ func vers_dico() -> Dictionary:
 
 func charger_dico(d: Dictionary) -> bool:
 	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
-	if String(d.get("marqueur", "")) != "v6-50":
+	if str(d.get("marqueur", "")) != "v6-50":
 		return false
 	var c: Variant = d.get("canal", null)
 	if typeof(c) != TYPE_ARRAY and typeof(c) != TYPE_PACKED_INT64_ARRAY:
@@ -123,7 +123,7 @@ func _conv_str(a: Variant) -> PackedStringArray:
 	var r: PackedStringArray = PackedStringArray()
 	r.resize(a.size())
 	for i: int in range(a.size()):
-		r[i] = String(a[i])
+		r[i] = str(a[i])
 	return r
 func rapport() -> String:
 	return "file circulaire : " + str(taille) + " / " + str(canal.size()) + " evenement(s), " + str(ecrasements) + " ecrasement(s)"
@@ -146,7 +146,7 @@ func test_instantane_aller_retour() -> String:
 	if r.vers_dico() != snap:
 		return "l etat restaure devrait egaler l instantane"
 	var c: Dictionary = r.consommer()
-	if String(c.get("charge", "")) != "a":
+	if str(c.get("charge", "")) != "a":
 		return "le premier message devrait etre restaure"
 	return ""
 func test_publier_consommer_fifo() -> String:
@@ -165,7 +165,7 @@ func test_charge_conservee() -> String:
 	var r: MessageRing = _ring()
 	r.publier(5, "bonjour")
 	var e: Dictionary = r.consommer()
-	if String(e.get("charge", "")) != "bonjour":
+	if str(e.get("charge", "")) != "bonjour":
 		return "la charge utile devrait etre conservee"
 	return ""
 
@@ -210,7 +210,7 @@ func test_vider() -> String:
 	r.vider()
 	if r.consommer().get("ok", false):
 		return "la file videe devrait etre vide"
-	if String(r.rapport()).find("0 / 8") < 0:
+	if str(r.rapport()).find("0 / 8") < 0:
 		return "le rapport devrait afficher une file vide"
 	return ""
 
@@ -218,7 +218,7 @@ func test_rapport_ecrasements() -> String:
 	var r: MessageRing = _ring()
 	for i: int in range(12):
 		r.publier(1, "x")
-	if String(r.rapport()).find("4 ecrasement") < 0:
+	if str(r.rapport()).find("4 ecrasement") < 0:
 		return "le rapport devrait afficher 4 ecrasements"
 	return ""
 '@

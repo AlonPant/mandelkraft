@@ -1,0 +1,10 @@
+kit=13304
+ver=14303
+den=14000
+lot=1331.3
+volet=134
+nomkit=colophanepickkit
+gdb=colophanepick
+cls=COLOPHANEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/colophane/colophanepick.gd
+resume=metier colophanepick : Colophanes de corbeille : echantillonneur selectif pondere pour la famille colophane, acteur direct du volet 134.

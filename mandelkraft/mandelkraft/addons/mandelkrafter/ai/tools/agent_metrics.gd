@@ -23,7 +23,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_agentmetrics_report(args: Dictionary) -> Dictionary:
@@ -90,7 +90,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 var r1: Dictionary = run({"action": "agentmetrics_report", "metriques": {"a1": {"tours": 5, "outils": 3, "erreurs": 1, "succes": 4, "duree_ms": 900}}})
-if not bool(r1.get("ok", false)) or String(r1.get("meilleur", "")) != "a1":
+if not bool(r1.get("ok", false)) or str(r1.get("meilleur", "")) != "a1":
 	echecs += 1
 	notes.append("meilleur agent attendu")
 var r2: Dictionary = run({"action": "agentmetrics_report", "metriques": {}})
@@ -98,7 +98,7 @@ if bool(r2.get("ok", true)):
 	echecs += 1
 	notes.append("rapport vide accepte")
 var r3: Dictionary = run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 2, "erreurs": 0}, "b": {"succes": 1, "erreurs": 3}}})
-if not bool(r3.get("ok", false)) or String(r3.get("meilleur", "")) != "a":
+if not bool(r3.get("ok", false)) or str(r3.get("meilleur", "")) != "a":
 	echecs += 1
 	notes.append("comparaison attendue : a devant b")
 	var rex: Dictionary = run({"action": "agentmetrics_export"})
@@ -116,7 +116,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -128,7 +128,7 @@ func _t_agentmetrics_export(args: Dictionary) -> Dictionary:
 
 func _t_agentmetrics_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

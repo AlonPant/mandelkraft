@@ -61,7 +61,7 @@ func test_scan_vide() -> bool:
 func test_conseils() -> bool:
 	var k: FileLockDetect = _k()
 	var r: Dictionary = k.run({"action": "filelockdetect_scan", "etats": {"a": {"lisible": false, "ecrivable": false}}})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("lecture seule"):
 		return false
 	return true
@@ -97,12 +97,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "filelockdetect_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: FileLockDetect = FileLockDetect.new("user://t_filelockdetectkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "filelockdetect_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "filelockdetect_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

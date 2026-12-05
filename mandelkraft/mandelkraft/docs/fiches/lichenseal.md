@@ -1,0 +1,10 @@
+kit=13647
+ver=14646
+den=14000
+lot=1365.6
+volet=137
+nomkit=lichensealkit
+gdb=lichenseal
+cls=LICHENSEALKIT
+chemin=addons/mandelkrafter/ai/kits/lichen/lichenseal.gd
+resume=metier lichenseal : Lichens de moulin : registre canonique signe pour la famille lichen, acteur direct du volet 137.

@@ -1,0 +1,10 @@
+kit=13674
+ver=14673
+den=14000
+lot=1368.3
+volet=137
+nomkit=luteciumsealkit
+gdb=luteciumseal
+cls=LUTECIUMSEALKIT
+chemin=addons/mandelkrafter/ai/kits/lutecium/luteciumseal.gd
+resume=metier luteciumseal : Luteciums de panier : registre canonique signe pour la famille lutecium, acteur direct du volet 137.

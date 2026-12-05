@@ -1,0 +1,10 @@
+kit=13877
+ver=14876
+den=14000
+lot=1388.6
+volet=139
+nomkit=palombepickkit
+gdb=palombepick
+cls=PALOMBEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/palombe/palombepick.gd
+resume=metier palombepick : Palombes de rideau : echantillonneur selectif pondere pour la famille palombe, acteur direct du volet 139.

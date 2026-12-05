@@ -105,38 +105,38 @@ func _ecrire_atomique(chemin: String, donnees: Dictionary) -> bool:
 
 func _index_niveau(niveau: String) -> int:
 	for i in range(NIVEAUX.size()):
-		if String(NIVEAUX[i]) == niveau:
+		if str(NIVEAUX[i]) == niveau:
 			return i
 	return -1
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
-	var chemin: String = String(args.get("store", STORE_DEFAUT))
+	var action: String = str(args.get("action", ""))
+	var chemin: String = str(args.get("store", STORE_DEFAUT))
 	var racine: Dictionary = _lire_store(chemin)
 	var entrees: Dictionary = racine.get("entrees", {}) as Dictionary
 	if action == "declarer":
-		var cle: String = String(args.get("cle", ""))
+		var cle: String = str(args.get("cle", ""))
 		if cle == "":
 			return {"ok": false, "error": "cle manquante"}
 		if not entrees.has(cle) and entrees.size() >= PLAFOND_ENTREES:
 			return {"ok": false, "error": "plafond de " + str(PLAFOND_ENTREES) + " entrees atteint"}
-		var niveau: String = String(args.get("niveau", "chaud"))
+		var niveau: String = str(args.get("niveau", "chaud"))
 		if _index_niveau(niveau) < 0:
 			return {"ok": false, "error": "niveau inconnu : " + niveau}
 		entrees[cle] = {"niveau": niveau, "horodatage": _maintenant(args), "usages": 0}
 	elif action == "toucher":
-		var cle_t: String = String(args.get("cle", ""))
+		var cle_t: String = str(args.get("cle", ""))
 		if not entrees.has(cle_t):
 			return {"ok": false, "error": "entree inconnue : " + cle_t}
 		var e_t: Dictionary = entrees[cle_t] as Dictionary
 		e_t["horodatage"] = _maintenant(args)
 		e_t["usages"] = int(e_t.get("usages", 0)) + 1
 	elif action == "promouvoir" or action == "releguer":
-		var cle_p: String = String(args.get("cle", ""))
+		var cle_p: String = str(args.get("cle", ""))
 		if not entrees.has(cle_p):
 			return {"ok": false, "error": "entree inconnue : " + cle_p}
 		var e_p: Dictionary = entrees[cle_p] as Dictionary
-		var idx: int = _index_niveau(String(e_p.get("niveau", "froid")))
+		var idx: int = _index_niveau(str(e_p.get("niveau", "froid")))
 		if action == "promouvoir":
 			if idx <= 0:
 				return {"ok": false, "error": "entree deja au niveau chaud"}
@@ -145,16 +145,16 @@ func run(args: Dictionary) -> Dictionary:
 			if idx >= NIVEAUX.size() - 1:
 				return {"ok": false, "error": "entree deja au niveau froid"}
 			idx += 1
-		e_p["niveau"] = String(NIVEAUX[idx])
+		e_p["niveau"] = str(NIVEAUX[idx])
 	elif action == "purger":
 		var seuil: int = clampi(int(args.get("seuil", 604800)), 1, PLAFOND_SEUIL)
 		var t: int = _maintenant(args)
 		var releguees: int = 0
 		for cle_g in entrees.keys():
 			var e_g: Dictionary = entrees[cle_g] as Dictionary
-			var idx_g: int = _index_niveau(String(e_g.get("niveau", "froid")))
+			var idx_g: int = _index_niveau(str(e_g.get("niveau", "froid")))
 			if t - int(e_g.get("horodatage", 0)) > seuil and idx_g < NIVEAUX.size() - 1:
-				e_g["niveau"] = String(NIVEAUX[idx_g + 1])
+				e_g["niveau"] = str(NIVEAUX[idx_g + 1])
 				releguees += 1
 		racine["entrees"] = entrees
 		racine["derniere_purge"] = t
@@ -260,13 +260,13 @@ func _lire_store(chemin: String) -> Dictionary:
 	return {}
 
 func run(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("store", STORE_DEFAUT))
+	var chemin: String = str(args.get("store", STORE_DEFAUT))
 	var entrees: Dictionary = _lire_store(chemin).get("entrees", {}) as Dictionary
 	var comptes: Dictionary = {"chaud": 0, "tiede": 0, "froid": 0}
 	var listes: Dictionary = {"chaud": [], "tiede": [], "froid": []}
 	for cle in entrees.keys():
 		var e: Dictionary = entrees[cle] as Dictionary
-		var niveau: String = String(e.get("niveau", "froid"))
+		var niveau: String = str(e.get("niveau", "froid"))
 		if comptes.has(niveau):
 			comptes[niveau] = int(comptes[niveau]) + 1
 			var liste: Array = listes[niveau] as Array
@@ -274,7 +274,7 @@ func run(args: Dictionary) -> Dictionary:
 				liste.append(cle)
 	var lignes: Array = []
 	for niveau in NIVEAUX:
-		lignes.append(String(niveau) + " : " + str(int(comptes[String(niveau)])) + " entree(s)")
+		lignes.append(str(niveau) + " : " + str(int(comptes[str(niveau)])) + " entree(s)")
 	return {"ok": true, "comptes": comptes, "listes": listes, "total": entrees.size(), "resultat": "\n".join(lignes)}
 
 func aide() -> Array:
@@ -322,7 +322,7 @@ func self_test() -> Dictionary:
 		notes.append("niveau inconnu : ignore des comptes mais compte au total")
 	var listes_r4: Dictionary = r4.get("listes", {}) as Dictionary
 	var liste_chaud: Array = listes_r4.get("chaud", []) as Array
-	if liste_chaud.size() != 1 or String(liste_chaud[0]) != "a":
+	if liste_chaud.size() != 1 or str(liste_chaud[0]) != "a":
 		echecs += 1
 		notes.append("liste chaud : a attendu")
 	if not (listes_r4.get("tiede", []) as Array).is_empty():
@@ -341,7 +341,7 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("plafond de liste : 50 cles listees sur 60 attendu")
 	var r6: Dictionary = run({"store": chemin})
-	var lignes_r6: Array = String(r6.get("resultat", "")).split("\n")
+	var lignes_r6: Array = str(r6.get("resultat", "")).split("\n")
 	if lignes_r6.size() != 3:
 		echecs += 1
 		notes.append("rapport : 3 lignes attendues")

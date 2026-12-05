@@ -1,0 +1,10 @@
+kit=13792
+ver=14791
+den=14000
+lot=1380.1
+volet=138
+nomkit=nickelsealkit
+gdb=nickelseal
+cls=NICKELSEALKIT
+chemin=addons/mandelkrafter/ai/kits/nickel/nickelseal.gd
+resume=metier nickelseal : Nickels de pochette : registre canonique signe pour la famille nickel, acteur direct du volet 138.

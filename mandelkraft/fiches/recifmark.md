@@ -1,0 +1,1 @@
+kit: 25997\nvolet: 260\nlot: 2600\nnomkit: recifmarkkit\ngdb: recifmark\nchemin: ia/recif/recifmark.gd\nversion: 26996\nden: 26000\nresume: Recifs de corail : marqueur et recherche rapide par empreinte pour la famille recif, acteur direct du volet 260.\noutils: recifmark_run, recifmark_report\n

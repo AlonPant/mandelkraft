@@ -1,0 +1,10 @@
+kit=13652
+ver=14651
+den=14000
+lot=1366.1
+volet=137
+nomkit=limailleguardkit
+gdb=limailleguard
+cls=LIMAILLEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/limaille/limailleguard.gd
+resume=metier limailleguard : Limailles de niche : sentinelle a seuils avec reprise mesuree pour la famille limaille, acteur direct du volet 137.

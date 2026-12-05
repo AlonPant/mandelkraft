@@ -1,0 +1,1 @@
+kit: 25883\nvolet: 259\nlot: 2589\nnomkit: quenouillesealkit\ngdb: quenouilleseal\nchemin: ia/quenouille/quenouilleseal.gd\nversion: 26882\nden: 26000\nresume: Quenouilles de fileuse : registre canonique signe pour la famille quenouille, acteur direct du volet 259.\noutils: quenouilleseal_run, quenouilleseal_report\n

@@ -9,28 +9,28 @@ func test_verifychain_link() -> String:
 	_wipe()
 	var k: VerifyChain = VerifyChain.new("user://t_verifychainkit/verifychain_link.json")
 	var r: Dictionary = k.run({"etape": "build", "empreinte": "abc123", "action": "verifychain_link"})
-	if not bool(r.get("ok", false)): return "verifychain_link : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "verifychain_link : " + str(r.get("error", ""))
 	return ""
 func test_verifychain_verify() -> String:
 	_wipe()
 	var k: VerifyChain = VerifyChain.new("user://t_verifychainkit/verifychain_verify.json")
 	var r: Dictionary = k.run({"action": "verifychain_verify"})
-	if not bool(r.get("ok", false)): return "verifychain_verify : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "verifychain_verify : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: VerifyChain = VerifyChain.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: VerifyChain = VerifyChain.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: VerifyChain = VerifyChain.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -70,7 +70,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_verifychainkit/persist.json"
 	var k1: VerifyChain = VerifyChain.new(chemin)
 	var r: Dictionary = k1.run({"etape": "build", "empreinte": "abc123", "action": "verifychain_link"})
-	if not bool(r.get("ok", false)): return "persistence : verifychain_link en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : verifychain_link en echec : " + str(r.get("error", ""))
 	var k2: VerifyChain = VerifyChain.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"
