@@ -175,6 +175,8 @@ var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_acceptance_add(args: Dictionary) -> Dictionary:
 	var met: MetierAcceptance = MetierAcceptance.new()
+	if not a.has("cle"): a["cle"] = "probe"
+	if not a.has("valeur"): a["valeur"] = PROBE
 	var a: Dictionary = {"action": "acceptance_add"}
 	var cles: Array = args.keys()
 	var i: int = 0
@@ -191,7 +193,7 @@ func _t_acceptance_add(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "acceptance_add : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "acceptance_add : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
@@ -214,7 +216,7 @@ func _t_acceptance_run(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "acceptance_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "acceptance_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
@@ -548,7 +550,7 @@ func test_stats() -> String:
 	var k: Acceptance = Acceptance.new()
 	k.run({"action": "acceptance_add"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""

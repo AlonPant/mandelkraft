@@ -77,7 +77,7 @@ func _t_base_run(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "base_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "base_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
@@ -100,7 +100,7 @@ func _t_base_bilan(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "base_bilan : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "base_bilan : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1

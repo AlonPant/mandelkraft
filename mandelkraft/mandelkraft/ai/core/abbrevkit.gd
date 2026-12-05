@@ -161,6 +161,8 @@ var journal: Array = []
 func _t_abbrev_expand(args: Dictionary) -> Dictionary:
 	var met: MetierAbbrev = MetierAbbrev.new()
 	var a: Dictionary = {"action": "abbrev_expand"}
+	if not a.has("cle"): a["cle"] = "probe"
+	if not a.has("valeur"): a["valeur"] = PROBE
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
@@ -176,7 +178,7 @@ func _t_abbrev_expand(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "abbrev_expand : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "abbrev_expand : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
@@ -199,7 +201,7 @@ func _t_abbrev_expand_liste(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "abbrev_expand_liste : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "abbrev_expand_liste : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
