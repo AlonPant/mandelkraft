@@ -95,6 +95,7 @@ func _t_rowfold_run(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[String(cles[i])] = args[String(cles[i])]
 		i += 1
+	a["action"] = "rowfold_set"
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("rowfold_run : ok")

@@ -9,7 +9,7 @@ func test_graphlayout_run() -> String:
 func test_graphlayout_export() -> String:
 	var k: GraphLayout = GraphLayout.new()
 	k.run({"noeuds": "a,b,c", "action": "graphlayout_run"})
-	var r: Dictionary = k.run({, "action": "graphlayout_export"})
+	var r: Dictionary = k.run({"action": "graphlayout_export"})
 	if not bool(r.get("ok", false)): return "graphlayout_export : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("export :"):
 		return "graphlayout_export : resultat inattendu : " + String(r.get("resultat", ""))

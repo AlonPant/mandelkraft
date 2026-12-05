@@ -1,14 +1,14 @@
 extends RefCounted
 func test_charte_show() -> String:
 	var k: Charte = Charte.new()
-	var r: Dictionary = k.run({, "action": "charte_show"})
+	var r: Dictionary = k.run({"action": "charte_show"})
 	if not bool(r.get("ok", false)): return "charte_show : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("charte v"):
 		return "charte_show : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_charte_check() -> String:
 	var k: Charte = Charte.new()
-	k.run({, "action": "charte_show"})
+	k.run({"action": "charte_show"})
 	var r: Dictionary = k.run({"principe": "qualite", "conforme": true, "action": "charte_check"})
 	if not bool(r.get("ok", false)): return "charte_check : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("conformite :"):
@@ -23,7 +23,7 @@ func test_configurer() -> String:
 	return ""
 func test_journal() -> String:
 	var k: Charte = Charte.new()
-	k.run({, "action": "charte_show"})
+	k.run({"action": "charte_show"})
 	var r: Dictionary = k.run({"action": "journal"})
 	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("evenement"):
@@ -31,7 +31,7 @@ func test_journal() -> String:
 	return ""
 func test_export_etat() -> String:
 	var k: Charte = Charte.new()
-	k.run({, "action": "charte_show"})
+	k.run({"action": "charte_show"})
 	var r: Dictionary = k.run({"action": "export_etat"})
 	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("v9-897"):
@@ -39,7 +39,7 @@ func test_export_etat() -> String:
 	return ""
 func test_recherche() -> String:
 	var k: Charte = Charte.new()
-	k.run({, "action": "charte_show"})
+	k.run({"action": "charte_show"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "charte_show"})
 	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("correspondance"):
@@ -62,7 +62,7 @@ func test_aide() -> String:
 	return ""
 func test_reset() -> String:
 	var k: Charte = Charte.new()
-	k.run({, "action": "charte_show"})
+	k.run({"action": "charte_show"})
 	k.run({"action": "configurer", "cle": "cle_test", "valeur": "v"})
 	var t: String = k.reset_etat()
 	if t != "etat reinitialise":
@@ -75,7 +75,7 @@ func test_action_inconnue() -> String:
 	return ""
 func test_rapport() -> String:
 	var k: Charte = Charte.new()
-	k.run({, "action": "charte_show"})
+	k.run({"action": "charte_show"})
 	var t: String = k.rapport()
 	if t.strip_edges() == "":
 		return "rapport vide"
@@ -91,9 +91,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: Charte = Charte.new()
-	var r1: Dictionary = k1.run({, "action": "charte_show"})
+	var r1: Dictionary = k1.run({"action": "charte_show"})
 	var k2: Charte = Charte.new()
-	var r2: Dictionary = k2.run({, "action": "charte_show"})
+	var r2: Dictionary = k2.run({"action": "charte_show"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
@@ -101,7 +101,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: Charte = Charte.new()
-	k.run({, "action": "charte_show"})
+	k.run({"action": "charte_show"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + String(k.stats["actions"])
 	if k.journal.is_empty():

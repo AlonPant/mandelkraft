@@ -9,7 +9,7 @@ func test_dysfont_apply() -> String:
 func test_dysfont_toggle() -> String:
 	var k: DysFont = DysFont.new()
 	k.run({"police": "espacee", "action": "dysfont_apply"})
-	var r: Dictionary = k.run({, "action": "dysfont_toggle"})
+	var r: Dictionary = k.run({"action": "dysfont_toggle"})
 	if not bool(r.get("ok", false)): return "dysfont_toggle : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("police adaptee : off"):
 		return "dysfont_toggle : resultat inattendu : " + String(r.get("resultat", ""))

@@ -9,7 +9,7 @@ func test_community_detect() -> String:
 func test_community_track() -> String:
 	var k: Community = Community.new()
 	k.run({"liens": "a>b,b>c,d>e", "action": "community_detect"})
-	var r: Dictionary = k.run({, "action": "community_track"})
+	var r: Dictionary = k.run({"action": "community_track"})
 	if not bool(r.get("ok", false)): return "community_track : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("evolution :"):
 		return "community_track : resultat inattendu : " + String(r.get("resultat", ""))

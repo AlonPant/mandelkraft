@@ -9,7 +9,7 @@ func test_graphdiff_run() -> String:
 func test_graphdiff_report() -> String:
 	var k: GraphDiff = GraphDiff.new()
 	k.run({"avant": "a,b,c", "apres": "a,b,d", "action": "graphdiff_run"})
-	var r: Dictionary = k.run({, "action": "graphdiff_report"})
+	var r: Dictionary = k.run({"action": "graphdiff_report"})
 	if not bool(r.get("ok", false)): return "graphdiff_report : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("rapport :"):
 		return "graphdiff_report : resultat inattendu : " + String(r.get("resultat", ""))

@@ -3,20 +3,20 @@ func test_meanmed_run() -> String:
 	var k: MeanMed = MeanMed.new()
 	var r: Dictionary = k.run({"action": "meanmed_run"})
 	if not bool(r.get("ok", false)): return "meanmed_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme 0"):
+	if not String(r.get("resultat", "")).contains("somme 108"):
 		return "meanmed_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage 0"):
+	if not String(r.get("resultat", "")).contains("plage 38"):
 		return "meanmed_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("(1 valeur(s))"):
+	if not String(r.get("resultat", "")).contains("(6 valeur(s))"):
 		return "meanmed_run : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_meanmed_report() -> String:
 	var k: MeanMed = MeanMed.new()
 	var r: Dictionary = k.run({"action": "meanmed_report"})
 	if not bool(r.get("ok", false)): return "meanmed_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme : 0"):
+	if not String(r.get("resultat", "")).contains("somme : 108"):
 		return "meanmed_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage : 0"):
+	if not String(r.get("resultat", "")).contains("plage : 38"):
 		return "meanmed_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 15"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 4 8 15 16 23 42"):
+	if not String(r.get("resultat", "")).contains("plus court : 4"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

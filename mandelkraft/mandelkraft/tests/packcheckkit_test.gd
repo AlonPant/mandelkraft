@@ -161,7 +161,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : somme#nom"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : nom taille somme#nom taille cle"):
+	if not String(r.get("resultat", "")).contains("plus court : nom"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

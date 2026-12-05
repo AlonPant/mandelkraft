@@ -3,7 +3,7 @@ func test_durfmt_run() -> String:
 	var k: DurFmt = DurFmt.new()
 	var r: Dictionary = k.run({"action": "durfmt_run"})
 	if not bool(r.get("ok", false)): return "durfmt_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 valeur(s))"):
+	if not String(r.get("resultat", "")).contains("(3 valeur(s))"):
 		return "durfmt_run : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("->"):
 		return "durfmt_run : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,7 +12,7 @@ func test_durfmt_report() -> String:
 	var k: DurFmt = DurFmt.new()
 	var r: Dictionary = k.run({"action": "durfmt_report"})
 	if not bool(r.get("ok", false)): return "durfmt_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("converties : 1"):
+	if not String(r.get("resultat", "")).contains("converties : 3"):
 		return "durfmt_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("tel quel : 0"):
 		return "durfmt_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 7325"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 45 125 7325"):
+	if not String(r.get("resultat", "")).contains("plus court : 45"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

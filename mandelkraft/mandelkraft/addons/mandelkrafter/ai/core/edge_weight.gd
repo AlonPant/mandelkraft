@@ -152,7 +152,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"lien": "a>b", "poids": 3, "action": "edgeweight_set"}, false], [{, "action": "edgeweight_norm"}, false]]
+	var plan: Array = [[{"lien": "a>b", "poids": 3, "action": "edgeweight_set"}, false], [{"action": "edgeweight_norm"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

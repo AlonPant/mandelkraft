@@ -9,7 +9,7 @@ func test_rampload_run() -> String:
 func test_rampload_report() -> String:
 	var k: RampLoad = RampLoad.new()
 	k.run({"paliers": "10,20,40", "action": "rampload_run"})
-	var r: Dictionary = k.run({, "action": "rampload_report"})
+	var r: Dictionary = k.run({"action": "rampload_report"})
 	if not bool(r.get("ok", false)): return "rampload_report : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("rapport :"):
 		return "rampload_report : resultat inattendu : " + String(r.get("resultat", ""))

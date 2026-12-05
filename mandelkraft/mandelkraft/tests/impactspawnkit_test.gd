@@ -3,7 +3,7 @@ func test_impactspawn_run() -> String:
 	var k: ImpactSpawn = ImpactSpawn.new()
 	var r: Dictionary = k.run({"action": "impactspawn_run"})
 	if not bool(r.get("ok", false)): return "impactspawn_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 debris(s))"):
+	if not String(r.get("resultat", "")).contains("(3 debris(s))"):
 		return "impactspawn_run : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("choc poussiere choc souffle choc x 1"):
 		return "impactspawn_run : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,7 +12,7 @@ func test_impactspawn_report() -> String:
 	var k: ImpactSpawn = ImpactSpawn.new()
 	var r: Dictionary = k.run({"action": "impactspawn_report"})
 	if not bool(r.get("ok", false)): return "impactspawn_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("chocs : 0"):
+	if not String(r.get("resultat", "")).contains("chocs : 3"):
 		return "impactspawn_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("uniques : 1"):
 		return "impactspawn_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : poussiere"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : choc poussiere choc souffle choc"):
+	if not String(r.get("resultat", "")).contains("plus court : choc"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

@@ -12,9 +12,9 @@ func test_regfit_report() -> String:
 	if not bool(r.get("ok", false)): return "regfit_report : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("pente : NaN"):
 		return "regfit_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("residus haut : 0"):
+	if not String(r.get("resultat", "")).contains("residus haut : 3"):
 		return "regfit_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("points : 1 valeur(s)"):
+	if not String(r.get("resultat", "")).contains("points : 4 valeur(s)"):
 		return "regfit_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -161,7 +161,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 1-20"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 1-20 2-42 3-61 4-81"):
+	if not String(r.get("resultat", "")).contains("plus court : 1-20"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

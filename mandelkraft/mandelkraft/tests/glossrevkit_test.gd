@@ -9,7 +9,7 @@ func test_glossrev_add() -> String:
 func test_glossrev_review() -> String:
 	var k: GlossRev = GlossRev.new()
 	k.run({"terme": "monolithe", "definition": "script autonome autoverifie", "action": "glossrev_add"})
-	var r: Dictionary = k.run({, "action": "glossrev_review"})
+	var r: Dictionary = k.run({"action": "glossrev_review"})
 	if not bool(r.get("ok", false)): return "glossrev_review : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("revue :"):
 		return "glossrev_review : resultat inattendu : " + String(r.get("resultat", ""))

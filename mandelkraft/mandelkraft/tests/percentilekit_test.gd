@@ -3,20 +3,20 @@ func test_percentile_run() -> String:
 	var k: Percentile = Percentile.new()
 	var r: Dictionary = k.run({"action": "percentile_run"})
 	if not bool(r.get("ok", false)): return "percentile_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme 0"):
+	if not String(r.get("resultat", "")).contains("somme 64"):
 		return "percentile_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage 0"):
+	if not String(r.get("resultat", "")).contains("plage 16"):
 		return "percentile_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("(1 valeur(s))"):
+	if not String(r.get("resultat", "")).contains("(8 valeur(s))"):
 		return "percentile_run : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_percentile_report() -> String:
 	var k: Percentile = Percentile.new()
 	var r: Dictionary = k.run({"action": "percentile_report"})
 	if not bool(r.get("ok", false)): return "percentile_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme : 0"):
+	if not String(r.get("resultat", "")).contains("somme : 64"):
 		return "percentile_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage : 0"):
+	if not String(r.get("resultat", "")).contains("plage : 16"):
 		return "percentile_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 14"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 9 2 14 6 3 18 7 5"):
+	if not String(r.get("resultat", "")).contains("plus court : 9"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

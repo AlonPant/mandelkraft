@@ -3,7 +3,7 @@ func test_bytesize_run() -> String:
 	var k: ByteSize = ByteSize.new()
 	var r: Dictionary = k.run({"action": "bytesize_run"})
 	if not bool(r.get("ok", false)): return "bytesize_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 valeur(s))"):
+	if not String(r.get("resultat", "")).contains("(3 valeur(s))"):
 		return "bytesize_run : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("->"):
 		return "bytesize_run : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,7 +12,7 @@ func test_bytesize_report() -> String:
 	var k: ByteSize = ByteSize.new()
 	var r: Dictionary = k.run({"action": "bytesize_report"})
 	if not bool(r.get("ok", false)): return "bytesize_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("converties : 1"):
+	if not String(r.get("resultat", "")).contains("converties : 3"):
 		return "bytesize_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("tel quel : 0"):
 		return "bytesize_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 2000000"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 512 4096 2000000"):
+	if not String(r.get("resultat", "")).contains("plus court : 512"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

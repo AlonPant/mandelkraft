@@ -3,7 +3,7 @@ func test_moneyplain_run() -> String:
 	var k: MoneyPlain = MoneyPlain.new()
 	var r: Dictionary = k.run({"action": "moneyplain_run"})
 	if not bool(r.get("ok", false)): return "moneyplain_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 valeur(s))"):
+	if not String(r.get("resultat", "")).contains("(3 valeur(s))"):
 		return "moneyplain_run : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("->"):
 		return "moneyplain_run : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,9 +12,9 @@ func test_moneyplain_report() -> String:
 	var k: MoneyPlain = MoneyPlain.new()
 	var r: Dictionary = k.run({"action": "moneyplain_report"})
 	if not bool(r.get("ok", false)): return "moneyplain_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("converties : 1"):
+	if not String(r.get("resultat", "")).contains("converties : 2"):
 		return "moneyplain_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("tel quel : 0"):
+	if not String(r.get("resultat", "")).contains("tel quel : 1"):
 		return "moneyplain_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("total : 1 nombre(s)"):
 		return "moneyplain_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 100000"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 250 1234 100000"):
+	if not String(r.get("resultat", "")).contains("plus court : 250"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

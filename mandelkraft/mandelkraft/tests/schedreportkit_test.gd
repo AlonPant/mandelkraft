@@ -3,7 +3,7 @@ func test_schedreport_run() -> String:
 	var k: SchedReport = SchedReport.new()
 	var r: Dictionary = k.run({"action": "schedreport_run"})
 	if not bool(r.get("ok", false)): return "schedreport_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 tache(s))"):
+	if not String(r.get("resultat", "")).contains("(8 tache(s))"):
 		return "schedreport_run : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("ki ok kd bon ks ok ka bon km attendu x 1"):
 		return "schedreport_run : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,7 +12,7 @@ func test_schedreport_report() -> String:
 	var k: SchedReport = SchedReport.new()
 	var r: Dictionary = k.run({"action": "schedreport_report"})
 	if not bool(r.get("ok", false)): return "schedreport_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("prets : 0"):
+	if not String(r.get("resultat", "")).contains("prets : 2"):
 		return "schedreport_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("uniques : 1"):
 		return "schedreport_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : attendu"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : ki ok kd bon ks ok ka bon km attendu"):
+	if not String(r.get("resultat", "")).contains("plus court : ki"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

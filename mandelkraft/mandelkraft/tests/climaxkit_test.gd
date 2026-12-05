@@ -14,7 +14,7 @@ func test_climax_report() -> String:
 	if not bool(r.get("ok", false)): return "climax_report : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("meilleur : 18 82 55 91 47 76"):
 		return "climax_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("evalue : 1 point(s)"):
+	if not String(r.get("resultat", "")).contains("evalue : 6 point(s)"):
 		return "climax_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -161,7 +161,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 18"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 18 82 55 91 47 76"):
+	if not String(r.get("resultat", "")).contains("plus court : 18"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

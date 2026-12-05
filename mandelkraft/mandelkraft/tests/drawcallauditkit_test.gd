@@ -9,7 +9,7 @@ func test_drawcallaudit_run() -> String:
 func test_drawcallaudit_report() -> String:
 	var k: DrawCallAudit = DrawCallAudit.new()
 	k.run({"scene": "foret", "draw_calls": 1200, "action": "drawcallaudit_run"})
-	var r: Dictionary = k.run({, "action": "drawcallaudit_report"})
+	var r: Dictionary = k.run({"action": "drawcallaudit_report"})
 	if not bool(r.get("ok", false)): return "drawcallaudit_report : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("rapport :"):
 		return "drawcallaudit_report : resultat inattendu : " + String(r.get("resultat", ""))

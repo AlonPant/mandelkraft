@@ -162,7 +162,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"terme": "monolithe", "definition": "script autonome autoverifie", "action": "glossrev_add"}, false], [{, "action": "glossrev_review"}, false]]
+	var plan: Array = [[{"terme": "monolithe", "definition": "script autonome autoverifie", "action": "glossrev_add"}, false], [{"action": "glossrev_review"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

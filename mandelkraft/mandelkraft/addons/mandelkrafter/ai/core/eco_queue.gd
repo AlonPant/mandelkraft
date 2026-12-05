@@ -144,7 +144,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"tache": "export", "action": "ecoqueue_add"}, false], [{, "action": "ecoqueue_flush"}, false]]
+	var plan: Array = [[{"tache": "export", "action": "ecoqueue_add"}, false], [{"action": "ecoqueue_flush"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

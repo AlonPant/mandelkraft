@@ -9,7 +9,7 @@ func test_panorama_run() -> String:
 func test_panorama_report() -> String:
 	var k: Panorama = Panorama.new()
 	k.run({"lots": "81-90", "monolithes": 100, "tests": 802, "action": "panorama_run"})
-	var r: Dictionary = k.run({, "action": "panorama_report"})
+	var r: Dictionary = k.run({"action": "panorama_report"})
 	if not bool(r.get("ok", false)): return "panorama_report : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("rapport panorama"):
 		return "panorama_report : resultat inattendu : " + String(r.get("resultat", ""))

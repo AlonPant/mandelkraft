@@ -9,7 +9,7 @@ func test_slowleak_scan() -> String:
 func test_slowleak_report() -> String:
 	var k: SlowLeak = SlowLeak.new()
 	k.run({"serie": "100,101,102,103,104,105", "action": "slowleak_scan"})
-	var r: Dictionary = k.run({, "action": "slowleak_report"})
+	var r: Dictionary = k.run({"action": "slowleak_report"})
 	if not bool(r.get("ok", false)): return "slowleak_report : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("rapport :"):
 		return "slowleak_report : resultat inattendu : " + String(r.get("resultat", ""))

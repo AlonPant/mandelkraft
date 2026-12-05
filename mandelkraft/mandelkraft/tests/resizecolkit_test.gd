@@ -3,20 +3,20 @@ func test_resizecol_set() -> String:
 	var k: ResizeCol = ResizeCol.new()
 	var r: Dictionary = k.run({"action": "resizecol_set"})
 	if not bool(r.get("ok", false)): return "resizecol_set : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme 0"):
+	if not String(r.get("resultat", "")).contains("somme 210"):
 		return "resizecol_set : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage 0"):
+	if not String(r.get("resultat", "")).contains("plage 90"):
 		return "resizecol_set : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("(1 rapidure(s))"):
+	if not String(r.get("resultat", "")).contains("(3 rapidure(s))"):
 		return "resizecol_set : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_resizecol_report() -> String:
 	var k: ResizeCol = ResizeCol.new()
 	var r: Dictionary = k.run({"action": "resizecol_report"})
 	if not bool(r.get("ok", false)): return "resizecol_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme : 0"):
+	if not String(r.get("resultat", "")).contains("somme : 210"):
 		return "resizecol_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage : 0"):
+	if not String(r.get("resultat", "")).contains("plage : 90"):
 		return "resizecol_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 120"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 60 120 30"):
+	if not String(r.get("resultat", "")).contains("plus court : 60"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

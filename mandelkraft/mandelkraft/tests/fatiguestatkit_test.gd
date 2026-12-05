@@ -9,7 +9,7 @@ func test_fatiguestat_feed() -> String:
 func test_fatiguestat_trend() -> String:
 	var k: FatigueStat = FatigueStat.new()
 	k.run({"tranche": "0-1h", "score": 95, "action": "fatiguestat_feed"})
-	var r: Dictionary = k.run({, "action": "fatiguestat_trend"})
+	var r: Dictionary = k.run({"action": "fatiguestat_trend"})
 	if not bool(r.get("ok", false)): return "fatiguestat_trend : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("tendance :"):
 		return "fatiguestat_trend : resultat inattendu : " + String(r.get("resultat", ""))

@@ -9,7 +9,7 @@ func test_readaloud_say() -> String:
 func test_readaloud_queue() -> String:
 	var k: ReadAloud = ReadAloud.new()
 	k.run({"texte": "bonjour", "action": "readaloud_say"})
-	var r: Dictionary = k.run({, "action": "readaloud_queue"})
+	var r: Dictionary = k.run({"action": "readaloud_queue"})
 	if not bool(r.get("ok", false)): return "readaloud_queue : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("file de lecture"):
 		return "readaloud_queue : resultat inattendu : " + String(r.get("resultat", ""))

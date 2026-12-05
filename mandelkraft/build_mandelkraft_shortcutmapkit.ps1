@@ -160,7 +160,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{, "action": "shortcutmap_list"}, false], [{"nom": "copier", "touche": "ctrl+c", "action": "shortcutmap_set"}, false]]
+	var plan: Array = [[{"action": "shortcutmap_list"}, false], [{"nom": "copier", "touche": "ctrl+c", "action": "shortcutmap_set"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

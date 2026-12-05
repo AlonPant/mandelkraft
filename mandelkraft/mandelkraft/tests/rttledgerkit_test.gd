@@ -3,18 +3,18 @@ func test_rttledger_run() -> String:
 	var k: RttLedger = RttLedger.new()
 	var r: Dictionary = k.run({"action": "rttledger_run"})
 	if not bool(r.get("ok", false)): return "rttledger_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("hausse 0"):
+	if not String(r.get("resultat", "")).contains("hausse 2"):
 		return "rttledger_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("(0 delta(s))"):
+	if not String(r.get("resultat", "")).contains("(4 delta(s))"):
 		return "rttledger_run : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_rttledger_report() -> String:
 	var k: RttLedger = RttLedger.new()
 	var r: Dictionary = k.run({"action": "rttledger_report"})
 	if not bool(r.get("ok", false)): return "rttledger_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("hausse : 0"):
+	if not String(r.get("resultat", "")).contains("hausse : 2"):
 		return "rttledger_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("total : 0 mesure(s)"):
+	if not String(r.get("resultat", "")).contains("total : 4 mesure(s)"):
 		return "rttledger_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -161,7 +161,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 34"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 34 28 39 25 31"):
+	if not String(r.get("resultat", "")).contains("plus court : 34"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

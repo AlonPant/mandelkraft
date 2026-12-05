@@ -3,7 +3,7 @@ func test_numlocale_set() -> String:
 	var k: NumLocale = NumLocale.new()
 	var r: Dictionary = k.run({"action": "numlocale_set"})
 	if not bool(r.get("ok", false)): return "numlocale_set : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 valeur(s))"):
+	if not String(r.get("resultat", "")).contains("(3 valeur(s))"):
 		return "numlocale_set : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("->"):
 		return "numlocale_set : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,9 +12,9 @@ func test_numlocale_report() -> String:
 	var k: NumLocale = NumLocale.new()
 	var r: Dictionary = k.run({"action": "numlocale_report"})
 	if not bool(r.get("ok", false)): return "numlocale_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("converties : 1"):
+	if not String(r.get("resultat", "")).contains("converties : 2"):
 		return "numlocale_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("tel quel : 0"):
+	if not String(r.get("resultat", "")).contains("tel quel : 1"):
 		return "numlocale_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("total : 1 nombre(s)"):
 		return "numlocale_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 1234567"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 1234567 902 12500"):
+	if not String(r.get("resultat", "")).contains("plus court : 902"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

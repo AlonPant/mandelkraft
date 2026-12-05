@@ -154,7 +154,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"delai": 45, "action": "inputlag_measure"}, false], [{, "action": "inputlag_report"}, false]]
+	var plan: Array = [[{"delai": 45, "action": "inputlag_measure"}, false], [{"action": "inputlag_report"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

@@ -3,20 +3,20 @@ func test_condens_run() -> String:
 	var k: Condens = Condens.new()
 	var r: Dictionary = k.run({"action": "condens_run"})
 	if not bool(r.get("ok", false)): return "condens_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme 0"):
+	if not String(r.get("resultat", "")).contains("somme 51"):
 		return "condens_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage 0"):
+	if not String(r.get("resultat", "")).contains("plage 15"):
 		return "condens_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("(1 valeur(s))"):
+	if not String(r.get("resultat", "")).contains("(5 valeur(s))"):
 		return "condens_run : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_condens_report() -> String:
 	var k: Condens = Condens.new()
 	var r: Dictionary = k.run({"action": "condens_report"})
 	if not bool(r.get("ok", false)): return "condens_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme : 0"):
+	if not String(r.get("resultat", "")).contains("somme : 51"):
 		return "condens_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage : 0"):
+	if not String(r.get("resultat", "")).contains("plage : 15"):
 		return "condens_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 12"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 12 7 19 4 9"):
+	if not String(r.get("resultat", "")).contains("plus court : 7"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

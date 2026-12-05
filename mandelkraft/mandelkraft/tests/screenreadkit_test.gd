@@ -9,7 +9,7 @@ func test_screenread_describe() -> String:
 func test_screenread_order() -> String:
 	var k: ScreenRead = ScreenRead.new()
 	k.run({"panneaux": "menu,liste,details", "focus": "liste", "action": "screenread_describe"})
-	var r: Dictionary = k.run({, "action": "screenread_order"})
+	var r: Dictionary = k.run({"action": "screenread_order"})
 	if not bool(r.get("ok", false)): return "screenread_order : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("ordre de lecture"):
 		return "screenread_order : resultat inattendu : " + String(r.get("resultat", ""))

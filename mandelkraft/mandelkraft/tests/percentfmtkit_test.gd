@@ -3,7 +3,7 @@ func test_percentfmt_run() -> String:
 	var k: PercentFmt = PercentFmt.new()
 	var r: Dictionary = k.run({"action": "percentfmt_run"})
 	if not bool(r.get("ok", false)): return "percentfmt_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 valeur(s))"):
+	if not String(r.get("resultat", "")).contains("(3 valeur(s))"):
 		return "percentfmt_run : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("->"):
 		return "percentfmt_run : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,7 +12,7 @@ func test_percentfmt_report() -> String:
 	var k: PercentFmt = PercentFmt.new()
 	var r: Dictionary = k.run({"action": "percentfmt_report"})
 	if not bool(r.get("ok", false)): return "percentfmt_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("converties : 1"):
+	if not String(r.get("resultat", "")).contains("converties : 3"):
 		return "percentfmt_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("tel quel : 0"):
 		return "percentfmt_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 130"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 45 0 130"):
+	if not String(r.get("resultat", "")).contains("plus court : 0"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

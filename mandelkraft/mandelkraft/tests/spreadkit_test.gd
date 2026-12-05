@@ -3,20 +3,20 @@ func test_spread_run() -> String:
 	var k: Spread = Spread.new()
 	var r: Dictionary = k.run({"action": "spread_run"})
 	if not bool(r.get("ok", false)): return "spread_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme 0"):
+	if not String(r.get("resultat", "")).contains("somme 57"):
 		return "spread_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage 0"):
+	if not String(r.get("resultat", "")).contains("plage 11"):
 		return "spread_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("(1 valeur(s))"):
+	if not String(r.get("resultat", "")).contains("(7 valeur(s))"):
 		return "spread_run : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_spread_report() -> String:
 	var k: Spread = Spread.new()
 	var r: Dictionary = k.run({"action": "spread_report"})
 	if not bool(r.get("ok", false)): return "spread_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme : 0"):
+	if not String(r.get("resultat", "")).contains("somme : 57"):
 		return "spread_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage : 0"):
+	if not String(r.get("resultat", "")).contains("plage : 11"):
 		return "spread_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 11"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 11 5 9 3 14 7 8"):
+	if not String(r.get("resultat", "")).contains("plus court : 5"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

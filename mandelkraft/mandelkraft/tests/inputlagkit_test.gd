@@ -9,7 +9,7 @@ func test_inputlag_measure() -> String:
 func test_inputlag_report() -> String:
 	var k: InputLag = InputLag.new()
 	k.run({"delai": 45, "action": "inputlag_measure"})
-	var r: Dictionary = k.run({, "action": "inputlag_report"})
+	var r: Dictionary = k.run({"action": "inputlag_report"})
 	if not bool(r.get("ok", false)): return "inputlag_report : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("rapport latence"):
 		return "inputlag_report : resultat inattendu : " + String(r.get("resultat", ""))

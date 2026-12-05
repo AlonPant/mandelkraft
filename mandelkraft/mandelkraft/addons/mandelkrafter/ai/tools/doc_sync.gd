@@ -145,7 +145,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"document": "guide.md", "version_doc": "1.2", "version_code": "1.3", "action": "docsync_scan"}, false], [{, "action": "docsync_report"}, false]]
+	var plan: Array = [[{"document": "guide.md", "version_doc": "1.2", "version_code": "1.3", "action": "docsync_scan"}, false], [{"action": "docsync_report"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

@@ -9,7 +9,7 @@ func test_spikesim_run() -> String:
 func test_spikesim_recover() -> String:
 	var k: SpikeSim = SpikeSim.new()
 	k.run({"pic": 50, "action": "spikesim_run"})
-	var r: Dictionary = k.run({, "action": "spikesim_recover"})
+	var r: Dictionary = k.run({"action": "spikesim_recover"})
 	if not bool(r.get("ok", false)): return "spikesim_recover : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("retablissement"):
 		return "spikesim_recover : resultat inattendu : " + String(r.get("resultat", ""))

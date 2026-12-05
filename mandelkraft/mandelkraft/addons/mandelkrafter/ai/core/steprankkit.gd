@@ -77,6 +77,7 @@ func _t_steprank_run(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[String(cles[i])] = args[String(cles[i])]
 		i += 1
+	a["action"] = "steprank_set"
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("steprank_run : ok")

@@ -95,6 +95,7 @@ func _t_tlzoom_run(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[String(cles[i])] = args[String(cles[i])]
 		i += 1
+	a["action"] = "tlzoom_set"
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("tlzoom_run : ok")

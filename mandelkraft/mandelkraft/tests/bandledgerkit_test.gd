@@ -3,7 +3,7 @@ func test_bandledger_run() -> String:
 	var k: BandLedger = BandLedger.new()
 	var r: Dictionary = k.run({"action": "bandledger_run"})
 	if not bool(r.get("ok", false)): return "bandledger_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 mesure(s))"):
+	if not String(r.get("resultat", "")).contains("(3 mesure(s))"):
 		return "bandledger_run : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("go mo ko go mo go x 1"):
 		return "bandledger_run : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,7 +12,7 @@ func test_bandledger_report() -> String:
 	var k: BandLedger = BandLedger.new()
 	var r: Dictionary = k.run({"action": "bandledger_report"})
 	if not bool(r.get("ok", false)): return "bandledger_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("gigaoctets : 0"):
+	if not String(r.get("resultat", "")).contains("gigaoctets : 3"):
 		return "bandledger_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("uniques : 1"):
 		return "bandledger_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : go"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : go mo ko go mo go"):
+	if not String(r.get("resultat", "")).contains("plus court : go"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

@@ -9,7 +9,7 @@ func test_docsync_scan() -> String:
 func test_docsync_report() -> String:
 	var k: DocSync = DocSync.new()
 	k.run({"document": "guide.md", "version_doc": "1.2", "version_code": "1.3", "action": "docsync_scan"})
-	var r: Dictionary = k.run({, "action": "docsync_report"})
+	var r: Dictionary = k.run({"action": "docsync_report"})
 	if not bool(r.get("ok", false)): return "docsync_report : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("rapport :"):
 		return "docsync_report : resultat inattendu : " + String(r.get("resultat", ""))

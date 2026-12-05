@@ -9,7 +9,7 @@ func test_motionless_enable() -> String:
 func test_motionless_list() -> String:
 	var k: MotionLess = MotionLess.new()
 	k.run({"etat": "on", "action": "motionless_enable"})
-	var r: Dictionary = k.run({, "action": "motionless_list"})
+	var r: Dictionary = k.run({"action": "motionless_list"})
 	if not bool(r.get("ok", false)): return "motionless_list : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("animations reduites"):
 		return "motionless_list : resultat inattendu : " + String(r.get("resultat", ""))

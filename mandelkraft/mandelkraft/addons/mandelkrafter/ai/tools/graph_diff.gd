@@ -154,7 +154,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"avant": "a,b,c", "apres": "a,b,d", "action": "graphdiff_run"}, false], [{, "action": "graphdiff_report"}, false]]
+	var plan: Array = [[{"avant": "a,b,c", "apres": "a,b,d", "action": "graphdiff_run"}, false], [{"action": "graphdiff_report"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

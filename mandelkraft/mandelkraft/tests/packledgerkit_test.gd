@@ -3,7 +3,7 @@ func test_packledger_run() -> String:
 	var k: PackLedger = PackLedger.new()
 	var r: Dictionary = k.run({"action": "packledger_run"})
 	if not bool(r.get("ok", false)): return "packledger_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 paquet(s))"):
+	if not String(r.get("resultat", "")).contains("(3 paquet(s))"):
 		return "packledger_run : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("ajout edit purge ajout edit ajout x 1"):
 		return "packledger_run : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,7 +12,7 @@ func test_packledger_report() -> String:
 	var k: PackLedger = PackLedger.new()
 	var r: Dictionary = k.run({"action": "packledger_report"})
 	if not bool(r.get("ok", false)): return "packledger_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("ajouts : 0"):
+	if not String(r.get("resultat", "")).contains("ajouts : 3"):
 		return "packledger_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("uniques : 1"):
 		return "packledger_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : ajout"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : ajout edit purge ajout edit ajout"):
+	if not String(r.get("resultat", "")).contains("plus court : edit"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

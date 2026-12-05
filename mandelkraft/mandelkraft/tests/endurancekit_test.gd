@@ -9,7 +9,7 @@ func test_endurance_run() -> String:
 func test_endurance_wear() -> String:
 	var k: Endurance = Endurance.new()
 	k.run({"cycles": 100, "action": "endurance_run"})
-	var r: Dictionary = k.run({, "action": "endurance_wear"})
+	var r: Dictionary = k.run({"action": "endurance_wear"})
 	if not bool(r.get("ok", false)): return "endurance_wear : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("usure mesuree"):
 		return "endurance_wear : resultat inattendu : " + String(r.get("resultat", ""))

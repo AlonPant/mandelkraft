@@ -155,7 +155,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"noeuds": "a,b,c", "action": "graphlayout_run"}, false], [{, "action": "graphlayout_export"}, false]]
+	var plan: Array = [[{"noeuds": "a,b,c", "action": "graphlayout_run"}, false], [{"action": "graphlayout_export"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

@@ -3,7 +3,7 @@ func test_deltafmt_run() -> String:
 	var k: DeltaFmt = DeltaFmt.new()
 	var r: Dictionary = k.run({"action": "deltafmt_run"})
 	if not bool(r.get("ok", false)): return "deltafmt_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 valeur(s))"):
+	if not String(r.get("resultat", "")).contains("(4 valeur(s))"):
 		return "deltafmt_run : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("->"):
 		return "deltafmt_run : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,9 +12,9 @@ func test_deltafmt_report() -> String:
 	var k: DeltaFmt = DeltaFmt.new()
 	var r: Dictionary = k.run({"action": "deltafmt_report"})
 	if not bool(r.get("ok", false)): return "deltafmt_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("converties : 1"):
+	if not String(r.get("resultat", "")).contains("converties : 2"):
 		return "deltafmt_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("tel quel : 0"):
+	if not String(r.get("resultat", "")).contains("tel quel : 2"):
 		return "deltafmt_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("total : 1 nombre(s)"):
 		return "deltafmt_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : -4"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 7 -4 21 0"):
+	if not String(r.get("resultat", "")).contains("plus court : 7"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

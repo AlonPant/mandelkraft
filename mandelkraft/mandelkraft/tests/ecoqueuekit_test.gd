@@ -9,7 +9,7 @@ func test_ecoqueue_add() -> String:
 func test_ecoqueue_flush() -> String:
 	var k: EcoQueue = EcoQueue.new()
 	k.run({"tache": "export", "action": "ecoqueue_add"})
-	var r: Dictionary = k.run({, "action": "ecoqueue_flush"})
+	var r: Dictionary = k.run({"action": "ecoqueue_flush"})
 	if not bool(r.get("ok", false)): return "ecoqueue_flush : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("lot execute"):
 		return "ecoqueue_flush : resultat inattendu : " + String(r.get("resultat", ""))

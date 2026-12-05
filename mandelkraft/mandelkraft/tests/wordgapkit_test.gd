@@ -3,20 +3,20 @@ func test_wordgap_set() -> String:
 	var k: WordGap = WordGap.new()
 	var r: Dictionary = k.run({"action": "wordgap_set"})
 	if not bool(r.get("ok", false)): return "wordgap_set : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme 0"):
+	if not String(r.get("resultat", "")).contains("somme 31"):
 		return "wordgap_set : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage 0"):
+	if not String(r.get("resultat", "")).contains("plage 8"):
 		return "wordgap_set : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("(1 reglage(s))"):
+	if not String(r.get("resultat", "")).contains("(4 reglage(s))"):
 		return "wordgap_set : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_wordgap_report() -> String:
 	var k: WordGap = WordGap.new()
 	var r: Dictionary = k.run({"action": "wordgap_report"})
 	if not bool(r.get("ok", false)): return "wordgap_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme : 0"):
+	if not String(r.get("resultat", "")).contains("somme : 31"):
 		return "wordgap_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage : 0"):
+	if not String(r.get("resultat", "")).contains("plage : 8"):
 		return "wordgap_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 12"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 4 9 12 6"):
+	if not String(r.get("resultat", "")).contains("plus court : 4"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

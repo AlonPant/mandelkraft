@@ -3,20 +3,20 @@ func test_quartile_run() -> String:
 	var k: Quartile = Quartile.new()
 	var r: Dictionary = k.run({"action": "quartile_run"})
 	if not bool(r.get("ok", false)): return "quartile_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme 0"):
+	if not String(r.get("resultat", "")).contains("somme 87"):
 		return "quartile_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage 0"):
+	if not String(r.get("resultat", "")).contains("plage 17"):
 		return "quartile_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("(1 valeur(s))"):
+	if not String(r.get("resultat", "")).contains("(10 valeur(s))"):
 		return "quartile_run : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_quartile_report() -> String:
 	var k: Quartile = Quartile.new()
 	var r: Dictionary = k.run({"action": "quartile_report"})
 	if not bool(r.get("ok", false)): return "quartile_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme : 0"):
+	if not String(r.get("resultat", "")).contains("somme : 87"):
 		return "quartile_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage : 0"):
+	if not String(r.get("resultat", "")).contains("plage : 17"):
 		return "quartile_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 12"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 12 7 3 19 4 11 8 15 6 2"):
+	if not String(r.get("resultat", "")).contains("plus court : 7"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

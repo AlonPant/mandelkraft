@@ -9,7 +9,7 @@ func test_edgeweight_set() -> String:
 func test_edgeweight_norm() -> String:
 	var k: EdgeWeight = EdgeWeight.new()
 	k.run({"lien": "a>b", "poids": 3, "action": "edgeweight_set"})
-	var r: Dictionary = k.run({, "action": "edgeweight_norm"})
+	var r: Dictionary = k.run({"action": "edgeweight_norm"})
 	if not bool(r.get("ok", false)): return "edgeweight_norm : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("poids normalises"):
 		return "edgeweight_norm : resultat inattendu : " + String(r.get("resultat", ""))

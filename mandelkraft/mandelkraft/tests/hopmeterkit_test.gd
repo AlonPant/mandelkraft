@@ -3,7 +3,7 @@ func test_hopmeter_run() -> String:
 	var k: HopMeter = HopMeter.new()
 	var r: Dictionary = k.run({"action": "hopmeter_run"})
 	if not bool(r.get("ok", false)): return "hopmeter_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 mesure(s))"):
+	if not String(r.get("resultat", "")).contains("(3 mesure(s))"):
 		return "hopmeter_run : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("hop pass via hop pass hop x 1"):
 		return "hopmeter_run : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,7 +12,7 @@ func test_hopmeter_report() -> String:
 	var k: HopMeter = HopMeter.new()
 	var r: Dictionary = k.run({"action": "hopmeter_report"})
 	if not bool(r.get("ok", false)): return "hopmeter_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("sauts : 0"):
+	if not String(r.get("resultat", "")).contains("sauts : 3"):
 		return "hopmeter_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("uniques : 1"):
 		return "hopmeter_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : pass"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : hop pass via hop pass hop"):
+	if not String(r.get("resultat", "")).contains("plus court : hop"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

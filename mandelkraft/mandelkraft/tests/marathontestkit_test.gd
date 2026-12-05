@@ -9,7 +9,7 @@ func test_marathontest_run() -> String:
 func test_marathontest_diff() -> String:
 	var k: MarathonTest = MarathonTest.new()
 	k.run({"scenario": "parcours complet", "tours": 5, "action": "marathontest_run"})
-	var r: Dictionary = k.run({, "action": "marathontest_diff"})
+	var r: Dictionary = k.run({"action": "marathontest_diff"})
 	if not bool(r.get("ok", false)): return "marathontest_diff : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("comparaison :"):
 		return "marathontest_diff : resultat inattendu : " + String(r.get("resultat", ""))

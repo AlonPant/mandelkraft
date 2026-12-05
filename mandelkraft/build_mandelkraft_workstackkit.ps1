@@ -95,6 +95,7 @@ func _t_workstack_run(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[String(cles[i])] = args[String(cles[i])]
 		i += 1
+	a["action"] = "workstack_push"
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("workstack_run : ok")

@@ -3,20 +3,20 @@ func test_teledrill_run() -> String:
 	var k: TeleDrill = TeleDrill.new()
 	var r: Dictionary = k.run({"action": "teledrill_run"})
 	if not bool(r.get("ok", false)): return "teledrill_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme 0"):
+	if not String(r.get("resultat", "")).contains("somme 40"):
 		return "teledrill_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage 0"):
+	if not String(r.get("resultat", "")).contains("plage 4"):
 		return "teledrill_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("(1 mesure(s))"):
+	if not String(r.get("resultat", "")).contains("(5 mesure(s))"):
 		return "teledrill_run : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_teledrill_report() -> String:
 	var k: TeleDrill = TeleDrill.new()
 	var r: Dictionary = k.run({"action": "teledrill_report"})
 	if not bool(r.get("ok", false)): return "teledrill_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme : 0"):
+	if not String(r.get("resultat", "")).contains("somme : 40"):
 		return "teledrill_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage : 0"):
+	if not String(r.get("resultat", "")).contains("plage : 4"):
 		return "teledrill_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 10"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 8 6 10 7 9"):
+	if not String(r.get("resultat", "")).contains("plus court : 8"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

@@ -3,20 +3,20 @@ func test_debrisdrill_run() -> String:
 	var k: DebrisDrill = DebrisDrill.new()
 	var r: Dictionary = k.run({"action": "debrisdrill_run"})
 	if not bool(r.get("ok", false)): return "debrisdrill_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme 0"):
+	if not String(r.get("resultat", "")).contains("somme 38"):
 		return "debrisdrill_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage 0"):
+	if not String(r.get("resultat", "")).contains("plage 9"):
 		return "debrisdrill_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("(1 debris(s))"):
+	if not String(r.get("resultat", "")).contains("(6 debris(s))"):
 		return "debrisdrill_run : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_debrisdrill_report() -> String:
 	var k: DebrisDrill = DebrisDrill.new()
 	var r: Dictionary = k.run({"action": "debrisdrill_report"})
 	if not bool(r.get("ok", false)): return "debrisdrill_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme : 0"):
+	if not String(r.get("resultat", "")).contains("somme : 38"):
 		return "debrisdrill_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage : 0"):
+	if not String(r.get("resultat", "")).contains("plage : 9"):
 		return "debrisdrill_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 11"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 7 2 9 4 11 5"):
+	if not String(r.get("resultat", "")).contains("plus court : 7"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

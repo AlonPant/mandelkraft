@@ -9,7 +9,7 @@ func test_hashchain_append() -> String:
 func test_hashchain_verify() -> String:
 	var k: HashChain = HashChain.new()
 	k.run({"donnees": "bloc 1", "action": "hashchain_append"})
-	var r: Dictionary = k.run({, "action": "hashchain_verify"})
+	var r: Dictionary = k.run({"action": "hashchain_verify"})
 	if not bool(r.get("ok", false)): return "hashchain_verify : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("chaine integre"):
 		return "hashchain_verify : resultat inattendu : " + String(r.get("resultat", ""))

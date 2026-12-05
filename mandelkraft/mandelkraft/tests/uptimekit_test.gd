@@ -9,7 +9,7 @@ func test_uptime_track() -> String:
 func test_uptime_report() -> String:
 	var k: Uptime = Uptime.new()
 	k.run({"session": "2026-11-17 08:00", "duree": 120, "action": "uptime_track"})
-	var r: Dictionary = k.run({, "action": "uptime_report"})
+	var r: Dictionary = k.run({"action": "uptime_report"})
 	if not bool(r.get("ok", false)): return "uptime_report : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("disponibilite :"):
 		return "uptime_report : resultat inattendu : " + String(r.get("resultat", ""))

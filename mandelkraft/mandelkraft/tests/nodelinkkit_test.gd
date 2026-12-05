@@ -9,7 +9,7 @@ func test_nodelink_edit() -> String:
 func test_nodelink_undo() -> String:
 	var k: NodeLink = NodeLink.new()
 	k.run({"operation": "ajouter", "noeud": "salle 3", "action": "nodelink_edit"})
-	var r: Dictionary = k.run({, "action": "nodelink_undo"})
+	var r: Dictionary = k.run({"action": "nodelink_undo"})
 	if not bool(r.get("ok", false)): return "nodelink_undo : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("annulation :"):
 		return "nodelink_undo : resultat inattendu : " + String(r.get("resultat", ""))

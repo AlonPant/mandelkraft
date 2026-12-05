@@ -9,7 +9,7 @@ func test_energysaver_set() -> String:
 func test_energysaver_status() -> String:
 	var k: EnergySaver = EnergySaver.new()
 	k.run({"profil": "eco", "action": "energysaver_set"})
-	var r: Dictionary = k.run({, "action": "energysaver_status"})
+	var r: Dictionary = k.run({"action": "energysaver_status"})
 	if not bool(r.get("ok", false)): return "energysaver_status : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("statut : profil eco"):
 		return "energysaver_status : resultat inattendu : " + String(r.get("resultat", ""))

@@ -141,7 +141,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"scenario": "parcours complet", "tours": 5, "action": "marathontest_run"}, false], [{, "action": "marathontest_diff"}, false]]
+	var plan: Array = [[{"scenario": "parcours complet", "tours": 5, "action": "marathontest_run"}, false], [{"action": "marathontest_diff"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

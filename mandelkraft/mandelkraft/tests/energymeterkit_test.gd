@@ -9,7 +9,7 @@ func test_energymeter_add() -> String:
 func test_energymeter_report() -> String:
 	var k: EnergyMeter = EnergyMeter.new()
 	k.run({"activite": "generation", "watts": 12, "action": "energymeter_add"})
-	var r: Dictionary = k.run({, "action": "energymeter_report"})
+	var r: Dictionary = k.run({"action": "energymeter_report"})
 	if not bool(r.get("ok", false)): return "energymeter_report : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("rapport energie :"):
 		return "energymeter_report : resultat inattendu : " + String(r.get("resultat", ""))

@@ -1,14 +1,14 @@
 extends RefCounted
 func test_shortcutmap_list() -> String:
 	var k: ShortcutMap = ShortcutMap.new()
-	var r: Dictionary = k.run({, "action": "shortcutmap_list"})
+	var r: Dictionary = k.run({"action": "shortcutmap_list"})
 	if not bool(r.get("ok", false)): return "shortcutmap_list : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("raccourci"):
 		return "shortcutmap_list : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_shortcutmap_set() -> String:
 	var k: ShortcutMap = ShortcutMap.new()
-	k.run({, "action": "shortcutmap_list"})
+	k.run({"action": "shortcutmap_list"})
 	var r: Dictionary = k.run({"nom": "copier", "touche": "ctrl+c", "action": "shortcutmap_set"})
 	if not bool(r.get("ok", false)): return "shortcutmap_set : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("raccourci declare"):
@@ -23,7 +23,7 @@ func test_configurer() -> String:
 	return ""
 func test_journal() -> String:
 	var k: ShortcutMap = ShortcutMap.new()
-	k.run({, "action": "shortcutmap_list"})
+	k.run({"action": "shortcutmap_list"})
 	var r: Dictionary = k.run({"action": "journal"})
 	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("evenement"):
@@ -31,7 +31,7 @@ func test_journal() -> String:
 	return ""
 func test_export_etat() -> String:
 	var k: ShortcutMap = ShortcutMap.new()
-	k.run({, "action": "shortcutmap_list"})
+	k.run({"action": "shortcutmap_list"})
 	var r: Dictionary = k.run({"action": "export_etat"})
 	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("v9-853"):
@@ -39,7 +39,7 @@ func test_export_etat() -> String:
 	return ""
 func test_recherche() -> String:
 	var k: ShortcutMap = ShortcutMap.new()
-	k.run({, "action": "shortcutmap_list"})
+	k.run({"action": "shortcutmap_list"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "shortcutmap_list"})
 	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("correspondance"):
@@ -62,7 +62,7 @@ func test_aide() -> String:
 	return ""
 func test_reset() -> String:
 	var k: ShortcutMap = ShortcutMap.new()
-	k.run({, "action": "shortcutmap_list"})
+	k.run({"action": "shortcutmap_list"})
 	k.run({"action": "configurer", "cle": "cle_test", "valeur": "v"})
 	var t: String = k.reset_etat()
 	if t != "etat reinitialise":
@@ -75,7 +75,7 @@ func test_action_inconnue() -> String:
 	return ""
 func test_rapport() -> String:
 	var k: ShortcutMap = ShortcutMap.new()
-	k.run({, "action": "shortcutmap_list"})
+	k.run({"action": "shortcutmap_list"})
 	var t: String = k.rapport()
 	if t.strip_edges() == "":
 		return "rapport vide"
@@ -91,9 +91,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: ShortcutMap = ShortcutMap.new()
-	var r1: Dictionary = k1.run({, "action": "shortcutmap_list"})
+	var r1: Dictionary = k1.run({"action": "shortcutmap_list"})
 	var k2: ShortcutMap = ShortcutMap.new()
-	var r2: Dictionary = k2.run({, "action": "shortcutmap_list"})
+	var r2: Dictionary = k2.run({"action": "shortcutmap_list"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
@@ -101,7 +101,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: ShortcutMap = ShortcutMap.new()
-	k.run({, "action": "shortcutmap_list"})
+	k.run({"action": "shortcutmap_list"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + String(k.stats["actions"])
 	if k.journal.is_empty():

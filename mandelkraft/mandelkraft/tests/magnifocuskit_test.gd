@@ -3,20 +3,20 @@ func test_magnifocus_set() -> String:
 	var k: MagniFocus = MagniFocus.new()
 	var r: Dictionary = k.run({"action": "magnifocus_set"})
 	if not bool(r.get("ok", false)): return "magnifocus_set : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme 0"):
+	if not String(r.get("resultat", "")).contains("somme 14"):
 		return "magnifocus_set : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage 0"):
+	if not String(r.get("resultat", "")).contains("plage 6"):
 		return "magnifocus_set : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("(1 reglage(s))"):
+	if not String(r.get("resultat", "")).contains("(3 reglage(s))"):
 		return "magnifocus_set : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_magnifocus_report() -> String:
 	var k: MagniFocus = MagniFocus.new()
 	var r: Dictionary = k.run({"action": "magnifocus_report"})
 	if not bool(r.get("ok", false)): return "magnifocus_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme : 0"):
+	if not String(r.get("resultat", "")).contains("somme : 14"):
 		return "magnifocus_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage : 0"):
+	if not String(r.get("resultat", "")).contains("plage : 6"):
 		return "magnifocus_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 2"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 2 4 8"):
+	if not String(r.get("resultat", "")).contains("plus court : 2"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

@@ -13,12 +13,12 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var principes: Array = ["qualite", "securite", "style"]
-var version: int = 1
+var rev: int = 1
 var verdicts: Dictionary = {}
 var journal: Array = []
 func _t_charte_show(args: Dictionary) -> Dictionary:
-	entrees.append("show@v" + str(version))
-	return {"ok": true, "resultat": "charte v" + str(version) + " : " + ", ".join(principes), "error": ""}
+	entrees.append("show@v" + str(rev))
+	return {"ok": true, "resultat": "charte v" + str(rev) + " : " + ", ".join(principes), "error": ""}
 func _t_charte_check(args: Dictionary) -> Dictionary:
 	var principe: String = String(args.get("principe", "")).strip_edges()
 	if not principes.has(principe):
@@ -77,7 +77,7 @@ func _t_recherche(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "recherche " + motif + " : " + str(trouves.size()) + " correspondance(s)" + suite, "error": ""}
 func detail_rapport() -> String:
 	var lignes: Array = []
-	lignes.append("charte v" + str(version) + ", principes : " + str(principes.size()) + ", verdicts : " + str(verdicts.size()))
+	lignes.append("charte v" + str(rev) + ", principes : " + str(principes.size()) + ", verdicts : " + str(verdicts.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
 const ACTIONS: Array = ["charte_show", "charte_check", "configurer", "journal", "export_etat", "recherche", "aide", "reset", "version"]
@@ -97,7 +97,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	principes.clear()
-	version.clear()
+	rev = 1
 	verdicts.clear()
 	if has_method("_sauver"):
 		_sauver()
@@ -141,7 +141,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{, "action": "charte_show"}, false], [{"principe": "qualite", "conforme": true, "action": "charte_check"}, false]]
+	var plan: Array = [[{"action": "charte_show"}, false], [{"principe": "qualite", "conforme": true, "action": "charte_check"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

@@ -3,16 +3,16 @@ func test_fracture_run() -> String:
 	var k: Fracture = Fracture.new()
 	var r: Dictionary = k.run({"action": "fracture_run"})
 	if not bool(r.get("ok", false)): return "fracture_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 debris(s))"):
+	if not String(r.get("resultat", "")).contains("(3 debris(s))"):
 		return "fracture_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("fine moyen gros gros moyen fine x 1"):
+	if not String(r.get("resultat", "")).contains("fine x 2, moyen x 2, gros x 2"):
 		return "fracture_run : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_fracture_report() -> String:
 	var k: Fracture = Fracture.new()
 	var r: Dictionary = k.run({"action": "fracture_report"})
 	if not bool(r.get("ok", false)): return "fracture_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("fines : 0"):
+	if not String(r.get("resultat", "")).contains("fines : 2"):
 		return "fracture_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("uniques : 1"):
 		return "fracture_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : moyen"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : fine moyen gros gros moyen fine"):
+	if not String(r.get("resultat", "")).contains("plus court : fine"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

@@ -3,7 +3,7 @@ func test_telemetry_run() -> String:
 	var k: Telemetry = Telemetry.new()
 	var r: Dictionary = k.run({"action": "telemetry_run"})
 	if not bool(r.get("ok", false)): return "telemetry_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 mesure(s))"):
+	if not String(r.get("resultat", "")).contains("(3 mesure(s))"):
 		return "telemetry_run : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("ping oku ping alerte ping oku x 1"):
 		return "telemetry_run : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,7 +12,7 @@ func test_telemetry_report() -> String:
 	var k: Telemetry = Telemetry.new()
 	var r: Dictionary = k.run({"action": "telemetry_report"})
 	if not bool(r.get("ok", false)): return "telemetry_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("pings : 0"):
+	if not String(r.get("resultat", "")).contains("pings : 3"):
 		return "telemetry_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("uniques : 1"):
 		return "telemetry_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : alerte"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : ping oku ping alerte ping oku"):
+	if not String(r.get("resultat", "")).contains("plus court : oku"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

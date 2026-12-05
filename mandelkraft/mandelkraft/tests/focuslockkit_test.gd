@@ -9,7 +9,7 @@ func test_focuslock_on() -> String:
 func test_focuslock_off() -> String:
 	var k: FocusLock = FocusLock.new()
 	k.run({"cible": "redaction", "minutes": 25, "action": "focuslock_on"})
-	var r: Dictionary = k.run({, "action": "focuslock_off"})
+	var r: Dictionary = k.run({"action": "focuslock_off"})
 	if not bool(r.get("ok", false)): return "focuslock_off : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("verrou leve"):
 		return "focuslock_off : resultat inattendu : " + String(r.get("resultat", ""))

@@ -3,20 +3,20 @@ func test_gridexport_run() -> String:
 	var k: GridExport = GridExport.new()
 	var r: Dictionary = k.run({"action": "gridexport_run"})
 	if not bool(r.get("ok", false)): return "gridexport_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme 0"):
+	if not String(r.get("resultat", "")).contains("somme 120"):
 		return "gridexport_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage 0"):
+	if not String(r.get("resultat", "")).contains("plage 36"):
 		return "gridexport_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("(1 plage(s))"):
+	if not String(r.get("resultat", "")).contains("(5 plage(s))"):
 		return "gridexport_run : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_gridexport_report() -> String:
 	var k: GridExport = GridExport.new()
 	var r: Dictionary = k.run({"action": "gridexport_report"})
 	if not bool(r.get("ok", false)): return "gridexport_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("somme : 0"):
+	if not String(r.get("resultat", "")).contains("somme : 120"):
 		return "gridexport_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plage : 0"):
+	if not String(r.get("resultat", "")).contains("plage : 36"):
 		return "gridexport_report : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 15"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 15 32 8 44 21"):
+	if not String(r.get("resultat", "")).contains("plus court : 8"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

@@ -9,7 +9,7 @@ func test_soak_run() -> String:
 func test_soak_report() -> String:
 	var k: Soak = Soak.new()
 	k.run({"charge": 10, "minutes": 60, "action": "soak_run"})
-	var r: Dictionary = k.run({, "action": "soak_report"})
+	var r: Dictionary = k.run({"action": "soak_report"})
 	if not bool(r.get("ok", false)): return "soak_report : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("rapport trempage"):
 		return "soak_report : resultat inattendu : " + String(r.get("resultat", ""))

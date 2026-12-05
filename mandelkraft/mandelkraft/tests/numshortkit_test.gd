@@ -3,7 +3,7 @@ func test_numshort_run() -> String:
 	var k: NumShort = NumShort.new()
 	var r: Dictionary = k.run({"action": "numshort_run"})
 	if not bool(r.get("ok", false)): return "numshort_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(1 valeur(s))"):
+	if not String(r.get("resultat", "")).contains("(4 valeur(s))"):
 		return "numshort_run : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("->"):
 		return "numshort_run : resultat inattendu : " + String(r.get("resultat", ""))
@@ -12,9 +12,9 @@ func test_numshort_report() -> String:
 	var k: NumShort = NumShort.new()
 	var r: Dictionary = k.run({"action": "numshort_report"})
 	if not bool(r.get("ok", false)): return "numshort_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("converties : 1"):
+	if not String(r.get("resultat", "")).contains("converties : 2"):
 		return "numshort_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("tel quel : 0"):
+	if not String(r.get("resultat", "")).contains("tel quel : 2"):
 		return "numshort_report : resultat inattendu : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("total : 1 nombre(s)"):
 		return "numshort_report : resultat inattendu : " + String(r.get("resultat", ""))
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	if not String(r.get("resultat", "")).contains("plus long : 1250"):
 		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : 850 1250 3000 42"):
+	if not String(r.get("resultat", "")).contains("plus court : 42"):
 		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

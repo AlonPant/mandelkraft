@@ -141,7 +141,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"etat": "on", "action": "motionless_enable"}, false], [{, "action": "motionless_list"}, false]]
+	var plan: Array = [[{"etat": "on", "action": "motionless_enable"}, false], [{"action": "motionless_list"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
