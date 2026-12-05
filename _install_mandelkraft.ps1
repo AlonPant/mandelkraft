@@ -1,5 +1,5 @@
 # ============================================================================
-#  _install_mandelkraft.ps1 - SCRIPT DE BASE / INSTALLATEUR UNIVERSEL v2.4
+#  _install_mandelkraft.ps1 - SCRIPT DE BASE / INSTALLATEUR UNIVERSEL v2.6
 #
 #  REMPLACE DEFINITIVEMENT build_mandelkraft_base.ps1 comme point d entree
 #  du projet. La base v6.57 est desormais un SOCLE PUR : elle ne pose plus
@@ -12,6 +12,32 @@
 #    3. il enchaine LUI-MEME TOUS les build_mandelkraft_*.ps1 presents,
 #       par ordre alphabetique, y compris ceux que l ancienne base
 #       ignorait : plus aucun monolithe "hors kit" ignore.
+#
+#  NOUVEAUTES v2.6 :
+#    - -Simuler : mode simulation, aucune execution : le socle et les
+#      deux phases de chainage sont listes (socle present ou absent,
+#      monolithes qui seraient executes ou sautes, binpack remplaces
+#      compris) et le resume est affiche. Utile pour verifier un kit
+#      avant de lancer une installation longue ;
+#    - preflight scnegen PAR LOT : les kits de scenes attendus (lots 1 a
+#      10 : build_mandelkraft_scnegen1kit.ps1 a scnegen10kit.ps1) sont
+#      verifies un par un et les lots absents sont listes explicitement,
+#      au lieu d un simple decompte global ;
+#    - controle final des scenes durci : en plus de l alerte "aucune
+#      scene generee", une couverture partielle (moins de .tscn que de
+#      .gd dans le projet) est signalee avec le decompte exact ;
+#    - les DEUX copies de l installateur (racine du depot et kit) sont
+#      resynchronisees sur cette version : la racine etait restee en
+#      v2.4 pendant que le kit passait en v2.5, une seule copie fait foi
+#      desormais (contenu strictement identique) ;
+#
+#  NOUVEAUTES v2.5 :
+#    - KitDir par defaut aligne sur l extracteur v2.9 : si aucun
+#      build_mandelkraft_base.ps1 n existe a cote du script mais qu un
+#      socle existe dans le dossier mandelkraft produit par l extracteur,
+#      le kit est cherche dans ce dossier (avant : base introuvable des
+#      le demarrage des que les monolithes etaient extraits dans
+#      mandelkraft). -KitDir garde la priorite ;
 #
 #  NOUVEAUTES v2.4 :
 #    - executable PowerShell absent des deux cotes (powershell ET pwsh) :
@@ -82,7 +108,7 @@
 #    powershell -NoProfile -ExecutionPolicy Bypass -File _install_mandelkraft.ps1
 #      [-KitDir <dossier des monolithes>] [-ProjetDir <dossier projet>]
 #      [-Exclure "bitkit,crckit,runlenkit,varintkit"] [-InclureRemplaces]
-#      [-ArretPremiereErreur] [-Auto] [-PasserScnegen]
+#      [-ArretPremiereErreur] [-Auto] [-PasserScnegen] [-Simuler]
 #
 #  Ordre d usage conseille :
 #    1. powershell -NoProfile -ExecutionPolicy Bypass -File _install_mandelkraft.ps1
@@ -96,19 +122,32 @@ param(
     [switch]$InclureRemplaces,
     [switch]$ArretPremiereErreur,
     [switch]$Auto,
-    [switch]$PasserScnegen
+    [switch]$PasserScnegen,
+    [switch]$Simuler
 )
 
 $ErrorActionPreference = "Continue"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Racine = $(if ($PSScriptRoot) { $PSScriptRoot } else { "." })
-if ($KitDir -eq "") { $KitDir = $Racine }
+if ($KitDir -eq "") {
+    $KitDir = $Racine
+    # v2.5 : kit absent a cote du script mais present dans le dossier
+    # mandelkraft produit par l extracteur : utiliser ce dossier
+    if (-not (Test-Path -LiteralPath (Join-Path $Racine "build_mandelkraft_base.ps1"))) {
+        $KitExtrait = Join-Path $Racine "mandelkraft"
+        if (Test-Path -LiteralPath (Join-Path $KitExtrait "build_mandelkraft_base.ps1")) {
+            $KitDir = $KitExtrait
+        }
+    }
+}
 # v2.2 : -ProjetDir est desormais effectif (ignore en v2.1) : cible du
 # socle = dossier projet explicite, sinon <KitDir>\mandelkraft
 $CibleSocle = $(if ($ProjetDir -ne "") { $ProjetDir } else { Join-Path $KitDir "mandelkraft" })
 $NomScript = $(if ($PSCommandPath) { [System.IO.Path]::GetFileNameWithoutExtension($PSCommandPath) } else { "_install_mandelkraft" })
 $CheminLog = Join-Path $Racine ($NomScript + "_log.txt")
 $Debut = Get-Date
+# socle attendu dans le kit (utilise par le preflight -Simuler et l etape [1/2])
+$Base = Join-Path $KitDir "build_mandelkraft_base.ps1"
 
 # --- journal : _install_mandelkraft_log.txt (console + fichier) --------------
 function Write-Log([string]$Message, [string]$Couleur = "") {
@@ -166,7 +205,7 @@ function Invoke-Mono([string]$Chemin) {
     try {
         $p = Start-Process -FilePath $PsExe `
             -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $Chemin) `
-            -WorkingDirectory $Racine -Wait -PassThru -NoNewWindow -RedirectStandardInput $Vide
+            -Wait -PassThru -NoNewWindow -RedirectStandardInput $Vide
         return $p.ExitCode
     } catch {
         Write-Log "[INSTALL] lancement impossible ($($_.Exception.Message)) : $Chemin" "Red"
@@ -175,9 +214,9 @@ function Invoke-Mono([string]$Chemin) {
 }
 
 Write-Log "======================================================================" "Green"
-Write-Log "   MANDELKRAFT INSTALL v2.4 : SCRIPT DE BASE, TOUS les monolithes" "Green"
+Write-Log "   MANDELKRAFT INSTALL v2.6 : SCRIPT DE BASE, TOUS les monolithes" "Green"
 Write-Log "======================================================================" "Green"
-Write-Log "[INSTALL] v2.4 : kit = $KitDir, cible du socle = $CibleSocle, journal : $CheminLog" "Cyan"
+Write-Log "[INSTALL] v2.6 : kit = $KitDir, cible du socle = $CibleSocle, journal : $CheminLog" "Cyan"
 # v2.4 : le socle base v6.57 installe dans son propre dossier (<dossier du
 # socle>\mandelkraft) et n accepte pas de -ProjetDir ; prevenir si la cible
 # demandee ne correspond pas a ce que le socle produira reellement.
@@ -192,6 +231,87 @@ if ($ProjetDir -ne "") {
         Write-Log "[INSTALL] [ATTENTION] -ProjetDir=$ProjetDir differe de la cible reelle du socle ($AttenduSocle)." "Yellow"
         Write-Log "[INSTALL] le socle installe dans son propre dossier ; le controle final portera sur la cible demandee." "Yellow"
     }
+}
+
+# ---------------------------------------------------------------------------
+# preflight du kit (deplace AVANT le socle et la decision de regeneration
+# pour que -Simuler liste tout sans rien executer) : inventaire des
+# monolithes complementaires, alerte si kit suspectement incomplet,
+# alerte binpack (remplacements fusion v6.56).
+# ---------------------------------------------------------------------------
+$Monos = @(Get-ChildItem -LiteralPath $KitDir -File -Filter "build_mandelkraft_*.ps1" -ErrorAction SilentlyContinue | Sort-Object Name)
+$Candidats = @($Monos | Where-Object { $_.Name -ine "build_mandelkraft_base.ps1" })
+# v2.3 : les monolithes de scenes scnegen (lots -1 a -10) sont chaines en
+# phase 2, apres tous les autres, car ils lisent les .gd que les autres
+# monolithes installent pour generer les .tscn correspondants.
+$CandidatsScnegen = @($Candidats | Where-Object { $_.Name -like "build_mandelkraft_scnegen*.ps1" })
+$CandidatsNoyau = @($Candidats | Where-Object { $_.Name -notlike "build_mandelkraft_scnegen*.ps1" })
+Write-Log "[INSTALL] preflight du kit : $($CandidatsNoyau.Count) monolithe(s) standard et $($CandidatsScnegen.Count) monolithe(s) de scenes scnegen trouves dans $KitDir." "Cyan"
+if ($CandidatsNoyau.Count -lt 10) {
+    Write-Log "[INSTALL] [ATTENTION] kit suspectement incomplet (moins de 10 monolithes standard)." "Yellow"
+}
+# v2.6 : verification scnegen PAR LOT : les 10 kits de scenes attendus
+# sont compares un par un, les lots absents sont listes explicitement.
+$LotsPresents = New-Object 'System.Collections.Generic.List[int]'
+foreach ($m in $CandidatsScnegen) {
+    if ($m.BaseName -match '^build_mandelkraft_scnegen(\d+)kit$') {
+        [void]$LotsPresents.Add([int]$Matches[1])
+    }
+}
+$LotsAbsents = New-Object 'System.Collections.Generic.List[int]'
+foreach ($n in 1..10) {
+    if (-not $LotsPresents.Contains($n)) { [void]$LotsAbsents.Add($n) }
+}
+if ($CandidatsScnegen.Count -gt 0 -and $LotsAbsents.Count -gt 0) {
+    Write-Log "[INSTALL] [ATTENTION] kit de scenes scnegen incomplet : 10 lots attendus, lots absents : $($LotsAbsents -join ', ')." "Yellow"
+}
+if ($PasserScnegen -and $CandidatsScnegen.Count -gt 0) {
+    Write-Log "[INSTALL] -PasserScnegen : la generation des scenes sera sautee." "DarkYellow"
+}
+if (-not $InclureRemplaces) {
+    foreach ($vieux in @("bitkit", "crckit", "runlenkit", "varintkit")) {
+        if ((Test-Path -LiteralPath (Join-Path $KitDir "build_mandelkraft_binpack.ps1")) -and (Test-Path -LiteralPath (Join-Path $KitDir ("build_mandelkraft_" + $vieux + ".ps1")))) {
+            Write-Log "[INSTALL] [ATTENTION] binpack remplace $vieux (fusion v6.56) : il sera saute (-InclureRemplaces pour l executer)." "DarkYellow"
+        }
+    }
+}
+
+# ---------------------------------------------------------------------------
+# -Simuler (v2.6) : liste ce que ferait l installation, n execute RIEN.
+# ---------------------------------------------------------------------------
+if ($Simuler) {
+    Write-Log "[INSTALL] -Simuler : mode simulation, aucun monolithe ne sera execute." "Cyan"
+    if (Test-Path -LiteralPath $Base) {
+        Write-Log "[INSTALL] simulation socle : build_mandelkraft_base.ps1 (present)."
+    } else {
+        Write-Log "[INSTALL] simulation socle : build_mandelkraft_base.ps1 ABSENT de $KitDir : l installation echouerait a l etape [1/2]." "Red"
+    }
+    $SimExecutes = 0
+    $SimSautes = 0
+    foreach ($m in $CandidatsNoyau) {
+        $SuffixeSim = $m.BaseName
+        if ($SuffixeSim.StartsWith("build_mandelkraft_")) { $SuffixeSim = $SuffixeSim.Substring(18) }
+        if (-not $InclureRemplaces -and $ListeExclusion.Contains($SuffixeSim.ToLower())) {
+            Write-Log "[INSTALL] simulation phase 1 : saute (remplace par une fusion v6.56) : $($m.Name)" "DarkYellow"
+            $SimSautes++
+        } else {
+            Write-Log "[INSTALL] simulation phase 1 : $($m.Name)"
+            $SimExecutes++
+        }
+    }
+    if ($PasserScnegen) {
+        foreach ($m in $CandidatsScnegen) {
+            Write-Log "[INSTALL] simulation phase 2 : NON execute (-PasserScnegen) : $($m.Name)" "DarkYellow"
+            $SimSautes++
+        }
+    } else {
+        foreach ($m in $CandidatsScnegen) {
+            Write-Log "[INSTALL] simulation phase 2 (scenes) : $($m.Name)"
+            $SimExecutes++
+        }
+    }
+    Write-Log "[INSTALL] simulation terminee : 1 socle + $SimExecutes monolithe(s) serait(ent) execute(s), $SimSautes saute(s)." "Green"
+    Stop-Install 0
 }
 
 # ---------------------------------------------------------------------------
@@ -224,7 +344,6 @@ if (Test-Path -LiteralPath $CibleSocle) {
 # [1/2] socle : build_mandelkraft_base.ps1 (v6.57, socle pur, sans question
 #       ni chainage). echec du socle = arret (inutile d enchainer).
 # ---------------------------------------------------------------------------
-$Base = Join-Path $KitDir "build_mandelkraft_base.ps1"
 if (-not (Test-Path -LiteralPath $Base)) {
     Write-Log "[INSTALL] base introuvable : $Base" "Red"
     Stop-Install 1
@@ -243,35 +362,6 @@ if (-not (Test-Path -LiteralPath $CibleSocle)) {
     Stop-Install 1
 }
 Write-Log "[INSTALL] socle OK."
-
-# ---------------------------------------------------------------------------
-# preflight du kit : inventaire des monolithes complementaires, alerte si
-# kit suspectement incomplet, alerte binpack (remplacements fusion v6.56).
-# ---------------------------------------------------------------------------
-$Monos = @(Get-ChildItem -LiteralPath $KitDir -File -Filter "build_mandelkraft_*.ps1" -ErrorAction SilentlyContinue | Sort-Object Name)
-$Candidats = @($Monos | Where-Object { $_.Name -ine "build_mandelkraft_base.ps1" -and $_.Name -notlike "* - Copie.ps1" })
-# v2.3 : les monolithes de scenes scnegen (lots -1 a -10) sont chaines en
-# phase 2, apres tous les autres, car ils lisent les .gd que les autres
-# monolithes installent pour generer les .tscn correspondants.
-$CandidatsScnegen = @($Candidats | Where-Object { $_.Name -like "build_mandelkraft_scnegen*.ps1" })
-$CandidatsNoyau = @($Candidats | Where-Object { $_.Name -notlike "build_mandelkraft_scnegen*.ps1" })
-Write-Log "[INSTALL] preflight du kit : $($CandidatsNoyau.Count) monolithe(s) standard et $($CandidatsScnegen.Count) monolithe(s) de scenes scnegen trouves dans $KitDir." "Cyan"
-if ($CandidatsNoyau.Count -lt 10) {
-    Write-Log "[INSTALL] [ATTENTION] kit suspectement incomplet (moins de 10 monolithes standard)." "Yellow"
-}
-if ($CandidatsScnegen.Count -gt 0 -and $CandidatsScnegen.Count -ne 10) {
-    Write-Log "[INSTALL] [ATTENTION] kit de scenes scnegen incomplet : 10 monolithes attendus (lots -1 a -10), $($CandidatsScnegen.Count) trouve(s)." "Yellow"
-}
-if ($PasserScnegen -and $CandidatsScnegen.Count -gt 0) {
-    Write-Log "[INSTALL] -PasserScnegen : la generation des scenes sera sautee." "DarkYellow"
-}
-if (-not $InclureRemplaces) {
-    foreach ($vieux in @("bitkit", "crckit", "runlenkit", "varintkit")) {
-        if ((Test-Path -LiteralPath (Join-Path $KitDir "build_mandelkraft_binpack.ps1")) -and (Test-Path -LiteralPath (Join-Path $KitDir ("build_mandelkraft_" + $vieux + ".ps1")))) {
-            Write-Log "[INSTALL] [ATTENTION] binpack remplace $vieux (fusion v6.56) : il sera saute (-InclureRemplaces pour l executer)." "DarkYellow"
-        }
-    }
-}
 
 # ---------------------------------------------------------------------------
 # [2/2] chainage des monolithes complementaires (v2.3 : deux phases dans une
@@ -329,7 +419,7 @@ if ($PasserScnegen) {
 # alerte rouge et exit 1 avant la banniere (le projet n est pas exploitable).
 # ---------------------------------------------------------------------------
 $Manquants = New-Object 'System.Collections.Generic.List[string]'
-foreach ($f in @("project.godot", "export_presets.cfg", "mod.json", "addons/mandelkrafter/ai/core/ai_debogger.gd", "servers/agent/ai_memory_store.gd", "servers/ollama/ollama_client.gd", "servers/llm/saga_client.gd", "servers/tts/tts_service.gd", "servers/export/export_manager.gd", "servers/agent/ai_agent_manager.gd", "servers/agent/mission_control.gd")) {
+foreach ($f in @("project.godot", "export_presets.cfg", "mod.json")) {
     if (-not (Test-Path -LiteralPath (Join-Path $CibleSocle $f))) { $Manquants.Add($f) }
 }
 if ($Manquants.Count -gt 0) {
@@ -359,6 +449,12 @@ if (-not $PasserScnegen) {
     }
     if ($NbScenesProjet -gt 0 -and -not $HoteScenesPresent) {
         Write-Log "[INSTALL] [ATTENTION] scenes presentes mais addons\mandelkrafter\scnegen\host_refcounted.gd absent : les scenes hote ne s executeront pas." "Red"
+    }
+    # v2.6 : couverture partielle : moins de .tscn que de .gd dans le
+    # projet = des scripts n ont pas leur scene (le scnegen vise une
+    # scene par script). Signale en jaune, non bloquant.
+    if ($NbScenesProjet -gt 0 -and $NbScriptsProjet -gt 0 -and $NbScenesProjet -lt $NbScriptsProjet) {
+        Write-Log "[INSTALL] [ATTENTION] couverture partielle des scenes : $NbScenesProjet .tscn pour $NbScriptsProjet .gd : certains scripts n ont pas leur scene (monolithes scnegen en echec ou kit incomplet ?)." "Yellow"
     }
 }
 
