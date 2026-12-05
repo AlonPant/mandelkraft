@@ -1,0 +1,6 @@
+[GRAVPAINTKIT - integration v1.7 (fiche 1231, lot 124)]
+agentcorekit : dispatcher Nom == 'GRAVPAINTKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/grav_paint.gd')
+TOOL gravpaint_paint -> _h_append (mode add, plafond 256)
+TOOL gravpaint_report -> _h_report
+cmdkit COMMANDS : /gravpaintkit
+i18n fr/en : 2 cles 'GRAVPAINTKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

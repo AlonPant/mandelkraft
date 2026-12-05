@@ -1,0 +1,6 @@
+[LOGQUERYKIT - integration v1.7 (fiche 1252, lot 126)]
+agentcorekit : dispatcher Nom == 'LOGQUERYKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/log_query.gd')
+TOOL logquery_run -> _h_run (mode read, plafond 128)
+TOOL logquery_export -> _h_export
+cmdkit COMMANDS : /logquerykit
+i18n fr/en : 2 cles 'LOGQUERYKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

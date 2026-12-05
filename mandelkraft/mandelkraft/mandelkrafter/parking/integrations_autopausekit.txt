@@ -1,0 +1,6 @@
+[AUTOPAUSEKIT - integration v1.7 (fiche 1206, lot 121)]
+agentcorekit : dispatcher Nom == 'AUTOPAUSEKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/auto_pause.gd')
+TOOL autopause_set -> _h_set (mode add, plafond 256)
+TOOL autopause_report -> _h_report
+cmdkit COMMANDS : /autopausekit
+i18n fr/en : 2 cles 'AUTOPAUSEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

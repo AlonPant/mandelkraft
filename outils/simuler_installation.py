@@ -114,8 +114,8 @@ class Simulateur:
         if expr == "$PSScriptRoot":
             return "@KIT@"
         if expr == "Get-RacineProjet":
-            return "@KIT@/mandelkrafter"
-        if len(expr) >= 2 and expr[0] in "\"'" and expr[-1] == expr[0]:
+            return "@KIT@/mandelkraft"
+        if len(expr) >= 2 and expr[0] in "\"'" and expr[-1] == expr[0] and expr.count(expr[0]) == 2:
             if expr[0] == '"':
                 valeur = desescape(expr[1:-1])
                 if "$" in valeur:
@@ -134,6 +134,11 @@ class Simulateur:
                 vals.append(v)
             if not vals:
                 return None
+            racines = [k for k, v in enumerate(vals)
+                       if isinstance(v, str) and (v.startswith("@KIT@") or v.startswith("@PROJET@"))]
+            if len(vals) > 1 and racines:
+                k = racines[-1]
+                return "/".join(v.replace("\\", "/").strip("/") for v in vals[k:] if v != "")
             return "/".join(v.replace("\\", "/").strip("/") for v in vals if v != "")
         if "+" in expr:
             morceaux = self.split_plus(expr)
@@ -501,18 +506,31 @@ class Simulateur:
     # resolution du chemin + ecriture
     # ------------------------------------------------------------------
     def chemin_absolu(self, cible_base, chemin):
+        ch = chemin.replace("\\", "/")
+        pos = max(ch.rfind("@KIT@"), ch.rfind("@PROJET@"))
+        if pos != -1:
+            if ch[pos:].startswith("@PROJET@"):
+                base = self.projet
+                rel = ch[pos + 8:].strip("/")
+            else:
+                base = self.kit
+                rel = ch[pos + 5:].strip("/")
+            return os.path.normpath(os.path.join(base, rel))
         if cible_base == "@PROJET@":
             base = self.projet
         else:
             base = self.kit
             reste = cible_base
+            posr = max(reste.rfind("@KIT@"), reste.rfind("@PROJET@"))
+            if posr > 0:
+                reste = reste[posr:]
             if reste.startswith("@KIT@"):
                 reste = reste[5:].strip("/")
+            if reste.startswith("@PROJET@"):
+                reste = reste[8:].strip("/")
             if reste not in ("", "."):
                 base = os.path.normpath(os.path.join(base, reste.replace("\\", "/")))
-        rel = chemin.replace("\\", "/").strip("/")
-        if rel.startswith("@KIT@/"):
-            rel = rel[6:]
+        rel = ch.strip("/")
         parties = rel.split("/")
         while parties and parties[0] in ("@KIT@", "@PROJET@"):
             parties.pop(0)
@@ -585,6 +603,10 @@ class Simulateur:
     def ecrire_fichier(self, chemin, contenu, kraft):
         if not contenu.strip():
             self.stats["contenus_vides"] += 1
+            return
+        if re.search(r'["\'+$()]', os.path.basename(chemin)) or not os.path.basename(chemin).strip():
+            self.non_resolus.append(chemin + "  (nom de fichier non resolu)")
+            self.stats["chemins_non_resolus"] += 1
             return
         if not contenu.endswith("\n"):
             contenu += "\n"

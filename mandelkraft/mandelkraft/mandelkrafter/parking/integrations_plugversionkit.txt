@@ -1,0 +1,6 @@
+[PLUGVERSIONKIT - integration v1.7 (fiche 1245, lot 125)]
+agentcorekit : dispatcher Nom == 'PLUGVERSIONKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/plug_version.gd')
+TOOL plugversion_set -> _h_set (mode add, plafond 256)
+TOOL plugversion_migrate -> _h_apply
+cmdkit COMMANDS : /plugversionkit
+i18n fr/en : 2 cles 'PLUGVERSIONKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

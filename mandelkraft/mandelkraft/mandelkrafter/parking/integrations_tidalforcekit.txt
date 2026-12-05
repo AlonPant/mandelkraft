@@ -1,0 +1,6 @@
+[TIDALFORCEKIT - integration v1.7 (fiche 1236, lot 124)]
+agentcorekit : dispatcher Nom == 'TIDALFORCEKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/tidal_force.gd')
+TOOL tidalforce_set -> _h_set (mode add, plafond 256)
+TOOL tidalforce_report -> _h_report
+cmdkit COMMANDS : /tidalforcekit
+i18n fr/en : 2 cles 'TIDALFORCEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

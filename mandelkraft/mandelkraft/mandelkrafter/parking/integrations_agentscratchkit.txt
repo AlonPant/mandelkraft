@@ -1,0 +1,6 @@
+[AGENTSCRATCHKIT - integration v1.7 (fiche 1265, lot 127)]
+agentcorekit : dispatcher Nom == 'AGENTSCRATCHKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/agent_scratch.gd')
+TOOL agentscratch_note -> _h_append (mode add, plafond 256)
+TOOL agentscratch_purge -> _h_reset
+cmdkit COMMANDS : /agentscratchkit
+i18n fr/en : 2 cles 'AGENTSCRATCHKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
