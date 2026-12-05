@@ -89,6 +89,17 @@
 #            mais les appels .NET [System.IO.File]::ReadAllText echouent
 #            avec fichier introuvable) : backslashes des chemins $TargetDir
 #            normalises en slashes ;
+#        20) racine projet des familles ia/ (1000 monolithes) :
+#            $racineProjet = (Get-Item $PSScriptRoot).Parent.FullName
+#            suppose le monolithe un niveau SOUS la racine du projet
+#            (disposition d origine du depot) ; dans le kit extrait, le
+#            projet genere est le SOUS-dossier mandelkraft a cote du
+#            monolithe (CibleSocle de l installateur) : avec .Parent la
+#            racine retombait un cran trop haut et les .gd des familles
+#            ia/ etaient ecrits a cote du kit, hors du projet (elles
+#            echappent a la generation des scenes scnegen qui lit le
+#            projet) :
+#            racine retablie en Join-Path $PSScriptRoot "mandelkraft" ;
 #        7) verificateur r3 : la regex des API Godot 3 interdites scannait
 #           la note de commentaire du fichier (refus systematique) ; les
 #           lignes de commentaire sont desormais exclues du controle ;
@@ -639,6 +650,9 @@ for ($i = 0; $i -lt $Entrees.Count; $i++) {
         # v2.9 regle 13 : verificateurs naifs = retirer les chaines
         # double-quotees du .gd avant comptage des paires
         $L2 = $L.Replace('foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray())', 'foreach ($s in $AllScripts) { $s = [regex]::Replace($s, ''"[^"\r\n]*"'', ''''); foreach ($c in $s.ToCharArray())')
+        if ($L2 -cne $L) { $Reparations++; $L = $L2 }
+        # v2.9 regle 20 : racine projet des familles ia/ = sous-dossier mandelkraft
+        $L2 = $L.Replace('$racineProjet = (Get-Item $PSScriptRoot).Parent.FullName', '$racineProjet = Join-Path $PSScriptRoot "mandelkraft"')
         if ($L2 -cne $L) { $Reparations++; $L = $L2 }
         # v2.9 regle 15 : variables de fusion perdues (historykit, promptkit)
         $L2 = $L.Replace('$AllScripts = @($HistoryStore, $HistoryStoreTest, $CmdHistory, $CmdHistoryTest, $RecentFiles, $RecentFilesTest)', '$AllScripts = @($HistoryStore, $HistoryStoreTest, $CmdHistory, $CmdHistoryTest)')
