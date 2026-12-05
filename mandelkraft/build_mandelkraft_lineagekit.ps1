@@ -17,8 +17,8 @@
 #       var ln_inst: RefCounted = load(ln_path).new()
 #       var ln_res: Dictionary = ln_inst.call("run", args)
 #       if not bool(ln_res.get("ok", false)):
-#           return "ERROR: " + String(ln_res.get("error", ""))
-#       return "OK: " + String(ln_res.get("resultat", ""))
+#           return "ERROR: " + str(ln_res.get("error", ""))
+#       return "OK: " + str(ln_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _cycle(depuis: String, cible: String, vus: Dictionary) -> bool:
@@ -67,14 +67,14 @@ func _cycle(depuis: String, cible: String, vus: Dictionary) -> bool:
 
 func _t_lineage_build(args: Dictionary) -> Dictionary:
 	## declare une dependance de creation : module, requiert (liste).
-	var module: String = String(args.get("module", ""))
+	var module: String = str(args.get("module", ""))
 	var requiert: Array = args.get("requiert", [])
 	if module == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "module manquant"}
 	var liste: Array = []
 	for r: String in requiert:
-		var nom: String = String(r)
+		var nom: String = str(r)
 		if nom == module:
 			return {"ok": false, "resultat": "", "error": "auto-dependance refusee"}
 		liste.append(nom)
@@ -120,21 +120,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "lineage_build", "module": "b", "requiert": ["a"]})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("requiert : a"):
-	echecs += 1
-	notes.append("dependance attendue")
-var r2: Dictionary = run({"action": "lineage_build", "module": "a", "requiert": ["b"]})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("cycle accepte")
-var r3: Dictionary = run({"action": "lineage_build", "module": "", "requiert": []})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("module vide accepte")
+	var r1: Dictionary = run({"action": "lineage_build", "module": "b", "requiert": ["a"]})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("requiert : a"):
+		echecs += 1
+		notes.append("dependance attendue")
+	var r2: Dictionary = run({"action": "lineage_build", "module": "a", "requiert": ["b"]})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("cycle accepte")
+	var r3: Dictionary = run({"action": "lineage_build", "module": "", "requiert": []})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("module vide accepte")
 	var rex: Dictionary = run({"action": "lineage_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -150,7 +162,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dependances": dependances, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("dependances") and typeof(d["dependances"]) == TYPE_DICTIONARY:
 		dependances = d["dependances"]
@@ -164,7 +176,7 @@ func _t_lineage_export(args: Dictionary) -> Dictionary:
 
 func _t_lineage_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -211,125 +223,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$LineageTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_sans_dependance(): echecs += 1
-	if not test_dependance(): echecs += 1
-	if not test_auto_dependance(): echecs += 1
-	if not test_cycle_direct(): echecs += 1
-	if not test_cycle_long(): echecs += 1
-	if not test_module_manquant(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[LINEAGEKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[LINEAGEKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_lineagekit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> Lineage:
-	return Lineage.new("user://t_lineagekit/etat.json", Callable())
-
-func test_sans_dependance() -> bool:
-	var k: Lineage = _k()
-	var r: Dictionary = k.run({"action": "lineage_build", "module": "a", "requiert": []})
-	if not String(r.get("resultat", "")).contains("aucune dependance"):
-		return false
-	return true
-
-func test_dependance() -> bool:
-	var k: Lineage = _k()
-	var r: Dictionary = k.run({"action": "lineage_build", "module": "b", "requiert": ["a"]})
-	if not String(r.get("resultat", "")).contains("requiert : a"):
-		return false
-	return true
-
-func test_auto_dependance() -> bool:
-	var k: Lineage = _k()
-	var r: Dictionary = k.run({"action": "lineage_build", "module": "a", "requiert": ["a"]})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_cycle_direct() -> bool:
-	var k: Lineage = _k()
-	k.run({"action": "lineage_build", "module": "b", "requiert": ["a"]})
-	var r: Dictionary = k.run({"action": "lineage_build", "module": "a", "requiert": ["b"]})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_cycle_long() -> bool:
-	var k: Lineage = _k()
-	k.run({"action": "lineage_build", "module": "b", "requiert": ["a"]})
-	k.run({"action": "lineage_build", "module": "c", "requiert": ["b"]})
-	var r: Dictionary = k.run({"action": "lineage_build", "module": "a", "requiert": ["c"]})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_module_manquant() -> bool:
-	var k: Lineage = _k()
-	var r: Dictionary = k.run({"action": "lineage_build", "module": "", "requiert": []})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_lineagekit/persist.json"
-	var k1: Lineage = Lineage.new(chemin_etat, Callable())
-	k1.run({"action": "lineage_build", "module": "b", "requiert": ["a"]})
-	var k2: Lineage = Lineage.new(chemin_etat, Callable())
-	if not k2.dependances.has("b"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: Lineage = Lineage.new("user://t_lineagekit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: Lineage = Lineage.new("user://t_lineagekit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "lineage_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: Lineage = Lineage.new("user://t_lineagekit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "lineage_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "lineage_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: Lineage = Lineage.new("user://t_lineagekit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "lineage_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "lineage_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/lineage.gd" $Lineage

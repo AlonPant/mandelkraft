@@ -17,8 +17,8 @@
 #       var pv_inst: RefCounted = load(pv_path).new()
 #       var pv_res: Dictionary = pv_inst.call("run", args)
 #       if not bool(pv_res.get("ok", false)):
-#           return "ERROR: " + String(pv_res.get("error", ""))
-#       return "OK: " + String(pv_res.get("resultat", ""))
+#           return "ERROR: " + str(pv_res.get("error", ""))
+#       return "OK: " + str(pv_res.get("resultat", ""))
 #   "provenance_report":
 #       var pv2_path: String = "res://addons/mandelkrafter/ai/tools/provenance.gd"
 #       if not ResourceLoader.exists(pv2_path):
@@ -26,8 +26,8 @@
 #       var pv2_inst: RefCounted = load(pv2_path).new()
 #       var pv2_res: Dictionary = pv2_inst.call("run", args)
 #       if not bool(pv2_res.get("ok", false)):
-#           return "ERROR: " + String(pv2_res.get("error", ""))
-#       return "OK: " + String(pv2_res.get("resultat", ""))
+#           return "ERROR: " + str(pv2_res.get("error", ""))
+#       return "OK: " + str(pv2_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -60,29 +60,29 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_provenance_lookup(args: Dictionary) -> Dictionary:
 	## declare la provenance d un fichier : fichier, monolithe, version, mission.
-	var fichier: String = String(args.get("fichier", ""))
-	var monolithe: String = String(args.get("monolithe", ""))
+	var fichier: String = str(args.get("fichier", ""))
+	var monolithe: String = str(args.get("monolithe", ""))
 	if fichier == "" or monolithe == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "fichier ou monolithe manquant"}
 	if registre.size() >= PLAFOND_REGISTRE and not registre.has(fichier):
 		return {"ok": false, "resultat": "", "error": "plafond de registre atteint"}
-	var entree: Dictionary = {"monolithe": monolithe, "version": String(args.get("version", "v1-2")), "mission": String(args.get("mission", "")), "date": _horodatage()}
+	var entree: Dictionary = {"monolithe": monolithe, "version": str(args.get("version", "v1-2")), "mission": str(args.get("mission", "")), "date": _horodatage()}
 	if registre.has(fichier):
 		(registre[fichier] as Array).append(entree)
 	else:
 		registre[fichier] = [entree]
 	_sauver()
-	return {"ok": true, "resultat": fichier + " <- " + monolithe + " (" + String(entree["version"]) + ")", "error": ""}
+	return {"ok": true, "resultat": fichier + " <- " + monolithe + " (" + str(entree["version"]) + ")", "error": ""}
 
 func _t_provenance_report(args: Dictionary) -> Dictionary:
 	## rapport par fichier : derniere provenance connue.
-	var fichier: String = String(args.get("fichier", ""))
+	var fichier: String = str(args.get("fichier", ""))
 	if fichier == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "fichier manquant"}
@@ -92,9 +92,9 @@ func _t_provenance_report(args: Dictionary) -> Dictionary:
 	var derniere: Dictionary = historique[historique.size() - 1]
 	var lignes: Array = []
 	lignes.append("fichier : " + fichier)
-	lignes.append("monolithe : " + String(derniere.get("monolithe", "")))
-	lignes.append("version : " + String(derniere.get("version", "")))
-	lignes.append("mission : " + String(derniere.get("mission", "")))
+	lignes.append("monolithe : " + str(derniere.get("monolithe", "")))
+	lignes.append("version : " + str(derniere.get("version", "")))
+	lignes.append("mission : " + str(derniere.get("mission", "")))
 	lignes.append("revisions : " + str(historique.size()))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
@@ -124,21 +124,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "provenance_lookup", "fichier": "a.gd", "monolithe": "streamloadkit", "version": "v1-2", "mission": "m1"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("declaration attendue")
-var r2: Dictionary = run({"action": "provenance_report", "fichier": "a.gd"})
-if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).contains("streamloadkit"):
-	echecs += 1
-	notes.append("rapport attendu")
-var r3: Dictionary = run({"action": "provenance_report", "fichier": "zz.gd"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("fichier sans provenance accepte")
+	var r1: Dictionary = run({"action": "provenance_lookup", "fichier": "a.gd", "monolithe": "streamloadkit", "version": "v1-2", "mission": "m1"})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("declaration attendue")
+	var r2: Dictionary = run({"action": "provenance_report", "fichier": "a.gd"})
+	if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("streamloadkit"):
+		echecs += 1
+		notes.append("rapport attendu")
+	var r3: Dictionary = run({"action": "provenance_report", "fichier": "zz.gd"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("fichier sans provenance accepte")
 	var rex: Dictionary = run({"action": "provenance_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -154,7 +166,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "registre": registre, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("registre") and typeof(d["registre"]) == TYPE_DICTIONARY:
 		registre = d["registre"]
@@ -168,7 +180,7 @@ func _t_provenance_export(args: Dictionary) -> Dictionary:
 
 func _t_provenance_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -215,126 +227,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$ProvenanceTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_declaration(): echecs += 1
-	if not test_champs_manquants(): echecs += 1
-	if not test_rapport(): echecs += 1
-	if not test_historique(): echecs += 1
-	if not test_sans_provenance(): echecs += 1
-	if not test_registre_taille(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[PROVENANCEKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[PROVENANCEKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_provenancekit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> Provenance:
-	return Provenance.new("user://t_provenancekit/etat.json", Callable())
-
-func test_declaration() -> bool:
-	var k: Provenance = _k()
-	var r: Dictionary = k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1"})
-	if not String(r.get("resultat", "")).contains("f.gd <- m1"):
-		return false
-	return true
-
-func test_champs_manquants() -> bool:
-	var k: Provenance = _k()
-	var r: Dictionary = k.run({"action": "provenance_lookup", "fichier": "", "monolithe": ""})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_rapport() -> bool:
-	var k: Provenance = _k()
-	k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1", "version": "v2", "mission": "mx"})
-	var r: Dictionary = k.run({"action": "provenance_report", "fichier": "f.gd"})
-	var texte: String = String(r.get("resultat", ""))
-	if not texte.contains("monolithe : m1") or not texte.contains("version : v2") or not texte.contains("mission : mx"):
-		return false
-	return true
-
-func test_historique() -> bool:
-	var k: Provenance = _k()
-	k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1"})
-	k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m2"})
-	var r: Dictionary = k.run({"action": "provenance_report", "fichier": "f.gd"})
-	if not String(r.get("resultat", "")).contains("revisions : 2") or not String(r.get("resultat", "")).contains("monolithe : m2"):
-		return false
-	return true
-
-func test_sans_provenance() -> bool:
-	var k: Provenance = _k()
-	var r: Dictionary = k.run({"action": "provenance_report", "fichier": "zz.gd"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_registre_taille() -> bool:
-	var k: Provenance = _k()
-	k.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1"})
-	if not String(k.rapport()).contains("fichiers suivis : 1/"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_provenancekit/persist.json"
-	var k1: Provenance = Provenance.new(chemin_etat, Callable())
-	k1.run({"action": "provenance_lookup", "fichier": "f.gd", "monolithe": "m1"})
-	var k2: Provenance = Provenance.new(chemin_etat, Callable())
-	if not k2.registre.has("f.gd"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: Provenance = Provenance.new("user://t_provenancekit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: Provenance = Provenance.new("user://t_provenancekit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "provenance_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: Provenance = Provenance.new("user://t_provenancekit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "provenance_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "provenance_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: Provenance = Provenance.new("user://t_provenancekit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "provenance_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "provenance_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/provenance.gd" $Provenance

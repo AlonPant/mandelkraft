@@ -28,7 +28,7 @@ var etapes: Array = []
 var statuts: Dictionary = {}
 var journal: Array = []
 func _t_onboarding_plan(args: Dictionary) -> Dictionary:
-	var etapes_txt: String = String(args.get("etapes", "")).strip_edges()
+	var etapes_txt: String = str(args.get("etapes", "")).strip_edges()
 	if etapes_txt == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "etapes attendues : etapes=cloner,lire"}
@@ -41,21 +41,21 @@ func _t_onboarding_plan(args: Dictionary) -> Dictionary:
 	entrees.append("plan@" + str(liste.size()))
 	return {"ok": true, "resultat": "parcours planifie : " + ", ".join(etapes) + " (" + str(etapes.size()) + " etape(s))", "error": ""}
 func _t_onboarding_track(args: Dictionary) -> Dictionary:
-	var etape: String = String(args.get("etape", "")).strip_edges()
-	var statut: String = String(args.get("statut", "en cours")).strip_edges()
+	var etape: String = str(args.get("etape", "")).strip_edges()
+	var statut: String = str(args.get("statut", "en cours")).strip_edges()
 	if not etapes.has(etape):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "etape hors parcours : " + etape}
 	statuts[etape] = statut
 	var faits: int = 0
 	for e: String in statuts.keys():
-		if String(statuts[e]) == "fait":
+		if str(statuts[e]) == "fait":
 			faits += 1
 	entrees.append("track@" + etape)
 	return {"ok": true, "resultat": "etape suivie : " + etape + " = " + statut + " (" + str(faits) + "/" + str(etapes.size()) + ")", "error": ""}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
-	var valeur: String = String(args.get("valeur", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
+	var valeur: String = str(args.get("valeur", "")).strip_edges()
 	if cle == "" or valeur == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle et valeur requises"}
@@ -72,7 +72,7 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < total:
-		lignes.append(String(journal[i]).split(" ", true, 1)[1])
+		lignes.append(str(journal[i]).split(" ", true, 1)[1])
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(total) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
@@ -82,17 +82,17 @@ func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "chemin": chemin, "config": config, "stats": stats, "entrees": entrees.size(), "journal": journal.size()}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges().to_lower()
+	var motif: String = str(args.get("motif", "")).strip_edges().to_lower()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "motif requis"}
 	var trouves: Array = []
 	for e: String in entrees:
-		if String(e).to_lower().contains(motif):
-			trouves.append("entree : " + String(e))
+		if str(e).to_lower().contains(motif):
+			trouves.append("entree : " + str(e))
 	for j: String in journal:
-		if String(j).to_lower().contains(motif):
-			trouves.append("evenement : " + String(j).split(" ", true, 1)[1])
+		if str(j).to_lower().contains(motif):
+			trouves.append("evenement : " + str(j).split(" ", true, 1)[1])
 	var suite: String = ""
 	if trouves.size() > 0:
 		suite = "\n" + "\n".join(trouves)
@@ -124,11 +124,12 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -154,7 +155,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -166,15 +167,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "onboarding_plan"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
@@ -183,67 +184,66 @@ func self_test() -> String:
 	return ""
 '@
 
-$OnboardingTest = @'
 extends RefCounted
 func test_onboarding_plan() -> String:
 	var k: Onboarding = Onboarding.new()
 	var r: Dictionary = k.run({"etapes": "cloner,lire,premier commit", "action": "onboarding_plan"})
-	if not bool(r.get("ok", false)): return "onboarding_plan : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("parcours planifie"):
-		return "onboarding_plan : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "onboarding_plan : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("parcours planifie"):
+		return "onboarding_plan : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_onboarding_track() -> String:
 	var k: Onboarding = Onboarding.new()
 	k.run({"etapes": "cloner,lire,premier commit", "action": "onboarding_plan"})
 	var r: Dictionary = k.run({"etape": "cloner", "statut": "fait", "action": "onboarding_track"})
-	if not bool(r.get("ok", false)): return "onboarding_track : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("etape suivie"):
-		return "onboarding_track : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "onboarding_track : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("etape suivie"):
+		return "onboarding_track : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: Onboarding = Onboarding.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
-	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("mode = strict"):
-		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
 	var k: Onboarding = Onboarding.new()
 	k.run({"etapes": "cloner,lire,premier commit", "action": "onboarding_plan"})
 	var r: Dictionary = k.run({"action": "journal"})
-	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("evenement"):
-		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
 	var k: Onboarding = Onboarding.new()
 	k.run({"etapes": "cloner,lire,premier commit", "action": "onboarding_plan"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v9-893"):
-		return "export_etat sans version : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-893"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_recherche() -> String:
 	var k: Onboarding = Onboarding.new()
 	k.run({"etapes": "cloner,lire,premier commit", "action": "onboarding_plan"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "onboarding_plan"})
-	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("correspondance"):
-		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("correspondance"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
 	var k: Onboarding = Onboarding.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v9-893"):
-		return "version inattendue : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-893"):
+		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
 	var k: Onboarding = Onboarding.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["onboarding_plan", "onboarding_track", "configurer", "journal", "export_etat", "recherche"]:
-		if not String(r.get("resultat", "")).contains(outil):
+		if not str(r.get("resultat", "")).contains(outil):
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
@@ -282,17 +282,19 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"etapes": "cloner,lire,premier commit", "action": "onboarding_plan"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
 	var k: Onboarding = Onboarding.new()
 	k.run({"etapes": "cloner,lire,premier commit", "action": "onboarding_plan"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
+	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/onboarding.gd" $Onboarding

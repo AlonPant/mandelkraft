@@ -84,7 +84,7 @@ func tronquer_etat(source: Dictionary) -> Dictionary:
 	for clef in clefs:
 		if indice >= MAX_ETAT:
 			break
-		sortie[String(clef)] = source[clef]
+		sortie[str(clef)] = source[clef]
 		indice += 1
 	return sortie
 
@@ -176,7 +176,7 @@ func export_etat() -> String:
 	var clefs: Array = etat.keys()
 	clefs.sort()
 	for clef in clefs:
-		morceaux.append(String(clef) + "=" + String(etat[clef]))
+		morceaux.append(str(clef) + "=" + str(etat[clef]))
 	return saut.join(morceaux)
 
 func reset() -> void:
@@ -360,7 +360,7 @@ func test_extension_10() -> bool:
 func test_extension_11() -> bool:
 	var marqueur: String = "ext_mark_11"
 	configurer("marqueur", marqueur)
-	return String(etat["marqueur"]) == marqueur
+	return str(etat["marqueur"]) == marqueur
 
 func test_extension_12() -> bool:
 	var marqueur: String = "ext_mark_12"

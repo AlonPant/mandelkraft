@@ -21,8 +21,8 @@
 #        var ev_p: RefCounted = load(ev_p_path).new()
 #        var ev_p_res: Dictionary = ev_p.call("run", args)
 #        if not bool(ev_p_res.get("ok", false)):
-#            return "ERROR: " + String(ev_p_res.get("error", ""))
-#        return "OK: " + String(ev_p_res.get("resultat", ""))
+#            return "ERROR: " + str(ev_p_res.get("error", ""))
+#        return "OK: " + str(ev_p_res.get("resultat", ""))
 #    "evict_run": (meme pattern avec addons/mandelkrafter/ai/core/evict_run.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -99,21 +99,21 @@ func _ecrire_atomique(chemin: String, donnees: Dictionary) -> bool:
 	return true
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
-	var chemin: String = String(args.get("store", STORE_DEFAUT))
+	var action: String = str(args.get("action", ""))
+	var chemin: String = str(args.get("store", STORE_DEFAUT))
 	var racine: Dictionary = _lire_store(chemin)
 	var politiques: Dictionary = racine.get("politiques", {}) as Dictionary
 	if action == "declarer":
-		var nom: String = String(args.get("nom", ""))
+		var nom: String = str(args.get("nom", ""))
 		if nom == "":
 			return {"ok": false, "error": "nom de store manquant"}
-		var politique: String = String(args.get("politique", "lru"))
+		var politique: String = str(args.get("politique", "lru"))
 		if not POLITIQUES.has(politique):
 			return {"ok": false, "error": "politique inconnue : " + politique + " (lru, lfu, taille, priorite)"}
 		var plafond: int = clampi(int(args.get("plafond", 100)), 1, 10000)
 		politiques[nom] = {"politique": politique, "plafond": plafond}
 	elif action == "retirer":
-		var nom_r: String = String(args.get("nom", ""))
+		var nom_r: String = str(args.get("nom", ""))
 		if not politiques.has(nom_r):
 			return {"ok": false, "error": "store inconnu : " + nom_r}
 		politiques.erase(nom_r)
@@ -121,7 +121,7 @@ func run(args: Dictionary) -> Dictionary:
 		var lignes: Array = []
 		for nom_l in politiques.keys():
 			var p: Dictionary = politiques[nom_l] as Dictionary
-			lignes.append(nom_l + " : " + String(p.get("politique", "?")) + ", plafond " + str(int(p.get("plafond", 0))))
+			lignes.append(nom_l + " : " + str(p.get("politique", "?")) + ", plafond " + str(int(p.get("plafond", 0))))
 		var journal: Array = racine.get("journal", []) as Array
 		return {"ok": true, "politiques": politiques, "journal_taille": journal.size(), "resultat": "\n".join(lignes) if lignes.size() > 0 else "aucune politique declaree"}
 	else:
@@ -179,7 +179,7 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("retirer : store inconnu accepte")
 	var r10: Dictionary = run({"action": "lister", "store": chemin + ".vide"})
-	if String(r10.get("resultat", "")) != "aucune politique declaree":
+	if str(r10.get("resultat", "")) != "aucune politique declaree":
 		echecs += 1
 		notes.append("lister : store vide mal gere")
 	DirAccess.remove_absolute(chemin)
@@ -187,7 +187,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/evict_policy.gd" $EvictPolicy
+Write-FileUtf8 "addons/mandelkrafter/ai/core/evict_policy.gd" $EvictPolicy
 
 # 2. evict_run.gd : TOOL evict_run
 # ---------------------------------------------------------------------------
@@ -248,19 +248,19 @@ func _cmp_priorite(a: Dictionary, b: Dictionary) -> bool:
 	return int(a.get("priorite", 0)) < int(b.get("priorite", 0))
 
 func run(args: Dictionary) -> Dictionary:
-	var nom: String = String(args.get("store", "defaut"))
+	var nom: String = str(args.get("store", "defaut"))
 	var entrees: Array = args.get("entrees", []) as Array
 	if entrees.is_empty():
 		return {"ok": false, "error": "aucune entree fournie"}
 	var simulation: bool = bool(args.get("simulation", true))
 	var politique: String = "lru"
 	var plafond: int = PLAFOND_DEFAUT
-	var chemin: String = String(args.get("store_path", STORE_DEFAUT))
+	var chemin: String = str(args.get("store_path", STORE_DEFAUT))
 	var racine: Dictionary = _lire_store(chemin)
 	var politiques: Dictionary = racine.get("politiques", {}) as Dictionary
 	if politiques.has(nom):
 		var p: Dictionary = politiques[nom] as Dictionary
-		politique = String(p.get("politique", "lru"))
+		politique = str(p.get("politique", "lru"))
 		plafond = clampi(int(p.get("plafond", PLAFOND_DEFAUT)), 1, 10000)
 	var copie: Array = []
 	for e in entrees:
@@ -276,7 +276,7 @@ func run(args: Dictionary) -> Dictionary:
 	var evincees: Array = []
 	while copie.size() > plafond:
 		var evincee: Dictionary = copie.pop_front() as Dictionary
-		evincees.append(String(evincee.get("cle", "")))
+		evincees.append(str(evincee.get("cle", "")))
 	if not simulation:
 		var journal: Array = racine.get("journal", []) as Array
 		journal.append({"horodatage": _maintenant(args), "store": nom, "politique": politique, "evincees": evincees})
@@ -309,7 +309,7 @@ func self_test() -> Dictionary:
 		{"cle": "c", "dernier_acces": 20, "usages": 9, "taille": 500, "priorite": 2}
 	]
 	var r1: Dictionary = run({"store": "t", "entrees": entrees, "simulation": true, "store_path": chemin})
-	if String(r1.get("politique", "")) != "lru" or (r1.get("evincees", []) as Array) != ["a"]:
+	if str(r1.get("politique", "")) != "lru" or (r1.get("evincees", []) as Array) != ["a"]:
 		echecs += 1
 		notes.append("lru sans politique declaree : a attendu (acces le plus ancien)")
 	var politique_factice: Dictionary = {"politiques": {"t": {"politique": "taille", "plafond": 1}}}
@@ -363,6 +363,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/evict_run.gd" $EvictRun
+Write-FileUtf8 "addons/mandelkrafter/ai/core/evict_run.gd" $EvictRun
 
 Write-Host "[EVICTKIT] termine." -ForegroundColor Cyan

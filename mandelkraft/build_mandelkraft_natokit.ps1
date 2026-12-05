@@ -16,8 +16,8 @@
 #        var ne: RefCounted = load(ne_path).new()
 #        var ne_res: Dictionary = ne.call("run", args)
 #        if not bool(ne_res.get("ok", false)):
-#            return "ERROR: " + String(ne_res.get("error", ""))
-#        return "OK: " + String(ne_res.get("resultat", ""))
+#            return "ERROR: " + str(ne_res.get("error", ""))
+#        return "OK: " + str(ne_res.get("resultat", ""))
 #    "nato_decode": (meme pattern avec addons/mandelkrafter/ai/tools/nato_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -70,7 +70,7 @@ const LETTRES: PackedStringArray = ["Alfa", "Bravo", "Charlie", "Delta", "Echo",
 const CHIFFRES: PackedStringArray = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Niner"]
 
 func run(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", "")).to_upper()
+	var texte: String = str(args.get("texte", "")).to_upper()
 	if texte == "":
 		return {"ok": false, "error": "argument texte requis"}
 	if texte.length() > PLAFOND:
@@ -94,11 +94,11 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"texte": "AB"})
-	if String(r.get("resultat", "")) != "Alfa Bravo":
+	if str(r.get("resultat", "")) != "Alfa Bravo":
 		echecs += 1
 		notes.append("AB : attendu 'Alfa Bravo'")
 	var r2: Dictionary = run({"texte": "Z9"})
-	if String(r2.get("resultat", "")) != "Zulu Niner":
+	if str(r2.get("resultat", "")) != "Zulu Niner":
 		echecs += 1
 		notes.append("Z9 : attendu 'Zulu Niner'")
 	var r3: Dictionary = run({"texte": "a-1"})
@@ -112,11 +112,12 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/nato_encode.gd" $NatoEncode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/nato_encode.gd" $NatoEncode
 
 # 2. nato_decode.gd : TOOL nato_decode (compagnon)
 # ---------------------------------------------------------------------------
 $NatoDecode = @'
+extends RefCounted
 extends RefCounted
 ## nato_decode : inverse de l epelage OCSAN (module natokit).
 ## v1.0 : accepte la casse quelconque, mots separes par des espaces,
@@ -132,7 +133,7 @@ const TABLE: Dictionary = {
 }
 
 func run(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", "")).strip_edges()
+	var texte: String = str(args.get("texte", "")).strip_edges()
 	if texte == "":
 		return {"ok": false, "error": "argument texte requis"}
 	var mots: PackedStringArray = texte.to_lower().split(" ", false)
@@ -141,8 +142,8 @@ func run(args: Dictionary) -> Dictionary:
 	var sortie: String = ""
 	var ignores: int = 0
 	for mot in mots:
-		if TABLE.has(String(mot)):
-			sortie += String(TABLE[String(mot)])
+		if TABLE.has(str(mot)):
+			sortie += str(TABLE[str(mot)])
 		else:
 			ignores += 1
 	if sortie == "":
@@ -153,13 +154,13 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"texte": "Alfa Bravo Charlie"})
-	if String(r.get("texte", "")) != "ABC":
+	if str(r.get("texte", "")) != "ABC":
 		echecs += 1
-		notes.append("attendu ABC, obtenu " + String(r.get("texte", "")))
+		notes.append("attendu ABC, obtenu " + str(r.get("texte", "")))
 	var r2: Dictionary = run({"texte": "zulu niner"})
-	if String(r2.get("texte", "")) != "Z9":
+	if str(r2.get("texte", "")) != "Z9":
 		echecs += 1
-		notes.append("attendu Z9, obtenu " + String(r2.get("texte", "")))
+		notes.append("attendu Z9, obtenu " + str(r2.get("texte", "")))
 	var r3: Dictionary = run({"texte": "alfa inconnu bravo"})
 	if int(r3.get("ignores", -1)) != 1:
 		echecs += 1
@@ -169,8 +170,8 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("texte vide accepte")
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
-'@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/nato_decode.gd" $NatoDecode
+
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/nato_decode.gd" $NatoDecode
 
 Write-Host "[NATOKIT] termine." -ForegroundColor Cyan

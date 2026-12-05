@@ -155,7 +155,7 @@ func vers_dico() -> Dictionary:
 
 func charger_dico(d: Dictionary) -> bool:
 	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
-	if String(d.get("marqueur", "")) != "v6-50":
+	if str(d.get("marqueur", "")) != "v6-50":
 		return false
 	var p: Variant = d.get("prompts", null)
 	var m: Variant = d.get("modeles", null)
@@ -184,7 +184,7 @@ func _conv_str(a: Variant) -> PackedStringArray:
 	var r: PackedStringArray = PackedStringArray()
 	r.resize(a.size())
 	for i: int in range(a.size()):
-		r[i] = String(a[i])
+		r[i] = str(a[i])
 	return r
 
 func _conv_i64(a: Variant) -> PackedInt64Array:
@@ -224,9 +224,9 @@ func test_pousser_et_suivant() -> String:
 	var s: Dictionary = q.suivant()
 	if not bool(s.get("ok", false)):
 		return "la consommation devrait reussir"
-	if String(s.get("prompt", "")) != "bonjour":
+	if str(s.get("prompt", "")) != "bonjour":
 		return "le prompt consomme devrait etre bonjour"
-	if String(s.get("modele", "")) != "m1":
+	if str(s.get("modele", "")) != "m1":
 		return "le modele consomme devrait etre m1"
 	return ""
 
@@ -237,11 +237,11 @@ func test_priorite_puis_anciennete() -> String:
 	q.pousser("c", "m", 2)
 	q.pousser("d", "m", 0)
 	var s: Dictionary = q.suivant()
-	if String(s.get("prompt", "")) != "b":
+	if str(s.get("prompt", "")) != "b":
 		return "la priorite 0 la plus ancienne devrait sortir d abord"
 	q.terminer(int(s.get("id", -1)))
 	var s2: Dictionary = q.suivant()
-	if String(s2.get("prompt", "")) != "d":
+	if str(s2.get("prompt", "")) != "d":
 		return "la seconde priorite 0 devrait sortir ensuite"
 	return ""
 

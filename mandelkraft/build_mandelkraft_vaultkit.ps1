@@ -67,8 +67,8 @@ func _load_vault() -> Array:
 			var raw_tags: Variant = it.get("tags", [])
 			if raw_tags is Array:
 				for tg in raw_tags:
-					tags.append(String(tg))
-			out.append({"nom": String(it["nom"]), "code": String(it["code"]), "tags": tags, "date": String(it.get("date", ""))})
+					tags.append(str(tg))
+			out.append({"nom": str(it["nom"]), "code": str(it["code"]), "tags": tags, "date": str(it.get("date", ""))})
 	return out
 
 func _save_vault(items: Array) -> Dictionary:
@@ -85,7 +85,7 @@ func _save_vault(items: Array) -> Dictionary:
 func _parse_tags(tags: String) -> Array:
 	var clean: Array = []
 	for tg in tags.split(","):
-		var t: String = String(tg).strip_edges().to_lower()
+		var t: String = str(tg).strip_edges().to_lower()
 		if t != "" and not clean.has(t):
 			clean.append(t)
 	return clean
@@ -104,7 +104,7 @@ func add(nom: String, code: String, tags: String) -> Dictionary:
 	var replaced: bool = false
 	var kept: Array = []
 	for it in items:
-		if String(it.get("nom", "")) == n:
+		if str(it.get("nom", "")) == n:
 			replaced = true
 			kept.append(entry)
 		else:
@@ -113,7 +113,7 @@ func add(nom: String, code: String, tags: String) -> Dictionary:
 		kept.append(entry)
 	var res: Dictionary = _save_vault(kept)
 	if not bool(res.get("ok", false)):
-		out["error"] = String(res.get("error", ""))
+		out["error"] = str(res.get("error", ""))
 		return out
 	out["ok"] = true
 	out["remplace"] = replaced
@@ -123,7 +123,7 @@ func get_snippet(nom: String) -> Dictionary:
 	var out: Dictionary = {"ok": false, "error": "", "snippet": {}}
 	var n: String = nom.strip_edges()
 	for it in _load_vault():
-		if String(it.get("nom", "")) == n:
+		if str(it.get("nom", "")) == n:
 			out["ok"] = true
 			out["snippet"] = it
 			return out
@@ -135,7 +135,7 @@ func list_all() -> Dictionary:
 	var resume: Array = []
 	for it in items:
 		var td: Dictionary = it
-		resume.append({"nom": String(td.get("nom", "")), "tags": td.get("tags", []), "lignes": String(td.get("code", "")).split("\n").size()})
+		resume.append({"nom": str(td.get("nom", "")), "tags": td.get("tags", []), "lignes": str(td.get("code", "")).split("\n").size()})
 	return {"ok": true, "error": "", "snippets": resume}
 
 func search(requete: String) -> Dictionary:
@@ -147,12 +147,12 @@ func search(requete: String) -> Dictionary:
 	var found: Array = []
 	for it in _load_vault():
 		var td: Dictionary = it
-		if String(td.get("nom", "")).to_lower().contains(q):
-			found.append(String(td.get("nom", "")))
+		if str(td.get("nom", "")).to_lower().contains(q):
+			found.append(str(td.get("nom", "")))
 			continue
 		for tg in td.get("tags", []):
-			if String(tg).to_lower().contains(q):
-				found.append(String(td.get("nom", "")))
+			if str(tg).to_lower().contains(q):
+				found.append(str(td.get("nom", "")))
 				break
 	out["ok"] = true
 	out["resultats"] = found
@@ -164,7 +164,7 @@ func remove(nom: String) -> Dictionary:
 	var kept: Array = []
 	var removed: bool = false
 	for it in _load_vault():
-		if String(it.get("nom", "")) == n:
+		if str(it.get("nom", "")) == n:
 			removed = true
 		else:
 			kept.append(it)
@@ -173,7 +173,7 @@ func remove(nom: String) -> Dictionary:
 		return out
 	var res: Dictionary = _save_vault(kept)
 	if not bool(res.get("ok", false)):
-		out["error"] = String(res.get("error", ""))
+		out["error"] = str(res.get("error", ""))
 		return out
 	out["ok"] = true
 	return out
@@ -205,17 +205,17 @@ func test_add_et_get() -> String:
 	var r: Dictionary = sv.call("add", "tween cam", "var t: Tween = create_tween()", "godot, camera")
 	if not bool(r.get("ok", false)):
 		_clean()
-		return "add attendu ok : " + String(r.get("error", ""))
+		return "add attendu ok : " + str(r.get("error", ""))
 	var sv2: RefCounted = _fresh()
 	var g: Dictionary = sv2.call("get_snippet", "tween cam")
 	_clean()
 	if not bool(g.get("ok", false)):
 		return "snippet attendu apres relecture"
 	var sn: Dictionary = g.get("snippet", {})
-	if String(sn.get("code", "")) != "var t: Tween = create_tween()":
+	if str(sn.get("code", "")) != "var t: Tween = create_tween()":
 		return "code attendu apres relecture"
 	var tags: Array = sn.get("tags", [])
-	if tags.size() != 2 or String(tags[0]) != "godot":
+	if tags.size() != 2 or str(tags[0]) != "godot":
 		return "tags attendus : godot, camera"
 	return ""
 
@@ -232,7 +232,7 @@ func test_mise_a_jour() -> String:
 	_clean()
 	if items.size() != 1:
 		return "un seul snippet devrait rester, obtenu : " + str(items.size())
-	if String(items[0].get("nom", "")) != "patch":
+	if str(items[0].get("nom", "")) != "patch":
 		return "le snippet patch devrait rester"
 	return ""
 
@@ -250,7 +250,7 @@ func test_recherche() -> String:
 	_clean()
 	if int(par_nom.get("resultats", []).size()) != 1:
 		return "recherche par nom insensible a la casse attendue"
-	if int(par_tag.get("resultats", []).size()) != 1 or String(par_tag.get("resultats", [])[0]) != "levenshtein":
+	if int(par_tag.get("resultats", []).size()) != 1 or str(par_tag.get("resultats", [])[0]) != "levenshtein":
 		return "recherche par tag attendue"
 	return ""
 
@@ -266,11 +266,11 @@ func test_remove_et_liste() -> String:
 	var r: Dictionary = sv.call("remove", "a")
 	if not bool(r.get("ok", false)):
 		_clean()
-		return "remove attendu ok : " + String(r.get("error", ""))
+		return "remove attendu ok : " + str(r.get("error", ""))
 	var l: Dictionary = sv.call("list_all")
 	var items: Array = l.get("snippets", [])
 	_clean()
-	if items.size() != 1 or String(items[0].get("nom", "")) != "b":
+	if items.size() != 1 or str(items[0].get("nom", "")) != "b":
 		return "seul le snippet b devrait rester"
 	return ""
 '@
@@ -336,8 +336,8 @@ func list_all() -> Array:
 	return out
 
 func _tri(a: Dictionary, b: Dictionary) -> bool:
-	var ca: String = String(a.get("chemin", ""))
-	var cb: String = String(b.get("chemin", ""))
+	var ca: String = str(a.get("chemin", ""))
+	var cb: String = str(b.get("chemin", ""))
 	if ca == cb:
 		return int(a.get("ligne", 0)) < int(b.get("ligne", 0))
 	return ca < cb
@@ -347,7 +347,7 @@ func for_file(chemin: String) -> Array:
 	var out: Array = []
 	for k in _signets:
 		var s: Dictionary = _signets[k] as Dictionary
-		if String(s.get("chemin", "")) == c:
+		if str(s.get("chemin", "")) == c:
 			out.append(s)
 	out.sort_custom(Callable(self, "_tri"))
 	return out
@@ -359,7 +359,7 @@ func search(mot: String) -> Array:
 		return out
 	for k in _signets:
 		var s: Dictionary = _signets[k] as Dictionary
-		if String(s.get("chemin", "")).to_lower().contains(m) or String(s.get("note", "")).to_lower().contains(m):
+		if str(s.get("chemin", "")).to_lower().contains(m) or str(s.get("note", "")).to_lower().contains(m):
 			out.append(s)
 	out.sort_custom(Callable(self, "_tri"))
 	return out
@@ -418,7 +418,7 @@ func test_add() -> String:
 	var b: RefCounted = _bs()
 	var r: Dictionary = b.call("add", "res://a.gd", 12, "point d entree")
 	if not bool(r.get("ok", false)):
-		return "add devrait reussir : " + String(r.get("error", ""))
+		return "add devrait reussir : " + str(r.get("error", ""))
 	if b.call("count") != 1:
 		return "1 signet attendu"
 	return ""
@@ -433,7 +433,7 @@ func test_doublon_mise_a_jour() -> String:
 	if b.call("count") != 1:
 		return "le doublon ne devrait pas creer un 2e signet"
 	var liste: Array = b.call("list_all")
-	if String((liste[0] as Dictionary).get("note", "")) != "nouvelle note":
+	if str((liste[0] as Dictionary).get("note", "")) != "nouvelle note":
 		return "la note devrait avoir ete remplacee"
 	return ""
 
@@ -456,7 +456,7 @@ func test_liste_triee() -> String:
 	var liste: Array = b.call("list_all")
 	if liste.size() != 3:
 		return "3 signets attendus"
-	if String((liste[0] as Dictionary).get("chemin", "")) != "res://a.gd":
+	if str((liste[0] as Dictionary).get("chemin", "")) != "res://a.gd":
 		return "le tri par chemin devrait venir d abord"
 	if int((liste[0] as Dictionary).get("ligne", 0)) != 3:
 		return "le tri par ligne devrait suivre dans le meme chemin"
@@ -497,7 +497,7 @@ func test_persistance() -> String:
 	if b2.call("count") != 1:
 		return "le signet devrait survivre a une nouvelle instance"
 	var liste: Array = b2.call("list_all")
-	if String((liste[0] as Dictionary).get("note", "")) != "persiste":
+	if str((liste[0] as Dictionary).get("note", "")) != "persiste":
 		return "la note rechargee devrait correspondre"
 	return ""
 
@@ -575,7 +575,7 @@ func compacte(objectif: String, historique: Array, plafond: int = PLAFOND_DEFAUT
 		return {"ok": true, "texte": "objectif : " + objectif, "avant": 0, "apres": objectif.length() + 11, "compacts": 0}
 	var avant: int = objectif.length()
 	for h in historique:
-		avant += String(h).length() + 1
+		avant += str(h).length() + 1
 	var garder: int = GARDER_DERNIERS
 	if garder > historique.size():
 		garder = historique.size()
@@ -584,13 +584,13 @@ func compacte(objectif: String, historique: Array, plafond: int = PLAFOND_DEFAUT
 	if anciens > 0:
 		lignes += "tours anterieurs (" + str(anciens) + ", compresses) :\n"
 		for i in range(anciens):
-			var ligne: String = String(historique[i]).split("\n")[0]
+			var ligne: String = str(historique[i]).split("\n")[0]
 			if ligne.length() > 120:
 				ligne = ligne.substr(0, 120)
 			lignes += "- " + ligne + "\n"
 	lignes += "dernieres observations :\n"
 	for i in range(anciens, historique.size()):
-		lignes += String(historique[i]) + "\n"
+		lignes += str(historique[i]) + "\n"
 	var texte: String = lignes.strip_edges()
 	var apres: int = texte.length()
 	if apres > plafond:
@@ -600,7 +600,7 @@ func compacte(objectif: String, historique: Array, plafond: int = PLAFOND_DEFAUT
 
 func report(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
-		return "contexte : REFUS " + String(r.get("erreur", "?"))
+		return "contexte : REFUS " + str(r.get("erreur", "?"))
 	return "contexte : " + str(int(r.get("avant", 0))) + " -> " + str(int(r.get("apres", 0))) + " caracteres, " + str(int(r.get("compacts", 0))) + " tour(s) compact(s)"
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/context_compactor.gd" $ContextCompactor
@@ -624,7 +624,7 @@ func test_historique_vide() -> String:
 	var r: Dictionary = t.call("compacte", "faire x", [])
 	if not bool(r.get("ok", false)):
 		return "historique vide : ok attendu"
-	if not String(r.get("texte", "")).begins_with("objectif : faire x"):
+	if not str(r.get("texte", "")).begins_with("objectif : faire x"):
 		return "historique vide : objectif seul attendu"
 	return ""
 
@@ -636,7 +636,7 @@ func test_compaction() -> String:
 		return "compaction : echec"
 	if int(r.get("compacts", 0)) != 2:
 		return "compaction : 2 tours compresses attendus"
-	var txt: String = String(r.get("texte", ""))
+	var txt: String = str(r.get("texte", ""))
 	if not txt.contains("tour 1 : lecture du fichier principal"):
 		return "compaction : premiere ligne du tour 1 attendue"
 	if txt.contains("detail"):
@@ -646,7 +646,7 @@ func test_compaction() -> String:
 func test_dernieres_intactes() -> String:
 	var t: RefCounted = _tool()
 	var hist: Array = ["a", "b", "c", "observation recente\navec detail"]
-	var txt: String = String(t.call("compacte", "obj", hist).get("texte", ""))
+	var txt: String = str(t.call("compacte", "obj", hist).get("texte", ""))
 	if not txt.contains("observation recente\navec detail"):
 		return "dernieres observations : intactes attendues"
 	return ""
@@ -670,14 +670,14 @@ func test_taille_reduite() -> String:
 func test_report_ok() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("compacte", "obj", ["a", "b", "c", "d"])
-	if not String(t.call("report", r)).contains("tour(s) compact(s)"):
+	if not str(t.call("report", r)).contains("tour(s) compact(s)"):
 		return "report : format inattendu"
 	return ""
 
 func test_report_refus() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("compacte", "", [])
-	if not String(t.call("report", r)).begins_with("contexte : REFUS"):
+	if not str(t.call("report", r)).begins_with("contexte : REFUS"):
 		return "report refus : inattendu"
 	return ""
 '@

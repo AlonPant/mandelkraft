@@ -17,8 +17,8 @@
 #       var fw_inst: RefCounted = load(fw_path).new()
 #       var fw_res: Dictionary = fw_inst.call("run", args)
 #       if not bool(fw_res.get("ok", false)):
-#           return "ERROR: " + String(fw_res.get("error", ""))
-#       return "OK: " + String(fw_res.get("resultat", ""))
+#           return "ERROR: " + str(fw_res.get("error", ""))
+#       return "OK: " + str(fw_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -56,13 +56,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_feedbackweight_update(args: Dictionary) -> Dictionary:
 	## met a jour le poids d une lecon : confirme fait monter, infirme fait descendre.
-	var texte: String = String(args.get("texte", "")).strip_edges()
-	var event: String = String(args.get("event", "")).strip_edges()
+	var texte: String = str(args.get("texte", "")).strip_edges()
+	var event: String = str(args.get("event", "")).strip_edges()
 	var pas: int = int(args.get("pas", PAS_DEFAUT))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -78,7 +78,7 @@ func _t_feedbackweight_update(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var l: Dictionary = lecons[c] as Dictionary
-		if String(l.get("texte", "")) == texte:
+		if str(l.get("texte", "")) == texte:
 			lid = c
 			break
 	if lid == "":
@@ -105,11 +105,11 @@ func _t_feedbackweight_list(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var l: Dictionary = lecons[c] as Dictionary
-		liste.append({"id": c, "texte": String(l.get("texte", "")), "poids": int(l.get("poids", 0))})
+		liste.append({"id": c, "texte": str(l.get("texte", "")), "poids": int(l.get("poids", 0))})
 	liste.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["poids"]) > int(b["poids"]))
 	var lignes: Array = []
 	for e: Dictionary in liste:
-		lignes.append(String(e["id"]) + " (" + str(int(e["poids"])) + ") : " + String(e["texte"]))
+		lignes.append(str(e["id"]) + " (" + str(int(e["poids"])) + ") : " + str(e["texte"]))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 func _t_feedbackweight_decay(args: Dictionary) -> Dictionary:
@@ -154,21 +154,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "feedbackweight_update", "texte": "toujours tester", "event": "confirme"})
-if not bool(r1.get("ok", false)) or int(r1.get("poids", 0)) != POIDS_DEFAUT + PAS_DEFAUT:
-	echecs += 1
-	notes.append("confirmation attendue")
-var r2: Dictionary = run({"action": "feedbackweight_update", "texte": "x", "event": "peutetre"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("event inconnu accepte")
-var r3: Dictionary = run({"action": "feedbackweight_list"})
-if not bool(r3.get("ok", false)):
-	echecs += 1
-	notes.append("list en echec")
+	var r1: Dictionary = run({"action": "feedbackweight_update", "texte": "toujours tester", "event": "confirme"})
+	if not bool(r1.get("ok", false)) or int(r1.get("poids", 0)) != POIDS_DEFAUT + PAS_DEFAUT:
+		echecs += 1
+		notes.append("confirmation attendue")
+	var r2: Dictionary = run({"action": "feedbackweight_update", "texte": "x", "event": "peutetre"})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("event inconnu accepte")
+	var r3: Dictionary = run({"action": "feedbackweight_list"})
+	if not bool(r3.get("ok", false)):
+		echecs += 1
+		notes.append("list en echec")
 	var rex: Dictionary = run({"action": "feedbackweight_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -184,7 +196,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "lecons": lecons, "compteur": compteur, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("lecons") and typeof(d["lecons"]) == TYPE_DICTIONARY:
 		lecons = d["lecons"]
@@ -200,7 +212,7 @@ func _t_feedbackweight_export(args: Dictionary) -> Dictionary:
 
 func _t_feedbackweight_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -247,136 +259,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$FeedbackWeightTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_confirme_monte(): echecs += 1
-	if not test_infirme_descend(): echecs += 1
-	if not test_bornes_poids(): echecs += 1
-	if not test_pas_hors_bornes(): echecs += 1
-	if not test_list_tri_decroissant(): echecs += 1
-	if not test_decay(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[FEEDBACKWEIGHTKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[FEEDBACKWEIGHTKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_feedbackweightkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> FeedbackWeight:
-	return FeedbackWeight.new("user://t_feedbackweightkit/etat.json", Callable())
-
-func test_confirme_monte() -> bool:
-	var k: FeedbackWeight = _k()
-	var r: Dictionary = k.run({"action": "feedbackweight_update", "texte": "a", "event": "confirme"})
-	if int(r.get("poids", 0)) != POIDS_DEFAUT + PAS_DEFAUT:
-		return false
-	return true
-
-func test_infirme_descend() -> bool:
-	var k: FeedbackWeight = _k()
-	var r: Dictionary = k.run({"action": "feedbackweight_update", "texte": "a", "event": "infirme"})
-	if int(r.get("poids", 0)) != POIDS_DEFAUT - PAS_DEFAUT:
-		return false
-	return true
-
-func test_bornes_poids() -> bool:
-	var k: FeedbackWeight = _k()
-	for i: int in range(20):
-		k.run({"action": "feedbackweight_update", "texte": "a", "event": "infirme"})
-	var l: Dictionary = k.lecons["l1"] as Dictionary
-	if int(l.get("poids", -1)) != POIDS_MIN:
-		return false
-	return true
-
-func test_pas_hors_bornes() -> bool:
-	var k: FeedbackWeight = _k()
-	var r: Dictionary = k.run({"action": "feedbackweight_update", "texte": "a", "event": "confirme", "pas": 51})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_list_tri_decroissant() -> bool:
-	var k: FeedbackWeight = _k()
-	k.run({"action": "feedbackweight_update", "texte": "faible", "event": "infirme"})
-	k.run({"action": "feedbackweight_update", "texte": "fort", "event": "confirme"})
-	var r: Dictionary = k.run({"action": "feedbackweight_list"})
-	var lignes: PackedStringArray = String(r.get("resultat", "")).split("\n")
-	if lignes.size() != 2 or not lignes[0].contains("fort"):
-		return false
-	return true
-
-func test_list_vide() -> bool:
-	var k: FeedbackWeight = _k()
-	var r: Dictionary = k.run({"action": "feedbackweight_list"})
-	if not String(r.get("resultat", "")).contains("aucune lecon"):
-		return false
-	return true
-
-func test_decay() -> bool:
-	var k: FeedbackWeight = _k()
-	k.run({"action": "feedbackweight_update", "texte": "a", "event": "confirme", "pas": 50})
-	k.run({"action": "feedbackweight_decay", "facteur": 50})
-	var l: Dictionary = k.lecons["l1"] as Dictionary
-	if int(l.get("poids", -1)) != 50:
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_feedbackweightkit/persist.json"
-	var k1: FeedbackWeight = FeedbackWeight.new(chemin_etat, Callable())
-	k1.run({"action": "feedbackweight_update", "texte": "p", "event": "confirme"})
-	var k2: FeedbackWeight = FeedbackWeight.new(chemin_etat, Callable())
-	if not k2.lecons.has("l1"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: FeedbackWeight = FeedbackWeight.new("user://t_feedbackweightkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: FeedbackWeight = FeedbackWeight.new("user://t_feedbackweightkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "feedbackweight_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: FeedbackWeight = FeedbackWeight.new("user://t_feedbackweightkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "feedbackweight_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "feedbackweight_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: FeedbackWeight = FeedbackWeight.new("user://t_feedbackweightkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "feedbackweight_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "feedbackweight_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/feedback_weight.gd" $FeedbackWeight

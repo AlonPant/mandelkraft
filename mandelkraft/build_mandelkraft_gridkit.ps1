@@ -165,7 +165,7 @@ func vers_dico() -> Dictionary:
 
 func charger_dico(d: Dictionary) -> bool:
 	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
-	if String(d.get("marqueur", "")) != "v6-50":
+	if str(d.get("marqueur", "")) != "v6-50":
 		return false
 	var v: Variant = d.get("_cellules", null)
 	if typeof(v) != TYPE_ARRAY and typeof(v) != TYPE_PACKED_INT32_ARRAY:
@@ -289,7 +289,7 @@ func test_plafond_cellules() -> String:
 func test_rapport() -> String:
 	var g: FlatGrid = _g(4, 4)
 	g.definir(0, 0, 1)
-	if String(g.rapport()).find("4x4") < 0:
+	if str(g.rapport()).find("4x4") < 0:
 		return "le rapport devrait donner les dimensions"
 	return ""
 '@

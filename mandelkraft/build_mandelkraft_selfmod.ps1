@@ -146,7 +146,7 @@ func make_backup(target_path: String) -> Dictionary:
 		var guard: RefCounted = load(guard_path).new()
 		var g_res: Dictionary = guard.call("check_write", target, PackedStringArray(["res://", "user://ia/"]))
 		if not bool(g_res.get("ok", false)):
-			out["error"] = String(g_res.get("error", ""))
+			out["error"] = str(g_res.get("error", ""))
 			return out
 	var original: PackedByteArray = FileAccess.get_file_as_bytes(target)
 	if original.size() == 0:
@@ -209,7 +209,7 @@ func restore_last(target_path: String) -> Dictionary:
 	out["backup"] = best
 	return out
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/self_mod.gd" $SelfMod
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/self_mod.gd" $SelfMod
 
 # ---------------------------------------------------------------------------
 # 2. tests/self_mod_test.gd : 4 tests headless (aucun reseau, dossier
@@ -257,7 +257,7 @@ func test_export_zip() -> String:
 	var exists: bool = FileAccess.file_exists(TMP_DIR + "sortie/out.zip")
 	_clean()
 	if not ok_flag:
-		return "export attendu ok : " + String(r.get("error", ""))
+		return "export attendu ok : " + str(r.get("error", ""))
 	if files != 2:
 		return "2 fichiers attendus dans le zip (dossier .godot ignore), obtenu : " + str(files)
 	if not exists:
@@ -270,7 +270,7 @@ func test_export_refus_source_vide() -> String:
 	_clean()
 	if bool(r.get("ok", false)):
 		return "un export sans source doit etre refuse"
-	if String(r.get("error", "")) == "":
+	if str(r.get("error", "")) == "":
 		return "une erreur explicite est attendue"
 	return ""
 
@@ -281,7 +281,7 @@ func test_backup_roundtrip() -> String:
 	var b: Dictionary = m.call("make_backup", target)
 	if not bool(b.get("ok", false)):
 		_clean()
-		return "sauvegarde attendue ok : " + String(b.get("error", ""))
+		return "sauvegarde attendue ok : " + str(b.get("error", ""))
 	var wf: FileAccess = FileAccess.open(target, FileAccess.WRITE)
 	wf.store_string("extends Node2D\n")
 	wf.close()
@@ -289,7 +289,7 @@ func test_backup_roundtrip() -> String:
 	var content: String = FileAccess.get_file_as_string(target)
 	_clean()
 	if not bool(r.get("ok", false)):
-		return "restauration attendue ok : " + String(r.get("error", ""))
+		return "restauration attendue ok : " + str(r.get("error", ""))
 	if content != "extends Node\n":
 		return "le contenu restaure devrait etre le contenu original"
 	return ""
@@ -299,11 +299,11 @@ func test_backup_chemin_vide() -> String:
 	var r: Dictionary = m.call("make_backup", "")
 	if bool(r.get("ok", false)):
 		return "une sauvegarde sans chemin doit etre refusee"
-	if String(r.get("error", "")) == "":
+	if str(r.get("error", "")) == "":
 		return "une erreur explicite est attendue"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/self_mod_test.gd" $SelfModTest
+Write-FileUtf8 "tests/self_mod_test.gd" $SelfModTest
 
 Write-Host "[SELFMOD] Module pret (self_mod.gd + 4 tests ; TOOLs export_godot_project et self_apply branches par le monolithe servers)." -ForegroundColor Green
 
@@ -324,7 +324,6 @@ Write-Host "[SELFMOD] Module pret (self_mod.gd + 4 tests ; TOOLs export_godot_pr
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
 [System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[SANDBOXKIT] installation du monolithe sandbox v6.42..." -ForegroundColor Cyan
@@ -392,10 +391,10 @@ func verifie_mission(chemin: String, mission_id: String) -> Dictionary:
 
 func report(r: Dictionary) -> String:
 	if bool(r.get("ok", false)):
-		return "sandbox : " + String(r.get("chemin", ""))
-	return "sandbox : REFUS " + String(r.get("erreur", "?"))
+		return "sandbox : " + str(r.get("chemin", ""))
+	return "sandbox : REFUS " + str(r.get("erreur", "?"))
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/sandbox.gd" $Sandbox
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/sandbox.gd" $Sandbox
 
 $SandboxTest = @'
 extends RefCounted
@@ -439,7 +438,7 @@ func test_refus_remontee() -> String:
 
 func test_normalise() -> String:
 	var t: RefCounted = _tool()
-	if String(t.call("normalise", "res://workspace//a//b.gd")) != "res://workspace/a/b.gd":
+	if str(t.call("normalise", "res://workspace//a//b.gd")) != "res://workspace/a/b.gd":
 		return "normalise : doubles slashes attendus fondus"
 	return ""
 
@@ -456,14 +455,14 @@ func test_mission() -> String:
 func test_report() -> String:
 	var t: RefCounted = _tool()
 	var ok: Dictionary = t.call("verifie", "res://workspace/a.gd")
-	if not String(t.call("report", ok)).begins_with("sandbox : res://"):
+	if not str(t.call("report", ok)).begins_with("sandbox : res://"):
 		return "report ok : inattendu"
 	var ko: Dictionary = t.call("verifie", "res://main.gd")
-	if not String(t.call("report", ko)).begins_with("sandbox : REFUS"):
+	if not str(t.call("report", ko)).begins_with("sandbox : REFUS"):
 		return "report refus : inattendu"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/sandbox_test.gd" $SandboxTest
+Write-FileUtf8 "tests/sandbox_test.gd" $SandboxTest
 
 
 # ============================================================================
@@ -482,7 +481,6 @@ Write-FileUtf8 "$TargetDir/tests/sandbox_test.gd" $SandboxTest
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
 [System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[WRITELOCKKIT] installation du monolitre verrous v6.42..." -ForegroundColor Cyan
@@ -516,7 +514,7 @@ func acquire(chemin: String, proprietaire: String) -> String:
 		return "REFUS chemin ou proprietaire vide"
 	_mutex.lock()
 	if _detenus.has(chemin):
-		var titulaire: String = String(_detenus[chemin])
+		var titulaire: String = str(_detenus[chemin])
 		_mutex.unlock()
 		if titulaire == proprietaire:
 			return "REFUS deja detenu par " + titulaire
@@ -530,8 +528,8 @@ func release(chemin: String, proprietaire: String) -> String:
 	if not _detenus.has(chemin):
 		_mutex.unlock()
 		return "REFUS non verrouille"
-	if String(_detenus[chemin]) != proprietaire:
-		var titulaire: String = String(_detenus[chemin])
+	if str(_detenus[chemin]) != proprietaire:
+		var titulaire: String = str(_detenus[chemin])
 		_mutex.unlock()
 		return "REFUS detenu par " + titulaire
 	_detenus.erase(chemin)
@@ -542,7 +540,7 @@ func release_tout(proprietaire: String) -> int:
 	var n: int = 0
 	_mutex.lock()
 	for c in _detenus.keys():
-		if String(_detenus[c]) == proprietaire:
+		if str(_detenus[c]) == proprietaire:
 			_detenus.erase(c)
 			n += 1
 	_mutex.unlock()
@@ -550,7 +548,7 @@ func release_tout(proprietaire: String) -> int:
 
 func titulaire(chemin: String) -> String:
 	_mutex.lock()
-	var t: String = String(_detenus.get(chemin, ""))
+	var t: String = str(_detenus.get(chemin, ""))
 	_mutex.unlock()
 	return t
 
@@ -560,7 +558,7 @@ func summary() -> String:
 	_mutex.unlock()
 	return "verrous : " + str(n) + " detenu(s)"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/write_lock.gd" $WriteLock
+Write-FileUtf8 "addons/mandelkrafter/ai/core/write_lock.gd" $WriteLock
 
 $WriteLockTest = @'
 extends RefCounted
@@ -612,19 +610,19 @@ func test_release_tout() -> String:
 	var t: RefCounted = _tool()
 	t.call("acquire", "res://workspace/f1.gd", "agent9")
 
-t.call("acquire", "res://workspace/f2.gd", "agent9")
+	t.call("acquire", "res://workspace/f2.gd", "agent9")
 	t.call("acquire", "res://workspace/f3.gd", "agent8")
 	var n: int = t.call("release_tout", "agent9")
 	if n != 2:
 		return "release_tout : 2 attendus, obtenu " + str(n)
-	if String(t.call("titulaire", "res://workspace/f3.gd")) != "agent8":
+	if str(t.call("titulaire", "res://workspace/f3.gd")) != "agent8":
 		return "release_tout : verrou d autrui conserve attendu"
 	return ""
 
 func test_titulaire() -> String:
 	var t: RefCounted = _tool()
 	t.call("acquire", "res://workspace/g.gd", "agent3")
-	if String(t.call("titulaire", "res://workspace/g.gd")) != "agent3":
+	if str(t.call("titulaire", "res://workspace/g.gd")) != "agent3":
 		return "titulaire : agent3 attendu"
 	if t.call("titulaire", "res://workspace/h.gd") != "":
 		return "titulaire : chaine vide attendue"
@@ -638,7 +636,7 @@ func test_args_vides() -> String:
 		return "proprietaire vide : refus attendu"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/write_lock_test.gd" $WriteLockTest
+Write-FileUtf8 "tests/write_lock_test.gd" $WriteLockTest
 
 # 5. PatchKit (addons/mandelkrafter/ai/tools/patch_kit.gd)
 #    class_name extends RefCounted (pas un autoload). typage strict, ascii,
@@ -699,19 +697,19 @@ func apply_unified(path: String, patch_texte: String) -> Dictionary:
 	var original: String = FileAccess.get_file_as_string(target)
 	var applied: Dictionary = engine.call("apply_unified", original, patch_texte)
 	if not bool(applied.get("ok", false)):
-		out["error"] = String(applied.get("erreur", "patch refuse"))
+		out["error"] = str(applied.get("erreur", "patch refuse"))
 		return out
 	_resolve_selfmod()
 	if selfmod != null:
 		var bak: Dictionary = selfmod.call("make_backup", target)
 		if bool(bak.get("ok", false)):
-			out["backup"] = String(bak.get("backup", ""))
-	var stats: Dictionary = engine.call("stats", original, String(applied.get("texte", "")))
+			out["backup"] = str(bak.get("backup", ""))
+	var stats: Dictionary = engine.call("stats", original, str(applied.get("texte", "")))
 	var wf: FileAccess = FileAccess.open(target, FileAccess.WRITE)
 	if wf == null:
 		out["error"] = "ecriture impossible : " + target
 		return out
-	wf.store_string(String(applied.get("texte", "")))
+	wf.store_string(str(applied.get("texte", "")))
 	wf.close()
 	out["ok"] = true
 	out["path"] = target
@@ -735,9 +733,9 @@ func preview(path: String, patch_texte: String) -> Dictionary:
 	var original: String = FileAccess.get_file_as_string(target)
 	var applied: Dictionary = engine.call("apply_unified", original, patch_texte)
 	if not bool(applied.get("ok", false)):
-		out["error"] = String(applied.get("erreur", "patch refuse"))
+		out["error"] = str(applied.get("erreur", "patch refuse"))
 		return out
-	var patched: String = String(applied.get("texte", ""))
+	var patched: String = str(applied.get("texte", ""))
 	var stats: Dictionary = engine.call("stats", original, patched)
 	out["ok"] = true
 	out["path"] = target
@@ -747,7 +745,7 @@ func preview(path: String, patch_texte: String) -> Dictionary:
 	out["common"] = int(stats.get("common", 0))
 	return out
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/patch_kit.gd" $PatchKit
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/patch_kit.gd" $PatchKit
 
 # ---------------------------------------------------------------------------
 # 6. tests/patch_kit_test.gd : 4 tests headless (moteur et selfmod injectes,
@@ -780,7 +778,7 @@ func test_apply_unified_valide() -> String:
 	var r: Dictionary = pk.call("apply_unified", TMP_FILE, VALID_PATCH)
 	if not bool(r.get("ok", false)):
 		_clean()
-		return "patch valide attendu ok : " + String(r.get("error", ""))
+		return "patch valide attendu ok : " + str(r.get("error", ""))
 	var content: String = FileAccess.get_file_as_string(TMP_FILE)
 	_clean()
 	if not content.contains("var b: int = 20"):
@@ -805,12 +803,12 @@ func test_preview_sans_ecriture() -> String:
 	var content: String = FileAccess.get_file_as_string(TMP_FILE)
 	_clean()
 	if not bool(p.get("ok", false)):
-		return "previsualisation attendue ok : " + String(p.get("error", ""))
+		return "previsualisation attendue ok : " + str(p.get("error", ""))
 	if content != ORIGINAL:
 		return "la previsualisation ne devrait rien ecrire"
 	if int(p.get("added", -1)) != 1 or int(p.get("removed", -1)) != 1:
 		return "stats attendues +1/-1, obtenu : " + str(p)
-	if not String(p.get("texte", "")).contains("var b: int = 20"):
+	if not str(p.get("texte", "")).contains("var b: int = 20"):
 		return "le texte patche devrait contenir la modification"
 	return ""
 
@@ -825,12 +823,12 @@ func test_sauvegarde_prealable() -> String:
 	var r: Dictionary = pk.call("apply_unified", TMP_FILE, VALID_PATCH)
 	_clean()
 	if not bool(r.get("ok", false)):
-		return "application attendue ok : " + String(r.get("error", ""))
-	if String(r.get("backup", "")) != "user://fake.bak":
+		return "application attendue ok : " + str(r.get("error", ""))
+	if str(r.get("backup", "")) != "user://fake.bak":
 		return "la sauvegarde prealable devrait etre signalee : " + str(r)
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/patch_kit_test.gd" $PatchKitTest
+Write-FileUtf8 "tests/patch_kit_test.gd" $PatchKitTest
 # ---------------------------------------------------------------------------
 # 1. delta_serializer.gd : serialisation delta (class_name DeltaSerializer)
 # ---------------------------------------------------------------------------
@@ -878,7 +876,7 @@ func _scan(base: String, dir: String, out: Dictionary, depth: int) -> void:
 			elif _is_tracked(nom):
 				var empreinte: String = FileAccess.get_sha256(chemin)
 				if empreinte != "":
-					out[String(chemin.trim_prefix(base))] = empreinte
+					out[str(chemin.trim_prefix(base))] = empreinte
 		nom = d.get_next()
 	d.list_dir_end()
 
@@ -895,7 +893,7 @@ func delta(ancien: Dictionary, nouveau: Dictionary) -> Dictionary:
 	for cle in nouveau.keys():
 		if not ancien.has(cle):
 			added.append(cle)
-		elif String(ancien[cle]) != String(nouveau[cle]):
+		elif str(ancien[cle]) != str(nouveau[cle]):
 			changed.append(cle)
 	for cle in ancien.keys():
 		if not nouveau.has(cle):
@@ -973,7 +971,7 @@ func _rotate() -> void:
 	## d abord au-dela du plafond.
 	var tags: Array = list_deltas()
 	while tags.size() > MAX_DELTAS:
-		remove_delta(String(tags[0]))
+		remove_delta(str(tags[0]))
 		tags.pop_at(0)
 
 func _ensure_dir() -> void:
@@ -981,7 +979,7 @@ func _ensure_dir() -> void:
 	if not DirAccess.dir_exists_absolute(deltas_dir):
 		DirAccess.make_dir_recursive_absolute(deltas_dir)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/delta_serializer.gd" $DeltaSer
+Write-FileUtf8 "addons/mandelkrafter/ai/core/delta_serializer.gd" $DeltaSer
 
 # ---------------------------------------------------------------------------
 # 2. test_delta_serializer.gd : 6 tests headless
@@ -1059,7 +1057,7 @@ func test_aller_retour() -> String:
 	if not bool(l.get("ok", false)):
 		return "le delta enregistre devrait etre rechargeable"
 	var d: Dictionary = l.get("delta", {})
-	if String(d.get("tag", "")) != "essai":
+	if str(d.get("tag", "")) != "essai":
 		return "le delta recharge devrait conserver son tag"
 	if (d.get("added", []) as Array).size() != 1:
 		return "le delta recharge devrait conserver sa liste added"
@@ -1073,7 +1071,7 @@ func test_inconnu() -> String:
 	var l: Dictionary = k.call("load_delta", "nimporte")
 	if bool(l.get("ok", true)):
 		return "un delta inconnu devrait rendre une erreur"
-	if not String(l.get("error", "")).contains("inconnu"):
+	if not str(l.get("error", "")).contains("inconnu"):
 		return "l erreur devrait nommer le probleme"
 	_purge()
 	return ""
@@ -1092,7 +1090,7 @@ func test_rotation() -> String:
 	if int(k.call("count")) != 32:
 		return "le plafond de 32 deltas devrait etre respecte"
 	var tags: Array = k.call("list_deltas")
-	if String(tags[0]) != "t02":
+	if str(tags[0]) != "t02":
 		return "la rotation devrait retirer les tags les plus anciens d abord (t02 reste premier)"
 	_purge()
 	return ""
@@ -1109,7 +1107,7 @@ func test_suppression() -> String:
 	_purge()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/test_delta_serializer.gd" $TestDelta
+Write-FileUtf8 "tests/test_delta_serializer.gd" $TestDelta
 
 # ---------------------------------------------------------------------------
 # 3. verification du monolithe

@@ -148,6 +148,7 @@ func self_test() -> Dictionary:
 
 $test = @'
 
+
 extends SceneTree
 
 # Harnais headless pour LengthFit (8 tests). Sans class_name. Sans reseau.
@@ -234,7 +235,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-'@
+
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/length_fit.gd" $core
 Write-FileUtf8 "tests/length_fit_test.gd" $test

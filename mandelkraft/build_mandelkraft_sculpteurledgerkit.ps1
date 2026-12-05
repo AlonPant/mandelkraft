@@ -249,27 +249,27 @@ func run(entree: Dictionary) -> Dictionary:
 	var action: String = "sculpteurledger_run"
 	if entree.has("action"):
 		action = str(entree["action"])
-	if action == "sculpteurledger_run"
+	if action == "sculpteurledger_run":
 		return _h_sculpteurledger_run(entree)
-	if action == "sculpteurledger_report"
+	if action == "sculpteurledger_report":
 		return _h_sculpteurledger_report(entree)
-	if action == "statistiques"
+	if action == "statistiques":
 		return statistiques()
-	if action == "paliers"
+	if action == "paliers":
 		return paliers()
-	if action == "calibrage"
+	if action == "calibrage":
 		return calibrage()
-	if action == "export_etat"
+	if action == "export_etat":
 		return export_etat()
-	if action == "recherche"
+	if action == "recherche":
 		return {"touches": recherche_motif(str(entree.get("motif", "")))}
-	if action == "journal"
+	if action == "journal":
 		return {"journal": journal.duplicate()}
-	if action == "configurer"
+	if action == "configurer":
 		return configurer(entree)
-	if action == "aide"
+	if action == "aide":
 		return {"texte": aide()}
-	if action == "reset"
+	if action == "reset":
 		return reset()
 	journaliser("action inconnue : " + action)
 	return {"erreur": "action inconnue", "action": action}

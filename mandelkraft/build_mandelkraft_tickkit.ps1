@@ -60,7 +60,7 @@ func register_phase(nom: String, callable: Callable) -> Dictionary:
 	if phases.size() >= MAX_PHASES:
 		return {"ok": false, "erreur": "plafond de phases atteint"}
 	for p: Dictionary in phases:
-		if String(p.get("nom", "")) == n:
+		if str(p.get("nom", "")) == n:
 			return {"ok": false, "erreur": "phase deja enregistree : " + n}
 	phases.append({"nom": n, "callable": callable})
 	return {"ok": true, "erreur": ""}
@@ -92,9 +92,9 @@ func _un_tick() -> void:
 		var message: String = ""
 		if typeof(rendu) == TYPE_DICTIONARY:
 			duree = int(rendu.get("ms", 0))
-			message = String(rendu.get("message", ""))
+			message = str(rendu.get("message", ""))
 		elif typeof(rendu) == TYPE_STRING:
-			message = String(rendu)
+			message = str(rendu)
 		total_ms += duree
 		if message != "":
 			resultats.append(1)
@@ -134,7 +134,7 @@ func vers_dico() -> Dictionary:
 
 func charger_dico(d: Dictionary) -> bool:
 	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
-	if String(d.get("marqueur", "")) != "v6-50":
+	if str(d.get("marqueur", "")) != "v6-50":
 		return false
 	var ints: Array = ["tick", "accumulateur_ms", "budget_ms", "depassements", "empreinte"]
 	for k: String in ints:
@@ -272,7 +272,7 @@ func test_reinitialiser_et_rapport() -> String:
 	var e: Dictionary = t.etat()
 	if int(e.get("tick", -1)) != 0:
 		return "apres remise a zero le tick devrait valoir 0"
-	if String(t.rapport()).find("tick 0") < 0:
+	if str(t.rapport()).find("tick 0") < 0:
 		return "le rapport devrait afficher tick 0"
 	return ""
 '@

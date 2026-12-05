@@ -2,62 +2,62 @@ extends RefCounted
 func test_abprompt_run() -> String:
 	var k: ABPrompt = ABPrompt.new()
 	var r: Dictionary = k.run({"variantes": "A:resume court,B:resume detaille et structure", "action": "abprompt_run"})
-	if not bool(r.get("ok", false)): return "abprompt_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("test A/B"):
-		return "abprompt_run : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "abprompt_run : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("test A/B"):
+		return "abprompt_run : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_abprompt_verdict() -> String:
 	var k: ABPrompt = ABPrompt.new()
 	k.run({"variantes": "A:resume court,B:resume detaille et structure", "action": "abprompt_run"})
 	var r: Dictionary = k.run({"action": "abprompt_verdict"})
-	if not bool(r.get("ok", false)): return "abprompt_verdict : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("verdict"):
-		return "abprompt_verdict : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "abprompt_verdict : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("verdict"):
+		return "abprompt_verdict : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: ABPrompt = ABPrompt.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
-	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("mode = strict"):
-		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
 	var k: ABPrompt = ABPrompt.new()
 	k.run({"variantes": "A:resume court,B:resume detaille et structure", "action": "abprompt_run"})
 	var r: Dictionary = k.run({"action": "journal"})
-	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("evenement"):
-		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
 	var k: ABPrompt = ABPrompt.new()
 	k.run({"variantes": "A:resume court,B:resume detaille et structure", "action": "abprompt_run"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v9-826"):
-		return "export_etat sans version : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-826"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_recherche() -> String:
 	var k: ABPrompt = ABPrompt.new()
 	k.run({"variantes": "A:resume court,B:resume detaille et structure", "action": "abprompt_run"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "abprompt_run"})
-	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("correspondance"):
-		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("correspondance"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
 	var k: ABPrompt = ABPrompt.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v9-826"):
-		return "version inattendue : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-826"):
+		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
 	var k: ABPrompt = ABPrompt.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["abprompt_run", "abprompt_verdict", "configurer", "journal", "export_etat", "recherche"]:
-		if not String(r.get("resultat", "")).contains(outil):
+		if not str(r.get("resultat", "")).contains(outil):
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
@@ -96,7 +96,7 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"variantes": "A:resume court,B:resume detaille et structure", "action": "abprompt_run"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:

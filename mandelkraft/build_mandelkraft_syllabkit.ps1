@@ -18,8 +18,8 @@
 #        var ss: RefCounted = load(ss_path).new()
 #        var ss_res: Dictionary = ss.call("run", args)
 #        if not bool(ss_res.get("ok", false)):
-#            return "ERROR: " + String(ss_res.get("error", ""))
-#        return "OK: " + String(ss_res.get("resultat", ""))
+#            return "ERROR: " + str(ss_res.get("error", ""))
+#        return "OK: " + str(ss_res.get("resultat", ""))
 #    "syllab_count": (meme pattern avec addons/mandelkrafter/ai/tools/syllab_count.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -81,7 +81,7 @@ func _digramme_en(mot: String, i: int) -> bool:
 		return false
 	var duo: String = mot.substr(i, 2)
 	for d in DIGRAMMES:
-		if duo == String(d):
+		if duo == str(d):
 			return true
 	return false
 
@@ -101,14 +101,14 @@ func _coupures(mot: String) -> PackedInt32Array:
 	return coupes
 
 func run(args: Dictionary) -> Dictionary:
-	var mot: String = String(args.get("mot", "")).to_lower()
+	var mot: String = str(args.get("mot", "")).to_lower()
 	if mot == "":
 		return {"ok": false, "error": "argument mot requis"}
 	if mot.length() > PLAFOND_MOT:
 		return {"ok": false, "error": "plafond de " + str(PLAFOND_MOT) + " caracteres depasse"}
 	for c in mot:
 		if not ((c >= "a" and c <= "z") or c == "-" or c == "'"):
-			return {"ok": false, "error": "lettres a-z uniquement (ascii), caractere refuse : " + String(c)}
+			return {"ok": false, "error": "lettres a-z uniquement (ascii), caractere refuse : " + str(c)}
 	var coupes: PackedInt32Array = _coupures(mot)
 	if coupes.is_empty():
 		return {"ok": true, "syllabes": [mot], "nb": 1, "resultat": mot + " : 1 syllabe"}
@@ -124,17 +124,17 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"mot": "bonjour"})
-	if String(r.get("resultat", "")) != "bon-jour":
+	if str(r.get("resultat", "")) != "bon-jour":
 		echecs += 1
-		notes.append("bonjour : attendu bon-jour, obtenu " + String(r.get("resultat", "")))
+		notes.append("bonjour : attendu bon-jour, obtenu " + str(r.get("resultat", "")))
 	var r2: Dictionary = run({"mot": "chat"})
 	if int(r2.get("nb", 2)) != 1:
 		echecs += 1
 		notes.append("chat : digramme ch inseparable, 1 syllabe attendue")
 	var r3: Dictionary = run({"mot": "ligne"})
-	if String(r3.get("resultat", "")) != "li-gne":
+	if str(r3.get("resultat", "")) != "li-gne":
 		echecs += 1
-		notes.append("ligne : attendu li-gne (gn inseparable), obtenu " + String(r3.get("resultat", "")))
+		notes.append("ligne : attendu li-gne (gn inseparable), obtenu " + str(r3.get("resultat", "")))
 	var e1: Dictionary = run({"mot": "chateau"})
 	if bool(e1.get("ok", true)):
 		echecs += 1
@@ -142,7 +142,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/syllab_split.gd" $SyllabSplit
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/syllab_split.gd" $SyllabSplit
 
 # 2. syllab_count.gd : TOOL syllab_count (compagnon)
 # ---------------------------------------------------------------------------
@@ -157,7 +157,7 @@ const PLAFOND_MOT: int = 64
 const VOYELLES: String = "aeiouy"
 
 func run(args: Dictionary) -> Dictionary:
-	var mot: String = String(args.get("mot", "")).to_lower()
+	var mot: String = str(args.get("mot", "")).to_lower()
 	if mot == "":
 		return {"ok": false, "error": "argument mot requis"}
 	if mot.length() > PLAFOND_MOT:
@@ -190,6 +190,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/syllab_count.gd" $SyllabCount
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/syllab_count.gd" $SyllabCount
 
 Write-Host "[SYLLABKIT] termine." -ForegroundColor Cyan

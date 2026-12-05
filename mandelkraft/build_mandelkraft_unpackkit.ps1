@@ -14,8 +14,8 @@
 #        var zl: RefCounted = load(zl_path).new()
 #        var zl_res: Dictionary = zl.call("run", args)
 #        if not bool(zl_res.get("ok", false)):
-#            return "ERROR: " + String(zl_res.get("error", ""))
-#        return "OK: " + String(zl_res.get("resultat", ""))
+#            return "ERROR: " + str(zl_res.get("error", ""))
+#        return "OK: " + str(zl_res.get("resultat", ""))
 #    "zip_extract": (même pattern avec addons/mandelkrafter/ai/tools/zip_extract.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -65,12 +65,12 @@ extends RefCounted
 const PLAFOND: int = 500
 
 func run(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("path", ""))
+	var chemin: String = str(args.get("path", ""))
 	if chemin == "":
 		return {"ok": false, "error": "argument path manquant"}
 	if not FileAccess.file_exists(chemin):
 		return {"ok": false, "error": "archive inexistante : " + chemin}
-	var z: ZipReader = ZipReader.new()
+	var z: ZIPReader = ZIPReader.new()
 	var err: int = z.open(chemin)
 	if err != OK:
 		return {"ok": false, "error": "archive illisible (code " + str(err) + ") : " + chemin}
@@ -83,7 +83,7 @@ func run(args: Dictionary) -> Dictionary:
 		if i >= PLAFOND:
 			tronque = true
 			break
-		var nom: String = String(entrees[i])
+		var nom: String = str(entrees[i])
 		if nom.ends_with("/"):
 			dossiers.append(nom)
 		else:
@@ -91,7 +91,7 @@ func run(args: Dictionary) -> Dictionary:
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append(str(fichiers.size()) + " fichier(s), " + str(dossiers.size()) + " dossier(s)" + (" (plafond atteint)" if tronque else ""))
 	for v in fichiers:
-		lignes.append("  " + String(v))
+		lignes.append("  " + str(v))
 	return {"ok": true, "fichiers": Array(fichiers), "dossiers": Array(dossiers), "tronque": tronque, "resultat": "\n".join(lignes)}
 
 func self_test() -> Dictionary:
@@ -121,7 +121,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/zip_list.gd" $ZipList
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/zip_list.gd" $ZipList
 
 # 2. zip_extract.gd : TOOL zip_extract (compagnon)
 # ---------------------------------------------------------------------------
@@ -136,15 +136,15 @@ const PLAFOND_FICHIERS: int = 100
 const PLAFOND_OCTETS: int = 67108864
 
 func run(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("path", ""))
+	var chemin: String = str(args.get("path", ""))
 	if chemin == "":
 		return {"ok": false, "error": "argument path manquant"}
 	if not FileAccess.file_exists(chemin):
 		return {"ok": false, "error": "archive inexistante : " + chemin}
-	var dest: String = String(args.get("dest", ""))
+	var dest: String = str(args.get("dest", ""))
 	if dest == "":
 		return {"ok": false, "error": "argument dest manquant"}
-	var z: ZipReader = ZipReader.new()
+	var z: ZIPReader = ZIPReader.new()
 	var err: int = z.open(chemin)
 	if err != OK:
 		return {"ok": false, "error": "archive illisible (code " + str(err) + ") : " + chemin}
@@ -153,7 +153,7 @@ func run(args: Dictionary) -> Dictionary:
 	var total: int = 0
 	var tronque: bool = false
 	for e in entrees:
-		var nom: String = String(e)
+		var nom: String = str(e)
 		if nom.ends_with("/"):
 			continue
 		if ecrits.size() >= PLAFOND_FICHIERS:
@@ -176,7 +176,7 @@ func run(args: Dictionary) -> Dictionary:
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append(str(ecrits.size()) + " fichier(s) extrait(s) vers " + dest + (" (plafond atteint)" if tronque else ""))
 	for v in ecrits:
-		lignes.append("  " + String(v))
+		lignes.append("  " + str(v))
 	return {"ok": true, "fichiers": Array(ecrits), "tronque": tronque, "resultat": "\n".join(lignes)}
 
 ## ecriture atomique : tmp puis rename.
@@ -226,6 +226,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/zip_extract.gd" $ZipExtract
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/zip_extract.gd" $ZipExtract
 
 Write-Host "[UNPACKKIT] termine." -ForegroundColor Cyan

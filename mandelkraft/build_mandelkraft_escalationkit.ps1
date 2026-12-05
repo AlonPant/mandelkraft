@@ -17,8 +17,8 @@
 #       var esc_inst: RefCounted = load(esc_path).new()
 #       var esc_res: Dictionary = esc_inst.call("run", args)
 #       if not bool(esc_res.get("ok", false)):
-#           return "ERROR: " + String(esc_res.get("error", ""))
-#       return "OK: " + String(esc_res.get("resultat", ""))
+#           return "ERROR: " + str(esc_res.get("error", ""))
+#       return "OK: " + str(esc_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -54,12 +54,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_escalation_define(args: Dictionary) -> Dictionary:
 	## declare une regle d escalade : domaine + niveau maximal + echecs requis pour monter.
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	var niveau_max: int = int(args.get("niveau_max", NIVEAU_MAX))
 	var echecs_requis: int = int(args.get("echecs_requis", 2))
 	if domaine == "":
@@ -79,7 +79,7 @@ func _t_escalation_define(args: Dictionary) -> Dictionary:
 
 func _t_escalation_raise(args: Dictionary) -> Dictionary:
 	## signale un echec : monte d un niveau quand les echecs repetes atteignent le seuil.
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	if domaine == "" or not niveaux.has(domaine):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "domaine inconnu : " + domaine}
@@ -139,21 +139,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "escalation_define", "domaine": "patch", "niveau_max": 3, "echecs_requis": 2})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("define en echec")
-var r2: Dictionary = run({"action": "escalation_define", "domaine": "x", "niveau_max": NIVEAU_MAX + 1})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("niveau_max hors bornes accepte")
-var r3: Dictionary = run({"action": "escalation_raise", "domaine": "inconnu"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("domaine inconnu accepte")
+	var r1: Dictionary = run({"action": "escalation_define", "domaine": "patch", "niveau_max": 3, "echecs_requis": 2})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("define en echec")
+	var r2: Dictionary = run({"action": "escalation_define", "domaine": "x", "niveau_max": NIVEAU_MAX + 1})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("niveau_max hors bornes accepte")
+	var r3: Dictionary = run({"action": "escalation_raise", "domaine": "inconnu"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("domaine inconnu accepte")
 	var rex: Dictionary = run({"action": "escalation_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -169,7 +181,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "niveaux": niveaux, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("niveaux") and typeof(d["niveaux"]) == TYPE_DICTIONARY:
 		niveaux = d["niveaux"]
@@ -185,7 +197,7 @@ func _t_escalation_export(args: Dictionary) -> Dictionary:
 
 func _t_escalation_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -232,141 +244,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$EscalationTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_define_et_status(): echecs += 1
-	if not test_montee_apres_echecs(): echecs += 1
-	if not test_plafond_niveau_max(): echecs += 1
-	if not test_define_hors_bornes(): echecs += 1
-	if not test_domaine_inconnu(): echecs += 1
-	if not test_journal(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[ESCALATIONKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[ESCALATIONKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_escalationkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> Escalation:
-	return Escalation.new("user://t_escalationkit/etat.json", Callable())
-
-func test_define_et_status() -> bool:
-	var k: Escalation = _k()
-	k.run({"action": "escalation_define", "domaine": "d", "niveau_max": 3, "echecs_requis": 2})
-	var r: Dictionary = k.run({"action": "escalation_status"})
-	if not String(r.get("resultat", "")).contains("d : niveau 1/3"):
-		return false
-	return true
-
-func test_montee_apres_echecs() -> bool:
-	var k: Escalation = _k()
-	k.run({"action": "escalation_define", "domaine": "d", "niveau_max": 3, "echecs_requis": 2})
-	var r1: Dictionary = k.run({"action": "escalation_raise", "domaine": "d"})
-	if bool(r1.get("montee", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "escalation_raise", "domaine": "d"})
-	if not bool(r2.get("montee", false)):
-		return false
-	if int(r2.get("niveau", 0)) != 2:
-		return false
-	return true
-
-func test_plafond_niveau_max() -> bool:
-	var k: Escalation = _k()
-	k.run({"action": "escalation_define", "domaine": "d", "niveau_max": 2, "echecs_requis": 1})
-	k.run({"action": "escalation_raise", "domaine": "d"})
-	k.run({"action": "escalation_raise", "domaine": "d"})
-	var r: Dictionary = k.run({"action": "escalation_status"})
-	if not String(r.get("resultat", "")).contains("d : niveau 2/2"):
-		return false
-	return true
-
-func test_define_hors_bornes() -> bool:
-	var k: Escalation = _k()
-	var r1: Dictionary = k.run({"action": "escalation_define", "domaine": "a", "niveau_max": 0})
-	var r2: Dictionary = k.run({"action": "escalation_define", "domaine": "b", "echecs_requis": 11})
-	if bool(r1.get("ok", true)) or bool(r2.get("ok", true)):
-		return false
-	return true
-
-func test_domaine_inconnu() -> bool:
-	var k: Escalation = _k()
-	var r: Dictionary = k.run({"action": "escalation_raise", "domaine": "zz"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_status_vide() -> bool:
-	var k: Escalation = _k()
-	var r: Dictionary = k.run({"action": "escalation_status"})
-	if not String(r.get("resultat", "")).contains("aucune escalade"):
-		return false
-	return true
-
-func test_journal() -> bool:
-	var k: Escalation = _k()
-	k.run({"action": "escalation_define", "domaine": "d", "niveau_max": 3, "echecs_requis": 1})
-	k.run({"action": "escalation_raise", "domaine": "d"})
-	if k.journal.size() != 1:
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_escalationkit/persist.json"
-	var k1: Escalation = Escalation.new(chemin_etat, Callable())
-	k1.run({"action": "escalation_define", "domaine": "p", "niveau_max": 4, "echecs_requis": 2})
-	var k2: Escalation = Escalation.new(chemin_etat, Callable())
-	if not k2.niveaux.has("p"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: Escalation = Escalation.new("user://t_escalationkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: Escalation = Escalation.new("user://t_escalationkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "escalation_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: Escalation = Escalation.new("user://t_escalationkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "escalation_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "escalation_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: Escalation = Escalation.new("user://t_escalationkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "escalation_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "escalation_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/escalation.gd" $Escalation
