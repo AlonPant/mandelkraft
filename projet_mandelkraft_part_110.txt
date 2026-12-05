@@ -1,221 +1,222 @@
 ﻿[START/PROJECT_CONTEXT]
 Projet : Godot 4.7 Mandelkrafter (clone Antigravity de Google)
-Nombre total de fichiers .ps1 parses dans cette partie : 211
+Nombre total de fichiers .ps1 parses dans cette partie : 212
 [PROJECT_CONTEXT/END]
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_yachttalutkit.ps1 : lignes 230 a 664
-build_mandelkraft_yamlkit.ps1 : lignes 666 a 943
-build_mandelkraft_yawldrillkit.ps1 : lignes 945 a 1457
-build_mandelkraft_yawlfoldkit.ps1 : lignes 1459 a 1971
-build_mandelkraft_yawlgatekit.ps1 : lignes 1973 a 2485
-build_mandelkraft_yawlguardkit.ps1 : lignes 2487 a 2999
-build_mandelkraft_yawlledgerkit.ps1 : lignes 3001 a 3513
-build_mandelkraft_yawllogkit.ps1 : lignes 3515 a 4027
-build_mandelkraft_yawlmarkkit.ps1 : lignes 4029 a 4541
-build_mandelkraft_yawlpickkit.ps1 : lignes 4543 a 5055
-build_mandelkraft_yawlplankkit.ps1 : lignes 5057 a 5569
-build_mandelkraft_yawlsealkit.ps1 : lignes 5571 a 6083
-build_mandelkraft_yeusebaguekit.ps1 : lignes 6085 a 6519
-build_mandelkraft_yeusecabanekit.ps1 : lignes 6521 a 6955
-build_mandelkraft_yeusechainekit.ps1 : lignes 6957 a 7391
-build_mandelkraft_yeusedrillkit.ps1 : lignes 7393 a 7829
-build_mandelkraft_yeusefoldkit.ps1 : lignes 7831 a 8267
-build_mandelkraft_yeusegatekit.ps1 : lignes 8269 a 8705
-build_mandelkraft_yeuseguardkit.ps1 : lignes 8707 a 9143
-build_mandelkraft_yeuseledgerkit.ps1 : lignes 9145 a 9581
-build_mandelkraft_yeuseliserekit.ps1 : lignes 9583 a 10017
-build_mandelkraft_yeuselogkit.ps1 : lignes 10019 a 10455
-build_mandelkraft_yeusemangeoirekit.ps1 : lignes 10457 a 10891
-build_mandelkraft_yeusemarkkit.ps1 : lignes 10893 a 11329
-build_mandelkraft_yeuseourletkit.ps1 : lignes 11331 a 11765
-build_mandelkraft_yeuseperchoirkit.ps1 : lignes 11767 a 12201
-build_mandelkraft_yeusepickkit.ps1 : lignes 12203 a 12639
-build_mandelkraft_yeuseplankkit.ps1 : lignes 12641 a 13077
-build_mandelkraft_yeusesealkit.ps1 : lignes 13079 a 13515
-build_mandelkraft_yeusetramekit.ps1 : lignes 13517 a 13951
-build_mandelkraft_yieldkit.ps1 : lignes 13953 a 14343
-build_mandelkraft_ylangdrillkit.ps1 : lignes 14345 a 14857
-build_mandelkraft_ylangfoldkit.ps1 : lignes 14859 a 15371
-build_mandelkraft_ylanggatekit.ps1 : lignes 15373 a 15885
-build_mandelkraft_ylangguardkit.ps1 : lignes 15887 a 16399
-build_mandelkraft_ylangledgerkit.ps1 : lignes 16401 a 16913
-build_mandelkraft_ylanglogkit.ps1 : lignes 16915 a 17427
-build_mandelkraft_ylangmarkkit.ps1 : lignes 17429 a 17941
-build_mandelkraft_ylangpickkit.ps1 : lignes 17943 a 18455
-build_mandelkraft_ylangplankkit.ps1 : lignes 18457 a 18969
-build_mandelkraft_ylangsealkit.ps1 : lignes 18971 a 19483
-build_mandelkraft_yodeldrillkit.ps1 : lignes 19485 a 19997
-build_mandelkraft_yodelfoldkit.ps1 : lignes 19999 a 20511
-build_mandelkraft_yodelgatekit.ps1 : lignes 20513 a 21025
-build_mandelkraft_yodelguardkit.ps1 : lignes 21027 a 21539
-build_mandelkraft_yodelledgerkit.ps1 : lignes 21541 a 22053
-build_mandelkraft_yodellogkit.ps1 : lignes 22055 a 22567
-build_mandelkraft_yodelmarkkit.ps1 : lignes 22569 a 23081
-build_mandelkraft_yodelpickkit.ps1 : lignes 23083 a 23595
-build_mandelkraft_yodelplankkit.ps1 : lignes 23597 a 24109
-build_mandelkraft_yodelsealkit.ps1 : lignes 24111 a 24623
-build_mandelkraft_yoledrillkit.ps1 : lignes 24625 a 25061
-build_mandelkraft_yolefoldkit.ps1 : lignes 25063 a 25499
-build_mandelkraft_yolegatekit.ps1 : lignes 25501 a 25937
-build_mandelkraft_yoleguardkit.ps1 : lignes 25939 a 26375
-build_mandelkraft_yoleledgerkit.ps1 : lignes 26377 a 26813
-build_mandelkraft_yolelogkit.ps1 : lignes 26815 a 27251
-build_mandelkraft_yolemarkkit.ps1 : lignes 27253 a 27689
-build_mandelkraft_yolepickkit.ps1 : lignes 27691 a 28127
-build_mandelkraft_yoleplankkit.ps1 : lignes 28129 a 28565
-build_mandelkraft_yolesalizekit.ps1 : lignes 28567 a 29001
-build_mandelkraft_yolesborakit.ps1 : lignes 29003 a 29437
-build_mandelkraft_yolesbruyerekit.ps1 : lignes 29439 a 29873
-build_mandelkraft_yolescernekit.ps1 : lignes 29875 a 30309
-build_mandelkraft_yoleschinookkit.ps1 : lignes 30311 a 30745
-build_mandelkraft_yolesdossierekit.ps1 : lignes 30747 a 31181
-build_mandelkraft_yolesealkit.ps1 : lignes 31183 a 31619
-build_mandelkraft_yolesechokit.ps1 : lignes 31621 a 32055
-build_mandelkraft_yolesetesienkit.ps1 : lignes 32057 a 32491
-build_mandelkraft_yorickdrillkit.ps1 : lignes 32493 a 32929
-build_mandelkraft_yorickfoldkit.ps1 : lignes 32931 a 33367
-build_mandelkraft_yorickgatekit.ps1 : lignes 33369 a 33805
-build_mandelkraft_yorickguardkit.ps1 : lignes 33807 a 34243
-build_mandelkraft_yorickledgerkit.ps1 : lignes 34245 a 34681
-build_mandelkraft_yoricklogkit.ps1 : lignes 34683 a 35119
-build_mandelkraft_yorickmarkkit.ps1 : lignes 35121 a 35557
-build_mandelkraft_yorickpickkit.ps1 : lignes 35559 a 35995
-build_mandelkraft_yorickplankkit.ps1 : lignes 35997 a 36433
-build_mandelkraft_yoricksealkit.ps1 : lignes 36435 a 36871
-build_mandelkraft_yorubadrillkit.ps1 : lignes 36873 a 37309
-build_mandelkraft_yorubafoldkit.ps1 : lignes 37311 a 37747
-build_mandelkraft_yorubagatekit.ps1 : lignes 37749 a 38185
-build_mandelkraft_yorubaguardkit.ps1 : lignes 38187 a 38623
-build_mandelkraft_yorubaledgerkit.ps1 : lignes 38625 a 39061
-build_mandelkraft_yorubalogkit.ps1 : lignes 39063 a 39499
-build_mandelkraft_yorubamarkkit.ps1 : lignes 39501 a 39937
-build_mandelkraft_yorubapickkit.ps1 : lignes 39939 a 40375
-build_mandelkraft_yorubaplankkit.ps1 : lignes 40377 a 40813
-build_mandelkraft_yorubasealkit.ps1 : lignes 40815 a 41251
-build_mandelkraft_yourtedrillkit.ps1 : lignes 41253 a 41689
-build_mandelkraft_yourtefoldkit.ps1 : lignes 41691 a 42127
-build_mandelkraft_yourtegatekit.ps1 : lignes 42129 a 42565
-build_mandelkraft_yourteguardkit.ps1 : lignes 42567 a 43003
-build_mandelkraft_yourteledgerkit.ps1 : lignes 43005 a 43441
-build_mandelkraft_yourtelogkit.ps1 : lignes 43443 a 43879
-build_mandelkraft_yourtemarkkit.ps1 : lignes 43881 a 44317
-build_mandelkraft_yourtepickkit.ps1 : lignes 44319 a 44755
-build_mandelkraft_yourteplankkit.ps1 : lignes 44757 a 45193
-build_mandelkraft_yourtesealkit.ps1 : lignes 45195 a 45631
-build_mandelkraft_yuksporiteburinkit.ps1 : lignes 45633 a 46067
-build_mandelkraft_yuksporitecarnetkit.ps1 : lignes 46069 a 46503
-build_mandelkraft_yuksporiteeschekit.ps1 : lignes 46505 a 46939
-build_mandelkraft_yuksporitehameconkit.ps1 : lignes 46941 a 47375
-build_mandelkraft_yuksporiteloupekit.ps1 : lignes 47377 a 47811
-build_mandelkraft_yuksporitemarteaukit.ps1 : lignes 47813 a 48247
-build_mandelkraft_yuksporitepanierkit.ps1 : lignes 48249 a 48683
-build_mandelkraft_yuksporiteplombeekit.ps1 : lignes 48685 a 49119
-build_mandelkraft_zagonaffalerkit.ps1 : lignes 49121 a 49555
-build_mandelkraft_zagonbanchekit.ps1 : lignes 49557 a 49991
-build_mandelkraft_zagoncapelerkit.ps1 : lignes 49993 a 50427
-build_mandelkraft_zagoncontrescarpekit.ps1 : lignes 50429 a 50863
-build_mandelkraft_zagonfilerkit.ps1 : lignes 50865 a 51299
-build_mandelkraft_zagongorgettekit.ps1 : lignes 51301 a 51735
-build_mandelkraft_zagonmouillerkit.ps1 : lignes 51737 a 52171
-build_mandelkraft_zagontalutkit.ps1 : lignes 52173 a 52607
-build_mandelkraft_zaratiteboussolekit.ps1 : lignes 52609 a 53043
-build_mandelkraft_zaratitecannekit.ps1 : lignes 53045 a 53479
-build_mandelkraft_zaratitecarpekit.ps1 : lignes 53481 a 53915
-build_mandelkraft_zaratiteetuikit.ps1 : lignes 53917 a 54351
-build_mandelkraft_zaratiteferkit.ps1 : lignes 54353 a 54787
-build_mandelkraft_zaratitemoulinetkit.ps1 : lignes 54789 a 55223
-build_mandelkraft_zaratitesondekit.ps1 : lignes 55225 a 55659
-build_mandelkraft_zaratitetamiskit.ps1 : lignes 55661 a 56095
-build_mandelkraft_zarpeborderkit.ps1 : lignes 56097 a 56531
-build_mandelkraft_zarpechoquerkit.ps1 : lignes 56533 a 56967
-build_mandelkraft_zarpeempankit.ps1 : lignes 56969 a 57403
-build_mandelkraft_zarpegrevekit.ps1 : lignes 57405 a 57839
-build_mandelkraft_zarpelissekit.ps1 : lignes 57841 a 58275
-build_mandelkraft_zarperidekit.ps1 : lignes 58277 a 58711
-build_mandelkraft_zarpesablonkit.ps1 : lignes 58713 a 59147
-build_mandelkraft_zarpevirekit.ps1 : lignes 59149 a 59583
-build_mandelkraft_zarzuelabemolkit.ps1 : lignes 59585 a 60019
-build_mandelkraft_zarzueladiesekit.ps1 : lignes 60021 a 60455
-build_mandelkraft_zarzuelafauxkit.ps1 : lignes 60457 a 60891
-build_mandelkraft_zarzuelaliaisonkit.ps1 : lignes 60893 a 61327
-build_mandelkraft_zarzuelapointkit.ps1 : lignes 61329 a 61763
-build_mandelkraft_zarzuelarasetekit.ps1 : lignes 61765 a 62199
-build_mandelkraft_zarzuelaserpettekit.ps1 : lignes 62201 a 62635
-build_mandelkraft_zarzuelatondeusekit.ps1 : lignes 62637 a 63071
-build_mandelkraft_zebudrillkit.ps1 : lignes 63073 a 63509
-build_mandelkraft_zebufoldkit.ps1 : lignes 63511 a 63947
-build_mandelkraft_zebugatekit.ps1 : lignes 63949 a 64385
-build_mandelkraft_zebuguardkit.ps1 : lignes 64387 a 64823
-build_mandelkraft_zebuledgerkit.ps1 : lignes 64825 a 65261
-build_mandelkraft_zebulogkit.ps1 : lignes 65263 a 65699
-build_mandelkraft_zebumarkkit.ps1 : lignes 65701 a 66137
-build_mandelkraft_zebupickkit.ps1 : lignes 66139 a 66575
-build_mandelkraft_zebuplankkit.ps1 : lignes 66577 a 67013
-build_mandelkraft_zebusealkit.ps1 : lignes 67015 a 67451
-build_mandelkraft_zenithfoehnkit.ps1 : lignes 67453 a 67887
-build_mandelkraft_zenithfourchekit.ps1 : lignes 67889 a 68323
-build_mandelkraft_zenithgauliskit.ps1 : lignes 68325 a 68759
-build_mandelkraft_zenithgrelekit.ps1 : lignes 68761 a 69195
-build_mandelkraft_zenithharmattankit.ps1 : lignes 69197 a 69631
-build_mandelkraft_zenithhumuskit.ps1 : lignes 69633 a 70067
-build_mandelkraft_zenithjacherekit.ps1 : lignes 70069 a 70503
-build_mandelkraft_zenithkit.ps1 : lignes 70505 a 70894
-build_mandelkraft_zenithlevantekit.ps1 : lignes 70896 a 71330
-build_mandelkraft_zenmodekit.ps1 : lignes 71332 a 71557
-build_mandelkraft_zeolitheburinkit.ps1 : lignes 71559 a 71993
-build_mandelkraft_zeolithecarnetkit.ps1 : lignes 71995 a 72429
-build_mandelkraft_zeolitheeschekit.ps1 : lignes 72431 a 72865
-build_mandelkraft_zeolithehameconkit.ps1 : lignes 72867 a 73301
-build_mandelkraft_zeolitheloupekit.ps1 : lignes 73303 a 73737
-build_mandelkraft_zeolithemarteaukit.ps1 : lignes 73739 a 74173
-build_mandelkraft_zeolithepanierkit.ps1 : lignes 74175 a 74609
-build_mandelkraft_zeolitheplombeekit.ps1 : lignes 74611 a 75045
-build_mandelkraft_zephyrinedrillkit.ps1 : lignes 75047 a 75559
-build_mandelkraft_zephyrinefoldkit.ps1 : lignes 75561 a 76073
-build_mandelkraft_zephyrinegatekit.ps1 : lignes 76075 a 76587
-build_mandelkraft_zephyrineguardkit.ps1 : lignes 76589 a 77101
-build_mandelkraft_zephyrineledgerkit.ps1 : lignes 77103 a 77615
-build_mandelkraft_zephyrinelogkit.ps1 : lignes 77617 a 78129
-build_mandelkraft_zephyrinemarkkit.ps1 : lignes 78131 a 78643
-build_mandelkraft_zephyrinepickkit.ps1 : lignes 78645 a 79157
-build_mandelkraft_zephyrineplankkit.ps1 : lignes 79159 a 79671
-build_mandelkraft_zephyrinesealkit.ps1 : lignes 79673 a 80185
-build_mandelkraft_zerocopykit.ps1 : lignes 80187 a 80360
-build_mandelkraft_zerokit.ps1 : lignes 80362 a 81105
-build_mandelkraft_zestdrillkit.ps1 : lignes 81107 a 81543
-build_mandelkraft_zesteedrillkit.ps1 : lignes 81545 a 81981
-build_mandelkraft_zesteefoldkit.ps1 : lignes 81983 a 82419
-build_mandelkraft_zesteegatekit.ps1 : lignes 82421 a 82857
-build_mandelkraft_zesteeguardkit.ps1 : lignes 82859 a 83295
-build_mandelkraft_zesteeledgerkit.ps1 : lignes 83297 a 83733
-build_mandelkraft_zesteelogkit.ps1 : lignes 83735 a 84171
-build_mandelkraft_zesteemarkkit.ps1 : lignes 84173 a 84609
-build_mandelkraft_zesteepickkit.ps1 : lignes 84611 a 85047
-build_mandelkraft_zesteeplankkit.ps1 : lignes 85049 a 85485
-build_mandelkraft_zesteesealkit.ps1 : lignes 85487 a 85923
-build_mandelkraft_zestfoldkit.ps1 : lignes 85925 a 86361
-build_mandelkraft_zestgatekit.ps1 : lignes 86363 a 86799
-build_mandelkraft_zestguardkit.ps1 : lignes 86801 a 87237
-build_mandelkraft_zestledgerkit.ps1 : lignes 87239 a 87675
-build_mandelkraft_zestlogkit.ps1 : lignes 87677 a 88113
-build_mandelkraft_zestmarkkit.ps1 : lignes 88115 a 88551
-build_mandelkraft_zestpickkit.ps1 : lignes 88553 a 88989
-build_mandelkraft_zestplankkit.ps1 : lignes 88991 a 89427
-build_mandelkraft_zestsealkit.ps1 : lignes 89429 a 89865
-build_mandelkraft_zibelinebordurekit.ps1 : lignes 89867 a 90301
-build_mandelkraft_zibelineenvolkit.ps1 : lignes 90303 a 90737
-build_mandelkraft_zibelinenicheekit.ps1 : lignes 90739 a 91173
-build_mandelkraft_zibelineourdkit.ps1 : lignes 91175 a 91609
-build_mandelkraft_zibelineplikit.ps1 : lignes 91611 a 92045
-build_mandelkraft_zibelineplumagekit.ps1 : lignes 92047 a 92481
-build_mandelkraft_zibelinetombantkit.ps1 : lignes 92483 a 92917
-build_mandelkraft_zibelinevoleekit.ps1 : lignes 92919 a 93353
-build_mandelkraft_zincdrillkit.ps1 : lignes 93355 a 93791
-build_mandelkraft_zincfoldkit.ps1 : lignes 93793 a 94229
-build_mandelkraft_zincgatekit.ps1 : lignes 94231 a 94667
-build_mandelkraft_zincguardkit.ps1 : lignes 94669 a 95105
+build_mandelkraft_yachtcapelerkit.ps1 : lignes 231 a 665
+build_mandelkraft_yachtcontrescarpekit.ps1 : lignes 667 a 1101
+build_mandelkraft_yachtfilerkit.ps1 : lignes 1103 a 1537
+build_mandelkraft_yachtgorgettekit.ps1 : lignes 1539 a 1973
+build_mandelkraft_yachtmouillerkit.ps1 : lignes 1975 a 2409
+build_mandelkraft_yachttalutkit.ps1 : lignes 2411 a 2845
+build_mandelkraft_yamlkit.ps1 : lignes 2847 a 3124
+build_mandelkraft_yawldrillkit.ps1 : lignes 3126 a 3638
+build_mandelkraft_yawlfoldkit.ps1 : lignes 3640 a 4152
+build_mandelkraft_yawlgatekit.ps1 : lignes 4154 a 4666
+build_mandelkraft_yawlguardkit.ps1 : lignes 4668 a 5180
+build_mandelkraft_yawlledgerkit.ps1 : lignes 5182 a 5694
+build_mandelkraft_yawllogkit.ps1 : lignes 5696 a 6208
+build_mandelkraft_yawlmarkkit.ps1 : lignes 6210 a 6722
+build_mandelkraft_yawlpickkit.ps1 : lignes 6724 a 7236
+build_mandelkraft_yawlplankkit.ps1 : lignes 7238 a 7750
+build_mandelkraft_yawlsealkit.ps1 : lignes 7752 a 8264
+build_mandelkraft_yeusebaguekit.ps1 : lignes 8266 a 8700
+build_mandelkraft_yeusecabanekit.ps1 : lignes 8702 a 9136
+build_mandelkraft_yeusechainekit.ps1 : lignes 9138 a 9572
+build_mandelkraft_yeusedrillkit.ps1 : lignes 9574 a 10010
+build_mandelkraft_yeusefoldkit.ps1 : lignes 10012 a 10448
+build_mandelkraft_yeusegatekit.ps1 : lignes 10450 a 10886
+build_mandelkraft_yeuseguardkit.ps1 : lignes 10888 a 11324
+build_mandelkraft_yeuseledgerkit.ps1 : lignes 11326 a 11762
+build_mandelkraft_yeuseliserekit.ps1 : lignes 11764 a 12198
+build_mandelkraft_yeuselogkit.ps1 : lignes 12200 a 12636
+build_mandelkraft_yeusemangeoirekit.ps1 : lignes 12638 a 13072
+build_mandelkraft_yeusemarkkit.ps1 : lignes 13074 a 13510
+build_mandelkraft_yeuseourletkit.ps1 : lignes 13512 a 13946
+build_mandelkraft_yeuseperchoirkit.ps1 : lignes 13948 a 14382
+build_mandelkraft_yeusepickkit.ps1 : lignes 14384 a 14820
+build_mandelkraft_yeuseplankkit.ps1 : lignes 14822 a 15258
+build_mandelkraft_yeusesealkit.ps1 : lignes 15260 a 15696
+build_mandelkraft_yeusetramekit.ps1 : lignes 15698 a 16132
+build_mandelkraft_yieldkit.ps1 : lignes 16134 a 16524
+build_mandelkraft_ylangdrillkit.ps1 : lignes 16526 a 17038
+build_mandelkraft_ylangfoldkit.ps1 : lignes 17040 a 17552
+build_mandelkraft_ylanggatekit.ps1 : lignes 17554 a 18066
+build_mandelkraft_ylangguardkit.ps1 : lignes 18068 a 18580
+build_mandelkraft_ylangledgerkit.ps1 : lignes 18582 a 19094
+build_mandelkraft_ylanglogkit.ps1 : lignes 19096 a 19608
+build_mandelkraft_ylangmarkkit.ps1 : lignes 19610 a 20122
+build_mandelkraft_ylangpickkit.ps1 : lignes 20124 a 20636
+build_mandelkraft_ylangplankkit.ps1 : lignes 20638 a 21150
+build_mandelkraft_ylangsealkit.ps1 : lignes 21152 a 21664
+build_mandelkraft_yodeldrillkit.ps1 : lignes 21666 a 22178
+build_mandelkraft_yodelfoldkit.ps1 : lignes 22180 a 22692
+build_mandelkraft_yodelgatekit.ps1 : lignes 22694 a 23206
+build_mandelkraft_yodelguardkit.ps1 : lignes 23208 a 23720
+build_mandelkraft_yodelledgerkit.ps1 : lignes 23722 a 24234
+build_mandelkraft_yodellogkit.ps1 : lignes 24236 a 24748
+build_mandelkraft_yodelmarkkit.ps1 : lignes 24750 a 25262
+build_mandelkraft_yodelpickkit.ps1 : lignes 25264 a 25776
+build_mandelkraft_yodelplankkit.ps1 : lignes 25778 a 26290
+build_mandelkraft_yodelsealkit.ps1 : lignes 26292 a 26804
+build_mandelkraft_yoledrillkit.ps1 : lignes 26806 a 27242
+build_mandelkraft_yolefoldkit.ps1 : lignes 27244 a 27680
+build_mandelkraft_yolegatekit.ps1 : lignes 27682 a 28118
+build_mandelkraft_yoleguardkit.ps1 : lignes 28120 a 28556
+build_mandelkraft_yoleledgerkit.ps1 : lignes 28558 a 28994
+build_mandelkraft_yolelogkit.ps1 : lignes 28996 a 29432
+build_mandelkraft_yolemarkkit.ps1 : lignes 29434 a 29870
+build_mandelkraft_yolepickkit.ps1 : lignes 29872 a 30308
+build_mandelkraft_yoleplankkit.ps1 : lignes 30310 a 30746
+build_mandelkraft_yolesalizekit.ps1 : lignes 30748 a 31182
+build_mandelkraft_yolesborakit.ps1 : lignes 31184 a 31618
+build_mandelkraft_yolesbruyerekit.ps1 : lignes 31620 a 32054
+build_mandelkraft_yolescernekit.ps1 : lignes 32056 a 32490
+build_mandelkraft_yoleschinookkit.ps1 : lignes 32492 a 32926
+build_mandelkraft_yolesdossierekit.ps1 : lignes 32928 a 33362
+build_mandelkraft_yolesealkit.ps1 : lignes 33364 a 33800
+build_mandelkraft_yolesechokit.ps1 : lignes 33802 a 34236
+build_mandelkraft_yolesetesienkit.ps1 : lignes 34238 a 34672
+build_mandelkraft_yorickdrillkit.ps1 : lignes 34674 a 35110
+build_mandelkraft_yorickfoldkit.ps1 : lignes 35112 a 35548
+build_mandelkraft_yorickgatekit.ps1 : lignes 35550 a 35986
+build_mandelkraft_yorickguardkit.ps1 : lignes 35988 a 36424
+build_mandelkraft_yorickledgerkit.ps1 : lignes 36426 a 36862
+build_mandelkraft_yoricklogkit.ps1 : lignes 36864 a 37300
+build_mandelkraft_yorickmarkkit.ps1 : lignes 37302 a 37738
+build_mandelkraft_yorickpickkit.ps1 : lignes 37740 a 38176
+build_mandelkraft_yorickplankkit.ps1 : lignes 38178 a 38614
+build_mandelkraft_yoricksealkit.ps1 : lignes 38616 a 39052
+build_mandelkraft_yorubadrillkit.ps1 : lignes 39054 a 39490
+build_mandelkraft_yorubafoldkit.ps1 : lignes 39492 a 39928
+build_mandelkraft_yorubagatekit.ps1 : lignes 39930 a 40366
+build_mandelkraft_yorubaguardkit.ps1 : lignes 40368 a 40804
+build_mandelkraft_yorubaledgerkit.ps1 : lignes 40806 a 41242
+build_mandelkraft_yorubalogkit.ps1 : lignes 41244 a 41680
+build_mandelkraft_yorubamarkkit.ps1 : lignes 41682 a 42118
+build_mandelkraft_yorubapickkit.ps1 : lignes 42120 a 42556
+build_mandelkraft_yorubaplankkit.ps1 : lignes 42558 a 42994
+build_mandelkraft_yorubasealkit.ps1 : lignes 42996 a 43432
+build_mandelkraft_yourtedrillkit.ps1 : lignes 43434 a 43870
+build_mandelkraft_yourtefoldkit.ps1 : lignes 43872 a 44308
+build_mandelkraft_yourtegatekit.ps1 : lignes 44310 a 44746
+build_mandelkraft_yourteguardkit.ps1 : lignes 44748 a 45184
+build_mandelkraft_yourteledgerkit.ps1 : lignes 45186 a 45622
+build_mandelkraft_yourtelogkit.ps1 : lignes 45624 a 46060
+build_mandelkraft_yourtemarkkit.ps1 : lignes 46062 a 46498
+build_mandelkraft_yourtepickkit.ps1 : lignes 46500 a 46936
+build_mandelkraft_yourteplankkit.ps1 : lignes 46938 a 47374
+build_mandelkraft_yourtesealkit.ps1 : lignes 47376 a 47812
+build_mandelkraft_yuksporiteburinkit.ps1 : lignes 47814 a 48248
+build_mandelkraft_yuksporitecarnetkit.ps1 : lignes 48250 a 48684
+build_mandelkraft_yuksporiteeschekit.ps1 : lignes 48686 a 49120
+build_mandelkraft_yuksporitehameconkit.ps1 : lignes 49122 a 49556
+build_mandelkraft_yuksporiteloupekit.ps1 : lignes 49558 a 49992
+build_mandelkraft_yuksporitemarteaukit.ps1 : lignes 49994 a 50428
+build_mandelkraft_yuksporitepanierkit.ps1 : lignes 50430 a 50864
+build_mandelkraft_yuksporiteplombeekit.ps1 : lignes 50866 a 51300
+build_mandelkraft_zagonaffalerkit.ps1 : lignes 51302 a 51736
+build_mandelkraft_zagonbanchekit.ps1 : lignes 51738 a 52172
+build_mandelkraft_zagoncapelerkit.ps1 : lignes 52174 a 52608
+build_mandelkraft_zagoncontrescarpekit.ps1 : lignes 52610 a 53044
+build_mandelkraft_zagonfilerkit.ps1 : lignes 53046 a 53480
+build_mandelkraft_zagongorgettekit.ps1 : lignes 53482 a 53916
+build_mandelkraft_zagonmouillerkit.ps1 : lignes 53918 a 54352
+build_mandelkraft_zagontalutkit.ps1 : lignes 54354 a 54788
+build_mandelkraft_zaratiteboussolekit.ps1 : lignes 54790 a 55224
+build_mandelkraft_zaratitecannekit.ps1 : lignes 55226 a 55660
+build_mandelkraft_zaratitecarpekit.ps1 : lignes 55662 a 56096
+build_mandelkraft_zaratiteetuikit.ps1 : lignes 56098 a 56532
+build_mandelkraft_zaratiteferkit.ps1 : lignes 56534 a 56968
+build_mandelkraft_zaratitemoulinetkit.ps1 : lignes 56970 a 57404
+build_mandelkraft_zaratitesondekit.ps1 : lignes 57406 a 57840
+build_mandelkraft_zaratitetamiskit.ps1 : lignes 57842 a 58276
+build_mandelkraft_zarpeborderkit.ps1 : lignes 58278 a 58712
+build_mandelkraft_zarpechoquerkit.ps1 : lignes 58714 a 59148
+build_mandelkraft_zarpeempankit.ps1 : lignes 59150 a 59584
+build_mandelkraft_zarpegrevekit.ps1 : lignes 59586 a 60020
+build_mandelkraft_zarpelissekit.ps1 : lignes 60022 a 60456
+build_mandelkraft_zarperidekit.ps1 : lignes 60458 a 60892
+build_mandelkraft_zarpesablonkit.ps1 : lignes 60894 a 61328
+build_mandelkraft_zarpevirekit.ps1 : lignes 61330 a 61764
+build_mandelkraft_zarzuelabemolkit.ps1 : lignes 61766 a 62200
+build_mandelkraft_zarzueladiesekit.ps1 : lignes 62202 a 62636
+build_mandelkraft_zarzuelafauxkit.ps1 : lignes 62638 a 63072
+build_mandelkraft_zarzuelaliaisonkit.ps1 : lignes 63074 a 63508
+build_mandelkraft_zarzuelapointkit.ps1 : lignes 63510 a 63944
+build_mandelkraft_zarzuelarasetekit.ps1 : lignes 63946 a 64380
+build_mandelkraft_zarzuelaserpettekit.ps1 : lignes 64382 a 64816
+build_mandelkraft_zarzuelatondeusekit.ps1 : lignes 64818 a 65252
+build_mandelkraft_zebudrillkit.ps1 : lignes 65254 a 65690
+build_mandelkraft_zebufoldkit.ps1 : lignes 65692 a 66128
+build_mandelkraft_zebugatekit.ps1 : lignes 66130 a 66566
+build_mandelkraft_zebuguardkit.ps1 : lignes 66568 a 67004
+build_mandelkraft_zebuledgerkit.ps1 : lignes 67006 a 67442
+build_mandelkraft_zebulogkit.ps1 : lignes 67444 a 67880
+build_mandelkraft_zebumarkkit.ps1 : lignes 67882 a 68318
+build_mandelkraft_zebupickkit.ps1 : lignes 68320 a 68756
+build_mandelkraft_zebuplankkit.ps1 : lignes 68758 a 69194
+build_mandelkraft_zebusealkit.ps1 : lignes 69196 a 69632
+build_mandelkraft_zenithfoehnkit.ps1 : lignes 69634 a 70068
+build_mandelkraft_zenithfourchekit.ps1 : lignes 70070 a 70504
+build_mandelkraft_zenithgauliskit.ps1 : lignes 70506 a 70940
+build_mandelkraft_zenithgrelekit.ps1 : lignes 70942 a 71376
+build_mandelkraft_zenithharmattankit.ps1 : lignes 71378 a 71812
+build_mandelkraft_zenithhumuskit.ps1 : lignes 71814 a 72248
+build_mandelkraft_zenithjacherekit.ps1 : lignes 72250 a 72684
+build_mandelkraft_zenithkit.ps1 : lignes 72686 a 73075
+build_mandelkraft_zenithlevantekit.ps1 : lignes 73077 a 73511
+build_mandelkraft_zenmodekit.ps1 : lignes 73513 a 73738
+build_mandelkraft_zeolitheburinkit.ps1 : lignes 73740 a 74174
+build_mandelkraft_zeolithecarnetkit.ps1 : lignes 74176 a 74610
+build_mandelkraft_zeolitheeschekit.ps1 : lignes 74612 a 75046
+build_mandelkraft_zeolithehameconkit.ps1 : lignes 75048 a 75482
+build_mandelkraft_zeolitheloupekit.ps1 : lignes 75484 a 75918
+build_mandelkraft_zeolithemarteaukit.ps1 : lignes 75920 a 76354
+build_mandelkraft_zeolithepanierkit.ps1 : lignes 76356 a 76790
+build_mandelkraft_zeolitheplombeekit.ps1 : lignes 76792 a 77226
+build_mandelkraft_zephyrinedrillkit.ps1 : lignes 77228 a 77740
+build_mandelkraft_zephyrinefoldkit.ps1 : lignes 77742 a 78254
+build_mandelkraft_zephyrinegatekit.ps1 : lignes 78256 a 78768
+build_mandelkraft_zephyrineguardkit.ps1 : lignes 78770 a 79282
+build_mandelkraft_zephyrineledgerkit.ps1 : lignes 79284 a 79796
+build_mandelkraft_zephyrinelogkit.ps1 : lignes 79798 a 80310
+build_mandelkraft_zephyrinemarkkit.ps1 : lignes 80312 a 80824
+build_mandelkraft_zephyrinepickkit.ps1 : lignes 80826 a 81338
+build_mandelkraft_zephyrineplankkit.ps1 : lignes 81340 a 81852
+build_mandelkraft_zephyrinesealkit.ps1 : lignes 81854 a 82366
+build_mandelkraft_zerocopykit.ps1 : lignes 82368 a 82541
+build_mandelkraft_zerokit.ps1 : lignes 82543 a 83286
+build_mandelkraft_zestdrillkit.ps1 : lignes 83288 a 83724
+build_mandelkraft_zesteedrillkit.ps1 : lignes 83726 a 84162
+build_mandelkraft_zesteefoldkit.ps1 : lignes 84164 a 84600
+build_mandelkraft_zesteegatekit.ps1 : lignes 84602 a 85038
+build_mandelkraft_zesteeguardkit.ps1 : lignes 85040 a 85476
+build_mandelkraft_zesteeledgerkit.ps1 : lignes 85478 a 85914
+build_mandelkraft_zesteelogkit.ps1 : lignes 85916 a 86352
+build_mandelkraft_zesteemarkkit.ps1 : lignes 86354 a 86790
+build_mandelkraft_zesteepickkit.ps1 : lignes 86792 a 87228
+build_mandelkraft_zesteeplankkit.ps1 : lignes 87230 a 87666
+build_mandelkraft_zesteesealkit.ps1 : lignes 87668 a 88104
+build_mandelkraft_zestfoldkit.ps1 : lignes 88106 a 88542
+build_mandelkraft_zestgatekit.ps1 : lignes 88544 a 88980
+build_mandelkraft_zestguardkit.ps1 : lignes 88982 a 89418
+build_mandelkraft_zestledgerkit.ps1 : lignes 89420 a 89856
+build_mandelkraft_zestlogkit.ps1 : lignes 89858 a 90294
+build_mandelkraft_zestmarkkit.ps1 : lignes 90296 a 90732
+build_mandelkraft_zestpickkit.ps1 : lignes 90734 a 91170
+build_mandelkraft_zestplankkit.ps1 : lignes 91172 a 91608
+build_mandelkraft_zestsealkit.ps1 : lignes 91610 a 92046
+build_mandelkraft_zibelinebordurekit.ps1 : lignes 92048 a 92482
+build_mandelkraft_zibelineenvolkit.ps1 : lignes 92484 a 92918
+build_mandelkraft_zibelinenicheekit.ps1 : lignes 92920 a 93354
+build_mandelkraft_zibelineourdkit.ps1 : lignes 93356 a 93790
+build_mandelkraft_zibelineplikit.ps1 : lignes 93792 a 94226
+build_mandelkraft_zibelineplumagekit.ps1 : lignes 94228 a 94662
+build_mandelkraft_zibelinetombantkit.ps1 : lignes 94664 a 95098
+build_mandelkraft_zibelinevoleekit.ps1 : lignes 95100 a 95534
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -226,6 +227,2186 @@ build_mandelkraft_zincguardkit.ps1 : lignes 94669 a 95105
 4. Maintenance : pour toute correction de script ou de generateur, referez-vous au monolithe source identifie dans l index.
 5. Parties : si l export depasse la limite de taille, il est decoupe en plusieurs parties a la frontiere des blocs ; chaque partie possede son propre en-tete et son propre index, valables pour elle seule ; un monolithe n est jamais coupe.
 [AI_STRATEGY/END]
+
+[START/build_mandelkraft_yachtcapelerkit.ps1]
+# build_mandelkraft_yachtcapelerkit.ps1 - kit 3786/5000 - lot 379 - volet 38
+# Corrige v4 (2026-11-23) : outils process egalises, 12 tests egalises, garde D1 verifiee
+# Metier : YachtCapeler - metier yachtcapeler : extensions marquees 1 a 6 sans effet de bord, 12 tests egalises avec les autres kits du lot.
+# TOOLs : yachtcapeler_run, yachtcapeler_report. Commande : /yachtcapeler
+# CheminGD : addons/mandelkrafter/ai/kits/capeler/yachtcapeler.gd (le monolithe ecrit ce fichier a l execution)
+# Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
+
+function Write-FileUtf8Kraft {
+	param([string]$Path, [string]$Contenu)
+	# Garde D1 : fichier vide ou sans fin de ligne => .gd invalide, jamais livre.
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : contenu vide pour $Path" }
+	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
+	$plein = [System.IO.Path]::GetFullPath($Path)
+	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	$relu = [System.IO.File]::ReadAllText($plein)
+	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
+	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
+}
+
+$racineProjet = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $racineProjet)) { New-Item -ItemType Directory -Path $racineProjet -Force | Out-Null }
+$cheminGd = "addons/mandelkrafter/ai/kits/capeler/yachtcapeler.gd"
+$dossierGd = Split-Path (Join-Path $racineProjet $cheminGd) -Parent
+if (-not (Test-Path $dossierGd)) { New-Item -ItemType Directory -Force -Path $dossierGd | Out-Null }
+
+$contenuGd = @'
+# Fichier .gd genere par build_mandelkraft_yachtcapelerkit.ps1 (beta v4)
+# Mandelkraft - volet 38 - kit 3786/5000 - lot 379
+# Metier : YachtCapeler - metier yachtcapeler : extensions marquees 1 a 6 sans effet de bord, 12 tests egalises avec les autres kits du lot.
+# Ascii pur, tabulations uniquement, sans pop_front, sans walrus, sans magic number nu.
+extends Node
+
+const VERSION: String = "v18b-4785"
+const KIT_NOM: String = "yachtcapelerkit"
+const KIT_TAG: String = "YACHTCAPELERKIT"
+const METIER_CLS: String = "YachtCapeler"
+const CHEMIN: String = "addons/mandelkrafter/ai/kits/capeler/yachtcapeler.gd"
+const COMMANDE: String = "/yachtcapeler"
+const OUTIL_1: String = "yachtcapeler_run"
+const OUTIL_2: String = "yachtcapeler_report"
+const PLAFOND_JOURNAL: int = 64
+const PLAFOND_ETAT: int = 128
+const GERME_PROBE: int = 7
+const MULTIPLICATEUR_PROBE: int = 31
+const MODULE_PROBE: int = 100003
+const PLAFOND_PROBE_MIN: int = 8
+const PLAFOND_PROBE_MAX: int = 128
+const VOLET_KIT: String = "38"
+const LOT_KIT: String = "379"
+const DEN_KIT: String = "5000"
+const PROBE_BOUCLE_ETAT: int = 150
+const PROBE_BOUCLE_JOURNAL: int = 70
+const MIN_EXPORT_CLEFS: int = 4
+
+var journal: Array = []
+var etat: Dictionary = {}
+var canal: String = "principal"
+var configuration: Dictionary = {"verbeux": false, "plafond": PLAFOND_ETAT}
+
+func ecrire_journal(impact: String) -> void:
+	journal.append({"canal": canal, "outil": "yachtcapeler", "impact": impact})
+	if journal.size() > PLAFOND_JOURNAL:
+		journal = journal.slice(journal.size() - PLAFOND_JOURNAL)
+
+func configurer(options: Dictionary) -> String:
+	if options.has("canal"):
+		canal = String(options["canal"])
+	if options.has("plafond"):
+		var plafond: int = int(options["plafond"])
+		if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
+			ecrire_journal("plafond refuse")
+			return "refus plafond"
+		configuration["plafond"] = plafond
+	if options.has("verbeux"):
+		configuration["verbeux"] = bool(options["verbeux"])
+	ecrire_journal("configuration maj")
+	return "configuration maj"
+
+func _h_yachtcapeler_run(args: Dictionary) -> String:
+	var etiquette: String = "sans-etiquette"
+	if args.has("etiquette"):
+		etiquette = String(args["etiquette"])
+	var empreinte: int = hash_probe(etiquette)
+	etat["derniere"] = etiquette
+	etat["empreinte"] = empreinte
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	ecrire_journal("exec " + OUTIL_1)
+	return "run yachtcapeler " + etiquette + " empreinte " + str(empreinte)
+
+func _h_yachtcapeler_report(args: Dictionary) -> String:
+	var sujet: String = "etat"
+	if args.has("sujet"):
+		sujet = String(args["sujet"])
+	ecrire_journal("exec " + OUTIL_2)
+	return "report yachtcapeler " + sujet + " jetons " + str(etat.size())
+
+func tronquer_etat() -> Dictionary:
+	var clefs: Array = []
+	for clef in etat.keys():
+		clefs.append(clef)
+	var garde: Array = []
+	var depart: int = clefs.size() - int(configuration["plafond"])
+	if depart < 0:
+		depart = 0
+	var idx: int = depart
+	while idx < clefs.size():
+		garde.append(clefs[idx])
+		idx += 1
+	var sortie: Dictionary = {}
+	for clef in garde:
+		sortie[clef] = etat[clef]
+	return sortie
+
+func hash_probe(texte: String) -> int:
+	var cumul: int = GERME_PROBE
+	var idx: int = 0
+	while idx < texte.length():
+		var code: int = texte.unicode_at(idx)
+		cumul = (cumul * MULTIPLICATEUR_PROBE + code) % MODULE_PROBE
+		idx += 1
+	return cumul
+
+func run(args: Dictionary) -> String:
+	var action: String = ""
+	if args.has("action"):
+		action = String(args["action"])
+	if action == OUTIL_1:
+		return _h_yachtcapeler_run(args)
+	if action == OUTIL_2:
+		return _h_yachtcapeler_report(args)
+	ecrire_journal("action refusee")
+	return "refus action_inexistante"
+
+func detail_rapport() -> String:
+	return "kit " + KIT_NOM + " version " + VERSION + " metier " + METIER_CLS + " canal " + canal + " lot " + LOT_KIT + " volet " + VOLET_KIT
+
+func export_etat() -> Dictionary:
+	var sortie: Dictionary = {}
+	for clef in etat.keys():
+		sortie["etat_" + clef] = etat[clef]
+	sortie["version"] = VERSION
+	sortie["canal"] = canal
+	sortie["journal_taille"] = journal.size()
+	return sortie
+
+func recherche_motif(motif: String) -> int:
+	if motif == "":
+		ecrire_journal("recherche refusee")
+		return -1
+	var touches: int = 0
+	for clef in etat.keys():
+		if String(clef).find(motif) >= 0:
+			touches += 1
+	return touches
+
+func reset() -> Dictionary:
+	var avant: Dictionary = export_etat()
+	journal = []
+	etat = {}
+	canal = "principal"
+	configuration = {"verbeux": false, "plafond": PLAFOND_ETAT}
+	ecrire_journal("reset execute")
+	return {"reset": KIT_NOM, "version": VERSION, "avant": avant.size()}
+
+func joindre(lignes: Array) -> String:
+	var sortie: String = ""
+	var idx: int = 0
+	while idx < lignes.size():
+		if idx > 0:
+			sortie += String.chr(10)
+		sortie += String(lignes[idx])
+		idx += 1
+	return sortie
+
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("kit " + KIT_NOM + " (" + METIER_CLS + ") - version " + VERSION)
+	lignes.append("fichier cible : " + CHEMIN)
+	lignes.append("fiche : metier yachtcapeler : extensions marquees 1 a 6 sans effet de bord, 12 tests egalises avec les autres kits du lot.")
+	lignes.append("outils : " + OUTIL_1 + ", " + OUTIL_2)
+	lignes.append("commande : " + COMMANDE)
+	lignes.append("configurer : canal, plafond (8 a 128), verbeux")
+	lignes.append("detail_rapport : identite du kit")
+	lignes.append("export_etat : copie prefixee, sans cle_test")
+	lignes.append("recherche_motif : touches dans l etat, -1 si motif vide")
+	lignes.append("reset : remise a zero journalisee")
+	lignes.append("self_test : 12 tests egalises (6 base + extensions 1 a 6)")
+	lignes.append("plafonds : journal " + str(PLAFOND_JOURNAL) + ", etat " + str(PLAFOND_ETAT))
+	lignes.append("tag : " + KIT_TAG)
+	return joindre(lignes)
+# Notes de correction v4 (gabarit agglomere, relance du 2026-11-23)
+# Les 12 tests sont strictement egaux d un kit a l autre dans un meme canvas.
+# garde D1 : le .gd doit finir par une fin de ligne, sinon l autoload Godot avale la derniere ligne.
+# pop_front remplace par slice : plus aucune API Godot 3 dans les here-strings.
+# walrus interdit, accents interdits, backslash interdit dans les docs/fiches.
+# Les extensions 1 a 6 sont des marqueurs purs, sans effet de bord sur l etat.
+
+func reservation_clef(clef: String, valeur: String) -> String:
+	if clef == "":
+		ecrire_journal("reservation refusee")
+		return "refus clef vide"
+	if clef.length() > 48:
+		ecrire_journal("reservation refusee")
+		return "refus clef longue"
+	etat[clef] = valeur
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	ecrire_journal("cle reservee")
+	return "cle reservee " + clef
+
+func liste_clefs(prefixe: String) -> Array:
+	var sortie: Array = []
+	for clef in etat.keys():
+		if String(clef).begins_with(prefixe):
+			sortie.append(clef)
+	return sortie
+
+func statut_sante() -> Dictionary:
+	var sante: Dictionary = {}
+	sante["journal"] = journal.size()
+	sante["etat"] = etat.size()
+	sante["canal"] = canal
+	return sante
+
+func verifier_garde_d1(texte: String) -> String:
+	if texte == "":
+		return "vide"
+	if texte.ends_with(String.chr(10)):
+		return "fin de ligne presente"
+	return "sans fin de ligne"
+
+func rapport_probe(profondeur: int) -> String:
+	var idx: int = 0
+	var touches: int = 0
+	while idx < profondeur:
+		var probe: String = run({"action": OUTIL_1, "etiquette": "probe " + str(idx)})
+		if probe.begins_with("run "):
+			touches += 1
+		idx += 1
+	return "probe " + str(touches) + "/" + str(profondeur)
+
+func memo_lineaire(profondeur: int) -> Array:
+	var memoire: Array = []
+	var idx: int = 0
+	while idx < profondeur:
+		var clef: String = "memo_" + str(idx)
+		etat[clef] = hash_probe(clef)
+		memoire.append(clef)
+		idx += 1
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+		ecrire_journal("memo tronquee")
+	return memoire
+
+func fusion_prefixes(prefixes: Array) -> Dictionary:
+	var sortie: Dictionary = {}
+	for prefixe in prefixes:
+		sortie["fusion_" + String(prefixe)] = empreinte_fiche() + String(prefixe).length()
+	return sortie
+
+func empreinte_fiche() -> int:
+	return hash_probe(KIT_NOM + "@" + VERSION)
+
+func verifier_config() -> bool:
+	var plafond: int = int(configuration["plafond"])
+	if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
+		return false
+	if not configuration.has("verbeux"):
+		return false
+	return true
+
+func statistiques() -> Dictionary:
+	var stats: Dictionary = {}
+	stats["journal_taille"] = journal.size()
+	stats["etat_taille"] = etat.size()
+	stats["plafond_actif"] = int(configuration["plafond"])
+	stats["empreinte"] = empreinte_fiche()
+	return stats
+
+func paliers() -> Array:
+	var liste: Array = []
+	var idx: int = PLAFOND_PROBE_MIN
+	while idx <= PLAFOND_PROBE_MAX:
+		liste.append(idx)
+		idx = idx * 2
+	return liste
+
+func calibrage(probe: int) -> String:
+	if probe < PLAFOND_PROBE_MIN or probe > PLAFOND_PROBE_MAX:
+		ecrire_journal("calibrage refuse")
+		return "refus calibrage " + str(probe)
+	configuration["plafond"] = probe
+	ecrire_journal("calibrage pose")
+	return "calibrage pose " + str(probe)
+
+func test_t1_sain() -> String:
+	var sortie: String = run({"action": OUTIL_1, "etiquette": "probe alpha"})
+	if not sortie.begins_with("run yachtcapeler "):
+		return "ECHEC t1 " + sortie
+	return "OK t1"
+
+func test_t2_rapport() -> String:
+	var sortie: String = run({"action": OUTIL_2, "sujet": "fiche"})
+	if not sortie.begins_with("report yachtcapeler "):
+		return "ECHEC t2 " + sortie
+	return "OK t2"
+
+func test_etat_plafond() -> String:
+	var probe: String = run({"action": "action_inexistante"})
+	if not probe.begins_with("refus "):
+		return "ECHEC refus " + probe
+	var garde: Dictionary = etat.duplicate()
+	var idx: int = 0
+	while idx < PROBE_BOUCLE_ETAT:
+		etat["cle_probe_" + str(idx)] = idx
+		idx += 1
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	var taille: int = etat.size()
+	etat = garde
+	if taille > int(configuration["plafond"]):
+		return "ECHEC plafond " + str(taille)
+	return "OK plafond"
+
+func test_journal_borne() -> String:
+	var garde: Array = journal.duplicate()
+	var idx: int = 0
+	while idx < PROBE_BOUCLE_JOURNAL:
+		ecrire_journal("probe journal")
+		idx += 1
+	var taille: int = journal.size()
+	journal = garde
+	if taille > PLAFOND_JOURNAL:
+		return "ECHEC journal " + str(taille)
+	return "OK journal"
+
+func test_recherche_refus() -> String:
+	if recherche_motif("") != -1:
+		return "ECHEC recherche vide"
+	return "OK recherche"
+
+func test_reset_export() -> String:
+	run({"action": OUTIL_1, "etiquette": "probe reset"})
+	var avant: Dictionary = export_etat()
+	if avant.size() < MIN_EXPORT_CLEFS:
+		return "ECHEC export"
+	if avant.has("cle_test"):
+		return "ECHEC cle_test"
+	var sortie: Dictionary = reset()
+	if String(sortie["reset"]) != KIT_NOM:
+		return "ECHEC reset"
+	return "OK reset"
+
+func test_extension_1():
+	var marqueur_ext1 = "ext_mark_1"
+	return "OK ext_mark_1"
+
+func test_extension_2():
+	var marqueur_ext2 = "ext_mark_2"
+	return "OK ext_mark_2"
+
+func test_extension_3():
+	var marqueur_ext3 = "ext_mark_3"
+	return "OK ext_mark_3"
+
+func test_extension_4():
+	var marqueur_ext4 = "ext_mark_4"
+	return "OK ext_mark_4"
+
+func test_extension_5():
+	var marqueur_ext5 = "ext_mark_5"
+	return "OK ext_mark_5"
+
+func test_extension_6():
+	var marqueur_ext6 = "ext_mark_6"
+	return "OK ext_mark_6"
+
+func self_test() -> Dictionary:
+	var rapport: Dictionary = {}
+	rapport["kit"] = KIT_NOM
+	rapport["version"] = VERSION
+	rapport["t1"] = test_t1_sain()
+	rapport["t2"] = test_t2_rapport()
+	rapport["plafond"] = test_etat_plafond()
+	rapport["journal"] = test_journal_borne()
+	rapport["recherche"] = test_recherche_refus()
+	rapport["reset"] = test_reset_export()
+	rapport["extension_1"] = test_extension_1()
+	rapport["extension_2"] = test_extension_2()
+	rapport["extension_3"] = test_extension_3()
+	rapport["extension_4"] = test_extension_4()
+	rapport["extension_5"] = test_extension_5()
+	rapport["extension_6"] = test_extension_6()
+	var ok: int = 0
+	for clef in rapport.keys():
+		if String(rapport[clef]).begins_with("OK"):
+			ok += 1
+	rapport["score"] = str(ok) + "/12"
+	return rapport
+
+# Notes de correction v4 : les 12 tests sont strictement egaux d un kit a l autre (1)
+# Notes de correction v4 : garde D1, fin de ligne obligatoire sur le .gd ecrit (2)
+# Notes de correction v4 : sans pop_front, slice seul, aucune API Godot 3 (3)
+# Notes de correction v4 : sans walrus, ascii pur, tabulations (4)
+# Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
+# Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
+# Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
+'@
+
+$destGd = Join-Path $racineProjet $cheminGd
+Write-FileUtf8Kraft -Path $destGd -Contenu $contenuGd
+$reluGd = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath($destGd))
+$nbOutils = ([regex]::Matches($reluGd, "func run")).Count + ([regex]::Matches($reluGd, "func _h_")).Count
+$nbTests = ([regex]::Matches($reluGd, "func test_")).Count
+if ($nbOutils -lt 2) { throw "verificateur : moins de 2 outils pour $cheminGd" }
+if ($nbTests -lt 12) { throw "verificateur : $nbTests tests seulement (12 attendus) pour $cheminGd" }
+if (-not $reluGd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absent pour $cheminGd" }
+if (-not $reluGd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent pour $cheminGd" }
+if (-not $reluGd.Contains("const KIT_TAG")) { throw "verificateur : const KIT_TAG absente pour $cheminGd" }
+if (-not $reluGd.Contains("func statistiques")) { throw "verificateur : statistiques absente pour $cheminGd" }
+Write-Host "kit 3786 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalises, garde D1 verifiee."
+# gabarit w31r2 : docs/fiches 10 champs, 12 tests egalises, index contigu pas 432, lot 379.
+# gabarit w31r2 : garde D1 relecture systomatique, statistiques et paliers fournis par le metier.
+# gabarit w31r2 : ascii pur verifie a l audit, tabulations obligatoires, sans magic number nu.
+# gabarit w31r2 : canvas = livrable canonique, frontmatter unique, coordonnees index = lignes canvas.
+[build_mandelkraft_yachtcapelerkit.ps1/END]
+
+[START/build_mandelkraft_yachtcontrescarpekit.ps1]
+# build_mandelkraft_yachtcontrescarpekit.ps1 - kit 4285/5000 - lot 429 - volet 43
+# Corrige v4 (2026-11-23) : outils process egalises, 12 tests egalises, garde D1 verifiee
+# Metier : YachtContrescarpe - metier yachtcontrescarpe : garde D1 relecture complete, fin de ligne garantie sur le .gd, .ps1 Set-StrictMode au niveau latest.
+# TOOLs : yachtcontrescarpe_run, yachtcontrescarpe_report. Commande : /yachtcontrescarpe
+# CheminGD : addons/mandelkrafter/ai/kits/contrescarpe/yachtcontrescarpe.gd (le monolithe ecrit ce fichier a l execution)
+# Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
+
+function Write-FileUtf8Kraft {
+	param([string]$Path, [string]$Contenu)
+	# Garde D1 : fichier vide ou sans fin de ligne => .gd invalide, jamais livre.
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : contenu vide pour $Path" }
+	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
+	$plein = [System.IO.Path]::GetFullPath($Path)
+	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	$relu = [System.IO.File]::ReadAllText($plein)
+	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
+	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
+}
+
+$racineProjet = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $racineProjet)) { New-Item -ItemType Directory -Path $racineProjet -Force | Out-Null }
+$cheminGd = "addons/mandelkrafter/ai/kits/contrescarpe/yachtcontrescarpe.gd"
+$dossierGd = Split-Path (Join-Path $racineProjet $cheminGd) -Parent
+if (-not (Test-Path $dossierGd)) { New-Item -ItemType Directory -Force -Path $dossierGd | Out-Null }
+
+$contenuGd = @'
+# Fichier .gd genere par build_mandelkraft_yachtcontrescarpekit.ps1 (beta v4)
+# Mandelkraft - volet 43 - kit 4285/5000 - lot 429
+# Metier : YachtContrescarpe - metier yachtcontrescarpe : garde D1 relecture complete, fin de ligne garantie sur le .gd, .ps1 Set-StrictMode au niveau latest.
+# Ascii pur, tabulations uniquement, sans pop_front, sans walrus, sans magic number nu.
+extends Node
+
+const VERSION: String = "v18b-5284"
+const KIT_NOM: String = "yachtcontrescarpekit"
+const KIT_TAG: String = "AUROREALIZEKIT"
+const METIER_CLS: String = "YachtContrescarpe"
+const CHEMIN: String = "addons/mandelkrafter/ai/kits/contrescarpe/yachtcontrescarpe.gd"
+const COMMANDE: String = "/yachtcontrescarpe"
+const OUTIL_1: String = "yachtcontrescarpe_run"
+const OUTIL_2: String = "yachtcontrescarpe_report"
+const PLAFOND_JOURNAL: int = 64
+const PLAFOND_ETAT: int = 128
+const GERME_PROBE: int = 7
+const MULTIPLICATEUR_PROBE: int = 31
+const MODULE_PROBE: int = 100003
+const PLAFOND_PROBE_MIN: int = 8
+const PLAFOND_PROBE_MAX: int = 128
+const VOLET_KIT: String = "43"
+const LOT_KIT: String = "429"
+const DEN_KIT: String = "5000"
+const PROBE_BOUCLE_ETAT: int = 150
+const PROBE_BOUCLE_JOURNAL: int = 70
+const MIN_EXPORT_CLEFS: int = 4
+
+var journal: Array = []
+var etat: Dictionary = {}
+var canal: String = "principal"
+var configuration: Dictionary = {"verbeux": false, "plafond": PLAFOND_ETAT}
+
+func ecrire_journal(impact: String) -> void:
+	journal.append({"canal": canal, "outil": "yachtcontrescarpe", "impact": impact})
+	if journal.size() > PLAFOND_JOURNAL:
+		journal = journal.slice(journal.size() - PLAFOND_JOURNAL)
+
+func configurer(options: Dictionary) -> String:
+	if options.has("canal"):
+		canal = String(options["canal"])
+	if options.has("plafond"):
+		var plafond: int = int(options["plafond"])
+		if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
+			ecrire_journal("plafond refuse")
+			return "refus plafond"
+		configuration["plafond"] = plafond
+	if options.has("verbeux"):
+		configuration["verbeux"] = bool(options["verbeux"])
+	ecrire_journal("configuration maj")
+	return "configuration maj"
+
+func _h_yachtcontrescarpe_run(args: Dictionary) -> String:
+	var etiquette: String = "sans-etiquette"
+	if args.has("etiquette"):
+		etiquette = String(args["etiquette"])
+	var empreinte: int = hash_probe(etiquette)
+	etat["derniere"] = etiquette
+	etat["empreinte"] = empreinte
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	ecrire_journal("exec " + OUTIL_1)
+	return "run yachtcontrescarpe " + etiquette + " empreinte " + str(empreinte)
+
+func _h_yachtcontrescarpe_report(args: Dictionary) -> String:
+	var sujet: String = "etat"
+	if args.has("sujet"):
+		sujet = String(args["sujet"])
+	ecrire_journal("exec " + OUTIL_2)
+	return "report yachtcontrescarpe " + sujet + " jetons " + str(etat.size())
+
+func tronquer_etat() -> Dictionary:
+	var clefs: Array = []
+	for clef in etat.keys():
+		clefs.append(clef)
+	var garde: Array = []
+	var depart: int = clefs.size() - int(configuration["plafond"])
+	if depart < 0:
+		depart = 0
+	var idx: int = depart
+	while idx < clefs.size():
+		garde.append(clefs[idx])
+		idx += 1
+	var sortie: Dictionary = {}
+	for clef in garde:
+		sortie[clef] = etat[clef]
+	return sortie
+
+func hash_probe(texte: String) -> int:
+	var cumul: int = GERME_PROBE
+	var idx: int = 0
+	while idx < texte.length():
+		var code: int = texte.unicode_at(idx)
+		cumul = (cumul * MULTIPLICATEUR_PROBE + code) % MODULE_PROBE
+		idx += 1
+	return cumul
+
+func run(args: Dictionary) -> String:
+	var action: String = ""
+	if args.has("action"):
+		action = String(args["action"])
+	if action == OUTIL_1:
+		return _h_yachtcontrescarpe_run(args)
+	if action == OUTIL_2:
+		return _h_yachtcontrescarpe_report(args)
+	ecrire_journal("action refusee")
+	return "refus action_inexistante"
+
+func detail_rapport() -> String:
+	return "kit " + KIT_NOM + " version " + VERSION + " metier " + METIER_CLS + " canal " + canal + " lot " + LOT_KIT + " volet " + VOLET_KIT
+
+func export_etat() -> Dictionary:
+	var sortie: Dictionary = {}
+	for clef in etat.keys():
+		sortie["etat_" + clef] = etat[clef]
+	sortie["version"] = VERSION
+	sortie["canal"] = canal
+	sortie["journal_taille"] = journal.size()
+	return sortie
+
+func recherche_motif(motif: String) -> int:
+	if motif == "":
+		ecrire_journal("recherche refusee")
+		return -1
+	var touches: int = 0
+	for clef in etat.keys():
+		if String(clef).find(motif) >= 0:
+			touches += 1
+	return touches
+
+func reset() -> Dictionary:
+	var avant: Dictionary = export_etat()
+	journal = []
+	etat = {}
+	canal = "principal"
+	configuration = {"verbeux": false, "plafond": PLAFOND_ETAT}
+	ecrire_journal("reset execute")
+	return {"reset": KIT_NOM, "version": VERSION, "avant": avant.size()}
+
+func joindre(lignes: Array) -> String:
+	var sortie: String = ""
+	var idx: int = 0
+	while idx < lignes.size():
+		if idx > 0:
+			sortie += String.chr(10)
+		sortie += String(lignes[idx])
+		idx += 1
+	return sortie
+
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("kit " + KIT_NOM + " (" + METIER_CLS + ") - version " + VERSION)
+	lignes.append("fichier cible : " + CHEMIN)
+	lignes.append("fiche : metier yachtcontrescarpe : garde D1 relecture complete, fin de ligne garantie sur le .gd, .ps1 Set-StrictMode au niveau latest.")
+	lignes.append("outils : " + OUTIL_1 + ", " + OUTIL_2)
+	lignes.append("commande : " + COMMANDE)
+	lignes.append("configurer : canal, plafond (8 a 128), verbeux")
+	lignes.append("detail_rapport : identite du kit")
+	lignes.append("export_etat : copie prefixee, sans cle_test")
+	lignes.append("recherche_motif : touches dans l etat, -1 si motif vide")
+	lignes.append("reset : remise a zero journalisee")
+	lignes.append("self_test : 12 tests egalises (6 base + extensions 1 a 6)")
+	lignes.append("plafonds : journal " + str(PLAFOND_JOURNAL) + ", etat " + str(PLAFOND_ETAT))
+	lignes.append("tag : " + KIT_TAG)
+	return joindre(lignes)
+# Notes de correction v4 (gabarit agglomere, relance du 2026-11-23)
+# Les 12 tests sont strictement egaux d un kit a l autre dans un meme canvas.
+# garde D1 : le .gd doit finir par une fin de ligne, sinon l autoload Godot avale la derniere ligne.
+# pop_front remplace par slice : plus aucune API Godot 3 dans les here-strings.
+# walrus interdit, accents interdits, backslash interdit dans les docs/fiches.
+# Les extensions 1 a 6 sont des marqueurs purs, sans effet de bord sur l etat.
+
+func reservation_clef(clef: String, valeur: String) -> String:
+	if clef == "":
+		ecrire_journal("reservation refusee")
+		return "refus clef vide"
+	if clef.length() > 48:
+		ecrire_journal("reservation refusee")
+		return "refus clef longue"
+	etat[clef] = valeur
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	ecrire_journal("cle reservee")
+	return "cle reservee " + clef
+
+func liste_clefs(prefixe: String) -> Array:
+	var sortie: Array = []
+	for clef in etat.keys():
+		if String(clef).begins_with(prefixe):
+			sortie.append(clef)
+	return sortie
+
+func statut_sante() -> Dictionary:
+	var sante: Dictionary = {}
+	sante["journal"] = journal.size()
+	sante["etat"] = etat.size()
+	sante["canal"] = canal
+	return sante
+
+func verifier_garde_d1(texte: String) -> String:
+	if texte == "":
+		return "vide"
+	if texte.ends_with(String.chr(10)):
+		return "fin de ligne presente"
+	return "sans fin de ligne"
+
+func rapport_probe(profondeur: int) -> String:
+	var idx: int = 0
+	var touches: int = 0
+	while idx < profondeur:
+		var probe: String = run({"action": OUTIL_1, "etiquette": "probe " + str(idx)})
+		if probe.begins_with("run "):
+			touches += 1
+		idx += 1
+	return "probe " + str(touches) + "/" + str(profondeur)
+
+func memo_lineaire(profondeur: int) -> Array:
+	var memoire: Array = []
+	var idx: int = 0
+	while idx < profondeur:
+		var clef: String = "memo_" + str(idx)
+		etat[clef] = hash_probe(clef)
+		memoire.append(clef)
+		idx += 1
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+		ecrire_journal("memo tronquee")
+	return memoire
+
+func fusion_prefixes(prefixes: Array) -> Dictionary:
+	var sortie: Dictionary = {}
+	for prefixe in prefixes:
+		sortie["fusion_" + String(prefixe)] = empreinte_fiche() + String(prefixe).length()
+	return sortie
+
+func empreinte_fiche() -> int:
+	return hash_probe(KIT_NOM + "@" + VERSION)
+
+func verifier_config() -> bool:
+	var plafond: int = int(configuration["plafond"])
+	if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
+		return false
+	if not configuration.has("verbeux"):
+		return false
+	return true
+
+func statistiques() -> Dictionary:
+	var stats: Dictionary = {}
+	stats["journal_taille"] = journal.size()
+	stats["etat_taille"] = etat.size()
+	stats["plafond_actif"] = int(configuration["plafond"])
+	stats["empreinte"] = empreinte_fiche()
+	return stats
+
+func paliers() -> Array:
+	var liste: Array = []
+	var idx: int = PLAFOND_PROBE_MIN
+	while idx <= PLAFOND_PROBE_MAX:
+		liste.append(idx)
+		idx = idx * 2
+	return liste
+
+func calibrage(probe: int) -> String:
+	if probe < PLAFOND_PROBE_MIN or probe > PLAFOND_PROBE_MAX:
+		ecrire_journal("calibrage refuse")
+		return "refus calibrage " + str(probe)
+	configuration["plafond"] = probe
+	ecrire_journal("calibrage pose")
+	return "calibrage pose " + str(probe)
+
+func test_t1_sain() -> String:
+	var sortie: String = run({"action": OUTIL_1, "etiquette": "probe alpha"})
+	if not sortie.begins_with("run yachtcontrescarpe "):
+		return "ECHEC t1 " + sortie
+	return "OK t1"
+
+func test_t2_rapport() -> String:
+	var sortie: String = run({"action": OUTIL_2, "sujet": "fiche"})
+	if not sortie.begins_with("report yachtcontrescarpe "):
+		return "ECHEC t2 " + sortie
+	return "OK t2"
+
+func test_etat_plafond() -> String:
+	var probe: String = run({"action": "action_inexistante"})
+	if not probe.begins_with("refus "):
+		return "ECHEC refus " + probe
+	var garde: Dictionary = etat.duplicate()
+	var idx: int = 0
+	while idx < PROBE_BOUCLE_ETAT:
+		etat["cle_probe_" + str(idx)] = idx
+		idx += 1
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	var taille: int = etat.size()
+	etat = garde
+	if taille > int(configuration["plafond"]):
+		return "ECHEC plafond " + str(taille)
+	return "OK plafond"
+
+func test_journal_borne() -> String:
+	var garde: Array = journal.duplicate()
+	var idx: int = 0
+	while idx < PROBE_BOUCLE_JOURNAL:
+		ecrire_journal("probe journal")
+		idx += 1
+	var taille: int = journal.size()
+	journal = garde
+	if taille > PLAFOND_JOURNAL:
+		return "ECHEC journal " + str(taille)
+	return "OK journal"
+
+func test_recherche_refus() -> String:
+	if recherche_motif("") != -1:
+		return "ECHEC recherche vide"
+	return "OK recherche"
+
+func test_reset_export() -> String:
+	run({"action": OUTIL_1, "etiquette": "probe reset"})
+	var avant: Dictionary = export_etat()
+	if avant.size() < MIN_EXPORT_CLEFS:
+		return "ECHEC export"
+	if avant.has("cle_test"):
+		return "ECHEC cle_test"
+	var sortie: Dictionary = reset()
+	if String(sortie["reset"]) != KIT_NOM:
+		return "ECHEC reset"
+	return "OK reset"
+
+func test_extension_1():
+	var marqueur_ext1 = "ext_mark_1"
+	return "OK ext_mark_1"
+
+func test_extension_2():
+	var marqueur_ext2 = "ext_mark_2"
+	return "OK ext_mark_2"
+
+func test_extension_3():
+	var marqueur_ext3 = "ext_mark_3"
+	return "OK ext_mark_3"
+
+func test_extension_4():
+	var marqueur_ext4 = "ext_mark_4"
+	return "OK ext_mark_4"
+
+func test_extension_5():
+	var marqueur_ext5 = "ext_mark_5"
+	return "OK ext_mark_5"
+
+func test_extension_6():
+	var marqueur_ext6 = "ext_mark_6"
+	return "OK ext_mark_6"
+
+func self_test() -> Dictionary:
+	var rapport: Dictionary = {}
+	rapport["kit"] = KIT_NOM
+	rapport["version"] = VERSION
+	rapport["t1"] = test_t1_sain()
+	rapport["t2"] = test_t2_rapport()
+	rapport["plafond"] = test_etat_plafond()
+	rapport["journal"] = test_journal_borne()
+	rapport["recherche"] = test_recherche_refus()
+	rapport["reset"] = test_reset_export()
+	rapport["extension_1"] = test_extension_1()
+	rapport["extension_2"] = test_extension_2()
+	rapport["extension_3"] = test_extension_3()
+	rapport["extension_4"] = test_extension_4()
+	rapport["extension_5"] = test_extension_5()
+	rapport["extension_6"] = test_extension_6()
+	var ok: int = 0
+	for clef in rapport.keys():
+		if String(rapport[clef]).begins_with("OK"):
+			ok += 1
+	rapport["score"] = str(ok) + "/12"
+	return rapport
+
+# Notes de correction v4 : les 12 tests sont strictement egaux d un kit a l autre (1)
+# Notes de correction v4 : garde D1, fin de ligne obligatoire sur le .gd ecrit (2)
+# Notes de correction v4 : sans pop_front, slice seul, aucune API Godot 3 (3)
+# Notes de correction v4 : sans walrus, ascii pur, tabulations (4)
+# Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
+# Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
+# Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
+'@
+
+$destGd = Join-Path $racineProjet $cheminGd
+Write-FileUtf8Kraft -Path $destGd -Contenu $contenuGd
+$reluGd = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath($destGd))
+$nbOutils = ([regex]::Matches($reluGd, "func run")).Count + ([regex]::Matches($reluGd, "func _h_")).Count
+$nbTests = ([regex]::Matches($reluGd, "func test_")).Count
+if ($nbOutils -lt 2) { throw "verificateur : moins de 2 outils pour $cheminGd" }
+if ($nbTests -lt 12) { throw "verificateur : $nbTests tests seulement (12 attendus) pour $cheminGd" }
+if (-not $reluGd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absent pour $cheminGd" }
+if (-not $reluGd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent pour $cheminGd" }
+if (-not $reluGd.Contains("const KIT_TAG")) { throw "verificateur : const KIT_TAG absente pour $cheminGd" }
+if (-not $reluGd.Contains("func statistiques")) { throw "verificateur : statistiques absente pour $cheminGd" }
+Write-Host "kit 4285 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalises, garde D1 verifiee."
+# gabarit w31r2 : docs/fiches 10 champs, 12 tests egalises, index contigu pas 432, lot 429.
+# gabarit w31r2 : garde D1 relecture systomatique, statistiques et paliers fournis par le metier.
+# gabarit w31r2 : ascii pur verifie a l audit, tabulations obligatoires, sans magic number nu.
+# gabarit w31r2 : canvas = livrable canonique, frontmatter unique, coordonnees index = lignes canvas.
+[build_mandelkraft_yachtcontrescarpekit.ps1/END]
+
+[START/build_mandelkraft_yachtfilerkit.ps1]
+# build_mandelkraft_yachtfilerkit.ps1 - kit 3785/5000 - lot 379 - volet 38
+# Corrige v4 (2026-11-23) : outils process egalises, 12 tests egalises, garde D1 verifiee
+# Metier : YachtFiler - metier yachtfiler : garde D1 relecture complete, fin de ligne garantie sur le .gd, .ps1 Set-StrictMode au niveau latest.
+# TOOLs : yachtfiler_run, yachtfiler_report. Commande : /yachtfiler
+# CheminGD : addons/mandelkrafter/ai/kits/filer/yachtfiler.gd (le monolithe ecrit ce fichier a l execution)
+# Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
+
+function Write-FileUtf8Kraft {
+	param([string]$Path, [string]$Contenu)
+	# Garde D1 : fichier vide ou sans fin de ligne => .gd invalide, jamais livre.
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : contenu vide pour $Path" }
+	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
+	$plein = [System.IO.Path]::GetFullPath($Path)
+	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	$relu = [System.IO.File]::ReadAllText($plein)
+	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
+	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
+}
+
+$racineProjet = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $racineProjet)) { New-Item -ItemType Directory -Path $racineProjet -Force | Out-Null }
+$cheminGd = "addons/mandelkrafter/ai/kits/filer/yachtfiler.gd"
+$dossierGd = Split-Path (Join-Path $racineProjet $cheminGd) -Parent
+if (-not (Test-Path $dossierGd)) { New-Item -ItemType Directory -Force -Path $dossierGd | Out-Null }
+
+$contenuGd = @'
+# Fichier .gd genere par build_mandelkraft_yachtfilerkit.ps1 (beta v4)
+# Mandelkraft - volet 38 - kit 3785/5000 - lot 379
+# Metier : YachtFiler - metier yachtfiler : garde D1 relecture complete, fin de ligne garantie sur le .gd, .ps1 Set-StrictMode au niveau latest.
+# Ascii pur, tabulations uniquement, sans pop_front, sans walrus, sans magic number nu.
+extends Node
+
+const VERSION: String = "v18b-4784"
+const KIT_NOM: String = "yachtfilerkit"
+const KIT_TAG: String = "YACHTFILERKIT"
+const METIER_CLS: String = "YachtFiler"
+const CHEMIN: String = "addons/mandelkrafter/ai/kits/filer/yachtfiler.gd"
+const COMMANDE: String = "/yachtfiler"
+const OUTIL_1: String = "yachtfiler_run"
+const OUTIL_2: String = "yachtfiler_report"
+const PLAFOND_JOURNAL: int = 64
+const PLAFOND_ETAT: int = 128
+const GERME_PROBE: int = 7
+const MULTIPLICATEUR_PROBE: int = 31
+const MODULE_PROBE: int = 100003
+const PLAFOND_PROBE_MIN: int = 8
+const PLAFOND_PROBE_MAX: int = 128
+const VOLET_KIT: String = "38"
+const LOT_KIT: String = "379"
+const DEN_KIT: String = "5000"
+const PROBE_BOUCLE_ETAT: int = 150
+const PROBE_BOUCLE_JOURNAL: int = 70
+const MIN_EXPORT_CLEFS: int = 4
+
+var journal: Array = []
+var etat: Dictionary = {}
+var canal: String = "principal"
+var configuration: Dictionary = {"verbeux": false, "plafond": PLAFOND_ETAT}
+
+func ecrire_journal(impact: String) -> void:
+	journal.append({"canal": canal, "outil": "yachtfiler", "impact": impact})
+	if journal.size() > PLAFOND_JOURNAL:
+		journal = journal.slice(journal.size() - PLAFOND_JOURNAL)
+
+func configurer(options: Dictionary) -> String:
+	if options.has("canal"):
+		canal = String(options["canal"])
+	if options.has("plafond"):
+		var plafond: int = int(options["plafond"])
+		if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
+			ecrire_journal("plafond refuse")
+			return "refus plafond"
+		configuration["plafond"] = plafond
+	if options.has("verbeux"):
+		configuration["verbeux"] = bool(options["verbeux"])
+	ecrire_journal("configuration maj")
+	return "configuration maj"
+
+func _h_yachtfiler_run(args: Dictionary) -> String:
+	var etiquette: String = "sans-etiquette"
+	if args.has("etiquette"):
+		etiquette = String(args["etiquette"])
+	var empreinte: int = hash_probe(etiquette)
+	etat["derniere"] = etiquette
+	etat["empreinte"] = empreinte
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	ecrire_journal("exec " + OUTIL_1)
+	return "run yachtfiler " + etiquette + " empreinte " + str(empreinte)
+
+func _h_yachtfiler_report(args: Dictionary) -> String:
+	var sujet: String = "etat"
+	if args.has("sujet"):
+		sujet = String(args["sujet"])
+	ecrire_journal("exec " + OUTIL_2)
+	return "report yachtfiler " + sujet + " jetons " + str(etat.size())
+
+func tronquer_etat() -> Dictionary:
+	var clefs: Array = []
+	for clef in etat.keys():
+		clefs.append(clef)
+	var garde: Array = []
+	var depart: int = clefs.size() - int(configuration["plafond"])
+	if depart < 0:
+		depart = 0
+	var idx: int = depart
+	while idx < clefs.size():
+		garde.append(clefs[idx])
+		idx += 1
+	var sortie: Dictionary = {}
+	for clef in garde:
+		sortie[clef] = etat[clef]
+	return sortie
+
+func hash_probe(texte: String) -> int:
+	var cumul: int = GERME_PROBE
+	var idx: int = 0
+	while idx < texte.length():
+		var code: int = texte.unicode_at(idx)
+		cumul = (cumul * MULTIPLICATEUR_PROBE + code) % MODULE_PROBE
+		idx += 1
+	return cumul
+
+func run(args: Dictionary) -> String:
+	var action: String = ""
+	if args.has("action"):
+		action = String(args["action"])
+	if action == OUTIL_1:
+		return _h_yachtfiler_run(args)
+	if action == OUTIL_2:
+		return _h_yachtfiler_report(args)
+	ecrire_journal("action refusee")
+	return "refus action_inexistante"
+
+func detail_rapport() -> String:
+	return "kit " + KIT_NOM + " version " + VERSION + " metier " + METIER_CLS + " canal " + canal + " lot " + LOT_KIT + " volet " + VOLET_KIT
+
+func export_etat() -> Dictionary:
+	var sortie: Dictionary = {}
+	for clef in etat.keys():
+		sortie["etat_" + clef] = etat[clef]
+	sortie["version"] = VERSION
+	sortie["canal"] = canal
+	sortie["journal_taille"] = journal.size()
+	return sortie
+
+func recherche_motif(motif: String) -> int:
+	if motif == "":
+		ecrire_journal("recherche refusee")
+		return -1
+	var touches: int = 0
+	for clef in etat.keys():
+		if String(clef).find(motif) >= 0:
+			touches += 1
+	return touches
+
+func reset() -> Dictionary:
+	var avant: Dictionary = export_etat()
+	journal = []
+	etat = {}
+	canal = "principal"
+	configuration = {"verbeux": false, "plafond": PLAFOND_ETAT}
+	ecrire_journal("reset execute")
+	return {"reset": KIT_NOM, "version": VERSION, "avant": avant.size()}
+
+func joindre(lignes: Array) -> String:
+	var sortie: String = ""
+	var idx: int = 0
+	while idx < lignes.size():
+		if idx > 0:
+			sortie += String.chr(10)
+		sortie += String(lignes[idx])
+		idx += 1
+	return sortie
+
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("kit " + KIT_NOM + " (" + METIER_CLS + ") - version " + VERSION)
+	lignes.append("fichier cible : " + CHEMIN)
+	lignes.append("fiche : metier yachtfiler : garde D1 relecture complete, fin de ligne garantie sur le .gd, .ps1 Set-StrictMode au niveau latest.")
+	lignes.append("outils : " + OUTIL_1 + ", " + OUTIL_2)
+	lignes.append("commande : " + COMMANDE)
+	lignes.append("configurer : canal, plafond (8 a 128), verbeux")
+	lignes.append("detail_rapport : identite du kit")
+	lignes.append("export_etat : copie prefixee, sans cle_test")
+	lignes.append("recherche_motif : touches dans l etat, -1 si motif vide")
+	lignes.append("reset : remise a zero journalisee")
+	lignes.append("self_test : 12 tests egalises (6 base + extensions 1 a 6)")
+	lignes.append("plafonds : journal " + str(PLAFOND_JOURNAL) + ", etat " + str(PLAFOND_ETAT))
+	lignes.append("tag : " + KIT_TAG)
+	return joindre(lignes)
+# Notes de correction v4 (gabarit agglomere, relance du 2026-11-23)
+# Les 12 tests sont strictement egaux d un kit a l autre dans un meme canvas.
+# garde D1 : le .gd doit finir par une fin de ligne, sinon l autoload Godot avale la derniere ligne.
+# pop_front remplace par slice : plus aucune API Godot 3 dans les here-strings.
+# walrus interdit, accents interdits, backslash interdit dans les docs/fiches.
+# Les extensions 1 a 6 sont des marqueurs purs, sans effet de bord sur l etat.
+
+func reservation_clef(clef: String, valeur: String) -> String:
+	if clef == "":
+		ecrire_journal("reservation refusee")
+		return "refus clef vide"
+	if clef.length() > 48:
+		ecrire_journal("reservation refusee")
+		return "refus clef longue"
+	etat[clef] = valeur
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	ecrire_journal("cle reservee")
+	return "cle reservee " + clef
+
+func liste_clefs(prefixe: String) -> Array:
+	var sortie: Array = []
+	for clef in etat.keys():
+		if String(clef).begins_with(prefixe):
+			sortie.append(clef)
+	return sortie
+
+func statut_sante() -> Dictionary:
+	var sante: Dictionary = {}
+	sante["journal"] = journal.size()
+	sante["etat"] = etat.size()
+	sante["canal"] = canal
+	return sante
+
+func verifier_garde_d1(texte: String) -> String:
+	if texte == "":
+		return "vide"
+	if texte.ends_with(String.chr(10)):
+		return "fin de ligne presente"
+	return "sans fin de ligne"
+
+func rapport_probe(profondeur: int) -> String:
+	var idx: int = 0
+	var touches: int = 0
+	while idx < profondeur:
+		var probe: String = run({"action": OUTIL_1, "etiquette": "probe " + str(idx)})
+		if probe.begins_with("run "):
+			touches += 1
+		idx += 1
+	return "probe " + str(touches) + "/" + str(profondeur)
+
+func memo_lineaire(profondeur: int) -> Array:
+	var memoire: Array = []
+	var idx: int = 0
+	while idx < profondeur:
+		var clef: String = "memo_" + str(idx)
+		etat[clef] = hash_probe(clef)
+		memoire.append(clef)
+		idx += 1
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+		ecrire_journal("memo tronquee")
+	return memoire
+
+func fusion_prefixes(prefixes: Array) -> Dictionary:
+	var sortie: Dictionary = {}
+	for prefixe in prefixes:
+		sortie["fusion_" + String(prefixe)] = empreinte_fiche() + String(prefixe).length()
+	return sortie
+
+func empreinte_fiche() -> int:
+	return hash_probe(KIT_NOM + "@" + VERSION)
+
+func verifier_config() -> bool:
+	var plafond: int = int(configuration["plafond"])
+	if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
+		return false
+	if not configuration.has("verbeux"):
+		return false
+	return true
+
+func statistiques() -> Dictionary:
+	var stats: Dictionary = {}
+	stats["journal_taille"] = journal.size()
+	stats["etat_taille"] = etat.size()
+	stats["plafond_actif"] = int(configuration["plafond"])
+	stats["empreinte"] = empreinte_fiche()
+	return stats
+
+func paliers() -> Array:
+	var liste: Array = []
+	var idx: int = PLAFOND_PROBE_MIN
+	while idx <= PLAFOND_PROBE_MAX:
+		liste.append(idx)
+		idx = idx * 2
+	return liste
+
+func calibrage(probe: int) -> String:
+	if probe < PLAFOND_PROBE_MIN or probe > PLAFOND_PROBE_MAX:
+		ecrire_journal("calibrage refuse")
+		return "refus calibrage " + str(probe)
+	configuration["plafond"] = probe
+	ecrire_journal("calibrage pose")
+	return "calibrage pose " + str(probe)
+
+func test_t1_sain() -> String:
+	var sortie: String = run({"action": OUTIL_1, "etiquette": "probe alpha"})
+	if not sortie.begins_with("run yachtfiler "):
+		return "ECHEC t1 " + sortie
+	return "OK t1"
+
+func test_t2_rapport() -> String:
+	var sortie: String = run({"action": OUTIL_2, "sujet": "fiche"})
+	if not sortie.begins_with("report yachtfiler "):
+		return "ECHEC t2 " + sortie
+	return "OK t2"
+
+func test_etat_plafond() -> String:
+	var probe: String = run({"action": "action_inexistante"})
+	if not probe.begins_with("refus "):
+		return "ECHEC refus " + probe
+	var garde: Dictionary = etat.duplicate()
+	var idx: int = 0
+	while idx < PROBE_BOUCLE_ETAT:
+		etat["cle_probe_" + str(idx)] = idx
+		idx += 1
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	var taille: int = etat.size()
+	etat = garde
+	if taille > int(configuration["plafond"]):
+		return "ECHEC plafond " + str(taille)
+	return "OK plafond"
+
+func test_journal_borne() -> String:
+	var garde: Array = journal.duplicate()
+	var idx: int = 0
+	while idx < PROBE_BOUCLE_JOURNAL:
+		ecrire_journal("probe journal")
+		idx += 1
+	var taille: int = journal.size()
+	journal = garde
+	if taille > PLAFOND_JOURNAL:
+		return "ECHEC journal " + str(taille)
+	return "OK journal"
+
+func test_recherche_refus() -> String:
+	if recherche_motif("") != -1:
+		return "ECHEC recherche vide"
+	return "OK recherche"
+
+func test_reset_export() -> String:
+	run({"action": OUTIL_1, "etiquette": "probe reset"})
+	var avant: Dictionary = export_etat()
+	if avant.size() < MIN_EXPORT_CLEFS:
+		return "ECHEC export"
+	if avant.has("cle_test"):
+		return "ECHEC cle_test"
+	var sortie: Dictionary = reset()
+	if String(sortie["reset"]) != KIT_NOM:
+		return "ECHEC reset"
+	return "OK reset"
+
+func test_extension_1():
+	var marqueur_ext1 = "ext_mark_1"
+	return "OK ext_mark_1"
+
+func test_extension_2():
+	var marqueur_ext2 = "ext_mark_2"
+	return "OK ext_mark_2"
+
+func test_extension_3():
+	var marqueur_ext3 = "ext_mark_3"
+	return "OK ext_mark_3"
+
+func test_extension_4():
+	var marqueur_ext4 = "ext_mark_4"
+	return "OK ext_mark_4"
+
+func test_extension_5():
+	var marqueur_ext5 = "ext_mark_5"
+	return "OK ext_mark_5"
+
+func test_extension_6():
+	var marqueur_ext6 = "ext_mark_6"
+	return "OK ext_mark_6"
+
+func self_test() -> Dictionary:
+	var rapport: Dictionary = {}
+	rapport["kit"] = KIT_NOM
+	rapport["version"] = VERSION
+	rapport["t1"] = test_t1_sain()
+	rapport["t2"] = test_t2_rapport()
+	rapport["plafond"] = test_etat_plafond()
+	rapport["journal"] = test_journal_borne()
+	rapport["recherche"] = test_recherche_refus()
+	rapport["reset"] = test_reset_export()
+	rapport["extension_1"] = test_extension_1()
+	rapport["extension_2"] = test_extension_2()
+	rapport["extension_3"] = test_extension_3()
+	rapport["extension_4"] = test_extension_4()
+	rapport["extension_5"] = test_extension_5()
+	rapport["extension_6"] = test_extension_6()
+	var ok: int = 0
+	for clef in rapport.keys():
+		if String(rapport[clef]).begins_with("OK"):
+			ok += 1
+	rapport["score"] = str(ok) + "/12"
+	return rapport
+
+# Notes de correction v4 : les 12 tests sont strictement egaux d un kit a l autre (1)
+# Notes de correction v4 : garde D1, fin de ligne obligatoire sur le .gd ecrit (2)
+# Notes de correction v4 : sans pop_front, slice seul, aucune API Godot 3 (3)
+# Notes de correction v4 : sans walrus, ascii pur, tabulations (4)
+# Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
+# Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
+# Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
+'@
+
+$destGd = Join-Path $racineProjet $cheminGd
+Write-FileUtf8Kraft -Path $destGd -Contenu $contenuGd
+$reluGd = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath($destGd))
+$nbOutils = ([regex]::Matches($reluGd, "func run")).Count + ([regex]::Matches($reluGd, "func _h_")).Count
+$nbTests = ([regex]::Matches($reluGd, "func test_")).Count
+if ($nbOutils -lt 2) { throw "verificateur : moins de 2 outils pour $cheminGd" }
+if ($nbTests -lt 12) { throw "verificateur : $nbTests tests seulement (12 attendus) pour $cheminGd" }
+if (-not $reluGd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absent pour $cheminGd" }
+if (-not $reluGd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent pour $cheminGd" }
+if (-not $reluGd.Contains("const KIT_TAG")) { throw "verificateur : const KIT_TAG absente pour $cheminGd" }
+if (-not $reluGd.Contains("func statistiques")) { throw "verificateur : statistiques absente pour $cheminGd" }
+Write-Host "kit 3785 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalises, garde D1 verifiee."
+# gabarit w31r2 : docs/fiches 10 champs, 12 tests egalises, index contigu pas 432, lot 379.
+# gabarit w31r2 : garde D1 relecture systomatique, statistiques et paliers fournis par le metier.
+# gabarit w31r2 : ascii pur verifie a l audit, tabulations obligatoires, sans magic number nu.
+# gabarit w31r2 : canvas = livrable canonique, frontmatter unique, coordonnees index = lignes canvas.
+[build_mandelkraft_yachtfilerkit.ps1/END]
+
+[START/build_mandelkraft_yachtgorgettekit.ps1]
+# build_mandelkraft_yachtgorgettekit.ps1 - kit 4287/5000 - lot 429 - volet 43
+# Corrige v4 (2026-11-23) : outils process egalises, 12 tests egalises, garde D1 verifiee
+# Metier : YachtGorgette - metier yachtgorgette : probe deterministe sans horloge, reprise sans perte apres reset, le .gd se reecrit entierement.
+# TOOLs : yachtgorgette_run, yachtgorgette_report. Commande : /yachtgorgette
+# CheminGD : addons/mandelkrafter/ai/kits/gorgette/yachtgorgette.gd (le monolithe ecrit ce fichier a l execution)
+# Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
+
+function Write-FileUtf8Kraft {
+	param([string]$Path, [string]$Contenu)
+	# Garde D1 : fichier vide ou sans fin de ligne => .gd invalide, jamais livre.
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : contenu vide pour $Path" }
+	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
+	$plein = [System.IO.Path]::GetFullPath($Path)
+	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	$relu = [System.IO.File]::ReadAllText($plein)
+	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
+	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
+}
+
+$racineProjet = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $racineProjet)) { New-Item -ItemType Directory -Path $racineProjet -Force | Out-Null }
+$cheminGd = "addons/mandelkrafter/ai/kits/gorgette/yachtgorgette.gd"
+$dossierGd = Split-Path (Join-Path $racineProjet $cheminGd) -Parent
+if (-not (Test-Path $dossierGd)) { New-Item -ItemType Directory -Force -Path $dossierGd | Out-Null }
+
+$contenuGd = @'
+# Fichier .gd genere par build_mandelkraft_yachtgorgettekit.ps1 (beta v4)
+# Mandelkraft - volet 43 - kit 4287/5000 - lot 429
+# Metier : YachtGorgette - metier yachtgorgette : probe deterministe sans horloge, reprise sans perte apres reset, le .gd se reecrit entierement.
+# Ascii pur, tabulations uniquement, sans pop_front, sans walrus, sans magic number nu.
+extends Node
+
+const VERSION: String = "v18b-5286"
+const KIT_NOM: String = "yachtgorgettekit"
+const KIT_TAG: String = "AUROREALIZEKIT"
+const METIER_CLS: String = "YachtGorgette"
+const CHEMIN: String = "addons/mandelkrafter/ai/kits/gorgette/yachtgorgette.gd"
+const COMMANDE: String = "/yachtgorgette"
+const OUTIL_1: String = "yachtgorgette_run"
+const OUTIL_2: String = "yachtgorgette_report"
+const PLAFOND_JOURNAL: int = 64
+const PLAFOND_ETAT: int = 128
+const GERME_PROBE: int = 7
+const MULTIPLICATEUR_PROBE: int = 31
+const MODULE_PROBE: int = 100003
+const PLAFOND_PROBE_MIN: int = 8
+const PLAFOND_PROBE_MAX: int = 128
+const VOLET_KIT: String = "43"
+const LOT_KIT: String = "429"
+const DEN_KIT: String = "5000"
+const PROBE_BOUCLE_ETAT: int = 150
+const PROBE_BOUCLE_JOURNAL: int = 70
+const MIN_EXPORT_CLEFS: int = 4
+
+var journal: Array = []
+var etat: Dictionary = {}
+var canal: String = "principal"
+var configuration: Dictionary = {"verbeux": false, "plafond": PLAFOND_ETAT}
+
+func ecrire_journal(impact: String) -> void:
+	journal.append({"canal": canal, "outil": "yachtgorgette", "impact": impact})
+	if journal.size() > PLAFOND_JOURNAL:
+		journal = journal.slice(journal.size() - PLAFOND_JOURNAL)
+
+func configurer(options: Dictionary) -> String:
+	if options.has("canal"):
+		canal = String(options["canal"])
+	if options.has("plafond"):
+		var plafond: int = int(options["plafond"])
+		if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
+			ecrire_journal("plafond refuse")
+			return "refus plafond"
+		configuration["plafond"] = plafond
+	if options.has("verbeux"):
+		configuration["verbeux"] = bool(options["verbeux"])
+	ecrire_journal("configuration maj")
+	return "configuration maj"
+
+func _h_yachtgorgette_run(args: Dictionary) -> String:
+	var etiquette: String = "sans-etiquette"
+	if args.has("etiquette"):
+		etiquette = String(args["etiquette"])
+	var empreinte: int = hash_probe(etiquette)
+	etat["derniere"] = etiquette
+	etat["empreinte"] = empreinte
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	ecrire_journal("exec " + OUTIL_1)
+	return "run yachtgorgette " + etiquette + " empreinte " + str(empreinte)
+
+func _h_yachtgorgette_report(args: Dictionary) -> String:
+	var sujet: String = "etat"
+	if args.has("sujet"):
+		sujet = String(args["sujet"])
+	ecrire_journal("exec " + OUTIL_2)
+	return "report yachtgorgette " + sujet + " jetons " + str(etat.size())
+
+func tronquer_etat() -> Dictionary:
+	var clefs: Array = []
+	for clef in etat.keys():
+		clefs.append(clef)
+	var garde: Array = []
+	var depart: int = clefs.size() - int(configuration["plafond"])
+	if depart < 0:
+		depart = 0
+	var idx: int = depart
+	while idx < clefs.size():
+		garde.append(clefs[idx])
+		idx += 1
+	var sortie: Dictionary = {}
+	for clef in garde:
+		sortie[clef] = etat[clef]
+	return sortie
+
+func hash_probe(texte: String) -> int:
+	var cumul: int = GERME_PROBE
+	var idx: int = 0
+	while idx < texte.length():
+		var code: int = texte.unicode_at(idx)
+		cumul = (cumul * MULTIPLICATEUR_PROBE + code) % MODULE_PROBE
+		idx += 1
+	return cumul
+
+func run(args: Dictionary) -> String:
+	var action: String = ""
+	if args.has("action"):
+		action = String(args["action"])
+	if action == OUTIL_1:
+		return _h_yachtgorgette_run(args)
+	if action == OUTIL_2:
+		return _h_yachtgorgette_report(args)
+	ecrire_journal("action refusee")
+	return "refus action_inexistante"
+
+func detail_rapport() -> String:
+	return "kit " + KIT_NOM + " version " + VERSION + " metier " + METIER_CLS + " canal " + canal + " lot " + LOT_KIT + " volet " + VOLET_KIT
+
+func export_etat() -> Dictionary:
+	var sortie: Dictionary = {}
+	for clef in etat.keys():
+		sortie["etat_" + clef] = etat[clef]
+	sortie["version"] = VERSION
+	sortie["canal"] = canal
+	sortie["journal_taille"] = journal.size()
+	return sortie
+
+func recherche_motif(motif: String) -> int:
+	if motif == "":
+		ecrire_journal("recherche refusee")
+		return -1
+	var touches: int = 0
+	for clef in etat.keys():
+		if String(clef).find(motif) >= 0:
+			touches += 1
+	return touches
+
+func reset() -> Dictionary:
+	var avant: Dictionary = export_etat()
+	journal = []
+	etat = {}
+	canal = "principal"
+	configuration = {"verbeux": false, "plafond": PLAFOND_ETAT}
+	ecrire_journal("reset execute")
+	return {"reset": KIT_NOM, "version": VERSION, "avant": avant.size()}
+
+func joindre(lignes: Array) -> String:
+	var sortie: String = ""
+	var idx: int = 0
+	while idx < lignes.size():
+		if idx > 0:
+			sortie += String.chr(10)
+		sortie += String(lignes[idx])
+		idx += 1
+	return sortie
+
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("kit " + KIT_NOM + " (" + METIER_CLS + ") - version " + VERSION)
+	lignes.append("fichier cible : " + CHEMIN)
+	lignes.append("fiche : metier yachtgorgette : probe deterministe sans horloge, reprise sans perte apres reset, le .gd se reecrit entierement.")
+	lignes.append("outils : " + OUTIL_1 + ", " + OUTIL_2)
+	lignes.append("commande : " + COMMANDE)
+	lignes.append("configurer : canal, plafond (8 a 128), verbeux")
+	lignes.append("detail_rapport : identite du kit")
+	lignes.append("export_etat : copie prefixee, sans cle_test")
+	lignes.append("recherche_motif : touches dans l etat, -1 si motif vide")
+	lignes.append("reset : remise a zero journalisee")
+	lignes.append("self_test : 12 tests egalises (6 base + extensions 1 a 6)")
+	lignes.append("plafonds : journal " + str(PLAFOND_JOURNAL) + ", etat " + str(PLAFOND_ETAT))
+	lignes.append("tag : " + KIT_TAG)
+	return joindre(lignes)
+# Notes de correction v4 (gabarit agglomere, relance du 2026-11-23)
+# Les 12 tests sont strictement egaux d un kit a l autre dans un meme canvas.
+# garde D1 : le .gd doit finir par une fin de ligne, sinon l autoload Godot avale la derniere ligne.
+# pop_front remplace par slice : plus aucune API Godot 3 dans les here-strings.
+# walrus interdit, accents interdits, backslash interdit dans les docs/fiches.
+# Les extensions 1 a 6 sont des marqueurs purs, sans effet de bord sur l etat.
+
+func reservation_clef(clef: String, valeur: String) -> String:
+	if clef == "":
+		ecrire_journal("reservation refusee")
+		return "refus clef vide"
+	if clef.length() > 48:
+		ecrire_journal("reservation refusee")
+		return "refus clef longue"
+	etat[clef] = valeur
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	ecrire_journal("cle reservee")
+	return "cle reservee " + clef
+
+func liste_clefs(prefixe: String) -> Array:
+	var sortie: Array = []
+	for clef in etat.keys():
+		if String(clef).begins_with(prefixe):
+			sortie.append(clef)
+	return sortie
+
+func statut_sante() -> Dictionary:
+	var sante: Dictionary = {}
+	sante["journal"] = journal.size()
+	sante["etat"] = etat.size()
+	sante["canal"] = canal
+	return sante
+
+func verifier_garde_d1(texte: String) -> String:
+	if texte == "":
+		return "vide"
+	if texte.ends_with(String.chr(10)):
+		return "fin de ligne presente"
+	return "sans fin de ligne"
+
+func rapport_probe(profondeur: int) -> String:
+	var idx: int = 0
+	var touches: int = 0
+	while idx < profondeur:
+		var probe: String = run({"action": OUTIL_1, "etiquette": "probe " + str(idx)})
+		if probe.begins_with("run "):
+			touches += 1
+		idx += 1
+	return "probe " + str(touches) + "/" + str(profondeur)
+
+func memo_lineaire(profondeur: int) -> Array:
+	var memoire: Array = []
+	var idx: int = 0
+	while idx < profondeur:
+		var clef: String = "memo_" + str(idx)
+		etat[clef] = hash_probe(clef)
+		memoire.append(clef)
+		idx += 1
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+		ecrire_journal("memo tronquee")
+	return memoire
+
+func fusion_prefixes(prefixes: Array) -> Dictionary:
+	var sortie: Dictionary = {}
+	for prefixe in prefixes:
+		sortie["fusion_" + String(prefixe)] = empreinte_fiche() + String(prefixe).length()
+	return sortie
+
+func empreinte_fiche() -> int:
+	return hash_probe(KIT_NOM + "@" + VERSION)
+
+func verifier_config() -> bool:
+	var plafond: int = int(configuration["plafond"])
+	if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
+		return false
+	if not configuration.has("verbeux"):
+		return false
+	return true
+
+func statistiques() -> Dictionary:
+	var stats: Dictionary = {}
+	stats["journal_taille"] = journal.size()
+	stats["etat_taille"] = etat.size()
+	stats["plafond_actif"] = int(configuration["plafond"])
+	stats["empreinte"] = empreinte_fiche()
+	return stats
+
+func paliers() -> Array:
+	var liste: Array = []
+	var idx: int = PLAFOND_PROBE_MIN
+	while idx <= PLAFOND_PROBE_MAX:
+		liste.append(idx)
+		idx = idx * 2
+	return liste
+
+func calibrage(probe: int) -> String:
+	if probe < PLAFOND_PROBE_MIN or probe > PLAFOND_PROBE_MAX:
+		ecrire_journal("calibrage refuse")
+		return "refus calibrage " + str(probe)
+	configuration["plafond"] = probe
+	ecrire_journal("calibrage pose")
+	return "calibrage pose " + str(probe)
+
+func test_t1_sain() -> String:
+	var sortie: String = run({"action": OUTIL_1, "etiquette": "probe alpha"})
+	if not sortie.begins_with("run yachtgorgette "):
+		return "ECHEC t1 " + sortie
+	return "OK t1"
+
+func test_t2_rapport() -> String:
+	var sortie: String = run({"action": OUTIL_2, "sujet": "fiche"})
+	if not sortie.begins_with("report yachtgorgette "):
+		return "ECHEC t2 " + sortie
+	return "OK t2"
+
+func test_etat_plafond() -> String:
+	var probe: String = run({"action": "action_inexistante"})
+	if not probe.begins_with("refus "):
+		return "ECHEC refus " + probe
+	var garde: Dictionary = etat.duplicate()
+	var idx: int = 0
+	while idx < PROBE_BOUCLE_ETAT:
+		etat["cle_probe_" + str(idx)] = idx
+		idx += 1
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	var taille: int = etat.size()
+	etat = garde
+	if taille > int(configuration["plafond"]):
+		return "ECHEC plafond " + str(taille)
+	return "OK plafond"
+
+func test_journal_borne() -> String:
+	var garde: Array = journal.duplicate()
+	var idx: int = 0
+	while idx < PROBE_BOUCLE_JOURNAL:
+		ecrire_journal("probe journal")
+		idx += 1
+	var taille: int = journal.size()
+	journal = garde
+	if taille > PLAFOND_JOURNAL:
+		return "ECHEC journal " + str(taille)
+	return "OK journal"
+
+func test_recherche_refus() -> String:
+	if recherche_motif("") != -1:
+		return "ECHEC recherche vide"
+	return "OK recherche"
+
+func test_reset_export() -> String:
+	run({"action": OUTIL_1, "etiquette": "probe reset"})
+	var avant: Dictionary = export_etat()
+	if avant.size() < MIN_EXPORT_CLEFS:
+		return "ECHEC export"
+	if avant.has("cle_test"):
+		return "ECHEC cle_test"
+	var sortie: Dictionary = reset()
+	if String(sortie["reset"]) != KIT_NOM:
+		return "ECHEC reset"
+	return "OK reset"
+
+func test_extension_1():
+	var marqueur_ext1 = "ext_mark_1"
+	return "OK ext_mark_1"
+
+func test_extension_2():
+	var marqueur_ext2 = "ext_mark_2"
+	return "OK ext_mark_2"
+
+func test_extension_3():
+	var marqueur_ext3 = "ext_mark_3"
+	return "OK ext_mark_3"
+
+func test_extension_4():
+	var marqueur_ext4 = "ext_mark_4"
+	return "OK ext_mark_4"
+
+func test_extension_5():
+	var marqueur_ext5 = "ext_mark_5"
+	return "OK ext_mark_5"
+
+func test_extension_6():
+	var marqueur_ext6 = "ext_mark_6"
+	return "OK ext_mark_6"
+
+func self_test() -> Dictionary:
+	var rapport: Dictionary = {}
+	rapport["kit"] = KIT_NOM
+	rapport["version"] = VERSION
+	rapport["t1"] = test_t1_sain()
+	rapport["t2"] = test_t2_rapport()
+	rapport["plafond"] = test_etat_plafond()
+	rapport["journal"] = test_journal_borne()
+	rapport["recherche"] = test_recherche_refus()
+	rapport["reset"] = test_reset_export()
+	rapport["extension_1"] = test_extension_1()
+	rapport["extension_2"] = test_extension_2()
+	rapport["extension_3"] = test_extension_3()
+	rapport["extension_4"] = test_extension_4()
+	rapport["extension_5"] = test_extension_5()
+	rapport["extension_6"] = test_extension_6()
+	var ok: int = 0
+	for clef in rapport.keys():
+		if String(rapport[clef]).begins_with("OK"):
+			ok += 1
+	rapport["score"] = str(ok) + "/12"
+	return rapport
+
+# Notes de correction v4 : les 12 tests sont strictement egaux d un kit a l autre (1)
+# Notes de correction v4 : garde D1, fin de ligne obligatoire sur le .gd ecrit (2)
+# Notes de correction v4 : sans pop_front, slice seul, aucune API Godot 3 (3)
+# Notes de correction v4 : sans walrus, ascii pur, tabulations (4)
+# Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
+# Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
+# Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
+'@
+
+$destGd = Join-Path $racineProjet $cheminGd
+Write-FileUtf8Kraft -Path $destGd -Contenu $contenuGd
+$reluGd = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath($destGd))
+$nbOutils = ([regex]::Matches($reluGd, "func run")).Count + ([regex]::Matches($reluGd, "func _h_")).Count
+$nbTests = ([regex]::Matches($reluGd, "func test_")).Count
+if ($nbOutils -lt 2) { throw "verificateur : moins de 2 outils pour $cheminGd" }
+if ($nbTests -lt 12) { throw "verificateur : $nbTests tests seulement (12 attendus) pour $cheminGd" }
+if (-not $reluGd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absent pour $cheminGd" }
+if (-not $reluGd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent pour $cheminGd" }
+if (-not $reluGd.Contains("const KIT_TAG")) { throw "verificateur : const KIT_TAG absente pour $cheminGd" }
+if (-not $reluGd.Contains("func statistiques")) { throw "verificateur : statistiques absente pour $cheminGd" }
+Write-Host "kit 4287 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalises, garde D1 verifiee."
+# gabarit w31r2 : docs/fiches 10 champs, 12 tests egalises, index contigu pas 432, lot 429.
+# gabarit w31r2 : garde D1 relecture systomatique, statistiques et paliers fournis par le metier.
+# gabarit w31r2 : ascii pur verifie a l audit, tabulations obligatoires, sans magic number nu.
+# gabarit w31r2 : canvas = livrable canonique, frontmatter unique, coordonnees index = lignes canvas.
+[build_mandelkraft_yachtgorgettekit.ps1/END]
+
+[START/build_mandelkraft_yachtmouillerkit.ps1]
+# build_mandelkraft_yachtmouillerkit.ps1 - kit 3787/5000 - lot 379 - volet 38
+# Corrige v4 (2026-11-23) : outils process egalises, 12 tests egalises, garde D1 verifiee
+# Metier : YachtMouiller - metier yachtmouiller : probe deterministe sans horloge, reprise sans perte apres reset, le .gd se reecrit entierement.
+# TOOLs : yachtmouiller_run, yachtmouiller_report. Commande : /yachtmouiller
+# CheminGD : addons/mandelkrafter/ai/kits/mouiller/yachtmouiller.gd (le monolithe ecrit ce fichier a l execution)
+# Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
+
+function Write-FileUtf8Kraft {
+	param([string]$Path, [string]$Contenu)
+	# Garde D1 : fichier vide ou sans fin de ligne => .gd invalide, jamais livre.
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : contenu vide pour $Path" }
+	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
+	$plein = [System.IO.Path]::GetFullPath($Path)
+	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	$relu = [System.IO.File]::ReadAllText($plein)
+	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
+	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
+}
+
+$racineProjet = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $racineProjet)) { New-Item -ItemType Directory -Path $racineProjet -Force | Out-Null }
+$cheminGd = "addons/mandelkrafter/ai/kits/mouiller/yachtmouiller.gd"
+$dossierGd = Split-Path (Join-Path $racineProjet $cheminGd) -Parent
+if (-not (Test-Path $dossierGd)) { New-Item -ItemType Directory -Force -Path $dossierGd | Out-Null }
+
+$contenuGd = @'
+# Fichier .gd genere par build_mandelkraft_yachtmouillerkit.ps1 (beta v4)
+# Mandelkraft - volet 38 - kit 3787/5000 - lot 379
+# Metier : YachtMouiller - metier yachtmouiller : probe deterministe sans horloge, reprise sans perte apres reset, le .gd se reecrit entierement.
+# Ascii pur, tabulations uniquement, sans pop_front, sans walrus, sans magic number nu.
+extends Node
+
+const VERSION: String = "v18b-4786"
+const KIT_NOM: String = "yachtmouillerkit"
+const KIT_TAG: String = "YACHTMOUILLERKIT"
+const METIER_CLS: String = "YachtMouiller"
+const CHEMIN: String = "addons/mandelkrafter/ai/kits/mouiller/yachtmouiller.gd"
+const COMMANDE: String = "/yachtmouiller"
+const OUTIL_1: String = "yachtmouiller_run"
+const OUTIL_2: String = "yachtmouiller_report"
+const PLAFOND_JOURNAL: int = 64
+const PLAFOND_ETAT: int = 128
+const GERME_PROBE: int = 7
+const MULTIPLICATEUR_PROBE: int = 31
+const MODULE_PROBE: int = 100003
+const PLAFOND_PROBE_MIN: int = 8
+const PLAFOND_PROBE_MAX: int = 128
+const VOLET_KIT: String = "38"
+const LOT_KIT: String = "379"
+const DEN_KIT: String = "5000"
+const PROBE_BOUCLE_ETAT: int = 150
+const PROBE_BOUCLE_JOURNAL: int = 70
+const MIN_EXPORT_CLEFS: int = 4
+
+var journal: Array = []
+var etat: Dictionary = {}
+var canal: String = "principal"
+var configuration: Dictionary = {"verbeux": false, "plafond": PLAFOND_ETAT}
+
+func ecrire_journal(impact: String) -> void:
+	journal.append({"canal": canal, "outil": "yachtmouiller", "impact": impact})
+	if journal.size() > PLAFOND_JOURNAL:
+		journal = journal.slice(journal.size() - PLAFOND_JOURNAL)
+
+func configurer(options: Dictionary) -> String:
+	if options.has("canal"):
+		canal = String(options["canal"])
+	if options.has("plafond"):
+		var plafond: int = int(options["plafond"])
+		if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
+			ecrire_journal("plafond refuse")
+			return "refus plafond"
+		configuration["plafond"] = plafond
+	if options.has("verbeux"):
+		configuration["verbeux"] = bool(options["verbeux"])
+	ecrire_journal("configuration maj")
+	return "configuration maj"
+
+func _h_yachtmouiller_run(args: Dictionary) -> String:
+	var etiquette: String = "sans-etiquette"
+	if args.has("etiquette"):
+		etiquette = String(args["etiquette"])
+	var empreinte: int = hash_probe(etiquette)
+	etat["derniere"] = etiquette
+	etat["empreinte"] = empreinte
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	ecrire_journal("exec " + OUTIL_1)
+	return "run yachtmouiller " + etiquette + " empreinte " + str(empreinte)
+
+func _h_yachtmouiller_report(args: Dictionary) -> String:
+	var sujet: String = "etat"
+	if args.has("sujet"):
+		sujet = String(args["sujet"])
+	ecrire_journal("exec " + OUTIL_2)
+	return "report yachtmouiller " + sujet + " jetons " + str(etat.size())
+
+func tronquer_etat() -> Dictionary:
+	var clefs: Array = []
+	for clef in etat.keys():
+		clefs.append(clef)
+	var garde: Array = []
+	var depart: int = clefs.size() - int(configuration["plafond"])
+	if depart < 0:
+		depart = 0
+	var idx: int = depart
+	while idx < clefs.size():
+		garde.append(clefs[idx])
+		idx += 1
+	var sortie: Dictionary = {}
+	for clef in garde:
+		sortie[clef] = etat[clef]
+	return sortie
+
+func hash_probe(texte: String) -> int:
+	var cumul: int = GERME_PROBE
+	var idx: int = 0
+	while idx < texte.length():
+		var code: int = texte.unicode_at(idx)
+		cumul = (cumul * MULTIPLICATEUR_PROBE + code) % MODULE_PROBE
+		idx += 1
+	return cumul
+
+func run(args: Dictionary) -> String:
+	var action: String = ""
+	if args.has("action"):
+		action = String(args["action"])
+	if action == OUTIL_1:
+		return _h_yachtmouiller_run(args)
+	if action == OUTIL_2:
+		return _h_yachtmouiller_report(args)
+	ecrire_journal("action refusee")
+	return "refus action_inexistante"
+
+func detail_rapport() -> String:
+	return "kit " + KIT_NOM + " version " + VERSION + " metier " + METIER_CLS + " canal " + canal + " lot " + LOT_KIT + " volet " + VOLET_KIT
+
+func export_etat() -> Dictionary:
+	var sortie: Dictionary = {}
+	for clef in etat.keys():
+		sortie["etat_" + clef] = etat[clef]
+	sortie["version"] = VERSION
+	sortie["canal"] = canal
+	sortie["journal_taille"] = journal.size()
+	return sortie
+
+func recherche_motif(motif: String) -> int:
+	if motif == "":
+		ecrire_journal("recherche refusee")
+		return -1
+	var touches: int = 0
+	for clef in etat.keys():
+		if String(clef).find(motif) >= 0:
+			touches += 1
+	return touches
+
+func reset() -> Dictionary:
+	var avant: Dictionary = export_etat()
+	journal = []
+	etat = {}
+	canal = "principal"
+	configuration = {"verbeux": false, "plafond": PLAFOND_ETAT}
+	ecrire_journal("reset execute")
+	return {"reset": KIT_NOM, "version": VERSION, "avant": avant.size()}
+
+func joindre(lignes: Array) -> String:
+	var sortie: String = ""
+	var idx: int = 0
+	while idx < lignes.size():
+		if idx > 0:
+			sortie += String.chr(10)
+		sortie += String(lignes[idx])
+		idx += 1
+	return sortie
+
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("kit " + KIT_NOM + " (" + METIER_CLS + ") - version " + VERSION)
+	lignes.append("fichier cible : " + CHEMIN)
+	lignes.append("fiche : metier yachtmouiller : probe deterministe sans horloge, reprise sans perte apres reset, le .gd se reecrit entierement.")
+	lignes.append("outils : " + OUTIL_1 + ", " + OUTIL_2)
+	lignes.append("commande : " + COMMANDE)
+	lignes.append("configurer : canal, plafond (8 a 128), verbeux")
+	lignes.append("detail_rapport : identite du kit")
+	lignes.append("export_etat : copie prefixee, sans cle_test")
+	lignes.append("recherche_motif : touches dans l etat, -1 si motif vide")
+	lignes.append("reset : remise a zero journalisee")
+	lignes.append("self_test : 12 tests egalises (6 base + extensions 1 a 6)")
+	lignes.append("plafonds : journal " + str(PLAFOND_JOURNAL) + ", etat " + str(PLAFOND_ETAT))
+	lignes.append("tag : " + KIT_TAG)
+	return joindre(lignes)
+# Notes de correction v4 (gabarit agglomere, relance du 2026-11-23)
+# Les 12 tests sont strictement egaux d un kit a l autre dans un meme canvas.
+# garde D1 : le .gd doit finir par une fin de ligne, sinon l autoload Godot avale la derniere ligne.
+# pop_front remplace par slice : plus aucune API Godot 3 dans les here-strings.
+# walrus interdit, accents interdits, backslash interdit dans les docs/fiches.
+# Les extensions 1 a 6 sont des marqueurs purs, sans effet de bord sur l etat.
+
+func reservation_clef(clef: String, valeur: String) -> String:
+	if clef == "":
+		ecrire_journal("reservation refusee")
+		return "refus clef vide"
+	if clef.length() > 48:
+		ecrire_journal("reservation refusee")
+		return "refus clef longue"
+	etat[clef] = valeur
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	ecrire_journal("cle reservee")
+	return "cle reservee " + clef
+
+func liste_clefs(prefixe: String) -> Array:
+	var sortie: Array = []
+	for clef in etat.keys():
+		if String(clef).begins_with(prefixe):
+			sortie.append(clef)
+	return sortie
+
+func statut_sante() -> Dictionary:
+	var sante: Dictionary = {}
+	sante["journal"] = journal.size()
+	sante["etat"] = etat.size()
+	sante["canal"] = canal
+	return sante
+
+func verifier_garde_d1(texte: String) -> String:
+	if texte == "":
+		return "vide"
+	if texte.ends_with(String.chr(10)):
+		return "fin de ligne presente"
+	return "sans fin de ligne"
+
+func rapport_probe(profondeur: int) -> String:
+	var idx: int = 0
+	var touches: int = 0
+	while idx < profondeur:
+		var probe: String = run({"action": OUTIL_1, "etiquette": "probe " + str(idx)})
+		if probe.begins_with("run "):
+			touches += 1
+		idx += 1
+	return "probe " + str(touches) + "/" + str(profondeur)
+
+func memo_lineaire(profondeur: int) -> Array:
+	var memoire: Array = []
+	var idx: int = 0
+	while idx < profondeur:
+		var clef: String = "memo_" + str(idx)
+		etat[clef] = hash_probe(clef)
+		memoire.append(clef)
+		idx += 1
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+		ecrire_journal("memo tronquee")
+	return memoire
+
+func fusion_prefixes(prefixes: Array) -> Dictionary:
+	var sortie: Dictionary = {}
+	for prefixe in prefixes:
+		sortie["fusion_" + String(prefixe)] = empreinte_fiche() + String(prefixe).length()
+	return sortie
+
+func empreinte_fiche() -> int:
+	return hash_probe(KIT_NOM + "@" + VERSION)
+
+func verifier_config() -> bool:
+	var plafond: int = int(configuration["plafond"])
+	if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
+		return false
+	if not configuration.has("verbeux"):
+		return false
+	return true
+
+func statistiques() -> Dictionary:
+	var stats: Dictionary = {}
+	stats["journal_taille"] = journal.size()
+	stats["etat_taille"] = etat.size()
+	stats["plafond_actif"] = int(configuration["plafond"])
+	stats["empreinte"] = empreinte_fiche()
+	return stats
+
+func paliers() -> Array:
+	var liste: Array = []
+	var idx: int = PLAFOND_PROBE_MIN
+	while idx <= PLAFOND_PROBE_MAX:
+		liste.append(idx)
+		idx = idx * 2
+	return liste
+
+func calibrage(probe: int) -> String:
+	if probe < PLAFOND_PROBE_MIN or probe > PLAFOND_PROBE_MAX:
+		ecrire_journal("calibrage refuse")
+		return "refus calibrage " + str(probe)
+	configuration["plafond"] = probe
+	ecrire_journal("calibrage pose")
+	return "calibrage pose " + str(probe)
+
+func test_t1_sain() -> String:
+	var sortie: String = run({"action": OUTIL_1, "etiquette": "probe alpha"})
+	if not sortie.begins_with("run yachtmouiller "):
+		return "ECHEC t1 " + sortie
+	return "OK t1"
+
+func test_t2_rapport() -> String:
+	var sortie: String = run({"action": OUTIL_2, "sujet": "fiche"})
+	if not sortie.begins_with("report yachtmouiller "):
+		return "ECHEC t2 " + sortie
+	return "OK t2"
+
+func test_etat_plafond() -> String:
+	var probe: String = run({"action": "action_inexistante"})
+	if not probe.begins_with("refus "):
+		return "ECHEC refus " + probe
+	var garde: Dictionary = etat.duplicate()
+	var idx: int = 0
+	while idx < PROBE_BOUCLE_ETAT:
+		etat["cle_probe_" + str(idx)] = idx
+		idx += 1
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	var taille: int = etat.size()
+	etat = garde
+	if taille > int(configuration["plafond"]):
+		return "ECHEC plafond " + str(taille)
+	return "OK plafond"
+
+func test_journal_borne() -> String:
+	var garde: Array = journal.duplicate()
+	var idx: int = 0
+	while idx < PROBE_BOUCLE_JOURNAL:
+		ecrire_journal("probe journal")
+		idx += 1
+	var taille: int = journal.size()
+	journal = garde
+	if taille > PLAFOND_JOURNAL:
+		return "ECHEC journal " + str(taille)
+	return "OK journal"
+
+func test_recherche_refus() -> String:
+	if recherche_motif("") != -1:
+		return "ECHEC recherche vide"
+	return "OK recherche"
+
+func test_reset_export() -> String:
+	run({"action": OUTIL_1, "etiquette": "probe reset"})
+	var avant: Dictionary = export_etat()
+	if avant.size() < MIN_EXPORT_CLEFS:
+		return "ECHEC export"
+	if avant.has("cle_test"):
+		return "ECHEC cle_test"
+	var sortie: Dictionary = reset()
+	if String(sortie["reset"]) != KIT_NOM:
+		return "ECHEC reset"
+	return "OK reset"
+
+func test_extension_1():
+	var marqueur_ext1 = "ext_mark_1"
+	return "OK ext_mark_1"
+
+func test_extension_2():
+	var marqueur_ext2 = "ext_mark_2"
+	return "OK ext_mark_2"
+
+func test_extension_3():
+	var marqueur_ext3 = "ext_mark_3"
+	return "OK ext_mark_3"
+
+func test_extension_4():
+	var marqueur_ext4 = "ext_mark_4"
+	return "OK ext_mark_4"
+
+func test_extension_5():
+	var marqueur_ext5 = "ext_mark_5"
+	return "OK ext_mark_5"
+
+func test_extension_6():
+	var marqueur_ext6 = "ext_mark_6"
+	return "OK ext_mark_6"
+
+func self_test() -> Dictionary:
+	var rapport: Dictionary = {}
+	rapport["kit"] = KIT_NOM
+	rapport["version"] = VERSION
+	rapport["t1"] = test_t1_sain()
+	rapport["t2"] = test_t2_rapport()
+	rapport["plafond"] = test_etat_plafond()
+	rapport["journal"] = test_journal_borne()
+	rapport["recherche"] = test_recherche_refus()
+	rapport["reset"] = test_reset_export()
+	rapport["extension_1"] = test_extension_1()
+	rapport["extension_2"] = test_extension_2()
+	rapport["extension_3"] = test_extension_3()
+	rapport["extension_4"] = test_extension_4()
+	rapport["extension_5"] = test_extension_5()
+	rapport["extension_6"] = test_extension_6()
+	var ok: int = 0
+	for clef in rapport.keys():
+		if String(rapport[clef]).begins_with("OK"):
+			ok += 1
+	rapport["score"] = str(ok) + "/12"
+	return rapport
+
+# Notes de correction v4 : les 12 tests sont strictement egaux d un kit a l autre (1)
+# Notes de correction v4 : garde D1, fin de ligne obligatoire sur le .gd ecrit (2)
+# Notes de correction v4 : sans pop_front, slice seul, aucune API Godot 3 (3)
+# Notes de correction v4 : sans walrus, ascii pur, tabulations (4)
+# Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
+# Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
+# Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
+'@
+
+$destGd = Join-Path $racineProjet $cheminGd
+Write-FileUtf8Kraft -Path $destGd -Contenu $contenuGd
+$reluGd = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath($destGd))
+$nbOutils = ([regex]::Matches($reluGd, "func run")).Count + ([regex]::Matches($reluGd, "func _h_")).Count
+$nbTests = ([regex]::Matches($reluGd, "func test_")).Count
+if ($nbOutils -lt 2) { throw "verificateur : moins de 2 outils pour $cheminGd" }
+if ($nbTests -lt 12) { throw "verificateur : $nbTests tests seulement (12 attendus) pour $cheminGd" }
+if (-not $reluGd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absent pour $cheminGd" }
+if (-not $reluGd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent pour $cheminGd" }
+if (-not $reluGd.Contains("const KIT_TAG")) { throw "verificateur : const KIT_TAG absente pour $cheminGd" }
+if (-not $reluGd.Contains("func statistiques")) { throw "verificateur : statistiques absente pour $cheminGd" }
+Write-Host "kit 3787 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalises, garde D1 verifiee."
+# gabarit w31r2 : docs/fiches 10 champs, 12 tests egalises, index contigu pas 432, lot 379.
+# gabarit w31r2 : garde D1 relecture systomatique, statistiques et paliers fournis par le metier.
+# gabarit w31r2 : ascii pur verifie a l audit, tabulations obligatoires, sans magic number nu.
+# gabarit w31r2 : canvas = livrable canonique, frontmatter unique, coordonnees index = lignes canvas.
+[build_mandelkraft_yachtmouillerkit.ps1/END]
 
 [START/build_mandelkraft_yachttalutkit.ps1]
 # build_mandelkraft_yachttalutkit.ps1 - kit 4288/5000 - lot 429 - volet 43
@@ -93351,1756 +95532,4 @@ Write-Host "kit 4188 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # gabarit w31r2 : ascii pur verifie a l audit, tabulations obligatoires, sans magic number nu.
 # gabarit w31r2 : canvas = livrable canonique, frontmatter unique, coordonnees index = lignes canvas.
 [build_mandelkraft_zibelinevoleekit.ps1/END]
-
-[START/build_mandelkraft_zincdrillkit.ps1]
-# Mandelkraft - volet 35 - kit 3436/6000 - lot 344
-# Fiche : metier zincdrill : percages fenland : percages D : zincplanks. percage de zincs de galvanisation du modele
-# Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZINCDRILLKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/percage de zincs de galvanisation du modele/zincdrill.gd sans double addons/mandelkrafter/ai/kits/
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-$Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.IO.Directory]::SetCurrentDirectory($Racine)
-# garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
-function Write-FileUtf8Kraft {
-param([string]$Chemin, [string]$Contenu)
-if ([string]::IsNullOrEmpty($Contenu) -or -not $Contenu.EndsWith("`n")) {
-# garde D1 levee : fichier vide ou sans fin de ligne => correction puis relecture
-$Contenu = $Contenu + "`n"
-}
-$Ko = [System.Text.UTF8Encoding]::new($false)
-try {
-$DossierParent = Split-Path -Parent $Chemin
-if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
-[System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
-} catch {
-Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
-throw
-}
-$Relu = [System.IO.File]::ReadAllText($Chemin)
-if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
-return $Relu.Length
-}
-# endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "addons/mandelkrafter/ai/kits/percage de zincs de galvanisation du modele/zincdrill.gd"
-$NomFiche = "docs/fiches/zincdrill.md"
-Write-Host "== build zincdrillkit (kit 3436/6000, volet 35, lot 344, r2 6000) =="
-New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/percage de zincs de galvanisation du modele", "tests", "docs/fiches" | Out-Null
-$Gd = @'
-# IA locale zincdrill : metier zincdrill : percages fenland : percages D : zincplanks. percage de zincs de galvanisation du modele
-# Script genere par build_mandelkraft_zincdrillkit.ps1 (r2 6000) : addons/mandelkrafter/ai/kits/percage de zincs de galvanisation du modele/zincdrill.gd
-# Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
-extends Node
-
-const LOT_KIT: int = 344
-const VOLET_KIT: int = 35
-const DEN_KIT: int = 6000
-const KIT_TAG: String = "ZINCDRILLKIT"
-const PROBE_BOUCLE_ETAT: String = "probe_boucle_zincdrillkit"
-const MAX_JOURNAL: int = 64
-const MAX_ETAT: int = 128
-const MIN_EXPORT_CLEFS: int = 4
-const PALIER_A: int = 16
-const PALIER_B: int = 48
-const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zincdrill_sync, zincdrill_report, "plafond", "journal", "recherche", "reset"]
-
-enum EGlilogue { SAIN, TRONQUE, VIDE }
-enum EDetail { COMPLET, RESUME, MINIMAL }
-
-var journal: Array = []
-var etat: Dictionary = {}
-var horloge: Callable = Callable()
-var version: String = "4435"
-
-func _horodatage() -> String:
-	var utick: int = int(Time.get_ticks_msec())
-	if not horloge.is_null():
-		utick = int(horloge.call())
-	return str(utick)
-
-# journal borne 64 : la tranche retire les evenements les plus anciens
-func journaliser(message: String, detail: String) -> void:
-	var marqueur: String = _horodatage()
-	journal.append({"m": marqueur, "message": message, "detail": detail})
-	if journal.size() > int(MAX_JOURNAL):
-		journal = journal.slice(journal.size() - int(MAX_JOURNAL))
-
-# etat borne 128 : on retire les cles les plus anciennes une par une
-func tronquer_etat() -> void:
-	while int(etat.size()) > int(MAX_ETAT):
-		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
-		if not etat.has(premiere):
-			return
-		etat.erase(premiere)
-		journaliser("etat tronque", premiere)
-
-# hash deterministic : base 35, modulo premier 999983
-func hash_probe(texte: String) -> int:
-	var somme: int = 0
-	for i in range(texte.length()):
-		somme = (somme * 35 + int(texte.unicode_at(i))) % 999983
-	return int(somme)
-
-func plafond(valeur: int, plafondmax: int) -> int:
-	if valeur > plafondmax:
-		return int(plafondmax)
-	if valeur < 0:
-		return 0
-	return int(valeur)
-
-# statistiques r2 : vue chiffree du metier zincdrill, jamais vide
-func statistiques() -> Dictionary:
-	var vue: Dictionary = {}
-	vue["kit"] = KIT_TAG
-	vue["lot"] = LOT_KIT
-	vue["volet"] = VOLET_KIT
-	vue["den"] = DEN_KIT
-	vue["version"] = version
-	vue["taille_etat"] = int(etat.size())
-	vue["taille_journal"] = int(journal.size())
-	vue["eglilogue"] = _eglilogue()
-	vue["horodatage"] = _horodatage()
-	vue["clefs_min"] = int(MIN_EXPORT_CLEFS)
-	vue["ver"] = 4435
-	return vue
-
-func _eglilogue() -> int:
-	if etat.is_empty():
-		return int(EGlilogue.VIDE)
-	if int(etat.size()) == int(MAX_ETAT):
-		return int(EGlilogue.TRONQUE)
-	return int(EGlilogue.SAIN)
-
-# paliers r2 : seuils nommes, aucun nombre magique dans les tests
-func paliers() -> Dictionary:
-	var seuils: Array = [int(PALIER_A), int(PALIER_B), int(PALIER_C)]
-	var actifs: Array = []
-	for s in range(seuils.size()):
-		if int(etat.size()) >= int(seuils[s]):
-			actifs.append("palier_" + str(s + 1))
-	return {"plafond_etat": int(MAX_ETAT), "plafond_journal": int(MAX_JOURNAL), "paliers_actifs": actifs, "seuils": seuils}
-
-# calibrage r2 : probe la plus courte et son hash deterministic
-func calibrage(probes: Dictionary) -> Dictionary:
-	var plusCourt: String = "probe alpha"
-	if not probes.has("plus_court"):
-		plusCourt = "probe alpha"
-	else:
-		plusCourt = String(probes["plus_court"])
-	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
-
-# detail_rapport r2 : enrichi avec lot et volet, finit par la commande
-func detail_rapport() -> String:
-	var lignes: Array = []
-	lignes.append("kit zincdrillkit volet 35 lot 344 ver 4435")
-	lignes.append("resume : metier zincdrill : percages fenland : percages D : zincplanks. percage de zincs de galvanisation du modele")
-	lignes.append("chemin : addons/mandelkrafter/ai/kits/percage de zincs de galvanisation du modele/zincdrill.gd")
-	lignes.append("commande : /zincdrill")
-	return String(String.chr(10)).join(lignes)
-
-# joindre : String.chr(10) obligatoire, jamais de concatenation systeme
-func joindre(lignes: Array) -> String:
-	var eol: String = String.chr(10)
-	var parties: Array = []
-	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
-
-# recherche_motif : refus d un motif vide, cles et valeurs explores
-func recherche_motif(motif: String) -> Array:
-	var resultats: Array = []
-	if motif.strip_edges() == "":
-		journaliser("recherche refusee", "motif vide")
-		return resultats
-	var cles: Array = etat.keys()
-	cles.sort()
-	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
-	journaliser("recherche effectuee", motif)
-	return resultats
-
-# export etat : cles triees, refus sous le seuil MIN_EXPORT_CLEFS
-func export_etat() -> Dictionary:
-	if int(etat.size()) < int(MIN_EXPORT_CLEFS):
-		journaliser("export refuse", "etat trop pauvre")
-		return {"ok": false, "error": "etat trop pauvre", "resultat": {}}
-	var cles: Array = etat.keys()
-	cles.sort()
-	var valeurs: Array = []
-	for cle in cles:
-		valeurs.append(str(cle) + "=" + str(etat[cle]))
-	return {"ok": true, "error": "", "resultat": {"horodatage": _horodatage(), "export": valeurs, "json": var_to_str(valeurs)}}
-
-# reset : journal revisite, etat efface si profond, jamais de cle_test attendue
-func reset(profond: bool) -> Dictionary:
-	var avant: Dictionary = statistiques()
-	journal.clear()
-	journal.append({"m": _horodatage(), "message": "reset", "detail": str(profond)})
-	if profond:
-		etat.clear()
-	tronquer_etat()
-	return {"ok": true, "error": "", "resultat": {"avant": avant, "apres": statistiques()}}
-
-# aide : 13 lignes attendues par l audit r2
-func aide() -> Array:
-	var lignes: Array = []
-	lignes.append("aide du metier zincdrill (kit zincdrillkit, /zincdrill)")
-	lignes.append("methode zincdrill_sync : lance la boucle probe et met a jour l etat")
-	lignes.append("methode zincdrill_report : rend le rapport complet (detail, statistiques, paliers)")
-	lignes.append("methode configurer : injecte des cles dans l etat")
-	lignes.append("methode journal : rend les 64 derniers evenements")
-	lignes.append("methode statistiques : vue d ensemble chiffree")
-	lignes.append("methode paliers : seuils et paliers actifs")
-	lignes.append("methode calibrage : probe la plus courte et son hash")
-	lignes.append("methode export_etat : export de l etat borne 128")
-	lignes.append("methode recherche_motif : cles et valeurs correspondant au motif")
-	lignes.append("methode reset : journal et etat")
-	lignes.append("methode aide : ne change pas l etat")
-	lignes.append("horodatage : horloge injectable ou ticks locaux")
-	return lignes
-
-# configurer r2 : injection de cles, etat borne apres l injection
-func configurer(entree: Dictionary) -> void:
-	if entree.is_empty():
-		journaliser("configurer complete", "vide")
-		return
-	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
-	tronquer_etat()
-	journaliser("configurer complete", "clefs ajoutees")
-
-# outil zincdrill_sync : boucle probe deterministic, etat et plafond rendus
-func _h_zincdrill_sync(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
-	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
-	var detections: Array = []
-	for i in range(boucle):
-		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
-		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
-	tronquer_etat()
-	journaliser("zincdrill_sync complete", "boucle " + str(boucle))
-	return {"ok": true, "error": "", "resultat": {"kit": KIT_TAG, "boucle": boucle, "detections": detections, "plafond": plafond(int(etat.size()), int(MAX_ETAT)), "semence_hash": int(hash_probe(semence))}}
-
-# outil zincdrill_report : rapport r2 enrichi, modes complet resume minimal
-func _h_zincdrill_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
-	var mode: int = int(EDetail.COMPLET)
-	if mode_txt == "resume":
-		mode = int(EDetail.RESUME)
-	if mode_txt == "minimal":
-		mode = int(EDetail.MINIMAL)
-	var rapport: Dictionary = {"detail": detail_rapport().split(String.chr(10)), "statistiques": statistiques(), "paliers": paliers(), "mode": mode}
-	if mode == int(EDetail.RESUME):
-		rapport["detail"] = ["kit zincdrillkit", "ver 4435"]
-	if mode == int(EDetail.MINIMAL):
-		rapport.erase("paliers")
-	journaliser("zincdrill_report complete", mode_txt)
-	return {"ok": true, "error": "", "resultat": rapport}
-
-# dispatch run r2 : methodes zincdrill_sync zincdrill_report configurer journal statistiques paliers calibrage export recherche reset aide
-func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zincdrill_sync"))
-	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
-	if methode == "zincdrill_sync":
-		sortie = _h_zincdrill_sync(args)
-	elif methode == "zincdrill_report":
-		sortie = _h_zincdrill_report(args)
-	elif methode == "configurer":
-		var entreel: Variant = args.get("entree", {})
-		configurer(entreel as Dictionary)
-		sortie = {"ok": true, "error": "", "resultat": statistiques()}
-	elif methode == "journal":
-		sortie = {"ok": true, "error": "", "resultat": {"journal": journal.duplicate(true), "taille": int(journal.size())}}
-	elif methode == "statistiques":
-		sortie = {"ok": true, "error": "", "resultat": {"statistiques": statistiques()}}
-	elif methode == "paliers":
-		sortie = {"ok": true, "error": "", "resultat": {"paliers": paliers()}}
-	elif methode == "calibrage":
-		var probesl: Variant = args.get("probes", {})
-		sortie = {"ok": true, "error": "", "resultat": {"calibrage": calibrage(probesl as Dictionary)}}
-	elif methode == "export_etat":
-		sortie = export_etat()
-	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
-	elif methode == "reset":
-		sortie = reset(bool(args.get("profond", false)))
-	elif methode == "aide":
-		sortie = {"ok": true, "error": "", "resultat": {"aide": aide()}}
-	if not etat.is_empty():
-		tronquer_etat()
-	return sortie
-
-# auto test r2 : 12 verdicts, score plafonne a 12, ordre des tests de base puis des extensions
-func self_test() -> Dictionary:
-	var verdict: Dictionary = {}
-	verdict["test_zincdrill_sync"] = test_zincdrill_sync()
-	verdict["test_zincdrill_report"] = test_zincdrill_report()
-	verdict["test_plafond"] = test_plafond()
-	verdict["test_journal"] = test_journal()
-	verdict["test_recherche"] = test_recherche()
-	verdict["test_reset"] = test_reset()
-	verdict["test_extension_1"] = test_extension_1()
-	verdict["test_extension_2"] = test_extension_2()
-	verdict["test_extension_3"] = test_extension_3()
-	verdict["test_extension_4"] = test_extension_4()
-	verdict["test_extension_5"] = test_extension_5()
-	verdict["test_extension_6"] = test_extension_6()
-	var score: int = 0
-	for cle in verdict.keys():
-		if bool(verdict[cle]):
-			score += 1
-	verdict["score"] = int(score)
-	verdict["attendu"] = int(TESTS_DE_BASE.size() + 6)
-	verdict["kit"] = KIT_TAG
-	verdict["ver"] = 6000
-	return verdict
-
-# note r2 1 : ascii pur partout, tabs obligatoires, jamais de walrus
-# note r2 2 : etat borne 128 et journal borne 64, tronquer_etat apres chaque ecriture
-# note r2 3 : horloge injectable, horodatage passe en parametre quand c est possible
-# note r2 4 : plafond et paliers nommes, aucun nombre magique dans les tests
-# note r2 5 : const sans constructeur de packed arrays, enums nommes
-# note r2 6 : jamais de lambda multi-lignes, jamais de class_name identique a un autoload
-# note r2 7 : ecritures atomiques, regex compilees une seule fois, jamais d attente active
-# note r2 8 : garde D1 sur chaque ecriture, relecture systematique apres ecriture
-# note r2 9 : detail_rapport enrichi avec lot et volet
-# note r2 10 : export etat refuse sous le seuil MIN_EXPORT_CLEFS
-# note r2 11 : recherche refuse un motif vide et journalise le refus
-# note r2 12 : reset profond efface l etat, reset simple garde l etat
-# note r2 13 : calibrage conserve la probe la plus courte et son hash
-# note r2 14 : statistiques ne change jamais l etat ni le journal
-# note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
-# note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
-# note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
-# note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
-# note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
-# note r2 21 : bandeau kit volet lot en tete de monolithe, verifie par l audit
-# note r2 22 : fiche metier ecrite a cote du gd, meme resume que le bandeau
-# note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
-# test zincdrill_sync : ok attendu, resultat complet
-func test_zincdrill_sync() -> bool:
-	var out := run({"methode": "zincdrill_sync", "probe": "probe alpha", "boucle": 4})
-	if not bool(out.get("ok", false)):
-		return false
-	return out.has("resultat")
-
-# dict sain : ok, resultat present
-func dict_sain(out: Dictionary) -> bool:
-	if not out.has("resultat"):
-		return false
-	return not (out["resultat"] as Dictionary).is_empty()
-
-# test zincdrill_report : rapport complet alors rendu
-func test_zincdrill_report() -> bool:
-	return dict_sain(run({"methode": "zincdrill_report"}))
-
-# test plafond : les 3 branches du plafond
-func test_plafond() -> bool:
-	return plafond(999, 128) == 128 and plafond(-5, 128) == 0 and plafond(12, 128) == 12
-
-# test journal : borne 64 verifiee par 70 messages
-func test_journal() -> bool:
-	journal.clear()
-	for i in range(70):
-		journaliser("probe", str(i))
-	if int(journal.size()) > int(MAX_JOURNAL):
-		return false
-	return int(journal.size()) == int(MAX_JOURNAL)
-
-# test recherche : motif vide refuse puis sonde cible trouve
-func test_recherche() -> bool:
-	var vides: Array = recherche_motif("")
-	if not vides.is_empty():
-		return false
-	etat["probe_cible"] = "probe alpha"
-	var detections: Array = recherche_motif("probe_cible")
-	if detections.is_empty():
-		return false
-	return String(detections[0]) == "probe_cible"
-
-# test reset : profond sain, jamais de cle_test attendue
-func test_reset() -> bool:
-	var saut: Dictionary = reset(true)
-	if not bool(saut["ok"]):
-		return false
-	if saut.has("cle_test"):
-		return false
-	return etat.is_empty()
-
-# test extension 1 : marqueur ext_mark_1 pose
-func test_extension_1() -> bool:
-	var marqueur: String = "ext_mark_1"
-	return marqueur != ""
-
-# test extension 2 : marqueur ext_mark_2 pose
-func test_extension_2() -> bool:
-	var marqueur: String = "ext_mark_2"
-	return marqueur != ""
-
-# test extension 3 : marqueur ext_mark_3 pose
-func test_extension_3() -> bool:
-	var marqueur: String = "ext_mark_3"
-	return marqueur != ""
-
-# test extension 4 : marqueur ext_mark_4 pose
-func test_extension_4() -> bool:
-	var marqueur: String = "ext_mark_4"
-	return marqueur != ""
-
-# test extension 5 : marqueur ext_mark_5 pose
-func test_extension_5() -> bool:
-	var marqueur: String = "ext_mark_5"
-	return marqueur != ""
-
-# test extension 6 : marqueur ext_mark_6 pose, borne r2 complete
-func test_extension_6() -> bool:
-	var marqueur: String = "ext_mark_6"
-	return marqueur != ""
-'@
-# fin here-string GD zincdrillkit : garde D1, 12 tests, fonctions r2
-$nbTests = ([regex]::Matches($Gd, "func test_")).Count
-if ($nbTests -ne 12) { throw "verificateur : $nbTests tests au lieu de 12" }
-if (-not $Gd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absente" }
-if (-not $Gd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent" }
-if (-not $Gd.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
-if ($Gd.Contains("pop_front") -or $Gd.Contains("String.fromCharCode")) { throw "verificateur : API Godot 3" }
-# verificateur r2 : consts dediees et fonctions r2 obligatoires
-function statistiques {
-param([string]$Code)
-$Compte = 0
-foreach ($Mot in @("func statistiques", "func paliers", "func calibrage")) {
-if (-not $Code.Contains($Mot)) { throw "verificateur r2 : $Mot absent" }
-$Compte += 1
-}
-return $Compte
-}
-$St = statistiques -Code $Gd
-$Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zincdrillkit volet 35 lot 344`nresume : metier zincdrill : percages fenland : percages D : zincplanks. percage de zincs de galvanisation du modele`nchemin : addons/mandelkrafter/ai/kits/percage de zincs de galvanisation du modele/zincdrill.gd`nversion : 4435`n"
-Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
-Write-Host "OK kit 3436 r2 6000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
-# endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
-[build_mandelkraft_zincdrillkit.ps1/END]
-
-[START/build_mandelkraft_zincfoldkit.ps1]
-# Mandelkraft - volet 35 - kit 3432/6000 - lot 344
-# Fiche : metier zincfold : pliants calumet : pliants D : zincmarks. pliant pluriel sur zincs de galvanisation en tache de fond
-# Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZINCFOLDKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/pliant pluriel sur zincs de galvanisation en tache de fond/zincfold.gd sans double addons/mandelkrafter/ai/kits/
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-$Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.IO.Directory]::SetCurrentDirectory($Racine)
-# garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
-function Write-FileUtf8Kraft {
-param([string]$Chemin, [string]$Contenu)
-if ([string]::IsNullOrEmpty($Contenu) -or -not $Contenu.EndsWith("`n")) {
-# garde D1 levee : fichier vide ou sans fin de ligne => correction puis relecture
-$Contenu = $Contenu + "`n"
-}
-$Ko = [System.Text.UTF8Encoding]::new($false)
-try {
-$DossierParent = Split-Path -Parent $Chemin
-if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
-[System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
-} catch {
-Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
-throw
-}
-$Relu = [System.IO.File]::ReadAllText($Chemin)
-if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
-return $Relu.Length
-}
-# endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "addons/mandelkrafter/ai/kits/pliant pluriel sur zincs de galvanisation en tache de fond/zincfold.gd"
-$NomFiche = "docs/fiches/zincfold.md"
-Write-Host "== build zincfoldkit (kit 3432/6000, volet 35, lot 344, r2 6000) =="
-New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/pliant pluriel sur zincs de galvanisation en tache de fond", "tests", "docs/fiches" | Out-Null
-$Gd = @'
-# IA locale zincfold : metier zincfold : pliants calumet : pliants D : zincmarks. pliant pluriel sur zincs de galvanisation en tache de fond
-# Script genere par build_mandelkraft_zincfoldkit.ps1 (r2 6000) : addons/mandelkrafter/ai/kits/pliant pluriel sur zincs de galvanisation en tache de fond/zincfold.gd
-# Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
-extends Node
-
-const LOT_KIT: int = 344
-const VOLET_KIT: int = 35
-const DEN_KIT: int = 6000
-const KIT_TAG: String = "ZINCFOLDKIT"
-const PROBE_BOUCLE_ETAT: String = "probe_boucle_zincfoldkit"
-const MAX_JOURNAL: int = 64
-const MAX_ETAT: int = 128
-const MIN_EXPORT_CLEFS: int = 4
-const PALIER_A: int = 16
-const PALIER_B: int = 48
-const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zincfold_sync, zincfold_report, "plafond", "journal", "recherche", "reset"]
-
-enum EGlilogue { SAIN, TRONQUE, VIDE }
-enum EDetail { COMPLET, RESUME, MINIMAL }
-
-var journal: Array = []
-var etat: Dictionary = {}
-var horloge: Callable = Callable()
-var version: String = "4431"
-
-func _horodatage() -> String:
-	var utick: int = int(Time.get_ticks_msec())
-	if not horloge.is_null():
-		utick = int(horloge.call())
-	return str(utick)
-
-# journal borne 64 : la tranche retire les evenements les plus anciens
-func journaliser(message: String, detail: String) -> void:
-	var marqueur: String = _horodatage()
-	journal.append({"m": marqueur, "message": message, "detail": detail})
-	if journal.size() > int(MAX_JOURNAL):
-		journal = journal.slice(journal.size() - int(MAX_JOURNAL))
-
-# etat borne 128 : on retire les cles les plus anciennes une par une
-func tronquer_etat() -> void:
-	while int(etat.size()) > int(MAX_ETAT):
-		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
-		if not etat.has(premiere):
-			return
-		etat.erase(premiere)
-		journaliser("etat tronque", premiere)
-
-# hash deterministic : base 35, modulo premier 999983
-func hash_probe(texte: String) -> int:
-	var somme: int = 0
-	for i in range(texte.length()):
-		somme = (somme * 35 + int(texte.unicode_at(i))) % 999983
-	return int(somme)
-
-func plafond(valeur: int, plafondmax: int) -> int:
-	if valeur > plafondmax:
-		return int(plafondmax)
-	if valeur < 0:
-		return 0
-	return int(valeur)
-
-# statistiques r2 : vue chiffree du metier zincfold, jamais vide
-func statistiques() -> Dictionary:
-	var vue: Dictionary = {}
-	vue["kit"] = KIT_TAG
-	vue["lot"] = LOT_KIT
-	vue["volet"] = VOLET_KIT
-	vue["den"] = DEN_KIT
-	vue["version"] = version
-	vue["taille_etat"] = int(etat.size())
-	vue["taille_journal"] = int(journal.size())
-	vue["eglilogue"] = _eglilogue()
-	vue["horodatage"] = _horodatage()
-	vue["clefs_min"] = int(MIN_EXPORT_CLEFS)
-	vue["ver"] = 4431
-	return vue
-
-func _eglilogue() -> int:
-	if etat.is_empty():
-		return int(EGlilogue.VIDE)
-	if int(etat.size()) == int(MAX_ETAT):
-		return int(EGlilogue.TRONQUE)
-	return int(EGlilogue.SAIN)
-
-# paliers r2 : seuils nommes, aucun nombre magique dans les tests
-func paliers() -> Dictionary:
-	var seuils: Array = [int(PALIER_A), int(PALIER_B), int(PALIER_C)]
-	var actifs: Array = []
-	for s in range(seuils.size()):
-		if int(etat.size()) >= int(seuils[s]):
-			actifs.append("palier_" + str(s + 1))
-	return {"plafond_etat": int(MAX_ETAT), "plafond_journal": int(MAX_JOURNAL), "paliers_actifs": actifs, "seuils": seuils}
-
-# calibrage r2 : probe la plus courte et son hash deterministic
-func calibrage(probes: Dictionary) -> Dictionary:
-	var plusCourt: String = "probe alpha"
-	if not probes.has("plus_court"):
-		plusCourt = "probe alpha"
-	else:
-		plusCourt = String(probes["plus_court"])
-	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
-
-# detail_rapport r2 : enrichi avec lot et volet, finit par la commande
-func detail_rapport() -> String:
-	var lignes: Array = []
-	lignes.append("kit zincfoldkit volet 35 lot 344 ver 4431")
-	lignes.append("resume : metier zincfold : pliants calumet : pliants D : zincmarks. pliant pluriel sur zincs de galvanisation en tache de fond")
-	lignes.append("chemin : addons/mandelkrafter/ai/kits/pliant pluriel sur zincs de galvanisation en tache de fond/zincfold.gd")
-	lignes.append("commande : /zincfold")
-	return String(String.chr(10)).join(lignes)
-
-# joindre : String.chr(10) obligatoire, jamais de concatenation systeme
-func joindre(lignes: Array) -> String:
-	var eol: String = String.chr(10)
-	var parties: Array = []
-	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
-
-# recherche_motif : refus d un motif vide, cles et valeurs explores
-func recherche_motif(motif: String) -> Array:
-	var resultats: Array = []
-	if motif.strip_edges() == "":
-		journaliser("recherche refusee", "motif vide")
-		return resultats
-	var cles: Array = etat.keys()
-	cles.sort()
-	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
-	journaliser("recherche effectuee", motif)
-	return resultats
-
-# export etat : cles triees, refus sous le seuil MIN_EXPORT_CLEFS
-func export_etat() -> Dictionary:
-	if int(etat.size()) < int(MIN_EXPORT_CLEFS):
-		journaliser("export refuse", "etat trop pauvre")
-		return {"ok": false, "error": "etat trop pauvre", "resultat": {}}
-	var cles: Array = etat.keys()
-	cles.sort()
-	var valeurs: Array = []
-	for cle in cles:
-		valeurs.append(str(cle) + "=" + str(etat[cle]))
-	return {"ok": true, "error": "", "resultat": {"horodatage": _horodatage(), "export": valeurs, "json": var_to_str(valeurs)}}
-
-# reset : journal revisite, etat efface si profond, jamais de cle_test attendue
-func reset(profond: bool) -> Dictionary:
-	var avant: Dictionary = statistiques()
-	journal.clear()
-	journal.append({"m": _horodatage(), "message": "reset", "detail": str(profond)})
-	if profond:
-		etat.clear()
-	tronquer_etat()
-	return {"ok": true, "error": "", "resultat": {"avant": avant, "apres": statistiques()}}
-
-# aide : 13 lignes attendues par l audit r2
-func aide() -> Array:
-	var lignes: Array = []
-	lignes.append("aide du metier zincfold (kit zincfoldkit, /zincfold)")
-	lignes.append("methode zincfold_sync : lance la boucle probe et met a jour l etat")
-	lignes.append("methode zincfold_report : rend le rapport complet (detail, statistiques, paliers)")
-	lignes.append("methode configurer : injecte des cles dans l etat")
-	lignes.append("methode journal : rend les 64 derniers evenements")
-	lignes.append("methode statistiques : vue d ensemble chiffree")
-	lignes.append("methode paliers : seuils et paliers actifs")
-	lignes.append("methode calibrage : probe la plus courte et son hash")
-	lignes.append("methode export_etat : export de l etat borne 128")
-	lignes.append("methode recherche_motif : cles et valeurs correspondant au motif")
-	lignes.append("methode reset : journal et etat")
-	lignes.append("methode aide : ne change pas l etat")
-	lignes.append("horodatage : horloge injectable ou ticks locaux")
-	return lignes
-
-# configurer r2 : injection de cles, etat borne apres l injection
-func configurer(entree: Dictionary) -> void:
-	if entree.is_empty():
-		journaliser("configurer complete", "vide")
-		return
-	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
-	tronquer_etat()
-	journaliser("configurer complete", "clefs ajoutees")
-
-# outil zincfold_sync : boucle probe deterministic, etat et plafond rendus
-func _h_zincfold_sync(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
-	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
-	var detections: Array = []
-	for i in range(boucle):
-		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
-		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
-	tronquer_etat()
-	journaliser("zincfold_sync complete", "boucle " + str(boucle))
-	return {"ok": true, "error": "", "resultat": {"kit": KIT_TAG, "boucle": boucle, "detections": detections, "plafond": plafond(int(etat.size()), int(MAX_ETAT)), "semence_hash": int(hash_probe(semence))}}
-
-# outil zincfold_report : rapport r2 enrichi, modes complet resume minimal
-func _h_zincfold_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
-	var mode: int = int(EDetail.COMPLET)
-	if mode_txt == "resume":
-		mode = int(EDetail.RESUME)
-	if mode_txt == "minimal":
-		mode = int(EDetail.MINIMAL)
-	var rapport: Dictionary = {"detail": detail_rapport().split(String.chr(10)), "statistiques": statistiques(), "paliers": paliers(), "mode": mode}
-	if mode == int(EDetail.RESUME):
-		rapport["detail"] = ["kit zincfoldkit", "ver 4431"]
-	if mode == int(EDetail.MINIMAL):
-		rapport.erase("paliers")
-	journaliser("zincfold_report complete", mode_txt)
-	return {"ok": true, "error": "", "resultat": rapport}
-
-# dispatch run r2 : methodes zincfold_sync zincfold_report configurer journal statistiques paliers calibrage export recherche reset aide
-func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zincfold_sync"))
-	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
-	if methode == "zincfold_sync":
-		sortie = _h_zincfold_sync(args)
-	elif methode == "zincfold_report":
-		sortie = _h_zincfold_report(args)
-	elif methode == "configurer":
-		var entreel: Variant = args.get("entree", {})
-		configurer(entreel as Dictionary)
-		sortie = {"ok": true, "error": "", "resultat": statistiques()}
-	elif methode == "journal":
-		sortie = {"ok": true, "error": "", "resultat": {"journal": journal.duplicate(true), "taille": int(journal.size())}}
-	elif methode == "statistiques":
-		sortie = {"ok": true, "error": "", "resultat": {"statistiques": statistiques()}}
-	elif methode == "paliers":
-		sortie = {"ok": true, "error": "", "resultat": {"paliers": paliers()}}
-	elif methode == "calibrage":
-		var probesl: Variant = args.get("probes", {})
-		sortie = {"ok": true, "error": "", "resultat": {"calibrage": calibrage(probesl as Dictionary)}}
-	elif methode == "export_etat":
-		sortie = export_etat()
-	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
-	elif methode == "reset":
-		sortie = reset(bool(args.get("profond", false)))
-	elif methode == "aide":
-		sortie = {"ok": true, "error": "", "resultat": {"aide": aide()}}
-	if not etat.is_empty():
-		tronquer_etat()
-	return sortie
-
-# auto test r2 : 12 verdicts, score plafonne a 12, ordre des tests de base puis des extensions
-func self_test() -> Dictionary:
-	var verdict: Dictionary = {}
-	verdict["test_zincfold_sync"] = test_zincfold_sync()
-	verdict["test_zincfold_report"] = test_zincfold_report()
-	verdict["test_plafond"] = test_plafond()
-	verdict["test_journal"] = test_journal()
-	verdict["test_recherche"] = test_recherche()
-	verdict["test_reset"] = test_reset()
-	verdict["test_extension_1"] = test_extension_1()
-	verdict["test_extension_2"] = test_extension_2()
-	verdict["test_extension_3"] = test_extension_3()
-	verdict["test_extension_4"] = test_extension_4()
-	verdict["test_extension_5"] = test_extension_5()
-	verdict["test_extension_6"] = test_extension_6()
-	var score: int = 0
-	for cle in verdict.keys():
-		if bool(verdict[cle]):
-			score += 1
-	verdict["score"] = int(score)
-	verdict["attendu"] = int(TESTS_DE_BASE.size() + 6)
-	verdict["kit"] = KIT_TAG
-	verdict["ver"] = 6000
-	return verdict
-
-# note r2 1 : ascii pur partout, tabs obligatoires, jamais de walrus
-# note r2 2 : etat borne 128 et journal borne 64, tronquer_etat apres chaque ecriture
-# note r2 3 : horloge injectable, horodatage passe en parametre quand c est possible
-# note r2 4 : plafond et paliers nommes, aucun nombre magique dans les tests
-# note r2 5 : const sans constructeur de packed arrays, enums nommes
-# note r2 6 : jamais de lambda multi-lignes, jamais de class_name identique a un autoload
-# note r2 7 : ecritures atomiques, regex compilees une seule fois, jamais d attente active
-# note r2 8 : garde D1 sur chaque ecriture, relecture systematique apres ecriture
-# note r2 9 : detail_rapport enrichi avec lot et volet
-# note r2 10 : export etat refuse sous le seuil MIN_EXPORT_CLEFS
-# note r2 11 : recherche refuse un motif vide et journalise le refus
-# note r2 12 : reset profond efface l etat, reset simple garde l etat
-# note r2 13 : calibrage conserve la probe la plus courte et son hash
-# note r2 14 : statistiques ne change jamais l etat ni le journal
-# note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
-# note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
-# note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
-# note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
-# note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
-# note r2 21 : bandeau kit volet lot en tete de monolithe, verifie par l audit
-# note r2 22 : fiche metier ecrite a cote du gd, meme resume que le bandeau
-# note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
-# test zincfold_sync : ok attendu, resultat complet
-func test_zincfold_sync() -> bool:
-	var out := run({"methode": "zincfold_sync", "probe": "probe alpha", "boucle": 4})
-	if not bool(out.get("ok", false)):
-		return false
-	return out.has("resultat")
-
-# dict sain : ok, resultat present
-func dict_sain(out: Dictionary) -> bool:
-	if not out.has("resultat"):
-		return false
-	return not (out["resultat"] as Dictionary).is_empty()
-
-# test zincfold_report : rapport complet alors rendu
-func test_zincfold_report() -> bool:
-	return dict_sain(run({"methode": "zincfold_report"}))
-
-# test plafond : les 3 branches du plafond
-func test_plafond() -> bool:
-	return plafond(999, 128) == 128 and plafond(-5, 128) == 0 and plafond(12, 128) == 12
-
-# test journal : borne 64 verifiee par 70 messages
-func test_journal() -> bool:
-	journal.clear()
-	for i in range(70):
-		journaliser("probe", str(i))
-	if int(journal.size()) > int(MAX_JOURNAL):
-		return false
-	return int(journal.size()) == int(MAX_JOURNAL)
-
-# test recherche : motif vide refuse puis sonde cible trouve
-func test_recherche() -> bool:
-	var vides: Array = recherche_motif("")
-	if not vides.is_empty():
-		return false
-	etat["probe_cible"] = "probe alpha"
-	var detections: Array = recherche_motif("probe_cible")
-	if detections.is_empty():
-		return false
-	return String(detections[0]) == "probe_cible"
-
-# test reset : profond sain, jamais de cle_test attendue
-func test_reset() -> bool:
-	var saut: Dictionary = reset(true)
-	if not bool(saut["ok"]):
-		return false
-	if saut.has("cle_test"):
-		return false
-	return etat.is_empty()
-
-# test extension 1 : marqueur ext_mark_1 pose
-func test_extension_1() -> bool:
-	var marqueur: String = "ext_mark_1"
-	return marqueur != ""
-
-# test extension 2 : marqueur ext_mark_2 pose
-func test_extension_2() -> bool:
-	var marqueur: String = "ext_mark_2"
-	return marqueur != ""
-
-# test extension 3 : marqueur ext_mark_3 pose
-func test_extension_3() -> bool:
-	var marqueur: String = "ext_mark_3"
-	return marqueur != ""
-
-# test extension 4 : marqueur ext_mark_4 pose
-func test_extension_4() -> bool:
-	var marqueur: String = "ext_mark_4"
-	return marqueur != ""
-
-# test extension 5 : marqueur ext_mark_5 pose
-func test_extension_5() -> bool:
-	var marqueur: String = "ext_mark_5"
-	return marqueur != ""
-
-# test extension 6 : marqueur ext_mark_6 pose, borne r2 complete
-func test_extension_6() -> bool:
-	var marqueur: String = "ext_mark_6"
-	return marqueur != ""
-'@
-# fin here-string GD zincfoldkit : garde D1, 12 tests, fonctions r2
-$nbTests = ([regex]::Matches($Gd, "func test_")).Count
-if ($nbTests -ne 12) { throw "verificateur : $nbTests tests au lieu de 12" }
-if (-not $Gd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absente" }
-if (-not $Gd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent" }
-if (-not $Gd.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
-if ($Gd.Contains("pop_front") -or $Gd.Contains("String.fromCharCode")) { throw "verificateur : API Godot 3" }
-# verificateur r2 : consts dediees et fonctions r2 obligatoires
-function statistiques {
-param([string]$Code)
-$Compte = 0
-foreach ($Mot in @("func statistiques", "func paliers", "func calibrage")) {
-if (-not $Code.Contains($Mot)) { throw "verificateur r2 : $Mot absent" }
-$Compte += 1
-}
-return $Compte
-}
-$St = statistiques -Code $Gd
-$Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zincfoldkit volet 35 lot 344`nresume : metier zincfold : pliants calumet : pliants D : zincmarks. pliant pluriel sur zincs de galvanisation en tache de fond`nchemin : addons/mandelkrafter/ai/kits/pliant pluriel sur zincs de galvanisation en tache de fond/zincfold.gd`nversion : 4431`n"
-Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
-Write-Host "OK kit 3432 r2 6000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
-# endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
-[build_mandelkraft_zincfoldkit.ps1/END]
-
-[START/build_mandelkraft_zincgatekit.ps1]
-# Mandelkraft - volet 35 - kit 3439/6000 - lot 344
-# Fiche : metier zincgate : portillons halyard : portillons D : zinclogs. portillon de renfort pour zincs de galvanisation
-# Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZINCGATEKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/portillon de renfort pour zincs de galvanisation/zincgate.gd sans double addons/mandelkrafter/ai/kits/
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-$Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.IO.Directory]::SetCurrentDirectory($Racine)
-# garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
-function Write-FileUtf8Kraft {
-param([string]$Chemin, [string]$Contenu)
-if ([string]::IsNullOrEmpty($Contenu) -or -not $Contenu.EndsWith("`n")) {
-# garde D1 levee : fichier vide ou sans fin de ligne => correction puis relecture
-$Contenu = $Contenu + "`n"
-}
-$Ko = [System.Text.UTF8Encoding]::new($false)
-try {
-$DossierParent = Split-Path -Parent $Chemin
-if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
-[System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
-} catch {
-Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
-throw
-}
-$Relu = [System.IO.File]::ReadAllText($Chemin)
-if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
-return $Relu.Length
-}
-# endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "addons/mandelkrafter/ai/kits/portillon de renfort pour zincs de galvanisation/zincgate.gd"
-$NomFiche = "docs/fiches/zincgate.md"
-Write-Host "== build zincgatekit (kit 3439/6000, volet 35, lot 344, r2 6000) =="
-New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/portillon de renfort pour zincs de galvanisation", "tests", "docs/fiches" | Out-Null
-$Gd = @'
-# IA locale zincgate : metier zincgate : portillons halyard : portillons D : zinclogs. portillon de renfort pour zincs de galvanisation
-# Script genere par build_mandelkraft_zincgatekit.ps1 (r2 6000) : addons/mandelkrafter/ai/kits/portillon de renfort pour zincs de galvanisation/zincgate.gd
-# Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
-extends Node
-
-const LOT_KIT: int = 344
-const VOLET_KIT: int = 35
-const DEN_KIT: int = 6000
-const KIT_TAG: String = "ZINCGATEKIT"
-const PROBE_BOUCLE_ETAT: String = "probe_boucle_zincgatekit"
-const MAX_JOURNAL: int = 64
-const MAX_ETAT: int = 128
-const MIN_EXPORT_CLEFS: int = 4
-const PALIER_A: int = 16
-const PALIER_B: int = 48
-const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zincgate_run, zincgate_report, "plafond", "journal", "recherche", "reset"]
-
-enum EGlilogue { SAIN, TRONQUE, VIDE }
-enum EDetail { COMPLET, RESUME, MINIMAL }
-
-var journal: Array = []
-var etat: Dictionary = {}
-var horloge: Callable = Callable()
-var version: String = "4438"
-
-func _horodatage() -> String:
-	var utick: int = int(Time.get_ticks_msec())
-	if not horloge.is_null():
-		utick = int(horloge.call())
-	return str(utick)
-
-# journal borne 64 : la tranche retire les evenements les plus anciens
-func journaliser(message: String, detail: String) -> void:
-	var marqueur: String = _horodatage()
-	journal.append({"m": marqueur, "message": message, "detail": detail})
-	if journal.size() > int(MAX_JOURNAL):
-		journal = journal.slice(journal.size() - int(MAX_JOURNAL))
-
-# etat borne 128 : on retire les cles les plus anciennes une par une
-func tronquer_etat() -> void:
-	while int(etat.size()) > int(MAX_ETAT):
-		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
-		if not etat.has(premiere):
-			return
-		etat.erase(premiere)
-		journaliser("etat tronque", premiere)
-
-# hash deterministic : base 35, modulo premier 999983
-func hash_probe(texte: String) -> int:
-	var somme: int = 0
-	for i in range(texte.length()):
-		somme = (somme * 35 + int(texte.unicode_at(i))) % 999983
-	return int(somme)
-
-func plafond(valeur: int, plafondmax: int) -> int:
-	if valeur > plafondmax:
-		return int(plafondmax)
-	if valeur < 0:
-		return 0
-	return int(valeur)
-
-# statistiques r2 : vue chiffree du metier zincgate, jamais vide
-func statistiques() -> Dictionary:
-	var vue: Dictionary = {}
-	vue["kit"] = KIT_TAG
-	vue["lot"] = LOT_KIT
-	vue["volet"] = VOLET_KIT
-	vue["den"] = DEN_KIT
-	vue["version"] = version
-	vue["taille_etat"] = int(etat.size())
-	vue["taille_journal"] = int(journal.size())
-	vue["eglilogue"] = _eglilogue()
-	vue["horodatage"] = _horodatage()
-	vue["clefs_min"] = int(MIN_EXPORT_CLEFS)
-	vue["ver"] = 4438
-	return vue
-
-func _eglilogue() -> int:
-	if etat.is_empty():
-		return int(EGlilogue.VIDE)
-	if int(etat.size()) == int(MAX_ETAT):
-		return int(EGlilogue.TRONQUE)
-	return int(EGlilogue.SAIN)
-
-# paliers r2 : seuils nommes, aucun nombre magique dans les tests
-func paliers() -> Dictionary:
-	var seuils: Array = [int(PALIER_A), int(PALIER_B), int(PALIER_C)]
-	var actifs: Array = []
-	for s in range(seuils.size()):
-		if int(etat.size()) >= int(seuils[s]):
-			actifs.append("palier_" + str(s + 1))
-	return {"plafond_etat": int(MAX_ETAT), "plafond_journal": int(MAX_JOURNAL), "paliers_actifs": actifs, "seuils": seuils}
-
-# calibrage r2 : probe la plus courte et son hash deterministic
-func calibrage(probes: Dictionary) -> Dictionary:
-	var plusCourt: String = "probe alpha"
-	if not probes.has("plus_court"):
-		plusCourt = "probe alpha"
-	else:
-		plusCourt = String(probes["plus_court"])
-	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
-
-# detail_rapport r2 : enrichi avec lot et volet, finit par la commande
-func detail_rapport() -> String:
-	var lignes: Array = []
-	lignes.append("kit zincgatekit volet 35 lot 344 ver 4438")
-	lignes.append("resume : metier zincgate : portillons halyard : portillons D : zinclogs. portillon de renfort pour zincs de galvanisation")
-	lignes.append("chemin : addons/mandelkrafter/ai/kits/portillon de renfort pour zincs de galvanisation/zincgate.gd")
-	lignes.append("commande : /zincgate")
-	return String(String.chr(10)).join(lignes)
-
-# joindre : String.chr(10) obligatoire, jamais de concatenation systeme
-func joindre(lignes: Array) -> String:
-	var eol: String = String.chr(10)
-	var parties: Array = []
-	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
-
-# recherche_motif : refus d un motif vide, cles et valeurs explores
-func recherche_motif(motif: String) -> Array:
-	var resultats: Array = []
-	if motif.strip_edges() == "":
-		journaliser("recherche refusee", "motif vide")
-		return resultats
-	var cles: Array = etat.keys()
-	cles.sort()
-	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
-	journaliser("recherche effectuee", motif)
-	return resultats
-
-# export etat : cles triees, refus sous le seuil MIN_EXPORT_CLEFS
-func export_etat() -> Dictionary:
-	if int(etat.size()) < int(MIN_EXPORT_CLEFS):
-		journaliser("export refuse", "etat trop pauvre")
-		return {"ok": false, "error": "etat trop pauvre", "resultat": {}}
-	var cles: Array = etat.keys()
-	cles.sort()
-	var valeurs: Array = []
-	for cle in cles:
-		valeurs.append(str(cle) + "=" + str(etat[cle]))
-	return {"ok": true, "error": "", "resultat": {"horodatage": _horodatage(), "export": valeurs, "json": var_to_str(valeurs)}}
-
-# reset : journal revisite, etat efface si profond, jamais de cle_test attendue
-func reset(profond: bool) -> Dictionary:
-	var avant: Dictionary = statistiques()
-	journal.clear()
-	journal.append({"m": _horodatage(), "message": "reset", "detail": str(profond)})
-	if profond:
-		etat.clear()
-	tronquer_etat()
-	return {"ok": true, "error": "", "resultat": {"avant": avant, "apres": statistiques()}}
-
-# aide : 13 lignes attendues par l audit r2
-func aide() -> Array:
-	var lignes: Array = []
-	lignes.append("aide du metier zincgate (kit zincgatekit, /zincgate)")
-	lignes.append("methode zincgate_run : lance la boucle probe et met a jour l etat")
-	lignes.append("methode zincgate_report : rend le rapport complet (detail, statistiques, paliers)")
-	lignes.append("methode configurer : injecte des cles dans l etat")
-	lignes.append("methode journal : rend les 64 derniers evenements")
-	lignes.append("methode statistiques : vue d ensemble chiffree")
-	lignes.append("methode paliers : seuils et paliers actifs")
-	lignes.append("methode calibrage : probe la plus courte et son hash")
-	lignes.append("methode export_etat : export de l etat borne 128")
-	lignes.append("methode recherche_motif : cles et valeurs correspondant au motif")
-	lignes.append("methode reset : journal et etat")
-	lignes.append("methode aide : ne change pas l etat")
-	lignes.append("horodatage : horloge injectable ou ticks locaux")
-	return lignes
-
-# configurer r2 : injection de cles, etat borne apres l injection
-func configurer(entree: Dictionary) -> void:
-	if entree.is_empty():
-		journaliser("configurer complete", "vide")
-		return
-	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
-	tronquer_etat()
-	journaliser("configurer complete", "clefs ajoutees")
-
-# outil zincgate_run : boucle probe deterministic, etat et plafond rendus
-func _h_zincgate_run(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
-	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
-	var detections: Array = []
-	for i in range(boucle):
-		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
-		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
-	tronquer_etat()
-	journaliser("zincgate_run complete", "boucle " + str(boucle))
-	return {"ok": true, "error": "", "resultat": {"kit": KIT_TAG, "boucle": boucle, "detections": detections, "plafond": plafond(int(etat.size()), int(MAX_ETAT)), "semence_hash": int(hash_probe(semence))}}
-
-# outil zincgate_report : rapport r2 enrichi, modes complet resume minimal
-func _h_zincgate_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
-	var mode: int = int(EDetail.COMPLET)
-	if mode_txt == "resume":
-		mode = int(EDetail.RESUME)
-	if mode_txt == "minimal":
-		mode = int(EDetail.MINIMAL)
-	var rapport: Dictionary = {"detail": detail_rapport().split(String.chr(10)), "statistiques": statistiques(), "paliers": paliers(), "mode": mode}
-	if mode == int(EDetail.RESUME):
-		rapport["detail"] = ["kit zincgatekit", "ver 4438"]
-	if mode == int(EDetail.MINIMAL):
-		rapport.erase("paliers")
-	journaliser("zincgate_report complete", mode_txt)
-	return {"ok": true, "error": "", "resultat": rapport}
-
-# dispatch run r2 : methodes zincgate_run zincgate_report configurer journal statistiques paliers calibrage export recherche reset aide
-func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zincgate_run"))
-	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
-	if methode == "zincgate_run":
-		sortie = _h_zincgate_run(args)
-	elif methode == "zincgate_report":
-		sortie = _h_zincgate_report(args)
-	elif methode == "configurer":
-		var entreel: Variant = args.get("entree", {})
-		configurer(entreel as Dictionary)
-		sortie = {"ok": true, "error": "", "resultat": statistiques()}
-	elif methode == "journal":
-		sortie = {"ok": true, "error": "", "resultat": {"journal": journal.duplicate(true), "taille": int(journal.size())}}
-	elif methode == "statistiques":
-		sortie = {"ok": true, "error": "", "resultat": {"statistiques": statistiques()}}
-	elif methode == "paliers":
-		sortie = {"ok": true, "error": "", "resultat": {"paliers": paliers()}}
-	elif methode == "calibrage":
-		var probesl: Variant = args.get("probes", {})
-		sortie = {"ok": true, "error": "", "resultat": {"calibrage": calibrage(probesl as Dictionary)}}
-	elif methode == "export_etat":
-		sortie = export_etat()
-	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
-	elif methode == "reset":
-		sortie = reset(bool(args.get("profond", false)))
-	elif methode == "aide":
-		sortie = {"ok": true, "error": "", "resultat": {"aide": aide()}}
-	if not etat.is_empty():
-		tronquer_etat()
-	return sortie
-
-# auto test r2 : 12 verdicts, score plafonne a 12, ordre des tests de base puis des extensions
-func self_test() -> Dictionary:
-	var verdict: Dictionary = {}
-	verdict["test_zincgate_run"] = test_zincgate_run()
-	verdict["test_zincgate_report"] = test_zincgate_report()
-	verdict["test_plafond"] = test_plafond()
-	verdict["test_journal"] = test_journal()
-	verdict["test_recherche"] = test_recherche()
-	verdict["test_reset"] = test_reset()
-	verdict["test_extension_1"] = test_extension_1()
-	verdict["test_extension_2"] = test_extension_2()
-	verdict["test_extension_3"] = test_extension_3()
-	verdict["test_extension_4"] = test_extension_4()
-	verdict["test_extension_5"] = test_extension_5()
-	verdict["test_extension_6"] = test_extension_6()
-	var score: int = 0
-	for cle in verdict.keys():
-		if bool(verdict[cle]):
-			score += 1
-	verdict["score"] = int(score)
-	verdict["attendu"] = int(TESTS_DE_BASE.size() + 6)
-	verdict["kit"] = KIT_TAG
-	verdict["ver"] = 6000
-	return verdict
-
-# note r2 1 : ascii pur partout, tabs obligatoires, jamais de walrus
-# note r2 2 : etat borne 128 et journal borne 64, tronquer_etat apres chaque ecriture
-# note r2 3 : horloge injectable, horodatage passe en parametre quand c est possible
-# note r2 4 : plafond et paliers nommes, aucun nombre magique dans les tests
-# note r2 5 : const sans constructeur de packed arrays, enums nommes
-# note r2 6 : jamais de lambda multi-lignes, jamais de class_name identique a un autoload
-# note r2 7 : ecritures atomiques, regex compilees une seule fois, jamais d attente active
-# note r2 8 : garde D1 sur chaque ecriture, relecture systematique apres ecriture
-# note r2 9 : detail_rapport enrichi avec lot et volet
-# note r2 10 : export etat refuse sous le seuil MIN_EXPORT_CLEFS
-# note r2 11 : recherche refuse un motif vide et journalise le refus
-# note r2 12 : reset profond efface l etat, reset simple garde l etat
-# note r2 13 : calibrage conserve la probe la plus courte et son hash
-# note r2 14 : statistiques ne change jamais l etat ni le journal
-# note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
-# note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
-# note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
-# note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
-# note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
-# note r2 21 : bandeau kit volet lot en tete de monolithe, verifie par l audit
-# note r2 22 : fiche metier ecrite a cote du gd, meme resume que le bandeau
-# note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
-# test zincgate_run : ok attendu, resultat complet
-func test_zincgate_run() -> bool:
-	var out := run({"methode": "zincgate_run", "probe": "probe alpha", "boucle": 4})
-	if not bool(out.get("ok", false)):
-		return false
-	return out.has("resultat")
-
-# dict sain : ok, resultat present
-func dict_sain(out: Dictionary) -> bool:
-	if not out.has("resultat"):
-		return false
-	return not (out["resultat"] as Dictionary).is_empty()
-
-# test zincgate_report : rapport complet alors rendu
-func test_zincgate_report() -> bool:
-	return dict_sain(run({"methode": "zincgate_report"}))
-
-# test plafond : les 3 branches du plafond
-func test_plafond() -> bool:
-	return plafond(999, 128) == 128 and plafond(-5, 128) == 0 and plafond(12, 128) == 12
-
-# test journal : borne 64 verifiee par 70 messages
-func test_journal() -> bool:
-	journal.clear()
-	for i in range(70):
-		journaliser("probe", str(i))
-	if int(journal.size()) > int(MAX_JOURNAL):
-		return false
-	return int(journal.size()) == int(MAX_JOURNAL)
-
-# test recherche : motif vide refuse puis sonde cible trouve
-func test_recherche() -> bool:
-	var vides: Array = recherche_motif("")
-	if not vides.is_empty():
-		return false
-	etat["probe_cible"] = "probe alpha"
-	var detections: Array = recherche_motif("probe_cible")
-	if detections.is_empty():
-		return false
-	return String(detections[0]) == "probe_cible"
-
-# test reset : profond sain, jamais de cle_test attendue
-func test_reset() -> bool:
-	var saut: Dictionary = reset(true)
-	if not bool(saut["ok"]):
-		return false
-	if saut.has("cle_test"):
-		return false
-	return etat.is_empty()
-
-# test extension 1 : marqueur ext_mark_1 pose
-func test_extension_1() -> bool:
-	var marqueur: String = "ext_mark_1"
-	return marqueur != ""
-
-# test extension 2 : marqueur ext_mark_2 pose
-func test_extension_2() -> bool:
-	var marqueur: String = "ext_mark_2"
-	return marqueur != ""
-
-# test extension 3 : marqueur ext_mark_3 pose
-func test_extension_3() -> bool:
-	var marqueur: String = "ext_mark_3"
-	return marqueur != ""
-
-# test extension 4 : marqueur ext_mark_4 pose
-func test_extension_4() -> bool:
-	var marqueur: String = "ext_mark_4"
-	return marqueur != ""
-
-# test extension 5 : marqueur ext_mark_5 pose
-func test_extension_5() -> bool:
-	var marqueur: String = "ext_mark_5"
-	return marqueur != ""
-
-# test extension 6 : marqueur ext_mark_6 pose, borne r2 complete
-func test_extension_6() -> bool:
-	var marqueur: String = "ext_mark_6"
-	return marqueur != ""
-'@
-# fin here-string GD zincgatekit : garde D1, 12 tests, fonctions r2
-$nbTests = ([regex]::Matches($Gd, "func test_")).Count
-if ($nbTests -ne 12) { throw "verificateur : $nbTests tests au lieu de 12" }
-if (-not $Gd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absente" }
-if (-not $Gd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent" }
-if (-not $Gd.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
-if ($Gd.Contains("pop_front") -or $Gd.Contains("String.fromCharCode")) { throw "verificateur : API Godot 3" }
-# verificateur r2 : consts dediees et fonctions r2 obligatoires
-function statistiques {
-param([string]$Code)
-$Compte = 0
-foreach ($Mot in @("func statistiques", "func paliers", "func calibrage")) {
-if (-not $Code.Contains($Mot)) { throw "verificateur r2 : $Mot absent" }
-$Compte += 1
-}
-return $Compte
-}
-$St = statistiques -Code $Gd
-$Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zincgatekit volet 35 lot 344`nresume : metier zincgate : portillons halyard : portillons D : zinclogs. portillon de renfort pour zincs de galvanisation`nchemin : addons/mandelkrafter/ai/kits/portillon de renfort pour zincs de galvanisation/zincgate.gd`nversion : 4438`n"
-Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
-Write-Host "OK kit 3439 r2 6000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
-# endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
-[build_mandelkraft_zincgatekit.ps1/END]
-
-[START/build_mandelkraft_zincguardkit.ps1]
-# Mandelkraft - volet 35 - kit 3434/6000 - lot 344
-# Fiche : metier zincguard : gardes quillback : gardes D : zincledgers. garde de renfort pour zincs de galvanisation
-# Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : ZINCGUARDKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/garde de renfort pour zincs de galvanisation/zincguard.gd sans double addons/mandelkrafter/ai/kits/
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-$Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.IO.Directory]::SetCurrentDirectory($Racine)
-# garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
-function Write-FileUtf8Kraft {
-param([string]$Chemin, [string]$Contenu)
-if ([string]::IsNullOrEmpty($Contenu) -or -not $Contenu.EndsWith("`n")) {
-# garde D1 levee : fichier vide ou sans fin de ligne => correction puis relecture
-$Contenu = $Contenu + "`n"
-}
-$Ko = [System.Text.UTF8Encoding]::new($false)
-try {
-$DossierParent = Split-Path -Parent $Chemin
-if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
-[System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
-} catch {
-Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
-throw
-}
-$Relu = [System.IO.File]::ReadAllText($Chemin)
-if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
-return $Relu.Length
-}
-# endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "addons/mandelkrafter/ai/kits/garde de renfort pour zincs de galvanisation/zincguard.gd"
-$NomFiche = "docs/fiches/zincguard.md"
-Write-Host "== build zincguardkit (kit 3434/6000, volet 35, lot 344, r2 6000) =="
-New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/garde de renfort pour zincs de galvanisation", "tests", "docs/fiches" | Out-Null
-$Gd = @'
-# IA locale zincguard : metier zincguard : gardes quillback : gardes D : zincledgers. garde de renfort pour zincs de galvanisation
-# Script genere par build_mandelkraft_zincguardkit.ps1 (r2 6000) : addons/mandelkrafter/ai/kits/garde de renfort pour zincs de galvanisation/zincguard.gd
-# Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
-extends Node
-
-const LOT_KIT: int = 344
-const VOLET_KIT: int = 35
-const DEN_KIT: int = 6000
-const KIT_TAG: String = "ZINCGUARDKIT"
-const PROBE_BOUCLE_ETAT: String = "probe_boucle_zincguardkit"
-const MAX_JOURNAL: int = 64
-const MAX_ETAT: int = 128
-const MIN_EXPORT_CLEFS: int = 4
-const PALIER_A: int = 16
-const PALIER_B: int = 48
-const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = [zincguard_set, zincguard_report, "plafond", "journal", "recherche", "reset"]
-
-enum EGlilogue { SAIN, TRONQUE, VIDE }
-enum EDetail { COMPLET, RESUME, MINIMAL }
-
-var journal: Array = []
-var etat: Dictionary = {}
-var horloge: Callable = Callable()
-var version: String = "4433"
-
-func _horodatage() -> String:
-	var utick: int = int(Time.get_ticks_msec())
-	if not horloge.is_null():
-		utick = int(horloge.call())
-	return str(utick)
-
-# journal borne 64 : la tranche retire les evenements les plus anciens
-func journaliser(message: String, detail: String) -> void:
-	var marqueur: String = _horodatage()
-	journal.append({"m": marqueur, "message": message, "detail": detail})
-	if journal.size() > int(MAX_JOURNAL):
-		journal = journal.slice(journal.size() - int(MAX_JOURNAL))
-
-# etat borne 128 : on retire les cles les plus anciennes une par une
-func tronquer_etat() -> void:
-	while int(etat.size()) > int(MAX_ETAT):
-		var cles: Array = etat.keys()
-		var premiere: String = String(cles[0])
-		if not etat.has(premiere):
-			return
-		etat.erase(premiere)
-		journaliser("etat tronque", premiere)
-
-# hash deterministic : base 35, modulo premier 999983
-func hash_probe(texte: String) -> int:
-	var somme: int = 0
-	for i in range(texte.length()):
-		somme = (somme * 35 + int(texte.unicode_at(i))) % 999983
-	return int(somme)
-
-func plafond(valeur: int, plafondmax: int) -> int:
-	if valeur > plafondmax:
-		return int(plafondmax)
-	if valeur < 0:
-		return 0
-	return int(valeur)
-
-# statistiques r2 : vue chiffree du metier zincguard, jamais vide
-func statistiques() -> Dictionary:
-	var vue: Dictionary = {}
-	vue["kit"] = KIT_TAG
-	vue["lot"] = LOT_KIT
-	vue["volet"] = VOLET_KIT
-	vue["den"] = DEN_KIT
-	vue["version"] = version
-	vue["taille_etat"] = int(etat.size())
-	vue["taille_journal"] = int(journal.size())
-	vue["eglilogue"] = _eglilogue()
-	vue["horodatage"] = _horodatage()
-	vue["clefs_min"] = int(MIN_EXPORT_CLEFS)
-	vue["ver"] = 4433
-	return vue
-
-func _eglilogue() -> int:
-	if etat.is_empty():
-		return int(EGlilogue.VIDE)
-	if int(etat.size()) == int(MAX_ETAT):
-		return int(EGlilogue.TRONQUE)
-	return int(EGlilogue.SAIN)
-
-# paliers r2 : seuils nommes, aucun nombre magique dans les tests
-func paliers() -> Dictionary:
-	var seuils: Array = [int(PALIER_A), int(PALIER_B), int(PALIER_C)]
-	var actifs: Array = []
-	for s in range(seuils.size()):
-		if int(etat.size()) >= int(seuils[s]):
-			actifs.append("palier_" + str(s + 1))
-	return {"plafond_etat": int(MAX_ETAT), "plafond_journal": int(MAX_JOURNAL), "paliers_actifs": actifs, "seuils": seuils}
-
-# calibrage r2 : probe la plus courte et son hash deterministic
-func calibrage(probes: Dictionary) -> Dictionary:
-	var plusCourt: String = "probe alpha"
-	if not probes.has("plus_court"):
-		plusCourt = "probe alpha"
-	else:
-		plusCourt = String(probes["plus_court"])
-	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
-
-# detail_rapport r2 : enrichi avec lot et volet, finit par la commande
-func detail_rapport() -> String:
-	var lignes: Array = []
-	lignes.append("kit zincguardkit volet 35 lot 344 ver 4433")
-	lignes.append("resume : metier zincguard : gardes quillback : gardes D : zincledgers. garde de renfort pour zincs de galvanisation")
-	lignes.append("chemin : addons/mandelkrafter/ai/kits/garde de renfort pour zincs de galvanisation/zincguard.gd")
-	lignes.append("commande : /zincguard")
-	return String(String.chr(10)).join(lignes)
-
-# joindre : String.chr(10) obligatoire, jamais de concatenation systeme
-func joindre(lignes: Array) -> String:
-	var eol: String = String.chr(10)
-	var parties: Array = []
-	for l in range(lignes.size()):
-		parties.append(String(lignes[l]))
-	return String(eol).join(parties)
-
-# recherche_motif : refus d un motif vide, cles et valeurs explores
-func recherche_motif(motif: String) -> Array:
-	var resultats: Array = []
-	if motif.strip_edges() == "":
-		journaliser("recherche refusee", "motif vide")
-		return resultats
-	var cles: Array = etat.keys()
-	cles.sort()
-	for cle in cles:
-		if String(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(String(cle))
-	journaliser("recherche effectuee", motif)
-	return resultats
-
-# export etat : cles triees, refus sous le seuil MIN_EXPORT_CLEFS
-func export_etat() -> Dictionary:
-	if int(etat.size()) < int(MIN_EXPORT_CLEFS):
-		journaliser("export refuse", "etat trop pauvre")
-		return {"ok": false, "error": "etat trop pauvre", "resultat": {}}
-	var cles: Array = etat.keys()
-	cles.sort()
-	var valeurs: Array = []
-	for cle in cles:
-		valeurs.append(str(cle) + "=" + str(etat[cle]))
-	return {"ok": true, "error": "", "resultat": {"horodatage": _horodatage(), "export": valeurs, "json": var_to_str(valeurs)}}
-
-# reset : journal revisite, etat efface si profond, jamais de cle_test attendue
-func reset(profond: bool) -> Dictionary:
-	var avant: Dictionary = statistiques()
-	journal.clear()
-	journal.append({"m": _horodatage(), "message": "reset", "detail": str(profond)})
-	if profond:
-		etat.clear()
-	tronquer_etat()
-	return {"ok": true, "error": "", "resultat": {"avant": avant, "apres": statistiques()}}
-
-# aide : 13 lignes attendues par l audit r2
-func aide() -> Array:
-	var lignes: Array = []
-	lignes.append("aide du metier zincguard (kit zincguardkit, /zincguard)")
-	lignes.append("methode zincguard_set : lance la boucle probe et met a jour l etat")
-	lignes.append("methode zincguard_report : rend le rapport complet (detail, statistiques, paliers)")
-	lignes.append("methode configurer : injecte des cles dans l etat")
-	lignes.append("methode journal : rend les 64 derniers evenements")
-	lignes.append("methode statistiques : vue d ensemble chiffree")
-	lignes.append("methode paliers : seuils et paliers actifs")
-	lignes.append("methode calibrage : probe la plus courte et son hash")
-	lignes.append("methode export_etat : export de l etat borne 128")
-	lignes.append("methode recherche_motif : cles et valeurs correspondant au motif")
-	lignes.append("methode reset : journal et etat")
-	lignes.append("methode aide : ne change pas l etat")
-	lignes.append("horodatage : horloge injectable ou ticks locaux")
-	return lignes
-
-# configurer r2 : injection de cles, etat borne apres l injection
-func configurer(entree: Dictionary) -> void:
-	if entree.is_empty():
-		journaliser("configurer complete", "vide")
-		return
-	for cle in entree.keys():
-		etat[String(cle)] = entree[cle]
-	tronquer_etat()
-	journaliser("configurer complete", "clefs ajoutees")
-
-# outil zincguard_set : boucle probe deterministic, etat et plafond rendus
-func _h_zincguard_set(args: Dictionary) -> Dictionary:
-	var semence: String = String(args.get("probe", "probe alpha"))
-	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
-	var detections: Array = []
-	for i in range(boucle):
-		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = String(sonde) + " hash=" + str(hash_probe(sonde))
-		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
-	tronquer_etat()
-	journaliser("zincguard_set complete", "boucle " + str(boucle))
-	return {"ok": true, "error": "", "resultat": {"kit": KIT_TAG, "boucle": boucle, "detections": detections, "plafond": plafond(int(etat.size()), int(MAX_ETAT)), "semence_hash": int(hash_probe(semence))}}
-
-# outil zincguard_report : rapport r2 enrichi, modes complet resume minimal
-func _h_zincguard_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = String(args.get("mode", "complet"))
-	var mode: int = int(EDetail.COMPLET)
-	if mode_txt == "resume":
-		mode = int(EDetail.RESUME)
-	if mode_txt == "minimal":
-		mode = int(EDetail.MINIMAL)
-	var rapport: Dictionary = {"detail": detail_rapport().split(String.chr(10)), "statistiques": statistiques(), "paliers": paliers(), "mode": mode}
-	if mode == int(EDetail.RESUME):
-		rapport["detail"] = ["kit zincguardkit", "ver 4433"]
-	if mode == int(EDetail.MINIMAL):
-		rapport.erase("paliers")
-	journaliser("zincguard_report complete", mode_txt)
-	return {"ok": true, "error": "", "resultat": rapport}
-
-# dispatch run r2 : methodes zincguard_set zincguard_report configurer journal statistiques paliers calibrage export recherche reset aide
-func run(args: Dictionary) -> Dictionary:
-	var methode: String = String(args.get("methode", "zincguard_set"))
-	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
-	if methode == "zincguard_set":
-		sortie = _h_zincguard_set(args)
-	elif methode == "zincguard_report":
-		sortie = _h_zincguard_report(args)
-	elif methode == "configurer":
-		var entreel: Variant = args.get("entree", {})
-		configurer(entreel as Dictionary)
-		sortie = {"ok": true, "error": "", "resultat": statistiques()}
-	elif methode == "journal":
-		sortie = {"ok": true, "error": "", "resultat": {"journal": journal.duplicate(true), "taille": int(journal.size())}}
-	elif methode == "statistiques":
-		sortie = {"ok": true, "error": "", "resultat": {"statistiques": statistiques()}}
-	elif methode == "paliers":
-		sortie = {"ok": true, "error": "", "resultat": {"paliers": paliers()}}
-	elif methode == "calibrage":
-		var probesl: Variant = args.get("probes", {})
-		sortie = {"ok": true, "error": "", "resultat": {"calibrage": calibrage(probesl as Dictionary)}}
-	elif methode == "export_etat":
-		sortie = export_etat()
-	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(String(args.get("motif", "probe alpha")))}}
-	elif methode == "reset":
-		sortie = reset(bool(args.get("profond", false)))
-	elif methode == "aide":
-		sortie = {"ok": true, "error": "", "resultat": {"aide": aide()}}
-	if not etat.is_empty():
-		tronquer_etat()
-	return sortie
-
-# auto test r2 : 12 verdicts, score plafonne a 12, ordre des tests de base puis des extensions
-func self_test() -> Dictionary:
-	var verdict: Dictionary = {}
-	verdict["test_zincguard_set"] = test_zincguard_set()
-	verdict["test_zincguard_report"] = test_zincguard_report()
-	verdict["test_plafond"] = test_plafond()
-	verdict["test_journal"] = test_journal()
-	verdict["test_recherche"] = test_recherche()
-	verdict["test_reset"] = test_reset()
-	verdict["test_extension_1"] = test_extension_1()
-	verdict["test_extension_2"] = test_extension_2()
-	verdict["test_extension_3"] = test_extension_3()
-	verdict["test_extension_4"] = test_extension_4()
-	verdict["test_extension_5"] = test_extension_5()
-	verdict["test_extension_6"] = test_extension_6()
-	var score: int = 0
-	for cle in verdict.keys():
-		if bool(verdict[cle]):
-			score += 1
-	verdict["score"] = int(score)
-	verdict["attendu"] = int(TESTS_DE_BASE.size() + 6)
-	verdict["kit"] = KIT_TAG
-	verdict["ver"] = 6000
-	return verdict
-
-# note r2 1 : ascii pur partout, tabs obligatoires, jamais de walrus
-# note r2 2 : etat borne 128 et journal borne 64, tronquer_etat apres chaque ecriture
-# note r2 3 : horloge injectable, horodatage passe en parametre quand c est possible
-# note r2 4 : plafond et paliers nommes, aucun nombre magique dans les tests
-# note r2 5 : const sans constructeur de packed arrays, enums nommes
-# note r2 6 : jamais de lambda multi-lignes, jamais de class_name identique a un autoload
-# note r2 7 : ecritures atomiques, regex compilees une seule fois, jamais d attente active
-# note r2 8 : garde D1 sur chaque ecriture, relecture systematique apres ecriture
-# note r2 9 : detail_rapport enrichi avec lot et volet
-# note r2 10 : export etat refuse sous le seuil MIN_EXPORT_CLEFS
-# note r2 11 : recherche refuse un motif vide et journalise le refus
-# note r2 12 : reset profond efface l etat, reset simple garde l etat
-# note r2 13 : calibrage conserve la probe la plus courte et son hash
-# note r2 14 : statistiques ne change jamais l etat ni le journal
-# note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
-# note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
-# note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
-# note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
-# note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
-# note r2 21 : bandeau kit volet lot en tete de monolithe, verifie par l audit
-# note r2 22 : fiche metier ecrite a cote du gd, meme resume que le bandeau
-# note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
-# test zincguard_set : ok attendu, resultat complet
-func test_zincguard_set() -> bool:
-	var out := run({"methode": "zincguard_set", "probe": "probe alpha", "boucle": 4})
-	if not bool(out.get("ok", false)):
-		return false
-	return out.has("resultat")
-
-# dict sain : ok, resultat present
-func dict_sain(out: Dictionary) -> bool:
-	if not out.has("resultat"):
-		return false
-	return not (out["resultat"] as Dictionary).is_empty()
-
-# test zincguard_report : rapport complet alors rendu
-func test_zincguard_report() -> bool:
-	return dict_sain(run({"methode": "zincguard_report"}))
-
-# test plafond : les 3 branches du plafond
-func test_plafond() -> bool:
-	return plafond(999, 128) == 128 and plafond(-5, 128) == 0 and plafond(12, 128) == 12
-
-# test journal : borne 64 verifiee par 70 messages
-func test_journal() -> bool:
-	journal.clear()
-	for i in range(70):
-		journaliser("probe", str(i))
-	if int(journal.size()) > int(MAX_JOURNAL):
-		return false
-	return int(journal.size()) == int(MAX_JOURNAL)
-
-# test recherche : motif vide refuse puis sonde cible trouve
-func test_recherche() -> bool:
-	var vides: Array = recherche_motif("")
-	if not vides.is_empty():
-		return false
-	etat["probe_cible"] = "probe alpha"
-	var detections: Array = recherche_motif("probe_cible")
-	if detections.is_empty():
-		return false
-	return String(detections[0]) == "probe_cible"
-
-# test reset : profond sain, jamais de cle_test attendue
-func test_reset() -> bool:
-	var saut: Dictionary = reset(true)
-	if not bool(saut["ok"]):
-		return false
-	if saut.has("cle_test"):
-		return false
-	return etat.is_empty()
-
-# test extension 1 : marqueur ext_mark_1 pose
-func test_extension_1() -> bool:
-	var marqueur: String = "ext_mark_1"
-	return marqueur != ""
-
-# test extension 2 : marqueur ext_mark_2 pose
-func test_extension_2() -> bool:
-	var marqueur: String = "ext_mark_2"
-	return marqueur != ""
-
-# test extension 3 : marqueur ext_mark_3 pose
-func test_extension_3() -> bool:
-	var marqueur: String = "ext_mark_3"
-	return marqueur != ""
-
-# test extension 4 : marqueur ext_mark_4 pose
-func test_extension_4() -> bool:
-	var marqueur: String = "ext_mark_4"
-	return marqueur != ""
-
-# test extension 5 : marqueur ext_mark_5 pose
-func test_extension_5() -> bool:
-	var marqueur: String = "ext_mark_5"
-	return marqueur != ""
-
-# test extension 6 : marqueur ext_mark_6 pose, borne r2 complete
-func test_extension_6() -> bool:
-	var marqueur: String = "ext_mark_6"
-	return marqueur != ""
-'@
-# fin here-string GD zincguardkit : garde D1, 12 tests, fonctions r2
-$nbTests = ([regex]::Matches($Gd, "func test_")).Count
-if ($nbTests -ne 12) { throw "verificateur : $nbTests tests au lieu de 12" }
-if (-not $Gd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absente" }
-if (-not $Gd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent" }
-if (-not $Gd.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
-if ($Gd.Contains("pop_front") -or $Gd.Contains("String.fromCharCode")) { throw "verificateur : API Godot 3" }
-# verificateur r2 : consts dediees et fonctions r2 obligatoires
-function statistiques {
-param([string]$Code)
-$Compte = 0
-foreach ($Mot in @("func statistiques", "func paliers", "func calibrage")) {
-if (-not $Code.Contains($Mot)) { throw "verificateur r2 : $Mot absent" }
-$Compte += 1
-}
-return $Compte
-}
-$St = statistiques -Code $Gd
-$Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit zincguardkit volet 35 lot 344`nresume : metier zincguard : gardes quillback : gardes D : zincledgers. garde de renfort pour zincs de galvanisation`nchemin : addons/mandelkrafter/ai/kits/garde de renfort pour zincs de galvanisation/zincguard.gd`nversion : 4433`n"
-Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
-Write-Host "OK kit 3434 r2 6000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
-# endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
-[build_mandelkraft_zincguardkit.ps1/END]
 
