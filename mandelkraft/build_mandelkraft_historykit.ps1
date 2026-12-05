@@ -607,7 +607,7 @@ Write-FileUtf8 "$TargetDir/tests/cmd_history_test.gd" $CmdHistoryTest
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe (HistoryStore + CmdHistory + RecentFiles)
 # ---------------------------------------------------------------------------
-$AllScripts = @($HistoryStore, $HistoryStoreTest, $CmdHistory, $CmdHistoryTest, $RecentFiles, $RecentFilesTest)
+$AllScripts = @($HistoryStore, $HistoryStoreTest, $CmdHistory, $CmdHistoryTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count

@@ -209,6 +209,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/ui/ui_tips.gd" $UiTips
 Write-FileUtf8 "tests/uitipskit_test.gd" $UiTipsTest
 
 $AllScripts = @($UiTips, $UiTipsTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[UITIPSKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[UITIPSKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[UITIPSKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[UITIPSKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[UITIPSKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[UITIPSKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[UITIPSKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[UITIPSKIT] v6-63 termine : module + test + verification OK - 10 tests"

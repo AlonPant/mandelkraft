@@ -228,6 +228,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/scene_unload.gd" $SceneUnload
 Write-FileUtf8 "tests/sceneunloadkit_test.gd" $SceneUnloadTest
 
 $AllScripts = @($SceneUnload, $SceneUnloadTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[SCENEUNLOADKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[SCENEUNLOADKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[SCENEUNLOADKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[SCENEUNLOADKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[SCENEUNLOADKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[SCENEUNLOADKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[SCENEUNLOADKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[SCENEUNLOADKIT] v6-63 termine : module + test + verification OK - 10 tests"

@@ -328,7 +328,7 @@ func self_test() -> Dictionary:
 # note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
 # test lazarethfold_run : ok attendu, resultat complet
 func test_lazarethfold_run() -> bool:
-	var out := run({"methode": "lazarethfold_run", "probe": "probe alpha", "boucle": 4})
+	var out = run({"methode": "lazarethfold_run", "probe": "probe alpha", "boucle": 4})
 	if not bool(out.get("ok", false)):
 		return false
 	return out.has("resultat")

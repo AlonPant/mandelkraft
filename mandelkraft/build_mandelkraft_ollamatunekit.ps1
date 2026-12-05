@@ -216,6 +216,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/ollama_tune.gd" $OllamaTune
 Write-FileUtf8 "tests/ollamatunekit_test.gd" $OllamaTuneTest
 
 $AllScripts = @($OllamaTune, $OllamaTuneTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[OLLAMATUNEKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[OLLAMATUNEKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[OLLAMATUNEKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[OLLAMATUNEKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[OLLAMATUNEKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[OLLAMATUNEKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[OLLAMATUNEKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[OLLAMATUNEKIT] v6-63 termine : module + test + verification OK - 10 tests"

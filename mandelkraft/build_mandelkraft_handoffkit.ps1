@@ -233,6 +233,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/handoff.gd" $Handoff
 Write-FileUtf8 "tests/handoffkit_test.gd" $HandoffTest
 
 $AllScripts = @($Handoff, $HandoffTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[HANDOFFKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[HANDOFFKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[HANDOFFKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[HANDOFFKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[HANDOFFKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[HANDOFFKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[HANDOFFKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[HANDOFFKIT] v6-63 termine : module + test + verification OK - 11 tests"

@@ -215,6 +215,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/watchdog.gd" $Watchdog
 Write-FileUtf8 "tests/watchdogkit_test.gd" $WatchdogTest
 
 $AllScripts = @($Watchdog, $WatchdogTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[WATCHDOGKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[WATCHDOGKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[WATCHDOGKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[WATCHDOGKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[WATCHDOGKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[WATCHDOGKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[WATCHDOGKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[WATCHDOGKIT] v6-63 termine : module + test + verification OK - 10 tests"

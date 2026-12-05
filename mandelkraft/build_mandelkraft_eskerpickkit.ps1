@@ -328,7 +328,7 @@ func self_test() -> Dictionary:
 # note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
 # test eskerpick_sync : ok attendu, resultat complet
 func test_eskerpick_sync() -> bool:
-	var out := run({"methode": "eskerpick_sync", "probe": "probe alpha", "boucle": 4})
+	var out = run({"methode": "eskerpick_sync", "probe": "probe alpha", "boucle": 4})
 	if not bool(out.get("ok", false)):
 		return false
 	return out.has("resultat")
