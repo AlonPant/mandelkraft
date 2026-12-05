@@ -1,847 +1,847 @@
-# Roadmap 100 nouveaux monolithes Mandelkraft v1.0 - volet 175 (17401 a 17500)
+# Roadmap 100 nouveaux monolithes Mandelkraft v1.0 - volet 174 (17301 a 17400)
 
-Volet 175 : 100 monolithes numerotes de 17401 a 17500, dependances et noms verifies mecaniquement contre les volets 1 a 174 (volets 1 a 174), les precints dump et learningkit.  
+Volet 174 : 100 monolithes numerotes de 17301 a 17400, dependances et noms verifies mecaniquement contre les volets 1 a 173 (volets 1 a 173), les precints dump et learningkit.  
 Regles : chaque kit est un monolithe .ps1 autonome, ascii pur hors tiret long, sans walrus, sans dependance exterieure, taille sous 1024000 octets.  
-Regles : la completion du volet exige la completion totale des volets 1 a 174, volet par volet, lot par lot, kit par kit.  
+Regles : la completion du volet exige la completion totale des volets 1 a 173, volet par volet, lot par lot, kit par kit.  
 Regles : toute reference croisee cite un nom reellement livre ; zero auto-reference, zero reference inconnue.  
 Regles : la completion du volet exige la completion totale du lot 10 (gouvernance) en dernier.  
 Regles : la completion du volet exige la completion totale avant bilan, aucune livraison partielle toleree.  
-Regles : la completion du volet exige la completion totale avant bilan des 17500.  
+Regles : la completion du volet exige la completion totale avant bilan des 17400.  
 Regles : la completion du volet exige la completion totale avec verdict de la porte de sortie kit par kit.  
 Regles : chaque kit est livre en un seul fichier body byte-exact, juge aux memes tests que la base v6.57.  
 Regles : la completion du volet exige la completion totale avant construction, lot 10 compris.  
-Dependances p10 : groupes figes 18 a 50 du gabarit (memoire, autonomie, IA, securite, donnees, interface, tests, orchestration, reseau, fichiers, Godot, agents, utilitaires, gouvernance), groupes 51 a 174 issus des canvases livres, ranges de 1741 a 1750 avec rappel des volets 1 a 174 et des precints dump.
+Dependances p10 : groupes figes 18 a 50 du gabarit (memoire, autonomie, IA, securite, donnees, interface, tests, orchestration, reseau, fichiers, Godot, agents, utilitaires, gouvernance), groupes 51 a 173 issus des canvases livres, ranges de 1731 a 1740 avec rappel des volets 1 a 173 et des precints dump.
 
 ## Createur de familles de themes (prefixe|theme) —
 
-bombarde|Bombardes de signal  
-bonite|Bonites de lecture  
-bouffon|Bouffons de controle  
-bravade|Bravades de negate  
-bribe|Bribes de reprise  
-brick|Bricks de transport  
-brochet|Brochets de sonde  
-brosse|Brosses de nettoyage  
-cabosse|Cabosses de recolte  
-cachet|Cachets de certification
+bassinoire|Bassinoires de lissage  
+batelage|Batelages de fret  
+bayadere|Bayaderes de parade  
+beauce|Beauces de reserve  
+beige|Beiges de repere  
+berthe|Berthes de voilage  
+besogne|Besognes de chantier  
+bismuth|Bismuths de marquage  
+bistouri|Bistouris de coupe  
+bocal|Bocaux de scellage
 
-## Lot 1741 (Bombardes de signal) (monolithes 17401 a 17410) —
+## Lot 1731 (Bassinoires de lissage) (monolithes 17301 a 17310) —
 
-### 17401 bombardesealkit
+### 17301 bassinoiresealkit
 
-- Role : Bombardes de signal : registre canonique signe pour la famille bombarde, acteur direct du volet 175.
-- D : learningkit, bassinoireplankkit
+- Role : Bassinoires de lissage : registre canonique signe pour la famille bassinoire, acteur direct du volet 174.
+- D : learningkit, ardoiseplankkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bombarde gagne un mode differentiel avec signature locale.
+- Evolution : apres validation du volet, la famille bassinoire gagne un mode differentiel avec signature locale.
 
-### 17402 bombardegatekit
+### 17302 bassinoiregatekit
 
-- Role : Bombardes de signal : porte d acces avec erreurs explicites et reprise a la barre pour la famille bombarde, acteur direct du volet 175.
-- D : bombardesealkit, bassinoireplankkit
+- Role : Bassinoires de lissage : porte d acces avec erreurs explicites et reprise a la barre pour la famille bassinoire, acteur direct du volet 174.
+- D : bassinoiresealkit, ardoiseplankkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bombarde gagne un mode differentiel avec permissions explicites.
+- Evolution : apres validation du volet, la famille bassinoire gagne un mode differentiel avec permissions explicites.
 
-### 17403 bombardelogkit
+### 17303 bassinoirelogkit
 
-- Role : Bombardes de signal : journal avec rotation et lecture rejouable pour la famille bombarde, acteur direct du volet 175.
-- D : bombardegatekit, bassinoireplankkit
+- Role : Bassinoires de lissage : journal avec rotation et lecture rejouable pour la famille bassinoire, acteur direct du volet 174.
+- D : bassinoiregatekit, ardoiseplankkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bombarde gagne un mode differentiel avec retention parametree.
+- Evolution : apres validation du volet, la famille bassinoire gagne un mode differentiel avec retention parametree.
 
-### 17404 bombardepickkit
+### 17304 bassinoirepickkit
 
-- Role : Bombardes de signal : echantillonneur selectif pondere pour la famille bombarde, acteur direct du volet 175.
-- D : bombardelogkit, bassinoireplankkit
+- Role : Bassinoires de lissage : echantillonneur selectif pondere pour la famille bassinoire, acteur direct du volet 174.
+- D : bassinoirelogkit, ardoiseplankkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bombarde gagne un mode differentiel avec poids ajustables.
+- Evolution : apres validation du volet, la famille bassinoire gagne un mode differentiel avec poids ajustables.
 
-### 17405 bombardefoldkit
+### 17305 bassinoirefoldkit
 
-- Role : Bombardes de signal : pliage de cas identiques avec consommation pour la famille bombarde, acteur direct du volet 175.
-- D : bombardepickkit, bassinoireplankkit
+- Role : Bassinoires de lissage : pliage de cas identiques avec consommation pour la famille bassinoire, acteur direct du volet 174.
+- D : bassinoirepickkit, ardoiseplankkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bombarde gagne un mode differentiel avec prises finies.
+- Evolution : apres validation du volet, la famille bassinoire gagne un mode differentiel avec prises finies.
 
-### 17406 bombardemarkkit
+### 17306 bassinoiremarkkit
 
-- Role : Bombardes de signal : marqueur et recherche rapide par empreinte pour la famille bombarde, acteur direct du volet 175.
-- D : bombardefoldkit, bassinoireplankkit
+- Role : Bassinoires de lissage : marqueur et recherche rapide par empreinte pour la famille bassinoire, acteur direct du volet 174.
+- D : bassinoirefoldkit, ardoiseplankkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bombarde gagne un mode differentiel avec empreintes stables.
+- Evolution : apres validation du volet, la famille bassinoire gagne un mode differentiel avec empreintes stables.
 
-### 17407 bombardeguardkit
+### 17307 bassinoireguardkit
 
-- Role : Bombardes de signal : sentinelle a seuils avec reprise mesuree pour la famille bombarde, acteur direct du volet 175.
-- D : bombardemarkkit, bassinoireplankkit
+- Role : Bassinoires de lissage : sentinelle a seuils avec reprise mesuree pour la famille bassinoire, acteur direct du volet 174.
+- D : bassinoiremarkkit, ardoiseplankkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bombarde gagne un mode differentiel avec escalation encadree.
+- Evolution : apres validation du volet, la famille bassinoire gagne un mode differentiel avec escalation encadree.
 
-### 17408 bombardeledgerkit
+### 17308 bassinoireledgerkit
 
-- Role : Bombardes de signal : etat des evenements horodate pour la famille bombarde, acteur direct du volet 175.
-- D : bombardeguardkit, bassinoireplankkit
+- Role : Bassinoires de lissage : etat des evenements horodate pour la famille bassinoire, acteur direct du volet 174.
+- D : bassinoireguardkit, ardoiseplankkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bombarde gagne un mode differentiel avec export nettoye.
+- Evolution : apres validation du volet, la famille bassinoire gagne un mode differentiel avec export nettoye.
 
-### 17409 bombardedrillkit
+### 17309 bassinoiredrillkit
 
-- Role : Bombardes de signal : exercice complet de bout en bout avec rapport pour la famille bombarde, acteur direct du volet 175.
-- D : bombardeledgerkit, bassinoireplankkit
+- Role : Bassinoires de lissage : exercice complet de bout en bout avec rapport pour la famille bassinoire, acteur direct du volet 174.
+- D : bassinoireledgerkit, ardoiseplankkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bombarde gagne un mode differentiel avec scenarios tournes.
+- Evolution : apres validation du volet, la famille bassinoire gagne un mode differentiel avec scenarios tournes.
 
-### 17410 bombardeplankkit
+### 17310 bassinoireplankkit
 
-- Role : Bombardes de signal : cadre de resultats planifies et revus pour la famille bombarde, acteur direct du volet 175.
-- D : bombardedrillkit, bassinoireplankkit
+- Role : Bassinoires de lissage : cadre de resultats planifies et revus pour la famille bassinoire, acteur direct du volet 174.
+- D : bassinoiredrillkit, ardoiseplankkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bombarde gagne un mode differentiel avec jalons coches.
+- Evolution : apres validation du volet, la famille bassinoire gagne un mode differentiel avec jalons coches.
 
-## Lot 1742 (Bonites de lecture) (monolithes 17411 a 17420) —
+## Lot 1732 (Batelages de fret) (monolithes 17311 a 17320) —
 
-### 17411 bonitegatekit
+### 17311 batelagegatekit
 
-- Role : Bonites de lecture : porte d acces avec erreurs explicites et reprise a la barre pour la famille bonite, acteur direct du volet 175.
-- D : learningkit, batelagesealkit
+- Role : Batelages de fret : porte d acces avec erreurs explicites et reprise a la barre pour la famille batelage, acteur direct du volet 174.
+- D : learningkit, argilesealkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bonite gagne un mode differentiel avec permissions explicites.
+- Evolution : apres validation du volet, la famille batelage gagne un mode differentiel avec permissions explicites.
 
-### 17412 bonitelogkit
+### 17312 batelagelogkit
 
-- Role : Bonites de lecture : journal avec rotation et lecture rejouable pour la famille bonite, acteur direct du volet 175.
-- D : bonitegatekit, batelagesealkit
+- Role : Batelages de fret : journal avec rotation et lecture rejouable pour la famille batelage, acteur direct du volet 174.
+- D : batelagegatekit, argilesealkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bonite gagne un mode differentiel avec retention parametree.
+- Evolution : apres validation du volet, la famille batelage gagne un mode differentiel avec retention parametree.
 
-### 17413 bonitepickkit
+### 17313 batelagepickkit
 
-- Role : Bonites de lecture : echantillonneur selectif pondere pour la famille bonite, acteur direct du volet 175.
-- D : bonitelogkit, batelagesealkit
+- Role : Batelages de fret : echantillonneur selectif pondere pour la famille batelage, acteur direct du volet 174.
+- D : batelagelogkit, argilesealkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bonite gagne un mode differentiel avec poids ajustables.
+- Evolution : apres validation du volet, la famille batelage gagne un mode differentiel avec poids ajustables.
 
-### 17414 bonitefoldkit
+### 17314 batelagefoldkit
 
-- Role : Bonites de lecture : pliage de cas identiques avec consommation pour la famille bonite, acteur direct du volet 175.
-- D : bonitepickkit, batelagesealkit
+- Role : Batelages de fret : pliage de cas identiques avec consommation pour la famille batelage, acteur direct du volet 174.
+- D : batelagepickkit, argilesealkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bonite gagne un mode differentiel avec prises finies.
+- Evolution : apres validation du volet, la famille batelage gagne un mode differentiel avec prises finies.
 
-### 17415 bonitemarkkit
+### 17315 batelagemarkkit
 
-- Role : Bonites de lecture : marqueur et recherche rapide par empreinte pour la famille bonite, acteur direct du volet 175.
-- D : bonitefoldkit, batelagesealkit
+- Role : Batelages de fret : marqueur et recherche rapide par empreinte pour la famille batelage, acteur direct du volet 174.
+- D : batelagefoldkit, argilesealkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bonite gagne un mode differentiel avec empreintes stables.
+- Evolution : apres validation du volet, la famille batelage gagne un mode differentiel avec empreintes stables.
 
-### 17416 boniteguardkit
+### 17316 batelageguardkit
 
-- Role : Bonites de lecture : sentinelle a seuils avec reprise mesuree pour la famille bonite, acteur direct du volet 175.
-- D : bonitemarkkit, batelagesealkit
+- Role : Batelages de fret : sentinelle a seuils avec reprise mesuree pour la famille batelage, acteur direct du volet 174.
+- D : batelagemarkkit, argilesealkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bonite gagne un mode differentiel avec escalation encadree.
+- Evolution : apres validation du volet, la famille batelage gagne un mode differentiel avec escalation encadree.
 
-### 17417 boniteledgerkit
+### 17317 batelageledgerkit
 
-- Role : Bonites de lecture : etat des evenements horodate pour la famille bonite, acteur direct du volet 175.
-- D : boniteguardkit, batelagesealkit
+- Role : Batelages de fret : etat des evenements horodate pour la famille batelage, acteur direct du volet 174.
+- D : batelageguardkit, argilesealkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bonite gagne un mode differentiel avec export nettoye.
+- Evolution : apres validation du volet, la famille batelage gagne un mode differentiel avec export nettoye.
 
-### 17418 bonitedrillkit
+### 17318 batelagedrillkit
 
-- Role : Bonites de lecture : exercice complet de bout en bout avec rapport pour la famille bonite, acteur direct du volet 175.
-- D : boniteledgerkit, batelagesealkit
+- Role : Batelages de fret : exercice complet de bout en bout avec rapport pour la famille batelage, acteur direct du volet 174.
+- D : batelageledgerkit, argilesealkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bonite gagne un mode differentiel avec scenarios tournes.
+- Evolution : apres validation du volet, la famille batelage gagne un mode differentiel avec scenarios tournes.
 
-### 17419 boniteplankkit
+### 17319 batelageplankkit
 
-- Role : Bonites de lecture : cadre de resultats planifies et revus pour la famille bonite, acteur direct du volet 175.
-- D : bonitedrillkit, batelagesealkit
+- Role : Batelages de fret : cadre de resultats planifies et revus pour la famille batelage, acteur direct du volet 174.
+- D : batelagedrillkit, argilesealkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bonite gagne un mode differentiel avec jalons coches.
+- Evolution : apres validation du volet, la famille batelage gagne un mode differentiel avec jalons coches.
 
-### 17420 bonitesealkit
+### 17320 batelagesealkit
 
-- Role : Bonites de lecture : registre canonique signe pour la famille bonite, acteur direct du volet 175.
-- D : boniteplankkit, batelagesealkit
+- Role : Batelages de fret : registre canonique signe pour la famille batelage, acteur direct du volet 174.
+- D : batelageplankkit, argilesealkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bonite gagne un mode differentiel avec signature locale.
+- Evolution : apres validation du volet, la famille batelage gagne un mode differentiel avec signature locale.
 
-## Lot 1743 (Bouffons de controle) (monolithes 17421 a 17430) —
+## Lot 1733 (Bayaderes de parade) (monolithes 17321 a 17330) —
 
-### 17421 bouffonlogkit
+### 17321 bayaderelogkit
 
-- Role : Bouffons de controle : journal avec rotation et lecture rejouable pour la famille bouffon, acteur direct du volet 175.
-- D : learningkit, bayaderegatekit
+- Role : Bayaderes de parade : journal avec rotation et lecture rejouable pour la famille bayadere, acteur direct du volet 174.
+- D : learningkit, armaturegatekit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bouffon gagne un mode differentiel avec retention parametree.
+- Evolution : apres validation du volet, la famille bayadere gagne un mode differentiel avec retention parametree.
 
-### 17422 bouffonpickkit
+### 17322 bayaderepickkit
 
-- Role : Bouffons de controle : echantillonneur selectif pondere pour la famille bouffon, acteur direct du volet 175.
-- D : bouffonlogkit, bayaderegatekit
+- Role : Bayaderes de parade : echantillonneur selectif pondere pour la famille bayadere, acteur direct du volet 174.
+- D : bayaderelogkit, armaturegatekit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bouffon gagne un mode differentiel avec poids ajustables.
+- Evolution : apres validation du volet, la famille bayadere gagne un mode differentiel avec poids ajustables.
 
-### 17423 bouffonfoldkit
+### 17323 bayaderefoldkit
 
-- Role : Bouffons de controle : pliage de cas identiques avec consommation pour la famille bouffon, acteur direct du volet 175.
-- D : bouffonpickkit, bayaderegatekit
+- Role : Bayaderes de parade : pliage de cas identiques avec consommation pour la famille bayadere, acteur direct du volet 174.
+- D : bayaderepickkit, armaturegatekit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bouffon gagne un mode differentiel avec prises finies.
+- Evolution : apres validation du volet, la famille bayadere gagne un mode differentiel avec prises finies.
 
-### 17424 bouffonmarkkit
+### 17324 bayaderemarkkit
 
-- Role : Bouffons de controle : marqueur et recherche rapide par empreinte pour la famille bouffon, acteur direct du volet 175.
-- D : bouffonfoldkit, bayaderegatekit
+- Role : Bayaderes de parade : marqueur et recherche rapide par empreinte pour la famille bayadere, acteur direct du volet 174.
+- D : bayaderefoldkit, armaturegatekit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bouffon gagne un mode differentiel avec empreintes stables.
+- Evolution : apres validation du volet, la famille bayadere gagne un mode differentiel avec empreintes stables.
 
-### 17425 bouffonguardkit
+### 17325 bayadereguardkit
 
-- Role : Bouffons de controle : sentinelle a seuils avec reprise mesuree pour la famille bouffon, acteur direct du volet 175.
-- D : bouffonmarkkit, bayaderegatekit
+- Role : Bayaderes de parade : sentinelle a seuils avec reprise mesuree pour la famille bayadere, acteur direct du volet 174.
+- D : bayaderemarkkit, armaturegatekit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bouffon gagne un mode differentiel avec escalation encadree.
+- Evolution : apres validation du volet, la famille bayadere gagne un mode differentiel avec escalation encadree.
 
-### 17426 bouffonledgerkit
+### 17326 bayadereledgerkit
 
-- Role : Bouffons de controle : etat des evenements horodate pour la famille bouffon, acteur direct du volet 175.
-- D : bouffonguardkit, bayaderegatekit
+- Role : Bayaderes de parade : etat des evenements horodate pour la famille bayadere, acteur direct du volet 174.
+- D : bayadereguardkit, armaturegatekit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bouffon gagne un mode differentiel avec export nettoye.
+- Evolution : apres validation du volet, la famille bayadere gagne un mode differentiel avec export nettoye.
 
-### 17427 bouffondrillkit
+### 17327 bayaderedrillkit
 
-- Role : Bouffons de controle : exercice complet de bout en bout avec rapport pour la famille bouffon, acteur direct du volet 175.
-- D : bouffonledgerkit, bayaderegatekit
+- Role : Bayaderes de parade : exercice complet de bout en bout avec rapport pour la famille bayadere, acteur direct du volet 174.
+- D : bayadereledgerkit, armaturegatekit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bouffon gagne un mode differentiel avec scenarios tournes.
+- Evolution : apres validation du volet, la famille bayadere gagne un mode differentiel avec scenarios tournes.
 
-### 17428 bouffonplankkit
+### 17328 bayadereplankkit
 
-- Role : Bouffons de controle : cadre de resultats planifies et revus pour la famille bouffon, acteur direct du volet 175.
-- D : bouffondrillkit, bayaderegatekit
+- Role : Bayaderes de parade : cadre de resultats planifies et revus pour la famille bayadere, acteur direct du volet 174.
+- D : bayaderedrillkit, armaturegatekit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bouffon gagne un mode differentiel avec jalons coches.
+- Evolution : apres validation du volet, la famille bayadere gagne un mode differentiel avec jalons coches.
 
-### 17429 bouffonsealkit
+### 17329 bayaderesealkit
 
-- Role : Bouffons de controle : registre canonique signe pour la famille bouffon, acteur direct du volet 175.
-- D : bouffonplankkit, bayaderegatekit
+- Role : Bayaderes de parade : registre canonique signe pour la famille bayadere, acteur direct du volet 174.
+- D : bayadereplankkit, armaturegatekit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bouffon gagne un mode differentiel avec signature locale.
+- Evolution : apres validation du volet, la famille bayadere gagne un mode differentiel avec signature locale.
 
-### 17430 bouffongatekit
+### 17330 bayaderegatekit
 
-- Role : Bouffons de controle : porte d acces avec erreurs explicites et reprise a la barre pour la famille bouffon, acteur direct du volet 175.
-- D : bouffonsealkit, bayaderegatekit
+- Role : Bayaderes de parade : porte d acces avec erreurs explicites et reprise a la barre pour la famille bayadere, acteur direct du volet 174.
+- D : bayaderesealkit, armaturegatekit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bouffon gagne un mode differentiel avec permissions explicites.
+- Evolution : apres validation du volet, la famille bayadere gagne un mode differentiel avec permissions explicites.
 
-## Lot 1744 (Bravades de negate) (monolithes 17431 a 17440) —
+## Lot 1734 (Beauces de reserve) (monolithes 17331 a 17340) —
 
-### 17431 bravadepickkit
+### 17331 beaucepickkit
 
-- Role : Bravades de negate : echantillonneur selectif pondere pour la famille bravade, acteur direct du volet 175.
-- D : learningkit, beaucelogkit
+- Role : Beauces de reserve : echantillonneur selectif pondere pour la famille beauce, acteur direct du volet 174.
+- D : learningkit, aubadelogkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bravade gagne un mode differentiel avec poids ajustables.
+- Evolution : apres validation du volet, la famille beauce gagne un mode differentiel avec poids ajustables.
 
-### 17432 bravadefoldkit
+### 17332 beaucefoldkit
 
-- Role : Bravades de negate : pliage de cas identiques avec consommation pour la famille bravade, acteur direct du volet 175.
-- D : bravadepickkit, beaucelogkit
+- Role : Beauces de reserve : pliage de cas identiques avec consommation pour la famille beauce, acteur direct du volet 174.
+- D : beaucepickkit, aubadelogkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bravade gagne un mode differentiel avec prises finies.
+- Evolution : apres validation du volet, la famille beauce gagne un mode differentiel avec prises finies.
 
-### 17433 bravademarkkit
+### 17333 beaucemarkkit
 
-- Role : Bravades de negate : marqueur et recherche rapide par empreinte pour la famille bravade, acteur direct du volet 175.
-- D : bravadefoldkit, beaucelogkit
+- Role : Beauces de reserve : marqueur et recherche rapide par empreinte pour la famille beauce, acteur direct du volet 174.
+- D : beaucefoldkit, aubadelogkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bravade gagne un mode differentiel avec empreintes stables.
+- Evolution : apres validation du volet, la famille beauce gagne un mode differentiel avec empreintes stables.
 
-### 17434 bravadeguardkit
+### 17334 beauceguardkit
 
-- Role : Bravades de negate : sentinelle a seuils avec reprise mesuree pour la famille bravade, acteur direct du volet 175.
-- D : bravademarkkit, beaucelogkit
+- Role : Beauces de reserve : sentinelle a seuils avec reprise mesuree pour la famille beauce, acteur direct du volet 174.
+- D : beaucemarkkit, aubadelogkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bravade gagne un mode differentiel avec escalation encadree.
+- Evolution : apres validation du volet, la famille beauce gagne un mode differentiel avec escalation encadree.
 
-### 17435 bravadeledgerkit
+### 17335 beauceledgerkit
 
-- Role : Bravades de negate : etat des evenements horodate pour la famille bravade, acteur direct du volet 175.
-- D : bravadeguardkit, beaucelogkit
+- Role : Beauces de reserve : etat des evenements horodate pour la famille beauce, acteur direct du volet 174.
+- D : beauceguardkit, aubadelogkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bravade gagne un mode differentiel avec export nettoye.
+- Evolution : apres validation du volet, la famille beauce gagne un mode differentiel avec export nettoye.
 
-### 17436 bravadedrillkit
+### 17336 beaucedrillkit
 
-- Role : Bravades de negate : exercice complet de bout en bout avec rapport pour la famille bravade, acteur direct du volet 175.
-- D : bravadeledgerkit, beaucelogkit
+- Role : Beauces de reserve : exercice complet de bout en bout avec rapport pour la famille beauce, acteur direct du volet 174.
+- D : beauceledgerkit, aubadelogkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bravade gagne un mode differentiel avec scenarios tournes.
+- Evolution : apres validation du volet, la famille beauce gagne un mode differentiel avec scenarios tournes.
 
-### 17437 bravadeplankkit
+### 17337 beauceplankkit
 
-- Role : Bravades de negate : cadre de resultats planifies et revus pour la famille bravade, acteur direct du volet 175.
-- D : bravadedrillkit, beaucelogkit
+- Role : Beauces de reserve : cadre de resultats planifies et revus pour la famille beauce, acteur direct du volet 174.
+- D : beaucedrillkit, aubadelogkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bravade gagne un mode differentiel avec jalons coches.
+- Evolution : apres validation du volet, la famille beauce gagne un mode differentiel avec jalons coches.
 
-### 17438 bravadesealkit
+### 17338 beaucesealkit
 
-- Role : Bravades de negate : registre canonique signe pour la famille bravade, acteur direct du volet 175.
-- D : bravadeplankkit, beaucelogkit
+- Role : Beauces de reserve : registre canonique signe pour la famille beauce, acteur direct du volet 174.
+- D : beauceplankkit, aubadelogkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bravade gagne un mode differentiel avec signature locale.
+- Evolution : apres validation du volet, la famille beauce gagne un mode differentiel avec signature locale.
 
-### 17439 bravadegatekit
+### 17339 beaucegatekit
 
-- Role : Bravades de negate : porte d acces avec erreurs explicites et reprise a la barre pour la famille bravade, acteur direct du volet 175.
-- D : bravadesealkit, beaucelogkit
+- Role : Beauces de reserve : porte d acces avec erreurs explicites et reprise a la barre pour la famille beauce, acteur direct du volet 174.
+- D : beaucesealkit, aubadelogkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bravade gagne un mode differentiel avec permissions explicites.
+- Evolution : apres validation du volet, la famille beauce gagne un mode differentiel avec permissions explicites.
 
-### 17440 bravadelogkit
+### 17340 beaucelogkit
 
-- Role : Bravades de negate : journal avec rotation et lecture rejouable pour la famille bravade, acteur direct du volet 175.
-- D : bravadegatekit, beaucelogkit
+- Role : Beauces de reserve : journal avec rotation et lecture rejouable pour la famille beauce, acteur direct du volet 174.
+- D : beaucegatekit, aubadelogkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bravade gagne un mode differentiel avec retention parametree.
+- Evolution : apres validation du volet, la famille beauce gagne un mode differentiel avec retention parametree.
 
-## Lot 1745 (Bribes de reprise) (monolithes 17441 a 17450) —
+## Lot 1735 (Beiges de repere) (monolithes 17341 a 17350) —
 
-### 17441 bribefoldkit
+### 17341 beigefoldkit
 
-- Role : Bribes de reprise : pliage de cas identiques avec consommation pour la famille bribe, acteur direct du volet 175.
-- D : learningkit, beigepickkit
+- Role : Beiges de repere : pliage de cas identiques avec consommation pour la famille beige, acteur direct du volet 174.
+- D : learningkit, augetpickkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bribe gagne un mode differentiel avec prises finies.
+- Evolution : apres validation du volet, la famille beige gagne un mode differentiel avec prises finies.
 
-### 17442 bribemarkkit
+### 17342 beigemarkkit
 
-- Role : Bribes de reprise : marqueur et recherche rapide par empreinte pour la famille bribe, acteur direct du volet 175.
-- D : bribefoldkit, beigepickkit
+- Role : Beiges de repere : marqueur et recherche rapide par empreinte pour la famille beige, acteur direct du volet 174.
+- D : beigefoldkit, augetpickkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bribe gagne un mode differentiel avec empreintes stables.
+- Evolution : apres validation du volet, la famille beige gagne un mode differentiel avec empreintes stables.
 
-### 17443 bribeguardkit
+### 17343 beigeguardkit
 
-- Role : Bribes de reprise : sentinelle a seuils avec reprise mesuree pour la famille bribe, acteur direct du volet 175.
-- D : bribemarkkit, beigepickkit
+- Role : Beiges de repere : sentinelle a seuils avec reprise mesuree pour la famille beige, acteur direct du volet 174.
+- D : beigemarkkit, augetpickkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bribe gagne un mode differentiel avec escalation encadree.
+- Evolution : apres validation du volet, la famille beige gagne un mode differentiel avec escalation encadree.
 
-### 17444 bribeledgerkit
+### 17344 beigeledgerkit
 
-- Role : Bribes de reprise : etat des evenements horodate pour la famille bribe, acteur direct du volet 175.
-- D : bribeguardkit, beigepickkit
+- Role : Beiges de repere : etat des evenements horodate pour la famille beige, acteur direct du volet 174.
+- D : beigeguardkit, augetpickkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bribe gagne un mode differentiel avec export nettoye.
+- Evolution : apres validation du volet, la famille beige gagne un mode differentiel avec export nettoye.
 
-### 17445 bribedrillkit
+### 17345 beigedrillkit
 
-- Role : Bribes de reprise : exercice complet de bout en bout avec rapport pour la famille bribe, acteur direct du volet 175.
-- D : bribeledgerkit, beigepickkit
+- Role : Beiges de repere : exercice complet de bout en bout avec rapport pour la famille beige, acteur direct du volet 174.
+- D : beigeledgerkit, augetpickkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bribe gagne un mode differentiel avec scenarios tournes.
+- Evolution : apres validation du volet, la famille beige gagne un mode differentiel avec scenarios tournes.
 
-### 17446 bribeplankkit
+### 17346 beigeplankkit
 
-- Role : Bribes de reprise : cadre de resultats planifies et revus pour la famille bribe, acteur direct du volet 175.
-- D : bribedrillkit, beigepickkit
+- Role : Beiges de repere : cadre de resultats planifies et revus pour la famille beige, acteur direct du volet 174.
+- D : beigedrillkit, augetpickkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bribe gagne un mode differentiel avec jalons coches.
+- Evolution : apres validation du volet, la famille beige gagne un mode differentiel avec jalons coches.
 
-### 17447 bribesealkit
+### 17347 beigesealkit
 
-- Role : Bribes de reprise : registre canonique signe pour la famille bribe, acteur direct du volet 175.
-- D : bribeplankkit, beigepickkit
+- Role : Beiges de repere : registre canonique signe pour la famille beige, acteur direct du volet 174.
+- D : beigeplankkit, augetpickkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bribe gagne un mode differentiel avec signature locale.
+- Evolution : apres validation du volet, la famille beige gagne un mode differentiel avec signature locale.
 
-### 17448 bribegatekit
+### 17348 beigegatekit
 
-- Role : Bribes de reprise : porte d acces avec erreurs explicites et reprise a la barre pour la famille bribe, acteur direct du volet 175.
-- D : bribesealkit, beigepickkit
+- Role : Beiges de repere : porte d acces avec erreurs explicites et reprise a la barre pour la famille beige, acteur direct du volet 174.
+- D : beigesealkit, augetpickkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bribe gagne un mode differentiel avec permissions explicites.
+- Evolution : apres validation du volet, la famille beige gagne un mode differentiel avec permissions explicites.
 
-### 17449 bribelogkit
+### 17349 beigelogkit
 
-- Role : Bribes de reprise : journal avec rotation et lecture rejouable pour la famille bribe, acteur direct du volet 175.
-- D : bribegatekit, beigepickkit
+- Role : Beiges de repere : journal avec rotation et lecture rejouable pour la famille beige, acteur direct du volet 174.
+- D : beigegatekit, augetpickkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bribe gagne un mode differentiel avec retention parametree.
+- Evolution : apres validation du volet, la famille beige gagne un mode differentiel avec retention parametree.
 
-### 17450 bribepickkit
+### 17350 beigepickkit
 
-- Role : Bribes de reprise : echantillonneur selectif pondere pour la famille bribe, acteur direct du volet 175.
-- D : bribelogkit, beigepickkit
+- Role : Beiges de repere : echantillonneur selectif pondere pour la famille beige, acteur direct du volet 174.
+- D : beigelogkit, augetpickkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille bribe gagne un mode differentiel avec poids ajustables.
+- Evolution : apres validation du volet, la famille beige gagne un mode differentiel avec poids ajustables.
 
-## Lot 1746 (Bricks de transport) (monolithes 17451 a 17460) —
+## Lot 1736 (Berthes de voilage) (monolithes 17351 a 17360) —
 
-### 17451 brickmarkkit
+### 17351 berthemarkkit
 
-- Role : Bricks de transport : marqueur et recherche rapide par empreinte pour la famille brick, acteur direct du volet 175.
-- D : learningkit, berthefoldkit
+- Role : Berthes de voilage : marqueur et recherche rapide par empreinte pour la famille berthe, acteur direct du volet 174.
+- D : learningkit, avoinefoldkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brick gagne un mode differentiel avec empreintes stables.
+- Evolution : apres validation du volet, la famille berthe gagne un mode differentiel avec empreintes stables.
 
-### 17452 brickguardkit
+### 17352 bertheguardkit
 
-- Role : Bricks de transport : sentinelle a seuils avec reprise mesuree pour la famille brick, acteur direct du volet 175.
-- D : brickmarkkit, berthefoldkit
+- Role : Berthes de voilage : sentinelle a seuils avec reprise mesuree pour la famille berthe, acteur direct du volet 174.
+- D : berthemarkkit, avoinefoldkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brick gagne un mode differentiel avec escalation encadree.
+- Evolution : apres validation du volet, la famille berthe gagne un mode differentiel avec escalation encadree.
 
-### 17453 brickledgerkit
+### 17353 bertheledgerkit
 
-- Role : Bricks de transport : etat des evenements horodate pour la famille brick, acteur direct du volet 175.
-- D : brickguardkit, berthefoldkit
+- Role : Berthes de voilage : etat des evenements horodate pour la famille berthe, acteur direct du volet 174.
+- D : bertheguardkit, avoinefoldkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brick gagne un mode differentiel avec export nettoye.
+- Evolution : apres validation du volet, la famille berthe gagne un mode differentiel avec export nettoye.
 
-### 17454 brickdrillkit
+### 17354 berthedrillkit
 
-- Role : Bricks de transport : exercice complet de bout en bout avec rapport pour la famille brick, acteur direct du volet 175.
-- D : brickledgerkit, berthefoldkit
+- Role : Berthes de voilage : exercice complet de bout en bout avec rapport pour la famille berthe, acteur direct du volet 174.
+- D : bertheledgerkit, avoinefoldkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brick gagne un mode differentiel avec scenarios tournes.
+- Evolution : apres validation du volet, la famille berthe gagne un mode differentiel avec scenarios tournes.
 
-### 17455 brickplankkit
+### 17355 bertheplankkit
 
-- Role : Bricks de transport : cadre de resultats planifies et revus pour la famille brick, acteur direct du volet 175.
-- D : brickdrillkit, berthefoldkit
+- Role : Berthes de voilage : cadre de resultats planifies et revus pour la famille berthe, acteur direct du volet 174.
+- D : berthedrillkit, avoinefoldkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brick gagne un mode differentiel avec jalons coches.
+- Evolution : apres validation du volet, la famille berthe gagne un mode differentiel avec jalons coches.
 
-### 17456 bricksealkit
+### 17356 berthesealkit
 
-- Role : Bricks de transport : registre canonique signe pour la famille brick, acteur direct du volet 175.
-- D : brickplankkit, berthefoldkit
+- Role : Berthes de voilage : registre canonique signe pour la famille berthe, acteur direct du volet 174.
+- D : bertheplankkit, avoinefoldkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brick gagne un mode differentiel avec signature locale.
+- Evolution : apres validation du volet, la famille berthe gagne un mode differentiel avec signature locale.
 
-### 17457 brickgatekit
+### 17357 berthegatekit
 
-- Role : Bricks de transport : porte d acces avec erreurs explicites et reprise a la barre pour la famille brick, acteur direct du volet 175.
-- D : bricksealkit, berthefoldkit
+- Role : Berthes de voilage : porte d acces avec erreurs explicites et reprise a la barre pour la famille berthe, acteur direct du volet 174.
+- D : berthesealkit, avoinefoldkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brick gagne un mode differentiel avec permissions explicites.
+- Evolution : apres validation du volet, la famille berthe gagne un mode differentiel avec permissions explicites.
 
-### 17458 bricklogkit
+### 17358 berthelogkit
 
-- Role : Bricks de transport : journal avec rotation et lecture rejouable pour la famille brick, acteur direct du volet 175.
-- D : brickgatekit, berthefoldkit
+- Role : Berthes de voilage : journal avec rotation et lecture rejouable pour la famille berthe, acteur direct du volet 174.
+- D : berthegatekit, avoinefoldkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brick gagne un mode differentiel avec retention parametree.
+- Evolution : apres validation du volet, la famille berthe gagne un mode differentiel avec retention parametree.
 
-### 17459 brickpickkit
+### 17359 berthepickkit
 
-- Role : Bricks de transport : echantillonneur selectif pondere pour la famille brick, acteur direct du volet 175.
-- D : bricklogkit, berthefoldkit
+- Role : Berthes de voilage : echantillonneur selectif pondere pour la famille berthe, acteur direct du volet 174.
+- D : berthelogkit, avoinefoldkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brick gagne un mode differentiel avec poids ajustables.
+- Evolution : apres validation du volet, la famille berthe gagne un mode differentiel avec poids ajustables.
 
-### 17460 brickfoldkit
+### 17360 berthefoldkit
 
-- Role : Bricks de transport : pliage de cas identiques avec consommation pour la famille brick, acteur direct du volet 175.
-- D : brickpickkit, berthefoldkit
+- Role : Berthes de voilage : pliage de cas identiques avec consommation pour la famille berthe, acteur direct du volet 174.
+- D : berthepickkit, avoinefoldkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brick gagne un mode differentiel avec prises finies.
+- Evolution : apres validation du volet, la famille berthe gagne un mode differentiel avec prises finies.
 
-## Lot 1747 (Brochets de sonde) (monolithes 17461 a 17470) —
+## Lot 1737 (Besognes de chantier) (monolithes 17361 a 17370) —
 
-### 17461 brochetguardkit
+### 17361 besogneguardkit
 
-- Role : Brochets de sonde : sentinelle a seuils avec reprise mesuree pour la famille brochet, acteur direct du volet 175.
-- D : learningkit, besognemarkkit
+- Role : Besognes de chantier : sentinelle a seuils avec reprise mesuree pour la famille besogne, acteur direct du volet 174.
+- D : learningkit, balustrademarkkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brochet gagne un mode differentiel avec escalation encadree.
+- Evolution : apres validation du volet, la famille besogne gagne un mode differentiel avec escalation encadree.
 
-### 17462 brochetledgerkit
+### 17362 besogneledgerkit
 
-- Role : Brochets de sonde : etat des evenements horodate pour la famille brochet, acteur direct du volet 175.
-- D : brochetguardkit, besognemarkkit
+- Role : Besognes de chantier : etat des evenements horodate pour la famille besogne, acteur direct du volet 174.
+- D : besogneguardkit, balustrademarkkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brochet gagne un mode differentiel avec export nettoye.
+- Evolution : apres validation du volet, la famille besogne gagne un mode differentiel avec export nettoye.
 
-### 17463 brochetdrillkit
+### 17363 besognedrillkit
 
-- Role : Brochets de sonde : exercice complet de bout en bout avec rapport pour la famille brochet, acteur direct du volet 175.
-- D : brochetledgerkit, besognemarkkit
+- Role : Besognes de chantier : exercice complet de bout en bout avec rapport pour la famille besogne, acteur direct du volet 174.
+- D : besogneledgerkit, balustrademarkkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brochet gagne un mode differentiel avec scenarios tournes.
+- Evolution : apres validation du volet, la famille besogne gagne un mode differentiel avec scenarios tournes.
 
-### 17464 brochetplankkit
+### 17364 besogneplankkit
 
-- Role : Brochets de sonde : cadre de resultats planifies et revus pour la famille brochet, acteur direct du volet 175.
-- D : brochetdrillkit, besognemarkkit
+- Role : Besognes de chantier : cadre de resultats planifies et revus pour la famille besogne, acteur direct du volet 174.
+- D : besognedrillkit, balustrademarkkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brochet gagne un mode differentiel avec jalons coches.
+- Evolution : apres validation du volet, la famille besogne gagne un mode differentiel avec jalons coches.
 
-### 17465 brochetsealkit
+### 17365 besognesealkit
 
-- Role : Brochets de sonde : registre canonique signe pour la famille brochet, acteur direct du volet 175.
-- D : brochetplankkit, besognemarkkit
+- Role : Besognes de chantier : registre canonique signe pour la famille besogne, acteur direct du volet 174.
+- D : besogneplankkit, balustrademarkkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brochet gagne un mode differentiel avec signature locale.
+- Evolution : apres validation du volet, la famille besogne gagne un mode differentiel avec signature locale.
 
-### 17466 brochetgatekit
+### 17366 besognegatekit
 
-- Role : Brochets de sonde : porte d acces avec erreurs explicites et reprise a la barre pour la famille brochet, acteur direct du volet 175.
-- D : brochetsealkit, besognemarkkit
+- Role : Besognes de chantier : porte d acces avec erreurs explicites et reprise a la barre pour la famille besogne, acteur direct du volet 174.
+- D : besognesealkit, balustrademarkkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brochet gagne un mode differentiel avec permissions explicites.
+- Evolution : apres validation du volet, la famille besogne gagne un mode differentiel avec permissions explicites.
 
-### 17467 brochetlogkit
+### 17367 besognelogkit
 
-- Role : Brochets de sonde : journal avec rotation et lecture rejouable pour la famille brochet, acteur direct du volet 175.
-- D : brochetgatekit, besognemarkkit
+- Role : Besognes de chantier : journal avec rotation et lecture rejouable pour la famille besogne, acteur direct du volet 174.
+- D : besognegatekit, balustrademarkkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brochet gagne un mode differentiel avec retention parametree.
+- Evolution : apres validation du volet, la famille besogne gagne un mode differentiel avec retention parametree.
 
-### 17468 brochetpickkit
+### 17368 besognepickkit
 
-- Role : Brochets de sonde : echantillonneur selectif pondere pour la famille brochet, acteur direct du volet 175.
-- D : brochetlogkit, besognemarkkit
+- Role : Besognes de chantier : echantillonneur selectif pondere pour la famille besogne, acteur direct du volet 174.
+- D : besognelogkit, balustrademarkkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brochet gagne un mode differentiel avec poids ajustables.
+- Evolution : apres validation du volet, la famille besogne gagne un mode differentiel avec poids ajustables.
 
-### 17469 brochetfoldkit
+### 17369 besognefoldkit
 
-- Role : Brochets de sonde : pliage de cas identiques avec consommation pour la famille brochet, acteur direct du volet 175.
-- D : brochetpickkit, besognemarkkit
+- Role : Besognes de chantier : pliage de cas identiques avec consommation pour la famille besogne, acteur direct du volet 174.
+- D : besognepickkit, balustrademarkkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brochet gagne un mode differentiel avec prises finies.
+- Evolution : apres validation du volet, la famille besogne gagne un mode differentiel avec prises finies.
 
-### 17470 brochetmarkkit
+### 17370 besognemarkkit
 
-- Role : Brochets de sonde : marqueur et recherche rapide par empreinte pour la famille brochet, acteur direct du volet 175.
-- D : brochetfoldkit, besognemarkkit
+- Role : Besognes de chantier : marqueur et recherche rapide par empreinte pour la famille besogne, acteur direct du volet 174.
+- D : besognefoldkit, balustrademarkkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brochet gagne un mode differentiel avec empreintes stables.
+- Evolution : apres validation du volet, la famille besogne gagne un mode differentiel avec empreintes stables.
 
-## Lot 1748 (Brosses de nettoyage) (monolithes 17471 a 17480) —
+## Lot 1738 (Bismuths de marquage) (monolithes 17371 a 17380) —
 
-### 17471 brosseledgerkit
+### 17371 bismuthledgerkit
 
-- Role : Brosses de nettoyage : etat des evenements horodate pour la famille brosse, acteur direct du volet 175.
-- D : learningkit, bismuthguardkit
+- Role : Bismuths de marquage : etat des evenements horodate pour la famille bismuth, acteur direct du volet 174.
+- D : learningkit, barbicheguardkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brosse gagne un mode differentiel avec export nettoye.
+- Evolution : apres validation du volet, la famille bismuth gagne un mode differentiel avec export nettoye.
 
-### 17472 brossedrillkit
+### 17372 bismuthdrillkit
 
-- Role : Brosses de nettoyage : exercice complet de bout en bout avec rapport pour la famille brosse, acteur direct du volet 175.
-- D : brosseledgerkit, bismuthguardkit
+- Role : Bismuths de marquage : exercice complet de bout en bout avec rapport pour la famille bismuth, acteur direct du volet 174.
+- D : bismuthledgerkit, barbicheguardkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brosse gagne un mode differentiel avec scenarios tournes.
+- Evolution : apres validation du volet, la famille bismuth gagne un mode differentiel avec scenarios tournes.
 
-### 17473 brosseplankkit
+### 17373 bismuthplankkit
 
-- Role : Brosses de nettoyage : cadre de resultats planifies et revus pour la famille brosse, acteur direct du volet 175.
-- D : brossedrillkit, bismuthguardkit
+- Role : Bismuths de marquage : cadre de resultats planifies et revus pour la famille bismuth, acteur direct du volet 174.
+- D : bismuthdrillkit, barbicheguardkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brosse gagne un mode differentiel avec jalons coches.
+- Evolution : apres validation du volet, la famille bismuth gagne un mode differentiel avec jalons coches.
 
-### 17474 brossesealkit
+### 17374 bismuthsealkit
 
-- Role : Brosses de nettoyage : registre canonique signe pour la famille brosse, acteur direct du volet 175.
-- D : brosseplankkit, bismuthguardkit
+- Role : Bismuths de marquage : registre canonique signe pour la famille bismuth, acteur direct du volet 174.
+- D : bismuthplankkit, barbicheguardkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brosse gagne un mode differentiel avec signature locale.
+- Evolution : apres validation du volet, la famille bismuth gagne un mode differentiel avec signature locale.
 
-### 17475 brossegatekit
+### 17375 bismuthgatekit
 
-- Role : Brosses de nettoyage : porte d acces avec erreurs explicites et reprise a la barre pour la famille brosse, acteur direct du volet 175.
-- D : brossesealkit, bismuthguardkit
+- Role : Bismuths de marquage : porte d acces avec erreurs explicites et reprise a la barre pour la famille bismuth, acteur direct du volet 174.
+- D : bismuthsealkit, barbicheguardkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brosse gagne un mode differentiel avec permissions explicites.
+- Evolution : apres validation du volet, la famille bismuth gagne un mode differentiel avec permissions explicites.
 
-### 17476 brosselogkit
+### 17376 bismuthlogkit
 
-- Role : Brosses de nettoyage : journal avec rotation et lecture rejouable pour la famille brosse, acteur direct du volet 175.
-- D : brossegatekit, bismuthguardkit
+- Role : Bismuths de marquage : journal avec rotation et lecture rejouable pour la famille bismuth, acteur direct du volet 174.
+- D : bismuthgatekit, barbicheguardkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brosse gagne un mode differentiel avec retention parametree.
+- Evolution : apres validation du volet, la famille bismuth gagne un mode differentiel avec retention parametree.
 
-### 17477 brossepickkit
+### 17377 bismuthpickkit
 
-- Role : Brosses de nettoyage : echantillonneur selectif pondere pour la famille brosse, acteur direct du volet 175.
-- D : brosselogkit, bismuthguardkit
+- Role : Bismuths de marquage : echantillonneur selectif pondere pour la famille bismuth, acteur direct du volet 174.
+- D : bismuthlogkit, barbicheguardkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brosse gagne un mode differentiel avec poids ajustables.
+- Evolution : apres validation du volet, la famille bismuth gagne un mode differentiel avec poids ajustables.
 
-### 17478 brossefoldkit
+### 17378 bismuthfoldkit
 
-- Role : Brosses de nettoyage : pliage de cas identiques avec consommation pour la famille brosse, acteur direct du volet 175.
-- D : brossepickkit, bismuthguardkit
+- Role : Bismuths de marquage : pliage de cas identiques avec consommation pour la famille bismuth, acteur direct du volet 174.
+- D : bismuthpickkit, barbicheguardkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brosse gagne un mode differentiel avec prises finies.
+- Evolution : apres validation du volet, la famille bismuth gagne un mode differentiel avec prises finies.
 
-### 17479 brossemarkkit
+### 17379 bismuthmarkkit
 
-- Role : Brosses de nettoyage : marqueur et recherche rapide par empreinte pour la famille brosse, acteur direct du volet 175.
-- D : brossefoldkit, bismuthguardkit
+- Role : Bismuths de marquage : marqueur et recherche rapide par empreinte pour la famille bismuth, acteur direct du volet 174.
+- D : bismuthfoldkit, barbicheguardkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brosse gagne un mode differentiel avec empreintes stables.
+- Evolution : apres validation du volet, la famille bismuth gagne un mode differentiel avec empreintes stables.
 
-### 17480 brosseguardkit
+### 17380 bismuthguardkit
 
-- Role : Brosses de nettoyage : sentinelle a seuils avec reprise mesuree pour la famille brosse, acteur direct du volet 175.
-- D : brossemarkkit, bismuthguardkit
+- Role : Bismuths de marquage : sentinelle a seuils avec reprise mesuree pour la famille bismuth, acteur direct du volet 174.
+- D : bismuthmarkkit, barbicheguardkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille brosse gagne un mode differentiel avec escalation encadree.
+- Evolution : apres validation du volet, la famille bismuth gagne un mode differentiel avec escalation encadree.
 
-## Lot 1749 (Cabosses de recolte) (monolithes 17481 a 17490) —
+## Lot 1739 (Bistouris de coupe) (monolithes 17381 a 17390) —
 
-### 17481 cabossedrillkit
+### 17381 bistouridrillkit
 
-- Role : Cabosses de recolte : exercice complet de bout en bout avec rapport pour la famille cabosse, acteur direct du volet 175.
-- D : learningkit, bistouriledgerkit
+- Role : Bistouris de coupe : exercice complet de bout en bout avec rapport pour la famille bistouri, acteur direct du volet 174.
+- D : learningkit, barrageledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cabosse gagne un mode differentiel avec scenarios tournes.
+- Evolution : apres validation du volet, la famille bistouri gagne un mode differentiel avec scenarios tournes.
 
-### 17482 cabosseplankkit
+### 17382 bistouriplankkit
 
-- Role : Cabosses de recolte : cadre de resultats planifies et revus pour la famille cabosse, acteur direct du volet 175.
-- D : cabossedrillkit, bistouriledgerkit
+- Role : Bistouris de coupe : cadre de resultats planifies et revus pour la famille bistouri, acteur direct du volet 174.
+- D : bistouridrillkit, barrageledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cabosse gagne un mode differentiel avec jalons coches.
+- Evolution : apres validation du volet, la famille bistouri gagne un mode differentiel avec jalons coches.
 
-### 17483 cabossesealkit
+### 17383 bistourisealkit
 
-- Role : Cabosses de recolte : registre canonique signe pour la famille cabosse, acteur direct du volet 175.
-- D : cabosseplankkit, bistouriledgerkit
+- Role : Bistouris de coupe : registre canonique signe pour la famille bistouri, acteur direct du volet 174.
+- D : bistouriplankkit, barrageledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cabosse gagne un mode differentiel avec signature locale.
+- Evolution : apres validation du volet, la famille bistouri gagne un mode differentiel avec signature locale.
 
-### 17484 cabossegatekit
+### 17384 bistourigatekit
 
-- Role : Cabosses de recolte : porte d acces avec erreurs explicites et reprise a la barre pour la famille cabosse, acteur direct du volet 175.
-- D : cabossesealkit, bistouriledgerkit
+- Role : Bistouris de coupe : porte d acces avec erreurs explicites et reprise a la barre pour la famille bistouri, acteur direct du volet 174.
+- D : bistourisealkit, barrageledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cabosse gagne un mode differentiel avec permissions explicites.
+- Evolution : apres validation du volet, la famille bistouri gagne un mode differentiel avec permissions explicites.
 
-### 17485 cabosselogkit
+### 17385 bistourilogkit
 
-- Role : Cabosses de recolte : journal avec rotation et lecture rejouable pour la famille cabosse, acteur direct du volet 175.
-- D : cabossegatekit, bistouriledgerkit
+- Role : Bistouris de coupe : journal avec rotation et lecture rejouable pour la famille bistouri, acteur direct du volet 174.
+- D : bistourigatekit, barrageledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cabosse gagne un mode differentiel avec retention parametree.
+- Evolution : apres validation du volet, la famille bistouri gagne un mode differentiel avec retention parametree.
 
-### 17486 cabossepickkit
+### 17386 bistouripickkit
 
-- Role : Cabosses de recolte : echantillonneur selectif pondere pour la famille cabosse, acteur direct du volet 175.
-- D : cabosselogkit, bistouriledgerkit
+- Role : Bistouris de coupe : echantillonneur selectif pondere pour la famille bistouri, acteur direct du volet 174.
+- D : bistourilogkit, barrageledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cabosse gagne un mode differentiel avec poids ajustables.
+- Evolution : apres validation du volet, la famille bistouri gagne un mode differentiel avec poids ajustables.
 
-### 17487 cabossefoldkit
+### 17387 bistourifoldkit
 
-- Role : Cabosses de recolte : pliage de cas identiques avec consommation pour la famille cabosse, acteur direct du volet 175.
-- D : cabossepickkit, bistouriledgerkit
+- Role : Bistouris de coupe : pliage de cas identiques avec consommation pour la famille bistouri, acteur direct du volet 174.
+- D : bistouripickkit, barrageledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cabosse gagne un mode differentiel avec prises finies.
+- Evolution : apres validation du volet, la famille bistouri gagne un mode differentiel avec prises finies.
 
-### 17488 cabossemarkkit
+### 17388 bistourimarkkit
 
-- Role : Cabosses de recolte : marqueur et recherche rapide par empreinte pour la famille cabosse, acteur direct du volet 175.
-- D : cabossefoldkit, bistouriledgerkit
+- Role : Bistouris de coupe : marqueur et recherche rapide par empreinte pour la famille bistouri, acteur direct du volet 174.
+- D : bistourifoldkit, barrageledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cabosse gagne un mode differentiel avec empreintes stables.
+- Evolution : apres validation du volet, la famille bistouri gagne un mode differentiel avec empreintes stables.
 
-### 17489 cabosseguardkit
+### 17389 bistouriguardkit
 
-- Role : Cabosses de recolte : sentinelle a seuils avec reprise mesuree pour la famille cabosse, acteur direct du volet 175.
-- D : cabossemarkkit, bistouriledgerkit
+- Role : Bistouris de coupe : sentinelle a seuils avec reprise mesuree pour la famille bistouri, acteur direct du volet 174.
+- D : bistourimarkkit, barrageledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cabosse gagne un mode differentiel avec escalation encadree.
+- Evolution : apres validation du volet, la famille bistouri gagne un mode differentiel avec escalation encadree.
 
-### 17490 cabosseledgerkit
+### 17390 bistouriledgerkit
 
-- Role : Cabosses de recolte : etat des evenements horodate pour la famille cabosse, acteur direct du volet 175.
-- D : cabosseguardkit, bistouriledgerkit
+- Role : Bistouris de coupe : etat des evenements horodate pour la famille bistouri, acteur direct du volet 174.
+- D : bistouriguardkit, barrageledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cabosse gagne un mode differentiel avec export nettoye.
+- Evolution : apres validation du volet, la famille bistouri gagne un mode differentiel avec export nettoye.
 
-## Lot 1750 (Cachets de certification) (monolithes 17491 a 17500) —
+## Lot 1740 (Bocaux de scellage) (monolithes 17391 a 17400) —
 
-### 17491 cachetplankkit
+### 17391 bocalplankkit
 
-- Role : Cachets de certification : cadre de resultats planifies et revus pour la famille cachet, acteur direct du volet 175.
-- D : learningkit, bocaldrillkit
+- Role : Bocaux de scellage : cadre de resultats planifies et revus pour la famille bocal, acteur direct du volet 174.
+- D : learningkit, barriquedrillkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cachet gagne un mode differentiel avec jalons coches.
+- Evolution : apres validation du volet, la famille bocal gagne un mode differentiel avec jalons coches.
 
-### 17492 cachetsealkit
+### 17392 bocalsealkit
 
-- Role : Cachets de certification : registre canonique signe pour la famille cachet, acteur direct du volet 175.
-- D : cachetplankkit, bocaldrillkit
+- Role : Bocaux de scellage : registre canonique signe pour la famille bocal, acteur direct du volet 174.
+- D : bocalplankkit, barriquedrillkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cachet gagne un mode differentiel avec signature locale.
+- Evolution : apres validation du volet, la famille bocal gagne un mode differentiel avec signature locale.
 
-### 17493 cachetgatekit
+### 17393 bocalgatekit
 
-- Role : Cachets de certification : porte d acces avec erreurs explicites et reprise a la barre pour la famille cachet, acteur direct du volet 175.
-- D : cachetsealkit, bocaldrillkit
+- Role : Bocaux de scellage : porte d acces avec erreurs explicites et reprise a la barre pour la famille bocal, acteur direct du volet 174.
+- D : bocalsealkit, barriquedrillkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cachet gagne un mode differentiel avec permissions explicites.
+- Evolution : apres validation du volet, la famille bocal gagne un mode differentiel avec permissions explicites.
 
-### 17494 cachetlogkit
+### 17394 bocallogkit
 
-- Role : Cachets de certification : journal avec rotation et lecture rejouable pour la famille cachet, acteur direct du volet 175.
-- D : cachetgatekit, bocaldrillkit
+- Role : Bocaux de scellage : journal avec rotation et lecture rejouable pour la famille bocal, acteur direct du volet 174.
+- D : bocalgatekit, barriquedrillkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cachet gagne un mode differentiel avec retention parametree.
+- Evolution : apres validation du volet, la famille bocal gagne un mode differentiel avec retention parametree.
 
-### 17495 cachetpickkit
+### 17395 bocalpickkit
 
-- Role : Cachets de certification : echantillonneur selectif pondere pour la famille cachet, acteur direct du volet 175.
-- D : cachetlogkit, bocaldrillkit
+- Role : Bocaux de scellage : echantillonneur selectif pondere pour la famille bocal, acteur direct du volet 174.
+- D : bocallogkit, barriquedrillkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cachet gagne un mode differentiel avec poids ajustables.
+- Evolution : apres validation du volet, la famille bocal gagne un mode differentiel avec poids ajustables.
 
-### 17496 cachetfoldkit
+### 17396 bocalfoldkit
 
-- Role : Cachets de certification : pliage de cas identiques avec consommation pour la famille cachet, acteur direct du volet 175.
-- D : cachetpickkit, bocaldrillkit
+- Role : Bocaux de scellage : pliage de cas identiques avec consommation pour la famille bocal, acteur direct du volet 174.
+- D : bocalpickkit, barriquedrillkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cachet gagne un mode differentiel avec prises finies.
+- Evolution : apres validation du volet, la famille bocal gagne un mode differentiel avec prises finies.
 
-### 17497 cachetmarkkit
+### 17397 bocalmarkkit
 
-- Role : Cachets de certification : marqueur et recherche rapide par empreinte pour la famille cachet, acteur direct du volet 175.
-- D : cachetfoldkit, bocaldrillkit
+- Role : Bocaux de scellage : marqueur et recherche rapide par empreinte pour la famille bocal, acteur direct du volet 174.
+- D : bocalfoldkit, barriquedrillkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cachet gagne un mode differentiel avec empreintes stables.
+- Evolution : apres validation du volet, la famille bocal gagne un mode differentiel avec empreintes stables.
 
-### 17498 cachetguardkit
+### 17398 bocalguardkit
 
-- Role : Cachets de certification : sentinelle a seuils avec reprise mesuree pour la famille cachet, acteur direct du volet 175.
-- D : cachetmarkkit, bocaldrillkit
+- Role : Bocaux de scellage : sentinelle a seuils avec reprise mesuree pour la famille bocal, acteur direct du volet 174.
+- D : bocalmarkkit, barriquedrillkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cachet gagne un mode differentiel avec escalation encadree.
+- Evolution : apres validation du volet, la famille bocal gagne un mode differentiel avec escalation encadree.
 
-### 17499 cachetledgerkit
+### 17399 bocalledgerkit
 
-- Role : Cachets de certification : etat des evenements horodate pour la famille cachet, acteur direct du volet 175.
-- D : cachetguardkit, bocaldrillkit
+- Role : Bocaux de scellage : etat des evenements horodate pour la famille bocal, acteur direct du volet 174.
+- D : bocalguardkit, barriquedrillkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cachet gagne un mode differentiel avec export nettoye.
+- Evolution : apres validation du volet, la famille bocal gagne un mode differentiel avec export nettoye.
 
-### 17500 cachetdrillkit
+### 17400 bocaldrillkit
 
-- Role : Cachets de certification : exercice complet de bout en bout avec rapport pour la famille cachet, acteur direct du volet 175.
-- D : cachetledgerkit, bocaldrillkit
+- Role : Bocaux de scellage : exercice complet de bout en bout avec rapport pour la famille bocal, acteur direct du volet 174.
+- D : bocalledgerkit, barriquedrillkit
 - Sortie : snippet socle commun du volet : run(entree) -&gt; sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
-- Evolution : apres validation du volet, la famille cachet gagne un mode differentiel avec scenarios tournes.  
-Fin du volet 175 (17401 a 17500).
+- Evolution : apres validation du volet, la famille bocal gagne un mode differentiel avec scenarios tournes.  
+Fin du volet 174 (17301 a 17400).

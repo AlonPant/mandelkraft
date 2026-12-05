@@ -5,11 +5,14 @@ extends Node
 ## de fichiers par blocs base64 avec empreinte sha256, ping / pong, taches
 ## lourdes distantes (RemoteJobs du monolithe remotekit si present).
 ## signaux : peer_authentifie(id), peer_parti(id), fichier_recu(chemin,
-## destination), job_resultat(tag, ok, charge), erreur_net(message).
+## destination), job_resultat(tag, ok, charge), outil_resultat(tag, ok,
+## charge), erreur_net(message).
 ## securite : cote serveur, lecture confinee a res:// (chemins proteges
 ## .godot/ et project.godot refuses, module liveops si present) ; cote
 ## client, ecriture confinee a user://net_inbox/. taches : script res://
 ## seul, charge sur le fil appelant avant toute soumission au pool.
+## outils distants : liste blanche explicite cote serveur (vide = tout
+## refuser), execution sur le fil principal, charge bornee a 12000.
 ## typage strict, ascii.
 
 signal peer_authentifie(id: int)
@@ -17,6 +20,7 @@ signal peer_parti(id: int)
 signal fichier_recu(chemin: String, destination: String)
 signal job_resultat(tag: String, ok: bool, charge: String)
 signal erreur_net(message: String)
+signal outil_resultat(tag: String, ok: bool, charge: String)
 
 ## v6.20 : battement de coeur optionnel (monolithe heartkit, injecte par
 ## l interface) : pings periodiques vers tous les pairs authentifies,
@@ -44,6 +48,13 @@ var _auth: Dictionary = {}
 var _parts: Dictionary = {}
 var _meta: Dictionary = {}
 var _jobs: RefCounted = null
+
+## v6.54 : outils distants (NetTools du monolithe netkit). cote serveur,
+## outils_autorises = liste blanche explicite (vide = tout refuser) et
+## dispatch_outils = callable d execution (injecte par l interface).
+var _outils: RefCounted = null
+var outils_autorises: Array = []
+var dispatch_outils: Callable = Callable()
 
 func start_server(jeton: String, p_port: int = PORT_DEFAUT) -> Dictionary:
 	var out: Dictionary = {"ok": false, "error": ""}
@@ -177,6 +188,38 @@ func request_job(tag: String, chemin_script: String, methode: String, argument: 
 	out["ok"] = true
 	return out
 
+func request_tool(tag: String, outil: String, args: Dictionary) -> Dictionary:
+	## cote client : demande l execution d un TOOL du serveur (liste
+	## blanche declaree cote serveur). le resultat arrivera par le signal
+	## outil_resultat. rend {ok, error}.
+	var out: Dictionary = {"ok": false, "error": ""}
+	if mode != "client":
+		out["error"] = "seul un client peut demander un outil"
+		return out
+	if not bool(_auth.get(SERVER_ID, false)):
+		out["error"] = "authentification requise avant toute demande"
+		return out
+	var t: String = tag.strip_edges()
+	var o: String = outil.strip_edges()
+	if t == "" or o == "":
+		out["error"] = "tag et nom d outil obligatoires"
+		return out
+	rpc_id(SERVER_ID, "rpc_tool_request", t, o, args)
+	out["ok"] = true
+	return out
+
+func autoriser_outil(nom: String) -> int:
+	## cote serveur : ajoute un outil a la liste blanche (deduplique,
+	## plafond 64) et resynchronise outils_autorises. rend le nombre
+	## d outils autorises. l interface appelle cette methode (commande
+	## /net outil <nom>), jamais la liste directement.
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+		_outils.set("autorises", outils_autorises)
+	var n: int = int(_outils.call("autoriser", str(nom)))
+	outils_autorises = _outils.get("autorises")
+	return n
+
 # --- connexions -------------------------------------------------------------
 
 func _on_peer_connected(id: int) -> void:
@@ -213,7 +256,7 @@ func rpc_login(jeton: String) -> void:
 		## v6.28 : comptes actives -> le jeton seul ne suffit plus.
 		rpc_id(sender, "rpc_login_ko", "comptes actives : login par compte obligatoire")
 		return
-	if token == "" or String(jeton) != token:
+	if token == "" or str(jeton) != token:
 		rpc_id(sender, "rpc_login_ko", "jeton refuse")
 		return
 	_auth[sender] = true
@@ -235,7 +278,7 @@ func rpc_login_account(nom: String, motdepasse: String) -> void:
 		return
 	var ok: bool = false
 	if comptes.has_method("verify"):
-		ok = bool(comptes.call("verify", String(nom), String(motdepasse)))
+		ok = bool(comptes.call("verify", str(nom), str(motdepasse)))
 	if not ok:
 		rpc_id(sender, "rpc_login_ko", "compte inconnu ou mot de passe refuse")
 		return
@@ -253,7 +296,7 @@ func rpc_login_ok() -> void:
 
 @rpc("authority", "reliable")
 func rpc_login_ko(motif: String) -> void:
-	erreur_net.emit("authentification refusee : " + String(motif))
+	erreur_net.emit("authentification refusee : " + str(motif))
 
 @rpc("any_peer", "reliable")
 func rpc_file_request(chemin: String) -> void:
@@ -263,14 +306,14 @@ func rpc_file_request(chemin: String) -> void:
 	if not bool(_auth.get(sender, false)):
 		rpc_id(sender, "rpc_erreur", "fichier refuse : authentification requise")
 		return
-	var c: String = String(chemin).strip_edges()
+	var c: String = str(chemin).strip_edges()
 	# confinement serveur : lecture res:// seule, proteges exclus.
 	var guard_path: String = "res://addons/mandelkrafter/ai/tools/path_guard.gd"
 	if ResourceLoader.exists(guard_path):
 		var guard: RefCounted = load(guard_path).new()
 		var g_res: Dictionary = guard.call("check_write", c, PackedStringArray(["res://"]), [".godot/", "project.godot"])
 		if not bool(g_res.get("ok", false)):
-			rpc_id(sender, "rpc_erreur", "fichier refuse : " + String(g_res.get("error", "")))
+			rpc_id(sender, "rpc_erreur", "fichier refuse : " + str(g_res.get("error", "")))
 			return
 	elif c.contains("..") or c.begins_with("user://") or c.contains(".godot/") or c.contains("project.godot"):
 		rpc_id(sender, "rpc_erreur", "fichier refuse : hors du projet")
@@ -281,11 +324,11 @@ func rpc_file_request(chemin: String) -> void:
 	var chunker: RefCounted = load("res://addons/mandelkrafter/ai/net/net_chunker.gd").new()
 	var enc: Dictionary = chunker.call("encode_file", c, 16384)
 	if not bool(enc.get("ok", false)):
-		rpc_id(sender, "rpc_erreur", "lecture impossible : " + String(enc.get("error", "")))
+		rpc_id(sender, "rpc_erreur", "lecture impossible : " + str(enc.get("error", "")))
 		return
 	var chunks: PackedStringArray = enc.get("chunks", PackedStringArray())
 	var total: int = int(enc.get("total", 0))
-	var empreinte: String = String(enc.get("hash", ""))
+	var empreinte: String = str(enc.get("hash", ""))
 	var i: int = 0
 	while i < total:
 		rpc_id(sender, "rpc_file_part", c, i, total, chunks[i], empreinte)
@@ -295,22 +338,22 @@ func rpc_file_request(chemin: String) -> void:
 func rpc_file_part(chemin: String, index: int, total: int, bloc: String, empreinte: String) -> void:
 	if mode != "client":
 		return
-	var c: String = String(chemin)
+	var c: String = str(chemin)
 	if not _parts.has(c):
 		_parts[c] = {}
-		_meta[c] = {"total": int(total), "hash": String(empreinte)}
-	(_parts[c] as Dictionary)[int(index)] = String(bloc)
+		_meta[c] = {"total": int(total), "hash": str(empreinte)}
+	(_parts[c] as Dictionary)[int(index)] = str(bloc)
 	var meta: Dictionary = _meta[c]
 	if (_parts[c] as Dictionary).size() < int(meta["total"]):
 		return
 	var chunker: RefCounted = load("res://addons/mandelkrafter/ai/net/net_chunker.gd").new()
 	var nom: String = c.get_file()
 	var dest: String = INBOX + nom
-	var w: Dictionary = chunker.call("write_assembled", dest, _parts[c], int(meta["total"]), String(meta["hash"]))
+	var w: Dictionary = chunker.call("write_assembled", dest, _parts[c], int(meta["total"]), str(meta["hash"]))
 	_parts.erase(c)
 	_meta.erase(c)
 	if not bool(w.get("ok", false)):
-		erreur_net.emit("reassemblage refuse : " + String(w.get("error", "")))
+		erreur_net.emit("reassemblage refuse : " + str(w.get("error", "")))
 		return
 	fichier_recu.emit(c, dest)
 
@@ -325,9 +368,9 @@ func rpc_job_submit(tag: String, chemin_script: String, methode: String, argumen
 	if not bool(_auth.get(sender, false)):
 		rpc_id(sender, "rpc_erreur", "tache refusee : authentification requise")
 		return
-	var t: String = String(tag).strip_edges()
-	var c: String = String(chemin_script).strip_edges()
-	var m: String = String(methode).strip_edges()
+	var t: String = str(tag).strip_edges()
+	var c: String = str(chemin_script).strip_edges()
+	var m: String = str(methode).strip_edges()
 	if t == "" or c == "" or m == "" or c.contains("..") or not c.begins_with("res://"):
 		rpc_id(sender, "rpc_erreur", "tache refusee : parametres invalides")
 		return
@@ -347,19 +390,48 @@ func rpc_job_submit(tag: String, chemin_script: String, methode: String, argumen
 		return
 	if _jobs == null:
 		_jobs = load("res://addons/mandelkrafter/ai/net/remote_jobs.gd").new()
-	var sub: Dictionary = _jobs.call("submit", "net_" + t, callable.bind(String(argument)), sender)
+	var sub: Dictionary = _jobs.call("submit", "net_" + t, callable.bind(str(argument)), sender)
 	if not bool(sub.get("ok", false)):
-		rpc_id(sender, "rpc_erreur", "tache refusee : " + String(sub.get("error", "")))
+		rpc_id(sender, "rpc_erreur", "tache refusee : " + str(sub.get("error", "")))
 
 @rpc("authority", "reliable")
 func rpc_job_result(tag: String, ok: bool, charge: String) -> void:
 	## cote client : resultat d une tache distante (charge = JSON pour les
 	## dictionnaires et tableaux, str() sinon ; tag prefixe "net_").
-	job_resultat.emit(String(tag), bool(ok), String(charge))
+	job_resultat.emit(str(tag), bool(ok), str(charge))
+
+@rpc("any_peer", "reliable")
+func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
+	## cote serveur : execute un TOOL de la liste blanche pour un pair
+	## authentifie, sur le fil principal (jamais dans un thread), puis
+	## renvoie la charge au demandeur seul. liste blanche vide = tout
+	## refuser : les capacites du client sont un sous-ensemble explicite
+	## de celles du serveur.
+	if mode != "server":
+		return
+	var sender: int = multiplayer.get_remote_sender_id()
+	if not bool(_auth.get(sender, false)):
+		rpc_id(sender, "rpc_erreur", "outil refuse : authentification requise")
+		return
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+	_outils.set("autorises", outils_autorises)
+	if dispatch_outils.is_valid():
+		_outils.set("dispatch", dispatch_outils)
+	var res: Dictionary = _outils.call("executer", sender, str(tag), str(outil), args)
+	rpc_id(sender, "rpc_tool_result", str(tag), bool(res.get("ok", false)), str(res.get("charge", "")))
+	if not bool(res.get("ok", false)) and str(res.get("error", "")) != "":
+		rpc_id(sender, "rpc_erreur", "outil refuse : " + str(res.get("error", "")))
+
+@rpc("authority", "reliable")
+func rpc_tool_result(tag: String, ok: bool, charge: String) -> void:
+	## cote client : resultat d un TOOL execute par le serveur (charge =
+	## JSON pour les dictionnaires et tableaux, str() sinon).
+	outil_resultat.emit(str(tag), bool(ok), str(charge))
 
 @rpc("authority", "reliable")
 func rpc_erreur(message: String) -> void:
-	erreur_net.emit(String(message))
+	erreur_net.emit(str(message))
 
 @rpc("any_peer", "reliable")
 func rpc_ping(estampille: int) -> void:
@@ -405,7 +477,7 @@ func _process(_delta: float) -> void:
 	var results: Array = _jobs.call("take_results")
 	for r in results:
 		var d: Dictionary = r as Dictionary
-		var tag: String = String(d.get("tag", ""))
+		var tag: String = str(d.get("tag", ""))
 		var ok: bool = bool(d.get("ok", false))
 		var charge: String = ""
 		if ok:
@@ -415,7 +487,7 @@ func _process(_delta: float) -> void:
 			else:
 				charge = str(res)
 		else:
-			charge = String(d.get("error", ""))
+			charge = str(d.get("error", ""))
 		var dest: int = int(d.get("dest", 0))
 		if dest > 0:
 			rpc_id(dest, "rpc_job_result", tag, ok, charge)

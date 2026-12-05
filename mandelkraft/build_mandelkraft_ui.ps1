@@ -1,4 +1,9 @@
 # ============================================================================
+#  v6.53 : ancrage production des TOOLs distants (netkit v6.55) :
+#  _ensure_net_peer declare la liste blanche par defaut (lecture seule) et
+#  branche le dispatch sur Agentcore._execute_tool ; commande /net outils
+#  (liste) et /net outil <nom> (autorisation a chaud, dedup + plafond cote
+#  NetPeer).
 #  v6.52 : corrections : (1) mandelkrafter.gd : PackedStringArray.join()
 #  n existe pas (join est une methode de String) : 6 sites parts.slice(n).join
 #  remplaces par " ".join(parts.slice(n)) ; (2) commande /json : JsonPath.get
@@ -416,6 +421,7 @@ var watch_active: bool = false
 var watch_snap: Dictionary = {}
 var dock_mgr: Object = null
 var net_peer: Node = null
+var _agent_outils_inst: RefCounted = null
 var tele: RefCounted = null
 var _tele_frames: int = 0
 var crash_shield: RefCounted = null
@@ -1474,6 +1480,13 @@ func _ensure_net_peer() -> void:
 	net_peer.connect("erreur_net", _on_net_erreur)
 	net_peer.connect("peer_authentifie", _on_net_authentifie)
 	net_peer.connect("peer_parti", _on_net_parti)
+	net_peer.connect("outil_resultat", _on_net_outil)
+	## v6.53 : capacites des clients liees au serveur. liste blanche par
+	## defaut en lecture seule ; /net outil <nom> etend a chaud (dedup +
+	## plafond cote NetPeer). le dispatch execute avec les outils du
+	## serveur (Agentcore) ; NetTools borne la charge reponse.
+	net_peer.set("outils_autorises", ["read_file", "list_files", "list_tree", "check_script"])
+	net_peer.set("dispatch_outils", Callable(self, "_dispatch_outil_distant"))
 
 func _on_net_authentifie(id: int) -> void:
 	## v6.20 : le pair authentifie est surveille par le battement de coeur.
@@ -1495,6 +1508,36 @@ func _on_net_fichier(chemin: String, destination: String) -> void:
 func _on_net_erreur(message: String) -> void:
 	## erreur reseau (NetPeer).
 	_log("[net] erreur : " + message)
+
+func _on_net_outil(tag: String, ok: bool, charge: String) -> void:
+	## v6.53 : resultat d un TOOL distant execute par le serveur (NetPeer).
+	if bool(ok):
+		_log("[net] outil " + tag + " : " + charge.substr(0, 600))
+	else:
+		_log("[net] outil " + tag + " : echec (" + charge.substr(0, 200) + ").")
+
+func _agent_outils() -> RefCounted:
+	## v6.53 : instance paresseuse du noyau agent (Agentcore) pour
+	## l execution des TOOLs distants demandes par les clients.
+	if _agent_outils_inst != null:
+		return _agent_outils_inst
+	var ac_path: String = "res://addons/mandelkrafter/ai/core/agentcorekit.gd"
+	if not ResourceLoader.exists(ac_path):
+		return null
+	_agent_outils_inst = load(ac_path).new()
+	return _agent_outils_inst
+
+func _dispatch_outil_distant(outil: String, args: Dictionary) -> Variant:
+	## v6.53 : pont production NetTools -> Agentcore._execute_tool. le
+	## serveur execute avec ses propres capacites ; les erreurs Agentcore
+	## ("ERROR: ...") sont converties en {ok:false, error}.
+	var ag: RefCounted = _agent_outils()
+	if ag == null:
+		return {"ok": false, "error": "noyau agent absent (agentcorekit)"}
+	var res: String = str(ag.call("_execute_tool", {"tool": outil, "args": args}))
+	if res.begins_with("ERROR:"):
+		return {"ok": false, "error": res.substr(6).strip_edges()}
+	return {"ok": true, "resultat": res}
 
 func _notification(what: int) -> void:
 	## capture de la fermeture : sauvegarde de l etat de session avant sortie
@@ -3713,8 +3756,24 @@ func _send() -> void:
 							_log("[net] fichier demande : " + str(parts[2]) + " (reception par blocs dans user://net_inbox/).")
 						else:
 							_log("[net] ERROR: " + str(gr.get("error", "")))
+				elif sub == "outils":
+					if net_peer == null:
+						_log("[net] aucun reseau actif.")
+					else:
+						var liste: Array = net_peer.get("outils_autorises")
+						if liste == null or (liste as Array).is_empty():
+							_log("[net] liste blanche vide : tout TOOL distant est refuse.")
+						else:
+							_log("[net] outils autorises : " + ", ".join(liste))
+						_log("[net] pour autoriser un TOOL : /net outil <nom>.")
+				elif sub == "outil" and parts.size() > 2:
+					if net_peer == null:
+						_log("[net] aucun reseau actif.")
+					else:
+						var nb: int = int(net_peer.call("autoriser_outil", str(parts[2])))
+						_log("[net] liste blanche mise a jour : " + str(nb) + " outil(s) autorise(s).")
 				else:
-					_log("usage : /net server <jeton> | /net join <jeton> | /net get res://chemin | /net off")
+					_log("usage : /net server <jeton> | /net join <jeton> | /net get res://chemin | /net outils | /net outil <nom> | /net off")
 		"/sem":
 			var si_path: String = "res://addons/mandelkrafter/ai/tools/sem_index.gd"
 			if not ResourceLoader.exists(si_path):

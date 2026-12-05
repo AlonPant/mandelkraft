@@ -96,98 +96,98 @@ build_mandelkraft_typerollkit.ps1 : lignes 40838 a 41271
 build_mandelkraft_typetraykit.ps1 : lignes 41273 a 41706
 build_mandelkraft_typewheelkit.ps1 : lignes 41708 a 42141
 build_mandelkraft_typocorrectkit.ps1 : lignes 42143 a 42529
-build_mandelkraft_ui.ps1 : lignes 42531 a 46815
-build_mandelkraft_uibookmarkkit.ps1 : lignes 46817 a 48429
-build_mandelkraft_uicopykit.ps1 : lignes 48431 a 48736
-build_mandelkraft_uidcheckkit.ps1 : lignes 48738 a 48970
-build_mandelkraft_uidiffkit.ps1 : lignes 48972 a 49362
-build_mandelkraft_uidocs.ps1 : lignes 49364 a 49655 (v6.40 - DOCUMENTATION DE L INTERFACE - 0 TOOL(s))
-build_mandelkraft_uidrillkit.ps1 : lignes 49657 a 51262
-build_mandelkraft_uidumpkit.ps1 : lignes 51264 a 51658
-build_mandelkraft_uifeedbackkit.ps1 : lignes 51660 a 52053
-build_mandelkraft_uiflowkit.ps1 : lignes 52055 a 52362
-build_mandelkraft_uilogkit.ps1 : lignes 52364 a 52659
-build_mandelkraft_uimockkit.ps1 : lignes 52661 a 53241
-build_mandelkraft_uiprofilekit.ps1 : lignes 53243 a 53633
-build_mandelkraft_uisnapshotkit.ps1 : lignes 53635 a 53857
-build_mandelkraft_uisoundkit.ps1 : lignes 53859 a 54249
-build_mandelkraft_uitestkit.ps1 : lignes 54251 a 54641
-build_mandelkraft_uitipskit.ps1 : lignes 54643 a 54858
-build_mandelkraft_ukulelebemolkit.ps1 : lignes 54860 a 55293
-build_mandelkraft_ukulelediesekit.ps1 : lignes 55295 a 55728
-build_mandelkraft_ukulelefauxkit.ps1 : lignes 55730 a 56163
-build_mandelkraft_ukuleleliaisonkit.ps1 : lignes 56165 a 56598
-build_mandelkraft_ukulelepointkit.ps1 : lignes 56600 a 57033
-build_mandelkraft_ukulelerasetekit.ps1 : lignes 57035 a 57468
-build_mandelkraft_ukuleleserpettekit.ps1 : lignes 57470 a 57903
-build_mandelkraft_ukuleletondeusekit.ps1 : lignes 57905 a 58338
-build_mandelkraft_ultimekit.ps1 : lignes 58340 a 58773
-build_mandelkraft_umiakaffalerkit.ps1 : lignes 58775 a 59208
-build_mandelkraft_umiakbanchekit.ps1 : lignes 59210 a 59643
-build_mandelkraft_umiakcapelerkit.ps1 : lignes 59645 a 60078
-build_mandelkraft_umiakcontrescarpekit.ps1 : lignes 60080 a 60513
-build_mandelkraft_umiakfilerkit.ps1 : lignes 60515 a 60948
-build_mandelkraft_umiakgorgettekit.ps1 : lignes 60950 a 61383
-build_mandelkraft_umiakmouillerkit.ps1 : lignes 61385 a 61818
-build_mandelkraft_umiaktalutkit.ps1 : lignes 61820 a 62253
-build_mandelkraft_undeletekit.ps1 : lignes 62255 a 63874
-build_mandelkraft_undergrowthdrillkit.ps1 : lignes 63876 a 64388
-build_mandelkraft_undergrowthfoldkit.ps1 : lignes 64390 a 64902
-build_mandelkraft_undergrowthgatekit.ps1 : lignes 64904 a 65416
-build_mandelkraft_undergrowthguardkit.ps1 : lignes 65418 a 65930
-build_mandelkraft_undergrowthledgerkit.ps1 : lignes 65932 a 66444
-build_mandelkraft_undergrowthlogkit.ps1 : lignes 66446 a 66958
-build_mandelkraft_undergrowthmarkkit.ps1 : lignes 66960 a 67472
-build_mandelkraft_undergrowthpickkit.ps1 : lignes 67474 a 67986
-build_mandelkraft_undergrowthplankkit.ps1 : lignes 67988 a 68500
-build_mandelkraft_undergrowthsealkit.ps1 : lignes 68502 a 69014
-build_mandelkraft_undosessionkit.ps1 : lignes 69016 a 69409
-build_mandelkraft_unionkit.ps1 : lignes 69411 a 69655 (v6.51 - UNIONKIT - 2 TOOL(s))
-build_mandelkraft_uniquekeykit.ps1 : lignes 69657 a 70071
-build_mandelkraft_unitcastkit.ps1 : lignes 70073 a 70631
-build_mandelkraft_unitconvkit.ps1 : lignes 70633 a 70921 (v3.0 - CONVERSIONS - 2 TOOL(s))
-build_mandelkraft_unitnormkit.ps1 : lignes 70923 a 71343
-build_mandelkraft_unitscalekit.ps1 : lignes 71345 a 71925
-build_mandelkraft_unloadwatchkit.ps1 : lignes 71927 a 72234
-build_mandelkraft_unpackkit.ps1 : lignes 72236 a 72468 (v1.0 - LECTURE ARCHIVES - 2 TOOL(s))
-build_mandelkraft_unreadmarkkit.ps1 : lignes 72470 a 72860
-build_mandelkraft_untanglekit.ps1 : lignes 72862 a 73295
-build_mandelkraft_updatefeedkit.ps1 : lignes 73297 a 73524
-build_mandelkraft_updatekit.ps1 : lignes 73526 a 73700 (v6.43 - UPDATEKIT - 2 TOOL(s))
-build_mandelkraft_upgradepathkit.ps1 : lignes 73702 a 73962 (v1.4 - UPGRADEPATH - 1 TOOL(s))
-build_mandelkraft_upholsterdrillkit.ps1 : lignes 73964 a 74476
-build_mandelkraft_upholsterfoldkit.ps1 : lignes 74478 a 74990
-build_mandelkraft_upholstergatekit.ps1 : lignes 74992 a 75504
-build_mandelkraft_upholsterguardkit.ps1 : lignes 75506 a 76018
-build_mandelkraft_upholsterledgerkit.ps1 : lignes 76020 a 76532
-build_mandelkraft_upholsterlogkit.ps1 : lignes 76534 a 77046
-build_mandelkraft_upholstermarkkit.ps1 : lignes 77048 a 77560
-build_mandelkraft_upholsterpickkit.ps1 : lignes 77562 a 78074
-build_mandelkraft_upholsterplankkit.ps1 : lignes 78076 a 78588
-build_mandelkraft_upholstersealkit.ps1 : lignes 78590 a 79102
-build_mandelkraft_uptimekit.ps1 : lignes 79104 a 79409
-build_mandelkraft_urlkit.ps1 : lignes 79411 a 79618 (v1.0 - URL - 2 TOOL(s))
-build_mandelkraft_urnedrillkit.ps1 : lignes 79620 a 80056
-build_mandelkraft_urnefoldkit.ps1 : lignes 80058 a 80494
-build_mandelkraft_urnegatekit.ps1 : lignes 80496 a 80932
-build_mandelkraft_urneguardkit.ps1 : lignes 80934 a 81370
-build_mandelkraft_urneledgerkit.ps1 : lignes 81372 a 81808
-build_mandelkraft_urnelogkit.ps1 : lignes 81810 a 82246
-build_mandelkraft_urnemarkkit.ps1 : lignes 82248 a 82684
-build_mandelkraft_urnepickkit.ps1 : lignes 82686 a 83122
-build_mandelkraft_urneplankkit.ps1 : lignes 83124 a 83560
-build_mandelkraft_urnesealkit.ps1 : lignes 83562 a 83998
-build_mandelkraft_usageboardkit.ps1 : lignes 84000 a 84810
-build_mandelkraft_usageexamplekit.ps1 : lignes 84812 a 85187
-build_mandelkraft_usagestatkit.ps1 : lignes 85189 a 85362
-build_mandelkraft_usancedrillkit.ps1 : lignes 85364 a 85800
-build_mandelkraft_usancefoldkit.ps1 : lignes 85802 a 86238
-build_mandelkraft_usancegatekit.ps1 : lignes 86240 a 86676
-build_mandelkraft_usanceguardkit.ps1 : lignes 86678 a 87114
-build_mandelkraft_usanceledgerkit.ps1 : lignes 87116 a 87552
-build_mandelkraft_usancelogkit.ps1 : lignes 87554 a 87990
-build_mandelkraft_usancemarkkit.ps1 : lignes 87992 a 88428
-build_mandelkraft_usancepickkit.ps1 : lignes 88430 a 88866
+build_mandelkraft_ui.ps1 : lignes 42531 a 46874
+build_mandelkraft_uibookmarkkit.ps1 : lignes 46876 a 48488
+build_mandelkraft_uicopykit.ps1 : lignes 48490 a 48795
+build_mandelkraft_uidcheckkit.ps1 : lignes 48797 a 49029
+build_mandelkraft_uidiffkit.ps1 : lignes 49031 a 49421
+build_mandelkraft_uidocs.ps1 : lignes 49423 a 49714 (v6.40 - DOCUMENTATION DE L INTERFACE - 0 TOOL(s))
+build_mandelkraft_uidrillkit.ps1 : lignes 49716 a 51321
+build_mandelkraft_uidumpkit.ps1 : lignes 51323 a 51717
+build_mandelkraft_uifeedbackkit.ps1 : lignes 51719 a 52112
+build_mandelkraft_uiflowkit.ps1 : lignes 52114 a 52421
+build_mandelkraft_uilogkit.ps1 : lignes 52423 a 52718
+build_mandelkraft_uimockkit.ps1 : lignes 52720 a 53300
+build_mandelkraft_uiprofilekit.ps1 : lignes 53302 a 53692
+build_mandelkraft_uisnapshotkit.ps1 : lignes 53694 a 53916
+build_mandelkraft_uisoundkit.ps1 : lignes 53918 a 54308
+build_mandelkraft_uitestkit.ps1 : lignes 54310 a 54700
+build_mandelkraft_uitipskit.ps1 : lignes 54702 a 54917
+build_mandelkraft_ukulelebemolkit.ps1 : lignes 54919 a 55352
+build_mandelkraft_ukulelediesekit.ps1 : lignes 55354 a 55787
+build_mandelkraft_ukulelefauxkit.ps1 : lignes 55789 a 56222
+build_mandelkraft_ukuleleliaisonkit.ps1 : lignes 56224 a 56657
+build_mandelkraft_ukulelepointkit.ps1 : lignes 56659 a 57092
+build_mandelkraft_ukulelerasetekit.ps1 : lignes 57094 a 57527
+build_mandelkraft_ukuleleserpettekit.ps1 : lignes 57529 a 57962
+build_mandelkraft_ukuleletondeusekit.ps1 : lignes 57964 a 58397
+build_mandelkraft_ultimekit.ps1 : lignes 58399 a 58832
+build_mandelkraft_umiakaffalerkit.ps1 : lignes 58834 a 59267
+build_mandelkraft_umiakbanchekit.ps1 : lignes 59269 a 59702
+build_mandelkraft_umiakcapelerkit.ps1 : lignes 59704 a 60137
+build_mandelkraft_umiakcontrescarpekit.ps1 : lignes 60139 a 60572
+build_mandelkraft_umiakfilerkit.ps1 : lignes 60574 a 61007
+build_mandelkraft_umiakgorgettekit.ps1 : lignes 61009 a 61442
+build_mandelkraft_umiakmouillerkit.ps1 : lignes 61444 a 61877
+build_mandelkraft_umiaktalutkit.ps1 : lignes 61879 a 62312
+build_mandelkraft_undeletekit.ps1 : lignes 62314 a 63933
+build_mandelkraft_undergrowthdrillkit.ps1 : lignes 63935 a 64447
+build_mandelkraft_undergrowthfoldkit.ps1 : lignes 64449 a 64961
+build_mandelkraft_undergrowthgatekit.ps1 : lignes 64963 a 65475
+build_mandelkraft_undergrowthguardkit.ps1 : lignes 65477 a 65989
+build_mandelkraft_undergrowthledgerkit.ps1 : lignes 65991 a 66503
+build_mandelkraft_undergrowthlogkit.ps1 : lignes 66505 a 67017
+build_mandelkraft_undergrowthmarkkit.ps1 : lignes 67019 a 67531
+build_mandelkraft_undergrowthpickkit.ps1 : lignes 67533 a 68045
+build_mandelkraft_undergrowthplankkit.ps1 : lignes 68047 a 68559
+build_mandelkraft_undergrowthsealkit.ps1 : lignes 68561 a 69073
+build_mandelkraft_undosessionkit.ps1 : lignes 69075 a 69468
+build_mandelkraft_unionkit.ps1 : lignes 69470 a 69714 (v6.51 - UNIONKIT - 2 TOOL(s))
+build_mandelkraft_uniquekeykit.ps1 : lignes 69716 a 70130
+build_mandelkraft_unitcastkit.ps1 : lignes 70132 a 70690
+build_mandelkraft_unitconvkit.ps1 : lignes 70692 a 70980 (v3.0 - CONVERSIONS - 2 TOOL(s))
+build_mandelkraft_unitnormkit.ps1 : lignes 70982 a 71402
+build_mandelkraft_unitscalekit.ps1 : lignes 71404 a 71984
+build_mandelkraft_unloadwatchkit.ps1 : lignes 71986 a 72293
+build_mandelkraft_unpackkit.ps1 : lignes 72295 a 72527 (v1.0 - LECTURE ARCHIVES - 2 TOOL(s))
+build_mandelkraft_unreadmarkkit.ps1 : lignes 72529 a 72919
+build_mandelkraft_untanglekit.ps1 : lignes 72921 a 73354
+build_mandelkraft_updatefeedkit.ps1 : lignes 73356 a 73583
+build_mandelkraft_updatekit.ps1 : lignes 73585 a 73759 (v6.43 - UPDATEKIT - 2 TOOL(s))
+build_mandelkraft_upgradepathkit.ps1 : lignes 73761 a 74021 (v1.4 - UPGRADEPATH - 1 TOOL(s))
+build_mandelkraft_upholsterdrillkit.ps1 : lignes 74023 a 74535
+build_mandelkraft_upholsterfoldkit.ps1 : lignes 74537 a 75049
+build_mandelkraft_upholstergatekit.ps1 : lignes 75051 a 75563
+build_mandelkraft_upholsterguardkit.ps1 : lignes 75565 a 76077
+build_mandelkraft_upholsterledgerkit.ps1 : lignes 76079 a 76591
+build_mandelkraft_upholsterlogkit.ps1 : lignes 76593 a 77105
+build_mandelkraft_upholstermarkkit.ps1 : lignes 77107 a 77619
+build_mandelkraft_upholsterpickkit.ps1 : lignes 77621 a 78133
+build_mandelkraft_upholsterplankkit.ps1 : lignes 78135 a 78647
+build_mandelkraft_upholstersealkit.ps1 : lignes 78649 a 79161
+build_mandelkraft_uptimekit.ps1 : lignes 79163 a 79468
+build_mandelkraft_urlkit.ps1 : lignes 79470 a 79677 (v1.0 - URL - 2 TOOL(s))
+build_mandelkraft_urnedrillkit.ps1 : lignes 79679 a 80115
+build_mandelkraft_urnefoldkit.ps1 : lignes 80117 a 80553
+build_mandelkraft_urnegatekit.ps1 : lignes 80555 a 80991
+build_mandelkraft_urneguardkit.ps1 : lignes 80993 a 81429
+build_mandelkraft_urneledgerkit.ps1 : lignes 81431 a 81867
+build_mandelkraft_urnelogkit.ps1 : lignes 81869 a 82305
+build_mandelkraft_urnemarkkit.ps1 : lignes 82307 a 82743
+build_mandelkraft_urnepickkit.ps1 : lignes 82745 a 83181
+build_mandelkraft_urneplankkit.ps1 : lignes 83183 a 83619
+build_mandelkraft_urnesealkit.ps1 : lignes 83621 a 84057
+build_mandelkraft_usageboardkit.ps1 : lignes 84059 a 84869
+build_mandelkraft_usageexamplekit.ps1 : lignes 84871 a 85246
+build_mandelkraft_usagestatkit.ps1 : lignes 85248 a 85421
+build_mandelkraft_usancedrillkit.ps1 : lignes 85423 a 85859
+build_mandelkraft_usancefoldkit.ps1 : lignes 85861 a 86297
+build_mandelkraft_usancegatekit.ps1 : lignes 86299 a 86735
+build_mandelkraft_usanceguardkit.ps1 : lignes 86737 a 87173
+build_mandelkraft_usanceledgerkit.ps1 : lignes 87175 a 87611
+build_mandelkraft_usancelogkit.ps1 : lignes 87613 a 88049
+build_mandelkraft_usancemarkkit.ps1 : lignes 88051 a 88487
+build_mandelkraft_usancepickkit.ps1 : lignes 88489 a 88925
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -42530,6 +42530,11 @@ exit 0
 
 [START/build_mandelkraft_ui.ps1]
 # ============================================================================
+#  v6.53 : ancrage production des TOOLs distants (netkit v6.55) :
+#  _ensure_net_peer declare la liste blanche par defaut (lecture seule) et
+#  branche le dispatch sur Agentcore._execute_tool ; commande /net outils
+#  (liste) et /net outil <nom> (autorisation a chaud, dedup + plafond cote
+#  NetPeer).
 #  v6.52 : corrections : (1) mandelkrafter.gd : PackedStringArray.join()
 #  n existe pas (join est une methode de String) : 6 sites parts.slice(n).join
 #  remplaces par " ".join(parts.slice(n)) ; (2) commande /json : JsonPath.get
@@ -42947,6 +42952,7 @@ var watch_active: bool = false
 var watch_snap: Dictionary = {}
 var dock_mgr: Object = null
 var net_peer: Node = null
+var _agent_outils_inst: RefCounted = null
 var tele: RefCounted = null
 var _tele_frames: int = 0
 var crash_shield: RefCounted = null
@@ -44005,6 +44011,13 @@ func _ensure_net_peer() -> void:
 	net_peer.connect("erreur_net", _on_net_erreur)
 	net_peer.connect("peer_authentifie", _on_net_authentifie)
 	net_peer.connect("peer_parti", _on_net_parti)
+	net_peer.connect("outil_resultat", _on_net_outil)
+	## v6.53 : capacites des clients liees au serveur. liste blanche par
+	## defaut en lecture seule ; /net outil <nom> etend a chaud (dedup +
+	## plafond cote NetPeer). le dispatch execute avec les outils du
+	## serveur (Agentcore) ; NetTools borne la charge reponse.
+	net_peer.set("outils_autorises", ["read_file", "list_files", "list_tree", "check_script"])
+	net_peer.set("dispatch_outils", Callable(self, "_dispatch_outil_distant"))
 
 func _on_net_authentifie(id: int) -> void:
 	## v6.20 : le pair authentifie est surveille par le battement de coeur.
@@ -44026,6 +44039,36 @@ func _on_net_fichier(chemin: String, destination: String) -> void:
 func _on_net_erreur(message: String) -> void:
 	## erreur reseau (NetPeer).
 	_log("[net] erreur : " + message)
+
+func _on_net_outil(tag: String, ok: bool, charge: String) -> void:
+	## v6.53 : resultat d un TOOL distant execute par le serveur (NetPeer).
+	if bool(ok):
+		_log("[net] outil " + tag + " : " + charge.substr(0, 600))
+	else:
+		_log("[net] outil " + tag + " : echec (" + charge.substr(0, 200) + ").")
+
+func _agent_outils() -> RefCounted:
+	## v6.53 : instance paresseuse du noyau agent (Agentcore) pour
+	## l execution des TOOLs distants demandes par les clients.
+	if _agent_outils_inst != null:
+		return _agent_outils_inst
+	var ac_path: String = "res://addons/mandelkrafter/ai/core/agentcorekit.gd"
+	if not ResourceLoader.exists(ac_path):
+		return null
+	_agent_outils_inst = load(ac_path).new()
+	return _agent_outils_inst
+
+func _dispatch_outil_distant(outil: String, args: Dictionary) -> Variant:
+	## v6.53 : pont production NetTools -> Agentcore._execute_tool. le
+	## serveur execute avec ses propres capacites ; les erreurs Agentcore
+	## ("ERROR: ...") sont converties en {ok:false, error}.
+	var ag: RefCounted = _agent_outils()
+	if ag == null:
+		return {"ok": false, "error": "noyau agent absent (agentcorekit)"}
+	var res: String = str(ag.call("_execute_tool", {"tool": outil, "args": args}))
+	if res.begins_with("ERROR:"):
+		return {"ok": false, "error": res.substr(6).strip_edges()}
+	return {"ok": true, "resultat": res}
 
 func _notification(what: int) -> void:
 	## capture de la fermeture : sauvegarde de l etat de session avant sortie
@@ -46244,8 +46287,24 @@ func _send() -> void:
 							_log("[net] fichier demande : " + str(parts[2]) + " (reception par blocs dans user://net_inbox/).")
 						else:
 							_log("[net] ERROR: " + str(gr.get("error", "")))
+				elif sub == "outils":
+					if net_peer == null:
+						_log("[net] aucun reseau actif.")
+					else:
+						var liste: Array = net_peer.get("outils_autorises")
+						if liste == null or (liste as Array).is_empty():
+							_log("[net] liste blanche vide : tout TOOL distant est refuse.")
+						else:
+							_log("[net] outils autorises : " + ", ".join(liste))
+						_log("[net] pour autoriser un TOOL : /net outil <nom>.")
+				elif sub == "outil" and parts.size() > 2:
+					if net_peer == null:
+						_log("[net] aucun reseau actif.")
+					else:
+						var nb: int = int(net_peer.call("autoriser_outil", str(parts[2])))
+						_log("[net] liste blanche mise a jour : " + str(nb) + " outil(s) autorise(s).")
 				else:
-					_log("usage : /net server <jeton> | /net join <jeton> | /net get res://chemin | /net off")
+					_log("usage : /net server <jeton> | /net join <jeton> | /net get res://chemin | /net outils | /net outil <nom> | /net off")
 		"/sem":
 			var si_path: String = "res://addons/mandelkrafter/ai/tools/sem_index.gd"
 			if not ResourceLoader.exists(si_path):

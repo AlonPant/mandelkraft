@@ -1,4 +1,8 @@
 # ============================================================================
+#  v6.55 : ancrage production des TOOLs distants : NetPeer.autoriser_outil
+#  (deduplique et plafonne la liste blanche cote serveur) + tests
+#  net_peer_outils_test (dedup, plafond, synchro de la liste).
+#  v6.54 : capacites client liees au serveur : NetTools (execution de TOOLs distants, liste blanche, charge bornee) + branchement NetPeer (request_tool / rpc_tool_request / rpc_tool_result) ; test remote_jobs renomme remote_jobs_test (desormais lance par le banc).
 #  v6.53 : correction : patch project.godot : autoload EnetHub insere avec guillemets (la forme non quettee casse le parseur Godot) ; ancre elargie a la forme quotee de MissionControl (l ancre stricte ne matchait plus rien).
 #  v6.52 : correction : EnetHub : _on_serveur_perdu() connectee mais non declaree ; remise a zero complete ajoutee.
 #  RE-COPIER ce monolithe.
@@ -204,11 +208,14 @@ extends Node
 ## de fichiers par blocs base64 avec empreinte sha256, ping / pong, taches
 ## lourdes distantes (RemoteJobs du monolithe remotekit si present).
 ## signaux : peer_authentifie(id), peer_parti(id), fichier_recu(chemin,
-## destination), job_resultat(tag, ok, charge), erreur_net(message).
+## destination), job_resultat(tag, ok, charge), outil_resultat(tag, ok,
+## charge), erreur_net(message).
 ## securite : cote serveur, lecture confinee a res:// (chemins proteges
 ## .godot/ et project.godot refuses, module liveops si present) ; cote
 ## client, ecriture confinee a user://net_inbox/. taches : script res://
 ## seul, charge sur le fil appelant avant toute soumission au pool.
+## outils distants : liste blanche explicite cote serveur (vide = tout
+## refuser), execution sur le fil principal, charge bornee a 12000.
 ## typage strict, ascii.
 
 signal peer_authentifie(id: int)
@@ -216,6 +223,7 @@ signal peer_parti(id: int)
 signal fichier_recu(chemin: String, destination: String)
 signal job_resultat(tag: String, ok: bool, charge: String)
 signal erreur_net(message: String)
+signal outil_resultat(tag: String, ok: bool, charge: String)
 
 ## v6.20 : battement de coeur optionnel (monolithe heartkit, injecte par
 ## l interface) : pings periodiques vers tous les pairs authentifies,
@@ -243,6 +251,13 @@ var _auth: Dictionary = {}
 var _parts: Dictionary = {}
 var _meta: Dictionary = {}
 var _jobs: RefCounted = null
+
+## v6.54 : outils distants (NetTools du monolithe netkit). cote serveur,
+## outils_autorises = liste blanche explicite (vide = tout refuser) et
+## dispatch_outils = callable d execution (injecte par l interface).
+var _outils: RefCounted = null
+var outils_autorises: Array = []
+var dispatch_outils: Callable = Callable()
 
 func start_server(jeton: String, p_port: int = PORT_DEFAUT) -> Dictionary:
 	var out: Dictionary = {"ok": false, "error": ""}
@@ -375,6 +390,38 @@ func request_job(tag: String, chemin_script: String, methode: String, argument: 
 	rpc_id(SERVER_ID, "rpc_job_submit", t, c, m, argument)
 	out["ok"] = true
 	return out
+
+func request_tool(tag: String, outil: String, args: Dictionary) -> Dictionary:
+	## cote client : demande l execution d un TOOL du serveur (liste
+	## blanche declaree cote serveur). le resultat arrivera par le signal
+	## outil_resultat. rend {ok, error}.
+	var out: Dictionary = {"ok": false, "error": ""}
+	if mode != "client":
+		out["error"] = "seul un client peut demander un outil"
+		return out
+	if not bool(_auth.get(SERVER_ID, false)):
+		out["error"] = "authentification requise avant toute demande"
+		return out
+	var t: String = tag.strip_edges()
+	var o: String = outil.strip_edges()
+	if t == "" or o == "":
+		out["error"] = "tag et nom d outil obligatoires"
+		return out
+	rpc_id(SERVER_ID, "rpc_tool_request", t, o, args)
+	out["ok"] = true
+	return out
+
+func autoriser_outil(nom: String) -> int:
+	## cote serveur : ajoute un outil a la liste blanche (deduplique,
+	## plafond 64) et resynchronise outils_autorises. rend le nombre
+	## d outils autorises. l interface appelle cette methode (commande
+	## /net outil <nom>), jamais la liste directement.
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+		_outils.set("autorises", outils_autorises)
+	var n: int = int(_outils.call("autoriser", str(nom)))
+	outils_autorises = _outils.get("autorises")
+	return n
 
 # --- connexions -------------------------------------------------------------
 
@@ -556,6 +603,35 @@ func rpc_job_result(tag: String, ok: bool, charge: String) -> void:
 	## dictionnaires et tableaux, str() sinon ; tag prefixe "net_").
 	job_resultat.emit(str(tag), bool(ok), str(charge))
 
+@rpc("any_peer", "reliable")
+func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
+	## cote serveur : execute un TOOL de la liste blanche pour un pair
+	## authentifie, sur le fil principal (jamais dans un thread), puis
+	## renvoie la charge au demandeur seul. liste blanche vide = tout
+	## refuser : les capacites du client sont un sous-ensemble explicite
+	## de celles du serveur.
+	if mode != "server":
+		return
+	var sender: int = multiplayer.get_remote_sender_id()
+	if not bool(_auth.get(sender, false)):
+		rpc_id(sender, "rpc_erreur", "outil refuse : authentification requise")
+		return
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+	_outils.set("autorises", outils_autorises)
+	if dispatch_outils.is_valid():
+		_outils.set("dispatch", dispatch_outils)
+	var res: Dictionary = _outils.call("executer", sender, str(tag), str(outil), args)
+	rpc_id(sender, "rpc_tool_result", str(tag), bool(res.get("ok", false)), str(res.get("charge", "")))
+	if not bool(res.get("ok", false)) and str(res.get("error", "")) != "":
+		rpc_id(sender, "rpc_erreur", "outil refuse : " + str(res.get("error", "")))
+
+@rpc("authority", "reliable")
+func rpc_tool_result(tag: String, ok: bool, charge: String) -> void:
+	## cote client : resultat d un TOOL execute par le serveur (charge =
+	## JSON pour les dictionnaires et tableaux, str() sinon).
+	outil_resultat.emit(str(tag), bool(ok), str(charge))
+
 @rpc("authority", "reliable")
 func rpc_erreur(message: String) -> void:
 	erreur_net.emit(str(message))
@@ -620,6 +696,79 @@ func _process(_delta: float) -> void:
 			rpc_id(dest, "rpc_job_result", tag, ok, charge)
 '@
 Write-FileUtf8 "addons/mandelkrafter/ai/net/net_peer.gd" $NetPeer
+$NetTools = @'
+class_name NetTools
+extends RefCounted
+
+## NetTools : execution de TOOLs du serveur pour les clients authentifies.
+## le serveur declare une liste blanche d outils (vide = tout refuser) et un
+## dispatch injectable (le _execute_tool de AIAgentManager en production,
+## faux dispatch dans les tests). le client soumet {tag, outil, args} ; le
+## serveur valide, execute sur son fil principal (JAMAIS dans un thread),
+## borne la charge reponse (12000 caracteres) et renvoie le resultat au
+## demandeur seul. aucune ecriture disque ici : le confinement d ecriture
+## reste la responsabilite des TOOLs appeles (PathGuard).
+## typage strict, ascii pur, aucun walrus.
+
+const MAX_TAG: int = 64
+const MAX_OUTIL: int = 48
+const MAX_AUTORISES: int = 64
+const MAX_CHARGE: int = 12000
+
+## liste blanche des outils executables a distance (vide = tout refuser).
+var autorises: Array = []
+## dispatch injectable : func(outil: String, args: Dictionary) -> Variant.
+var dispatch: Callable = Callable()
+
+func autoriser(nom: String) -> int:
+	## ajoute un outil a la liste blanche (deduplique, plafond 64).
+	## rend le nombre d outils autorises.
+	var n: String = nom.strip_edges()
+	if n == "" or n.length() > MAX_OUTIL:
+		return autorises.size()
+	if not autorises.has(n) and autorises.size() < MAX_AUTORISES:
+		autorises.append(n)
+	return autorises.size()
+
+func executer(peer: int, tag: String, outil: String, args: Dictionary) -> Dictionary:
+	## valide la demande puis execute l outil via le dispatch. rend
+	## {ok, charge, error} ; la charge ne part que vers le demandeur (peer).
+	var out: Dictionary = {"ok": false, "charge": "", "error": ""}
+	if int(peer) <= 0:
+		out["error"] = "pair invalide"
+		return out
+	var t: String = str(tag).strip_edges()
+	if t == "" or t.length() > MAX_TAG:
+		out["error"] = "tag invalide"
+		return out
+	var o: String = str(outil).strip_edges()
+	if o == "" or o.length() > MAX_OUTIL:
+		out["error"] = "nom d outil invalide"
+		return out
+	if not autorises.has(o):
+		out["error"] = "outil non autorise : " + o
+		return out
+	if not dispatch.is_valid():
+		out["error"] = "dispatch absent"
+		return out
+	var res: Variant = dispatch.call(o, args)
+	var charge: String = ""
+	if typeof(res) == TYPE_DICTIONARY or typeof(res) == TYPE_ARRAY:
+		charge = JSON.stringify(res)
+	else:
+		charge = str(res)
+	if charge.length() > MAX_CHARGE:
+		charge = charge.substr(0, MAX_CHARGE)
+	if typeof(res) == TYPE_DICTIONARY and not bool(res.get("ok", true)):
+		out["error"] = str(res.get("error", "outil en echec"))
+		out["charge"] = charge
+		return out
+	out["ok"] = true
+	out["charge"] = charge
+	return out
+'@
+
+Write-FileUtf8 "addons/mandelkrafter/ai/net/net_tools.gd" $NetTools
 
 # ---------------------------------------------------------------------------
 # 3. tests/net_chunker_test.gd : 5 tests headless (aucun reseau reel).
@@ -743,7 +892,7 @@ func test_job_gardes() -> String:
 '@
 Write-FileUtf8 "tests/net_chunker_test.gd" $NetChunkerTest
 
-Write-Host "[NETKIT] Module pret v6.31 (net_chunker + net_peer + 5 tests ; port 8080, authentification par jeton OU par compte multi-utilisateurs v6.28, transfert par blocs verifie, taches lourdes distantes branchees sur RemoteJobs, battement de coeur v6.20 ; comptes deplaces dans accountkit v6.31)." -ForegroundColor Green
+Write-Host "[NETKIT] Module pret v6.55 (net_chunker + net_peer + net_tools : outils distants, liste blanche pilotable par l interface, + tests ; port 8080, authentification par jeton OU par compte multi-utilisateurs v6.28, transfert par blocs verifie, taches lourdes distantes branchees sur RemoteJobs, battement de coeur v6.20 ; comptes deplaces dans accountkit v6.31)." -ForegroundColor Green
 
 
 # ============================================================================
@@ -1631,11 +1780,161 @@ func test_dest() -> String:
 		return "le destinataire devrait etre transporte dans le resultat"
 	return ""
 '@
-Write-FileUtf8 "tests/test_remote_jobs.gd" $TestRemote
+Write-FileUtf8 "tests/remote_jobs_test.gd" $TestRemote
+
+$NetToolsTest = @'
+extends RefCounted
+
+## tests headless du module net_tools (NetTools). pur calcul, aucun reseau.
+
+func _kit() -> RefCounted:
+	return load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+
+func _dispatch_ok(outil: String, _args: Dictionary) -> Variant:
+	return {"ok": true, "outil": outil}
+
+func _dispatch_ko(_outil: String, _args: Dictionary) -> Variant:
+	return {"ok": false, "error": "interdit"}
+
+func test_nominal() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_ok"))
+	k.call("autoriser", "sem_search")
+	var r: Dictionary = k.call("executer", 7, "t1", "sem_search", {"requete": "net"})
+	if not bool(r.get("ok", false)):
+		return "nominal : echec " + str(r.get("error", ""))
+	if not str(r.get("charge", "")).contains("sem_search"):
+		return "nominal : charge inattendue"
+	return ""
+
+func test_liste_vide_refuse() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_ok"))
+	var r: Dictionary = k.call("executer", 7, "t1", "sem_search", {})
+	if bool(r.get("ok", false)):
+		return "liste blanche vide : outil aurait du etre refuse"
+	if not str(r.get("error", "")).contains("non autorise"):
+		return "liste blanche vide : motif inattendu"
+	return ""
+
+func test_hors_liste_refuse() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_ok"))
+	k.call("autoriser", "sem_search")
+	var r: Dictionary = k.call("executer", 7, "t1", "write_file", {})
+	if bool(r.get("ok", false)):
+		return "hors liste : outil aurait du etre refuse"
+	return ""
+
+func test_dispatch_ko_transmis() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_ko"))
+	k.call("autoriser", "sem_search")
+	var r: Dictionary = k.call("executer", 7, "t1", "sem_search", {})
+	if bool(r.get("ok", false)):
+		return "dispatch en echec : ok aurait du etre faux"
+	if str(r.get("error", "")) != "interdit":
+		return "dispatch en echec : motif perdu"
+	return ""
+
+func test_tag_invalide() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_ok"))
+	k.call("autoriser", "sem_search")
+	if bool(k.call("executer", 7, "", "sem_search", {}).get("ok", true)):
+		return "tag vide accepte"
+	if bool(k.call("executer", 7, "x".repeat(65), "sem_search", {}).get("ok", true)):
+		return "tag trop long accepte"
+	return ""
+
+func test_pair_invalide() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_ok"))
+	k.call("autoriser", "sem_search")
+	if bool(k.call("executer", 0, "t1", "sem_search", {}).get("ok", true)):
+		return "pair 0 accepte"
+	return ""
+
+func test_charge_bornee() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_gros"))
+	k.call("autoriser", "sem_search")
+	var r: Dictionary = k.call("executer", 7, "t1", "sem_search", {})
+	if int(str(r.get("charge", "")).length()) > int(k.get("MAX_CHARGE")):
+		return "charge non bornee"
+	return ""
+
+func _dispatch_gros(_outil: String, _args: Dictionary) -> Variant:
+	return {"ok": true, "data": "y".repeat(50000)}
+
+func test_autoriser_dedup_plafond() -> String:
+	var k: RefCounted = _kit()
+	var n1: int = int(k.call("autoriser", "sem_search"))
+	var n2: int = int(k.call("autoriser", "sem_search"))
+	if n1 != n2:
+		return "deduplication de la liste blanche attendue"
+	for i: int in range(100):
+		k.call("autoriser", "outil_%d" % i)
+	if int(k.call("autoriser", "autre")) > int(k.get("MAX_AUTORISES")):
+		return "plafond de la liste blanche depasse"
+	return ""
+'@
+
+Write-FileUtf8 "tests/net_tools_test.gd" $NetToolsTest
+
+# ---------------------------------------------------------------------------
+# 3 bis. tests/net_peer_outils_test.gd : liste blanche serveur de NetPeer
+# (autoriser_outil : deduplication, plafond, synchro). pur calcul, aucun
+# reseau reel.
+# ---------------------------------------------------------------------------
+$NetPeerOutilsTest = @'
+extends RefCounted
+
+## tests headless de NetPeer.autoriser_outil (liste blanche des TOOLs
+## distants cote serveur). aucun reseau reel : simple instance Node.
+
+func _pair() -> Node:
+	return load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+
+func test_dedup() -> String:
+	var n: Node = _pair()
+	var a: int = int(n.call("autoriser_outil", "sem_search"))
+	var b: int = int(n.call("autoriser_outil", "sem_search"))
+	if a != 1 or b != 1:
+		return "dedup : le meme outil a ete compte deux fois (" + str(a) + " puis " + str(b) + ")"
+	return ""
+
+func test_plafond() -> String:
+	var n: Node = _pair()
+	for i: int in range(100):
+		n.call("autoriser_outil", "outil_%d" % i)
+	var max_autorises: int = int(load("res://addons/mandelkrafter/ai/net/net_tools.gd").get("MAX_AUTORISES"))
+	if int(n.call("autoriser_outil", "autre")) > max_autorises:
+		return "plafond de la liste blanche depasse"
+	return ""
+
+func test_liste_synchronisee() -> String:
+	var n: Node = _pair()
+	n.call("autoriser_outil", "list_files")
+	var liste: Array = n.get("outils_autorises")
+	if liste == null or not liste.has("list_files"):
+		return "liste outils_autorises non synchronisee"
+	return ""
+
+func test_norme_nom() -> String:
+	var n: Node = _pair()
+	n.call("autoriser_outil", "  sem_search  ")
+	var liste: Array = n.get("outils_autorises")
+	if liste == null or not liste.has("sem_search"):
+		return "nom d outil non normalise (espaces)"
+	return ""
+'@
+
+Write-FileUtf8 "tests/net_peer_outils_test.gd" $NetPeerOutilsTest
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_notifykit.ps1 (contenu byte-exact, v6.42) ---
 # 4. verification du monolithe
-$AllScripts = @($NetChunker, $NetChunkerTest, $NetPeer, $EnetHub, $EnetHubTest, $ChunkTool, $ChunkToolTest, $NetHeartbeat, $NetHeartbeatTest, $RemoteJobs, $TestRemote)
+$AllScripts = @($NetChunker, $NetChunkerTest, $NetPeer, $NetTools, $EnetHub, $EnetHubTest, $ChunkTool, $ChunkToolTest, $NetHeartbeat, $NetHeartbeatTest, $RemoteJobs, $TestRemote, $NetToolsTest, $NetPeerOutilsTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count
