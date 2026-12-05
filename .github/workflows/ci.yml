@@ -15,15 +15,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Récupérer le dépôt
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.ref || github.ref }}
+      - name: Recuperer le depot (clone, format sha256 auto-detecte)
+        env:
+          JETON: ${{ github.token }}
+          REF: ${{ github.event.pull_request.head.ref || github.ref }}
+        run: git clone --depth 1 --branch "$REF" "https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git" .
 
       - name: Configurer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Valider la cohérence du corpus
+      - name: Valider la coherence du corpus
         run: python3 ci/valider_corpus.py --racine .
