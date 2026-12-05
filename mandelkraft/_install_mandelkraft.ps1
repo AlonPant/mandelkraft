@@ -1,0 +1,424 @@
+# ============================================================================
+#  _install_mandelkraft.ps1 - SCRIPT DE BASE / INSTALLATEUR UNIVERSEL v2.5
+#
+#  REMPLACE DEFINITIVEMENT build_mandelkraft_base.ps1 comme point d entree
+#  du projet. La base v6.57 est desormais un SOCLE PUR : elle ne pose plus
+#  aucune question et n enchaine plus aucun monolithe. CE script fait tout
+#  le reste :
+#    1. il decide de la regeneration a neuf (question O/ENTREE, ou -Auto) ;
+#    2. il execute le socle build_mandelkraft_base.ps1 (arborescence,
+#       project.godot 8 autoloads, export_presets.cfg 4 presets, mod.json,
+#       lanceur ollama, dossier logs) ;
+#    3. il enchaine LUI-MEME TOUS les build_mandelkraft_*.ps1 presents,
+#       par ordre alphabetique, y compris ceux que l ancienne base
+#       ignorait : plus aucun monolithe "hors kit" ignore.
+#
+#  NOUVEAUTES v2.5 :
+#    - KitDir par defaut aligne sur l extracteur v2.9 : si aucun
+#      build_mandelkraft_base.ps1 n existe a cote du script mais qu un
+#      socle existe dans le dossier mandelkraft produit par l extracteur,
+#      le kit est cherche dans ce dossier (avant : base introuvable des
+#      le demarrage des que les monolithes etaient extraits dans
+#      mandelkraft). -KitDir garde la priorite ;
+#
+#  NOUVEAUTES v2.4 :
+#    - executable PowerShell absent des deux cotes (powershell ET pwsh) :
+#      arret clair des le demarrage (avant : chaque Start-Process echouait
+#      en silencieux et tout le kit etait compte en echec) ;
+#    - Invoke-Mono protege par try/catch : un lancement impossible est
+#      journalise comme echec du monolithe au lieu de casser le chainage ;
+#    - -ProjetDir : avertissement explicite si la cible differe du dossier
+#      que le socle ecrit reellement (le socle base v6.57 installe dans
+#      <dossier du socle>\mandelkraft et n accepte pas de -ProjetDir) ;
+#
+#  NOUVEAUTES v2.3 :
+#    - chainage en DEUX PHASES : phase 1 = monolithes standard, phase 2 =
+#      les monolithes de scenes build_mandelkraft_scnegen*.ps1 (lots -1 a
+#      -10), executes en dernier car ils lisent TOUS les scripts .gd
+#      installes par les autres pour generer leurs .tscn ;
+#    - -PasserScnegen : saute la phase 2 (generation des scenes) ;
+#    - preflight scnegen : les monolithes de scenes sont comptes a part,
+#      alerte si le kit de scenes est incomplet (10 attendus) ;
+#    - controle final des scenes : nombre de .tscn dans scenes_generated
+#      oppose au nombre de .gd du projet, presence de host_refcounted.gd ;
+#      scenes absentes alors que des scripts existent = alerte rouge ;
+#    - resume final : comptage .gd / .tscn affiche et conseil 11 (scenes).
+#
+#  CONSERVE de la v2.2 :
+#    - controle final du socle : apres le chainage, project.godot,
+#      export_presets.cfg et mod.json doivent exister dans le dossier
+#      projet ; le moindre manque = alerte rouge et exit 1 AVANT la
+#      banniere PROJET ASSEMBLE (fini le 'projet assemble' affiche
+#      alors que le socle n a rien produit d exploitable) ;
+#    - duree d execution : horodatage de debut, duree totale affichee
+#      dans le resume final, duree de chaque monolithe dans le journal
+#      (les lents se voient d un coup d oeil) ;
+#    - Write-Log : une ligne vide reste une ligne vide dans le journal
+#      (avant : une ligne ne contenant que l horodatage).
+#
+#  CONSERVE de la v2.1 :
+#    - executable PowerShell detecte : si powershell (Windows PowerShell
+#      5.1) est absent, les monolithes sont lances avec pwsh au lieu de
+#      planter sur chaque Start-Process ;
+#    - controle apres suppression : si l ancien dossier projet n a pas
+#      pu etre supprime (dossier ouvert dans Godot ou l explorateur),
+#      arret immediat au lieu de poursuivre en mode completion decale ;
+#    - controle apres socle : si le socle reussit mais ne cree aucun
+#      dossier projet, arret immediat (inutile d enchainer) ;
+#    - arret sur -ArretPremiereErreur : les monolithes restants sont
+#      explicitement signales non executes ;
+#    - le fichier temporaire d entree standard vide est supprime a la
+#      fin, quel que soit le chemin de sortie (Stop-Install).
+#
+#  CONSERVE de la v2.0 :
+#    - decision de regeneration a neuf : si le dossier projet existe
+#      deja, question O (supprimer et regenerer) / ENTREE (mode
+#      completion) ; -Auto force le mode completion sans aucune question ;
+#    - preflight du kit : nombre de monolithes complementaires trouves,
+#      alerte si le kit est suspectement incomplet (moins de 10) ;
+#    - alerte binpack (fusion v6.56) : bitkit, crckit, runlenkit et
+#      varintkit sont sautes par defaut pour eviter une double execution
+#      (-InclureRemplaces pour les executer quand meme) ;
+#    - banniere finale PROJET ASSEMBLE avec les 10 conseils ;
+#    - journal complet : _install_mandelkraft_log.txt a cote du script,
+#      horodate, meme contenu que la console ;
+#    - chaque monolithe tourne dans un processus PowerShell separe avec
+#      entree standard fermee : un echec n interrompt pas la chaine ;
+#    - rapport final : reussis / echecs (liste) / sautes.
+#
+#  Usage :
+#    powershell -NoProfile -ExecutionPolicy Bypass -File _install_mandelkraft.ps1
+#      [-KitDir <dossier des monolithes>] [-ProjetDir <dossier projet>]
+#      [-Exclure "bitkit,crckit,runlenkit,varintkit"] [-InclureRemplaces]
+#      [-ArretPremiereErreur] [-Auto] [-PasserScnegen]
+#
+#  Ordre d usage conseille :
+#    1. powershell -NoProfile -ExecutionPolicy Bypass -File _install_mandelkraft.ps1
+#    2. ouvrez le dossier mandelkraft dans Godot 4.7 et lancez main.tscn (F5)
+# ============================================================================
+
+param(
+    [string]$KitDir = "",
+    [string]$ProjetDir = "",
+    [string]$Exclure = "bitkit,crckit,runlenkit,varintkit",
+    [switch]$InclureRemplaces,
+    [switch]$ArretPremiereErreur,
+    [switch]$Auto,
+    [switch]$PasserScnegen
+)
+
+$ErrorActionPreference = "Continue"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$Racine = $(if ($PSScriptRoot) { $PSScriptRoot } else { "." })
+if ($KitDir -eq "") {
+    $KitDir = $Racine
+    # v2.5 : kit absent a cote du script mais present dans le dossier
+    # mandelkraft produit par l extracteur : utiliser ce dossier
+    if (-not (Test-Path -LiteralPath (Join-Path $Racine "build_mandelkraft_base.ps1"))) {
+        $KitExtrait = Join-Path $Racine "mandelkraft"
+        if (Test-Path -LiteralPath (Join-Path $KitExtrait "build_mandelkraft_base.ps1")) {
+            $KitDir = $KitExtrait
+        }
+    }
+}
+# v2.2 : -ProjetDir est desormais effectif (ignore en v2.1) : cible du
+# socle = dossier projet explicite, sinon <KitDir>\mandelkraft
+$CibleSocle = $(if ($ProjetDir -ne "") { $ProjetDir } else { Join-Path $KitDir "mandelkraft" })
+$NomScript = $(if ($PSCommandPath) { [System.IO.Path]::GetFileNameWithoutExtension($PSCommandPath) } else { "_install_mandelkraft" })
+$CheminLog = Join-Path $Racine ($NomScript + "_log.txt")
+$Debut = Get-Date
+
+# --- journal : _install_mandelkraft_log.txt (console + fichier) --------------
+function Write-Log([string]$Message, [string]$Couleur = "") {
+    if ($Message -eq "") {
+        Add-Content -LiteralPath $CheminLog -Value "" -Encoding UTF8
+        Write-Host ""
+        return
+    }
+    $Ligne = "[" + (Get-Date -Format "yyyy-MM-dd HH:mm:ss") + "] " + $Message
+    Add-Content -LiteralPath $CheminLog -Value $Ligne -Encoding UTF8
+    if ($Couleur -eq "") {
+        Write-Host $Message
+    } else {
+        Write-Host $Message -ForegroundColor $Couleur
+    }
+}
+
+# --- duree lisible entre deux horodatages ------------------------------------
+function Duree([datetime]$De, [datetime]$A) {
+    $S = [int]([math]::Round(($A - $De).TotalSeconds))
+    return ("{0:d2}:{1:d2}:{2:d2}" -f [int][math]::Floor($S / 3600), [int][math]::Floor(($S % 3600) / 60), ($S % 60))
+}
+
+# entree standard vide : chaque processus enfant repond seul aux invites
+$Vide = Join-Path $env:TEMP "mandelkraft_install_stdin.txt"
+Set-Content -LiteralPath $Vide -Value "" -Encoding ASCII
+
+# --- sortie propre : supprime le fichier temporaire puis quitte --------------
+function Stop-Install([int]$Code) {
+    Remove-Item -LiteralPath $Vide -Force -ErrorAction SilentlyContinue
+    exit $Code
+}
+
+# --- executable PowerShell pour les processus enfants ------------------------
+# v2.1 : si powershell (Windows PowerShell 5.1) est absent, bascule sur pwsh
+# au lieu de planter sur chaque Start-Process.
+$PsExe = "powershell"
+if ($null -eq (Get-Command powershell -ErrorAction SilentlyContinue)) {
+    $PsExe = "pwsh"
+    Write-Log "[INSTALL] powershell introuvable : les monolithes seront executes avec pwsh." "DarkYellow"
+}
+if ($null -eq (Get-Command $PsExe -ErrorAction SilentlyContinue)) {
+    Write-Log "[INSTALL] [ECHEC] ni powershell ni pwsh ne sont disponibles : impossible d executer les monolithes." "Red"
+    Write-Log "[INSTALL] installez Windows PowerShell 5.1 ou PowerShell 7 (pwsh) puis relancez." "Red"
+    Stop-Install 1
+}
+
+$ListeExclusion = New-Object 'System.Collections.Generic.HashSet[string]'
+foreach ($m in ($Exclure -split ",")) {
+    $t = $m.Trim().ToLower()
+    if ($t -ne "") { [void]$ListeExclusion.Add($t) }
+}
+
+function Invoke-Mono([string]$Chemin) {
+    try {
+        $p = Start-Process -FilePath $PsExe `
+            -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $Chemin) `
+            -Wait -PassThru -NoNewWindow -RedirectStandardInput $Vide
+        return $p.ExitCode
+    } catch {
+        Write-Log "[INSTALL] lancement impossible ($($_.Exception.Message)) : $Chemin" "Red"
+        return 1
+    }
+}
+
+Write-Log "======================================================================" "Green"
+Write-Log "   MANDELKRAFT INSTALL v2.5 : SCRIPT DE BASE, TOUS les monolithes" "Green"
+Write-Log "======================================================================" "Green"
+Write-Log "[INSTALL] v2.5 : kit = $KitDir, cible du socle = $CibleSocle, journal : $CheminLog" "Cyan"
+# v2.4 : le socle base v6.57 installe dans son propre dossier (<dossier du
+# socle>\mandelkraft) et n accepte pas de -ProjetDir ; prevenir si la cible
+# demandee ne correspond pas a ce que le socle produira reellement.
+function Chemin-egal([string]$A, [string]$B) {
+    $na = [System.IO.Path]::GetFullPath($A).TrimEnd('\', '/').ToLower()
+    $nb = [System.IO.Path]::GetFullPath($B).TrimEnd('\', '/').ToLower()
+    return ($na -eq $nb)
+}
+if ($ProjetDir -ne "") {
+    $AttenduSocle = Join-Path $KitDir "mandelkraft"
+    if ((Chemin-egal $ProjetDir $AttenduSocle) -eq $false) {
+        Write-Log "[INSTALL] [ATTENTION] -ProjetDir=$ProjetDir differe de la cible reelle du socle ($AttenduSocle)." "Yellow"
+        Write-Log "[INSTALL] le socle installe dans son propre dossier ; le controle final portera sur la cible demandee." "Yellow"
+    }
+}
+
+# ---------------------------------------------------------------------------
+# [0/2] decision de regeneration a neuf (reprise de l ancienne base).
+#       -Auto : mode completion sans question. Sinon : O = supprimer et
+#       regenerer a neuf, ENTREE = mode completion (rien n est ecrase).
+# ---------------------------------------------------------------------------
+if (Test-Path -LiteralPath $CibleSocle) {
+    if ($Auto) {
+        Write-Log "[INSTALL] -Auto : mode completion, aucun fichier existant ne sera ecrase." "Cyan"
+    } else {
+        Write-Log "[ATTENTION] le dossier projet '$CibleSocle' existe deja." "Yellow"
+        Write-Log "O = supprimer le dossier et regenerer a neuf." "Yellow"
+        Write-Log "ENTREE = mode completion : uniquement les fichiers manquants sont crees." "Yellow"
+        $Choice = Read-Host "votre choix"
+        if ($Choice -eq "O" -or $Choice -eq "o") {
+            Remove-Item -LiteralPath $CibleSocle -Recurse -Force
+            if (Test-Path -LiteralPath $CibleSocle) {
+                Write-Log "[INSTALL] [ECHEC] impossible de supprimer '$CibleSocle' (dossier ouvert dans Godot ou l explorateur ?). Fermez-le et relancez." "Red"
+                Stop-Install 1
+            }
+            Write-Log "[INSTALL] [OK] ancien dossier supprime, regeneration a neuf." "Green"
+        } else {
+            Write-Log "[INSTALL] mode completion : aucun fichier existant ne sera ecrase." "Cyan"
+        }
+    }
+}
+
+# ---------------------------------------------------------------------------
+# [1/2] socle : build_mandelkraft_base.ps1 (v6.57, socle pur, sans question
+#       ni chainage). echec du socle = arret (inutile d enchainer).
+# ---------------------------------------------------------------------------
+$Base = Join-Path $KitDir "build_mandelkraft_base.ps1"
+if (-not (Test-Path -LiteralPath $Base)) {
+    Write-Log "[INSTALL] base introuvable : $Base" "Red"
+    Stop-Install 1
+}
+
+Write-Log "[INSTALL] [1/2] socle : build_mandelkraft_base.ps1 (arborescence + configurations)..." "Cyan"
+$T0 = Get-Date
+$CodeBase = Invoke-Mono $Base
+Write-Log "[INSTALL] socle termine en $(Duree $T0 (Get-Date))."
+if ($CodeBase -ne 0) {
+    Write-Log "[INSTALL] le socle a echoue (code $CodeBase) : inutile d enchainer, corrigez la base." "Red"
+    Stop-Install 1
+}
+if (-not (Test-Path -LiteralPath $CibleSocle)) {
+    Write-Log "[INSTALL] le socle a reussi mais n a cree aucun dossier '$CibleSocle' : inutile d enchainer." "Red"
+    Stop-Install 1
+}
+Write-Log "[INSTALL] socle OK."
+
+# ---------------------------------------------------------------------------
+# preflight du kit : inventaire des monolithes complementaires, alerte si
+# kit suspectement incomplet, alerte binpack (remplacements fusion v6.56).
+# ---------------------------------------------------------------------------
+$Monos = @(Get-ChildItem -LiteralPath $KitDir -File -Filter "build_mandelkraft_*.ps1" -ErrorAction SilentlyContinue | Sort-Object Name)
+$Candidats = @($Monos | Where-Object { $_.Name -ine "build_mandelkraft_base.ps1" })
+# v2.3 : les monolithes de scenes scnegen (lots -1 a -10) sont chaines en
+# phase 2, apres tous les autres, car ils lisent les .gd que les autres
+# monolithes installent pour generer les .tscn correspondants.
+$CandidatsScnegen = @($Candidats | Where-Object { $_.Name -like "build_mandelkraft_scnegen*.ps1" })
+$CandidatsNoyau = @($Candidats | Where-Object { $_.Name -notlike "build_mandelkraft_scnegen*.ps1" })
+Write-Log "[INSTALL] preflight du kit : $($CandidatsNoyau.Count) monolithe(s) standard et $($CandidatsScnegen.Count) monolithe(s) de scenes scnegen trouves dans $KitDir." "Cyan"
+if ($CandidatsNoyau.Count -lt 10) {
+    Write-Log "[INSTALL] [ATTENTION] kit suspectement incomplet (moins de 10 monolithes standard)." "Yellow"
+}
+if ($CandidatsScnegen.Count -gt 0 -and $CandidatsScnegen.Count -ne 10) {
+    Write-Log "[INSTALL] [ATTENTION] kit de scenes scnegen incomplet : 10 monolithes attendus (lots -1 a -10), $($CandidatsScnegen.Count) trouve(s)." "Yellow"
+}
+if ($PasserScnegen -and $CandidatsScnegen.Count -gt 0) {
+    Write-Log "[INSTALL] -PasserScnegen : la generation des scenes sera sautee." "DarkYellow"
+}
+if (-not $InclureRemplaces) {
+    foreach ($vieux in @("bitkit", "crckit", "runlenkit", "varintkit")) {
+        if ((Test-Path -LiteralPath (Join-Path $KitDir "build_mandelkraft_binpack.ps1")) -and (Test-Path -LiteralPath (Join-Path $KitDir ("build_mandelkraft_" + $vieux + ".ps1")))) {
+            Write-Log "[INSTALL] [ATTENTION] binpack remplace $vieux (fusion v6.56) : il sera saute (-InclureRemplaces pour l executer)." "DarkYellow"
+        }
+    }
+}
+
+# ---------------------------------------------------------------------------
+# [2/2] chainage des monolithes complementaires (v2.3 : deux phases dans une
+#       seule fonction). Phase 1 = standard, phase 2 = scenes scnegen.
+#       Ordre alphabetique dans chaque phase, processus separe par monolithe,
+#       echec non fatal (sauf -ArretPremiereErreur).
+# ---------------------------------------------------------------------------
+$Total = 0
+$Reussis = 0
+$Sautes = 0
+$Echecs = New-Object 'System.Collections.Generic.List[string]'
+
+function Invoke-ChaineMonos($Liste) {
+    foreach ($m in $Liste) {
+        $Suffixe = $m.BaseName
+        if ($Suffixe.StartsWith("build_mandelkraft_")) { $Suffixe = $Suffixe.Substring(18) }
+        if (-not $InclureRemplaces -and $ListeExclusion.Contains($Suffixe.ToLower())) {
+            Write-Log "[INSTALL] saute (remplace par une fusion v6.56) : $($m.Name)" "DarkYellow"
+            $script:Sautes++
+            continue
+        }
+        $script:Total++
+        Write-Log "[INSTALL] execution : $($m.Name)" "Cyan"
+        $T0 = Get-Date
+        $Code = Invoke-Mono $m.FullName
+        Write-Log "[INSTALL] duree : $($m.Name) : $(Duree $T0 (Get-Date))."
+        if ($Code -eq 0) {
+            $script:Reussis++
+            Write-Log "[INSTALL] OK : $($m.Name)" "Green"
+        } else {
+            $script:Echecs.Add($m.Name)
+            Write-Log "[INSTALL] ECHEC (code $Code) : $($m.Name)" "Red"
+            if ($ArretPremiereErreur) {
+                Write-Log "[INSTALL] arret sur premiere erreur : monolithes restants NON executes." "Yellow"
+                return $false
+            }
+        }
+    }
+    return $true
+}
+
+Write-Log "[INSTALL] [2/2] chainage des monolithes complementaires ($($Candidats.Count) candidats, phase 1 standard puis phase 2 scenes)..." "Cyan"
+if (-not (Invoke-ChaineMonos $CandidatsNoyau)) { Stop-Install 1 }
+if ($PasserScnegen) {
+    if ($CandidatsScnegen.Count -gt 0) {
+        Write-Log "[INSTALL] -PasserScnegen : $($CandidatsScnegen.Count) monolithe(s) de scenes scnegen NON executes." "DarkYellow"
+    }
+} elseif (-not (Invoke-ChaineMonos $CandidatsScnegen)) {
+    Stop-Install 1
+}
+
+# ---------------------------------------------------------------------------
+# controle final du socle (v2.2) : les trois fichiers cardinaux crees par
+# la base doivent exister dans le dossier projet. Le moindre manque =
+# alerte rouge et exit 1 avant la banniere (le projet n est pas exploitable).
+# ---------------------------------------------------------------------------
+$Manquants = New-Object 'System.Collections.Generic.List[string]'
+foreach ($f in @("project.godot", "export_presets.cfg", "mod.json")) {
+    if (-not (Test-Path -LiteralPath (Join-Path $CibleSocle $f))) { $Manquants.Add($f) }
+}
+if ($Manquants.Count -gt 0) {
+    Write-Log "[INSTALL] [ECHEC] fichiers cardinaux absents du dossier projet : $($Manquants -join ', ')." "Red"
+    Write-Log "[INSTALL] le socle ou un monolithe a supprime/deplace la configuration : corrigez avant d utiliser le projet." "Red"
+    Stop-Install 1
+}
+
+# ---------------------------------------------------------------------------
+# controle final des scenes (v2.3) : les monolithes scnegen doivent avoir
+# produit une scene .tscn par script .gd du projet. Scenes absentes alors
+# que des scripts existent = alerte rouge (le projet fonctionne, les
+# scenes non) ; host_refcounted.gd absent = scenes hote muettes.
+# ---------------------------------------------------------------------------
+$TousScriptsGd = @(Get-ChildItem -LiteralPath $CibleSocle -Recurse -File -Filter "*.gd" -ErrorAction SilentlyContinue)
+$NbScriptsProjet = $TousScriptsGd.Count
+$NbScenesProjet = 0
+$DossierScenes = Join-Path $CibleSocle "scenes_generated"
+if (Test-Path -LiteralPath $DossierScenes) {
+    $NbScenesProjet = @(Get-ChildItem -LiteralPath $DossierScenes -Recurse -File -Filter "*.tscn" -ErrorAction SilentlyContinue).Count
+}
+$HoteScenesPresent = Test-Path -LiteralPath (Join-Path $CibleSocle "addons\mandelkrafter\scnegen\host_refcounted.gd")
+if (-not $PasserScnegen) {
+    Write-Log "[INSTALL] scenes : $NbScenesProjet .tscn dans scenes_generated pour $NbScriptsProjet .gd dans le projet." "Cyan"
+    if ($NbScriptsProjet -gt 0 -and $NbScenesProjet -eq 0) {
+        Write-Log "[INSTALL] [ATTENTION] aucune scene generee alors que le projet contient $NbScriptsProjet script(s) .gd : les monolithes scnegen (lots -1 a -10) sont-ils presents dans le kit ?" "Red"
+    }
+    if ($NbScenesProjet -gt 0 -and -not $HoteScenesPresent) {
+        Write-Log "[INSTALL] [ATTENTION] scenes presentes mais addons\mandelkrafter\scnegen\host_refcounted.gd absent : les scenes hote ne s executeront pas." "Red"
+    }
+}
+
+Write-Log ""
+Write-Log "======================================================================" "Green"
+Write-Log "   INSTALL TERMINEE : $Reussis reussi(s) / $Total execute(s), $($Echecs.Count) echec(s), $Sautes saute(s)" "Green"
+Write-Log "   duree totale : $(Duree $Debut (Get-Date))" "Green"
+Write-Log "   scenes : $NbScenesProjet .tscn pour $NbScriptsProjet .gd" "Green"
+Write-Log "======================================================================" "Green"
+if ($Echecs.Count -gt 0) {
+    Write-Log "monolithes en echec :" "Yellow"
+    foreach ($e in $Echecs) { Write-Log "  - $e" "Yellow" }
+}
+Write-Log "journal : $CheminLog" "Cyan"
+if ($Echecs.Count -gt 0) { Stop-Install 1 }
+
+# ---------------------------------------------------------------------------
+# banniere finale PROJET ASSEMBLE + 10 conseils (reprise de l ancienne
+# base v6.56, qui ne l affiche plus depuis v6.57).
+# ---------------------------------------------------------------------------
+Write-Log "======================================================================" "Green"
+Write-Log "   MANDELKRAFT v6 : PROJET ASSEMBLE                                  " "Green"
+Write-Log "======================================================================" "Green"
+Write-Log "projet assemble dans le dossier : $CibleSocle" "Cyan"
+Write-Log "1. lancez start_ollama.bat SEULEMENT si vous voulez lancer ollama a la" "Yellow"
+Write-Log "   main : l ide lance ollama toute seule s il ne repond pas." "Yellow"
+Write-Log "2. ouvrez le dossier $CibleSocle dans godot 4.7 et lancez main.tscn (f5)." "Yellow"
+Write-Log "3. le statut doit passer a : ollama en ligne (lie au projet)." "Yellow"
+Write-Log "4. agent : 60 tours par defaut (plafond 15250), /turns 500 pour changer." "Yellow"
+Write-Log "5. missions multi-agents : onglet mission ou /mission <objectif>" "Yellow"
+Write-Log "   (architecte decoupe, codeurs en parallele, testeur valide)." "Yellow"
+Write-Log "6. cloud : /saga <cle> puis /model gemini-2.0-flash pour basculer." "Yellow"
+Write-Log "7. tests : /tests ou TOOL run_tests (banc headless de res://tests/)." "Yellow"
+Write-Log "8. memoire persistante : onglet memoire (contexte permanent, bilans)." "Yellow"
+Write-Log "9. export preset project : zip independant ouvrable dans godot" "Yellow"
+Write-Log "   (export_builds/project/mandelkraft_project.zip)." "Yellow"
+Write-Log "10. diagnostics : final_log.txt + project_final_log.txt a la racine." "Yellow"
+Write-Log "11. scenes auto-generees : scenes_generated/<chemin>/<script>.tscn contient" "Yellow"
+Write-Log "    et utilise chaque script .gd du projet ; ouvrez-en une pour charger" "Yellow"
+Write-Log "    le module lie (noeud direct, hote instanciant le script, ou contenu)." "Yellow"
+Write-Log "aucun fichier existant n est ecrase : supprimez le dossier pour tout regenerer." "Yellow"
+Write-Log "tous les monolithes presents ont ete executes (phase 1 standard, phase 2 scenes scnegen) :" "Cyan"
+Write-Log "plus aucun monolithe hors kit ignore." "Cyan"
+if (-not $Auto) { Read-Host "appuyez sur Entree pour quitter..." | Out-Null }
+Stop-Install 0
