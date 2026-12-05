@@ -144,54 +144,54 @@ build_mandelkraft_netdrillkit.ps1 : lignes 66105 a 66530 (v1.5 - NetDrill - 1 TO
 build_mandelkraft_netfaultkit.ps1 : lignes 66532 a 67756
 build_mandelkraft_netgaugekit.ps1 : lignes 67758 a 68318
 build_mandelkraft_netisolationkit.ps1 : lignes 68320 a 68659
-build_mandelkraft_netkit.ps1 : lignes 68661 a 70317
-build_mandelkraft_netmockkit.ps1 : lignes 70319 a 70709
-build_mandelkraft_netprofilekit.ps1 : lignes 70711 a 71573
-build_mandelkraft_netsimkit.ps1 : lignes 71575 a 71965
-build_mandelkraft_netthrottlekit.ps1 : lignes 71967 a 72357
-build_mandelkraft_nettracekit.ps1 : lignes 72359 a 72920
-build_mandelkraft_netwallkit.ps1 : lignes 72922 a 73236
-build_mandelkraft_nextgenkit.ps1 : lignes 73238 a 73769
-build_mandelkraft_nextstepskit.ps1 : lignes 73771 a 74196 (v1.5 - NextSteps - 1 TOOL(s))
-build_mandelkraft_ngramkit.ps1 : lignes 74198 a 74378 (v1.0 - N-GRAMMES - 2 TOOL(s))
-build_mandelkraft_niaoulidrillkit.ps1 : lignes 74380 a 74893
-build_mandelkraft_niaoulifoldkit.ps1 : lignes 74895 a 75408
-build_mandelkraft_niaouligatekit.ps1 : lignes 75410 a 75923
-build_mandelkraft_niaouliguardkit.ps1 : lignes 75925 a 76438
-build_mandelkraft_niaouliledgerkit.ps1 : lignes 76440 a 76953
-build_mandelkraft_niaoulilogkit.ps1 : lignes 76955 a 77468
-build_mandelkraft_niaoulimarkkit.ps1 : lignes 77470 a 77983
-build_mandelkraft_niaoulipickkit.ps1 : lignes 77985 a 78498
-build_mandelkraft_niaouliplankkit.ps1 : lignes 78500 a 79013
-build_mandelkraft_niaoulisealkit.ps1 : lignes 79015 a 79528
-build_mandelkraft_nickeldrillkit.ps1 : lignes 79530 a 80043
-build_mandelkraft_nickelfoldkit.ps1 : lignes 80045 a 80558
-build_mandelkraft_nickelgatekit.ps1 : lignes 80560 a 81073
-build_mandelkraft_nickelguardkit.ps1 : lignes 81075 a 81588
-build_mandelkraft_nickelledgerkit.ps1 : lignes 81590 a 82103
-build_mandelkraft_nickellogkit.ps1 : lignes 82105 a 82618
-build_mandelkraft_nickelmarkkit.ps1 : lignes 82620 a 83133
-build_mandelkraft_nickelpickkit.ps1 : lignes 83135 a 83648
-build_mandelkraft_nickelplankkit.ps1 : lignes 83650 a 84163
-build_mandelkraft_nickelsealkit.ps1 : lignes 84165 a 84678
-build_mandelkraft_nigelledrillkit.ps1 : lignes 84680 a 85116
-build_mandelkraft_nigellefoldkit.ps1 : lignes 85118 a 85554
-build_mandelkraft_nigellegatekit.ps1 : lignes 85556 a 85992
-build_mandelkraft_nigelleguardkit.ps1 : lignes 85994 a 86430
-build_mandelkraft_nigelleledgerkit.ps1 : lignes 86432 a 86868
-build_mandelkraft_nigellelogkit.ps1 : lignes 86870 a 87306
-build_mandelkraft_nigellemarkkit.ps1 : lignes 87308 a 87744
-build_mandelkraft_nigellepickkit.ps1 : lignes 87746 a 88182
-build_mandelkraft_nigelleplankkit.ps1 : lignes 88184 a 88620
-build_mandelkraft_nigellesealkit.ps1 : lignes 88622 a 89058
-build_mandelkraft_nightgridkit.ps1 : lignes 89060 a 89367
-build_mandelkraft_nightingaledrillkit.ps1 : lignes 89369 a 89881
-build_mandelkraft_nightingalefoldkit.ps1 : lignes 89883 a 90395
-build_mandelkraft_nightingalegatekit.ps1 : lignes 90397 a 90909
-build_mandelkraft_nightingaleguardkit.ps1 : lignes 90911 a 91423
-build_mandelkraft_nightingaleledgerkit.ps1 : lignes 91425 a 91937
-build_mandelkraft_nightingalelogkit.ps1 : lignes 91939 a 92451
-build_mandelkraft_nightingalemarkkit.ps1 : lignes 92453 a 92965
+build_mandelkraft_netkit.ps1 : lignes 68661 a 70552
+build_mandelkraft_netmockkit.ps1 : lignes 70554 a 70944
+build_mandelkraft_netprofilekit.ps1 : lignes 70946 a 71808
+build_mandelkraft_netsimkit.ps1 : lignes 71810 a 72200
+build_mandelkraft_netthrottlekit.ps1 : lignes 72202 a 72592
+build_mandelkraft_nettracekit.ps1 : lignes 72594 a 73155
+build_mandelkraft_netwallkit.ps1 : lignes 73157 a 73471
+build_mandelkraft_nextgenkit.ps1 : lignes 73473 a 74004
+build_mandelkraft_nextstepskit.ps1 : lignes 74006 a 74431 (v1.5 - NextSteps - 1 TOOL(s))
+build_mandelkraft_ngramkit.ps1 : lignes 74433 a 74613 (v1.0 - N-GRAMMES - 2 TOOL(s))
+build_mandelkraft_niaoulidrillkit.ps1 : lignes 74615 a 75128
+build_mandelkraft_niaoulifoldkit.ps1 : lignes 75130 a 75643
+build_mandelkraft_niaouligatekit.ps1 : lignes 75645 a 76158
+build_mandelkraft_niaouliguardkit.ps1 : lignes 76160 a 76673
+build_mandelkraft_niaouliledgerkit.ps1 : lignes 76675 a 77188
+build_mandelkraft_niaoulilogkit.ps1 : lignes 77190 a 77703
+build_mandelkraft_niaoulimarkkit.ps1 : lignes 77705 a 78218
+build_mandelkraft_niaoulipickkit.ps1 : lignes 78220 a 78733
+build_mandelkraft_niaouliplankkit.ps1 : lignes 78735 a 79248
+build_mandelkraft_niaoulisealkit.ps1 : lignes 79250 a 79763
+build_mandelkraft_nickeldrillkit.ps1 : lignes 79765 a 80278
+build_mandelkraft_nickelfoldkit.ps1 : lignes 80280 a 80793
+build_mandelkraft_nickelgatekit.ps1 : lignes 80795 a 81308
+build_mandelkraft_nickelguardkit.ps1 : lignes 81310 a 81823
+build_mandelkraft_nickelledgerkit.ps1 : lignes 81825 a 82338
+build_mandelkraft_nickellogkit.ps1 : lignes 82340 a 82853
+build_mandelkraft_nickelmarkkit.ps1 : lignes 82855 a 83368
+build_mandelkraft_nickelpickkit.ps1 : lignes 83370 a 83883
+build_mandelkraft_nickelplankkit.ps1 : lignes 83885 a 84398
+build_mandelkraft_nickelsealkit.ps1 : lignes 84400 a 84913
+build_mandelkraft_nigelledrillkit.ps1 : lignes 84915 a 85351
+build_mandelkraft_nigellefoldkit.ps1 : lignes 85353 a 85789
+build_mandelkraft_nigellegatekit.ps1 : lignes 85791 a 86227
+build_mandelkraft_nigelleguardkit.ps1 : lignes 86229 a 86665
+build_mandelkraft_nigelleledgerkit.ps1 : lignes 86667 a 87103
+build_mandelkraft_nigellelogkit.ps1 : lignes 87105 a 87541
+build_mandelkraft_nigellemarkkit.ps1 : lignes 87543 a 87979
+build_mandelkraft_nigellepickkit.ps1 : lignes 87981 a 88417
+build_mandelkraft_nigelleplankkit.ps1 : lignes 88419 a 88855
+build_mandelkraft_nigellesealkit.ps1 : lignes 88857 a 89293
+build_mandelkraft_nightgridkit.ps1 : lignes 89295 a 89602
+build_mandelkraft_nightingaledrillkit.ps1 : lignes 89604 a 90116
+build_mandelkraft_nightingalefoldkit.ps1 : lignes 90118 a 90630
+build_mandelkraft_nightingalegatekit.ps1 : lignes 90632 a 91144
+build_mandelkraft_nightingaleguardkit.ps1 : lignes 91146 a 91658
+build_mandelkraft_nightingaleledgerkit.ps1 : lignes 91660 a 92172
+build_mandelkraft_nightingalelogkit.ps1 : lignes 92174 a 92686
+build_mandelkraft_nightingalemarkkit.ps1 : lignes 92688 a 93200
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -68660,6 +68660,7 @@ Write-Host "[NETISOLATIONKIT] v1-2 termine : module + test + verification OK - 1
 
 [START/build_mandelkraft_netkit.ps1]
 # ============================================================================
+#  v6.54 : capacites client liees au serveur : NetTools (execution de TOOLs distants, liste blanche, charge bornee) + branchement NetPeer (request_tool / rpc_tool_request / rpc_tool_result) ; test remote_jobs renomme remote_jobs_test (desormais lance par le banc).
 #  v6.53 : correction : patch project.godot : autoload EnetHub insere avec guillemets (la forme non quettee casse le parseur Godot) ; ancre elargie a la forme quotee de MissionControl (l ancre stricte ne matchait plus rien).
 #  v6.52 : correction : EnetHub : _on_serveur_perdu() connectee mais non declaree ; remise a zero complete ajoutee.
 #  RE-COPIER ce monolithe.
@@ -68865,11 +68866,14 @@ extends Node
 ## de fichiers par blocs base64 avec empreinte sha256, ping / pong, taches
 ## lourdes distantes (RemoteJobs du monolithe remotekit si present).
 ## signaux : peer_authentifie(id), peer_parti(id), fichier_recu(chemin,
-## destination), job_resultat(tag, ok, charge), erreur_net(message).
+## destination), job_resultat(tag, ok, charge), outil_resultat(tag, ok,
+## charge), erreur_net(message).
 ## securite : cote serveur, lecture confinee a res:// (chemins proteges
 ## .godot/ et project.godot refuses, module liveops si present) ; cote
 ## client, ecriture confinee a user://net_inbox/. taches : script res://
 ## seul, charge sur le fil appelant avant toute soumission au pool.
+## outils distants : liste blanche explicite cote serveur (vide = tout
+## refuser), execution sur le fil principal, charge bornee a 12000.
 ## typage strict, ascii.
 
 signal peer_authentifie(id: int)
@@ -68877,6 +68881,7 @@ signal peer_parti(id: int)
 signal fichier_recu(chemin: String, destination: String)
 signal job_resultat(tag: String, ok: bool, charge: String)
 signal erreur_net(message: String)
+signal outil_resultat(tag: String, ok: bool, charge: String)
 
 ## v6.20 : battement de coeur optionnel (monolithe heartkit, injecte par
 ## l interface) : pings periodiques vers tous les pairs authentifies,
@@ -68904,6 +68909,13 @@ var _auth: Dictionary = {}
 var _parts: Dictionary = {}
 var _meta: Dictionary = {}
 var _jobs: RefCounted = null
+
+## v6.54 : outils distants (NetTools du monolithe netkit). cote serveur,
+## outils_autorises = liste blanche explicite (vide = tout refuser) et
+## dispatch_outils = callable d execution (injecte par l interface).
+var _outils: RefCounted = null
+var outils_autorises: Array = []
+var dispatch_outils: Callable = Callable()
 
 func start_server(jeton: String, p_port: int = PORT_DEFAUT) -> Dictionary:
 	var out: Dictionary = {"ok": false, "error": ""}
@@ -69034,6 +69046,26 @@ func request_job(tag: String, chemin_script: String, methode: String, argument: 
 		out["error"] = "chemin de script refuse : res:// seul, sans remontee"
 		return out
 	rpc_id(SERVER_ID, "rpc_job_submit", t, c, m, argument)
+	out["ok"] = true
+	return out
+
+func request_tool(tag: String, outil: String, args: Dictionary) -> Dictionary:
+	## cote client : demande l execution d un TOOL du serveur (liste
+	## blanche declaree cote serveur). le resultat arrivera par le signal
+	## outil_resultat. rend {ok, error}.
+	var out: Dictionary = {"ok": false, "error": ""}
+	if mode != "client":
+		out["error"] = "seul un client peut demander un outil"
+		return out
+	if not bool(_auth.get(SERVER_ID, false)):
+		out["error"] = "authentification requise avant toute demande"
+		return out
+	var t: String = tag.strip_edges()
+	var o: String = outil.strip_edges()
+	if t == "" or o == "":
+		out["error"] = "tag et nom d outil obligatoires"
+		return out
+	rpc_id(SERVER_ID, "rpc_tool_request", t, o, args)
 	out["ok"] = true
 	return out
 
@@ -69217,8 +69249,38 @@ func rpc_job_result(tag: String, ok: bool, charge: String) -> void:
 	## dictionnaires et tableaux, str() sinon ; tag prefixe "net_").
 	job_resultat.emit(String(tag), bool(ok), String(charge))
 
+@rpc("any_peer", "reliable")
+func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
+	## cote serveur : execute un TOOL de la liste blanche pour un pair
+	## authentifie, sur le fil principal (jamais dans un thread), puis
+	## renvoie la charge au demandeur seul. liste blanche vide = tout
+	## refuser : les capacites du client sont un sous-ensemble explicite
+	## de celles du serveur.
+	if mode != "server":
+		return
+	var sender: int = multiplayer.get_remote_sender_id()
+	if not bool(_auth.get(sender, false)):
+		rpc_id(sender, "rpc_erreur", "outil refuse : authentification requise")
+		return
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+	_outils.set("autorises", outils_autorises)
+	if dispatch_outils.is_valid():
+		_outils.set("dispatch", dispatch_outils)
+	var res: Dictionary = _outils.call("executer", sender, String(tag), String(outil), args)
+	rpc_id(sender, "rpc_tool_result", String(tag), bool(res.get("ok", false)), String(res.get("charge", "")))
+	if not bool(res.get("ok", false)) and String(res.get("error", "")) != "":
+		rpc_id(sender, "rpc_erreur", "outil refuse : " + String(res.get("error", "")))
+
+@rpc("authority", "reliable")
+func rpc_tool_result(tag: String, ok: bool, charge: String) -> void:
+	## cote client : resultat d un TOOL execute par le serveur (charge =
+	## JSON pour les dictionnaires et tableaux, str() sinon).
+	outil_resultat.emit(String(tag), bool(ok), String(charge))
+
 @rpc("authority", "reliable")
 func rpc_erreur(message: String) -> void:
+	erreur_net.emit(String(message))
 	erreur_net.emit(String(message))
 
 @rpc("any_peer", "reliable")
@@ -69281,6 +69343,79 @@ func _process(_delta: float) -> void:
 			rpc_id(dest, "rpc_job_result", tag, ok, charge)
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/net_peer.gd" $NetPeer
+$NetTools = @'
+class_name NetTools
+extends RefCounted
+
+## NetTools : execution de TOOLs du serveur pour les clients authentifies.
+## le serveur declare une liste blanche d outils (vide = tout refuser) et un
+## dispatch injectable (le _execute_tool de AIAgentManager en production,
+## faux dispatch dans les tests). le client soumet {tag, outil, args} ; le
+## serveur valide, execute sur son fil principal (JAMAIS dans un thread),
+## borne la charge reponse (12000 caracteres) et renvoie le resultat au
+## demandeur seul. aucune ecriture disque ici : le confinement d ecriture
+## reste la responsabilite des TOOLs appeles (PathGuard).
+## typage strict, ascii pur, aucun walrus.
+
+const MAX_TAG: int = 64
+const MAX_OUTIL: int = 48
+const MAX_AUTORISES: int = 64
+const MAX_CHARGE: int = 12000
+
+## liste blanche des outils executables a distance (vide = tout refuser).
+var autorises: Array = []
+## dispatch injectable : func(outil: String, args: Dictionary) -> Variant.
+var dispatch: Callable = Callable()
+
+func autoriser(nom: String) -> int:
+	## ajoute un outil a la liste blanche (deduplique, plafond 64).
+	## rend le nombre d outils autorises.
+	var n: String = nom.strip_edges()
+	if n == "" or n.length() > MAX_OUTIL:
+		return autorises.size()
+	if not autorises.has(n) and autorises.size() < MAX_AUTORISES:
+		autorises.append(n)
+	return autorises.size()
+
+func executer(peer: int, tag: String, outil: String, args: Dictionary) -> Dictionary:
+	## valide la demande puis execute l outil via le dispatch. rend
+	## {ok, charge, error} ; la charge ne part que vers le demandeur (peer).
+	var out: Dictionary = {"ok": false, "charge": "", "error": ""}
+	if int(peer) <= 0:
+		out["error"] = "pair invalide"
+		return out
+	var t: String = String(tag).strip_edges()
+	if t == "" or t.length() > MAX_TAG:
+		out["error"] = "tag invalide"
+		return out
+	var o: String = String(outil).strip_edges()
+	if o == "" or o.length() > MAX_OUTIL:
+		out["error"] = "nom d outil invalide"
+		return out
+	if not autorises.has(o):
+		out["error"] = "outil non autorise : " + o
+		return out
+	if not dispatch.is_valid():
+		out["error"] = "dispatch absent"
+		return out
+	var res: Variant = dispatch.call(o, args)
+	var charge: String = ""
+	if typeof(res) == TYPE_DICTIONARY or typeof(res) == TYPE_ARRAY:
+		charge = JSON.stringify(res)
+	else:
+		charge = str(res)
+	if charge.length() > MAX_CHARGE:
+		charge = charge.substr(0, MAX_CHARGE)
+	if typeof(res) == TYPE_DICTIONARY and not bool(res.get("ok", true)):
+		out["error"] = String(res.get("error", "outil en echec"))
+		out["charge"] = charge
+		return out
+	out["ok"] = true
+	out["charge"] = charge
+	return out
+'@
+
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/net_tools.gd" $NetTools
 
 # ---------------------------------------------------------------------------
 # 3. tests/net_chunker_test.gd : 5 tests headless (aucun reseau reel).
@@ -69404,7 +69539,7 @@ func test_job_gardes() -> String:
 '@
 Write-FileUtf8 "$TargetDir/tests/net_chunker_test.gd" $NetChunkerTest
 
-Write-Host "[NETKIT] Module pret v6.31 (net_chunker + net_peer + 5 tests ; port 8080, authentification par jeton OU par compte multi-utilisateurs v6.28, transfert par blocs verifie, taches lourdes distantes branchees sur RemoteJobs, battement de coeur v6.20 ; comptes deplaces dans accountkit v6.31)." -ForegroundColor Green
+Write-Host "[NETKIT] Module pret v6.54 (net_chunker + net_peer + net_tools : outils distants + tests ; port 8080, authentification par jeton OU par compte multi-utilisateurs v6.28, transfert par blocs verifie, taches lourdes distantes branchees sur RemoteJobs, battement de coeur v6.20 ; comptes deplaces dans accountkit v6.31)." -ForegroundColor Green
 
 
 # ============================================================================
@@ -70294,11 +70429,111 @@ func test_dest() -> String:
 		return "le destinataire devrait etre transporte dans le resultat"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/test_remote_jobs.gd" $TestRemote
+Write-FileUtf8 "$TargetDir/tests/remote_jobs_test.gd" $TestRemote
+
+$NetToolsTest = @'
+extends RefCounted
+
+## tests headless du module net_tools (NetTools). pur calcul, aucun reseau.
+
+func _kit() -> RefCounted:
+	return load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+
+func _dispatch_ok(outil: String, _args: Dictionary) -> Variant:
+	return {"ok": true, "outil": outil}
+
+func _dispatch_ko(_outil: String, _args: Dictionary) -> Variant:
+	return {"ok": false, "error": "interdit"}
+
+func test_nominal() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_ok"))
+	k.call("autoriser", "sem_search")
+	var r: Dictionary = k.call("executer", 7, "t1", "sem_search", {"requete": "net"})
+	if not bool(r.get("ok", false)):
+		return "nominal : echec " + String(r.get("error", ""))
+	if not String(r.get("charge", "")).contains("sem_search"):
+		return "nominal : charge inattendue"
+	return ""
+
+func test_liste_vide_refuse() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_ok"))
+	var r: Dictionary = k.call("executer", 7, "t1", "sem_search", {})
+	if bool(r.get("ok", false)):
+		return "liste blanche vide : outil aurait du etre refuse"
+	if not String(r.get("error", "")).contains("non autorise"):
+		return "liste blanche vide : motif inattendu"
+	return ""
+
+func test_hors_liste_refuse() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_ok"))
+	k.call("autoriser", "sem_search")
+	var r: Dictionary = k.call("executer", 7, "t1", "write_file", {})
+	if bool(r.get("ok", false)):
+		return "hors liste : outil aurait du etre refuse"
+	return ""
+
+func test_dispatch_ko_transmis() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_ko"))
+	k.call("autoriser", "sem_search")
+	var r: Dictionary = k.call("executer", 7, "t1", "sem_search", {})
+	if bool(r.get("ok", false)):
+		return "dispatch en echec : ok aurait du etre faux"
+	if String(r.get("error", "")) != "interdit":
+		return "dispatch en echec : motif perdu"
+	return ""
+
+func test_tag_invalide() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_ok"))
+	k.call("autoriser", "sem_search")
+	if bool(k.call("executer", 7, "", "sem_search", {}).get("ok", true)):
+		return "tag vide accepte"
+	if bool(k.call("executer", 7, "x".repeat(65), "sem_search", {}).get("ok", true)):
+		return "tag trop long accepte"
+	return ""
+
+func test_pair_invalide() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_ok"))
+	k.call("autoriser", "sem_search")
+	if bool(k.call("executer", 0, "t1", "sem_search", {}).get("ok", true)):
+		return "pair 0 accepte"
+	return ""
+
+func test_charge_bornee() -> String:
+	var k: RefCounted = _kit()
+	k.set("dispatch", Callable(self, "_dispatch_gros"))
+	k.call("autoriser", "sem_search")
+	var r: Dictionary = k.call("executer", 7, "t1", "sem_search", {})
+	if int(String(r.get("charge", "")).length()) > int(k.get("MAX_CHARGE")):
+		return "charge non bornee"
+	return ""
+
+func _dispatch_gros(_outil: String, _args: Dictionary) -> Variant:
+	return {"ok": true, "data": "y".repeat(50000)}
+
+func test_autoriser_dedup_plafond() -> String:
+	var k: RefCounted = _kit()
+	var n1: int = int(k.call("autoriser", "sem_search"))
+	var n2: int = int(k.call("autoriser", "sem_search"))
+	if n1 != n2:
+		return "deduplication de la liste blanche attendue"
+	for i: int in range(100):
+		k.call("autoriser", "outil_%d" % i)
+	if int(k.call("autoriser", "autre")) > int(k.get("MAX_AUTORISES")):
+		return "plafond de la liste blanche depasse"
+	return ""
+'@
+
+Write-FileUtf8 "$TargetDir/tests/net_tools_test.gd" $NetToolsTest
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_notifykit.ps1 (contenu byte-exact, v6.42) ---
 # 4. verification du monolithe
-$AllScripts = @($NetChunker, $NetChunkerTest, $NetPeer, $EnetHub, $EnetHubTest, $ChunkTool, $ChunkToolTest, $NetHeartbeat, $NetHeartbeatTest, $RemoteJobs, $TestRemote)
+$AllScripts = @($NetChunker, $NetChunkerTest, $NetPeer, $NetTools, $EnetHub, $EnetHubTest, $ChunkTool, $ChunkToolTest, $NetHeartbeat, $NetHeartbeatTest, $RemoteJobs, $TestRemote, $NetToolsTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count
