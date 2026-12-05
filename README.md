@@ -4,6 +4,41 @@ Clone local d'Antigravity sous Godot 4.7. Monolithes PowerShell generant du GDSc
 Standard r3 : 25 tests par monolithe (6 base + 19 extension), garde D1 triple, ascii pur, sans walrus, sans pop_front, pop_at(0), String.chr.
 Nommage : `build_mandelkraft_<famille>_<nomkit>.ps1`. Marqueurs miroir : `[START/build_X.ps1]` / `[build_X.ps1/END]`.
 
+[![Validation Mandelkraft](https://github.com/AlonPant/mandelkraft/actions/workflows/validation.yml/badge.svg)](https://github.com/AlonPant/mandelkraft/actions/workflows/validation.yml)
+
+## Architecture
+
+- `mandelkraft/build_mandelkraft_*.ps1` : le corpus de monolithes generateurs (pour chacun : here-strings GDScript ASCII + verificateurs internes + livraison via `Write-FileUtf8`, qui ne reecrit jamais un fichier existant).
+- `mandelkraft/_install_mandelkraft.ps1` : l'installateur (enchainement des monolithes dans l'ordre du socle, puis generation des scenes) ; produit le projet Godot 4 dans `mandelkraft/mandelkraft/` (non versionne).
+- `mandelkraft/_valider_mandelkraft.ps1` : le harnais de validation (6 controles : integrite du corpus, structure des monolithes, miroir parts/index, projet installe, socle, tests/modules).
+- `projet_mandelkraft_part_*.txt` + `projet_mandelkraft_index_global.txt` : le miroir round-trip du corpus (chaque bloc `[START/...] ... [.../END]` re-extrait identique au monolithe source).
+- `volets/` + `sources/` : les fiches sources par volet (100 kits par volet).
+
+## Installation
+
+Pre-requis : PowerShell 7 (`pwsh`), Godot 4.7 (gl_compatibility), Ollama optionnel.
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File mandelkraft/_install_mandelkraft.ps1 -KitDir mandelkraft -Auto
+```
+
+Banniere attendue en fin d'installation : `INSTALL TERMINEE : N reussi(s) / N execute(s), 0 echec`.
+
+## Validation
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File _valider_mandelkraft.ps1 -KitDir mandelkraft
+```
+
+Resultat attendu : `VALIDATION REUSSIE : 0 erreur, 0 avertissement(s)` (code de sortie 0). Le workflow GitHub Actions `Validation Mandelkraft` relance le harnais a chaque push et pull request.
+
+## Conventions du corpus (standard r3)
+
+- GDScript ASCII strict (accents via `String.chr(233)`), indentations tabulations, typage explicite, operateur walrus `:=` interdit.
+- 25 tests par monolithe (6 base + 19 extension), garde D1 triple.
+- Modules livres sous `addons/mandelkrafter/<categorie>/`, autoloads du socle sous `servers/` a la racine du projet.
+- Cible figee : `config/features=PackedStringArray("4.7", "GL Compatibility")`.
+
 ## Contenu
 
 - `sources/fiches_192_251.txt` : les 6000 fiches sources (sections `### VOLET V`, 100 fiches par volet).

@@ -1,0 +1,23 @@
+name: Validation Mandelkraft
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  harnais:
+    name: Harnais de validation du corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validation du corpus et du kit
+        shell: pwsh
+        run: >
+          pwsh -NoProfile -ExecutionPolicy Bypass -File _valider_mandelkraft.ps1
+          -KitDir "${{ github.workspace }}/mandelkraft"
