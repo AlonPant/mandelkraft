@@ -68814,7 +68814,7 @@ func assemble(parts: Dictionary, total: int, expected_hash: String) -> Dictionar
 		out["error"] = "total de fragments invalide"
 		return out
 	if parts.size() != total:
-		out["error"] = "fragments incomplets (" + str(parts.size()) + "/" + str(total) + ")"
+		out["error"] = "fragments manquants (" + str(parts.size()) + "/" + str(total) + ")"
 		return out
 	var all: PackedByteArray = PackedByteArray()
 	var i: int = 0
@@ -69558,9 +69558,9 @@ func client_pong() -> void:
 		manques[id] = 0
 
 func arreter() -> void:
-	if multiplayer.multiplayer_peer != null:
+	if multiplayer != null and multiplayer.multiplayer_peer != null:
 		multiplayer.multiplayer_peer.close()
-	multiplayer.multiplayer_peer = null
+		multiplayer.multiplayer_peer = null
 	actif = false
 	est_serveur = false
 	manques.clear()
@@ -69576,11 +69576,11 @@ extends RefCounted
 ## tests headless du module enethubkit (EnetHub, sans reseau reel :
 ## methodes pures et machine a etats).
 
-func _tool() -> RefCounted:
+func _tool() -> Node:
 	return load("res://addons/mandelkrafter/ai/core/enet_hub.gd").new()
 
 func test_port_hors_bornes() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	var r: String = t.call("demarrer_serveur", 80, {})
 	if r != "port hors bornes":
 		return "port bas : " + r
@@ -69590,13 +69590,13 @@ func test_port_hors_bornes() -> String:
 	return ""
 
 func test_port_defaut() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	if int(t.get("PORT_DEFAUT")) != 8080:
 		return "port par defaut attendu : 8080"
 	return ""
 
 func test_client_invalide() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	if t.call("demarrer_client", "", 8080) != "hote ou port invalide":
 		return "hote vide accepte"
 	if t.call("demarrer_client", "127.0.0.1", 1) != "hote ou port invalide":
@@ -69604,7 +69604,7 @@ func test_client_invalide() -> String:
 	return ""
 
 func test_etat_initial() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	var e: Dictionary = t.call("etat")
 	if bool(e.get("actif", true)):
 		return "etat initial : inactif attendu"
@@ -69613,7 +69613,7 @@ func test_etat_initial() -> String:
 	return ""
 
 func test_arret_sans_peer() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("arreter")
 	var e: Dictionary = t.call("etat")
 	if bool(e.get("actif", true)):
@@ -69621,13 +69621,13 @@ func test_arret_sans_peer() -> String:
 	return ""
 
 func test_battements_serveur_inactif() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("battement_serveur")
 	t.call("battement_client")
 	return ""
 
 func test_max_manques() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	if int(t.get("MAX_MANQUES")) != 3:
 		return "MAX_MANQUES attendu : 3"
 	if float(t.get("INTERVALLE_BATTEMENT")) != 5.0:
@@ -69635,7 +69635,7 @@ func test_max_manques() -> String:
 	return ""
 
 func test_comptes_copies() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	var src: Dictionary = {"jules": "secret"}
 	t.set("comptes", src.duplicate())
 	src["intrus"] = "x"
@@ -69765,11 +69765,11 @@ extends RefCounted
 
 ## tests headless du module chunkkit (ChunkTool). pur calcul.
 
-func _tool() -> RefCounted:
+func _tool() -> Node:
 	return load("res://addons/mandelkrafter/ai/tools/chunk_tool.gd").new()
 
 func test_aller_retour() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	var txt: String = "bonjour le monde " .repeat(100)
 	var blocs: Array = t.call("decoupe", txt, 256)
 	var r: Dictionary = t.call("reassemble", blocs)
@@ -69780,7 +69780,7 @@ func test_aller_retour() -> String:
 	return ""
 
 func test_un_seul_bloc() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	var blocs: Array = t.call("decoupe", "petit", 49152)
 	if blocs.size() != 1:
 		return "un seul bloc attendu"
@@ -69789,7 +69789,7 @@ func test_un_seul_bloc() -> String:
 	return ""
 
 func test_vide() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	var blocs: Array = t.call("decoupe", "", 49152)
 	if blocs.size() != 1:
 		return "chaine vide : 1 bloc attendu"
@@ -69799,7 +69799,7 @@ func test_vide() -> String:
 	return ""
 
 func test_plusieurs_blocs() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	var blocs: Array = t.call("decoupe", "x".repeat(1000), 256)
 	if blocs.size() != 4:
 		return "4 blocs attendus, obtenu " + str(blocs.size())
@@ -69811,7 +69811,7 @@ func test_plusieurs_blocs() -> String:
 	return ""
 
 func test_bloc_manquant() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	var blocs: Array = t.call("decoupe", "x".repeat(1000), 256)
 	blocs.pop_back()
 	var r: Dictionary = t.call("reassemble", blocs)
@@ -69820,7 +69820,7 @@ func test_bloc_manquant() -> String:
 	return ""
 
 func test_index_double() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	var blocs: Array = t.call("decoupe", "x".repeat(1000), 256)
 	blocs.append(blocs[0])
 	var r: Dictionary = t.call("reassemble", blocs)
@@ -69829,7 +69829,7 @@ func test_index_double() -> String:
 	return ""
 
 func test_integrite() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	var blocs: Array = t.call("decoupe", "integrite", 49152)
 	blocs[0]["donnees"] = Marshalls.raw_to_base64("corrompu".to_utf8_buffer())
 	var r: Dictionary = t.call("reassemble", blocs)
@@ -69838,7 +69838,7 @@ func test_integrite() -> String:
 	return ""
 
 func test_bornes_taille() -> String:
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	var b1: Array = t.call("decoupe", "y".repeat(1000), 1)
 	if b1.size() != 4:
 		return "taille 1 : borne basse 256 attendue (4 blocs)"
