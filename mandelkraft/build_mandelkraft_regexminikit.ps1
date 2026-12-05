@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 83/100 - lot 9
 # build_mandelkraft_regexminikit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RegexMini - fichier : addons/mandelkrafter/ai/tools/regex_mini.gd
+# Classe : RegexMiniKit - fichier : addons/mandelkrafter/ai/tools/regex_mini.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -57,7 +57,7 @@ if ($Verifie) {
 	exit 0
 }
 $ContenuGD = @'
-class_name RegexMini
+class_name RegexMiniKit
 extends RefCounted
 # Mandelkraft v6.0 - kit 83/100 (volet 1, lot 9)
 signal change(kind: String, cle: String)
@@ -343,7 +343,7 @@ func test_run() -> bool:
 	return ok and int(autre.run("charge_etat", {})) >= 1 and autre.lit("disque") == 9 and frache.run("version", {}) == "6.0" and frache.run("purge_expirees", {}) == 0 and frache.run("import_etat", {"texte": "{}"}) == -1
 '@
 $DocMd = @'
-# RegexMini (regexminikit) - kit 83/100, volet 1 lot 9, socle v6.0. Resume : mini-moteur de regex en sous-ensemble ascii
+# RegexMiniKit (regexminikit) - kit 83/100, volet 1 lot 9, socle v6.0. Resume : mini-moteur de regex en sous-ensemble ascii
 - Persistance : sauve_etat/charge_etat atomiques (FNV-1a), export_etat/import_etat, purge_expirees, eviction a plafond, ttl, historique 32
 - Tests : self_test (6 points), banc 6 fonctions test_*
 '@
