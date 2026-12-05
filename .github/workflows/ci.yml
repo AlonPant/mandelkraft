@@ -45,9 +45,13 @@ jobs:
         run: python3 ci/balayer_secrets.py --racine .
 
   banc_godot:
-    name: Banc de tests Godot 4.7 headless
+    name: Banc de tests Godot 4.7 headless (shard ${{ matrix.shard }}/6)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
     env:
       GODOT_VERSION: 4.7.2-stable
     steps:
@@ -78,7 +82,7 @@ jobs:
         run: |
           cd mandelkraft/mandelkraft
           set -o pipefail
-          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless -s "$GITHUB_WORKSPACE/ci/banc_tests.gd" 2>&1 | tee /tmp/banc.log
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless -s "$GITHUB_WORKSPACE/ci/banc_tests.gd" -- --shard=${{ matrix.shard }}/6 2>&1 | tee /tmp/banc.log
           if grep -E "ERROR|SCRIPT ERROR" /tmp/banc.log | grep -vF -e "fontconfig" -e 'Condition "ret.is_empty()" is true' -e "resources still in use at exit" | grep -q .; then
             echo "Erreurs pendant le banc de tests"
             exit 1

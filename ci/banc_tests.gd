@@ -51,6 +51,26 @@ func _initialize() -> void:
 		nom = dossier.get_next()
 	dossier.list_dir_end()
 	fichiers.sort()
+	var shard_id: int = -1
+	var shard_total: int = 0
+	for argu in OS.get_cmdline_user_args():
+		if not argu.begins_with("--shard="):
+			continue
+		var morceaux_shard: PackedStringArray = argu.substr(8).split("/")
+		if morceaux_shard.size() == 2 and morceaux_shard[0].is_valid_int() and morceaux_shard[1].is_valid_int() and int(morceaux_shard[1]) > 0:
+			shard_id = int(morceaux_shard[0])
+			shard_total = int(morceaux_shard[1])
+	if shard_total > 0:
+		if shard_id < 0 or shard_id >= shard_total:
+			print("ECHEC : shard %d hors bornes (0 a %d attendu)" % [shard_id, shard_total - 1])
+			quit(1)
+			return
+		var filtres: PackedStringArray = PackedStringArray()
+		for fi in fichiers.size():
+			if fi % shard_total == shard_id:
+				filtres.append(fichiers[fi])
+		fichiers = filtres
+		print("SHARD : %d/%d, %d fichier(s)" % [shard_id, shard_total, fichiers.size()])
 	if fichiers.is_empty():
 		print("ECHEC : aucun fichier *_test.gd trouve dans res://tests")
 		print("TOTAL : 0 tests, 0 echecs sur 0 fichiers")
