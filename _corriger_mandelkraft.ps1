@@ -32,7 +32,7 @@
 #     d une erreur bloquante config_version introuvable ;
 #   - ECRITURE CONDITIONNELLE en phase B : un kit sans motif a corriger
 #     n est plus reecrit (fichier intact, horodatage preserve) ;
-#   - fin de fausse alarme : le message « aucun clampi corrige » ne
+#   - fin de fausse alarme : le message "aucun clampi corrige" ne
 #     sort que si le motif est reellement encore present ;
 #   - resume final : nombre de fichiers reellement modifies.
 #

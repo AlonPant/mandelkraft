@@ -1,5 +1,5 @@
 # ============================================================================
-#  _valider_mandelkraft.ps1 - HARNAIS DE VALIDATION FINALE v1.1
+#  _valider_mandelkraft.ps1 - HARNAIS DE VALIDATION FINALE v1.2
 #
 #  A executer APRES _install_mandelkraft.ps1. Verifie le corpus et le projet
 #  installe, journalise dans _mandelkraft_validation_rapport.txt (a cote du
@@ -8,8 +8,8 @@
 #    1 = au moins un defaut (voir rapport, lignes [ERREUR]) ;
 #    2 = prerequis manquant (kit vide).
 #
-#  Les 7 familles de controles (spec Agent 6, rapports_agents/Agent 6.md ;
-#  [7/7] scenes ajoute en v1.1) :
+#  Les 8 familles de controles (spec Agent 6, rapports_agents/Agent 6.md ;
+#  [7/7] scenes ajoute en v1.1, [8/8] outils ascii en v1.2) :
 #    [1/6] integrite corpus : .ps1 == entrees index global == blocs [START/]
 #          des parts ; aucun fichier vide ; aucun " - Copie " ;
 #    [2/6] structure monolithes : equilibre des here-strings @' / '@ et
@@ -27,7 +27,9 @@
 #          disponible, import headless (non bloquant sauf -GodotStrict) ;
 #    [7/7] scenes : coherence de scenes_generated avec les scripts .gd du
 #          projet (une scene par script), hote des scenes present, chemins
-#          de scripts .gd references dans les .tscn (chantillon de 200).
+#          de scripts .gd references dans les .tscn (chantillon de 200) ;
+#    [8/8] outils : aucun caractere non-ASCII dans les outils PowerShell
+#          de la racine et du kit (regle du depot).
 #
 #  Usage : _valider_mandelkraft.ps1 [-KitDir <dossier>] [-SansImportGodot]
 #           [-GodotStrict]
@@ -387,6 +389,34 @@ if (Test-Path -LiteralPath $CibleSocle) {
     }
 } else {
     Write-Val "[INFO] scenes non verifiees (projet non installe)."
+}
+
+# ---------------------------------------------------------------------------
+# [8/8] outils ascii pur (v1.2) : les outils PowerShell de la racine et du
+#       kit ne doivent contenir aucun caractere non-ASCII (regle du depot).
+# ---------------------------------------------------------------------------
+Write-Val ""
+Write-Val "[8/8] outils ascii pur" "Cyan"
+$Outils = @(Get-ChildItem -LiteralPath $KitDir -File -Filter "_*.ps1" -ErrorAction SilentlyContinue)
+$OutilsKit = @(Get-ChildItem -LiteralPath (Join-Path $KitDir "mandelkraft") -File -Filter "*.ps1" -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike "build_*" })
+$Outils = @($Outils + $OutilsKit | Sort-Object FullName -Unique)
+if ($Outils.Count -eq 0) {
+    Write-Val "[INFO] aucun outil PowerShell trouve a controler."
+} else {
+    $OutilsNonAscii = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($o in $Outils) {
+        $Octets = [System.IO.File]::ReadAllBytes($o.FullName)
+        $NonAscii = $false
+        for ($k = 0; $k -lt $Octets.Length; $k++) {
+            if ($Octets[$k] -gt 127) { $NonAscii = $true; break }
+        }
+        if ($NonAscii) { $OutilsNonAscii.Add($o.Name) }
+    }
+    if ($OutilsNonAscii.Count -gt 0) {
+        Err "$($OutilsNonAscii.Count) outil(s) PowerShell avec des caracteres non-ASCII : $($OutilsNonAscii -join ', ')."
+    } else {
+        Write-Val "[OK] $($Outils.Count) outil(s) PowerShell ascii pur(s)."
+    }
 }
 
 # ---------------------------------------------------------------------------
