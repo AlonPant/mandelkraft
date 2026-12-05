@@ -14,7 +14,6 @@ IDE agentique local : godot 4 + ollama (cloud saga en option), sans java, 100 po
 - export : windows, linux, web, macos, projet source (.zip independant ouvrable dans godot).
 - mission : orchestration multi-agents (architecte decoupe, codeurs en parallele, testeur valide), tree des agents en temps reel.
 - memoire : souvenirs durables, contexte permanent injecte dans chaque tache, bilans archives.
-
 ## Commandes (barre du haut)
 - /export <windows|linux|web|macos|project>
 - /stop : interrompt la tache en cours
