@@ -1,0 +1,205 @@
+Roadmap 100 nouveaux monolithes Mandelkraft v1.0 — volet 5 (401 a 500)
+
+Suite des roadmaps volet 1 (1 a 100), volet 2 (101 a 200), volet 3 (201 a 300) et volet 4 (301 a 400). Ces 100 monolithes suivants (401 a 500, lots 41 a 50) sont a construire UNIQUEMENT apres la completetion totale des volets 1 a 4, au sens de la definition de completetion (9 criteres) du volet 1. Reference projet Mandelkrafter (Godot 4.7 + Ollama local). Aucun volet VCMI (exclu du projet sur demande de Jules). Aucune collision avec les 189 modules existants du dump, ni learningkit, ni les 400 noms des volets 1 a 4 (verification mecanique faite contre les six listes).
+
+Instructions communes de developpement (valables pour les 100)
+
+Identiques au volet 1, rappel condense :
+
+Gabarit : monolithe PowerShell build_mandelkraft_<nom>.ps1, param([switch]$Forcer), [Console]::OutputEncoding UTF8, $TargetDir, Write-FileUtf8 (cree les parents, n'ecrase jamais un fichier existant), here-strings GDScript en tabs, section Verification standard v6.59 (ascii pur, zero walrus y compris dans les chaines via ":" + "=", accolades equilibrees, exit 1 si echec), message final [NOMKIT] termine.
+
+Style GDScript : class_name XKit extends RefCounted, methode run(args) -> Dictionary retournant {ok, resultat, error}, self_test() -> Dictionary, francais sans accents, typage strict avec as, const sans constructeur de packed arrays, enums nommes, plafonds bornes partout, horloge injectable ou horodatage passe en parametre, ecritures atomiques tmp puis rename, regex compilees une seule fois, jamais de lambda multi-lignes, jamais d'attente active, jamais de class_name identique a un autoload.
+
+Tests : tests/<nom>_test.gd headless, sans reseau, 6 a 9 tests, harnais SceneTree sans class_name, fin par quit(0/1), chaque test retourne true en derniere ligne.
+
+Integration a chaque livraison : ajout aux $AllScripts ; extension de la whitelist $KnownMonolithes de base (derniere entree sans virgule) ; TOOLs de dispatch dans agentcorekit avec garde ResourceLoader.exists et prefixes de variables uniques par branche de match ; commande /<nom> et menu dans ui ; cles fr/en dans i18nkit ; lignes TOOL dans protocolkit et uidocs ; COMMANDS dans cmdkit.
+
+Ordre d'execution : chaque monolithe s'execute APRES base, en ordre alphabetique dans la chaine ; patches project.godot idempotents ancre sur une ligne toujours presente (MissionControl).
+
+Rituel avant livraison : here-strings apparies, accolades/crochets/parentheses equilibrees, ascii pur, zero walrus, taille < 1 024 000 octets, canvas neuf sous nom neuf mandelkraft-<nom>-v<version>, ancien canvas efface, corps byte-exact.
+
+Validation finale par Jules : copier le corps sans l'entete frontmatter, regenerer dans un dossier propre, F5 sous Godot, /tests (banc), remonter uniquement les erreurs de console pour ciblage chirurgical.
+
+Completetion totale d'un monolithe = les 9 criteres du volet 1 (harnais statique, tests headless verts y compris anti-toujours-vert, TOOLs branches, commande et menu ui, cles i18n, documentation uidocs et ligne TOOL, whitelist de base, savoir mis a jour, validation F5 + /tests par Jules sans regression).
+
+Regle de qualite : seuls les monolithes totalement testes sont integres a un monolithe deja teste ; blocs atomiques sans troncature ; mettre a jour le savoir a chaque changement des .ps1.
+
+Dependances : plusieurs monolithes de ce volet s'appuient sur ceux des volets 1 a 4 (memsentrykit, footprintkit, evalsuitekit, snapshotkit, ftindexkit, humanloopkit, usagestatkit, cronkit, etc.). Ne commencer un monolithe que lorsque ses dependances des volets precedents sont completes. La liste des dependances figure dans chaque entree.
+
+Lot 41 (401-410) : memoire v5 — flux, slabs et pics — priorite 1 (prolongement)
+
+401. streamloadkit
+
+Contenu : StreamLoad (ai/core/stream_load.gd) : chargement en flux des gros fichiers : lecture par tranches plafonnees, traitement tranche par tranche, jamais de chargement complet d'un fichier depassant un seuil, rapport de consommation.TOOLs : streamload_read, streamload_set. Commande : /streamload. Tests : 8.Jusqu'a completetion : (1) monolithe + tests (fichiers factices par tranches), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions futures : integration jsonlkit et csvstreamkit, iobudgetkit.
+
+402. lazypackkit
+
+Contenu : LazyPack (ai/core/lazy_pack.gd) : ressources chargees partiellement : lecture des en-tetes et metadonnees sans contenu, chargement differe a la demande, registre des ressources partielles, plafonds.TOOLs : lazypack_probe, lazypack_load. Commande : /lazypack. Tests : 8.Jusqu'a completetion : (1) monolithe + tests (ressources factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration lazyinitkit et sceneunloadkit, garde ResourceLoader.exists.
+
+403. compressmemkit
+
+Contenu : CompressMem (ai/core/compress_mem.gd) : compression en memoire des donnees froides internes : buffers compresses (lzminikit), decompression a la demande plafonnee, statistiques de gains, plafonds.TOOLs : compressmem_stats, compressmem_set. Commande : /compressmem. Tests : 8.Jusqu'a completetion : (1) monolithe + tests (buffers factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration coldstorekit et memzoneskit, seuils pilotes par ramguardkit.
+
+404. slabkit
+
+Contenu : Slab (ai/core/slab.gd) : allocateur par classes de tailles : slabs pre-alloues par classe (petit, moyen, gros), comptabilite d'occupation par classe, defragmentation logique declaree, plafonds.TOOLs : slab_stats, slab_set. Commande : /slab. Tests : 8.Jusqu'a completetion : (1) monolithe + tests (classes factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration arenapoolkit et slotpoolkit, usage par agentcommkit.
+
+405. peakguardkit
+
+Contenu : PeakGuard (ai/core/peak_guard.gd) : garde de pic : detection des grosses operations d'allocation, lissage par tranches dans le temps, report des operations non urgentes, rapport des pics evites.TOOLs : peakguard_status, peakguard_set. Commande : /peakguard. Tests : 8.Jusqu'a completetion : (1) monolithe + tests (horloge injectable), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration loadlevellingkit et iobudgetkit, integration imgbatchkit (gros traitements).
+
+406. idlefreekit
+
+Contenu : IdleFree (ai/core/idle_free.gd) : liberation pendant les temps morts : file d'operations de purge (caches, index, tampons) executees quand l'interface est inactive, plafond par frame, horloge injectable.TOOLs : idlefree_enqueue, idlefree_stats. Commande : /idlefree. Tests : 7.Jusqu'a completetion : (1) monolithe + tests (files factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration backgroundthrottlekit et mainloopkit, purge complete pendant les pauses pomodorokit.
+
+407. footprintkit
+
+Contenu : Footprint (ai/core/footprint.gd) : empreinte cible globale : budget memoire total du projet declare (RAM + VRAM), repartition par domaine, suivi de la consommation reelle vs cible, alertes, rapport.TOOLs : footprint_set, footprint_status. Commande : /footprint. Tests : 8.Jusqua completetion : (1) monolithe + tests (budgets factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration ramledgerkit et vramguardkit, cible par powermodekit.
+
+408. memregresskit
+
+Contenu : MemRegress (ai/tools/mem_regress.gd) : regression memoire : empreinte mesuree par version (instantanes), comparaison entre versions, alerte de hausse au-dela d'un seuil, rapport, complement de benchregkit (temps) par la memoire.TOOLs : memregress_compare, memregress_report. Commande : /memregress. Tests : 8.Jusqua completetion : (1) monolithe + tests (mesures injectees), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration versionstampkit et leakhuntkit, porte de sortie releasekit.
+
+409. gcpressurekit
+
+Contenu : GcPressure (ai/core/gc_pressure.gd) : pression de collecte : frequence et cout des collectes mesures, correlation avec les sites chauds (allocwatchkit), recommandations de reduction, rapport, plafonds.TOOLs : gcpressure_report. Commande : /gcpressure. Tests : 7.Jusqua completetion : (1) monolithe + tests (mesures injectees), (2) TOOL + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration gcadvisorkit et slabkit, top 10 dans memreportkit.
+
+410. loadlevellingkit
+
+Contenu : LoadLevelling (ai/core/load_levelling.gd) : nivellement de charge : plan d'etalement des grosses operations dans le temps (fenetres declarees, debit maximal), respect du plan, rapport d'ecart, complement de peakguardkit (reaction) par la planification.TOOLs : loadlevelling_plan, loadlevelling_status. Commande : /loadlevel. Tests : 8.Jusqua completetion : (1) monolithe + tests (horloge injectable), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration cronkit et iobudgetkit, plans par powermodekit.
+
+Lot 42 (411-420) : autonomie v5 — confiance et modes degrades — priorite 2 (prolongement)
+
+411. redteamkit
+
+Contenu : RedTeam (ai/tools/red_team.gd) : equipe rouge interne : scenarios declares de tentative de mise en echec (entrees hostiles, sequences absurdes, ressources abusees), execution plafonnee, rapport des faiblesses, jamais de dommage reel.TOOLs : redteam_run, redteam_report. Commande : /redteam. Tests : 8.Jusqua completetion : (1) monolithe + tests (scenarios factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration chaoskit et inputsanikit, scenarios enrichis par failureatlaskit.
+
+412. trustscorekit
+
+Contenu : TrustScore (ai/core/trust_score.gd) : score de confiance utilisateur : taux d'approbation des actions de l'agent, tendances, facteurs (erreurs, corrections humaines), rapport, complement de calibkit (auto-evaluation) par la validation humaine.TOOLs : trustscore_report. Commande : /trustscore. Tests : 7.Jusqua completetion : (1) monolithe + tests (decisions factices), (2) TOOL + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration humanloopkit et usagestatkit, seuil de confiance pour autopilotkit.
+
+413. streakkit
+
+Contenu : Streak (ai/core/streak.gd) : series de fiabilite : missions reussies d'affilee, interruptions, taux de succes par type de tache, historique plafonne, rapport.TOOLs : streak_report. Commande : /streak. Tests : 7.Jusqua completetion : (1) monolithe + tests (historique factice), (2) TOOL + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration agentjournalkit et healthscorekit, statistiques par strategie (stratkit).
+
+414. policykit
+
+Contenu : Policy (ai/core/policy.gd) : politiques declaratives : regles de decision reutilisables (si condition alors action, plafonds), versionnees, appliquees aux points de decision declares, journal des applications.TOOLs : policy_add, policy_list, policy_check. Commande : /policy. Tests : 8.Jusqua completetion : (1) monolithe + tests (politiques factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration agentruleskit (regles utilisateur) et guardrailkit, politiques par domaine.
+
+415. exceptionkit
+
+Contenu : Exception (ai/core/exception.gd) : exceptions declarees : cas limites documentes (entree inhabituelle, etat rare), comportement attendu declare, tests associes, rapport de couverture des exceptions.TOOLs : exception_declare, exception_check. Commande : /exception. Tests : 8.Jusqua completetion : (1) monolithe + tests (cas factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration contractkit et regresscasekit, exceptions alimentees par les incidents.
+
+416. degradelibkit
+
+Contenu : DegradeLib (ai/core/degrade_lib.gd) : bibliotheque de degradations : pour chaque service, mode degrade declare (fonctionnalite reduite, alternative), declenchement, annonce utilisateur, retour normal, plafonds.TOOLs : degradelib_declare, degradelib_status. Commande : /degrade. Tests : 8.Jusqua completetion : (1) monolithe + tests (services factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration lowmemkit et offlinefirstkit, degradations testees par chaoskit.
+
+417. timeoutlibkit
+
+Contenu : TimeoutLib (ai/core/timeout_lib.gd) : bibliotheque de timeouts : delai declare par type d'operation, revision centrale, detection des operations systematiquement trop longues, rapport, horloge injectable.TOOLs : timeoutlib_get, timeoutlib_report. Commande : /timeouts. Tests : 8.Jusqua completetion : (1) monolithe + tests (horloge injectable), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration netconfigkit et jobledgerkit, timeouts coherents entre modules.
+
+418. escalationkit
+
+Contenu : Escalation (ai/core/escalation.gd) : escalade : niveaux declares (agent, quorum, humain), criteres de montee de niveau, delais, journal, complement de quorumkit et humanloopkit par la politique d'escalade.TOOLs : escalation_define, escalation_raise. Commande : /escalation. Tests : 8.Jusqua completetion : (1) monolithe + tests (niveaux factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration quorumkit et humanloopkit, escalade automatique par failureatlaskit.
+
+419. blindspotkit
+
+Contenu : BlindSpot (ai/tools/blind_spot.gd) : angles morts : zones du projet peu visitees par les agents (fichiers jamais lus, modules sans mission recente), rapport, propositions d'exploration plafonnees.TOOLs : blindspot_scan. Commande : /blindspot. Tests : 8.Jusqua completetion : (1) monolithe + tests (inventaires factices), (2) TOOL + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration curiositykit et usagestatkit, exploration planifiee par maintkit.
+
+420. assumptionkit
+
+Contenu : Assumption (ai/core/assumption.gd) : registre des hypotheses : hypotheses faites par l'agent (etat du fichier, comportement d'une API), verification declaree, invalidation, impact des hypotheses fausses, plafonds.TOOLs : assumption_add, assumption_check. Commande : /assumption. Tests : 8.Jusqua completetion : (1) monolithe + tests, (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration verifychainkit et lessonskit, hypotheses verifiees avant les patches sensibles.
+
+Lot 43 (421-430) : IA v5 — amelioration continue locale — priorite 3 (prolongement)
+
+421. promptevolvekit
+
+Contenu : PromptEvolve (ai/tools/prompt_evolve.gd) : evolution guidee des prompts : mutations controlees declarees (reformulation, ordre des sections), tests par evalsuitekit, adoption seulement si gain mesure et valide, historique plafonne.TOOLs : promptevolve_propose, promptevolve_test. Commande : /promptevolve. Tests : 8.Jusqua completetion : (1) monolithe + tests (mutations factices, client injecte), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration evalsuitekit et promptabkit, humanloopkit (adoption validee).
+
+422. feedbackweightkit
+
+Contenu : FeedbackWeight (ai/core/feedback_weight.gd) : pondération des lecons : lecons confirmees par de nouveaux succes montent, infirmees descendent, decroissance temporelle declaree, tri par poids, plafonds.TOOLs : feedbackweight_update, feedbackweight_list. Commande : /weights. Tests : 8.Jusqua completetion : (1) monolithe + tests (historique factice), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration lessonskit et ctxselectkit, injection triee par poids.
+
+423. contextreusekit
+
+Contenu : ContextReuse (ai/core/context_reuse.gd) : gabarits de contexte : par type de tache, gabarit declare (sections, ordre, plafonds), empreinte, réutilisation mesuree, complement de turnpackkit (construction) par les gabarits.TOOLs : contextreuse_save, contextreuse_apply. Commande : /ctxreuse. Tests : 8.Jusqua completetion : (1) monolithe + tests (gabarits factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration ctxselectkit et contextreuse dans turnpackkit, gabarits par role.
+
+424. modelrecipekit
+
+Contenu : ModelRecipe (ai/core/model_recipe.gd) : recettes par tache : modele + sampling + prompt + outils declares comme recette versionnee, testee par evalsuitekit, selection par type de tache, plafonds.TOOLs : modelrecipe_save, modelrecipe_pick. Commande : /recipe. Tests : 8.Jusqua completetion : (1) monolithe + tests (recettes factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration modelcardkit, temperaturekit et memprofilekit, recettes par role swarmkit.
+
+425. successpatternkit
+
+Contenu : SuccessPattern (ai/core/success_pattern.gd) : patterns de succes : sequences et configurations qui reussissent, detection, replication proposee (jamais automatique), plafonds.TOOLs : successpattern_scan, successpattern_list. Commande : /success. Tests : 7.Jusqua completetion : (1) monolithe + tests (sequences factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration habitkit et agentjournalkit, replication via modelrecipekit.
+
+426. selfcritiquekit
+
+Contenu : SelfCritique (ai/core/self_critique.gd) : auto-critique structuree : grille de critique declaree (format, criteres, incoherences, plafonds), application a chaque livrable, actions proposees, journal.TOOLs : selfcritique_run. Commande : /selfcritique. Tests : 8.Jusqua completetion : (1) monolithe + tests (livrables factices), (2) TOOL + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration verifierkit et reviewkit, grille alimentee par les incidents.
+
+427. confusionkit
+
+Contenu : Confusion (ai/tools/confusion.gd) : matrice de confusion des classifications du projet : verdicts predits vs resultats reels, taux par classe, classes confondues, rapport, plafonds.TOOLs : confusion_record, confusion_report. Commande : /confusion. Tests : 8.Jusqua completetion : (1) monolithe + tests (predictions factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration errclasskit et calibkit, alimentation modelpickkit.
+
+428. driftwatchkit
+
+Contenu : DriftWatch (ai/core/drift_watch.gd) : derive des reponses : metriques stables suivies dans le temps (longueur, format, verdicts), alerte de derive, comparaison par periode, plafonds.TOOLs : driftwatch_track, driftwatch_report. Commande : /drift. Tests : 8.Jusqua completetion : (1) monolithe + tests (series factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration evalsuitekit et benchregkit, derive apres changement de modele ou de version Ollama.
+
+429. queryrewritkit
+
+Contenu : QueryRewrit (ai/tools/query_rewrit.gd) : reecriture de requetes : reformulations declarees (expansion, simplification, correction), test par resultats obtenus, adoption mesuree, plafonds.TOOLs : queryrewrit_rewrite, queryrewrit_stats. Commande : /queryrewrit. Tests : 8.Jusqua completetion : (1) monolithe + tests (requetes factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration queryparsekit et typocorrectkit, reecriture pour la recherche hybride.
+
+430. biasguardkit
+
+Contenu : BiasGuard (ai/core/bias_guard.gd) : biais detectables : reponses trop longues, trop confiantes, repetitives, bilingue melange, metriques et alertes, rapport periodique, plafonds.TOOLs : biasguard_check, biasguard_report. Commande : /biasguard. Tests : 8.Jusqua completetion : (1) monolithe + tests (reponses factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration calibkit et replyguardkit, rapport dans driftwatchkit.
+
+Lot 44 (431-440) : protocole et outils v2 — priorite 3 (prolongement)
+
+431. tooldiffkit
+
+Contenu : ToolDiff (ai/tools/tool_diff.gd) : diff du protocole : TOOLs ajoutes/retires/modifies entre deux versions declarees, rapport, detection d'incoherence (TOOL sans dispatch), plafonds.TOOLs : tooldiff_compare. Commande : /tooldiff. Tests : 8.Jusqua completetion : (1) monolithe + tests (protocoles factices), (2) TOOL + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration protocoverkit et versionlockkit, diff a chaque release.
+
+432. toolechokit
+
+Contenu : ToolEcho (ai/tools/tool_echo.gd) : echo de test d'un TOOL : appel simule avec arguments d'exemple declares, verification de la reponse (format, plafonds), sans effet reel, rapport.TOOLs : toolecho_call. Commande : /toolecho. Tests : 8.Jusqua completetion : (1) monolithe + tests (TOOLs factices), (2) TOOL + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration dryrunkit et protocolsimkit, echo de tous les TOOLs en lot.
+
+433. toolperfkit
+
+Contenu : ToolPerf (ai/tools/tool_perf.gd) : performance par TOOL : durees par appel, top des TOOLs lents, tendances, plafonds, complement de frameprofkit (frames) par les TOOLs.TOOLs : toolperf_report. Commande : /toolperf. Tests : 7.Jusqua completetion : (1) monolithe + tests (mesures injectees), (2) TOOL + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration tracekit et benchregkit, alerte de regression par TOOL.
+
+434. toolaliaskit
+
+Contenu : ToolAlias (ai/tools/tool_alias.gd) : alias de TOOLs : noms courts declares, mapping vers le nom canonique, detection d'ambiguite, plafonds, complement de cmdkit.TOOLs : toolalias_add, toolalias_resolve. Commande : /toolalias. Tests : 7.Jusqua completetion : (1) monolithe + tests (alias factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration toolrouterkit et cmdsuggestkit, alias appris des usages.
+
+435. toolversionkit
+
+Contenu : ToolVersion (ai/tools/tool_version.gd) : versionnage des TOOLs : signature (arguments declares), changelog par TOOL, compatibilite entre versions, rapport, plafonds.TOOLs : toolversion_show, toolversion_bump. Commande : /toolversion. Tests : 8.Jusqua completetion : (1) monolithe + tests (signatures factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration tooldiffkit et semverkit, compatibilite verifiee au demarrage.
+
+436. protocolsimkit
+
+Contenu : ProtocolSim (ai/tools/protocol_sim.gd) : simulateur de session complete : client factice qui joue le protocole de bout en bout (connexion, TOOLs, verdicts, arret), scenarios declares, rapport de conformite.TOOLs : protocolsim_run. Commande : /protocolsim. Tests : 9.Jusqua completetion : (1) monolithe + tests (sessions factices), (2) TOOL + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration netmockkit et evalsuitekit, scenarios de regression du protocole.
+
+437. toolgraphkit
+
+Contenu : ToolGraph (ai/tools/tool_graph.gd) : graphe d'appels entre TOOLs : sequences observees, TOOLs appeles ensemble, dependances, rapport, complement de staticdepkit (code) par les usages.TOOLs : toolgraph_build. Commande : /toolgraph. Tests : 8.Jusqua completetion : (1) monolithe + tests (sequences factices), (2) TOOL + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration flatgraphkit et habitkit, visualisation mermaidgenkit.
+
+438. toolresultkit
+
+Contenu : ToolResult (ai/core/tool_result.gd) : normes de resultat : format standard du Dictionary de retour declare par domaine, verification de conformite, rapport des non-conformites, plafonds.TOOLs : toolresult_check. Commande : /toolresult. Tests : 8.Jusqua completetion : (1) monolithe + tests (resultats factices), (2) TOOL + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration argvalidkit et structuredoutkit, normes documentees dans uidocs.
+
+439. toolerrorcodekit
+
+Contenu : ToolErrorCode (ai/tools/tool_error_code.gd) : codes d'erreur standardises : catalogue declare par TOOL (code, message fr/en, remede), verification de l'usage, rapport, complement d'errdictkit (erreurs Godot) par les erreurs des TOOLs.TOOLs : toolerrorcode_add, toolerrorcode_lookup. Commande : /toolerr. Tests : 8.Jusqua completetion : (1) monolithe + tests (catalogue factice), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration errdictkit et quickfixkit, codes uniques par domaine.
+
+440. toolinspectkit
+
+Contenu : ToolInspect (ai/tools/tool_inspect.gd) : inspecteur d'appels : dernier appel par TOOL (arguments, resultat, duree), historique plafonne, replay hors effet, rapport.TOOLs : toolinspect_show, toolinspect_replay. Commande : /toolinspect. Tests : 8.Jusqua completetion : (1) monolithe + tests (appels factices), (2) TOOLs + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration tracekit et jobledgerkit, inspection dans le panneau de diagnostic.
+
+Lot 45 (441-450) : reseau local v3 — fiabilite et sobriete — priorite 5
+
+441. netdiagkit
+
+Contenu : NetDiag (ai/tools/net_diag.gd) : diagnostic reseau local : ports declares, latences mesurees plafonnees, pertes detectees, rapport, complement de portpickkit (choix) par le diagnostic.TOOLs : netdiag_run. Commande : /netdiag. Tests : 8.Jusqua completetion : (1) monolithe + tests (sondes factices), (2) TOOL + commande, (3) i18n, (4) whitelist, (5) validation Jules, (6) savoir. Evolutions : integration bridgehealthkit et endpointhealthkit, diagnostic dans diagpackkit.
+
+442. offlinequeuekit
+
+Contenu : OfflineQueue (ai/net/offline_queue.gd) : file hors ligne : requetes IA mises en attente hors connexion, priorites, reprise au retour (offlinecheckkit), plafonds, journal.TOOLs : offlinequeue_enqueue, offline
