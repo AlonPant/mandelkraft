@@ -124,7 +124,7 @@ func test_stats() -> String:
 	var k: Acceptance = Acceptance.new()
 	k.run({"action": "acceptance_add"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""

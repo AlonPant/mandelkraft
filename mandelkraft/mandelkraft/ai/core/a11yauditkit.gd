@@ -84,16 +84,16 @@ class MetierA11yAudit:
 		return
 	func _sauver() -> bool:
 		return true
-	func self_test() -> String:
+	func self_test() -> Dictionary:
 		var plan: Array = [[{"elements": "label:10,bouton:14,arbre:8", "action": "a11y_audit"}, false]]
 		for p: Array in plan:
 			var a: Dictionary = p[0]
 			var r: Dictionary = run(a)
 			if not bool(r.get("ok", false)) and not bool(p[1]):
-				return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+				return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))}
 		var r2: Dictionary = run({"action": "action_inexistante"})
-		if bool(r2.get("ok", true)): return "action inconnue acceptee"
-		return ""
+		if bool(r2.get("ok", true)): return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": "action inconnue acceptee"}
+		return {"ok": true, "resultat": "self_test a11yauditkit", "tests": 2, "echecs": 0, "notes": [], "error": ""}
 
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
@@ -105,6 +105,7 @@ func _t_a11y_audit(args: Dictionary) -> Dictionary:
 	var met: MetierA11yAudit = MetierA11yAudit.new()
 	var a: Dictionary = {}
 	a["action"] = "a11y_audit"
+	if not a.has("elements"): a["elements"] = "label:10,bouton:14,arbre:8"
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
@@ -120,7 +121,7 @@ func _t_a11y_audit(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "a11y_audit : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "a11y_audit : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1

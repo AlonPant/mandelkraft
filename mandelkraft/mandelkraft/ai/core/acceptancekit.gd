@@ -161,6 +161,8 @@ var journal: Array = []
 func _t_acceptance_add(args: Dictionary) -> Dictionary:
 	var met: MetierAcceptance = MetierAcceptance.new()
 	var a: Dictionary = {"action": "acceptance_add"}
+	if not a.has("cle"): a["cle"] = "probe"
+	if not a.has("valeur"): a["valeur"] = PROBE
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
@@ -176,7 +178,7 @@ func _t_acceptance_add(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "acceptance_add : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "acceptance_add : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
@@ -199,7 +201,7 @@ func _t_acceptance_run(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "acceptance_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "acceptance_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1

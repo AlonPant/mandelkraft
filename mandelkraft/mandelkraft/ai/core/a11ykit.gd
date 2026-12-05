@@ -123,6 +123,23 @@ class MetierA11y:
 				var p: Dictionary = ps[i]
 				lignes.append("- " + String(p["code"]) + " " + String(p["chemin"]) + " : " + String(p["detail"]))
 		return "\n".join(PackedStringArray(lignes)) + "\n"
+	func run(args: Dictionary) -> Dictionary:
+		var action: String = String(args.get("action", "a11y_run")).strip_edges()
+		if action != "a11y_run":
+			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
+		var ratio: float = ratio_noir_blanc()
+		var lignes: Array = []
+		lignes.append("a11y : ratio noir/blanc = " + str(ratio))
+		lignes.append("seuils : taille_min = " + str(taille_min) + " ; contraste_min = " + str(contraste_min))
+		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
+	func self_test() -> Dictionary:
+		var r1: Dictionary = run({"action": "a11y_run"})
+		if not bool(r1.get("ok", true)):
+			return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": String(r1.get("error", "a11y_run en echec"))}
+		var r2: Dictionary = run({"action": "action_inexistante"})
+		if bool(r2.get("ok", true)):
+			return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": "action inconnue acceptee"}
+		return {"ok": true, "resultat": "self_test a11ykit", "tests": 2, "echecs": 0, "notes": [], "error": ""}
 
 
 var chemin_fichier: String = ""
@@ -149,7 +166,7 @@ func _t_a11y_run(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "a11y_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "a11y_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
