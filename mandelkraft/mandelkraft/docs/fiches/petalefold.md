@@ -1,0 +1,10 @@
+kit=13905
+ver=14904
+den=14000
+lot=1391.4
+volet=140
+nomkit=petalefoldkit
+gdb=petalefold
+cls=PETALEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/petale/petalefold.gd
+resume=metier petalefold : Petales de sarcophage : pliage de cas identiques avec consommation pour la famille petale, acteur direct du volet 140.

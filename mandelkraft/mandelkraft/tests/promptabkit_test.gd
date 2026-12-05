@@ -9,28 +9,28 @@ func test_promptab_run() -> String:
 	_wipe()
 	var k: PromptAB = PromptAB.new("user://t_promptabkit/promptab_run.json")
 	var r: Dictionary = k.run({"variantes": "A,B", "scores": "70,80", "action": "promptab_run"})
-	if not bool(r.get("ok", false)): return "promptab_run : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "promptab_run : " + str(r.get("error", ""))
 	return ""
 func test_promptab_result() -> String:
 	_wipe()
 	var k: PromptAB = PromptAB.new("user://t_promptabkit/promptab_result.json")
 	var r: Dictionary = k.run({"action": "promptab_result"})
-	if not bool(r.get("ok", false)): return "promptab_result : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "promptab_result : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: PromptAB = PromptAB.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: PromptAB = PromptAB.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: PromptAB = PromptAB.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -70,7 +70,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_promptabkit/persist.json"
 	var k1: PromptAB = PromptAB.new(chemin)
 	var r: Dictionary = k1.run({"variantes": "A,B", "scores": "70,80", "action": "promptab_run"})
-	if not bool(r.get("ok", false)): return "persistence : promptab_run en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : promptab_run en echec : " + str(r.get("error", ""))
 	var k2: PromptAB = PromptAB.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

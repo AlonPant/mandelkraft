@@ -335,7 +335,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -399,6 +398,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$Base32Test = @'
 extends RefCounted
 func test_base32_run() -> String:
 	var k: Base32 = Base32.new()
@@ -595,8 +595,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/base32kit.gd" $Base32

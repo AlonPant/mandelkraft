@@ -30,11 +30,11 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_loadlevelling_plan(args: Dictionary) -> Dictionary:
-	var nom: String = String(args.get("nom", "")).strip_edges()
+	var nom: String = str(args.get("nom", "")).strip_edges()
 	var debit: int = clampi(int(args.get("debit", DEBIT_DEFAUT)), 1, DEBIT_MAX)
 	if nom == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -48,7 +48,7 @@ func _t_loadlevelling_plan(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "fenetre declaree : " + nom + " - debit " + str(debit), "error": ""}
 
 func _t_loadlevelling_execute(args: Dictionary) -> Dictionary:
-	var nom: String = String(args.get("nom", "")).strip_edges()
+	var nom: String = str(args.get("nom", "")).strip_edges()
 	var cout: int = int(args.get("cout", 0))
 	if not fenetres.has(nom):
 		stats["refus"] = int(stats["refus"]) + 1
@@ -88,7 +88,7 @@ func _t_loadlevelling_status(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": texte, "error": "", "ecarts": ecarts}
 
 func _t_loadlevelling_reset_fenetre(args: Dictionary) -> Dictionary:
-	var nom: String = String(args.get("nom", "")).strip_edges()
+	var nom: String = str(args.get("nom", "")).strip_edges()
 	if not fenetres.has(nom):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "fenetre inconnue : " + nom}
@@ -124,7 +124,7 @@ func _t_loadlevelling_export(args: Dictionary) -> Dictionary:
 
 func _t_loadlevelling_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -142,7 +142,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "fenetres": fenetres, "entrees": entrees, "executions": executions}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("fenetres") and typeof(d["fenetres"]) == TYPE_DICTIONARY:
 		fenetres = d["fenetres"]
@@ -174,11 +174,11 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r

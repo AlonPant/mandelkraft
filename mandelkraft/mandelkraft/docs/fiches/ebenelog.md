@@ -1,0 +1,10 @@
+kit=13367
+ver=14366
+den=14000
+lot=1337.6
+volet=134
+nomkit=ebenelogkit
+gdb=ebenelog
+cls=EBENELOGKIT
+chemin=addons/mandelkrafter/ai/kits/ebene/ebenelog.gd
+resume=metier ebenelog : Ebenes de flambeau : journal avec rotation et lecture rejouable pour la famille ebene, acteur direct du volet 134.

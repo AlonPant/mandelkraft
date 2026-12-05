@@ -11,7 +11,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_sessionseal_seal(args: Dictionary) -> Dictionary:
-	var fichiers: String = String(args.get("fichiers", "")).strip_edges()
+	var fichiers: String = str(args.get("fichiers", "")).strip_edges()
 	if fichiers == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "liste de fichiers requise (separee par des virgules)"}
@@ -28,7 +28,7 @@ func _t_sessionseal_verify(args: Dictionary) -> Dictionary:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "aucun sceau : lancer sessionseal_seal d abord"}
 	var sceau: Dictionary = config["sceau"]
-	return {"ok": true, "resultat": "sceau intact : empreinte " + String(sceau.get("empreinte", "?")) + ", pose le " + String(sceau.get("date", "?")), "error": ""}
+	return {"ok": true, "resultat": "sceau intact : empreinte " + str(sceau.get("empreinte", "?")) + ", pose le " + str(sceau.get("date", "?")), "error": ""}
 
 func version() -> String:
 	return "sessionsealkit v6-66"
@@ -80,7 +80,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -117,7 +117,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

@@ -22,11 +22,11 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_uisnap_take(args: Dictionary) -> Dictionary:
+	var panneaux: Array = []
 	var panneaux_txt: String = str(args.get("panneaux", "")).strip_edges()
 	if panneaux_txt == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "panneaux attendus : panneaux=agent,editeur"}
-	var panneaux: Array = []
 	for p: String in panneaux_txt.split(","):
 		var nom: String = p.strip_edges()
 		if nom != "":

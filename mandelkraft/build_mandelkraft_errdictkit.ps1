@@ -34,10 +34,10 @@ class MetierErrDict:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	const BASE: Dictionary = {"walrus": "inference walrus interdite dans tout le projet", "cannot infer": "variable non typee : typer explicitement en Godot 4", "hides an autoload": "class_name identique a un autoload : supprimer le class_name", "expression manquante": "frontmatter colle dans le ps1 : ne garder que le corps"}
+	const ACTIONS: Array = ["errdict_lookup", "errdict_add", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"errdict_lookup": "_t_errdict_lookup", "errdict_add": "_t_errdict_add", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_errdict_lookup(args: Dictionary) -> Dictionary:
 		var mot: String = str(args.get("mot", "")).strip_edges().to_lower()
-		if mot == "":
-			mot = "demo"
 		if mot == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "mot attendu : mot=<mot-cle>"}
@@ -51,10 +51,6 @@ class MetierErrDict:
 	func _t_errdict_add(args: Dictionary) -> Dictionary:
 		var mot: String = str(args.get("mot", "")).strip_edges().to_lower()
 		var explication: String = str(args.get("explication", "")).strip_edges()
-		if mot == "":
-			mot = "demo"
-		if explication == "":
-			explication = "demo"
 		if mot == "" or explication == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : mot=<mot-cle>;explication=<texte>"}
@@ -64,8 +60,6 @@ class MetierErrDict:
 		return {"ok": true, "resultat": "entree ajoutee : " + mot, "error": ""}
 	func detail_rapport() -> String:
 		return "dictionnaire d erreurs : " + str(BASE.size()) + " de base + " + str(config.size()) + " personnelle(s)"
-	const ACTIONS: Array = ["errdict_lookup", "errdict_add", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"errdict_lookup": "_t_errdict_lookup", "errdict_add": "_t_errdict_add", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -346,7 +340,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -410,6 +403,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$ErrDictTest = @'
 extends RefCounted
 func test_errdict_lookup() -> String:
 	var k: ErrDict = ErrDict.new()
@@ -606,7 +600,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/errdictkit.gd" $ErrDict

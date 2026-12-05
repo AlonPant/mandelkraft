@@ -1,0 +1,10 @@
+kit=13110
+ver=14109
+den=14000
+lot=1311.9
+volet=132
+nomkit=albatreplankkit
+gdb=albatreplank
+cls=ALBATREPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/albatre/albatreplank.gd
+resume=metier albatreplank : Albatres de bain : cadre de resultats planifies et revus pour la famille albatre, acteur direct du volet 132.

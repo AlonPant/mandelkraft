@@ -48,7 +48,7 @@ func test_simulation() -> bool:
 	var k: MovePlan = _k()
 	k.run({"action": "moveplan_plan", "deplacements": {"a": "res://core"}, "autorisees": ["res://core"]})
 	var r: Dictionary = k.run({"action": "moveplan_apply", "simulate": true})
-	if String(r.get("mode", "")) != "simulation" or k.appliques.size() != 0:
+	if str(r.get("mode", "")) != "simulation" or k.appliques.size() != 0:
 		return false
 	return true
 
@@ -56,7 +56,7 @@ func test_application() -> bool:
 	var k: MovePlan = _k()
 	k.run({"action": "moveplan_plan", "deplacements": {"a": "res://core"}, "autorisees": ["res://core"]})
 	var r: Dictionary = k.run({"action": "moveplan_apply", "simulate": false})
-	if String(r.get("mode", "")) != "application" or k.appliques.size() != 1:
+	if str(r.get("mode", "")) != "application" or k.appliques.size() != 1:
 		return false
 	return true
 
@@ -66,7 +66,7 @@ func test_rollback_journal() -> bool:
 	k.run({"action": "moveplan_apply", "simulate": false})
 	if k.journal.size() != 1:
 		return false
-	if not String(rapport()).contains("journal : 1"):
+	if not str(rapport()).contains("journal : 1"):
 		return false
 	return true
 
@@ -98,12 +98,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "moveplan_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: MovePlan = MovePlan.new("user://t_moveplankit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "moveplan_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "moveplan_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

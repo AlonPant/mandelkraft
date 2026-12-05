@@ -365,6 +365,7 @@ class MetierTtsQueue5:
 	func link(projet: String, chemin_image: String, nom: String) -> Dictionary:
 		## copie une image dans les actifs du projet et l enregistre au
 		## manifeste. rend {ok, chemin, empreinte, taille} ou {ok: false, error}.
+		var taille: int = 0
 		var out: Dictionary = {"ok": false, "error": "", "chemin": "", "empreinte": "", "taille": 0}
 		if not _valide_identifiant(projet):
 			out["error"] = "nom de projet invalide (lettres, chiffres, underscore)"
@@ -405,7 +406,6 @@ class MetierTtsQueue5:
 			out["error"] = "copie de l image impossible"
 			return out
 		var empreinte: String = FileAccess.get_sha256(cible)
-		var taille: int = 0
 		var f: FileAccess = FileAccess.open(cible, FileAccess.READ)
 		if f != null:
 			taille = int(f.get_length())
@@ -713,7 +713,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -777,6 +776,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$TtsQueueTest = @'
 extends RefCounted
 func test_ttsqueue_run() -> String:
 	var k: TtsQueue = TtsQueue.new()
@@ -973,8 +973,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/exportkit.gd" $TtsQueue

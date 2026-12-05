@@ -123,7 +123,7 @@ class MetierBatchrename:
 					return {"ok": false, "error": "conflits de noms : " + ", ".join(conflits) + " (lancez d abord l action plan)"}
 				var operations: Array = []
 				for p_v in plan:
-					var pd: Dictionary = p_v
+					pd = p_v
 					var err: int = DirAccess.rename_absolute(dossier.path_join(str(pd["ancien"])), dossier.path_join(str(pd["nouveau"])))
 					if err != OK:
 						return {"ok": false, "error": "echec du renommage : " + str(pd["ancien"]) + " (code " + str(err) + ") - operation interrompue"}
@@ -131,18 +131,18 @@ class MetierBatchrename:
 				_ecrire_journal(operations)
 				return {"ok": true, "operations": operations.size(), "resultat": str(operations.size()) + " fichier(s) renomme(s)\n" + "\n".join(lignes)}
 			"annuler":
-				var operations: Array = _lire_journal()
+				operations = _lire_journal()
 				if operations.is_empty():
 					return {"ok": false, "error": "aucun journal d annulation disponible"}
 				var echecs: int = 0
 				for o_v in operations:
 					var od: Dictionary = o_v
-					var err: int = DirAccess.rename_absolute(str(od["dossier"]).path_join(str(od["nouveau"])), str(od["dossier"]).path_join(str(od["ancien"])))
+					err = DirAccess.rename_absolute(str(od["dossier"]).path_join(str(od["nouveau"])), str(od["dossier"]).path_join(str(od["ancien"])))
 					if err != OK:
 						echecs += 1
 				DirAccess.remove_absolute(JOURNAL)
 				if echecs > 0:
-					return {"ok": false, "error": "annulation partielle : " + str(echecs) + " echec(s)"}
+					return {"ok": false, "error": "annulation partielle : " + str(echs) + " echec(s)"}
 				return {"ok": true, "resultat": str(operations.size()) + " fichier(s) restaure(s)"}
 			_:
 				return {"ok": false, "error": "action inconnue : " + action + " (plan, appliquer, annuler)"}
@@ -270,7 +270,6 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
-var rep: String = "res://addons/mandelkrafter/ai/core"
 func _t_batchrename_run(args: Dictionary) -> Dictionary:
 	var met: MetierBatchrename = MetierBatchrename.new()
 	var a: Dictionary = {}
@@ -466,7 +465,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -530,8 +528,8 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$BatchrenameTest = @'
 extends RefCounted
-var rep: String = "res://addons/mandelkrafter/ai/core"
 func test_batchrename_run() -> String:
 	var k: Batchrename = Batchrename.new()
 	var r: Dictionary = k.run({"action": "batchrename_run", "dossier": rep, "remplacer_de": "rapport_", "remplacer_vers": "doc_"})
@@ -727,8 +725,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/batchrename.gd" $Batchrename

@@ -17,8 +17,8 @@
 #       var rp_inst: RefCounted = load(rp_path).new()
 #       var rp_res: Dictionary = rp_inst.call("run", args)
 #       if not bool(rp_res.get("ok", false)):
-#           return "ERROR: " + str(rp_res.get("error", ""))
-#       return "OK: " + str(rp_res.get("resultat", ""))
+#           return "ERROR: " + String(rp_res.get("error", ""))
+#       return "OK: " + String(rp_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -111,43 +111,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "respathcheck_scan", "references": {"a.gd": ["res://x.tscn"]}, "existantes": ["res://x.tscn"]})
+	var r1: Dictionary = _t_respathcheck_scan({"references": {"a.gd": ["res://x.tscn"]}, "existantes": ["res://x.tscn"]})
 	if not bool(r1.get("ok", false)) or int(r1.get("manquantes", []).size()) != 0:
 		echecs += 1
 		notes.append("reference valide attendue")
-	var r2: Dictionary = run({"action": "respathcheck_scan", "references": {"a.gd": ["res://y.tscn"]}, "existantes": []})
+	var r2: Dictionary = _t_respathcheck_scan({"references": {"a.gd": ["res://y.tscn"]}, "existantes": []})
 	if not bool(r2.get("ok", false)) or int(r2.get("manquantes", []).size()) != 1:
 		echecs += 1
 		notes.append("manquante attendue")
-	var r3: Dictionary = run({"action": "respathcheck_scan", "references": {"a.gd": ["chemin/nu"]}, "existantes": []})
+	var r3: Dictionary = _t_respathcheck_scan({"references": {"a.gd": ["chemin/nu"]}, "existantes": []})
 	if not bool(r3.get("ok", false)) or int(r3.get("cassees", []).size()) != 1:
 		echecs += 1
 		notes.append("reference cassee attendue")
-	var rex: Dictionary = run({"action": "respathcheck_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ResPathCheck = ResPathCheck.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_respathcheck_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ResPathCheck = ResPathCheck.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
@@ -212,6 +200,122 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$ResPathCheckTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_reference_valide(): echecs += 1
+	if not test_manquante(): echecs += 1
+	if not test_cassee(): echecs += 1
+	if not test_chemin_hors_res(): echecs += 1
+	if not test_scan_vide(): echecs += 1
+	if not test_comptage(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[RESPATHCHECKKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[RESPATHCHECKKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_respathcheckkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> ResPathCheck:
+	return ResPathCheck.new("user://t_respathcheckkit/etat.json", Callable())
+
+func test_reference_valide() -> bool:
+	var k: ResPathCheck = _k()
+	var r: Dictionary = k.run({"action": "respathcheck_scan", "references": {"a": ["res://x.tscn"]}, "existantes": ["res://x.tscn"]})
+	if int(r.get("manquantes", []).size()) != 0 or int(r.get("cassees", []).size()) != 0:
+		return false
+	return true
+
+func test_manquante() -> bool:
+	var k: ResPathCheck = _k()
+	var r: Dictionary = k.run({"action": "respathcheck_scan", "references": {"a": ["res://y.tscn"]}, "existantes": []})
+	if int(r.get("manquantes", []).size()) != 1:
+		return false
+	return true
+
+func test_cassee() -> bool:
+	var k: ResPathCheck = _k()
+	var r: Dictionary = k.run({"action": "respathcheck_scan", "references": {"a": [""]}, "existantes": []})
+	if int(r.get("cassees", []).size()) != 1:
+		return false
+	return true
+
+func test_chemin_hors_res() -> bool:
+	var k: ResPathCheck = _k()
+	var r: Dictionary = k.run({"action": "respathcheck_scan", "references": {"a": ["/abs/x"]}, "existantes": []})
+	if int(r.get("cassees", []).size()) != 1:
+		return false
+	return true
+
+func test_scan_vide() -> bool:
+	var k: ResPathCheck = _k()
+	var r: Dictionary = k.run({"action": "respathcheck_scan", "references": {}, "existantes": []})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_comptage() -> bool:
+	var k: ResPathCheck = _k()
+	var r: Dictionary = k.run({"action": "respathcheck_scan", "references": {"a": ["res://1", "res://2"]}, "existantes": ["res://1", "res://2"]})
+	if not str(r.get("resultat", "")).contains("references : 2/"):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_respathcheckkit/persist.json"
+	var k1: ResPathCheck = ResPathCheck.new(chemin_etat, Callable())
+	k1.run({"action": "respathcheck_scan", "references": {"a": ["res://x"]}, "existantes": []})
+	var k2: ResPathCheck = ResPathCheck.new(chemin_etat, Callable())
+	if k2.dernier_rapport == "":
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: ResPathCheck = ResPathCheck.new("user://t_respathcheckkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: ResPathCheck = ResPathCheck.new("user://t_respathcheckkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "respathcheck_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: ResPathCheck = ResPathCheck.new("user://t_respathcheckkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "respathcheck_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "respathcheck_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: ResPathCheck = ResPathCheck.new("user://t_respathcheckkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "respathcheck_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "respathcheck_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/res_path_check.gd" $ResPathCheck

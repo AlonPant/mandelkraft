@@ -34,7 +34,7 @@ func test_declare_et_check() -> bool:
 	var k: Exception = _k()
 	k.run({"action": "exception_declare", "id": "e1", "module": "io", "cas": "fichier absent", "attendu": "erreur controllee"})
 	var r: Dictionary = k.run({"action": "exception_check", "module": "io", "entree": "lecture fichier absent ici"})
-	if String(r.get("id", "")) != "e1":
+	if str(r.get("id", "")) != "e1":
 		return false
 	return true
 
@@ -42,7 +42,7 @@ func test_check_sans_exception() -> bool:
 	var k: Exception = _k()
 	k.run({"action": "exception_declare", "id": "e1", "module": "io", "cas": "fichier absent", "attendu": "erreur"})
 	var r: Dictionary = k.run({"action": "exception_check", "module": "io", "entree": "cas normal"})
-	if not String(r.get("resultat", "")).contains("aucune exception"):
+	if not str(r.get("resultat", "")).contains("aucune exception"):
 		return false
 	return true
 
@@ -52,9 +52,9 @@ func test_tester_et_couverture() -> bool:
 	k.run({"action": "exception_declare", "id": "e2", "module": "io", "cas": "c", "attendu": "d"})
 	k.run({"action": "exception_tester", "id": "e1", "resultat": "ok"})
 	var r: Dictionary = k.run({"action": "exception_report"})
-	if not String(r.get("resultat", "")).contains("1/2"):
+	if not str(r.get("resultat", "")).contains("1/2"):
 		return false
-	if not String(r.get("resultat", "")).contains("e2"):
+	if not str(r.get("resultat", "")).contains("e2"):
 		return false
 	return true
 
@@ -76,7 +76,7 @@ func test_module_separe() -> bool:
 	var k: Exception = _k()
 	k.run({"action": "exception_declare", "id": "e1", "module": "io", "cas": "a", "attendu": "b"})
 	var r: Dictionary = k.run({"action": "exception_check", "module": "net", "entree": "a"})
-	if not String(r.get("resultat", "")).contains("aucune exception"):
+	if not str(r.get("resultat", "")).contains("aucune exception"):
 		return false
 	return true
 
@@ -101,12 +101,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "exception_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Exception = Exception.new("user://t_exceptionkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "exception_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "exception_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,10 @@
+kit=13639
+ver=14638
+den=14000
+lot=1364.8
+volet=137
+nomkit=lasuregatekit
+gdb=lasuregate
+cls=LASUREGATEKIT
+chemin=addons/mandelkrafter/ai/kits/lasure/lasuregate.gd
+resume=metier lasuregate : Lasures de moule : porte d acces avec erreurs explicites et reprise a la barre pour la famille lasure, acteur direct du volet 137.

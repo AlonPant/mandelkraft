@@ -1,0 +1,10 @@
+kit=13587
+ver=14586
+den=14000
+lot=1359.6
+volet=136
+nomkit=iodurefoldkit
+gdb=iodurefold
+cls=IODUREFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/iodure/iodurefold.gd
+resume=metier iodurefold : Iodures de moire : pliage de cas identiques avec consommation pour la famille iodure, acteur direct du volet 136.

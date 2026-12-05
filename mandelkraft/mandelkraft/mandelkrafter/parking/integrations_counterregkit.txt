@@ -1,0 +1,6 @@
+[COUNTERREGKIT - integration v1.7 (fiche 1255, lot 126)]
+agentcorekit : dispatcher Nom == 'COUNTERREGKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/counter_reg.gd')
+TOOL counterreg_add -> _h_append (mode add, plafond 256)
+TOOL counterreg_export -> _h_export
+cmdkit COMMANDS : /counterregkit
+i18n fr/en : 2 cles 'COUNTERREGKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

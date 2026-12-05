@@ -1,0 +1,1 @@
+kit: 25761\nvolet: 258\nlot: 2577\nnomkit: pourpreguardkit\ngdb: pourpreguard\nchemin: ia/pourpre/pourpreguard.gd\nversion: 26760\nden: 26000\nresume: Pourpres de cardinal : sentinelle a seuils avec reprise mesuree pour la famille pourpre, acteur direct du volet 258.\noutils: pourpreguard_run, pourpreguard_report\n

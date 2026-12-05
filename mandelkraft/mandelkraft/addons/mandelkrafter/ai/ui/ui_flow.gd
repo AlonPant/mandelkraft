@@ -12,7 +12,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_uiflow_goto(args: Dictionary) -> Dictionary:
-	var ecran: String = String(args.get("ecran", "")).strip_edges()
+	var ecran: String = str(args.get("ecran", "")).strip_edges()
 	if not ECRANS.has(ecran):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "ecran inconnu : " + ecran + " (ecrans : " + ", ".join(ECRANS) + ")"}
@@ -29,7 +29,7 @@ func _t_uiflow_back(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "pas d ecran precedent dans l historique"}
 	entrees.pop_at(entrees.size() - 1)
 	var precedent: Dictionary = entrees[entrees.size() - 1]
-	var ecran: String = String(precedent.get("ecran", ""))
+	var ecran: String = str(precedent.get("ecran", ""))
 	config["courant"] = ecran
 	_sauver()
 	return {"ok": true, "resultat": "retour a l ecran : " + ecran, "error": ""}
@@ -84,7 +84,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -121,7 +121,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

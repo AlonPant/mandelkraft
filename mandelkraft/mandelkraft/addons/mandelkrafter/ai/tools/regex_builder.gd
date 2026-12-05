@@ -23,7 +23,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_regexbuilder_build(args: Dictionary) -> Dictionary:
@@ -35,11 +35,11 @@ func _t_regexbuilder_build(args: Dictionary) -> Dictionary:
 	var morceaux: Array = []
 	var explication: Array = []
 	for n: String in noms:
-		var nom: String = String(n)
+		var nom: String = str(n)
 		if not MOTIFS.has(nom):
 			return {"ok": false, "resultat": "", "error": "motif inconnu : " + nom}
-		morceaux.append(String(MOTIFS[nom]))
-		explication.append(nom + " -> " + String(MOTIFS[nom]))
+		morceaux.append(str(MOTIFS[nom]))
+		explication.append(nom + " -> " + str(MOTIFS[nom]))
 	var regex: String = "^" + "".join(morceaux) + "$"
 	motifs_batis.append(regex)
 	_sauver()
@@ -47,7 +47,7 @@ func _t_regexbuilder_build(args: Dictionary) -> Dictionary:
 
 func _t_regexbuilder_test(args: Dictionary) -> Dictionary:
 	## teste une regex sur des exemples.
-	var regex: String = String(args.get("regex", ""))
+	var regex: String = str(args.get("regex", ""))
 	var exemples: Array = args.get("exemples", [])
 	if regex == "" or exemples.is_empty():
 		stats["refus"] = int(stats["refus"]) + 1
@@ -57,7 +57,7 @@ func _t_regexbuilder_test(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "regex invalide"}
 	var resultats: Array = []
 	for e: String in exemples:
-		var s: String = String(e)
+		var s: String = str(e)
 		resultats.append(s + " : " + ("ok" if re.search(s) != null else "non"))
 	return {"ok": true, "resultat": "\n".join(resultats), "error": ""}
 
@@ -91,34 +91,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "regexbuilder_build", "motifs": ["nombre"]})
-if not bool(r1.get("ok", false)) or String(r1.get("regex", "")) != "^[0-9]+$":
-	echecs += 1
-	notes.append("motif nombre attendu")
-var r2: Dictionary = run({"action": "regexbuilder_build", "motifs": ["inconnu"]})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("motif inconnu accepte")
-var r3: Dictionary = run({"action": "regexbuilder_test", "regex": "^[0-9]+$", "exemples": ["42", "abc"]})
-if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("42 : ok"):
-	echecs += 1
-	notes.append("test regex attendu")
-	var rex: Dictionary = run({"action": "regexbuilder_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_regexbuilder_build({"motifs": ["nombre"]})
+	if not bool(r1.get("ok", false)) or str(r1.get("regex", "")) != "^[0-9]+$":
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: RegexBuilder = RegexBuilder.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("motif nombre attendu")
+	var r2: Dictionary = _t_regexbuilder_build({"motifs": ["inconnu"]})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("motif inconnu accepte")
+	var r3: Dictionary = _t_regexbuilder_test({"regex": "^[0-9]+$", "exemples": ["42", "abc"]})
+	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("42 : ok"):
+		echecs += 1
+		notes.append("test regex attendu")
+		var rex: Dictionary = _t_regexbuilder_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: RegexBuilder = RegexBuilder.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "motifs_batis": motifs_batis, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("motifs_batis") and typeof(d["motifs_batis"]) == TYPE_ARRAY:
 		motifs_batis = d["motifs_batis"]
@@ -132,7 +132,7 @@ func _t_regexbuilder_export(args: Dictionary) -> Dictionary:
 
 func _t_regexbuilder_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

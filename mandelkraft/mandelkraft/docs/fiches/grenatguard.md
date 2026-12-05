@@ -1,0 +1,10 @@
+kit=13525
+ver=14524
+den=14000
+lot=1353.4
+volet=136
+nomkit=grenatguardkit
+gdb=grenatguard
+cls=GRENATGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/grenat/grenatguard.gd
+resume=metier grenatguard : Grenats de lavoir : sentinelle a seuils avec reprise mesuree pour la famille grenat, acteur direct du volet 136.

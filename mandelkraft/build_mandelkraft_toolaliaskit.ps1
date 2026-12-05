@@ -17,8 +17,8 @@
 #       var ta_inst: RefCounted = load(ta_path).new()
 #       var ta_res: Dictionary = ta_inst.call("run", args)
 #       if not bool(ta_res.get("ok", false)):
-#           return "ERROR: " + str(ta_res.get("error", ""))
-#       return "OK: " + str(ta_res.get("resultat", ""))
+#           return "ERROR: " + String(ta_res.get("error", ""))
+#       return "OK: " + String(ta_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -106,43 +106,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "toolalias_add", "alias": "pk", "canonique": "patchkit"})
+	var r1: Dictionary = _t_toolalias_add({"alias": "pk", "canonique": "patchkit"})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("add en echec")
-	var r2: Dictionary = run({"action": "toolalias_add", "alias": "pk", "canonique": "autre"})
+	var r2: Dictionary = _t_toolalias_add({"alias": "pk", "canonique": "autre"})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("ambiguite acceptee")
-	var r3: Dictionary = run({"action": "toolalias_resolve", "alias": "pk"})
+	var r3: Dictionary = _t_toolalias_resolve({"alias": "pk"})
 	if not bool(r3.get("ok", false)) or str(r3.get("canonique", "")) != "patchkit":
 		echecs += 1
 		notes.append("resolution attendue")
-	var rex: Dictionary = run({"action": "toolalias_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolAlias = ToolAlias.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_toolalias_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolAlias = ToolAlias.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "alias": alias, "entrees": entrees}
@@ -209,6 +197,125 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$ToolAliasTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_add_et_resolve(): echecs += 1
+	if not test_ambiguite_refusee(): echecs += 1
+	if not test_readdition_idempotente(): echecs += 1
+	if not test_resolve_sans_alias(): echecs += 1
+	if not test_champ_manquant(): echecs += 1
+	if not test_alias_manquant(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[TOOLALIASKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[TOOLALIASKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_toolaliaskit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> ToolAlias:
+	return ToolAlias.new("user://t_toolaliaskit/etat.json", Callable())
+
+func test_add_et_resolve() -> bool:
+	var k: ToolAlias = _k()
+	k.run({"action": "toolalias_add", "alias": "pk", "canonique": "patchkit"})
+	var r: Dictionary = k.run({"action": "toolalias_resolve", "alias": "pk"})
+	if str(r.get("canonique", "")) != "patchkit":
+		return false
+	return true
+
+func test_ambiguite_refusee() -> bool:
+	var k: ToolAlias = _k()
+	k.run({"action": "toolalias_add", "alias": "pk", "canonique": "patchkit"})
+	var r: Dictionary = k.run({"action": "toolalias_add", "alias": "pk", "canonique": "packkit"})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_readdition_idempotente() -> bool:
+	var k: ToolAlias = _k()
+	k.run({"action": "toolalias_add", "alias": "pk", "canonique": "patchkit"})
+	var r: Dictionary = k.run({"action": "toolalias_add", "alias": "pk", "canonique": "patchkit"})
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_resolve_sans_alias() -> bool:
+	var k: ToolAlias = _k()
+	var r: Dictionary = k.run({"action": "toolalias_resolve", "alias": "inconnu"})
+	if not bool(r.get("ok", false)) or str(r.get("canonique", "")) != "inconnu":
+		return false
+	return true
+
+func test_champ_manquant() -> bool:
+	var k: ToolAlias = _k()
+	var r: Dictionary = k.run({"action": "toolalias_add", "alias": "", "canonique": "c"})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_alias_manquant() -> bool:
+	var k: ToolAlias = _k()
+	var r: Dictionary = k.run({"action": "toolalias_resolve", "alias": ""})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_toolaliaskit/persist.json"
+	var k1: ToolAlias = ToolAlias.new(chemin_etat, Callable())
+	k1.run({"action": "toolalias_add", "alias": "p", "canonique": "patchkit"})
+	var k2: ToolAlias = ToolAlias.new(chemin_etat, Callable())
+	if str(k2.alias.get("p", "")) != "patchkit":
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: ToolAlias = ToolAlias.new("user://t_toolaliaskit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: ToolAlias = ToolAlias.new("user://t_toolaliaskit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "toolalias_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: ToolAlias = ToolAlias.new("user://t_toolaliaskit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "toolalias_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "toolalias_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: ToolAlias = ToolAlias.new("user://t_toolaliaskit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "toolalias_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "toolalias_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/tool_alias.gd" $ToolAlias

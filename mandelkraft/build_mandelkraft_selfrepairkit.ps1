@@ -135,6 +135,13 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+func _empreinte(txt: String) -> int:
+	var total: int = 0
+	var i: int = 0
+	while i < txt.length():
+		total = int((total * 31 + txt.unicode_at(i)) % 2147483647)
+		i += 1
+	return total
 func self_test() -> String:
 	var plan: Array = [[{"empreintes": "a.gd:aaa,b.gd:bbb", "action": "selfrepair_scan"}, false], [{"fichier": "a.gd", "monolithe": "base", "action": "selfrepair_fix"}, false]]
 	for p: Array in plan:

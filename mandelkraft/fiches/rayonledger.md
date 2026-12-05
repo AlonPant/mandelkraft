@@ -1,0 +1,1 @@
+kit: 25990\nvolet: 260\nlot: 2599\nnomkit: rayonledgerkit\ngdb: rayonledger\nchemin: ia/rayon/rayonledger.gd\nversion: 26989\nden: 26000\nresume: Rayons de miel : etat des evenements horodate pour la famille rayon, acteur direct du volet 260.\noutils: rayonledger_run, rayonledger_report\n

@@ -39,7 +39,7 @@ func _t_evalregress_run(args: Dictionary) -> Dictionary:
 		if m.size() == 2:
 			d_avant[m[0].strip_edges()] = int(m[1])
 	for paire: String in apres.split(","):
-		var m: PackedStringArray = paire.strip_edges().split(":")
+		m = paire.strip_edges().split(":")
 		if m.size() == 2:
 			d_apres[m[0].strip_edges()] = int(m[1])
 	differences.clear()

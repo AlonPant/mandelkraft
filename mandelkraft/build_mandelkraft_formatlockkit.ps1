@@ -190,6 +190,7 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
+
 '@
 $FormatLockTest = @'
 # test formatlockkit - banc v6-66
@@ -295,6 +296,7 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/format_lock.gd" $FormatLock

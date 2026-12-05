@@ -1,0 +1,10 @@
+kit=13107
+ver=14106
+den=14000
+lot=1311.6
+volet=132
+nomkit=albatreguardkit
+gdb=albatreguard
+cls=ALBATREGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/albatre/albatreguard.gd
+resume=metier albatreguard : Albatres de bain : sentinelle a seuils avec reprise mesuree pour la famille albatre, acteur direct du volet 132.

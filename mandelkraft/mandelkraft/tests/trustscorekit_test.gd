@@ -82,7 +82,7 @@ func test_report_vide() -> bool:
 	var r: Dictionary = k.run({"action": "trustscore_report"})
 	if not bool(r.get("ok", false)):
 		return false
-	if not String(r.get("resultat", "")).contains("aucune decision"):
+	if not str(r.get("resultat", "")).contains("aucune decision"):
 		return false
 	return true
 
@@ -107,12 +107,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "trustscore_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: TrustScore = TrustScore.new("user://t_trustscorekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "trustscore_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "trustscore_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

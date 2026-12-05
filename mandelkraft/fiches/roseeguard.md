@@ -1,0 +1,1 @@
+kit: 25961\nvolet: 260\nlot: 2597\nnomkit: roseeguardkit\ngdb: roseeguard\nchemin: ia/rosee/roseeguard.gd\nversion: 26960\nden: 26000\nresume: Rosees de matin : sentinelle a seuils avec reprise mesuree pour la famille rosee, acteur direct du volet 260.\noutils: roseeguard_run, roseeguard_report\n

@@ -1,0 +1,10 @@
+kit=14056
+ver=15055
+den=15000
+lot=1406.5
+volet=141
+nomkit=safransealkit
+gdb=safranseal
+cls=SAFRANSEALKIT
+chemin=addons/mandelkrafter/ai/kits/safran/safranseal.gd
+resume=metier safranseal : Safrans de trempe : registre canonique signe pour la famille safran, acteur direct du volet 141.

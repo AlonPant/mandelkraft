@@ -17,8 +17,8 @@
 #       var hi_inst: RefCounted = load(hi_path).new()
 #       var hi_res: Dictionary = hi_inst.call("run", args)
 #       if not bool(hi_res.get("ok", false)):
-#           return "ERROR: " + str(hi_res.get("error", ""))
-#       return "OK: " + str(hi_res.get("resultat", ""))
+#           return "ERROR: " + String(hi_res.get("error", ""))
+#       return "OK: " + String(hi_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -99,43 +99,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
+	var r1: Dictionary = _t_hashid_make({"type": "fichier", "contenu": "a.gd"})
 	if not bool(r1.get("ok", false)) or not str(r1.get("id", "")).begins_with("f-"):
 		echecs += 1
 		notes.append("id fichier attendu")
-	var r2: Dictionary = run({"action": "hashid_make", "type": "zz", "contenu": "x"})
+	var r2: Dictionary = _t_hashid_make({"type": "zz", "contenu": "x"})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("type inconnu accepte")
-	var r3: Dictionary = run({"action": "hashid_make", "type": "mission", "contenu": "m1"})
+	var r3: Dictionary = _t_hashid_make({"type": "mission", "contenu": "m1"})
 	if not bool(r3.get("ok", false)) or not str(r3.get("id", "")).begins_with("m-"):
 		echecs += 1
 		notes.append("id mission attendu")
-	var rex: Dictionary = run({"action": "hashid_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: HashId = HashId.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_hashid_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: HashId = HashId.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "ids": ids, "entrees": entrees}
@@ -202,6 +190,123 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$HashIdTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_prefixe_fichier(): echecs += 1
+	if not test_prefixe_mission(): echecs += 1
+	if not test_prefixe_tool(): echecs += 1
+	if not test_deterministe(): echecs += 1
+	if not test_type_inconnu(): echecs += 1
+	if not test_longueur(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[HASHIDKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[HASHIDKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_hashidkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> HashId:
+	return HashId.new("user://t_hashidkit/etat.json", Callable())
+
+func test_prefixe_fichier() -> bool:
+	var k: HashId = _k()
+	var r: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
+	if not str(r.get("id", "")).begins_with("f-"):
+		return false
+	return true
+
+func test_prefixe_mission() -> bool:
+	var k: HashId = _k()
+	var r: Dictionary = k.run({"action": "hashid_make", "type": "mission", "contenu": "m1"})
+	if not str(r.get("id", "")).begins_with("m-"):
+		return false
+	return true
+
+func test_prefixe_tool() -> bool:
+	var k: HashId = _k()
+	var r: Dictionary = k.run({"action": "hashid_make", "type": "tool", "contenu": "t1"})
+	if not str(r.get("id", "")).begins_with("t-"):
+		return false
+	return true
+
+func test_deterministe() -> bool:
+	var k: HashId = _k()
+	var r1: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
+	var r2: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
+	if str(r1.get("id", "")) != str(r2.get("id", "")):
+		return false
+	return true
+
+func test_type_inconnu() -> bool:
+	var k: HashId = _k()
+	var r: Dictionary = k.run({"action": "hashid_make", "type": "zz", "contenu": "x"})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_longueur() -> bool:
+	var k: HashId = _k()
+	var r: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
+	if str(r.get("id", "")).length() != 2 + LONGUEUR_EMPREINTE:
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_hashidkit/persist.json"
+	var k1: HashId = HashId.new(chemin_etat, Callable())
+	k1.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
+	var k2: HashId = HashId.new(chemin_etat, Callable())
+	if k2.ids.size() != 1:
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: HashId = HashId.new("user://t_hashidkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: HashId = HashId.new("user://t_hashidkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "hashid_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: HashId = HashId.new("user://t_hashidkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "hashid_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "hashid_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: HashId = HashId.new("user://t_hashidkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "hashid_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "hashid_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/hash_id.gd" $HashId

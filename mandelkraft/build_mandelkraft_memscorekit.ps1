@@ -97,11 +97,11 @@ func reclasse(nb: int) -> Array:
 	var resultats: Array = []
 	if nb <= 0: return resultats
 	var triees: Array = []
-	for cle in _scores.keys(): triees.append({"cle": String(cle), "score": score(String(cle)), "ms": int(_scores[cle]["ms"])})
+	for cle in _scores.keys(): triees.append({"cle": str(cle), "score": score(str(cle)), "ms": int(_scores[cle]["ms"])})
 	triees.sort_custom(func(a, b): return int(a["score"]) > int(b["score"]) or (int(a["score"]) == int(b["score"]) and int(a["ms"]) < int(b["ms"])))
 	for i in range(triees.size()):
 		if resultats.size() >= nb or resultats.size() >= RECLASSE_MAX: break
-		resultats.append(String(triees[i]["cle"]))
+		resultats.append(str(triees[i]["cle"]))
 	return resultats
 func oublie(cle: String) -> bool:
 	if not _scores.has(cle): return false
@@ -146,12 +146,12 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["note", "consulte", "score", "reclasse", "oublie", "rapport", "sauve_etat", "charge_etat", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func memscore_ops_outil(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
+	var action: String = str(args.get("action", ""))
 	if action == "note":
-		var fait: bool = note(String(args.get("cle", "")), bool(args.get("decision", false)))
+		var fait: bool = note(str(args.get("cle", "")), bool(args.get("decision", false)))
 		return {"ok": fait, "resultat": fait, "error": ""}
 	if action == "reclasse":
 		var cles: Array = reclasse(int(args.get("nb", 0)))
@@ -160,11 +160,11 @@ func memscore_ops_outil(args: Dictionary) -> Dictionary:
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"rapport": rapport, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "note": return note(String(args.get("cle", "")), bool(args.get("decision", false)))
-	if action == "consulte": return consulte(String(args.get("cle", "")))
-	if action == "score": return score(String(args.get("cle", "")))
+	if action == "note": return note(str(args.get("cle", "")), bool(args.get("decision", false)))
+	if action == "consulte": return consulte(str(args.get("cle", "")))
+	if action == "score": return score(str(args.get("cle", "")))
 	if action == "reclasse": return reclasse(int(args.get("nb", 0)))
-	if action == "oublie": return oublie(String(args.get("cle", "")))
+	if action == "oublie": return oublie(str(args.get("cle", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -201,9 +201,9 @@ func test_reclasse() -> bool:
 	frache.consulte("fort")
 	frache.consulte("moyen")
 	var cles: Array = frache.reclasse(3)
-	var ok: bool = cles.size() == 3 and String(cles[0]) == "fort" and String(cles[1]) == "moyen" and String(cles[2]) == "faible"
+	var ok: bool = cles.size() == 3 and str(cles[0]) == "fort" and str(cles[1]) == "moyen" and str(cles[2]) == "faible"
 	ok = ok and frache.reclasse(0).is_empty() and frache.reclasse(-1).is_empty() and frache.reclasse(100).size() == 3
-	return ok and frache.oublie("fort") and String(frache.reclasse(3)[0]) == "moyen" and not frache.oublie("fort")
+	return ok and frache.oublie("fort") and str(frache.reclasse(3)[0]) == "moyen" and not frache.oublie("fort")
 func test_plafonds() -> bool:
 	var frache = get_script().new()
 	for i in range(CLES_MAX):
@@ -237,7 +237,7 @@ func test_run() -> bool:
 	var mauvais = frache.run("memscore_ops", {"action": "inconnue"})
 	ok = ok and (mauvais is Dictionary) and not bool(mauvais["ok"]) and frache.run("memscore_ops", {}).has("error")
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and noms.has("note") and noms.has(String(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
+	ok = ok and noms.has("note") and noms.has(str(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
 	return ok and frache.run("consulte", {"cle": "k"}) == 1 and frache.run("score", {"cle": "k"}) == 110 and frache.run("oublie", {"cle": "k"}) == true
 '@
 $DocMd = @'

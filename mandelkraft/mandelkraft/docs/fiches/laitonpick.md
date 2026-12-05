@@ -1,0 +1,10 @@
+kit=13077
+ver=14076
+den=14000
+lot=1308.6
+volet=131
+nomkit=laitonpickkit
+gdb=laitonpick
+cls=LAITONPICKKIT
+chemin=addons/mandelkrafter/ai/kits/laiton/laitonpick.gd
+resume=metier laitonpick : Laitons de rocade : echantillonneur selectif pondere pour la famille laiton, acteur direct du volet 131.

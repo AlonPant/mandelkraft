@@ -1,0 +1,1 @@
+kit: 25875\nvolet: 259\nlot: 2588\nnomkit: quartzgatekit\ngdb: quartzgate\nchemin: ia/quartz/quartzgate.gd\nversion: 26874\nden: 26000\nresume: Quartz de filon : porte d acces avec erreurs explicites et reprise a la barre pour la famille quartz, acteur direct du volet 259.\noutils: quartzgate_run, quartzgate_report\n

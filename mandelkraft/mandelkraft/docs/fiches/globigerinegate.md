@@ -1,0 +1,10 @@
+kit=13484
+ver=14483
+den=14000
+lot=1349.3
+volet=135
+nomkit=globigerinegatekit
+gdb=globigerinegate
+cls=GLOBIGERINEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/globigerine/globigerinegate.gd
+resume=metier globigerinegate : Globigerines de huche : porte d acces avec erreurs explicites et reprise a la barre pour la famille globigerine, acteur direct du volet 135.

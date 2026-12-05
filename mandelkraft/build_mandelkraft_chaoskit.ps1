@@ -35,6 +35,8 @@ class MetierChaosKit:
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	const PANNES: Array = ["latence reseau", "fichier manquant", "reponse tronquee", "quota depasse", "processus muet"]
 	var injections: Array = []
+	const ACTIONS: Array = ["chaos_inject", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"chaos_inject": "_t_chaos_inject", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_chaos_inject(args: Dictionary) -> Dictionary:
 		var graine: int = int(args.get("graine", 0))
 		if graine < 0:
@@ -54,8 +56,6 @@ class MetierChaosKit:
 		return {"ok": true, "resultat": "pannes injectees (simulees) : " + ", ".join(parties), "error": ""}
 	func detail_rapport() -> String:
 		return "injections de chaos : " + str(injections.size()) + " (aucun effet reel)"
-	const ACTIONS: Array = ["chaos_inject", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"chaos_inject": "_t_chaos_inject", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -143,8 +143,7 @@ func _t_chaos_inject(args: Dictionary) -> Dictionary:
 	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_chaos_inject_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierChaosKit = MetierChaosKit.new()
-	var rs: String = met.self_test()
-	var rep: Dictionary = {"ok": rs == "", "resultat": rs, "error": rs}
+	var rep: Dictionary = met.self_test()
 	if bool(rep.get("ok", false)):
 		entrees.append("chaos_inject_bilan : metier sain")
 		var rb: String = str(rep.get("resultat", ""))
@@ -290,7 +289,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -354,6 +352,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$ChaosKitTest = @'
 extends RefCounted
 func test_chaos_inject() -> String:
 	var k: ChaosKit = ChaosKit.new()
@@ -550,8 +549,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/chaoskit.gd" $ChaosKit

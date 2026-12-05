@@ -1,0 +1,1 @@
+kit: 25767\nvolet: 258\nlot: 2577\nnomkit: pourprelogkit\ngdb: pourprelog\nchemin: ia/pourpre/pourprelog.gd\nversion: 26766\nden: 26000\nresume: Pourpres de cardinal : journal avec rotation et lecture rejouable pour la famille pourpre, acteur direct du volet 258.\noutils: pourprelog_run, pourprelog_report\n

@@ -38,8 +38,6 @@ class MetierLorem:
 	const OBJETS: PackedStringArray = ["noyau", "panneau", "module", "tampon", "relais", "capteur", "verrou", "sonde", "circuit", "reseau"]
 	const ADJ_PHRASE: PackedStringArray = ["Le module", "Cette scene", "Le tampon", "Ce panneau", "La boucle", "Le signal"]
 
-	var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
-
 	func run(args: Dictionary) -> Dictionary:
 		var type: String = str(args.get("type", "nom"))
 		var n: int = int(args.get("n", 5))
@@ -354,7 +352,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -418,6 +415,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$LoremTest = @'
 extends RefCounted
 func test_lorem_run() -> String:
 	var k: Lorem = Lorem.new()
@@ -614,8 +612,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/loremkit.gd" $Lorem

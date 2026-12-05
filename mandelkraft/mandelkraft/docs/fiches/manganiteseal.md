@@ -1,0 +1,10 @@
+kit=13692
+ver=14691
+den=14000
+lot=1370.1
+volet=137
+nomkit=manganitesealkit
+gdb=manganiteseal
+cls=MANGANITESEALKIT
+chemin=addons/mandelkrafter/ai/kits/manganite/manganiteseal.gd
+resume=metier manganiteseal : Manganites de paravent : registre canonique signe pour la famille manganite, acteur direct du volet 137.

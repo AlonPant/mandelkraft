@@ -1,0 +1,10 @@
+kit=13060
+ver=14059
+den=14000
+lot=1306.9
+volet=131
+nomkit=jouetfoldkit
+gdb=jouetfold
+cls=JOUETFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/jouet/jouetfold.gd
+resume=metier jouetfold : Jouets de prisme : pliage de cas identiques avec consommation pour la famille jouet, acteur direct du volet 131.

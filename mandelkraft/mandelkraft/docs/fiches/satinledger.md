@@ -1,0 +1,10 @@
+kit=14071
+ver=15070
+den=15000
+lot=1408
+volet=141
+nomkit=satinledgerkit
+gdb=satinledger
+cls=SATINLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/satin/satinledger.gd
+resume=metier satinledger : Satins de vase : etat des evenements horodate pour la famille satin, acteur direct du volet 141.

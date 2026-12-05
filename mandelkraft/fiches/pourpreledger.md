@@ -1,0 +1,1 @@
+kit: 25762\nvolet: 258\nlot: 2577\nnomkit: pourpreledgerkit\ngdb: pourpreledger\nchemin: ia/pourpre/pourpreledger.gd\nversion: 26761\nden: 26000\nresume: Pourpres de cardinal : etat des evenements horodate pour la famille pourpre, acteur direct du volet 258.\noutils: pourpreledger_run, pourpreledger_report\n

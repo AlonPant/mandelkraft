@@ -34,13 +34,11 @@ class MetierAllocWatch:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var sites: Dictionary = {}
+	const ACTIONS: Array = ["allocwatch_note", "allocwatch_top", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"allocwatch_note": "_t_allocwatch_note", "allocwatch_top": "_t_allocwatch_top", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_allocwatch_note(args: Dictionary) -> Dictionary:
 		var site: String = str(args.get("site", "")).strip_edges()
 		var taille: int = int(args.get("taille", 0))
-		if site == "":
-			site = "demo"
-		if taille <= 0:
-			taille = 1024
 		if site == "" or taille <= 0:
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : site=<nom>;taille=<octets>"}
@@ -55,8 +53,6 @@ class MetierAllocWatch:
 		return "sites d allocation : " + str(sites.size()) + "/" + str(PLAFOND)
 	func _t_allocwatch_top(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["allocwatch_note", "allocwatch_top", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"allocwatch_note": "_t_allocwatch_note", "allocwatch_top": "_t_allocwatch_top", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -305,7 +301,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -369,6 +364,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$AllocWatchTest = @'
 extends RefCounted
 func test_allocwatch_note() -> String:
 	var k: AllocWatch = AllocWatch.new()
@@ -565,7 +561,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/allocwatchkit.gd" $AllocWatch

@@ -35,7 +35,7 @@ func test_scan_detecte() -> bool:
 	k.run({"action": "successpattern_record", "steps": ["lire", "patcher"], "succes": true})
 	k.run({"action": "successpattern_record", "steps": ["lire", "patcher"], "succes": true})
 	var r: Dictionary = k.run({"action": "successpattern_scan"})
-	if not String(r.get("resultat", "")).contains("lire->patcher"):
+	if not str(r.get("resultat", "")).contains("lire->patcher"):
 		return false
 	return true
 
@@ -43,7 +43,7 @@ func test_scan_sous_seuil() -> bool:
 	var k: SuccessPattern = _k()
 	k.run({"action": "successpattern_record", "steps": ["a", "b"], "succes": true})
 	var r: Dictionary = k.run({"action": "successpattern_scan"})
-	if not String(r.get("resultat", "")).contains("aucun pattern"):
+	if not str(r.get("resultat", "")).contains("aucun pattern"):
 		return false
 	return true
 
@@ -52,7 +52,7 @@ func test_echecs_ignores() -> bool:
 	k.run({"action": "successpattern_record", "steps": ["a", "b"], "succes": false})
 	k.run({"action": "successpattern_record", "steps": ["a", "b"], "succes": false})
 	var r: Dictionary = k.run({"action": "successpattern_scan"})
-	if not String(r.get("resultat", "")).contains("aucun pattern"):
+	if not str(r.get("resultat", "")).contains("aucun pattern"):
 		return false
 	return true
 
@@ -61,7 +61,7 @@ func test_replication_jamais_automatique() -> bool:
 	k.run({"action": "successpattern_record", "steps": ["a"], "succes": true})
 	k.run({"action": "successpattern_record", "steps": ["a"], "succes": true})
 	var r: Dictionary = k.run({"action": "successpattern_scan"})
-	if not String(r.get("resultat", "")).contains("jamais automatique"):
+	if not str(r.get("resultat", "")).contains("jamais automatique"):
 		return false
 	return true
 
@@ -75,7 +75,7 @@ func test_steps_vides() -> bool:
 func test_list_vide() -> bool:
 	var k: SuccessPattern = _k()
 	var r: Dictionary = k.run({"action": "successpattern_list"})
-	if not String(r.get("resultat", "")).contains("aucun pattern"):
+	if not str(r.get("resultat", "")).contains("aucun pattern"):
 		return false
 	return true
 
@@ -100,12 +100,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "successpattern_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: SuccessPattern = SuccessPattern.new("user://t_successpatternkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "successpattern_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "successpattern_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

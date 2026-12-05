@@ -33,7 +33,7 @@ func _k() -> Pager:
 func test_une_page() -> bool:
 	var k: Pager = _k()
 	var r: Dictionary = k.run({"action": "pager_open", "texte": "a\nb"})
-	if not String(r.get("resultat", "")).contains("page 1/1"):
+	if not str(r.get("resultat", "")).contains("page 1/1"):
 		return false
 	return true
 
@@ -43,7 +43,7 @@ func test_plusieurs_pages() -> bool:
 	for i: int in range(45):
 		gros += "l" + str(i) + "\n"
 	var r: Dictionary = k.run({"action": "pager_open", "texte": gros})
-	if not String(r.get("resultat", "")).contains("page 1/3"):
+	if not str(r.get("resultat", "")).contains("page 1/3"):
 		return false
 	return true
 
@@ -53,7 +53,7 @@ func test_page_demandee() -> bool:
 	for i: int in range(45):
 		gros += "l" + str(i) + "\n"
 	var r: Dictionary = k.run({"action": "pager_open", "texte": gros, "page": 1})
-	if not String(r.get("resultat", "")).contains("page 2/3"):
+	if not str(r.get("resultat", "")).contains("page 2/3"):
 		return false
 	return true
 
@@ -61,7 +61,7 @@ func test_recherche_trouvee() -> bool:
 	var k: Pager = _k()
 	k.run({"action": "pager_open", "texte": "alpha\nbeta"})
 	var r: Dictionary = k.run({"action": "pager_search", "motif": "beta"})
-	if not String(r.get("resultat", "")).contains("lignes : 2"):
+	if not str(r.get("resultat", "")).contains("lignes : 2"):
 		return false
 	return true
 
@@ -69,7 +69,7 @@ func test_recherche_absente() -> bool:
 	var k: Pager = _k()
 	k.run({"action": "pager_open", "texte": "alpha"})
 	var r: Dictionary = k.run({"action": "pager_search", "motif": "omega"})
-	if not String(r.get("resultat", "")).contains("aucune occurrence"):
+	if not str(r.get("resultat", "")).contains("aucune occurrence"):
 		return false
 	return true
 
@@ -101,12 +101,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "pager_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Pager = Pager.new("user://t_pagerkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "pager_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "pager_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

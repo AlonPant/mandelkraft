@@ -1,0 +1,10 @@
+kit=13560
+ver=14559
+den=14000
+lot=1356.9
+volet=136
+nomkit=hennefoldkit
+gdb=hennefold
+cls=HENNEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/henne/hennefold.gd
+resume=metier hennefold : Hennes de manteau : pliage de cas identiques avec consommation pour la famille henne, acteur direct du volet 136.

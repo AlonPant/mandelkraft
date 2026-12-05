@@ -1,0 +1,10 @@
+kit=13751
+ver=14750
+den=14000
+lot=1376
+volet=138
+nomkit=mosaiquemarkkit
+gdb=mosaiquemark
+cls=MOSAIQUEMARKKIT
+chemin=addons/mandelkrafter/ai/kits/mosaique/mosaiquemark.gd
+resume=metier mosaiquemark : Mosaiques de pinceau : marqueur et recherche rapide par empreinte pour la famille mosaique, acteur direct du volet 138.

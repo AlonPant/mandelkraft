@@ -1,0 +1,10 @@
+kit=13052
+ver=14051
+den=14000
+lot=1306.1
+volet=131
+nomkit=jouetguardkit
+gdb=jouetguard
+cls=JOUETGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/jouet/jouetguard.gd
+resume=metier jouetguard : Jouets de prisme : sentinelle a seuils avec reprise mesuree pour la famille jouet, acteur direct du volet 131.

@@ -1,0 +1,10 @@
+kit=13480
+ver=14479
+den=14000
+lot=1348.9
+volet=135
+nomkit=girofleguardkit
+gdb=girofleguard
+cls=GIROFLEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/girofle/girofleguard.gd
+resume=metier girofleguard : Girofles de grenaille : sentinelle a seuils avec reprise mesuree pour la famille girofle, acteur direct du volet 135.

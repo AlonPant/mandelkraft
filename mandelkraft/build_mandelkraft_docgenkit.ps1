@@ -222,6 +222,7 @@ class MetierDocGen2:
 		return rx
 
 	func extract_file(chemin: String) -> Dictionary:
+		var doc: Dictionary = {"chemin": chemin, "classe": "", "herite": "", "methodes": [], "signaux": []}
 		var out: Dictionary = {"ok": false, "error": "", "doc": {}}
 		if not chemin.ends_with(".gd"):
 			out["error"] = "fichier non gdscript : " + chemin
@@ -239,7 +240,6 @@ class MetierDocGen2:
 		if lignes.size() > MAX_LINES:
 			out["error"] = "fichier trop volumineux (" + str(lignes.size()) + " lignes)"
 			return out
-		var doc: Dictionary = {"chemin": chemin, "classe": "", "herite": "", "methodes": [], "signaux": []}
 		var docs_pend: Array = []
 		var rx_class: RegEx = _re("^class_name\\s+([A-Za-z_][A-Za-z0-9_]*)")
 		var rx_ext: RegEx = _re("^extends\\s+([A-Za-z_][A-Za-z0-9_]*)")
@@ -275,11 +275,11 @@ class MetierDocGen2:
 		return out
 
 	func extract_dir(racine: String, profondeur: int = MAX_DEPTH) -> Dictionary:
+		var docs: Dictionary = {}
 		var out: Dictionary = {"ok": false, "error": "", "docs": {}, "fichiers": 0}
 		if racine.is_empty():
 			out["error"] = "racine vide"
 			return out
-		var docs: Dictionary = {}
 		var nb: int = _scan(racine, clampi(profondeur, 1, MAX_DEPTH), docs, 0)
 		out["ok"] = true
 		out["docs"] = docs
@@ -674,7 +674,7 @@ func aide() -> String:
 	return "\n".join(lignes)
 func reset_etat() -> String:
 	config.clear()
-	entrees = []
+	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
 		_sauver()
@@ -683,7 +683,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -747,6 +746,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$DocGenTest = @'
 extends RefCounted
 func test_docgen_run() -> String:
 	var k: DocGen = DocGen.new()
@@ -943,8 +943,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/docgenkit.gd" $DocGen

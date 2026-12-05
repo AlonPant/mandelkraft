@@ -1,0 +1,1 @@
+kit: 25969\nvolet: 260\nlot: 2597\nnomkit: roseefoldkit\ngdb: roseefold\nchemin: ia/rosee/roseefold.gd\nversion: 26968\nden: 26000\nresume: Rosees de matin : pliage de cas identiques avec consommation pour la famille rosee, acteur direct du volet 260.\noutils: roseefold_run, roseefold_report\n

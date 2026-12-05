@@ -1,0 +1,10 @@
+kit=13549
+ver=14548
+den=14000
+lot=1355.8
+volet=136
+nomkit=helleborelogkit
+gdb=helleborelog
+cls=HELLEBORELOGKIT
+chemin=addons/mandelkrafter/ai/kits/hellebore/helleborelog.gd
+resume=metier helleborelog : Hellebores de lumiere : journal avec rotation et lecture rejouable pour la famille hellebore, acteur direct du volet 136.

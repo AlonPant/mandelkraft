@@ -1,0 +1,10 @@
+kit=13759
+ver=14758
+den=14000
+lot=1376.8
+volet=138
+nomkit=mosaiquepickkit
+gdb=mosaiquepick
+cls=MOSAIQUEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/mosaique/mosaiquepick.gd
+resume=metier mosaiquepick : Mosaiques de pinceau : echantillonneur selectif pondere pour la famille mosaique, acteur direct du volet 138.

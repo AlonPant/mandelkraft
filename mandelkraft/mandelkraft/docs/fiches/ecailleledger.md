@@ -1,0 +1,10 @@
+kit=13371
+ver=14370
+den=14000
+lot=1338
+volet=134
+nomkit=ecailleledgerkit
+gdb=ecailleledger
+cls=ECAILLELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/ecaille/ecailleledger.gd
+resume=metier ecailleledger : Ecailles de four : etat des evenements horodate pour la famille ecaille, acteur direct du volet 134.

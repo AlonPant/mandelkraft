@@ -1,0 +1,10 @@
+kit=13065
+ver=14064
+den=14000
+lot=1307.4
+volet=131
+nomkit=kimonosealkit
+gdb=kimonoseal
+cls=KIMONOSEALKIT
+chemin=addons/mandelkrafter/ai/kits/kimono/kimonoseal.gd
+resume=metier kimonoseal : Kimonos de pulpe : registre canonique signe pour la famille kimono, acteur direct du volet 131.

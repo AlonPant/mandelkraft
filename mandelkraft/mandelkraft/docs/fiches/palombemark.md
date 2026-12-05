@@ -1,0 +1,10 @@
+kit=13879
+ver=14878
+den=14000
+lot=1388.8
+volet=139
+nomkit=palombemarkkit
+gdb=palombemark
+cls=PALOMBEMARKKIT
+chemin=addons/mandelkrafter/ai/kits/palombe/palombemark.gd
+resume=metier palombemark : Palombes de rideau : marqueur et recherche rapide par empreinte pour la famille palombe, acteur direct du volet 139.

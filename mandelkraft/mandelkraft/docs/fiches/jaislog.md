@@ -1,0 +1,10 @@
+kit=13603
+ver=14602
+den=14000
+lot=1361.2
+volet=137
+nomkit=jaislogkit
+gdb=jaislog
+cls=JAISLOGKIT
+chemin=addons/mandelkrafter/ai/kits/jais/jaislog.gd
+resume=metier jaislog : Jais de moraine : journal avec rotation et lecture rejouable pour la famille jais, acteur direct du volet 137.

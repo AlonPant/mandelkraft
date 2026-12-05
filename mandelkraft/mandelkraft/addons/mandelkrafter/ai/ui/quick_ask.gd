@@ -11,8 +11,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_quickask_ask(args: Dictionary) -> Dictionary:
-	var question: String = String(args.get("question", "")).strip_edges()
-	var choix: String = String(args.get("choix", "")).strip_edges()
+	var question: String = str(args.get("question", "")).strip_edges()
+	var choix: String = str(args.get("choix", "")).strip_edges()
 	if question == "" or question.length() > 120:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "question requise (120 car max)"}
@@ -26,9 +26,9 @@ func _t_quickask_ask(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "2 a 4 choix requis"}
 	if entrees.size() >= PLAFOND:
 		entrees.pop_at(0)
-	entrees.append({"date": _horodatage(), "question": question, "choix": options.size(), "defaut": String(options[0]), "statut": "en attente"})
+	entrees.append({"date": _horodatage(), "question": question, "choix": options.size(), "defaut": str(options[0]), "statut": "en attente"})
 	_sauver()
-	return {"ok": true, "resultat": question + char(10) + "choix : " + ", ".join(options) + char(10) + "defaut : " + String(options[0]), "error": ""}
+	return {"ok": true, "resultat": question + char(10) + "choix : " + ", ".join(options) + char(10) + "defaut : " + str(options[0]), "error": ""}
 
 func version() -> String:
 	return "quickaskkit v6-66"
@@ -80,7 +80,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -117,7 +117,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

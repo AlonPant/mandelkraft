@@ -1,0 +1,10 @@
+kit=13672
+ver=14671
+den=14000
+lot=1368.1
+volet=137
+nomkit=luteciumdrillkit
+gdb=luteciumdrill
+cls=LUTECIUMDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/lutecium/luteciumdrill.gd
+resume=metier luteciumdrill : Luteciums de panier : exercice complet de bout en bout avec rapport pour la famille lutecium, acteur direct du volet 137.

@@ -19,10 +19,10 @@ class MetierLic:
 	const PLAFOND: int = 50
 
 	func run(args: Dictionary) -> Dictionary:
-		var dossier: String = String(args.get("dir", "res://addons/mandelkrafter/"))
+		var dossier: String = str(args.get("dir", "res://addons/mandelkrafter/"))
 		if dossier == "":
 			dossier = "res://addons/mandelkrafter/"
-		var marqueur: String = String(args.get("marqueur", "Licence"))
+		var marqueur: String = str(args.get("marqueur", "Licence"))
 		if marqueur == "":
 			return {"ok": false, "error": "marqueur vide"}
 		var fichiers: PackedStringArray = PackedStringArray()
@@ -37,7 +37,7 @@ class MetierLic:
 		var lignes: PackedStringArray = PackedStringArray()
 		lignes.append(str(fichiers.size()) + " fichier(s) .gd : " + str(conformes.size()) + " conforme(s), " + str(non_conformes.size()) + " non conforme(s) (marqueur : " + marqueur + ")")
 		for v in non_conformes:
-			lignes.append("  ABSENT  " + String(v))
+			lignes.append("  ABSENT  " + str(v))
 		return {"ok": true, "conformes": Array(conformes), "non_conformes": Array(non_conformes), "resultat": "\n".join(lignes)}
 
 	func _conforme(chemin: String, marqueur: String) -> bool:
@@ -64,7 +64,7 @@ class MetierLic:
 		noms.sort()
 		sous_dossiers.sort()
 		for n in noms:
-			if String(n).ends_with(".gd") and fichiers.size() < PLAFOND:
+			if str(n).ends_with(".gd") and fichiers.size() < PLAFOND:
 				fichiers.append(dossier.path_join(n))
 		for d in sous_dossiers:
 			_liste_gd(dossier.path_join(d), fichiers)
@@ -109,10 +109,10 @@ class MetierLic2:
 	const PLAFOND: int = 50
 
 	func run(args: Dictionary) -> Dictionary:
-		var dossier: String = String(args.get("dir", ""))
+		var dossier: String = str(args.get("dir", ""))
 		if dossier == "":
 			return {"ok": false, "error": "argument dir manquant"}
-		var bloc: String = String(args.get("texte", ""))
+		var bloc: String = str(args.get("texte", ""))
 		if bloc == "":
 			return {"ok": false, "error": "argument texte (bloc de licence) manquant"}
 		if not bloc.ends_with("\n"):
@@ -122,15 +122,15 @@ class MetierLic2:
 		if not ResourceLoader.exists(lc_path):
 			return {"ok": false, "error": "module lic_check absent (executez build_mandelkraft_lickit.ps1)"}
 		var lc: RefCounted = load(lc_path).new()
-		var check: Dictionary = lc.call("run", {"dir": dossier, "marqueur": String(args.get("marqueur", "Licence"))})
+		var check: Dictionary = lc.call("run", {"dir": dossier, "marqueur": str(args.get("marqueur", "Licence"))})
 		if not bool(check.get("ok", false)):
-			return {"ok": false, "error": String(check.get("error", "verification impossible"))}
+			return {"ok": false, "error": str(check.get("error", "verification impossible"))}
 		var cibles: Array = check.get("non_conformes", [])
 		if cibles.size() > PLAFOND:
 			cibles = cibles.slice(0, PLAFOND)
 		var modifiees: PackedStringArray = PackedStringArray()
 		for v in cibles:
-			var chemin: String = String(v)
+			var chemin: String = str(v)
 			var contenu: String = FileAccess.get_file_as_string(chemin)
 			var nouveau: String = bloc + contenu
 			if ecrire:
@@ -141,7 +141,7 @@ class MetierLic2:
 		var lignes: PackedStringArray = PackedStringArray()
 		lignes.append(str(modifiees.size()) + " fichier(s) " + mode + " :")
 		for v in modifiees:
-			lignes.append("  " + String(v))
+			lignes.append("  " + str(v))
 		return {"ok": true, "modifiees": Array(modifiees), "ecrire": ecrire, "resultat": "\n".join(lignes)}
 
 	## ecriture atomique : tmp puis rename.
@@ -201,27 +201,27 @@ func _t_lic_run(args: Dictionary) -> Dictionary:
 	var cles: Array = ["dir", "marqueur"]
 	var i: int = 0
 	while i < cles.size():
-		if args.has(String(cles[i])):
-			a[String(cles[i])] = args[String(cles[i])]
+		if args.has(str(cles[i])):
+			a[str(cles[i])] = args[str(cles[i])]
 			i += 1
 		else:
-			a[String(cles[i])] = defauts[String(cles[i])]
+			a[str(cles[i])] = defauts[str(cles[i])]
 			i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("lic_run : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "lic_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "lic_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_lic_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierLic2 = MetierLic2.new()
 	var a: Dictionary = {}
@@ -229,27 +229,27 @@ func _t_lic_bilan(args: Dictionary) -> Dictionary:
 	var cles: Array = ["dir", "texte", "ecrire"]
 	var i: int = 0
 	while i < cles.size():
-		if args.has(String(cles[i])):
-			a[String(cles[i])] = args[String(cles[i])]
+		if args.has(str(cles[i])):
+			a[str(cles[i])] = args[str(cles[i])]
 			i += 1
 		else:
-			a[String(cles[i])] = defauts[String(cles[i])]
+			a[str(cles[i])] = defauts[str(cles[i])]
 			i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("lic_bilan : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "lic_bilan : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "lic_bilan : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -277,8 +277,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : lic_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : lic_bilan refuse"}
-	var va: String = String(ra.get("resultat", ""))
-	var vb: String = String(rb.get("resultat", ""))
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -287,7 +287,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("probe", PROBE)).strip_edges()
+	var brut: String = str(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -296,11 +296,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = String(morceaux[cg])
+		var tok: String = str(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if String(ws[wi]) != "":
+			if str(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -315,11 +315,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["lic_run", "lic_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"lic_run": "_t_lic_run", "lic_bilan": "_t_lic_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = String(args.get("valeur", ""))
+	var valeur: String = str(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -335,14 +335,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + String(journal[i]))
+		lignes.append(str(i + 1) + " : " + str(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges()
+	var motif: String = str(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -386,11 +386,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -416,7 +416,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -428,15 +428,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "lic_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

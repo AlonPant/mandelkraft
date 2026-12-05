@@ -1,0 +1,10 @@
+kit=13404
+ver=14403
+den=14000
+lot=1341.3
+volet=135
+nomkit=flottagepickkit
+gdb=flottagepick
+cls=FLOTTAGEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/flottage/flottagepick.gd
+resume=metier flottagepick : Flottages de fourreau : echantillonneur selectif pondere pour la famille flottage, acteur direct du volet 135.

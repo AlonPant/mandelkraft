@@ -35,13 +35,15 @@ class MetierAutopilot:
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var file_etapes: Array = []
 	var en_cours: bool = false
+	const ACTIONS: Array = ["autopilot_start", "autopilot_stop", "autopilot_status", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"autopilot_start": "_t_autopilot_start", "autopilot_stop": "_t_autopilot_stop", "autopilot_status": "_t_autopilot_status", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_autopilot_start(args: Dictionary) -> Dictionary:
+		var etapes: Array = []
 		var liste: String = str(args.get("etapes", "")).strip_edges()
 		if liste == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "etapes attendues : etapes=a,b,c"}
 		var max_session: int = int(config.get("max_etapes", 20))
-		var etapes: Array = []
 		for e: String in liste.split(","):
 			var nom: String = e.strip_edges()
 			if nom != "":
@@ -75,8 +77,6 @@ class MetierAutopilot:
 		return "etat : " + etat + " - file : " + str(file_etapes.size()) + " etape(s)"
 	func _t_autopilot_status(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["autopilot_start", "autopilot_stop", "autopilot_status", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"autopilot_start": "_t_autopilot_start", "autopilot_stop": "_t_autopilot_stop", "autopilot_status": "_t_autopilot_status", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -356,7 +356,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -420,6 +419,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$AutopilotTest = @'
 extends RefCounted
 func test_autopilot_start() -> String:
 	var k: Autopilot = Autopilot.new()
@@ -616,7 +616,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/autopilotkit.gd" $Autopilot

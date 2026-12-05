@@ -1,0 +1,10 @@
+kit=13635
+ver=14634
+den=14000
+lot=1364.4
+volet=137
+nomkit=lasureledgerkit
+gdb=lasureledger
+cls=LASURELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/lasure/lasureledger.gd
+resume=metier lasureledger : Lasures de moule : etat des evenements horodate pour la famille lasure, acteur direct du volet 137.

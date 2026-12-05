@@ -1,0 +1,10 @@
+kit=13683
+ver=14682
+den=14000
+lot=1369.2
+volet=137
+nomkit=lycopodesealkit
+gdb=lycopodeseal
+cls=LYCOPODESEALKIT
+chemin=addons/mandelkrafter/ai/kits/lycopode/lycopodeseal.gd
+resume=metier lycopodeseal : Lycopodes de papier : registre canonique signe pour la famille lycopode, acteur direct du volet 137.

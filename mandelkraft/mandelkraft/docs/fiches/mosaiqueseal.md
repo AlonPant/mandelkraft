@@ -1,0 +1,10 @@
+kit=13756
+ver=14755
+den=14000
+lot=1376.5
+volet=138
+nomkit=mosaiquesealkit
+gdb=mosaiqueseal
+cls=MOSAIQUESEALKIT
+chemin=addons/mandelkrafter/ai/kits/mosaique/mosaiqueseal.gd
+resume=metier mosaiqueseal : Mosaiques de pinceau : registre canonique signe pour la famille mosaique, acteur direct du volet 138.

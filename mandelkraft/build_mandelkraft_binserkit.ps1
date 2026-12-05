@@ -40,6 +40,7 @@ class MetierBinser:
 	const TAG_BOOL: int = 3
 	const TAG_STRING: int = 4
 
+	const TAG_ENTIERS: int = 5
 	func _ecrire_entier(tampon: PackedByteArray, v: int) -> void:
 		tampon.append(TAG_INT)
 		for i: int in range(8):
@@ -174,7 +175,6 @@ class MetierBinser:
 				return {"erreur": "type inconnu : " + str(tag)}
 		return etat
 
-	const TAG_ENTIERS: int = 5
 
 	func _ecrire_entiers(tampon: PackedByteArray, v: PackedInt64Array) -> void:
 		## tableau d entiers 64 bits : tag, nombre sur 2 octets, puis chaque valeur.
@@ -392,7 +392,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -456,6 +455,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$BinserTest = @'
 extends RefCounted
 func test_binser_run() -> String:
 	var k: Binser = Binser.new()
@@ -652,8 +652,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/binserkit.gd" $Binser

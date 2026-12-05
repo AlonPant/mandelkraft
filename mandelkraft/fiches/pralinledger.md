@@ -1,0 +1,1 @@
+kit: 25790\nvolet: 258\nlot: 2579\nnomkit: pralinledgerkit\ngdb: pralinledger\nchemin: ia/pralin/pralinledger.gd\nversion: 26789\nden: 26000\nresume: Pralins de chocolaterie : etat des evenements horodate pour la famille pralin, acteur direct du volet 258.\noutils: pralinledger_run, pralinledger_report\n

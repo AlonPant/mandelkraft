@@ -1,0 +1,10 @@
+kit=13311
+ver=14310
+den=14000
+lot=1332
+volet=134
+nomkit=couperosegatekit
+gdb=couperosegate
+cls=COUPEROSEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/couperose/couperosegate.gd
+resume=metier couperosegate : Couperoses de cremon : porte d acces avec erreurs explicites et reprise a la barre pour la famille couperose, acteur direct du volet 134.

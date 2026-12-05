@@ -17,8 +17,8 @@
 #       var ac_inst: RefCounted = load(ac_path).new()
 #       var ac_res: Dictionary = ac_inst.call("run", args)
 #       if not bool(ac_res.get("ok", false)):
-#           return "ERROR: " + str(ac_res.get("error", ""))
-#       return "OK: " + str(ac_res.get("resultat", ""))
+#           return "ERROR: " + String(ac_res.get("error", ""))
+#       return "OK: " + String(ac_res.get("resultat", ""))
 #   "agentconflict_resolve":
 #       var ac2_path: String = "res://addons/mandelkrafter/ai/core/agent_conflict.gd"
 #       if not ResourceLoader.exists(ac2_path):
@@ -26,8 +26,8 @@
 #       var ac2_inst: RefCounted = load(ac2_path).new()
 #       var ac2_res: Dictionary = ac2_inst.call("run", args)
 #       if not bool(ac2_res.get("ok", false)):
-#           return "ERROR: " + str(ac2_res.get("error", ""))
-#       return "OK: " + str(ac2_res.get("resultat", ""))
+#           return "ERROR: " + String(ac2_res.get("error", ""))
+#       return "OK: " + String(ac2_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -134,43 +134,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "agentconflict_check", "agent": "a", "fichier": "f.gd", "priorite": 1})
+	var r1: Dictionary = _t_agentconflict_check({"agent": "a", "fichier": "f.gd", "priorite": 1})
 	if not bool(r1.get("ok", false)) or bool(r1.get("conflit", true)):
 		echecs += 1
 		notes.append("premier verrou sans conflit attendu")
-	var r2: Dictionary = run({"action": "agentconflict_check", "agent": "b", "fichier": "f.gd", "priorite": 2})
+	var r2: Dictionary = _t_agentconflict_check({"agent": "b", "fichier": "f.gd", "priorite": 2})
 	if not bool(r2.get("ok", false)) or not bool(r2.get("conflit", false)):
 		echecs += 1
 		notes.append("conflit attendu")
-	var r3: Dictionary = run({"action": "agentconflict_check", "agent": "", "fichier": ""})
+	var r3: Dictionary = _t_agentconflict_check({"agent": "", "fichier": ""})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("agent vide accepte")
-	var rex: Dictionary = run({"action": "agentconflict_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: AgentConflict = AgentConflict.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_agentconflict_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: AgentConflict = AgentConflict.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "verrous": verrous, "journal": journal, "entrees": entrees}
@@ -239,6 +227,128 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$AgentConflictTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_pas_de_conflit(): echecs += 1
+	if not test_conflit_meme_fichier(): echecs += 1
+	if not test_pas_de_conflit_meme_agent(): echecs += 1
+	if not test_arbitrage_priorite(): echecs += 1
+	if not test_arbitrage_ordre(): echecs += 1
+	if not test_resolve_sans_verrou(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[AGENTCONFLICTKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[AGENTCONFLICTKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_agentconflictkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> AgentConflict:
+	return AgentConflict.new("user://t_agentconflictkit/etat.json", Callable())
+
+func test_pas_de_conflit() -> bool:
+	var k: AgentConflict = _k()
+	var r: Dictionary = k.run({"action": "agentconflict_check", "agent": "a", "fichier": "f1.gd"})
+	if bool(r.get("conflit", true)):
+		return false
+	return true
+
+func test_conflit_meme_fichier() -> bool:
+	var k: AgentConflict = _k()
+	k.run({"action": "agentconflict_check", "agent": "a", "fichier": "f.gd"})
+	var r: Dictionary = k.run({"action": "agentconflict_check", "agent": "b", "fichier": "f.gd"})
+	if not bool(r.get("conflit", false)):
+		return false
+	return true
+
+func test_pas_de_conflit_meme_agent() -> bool:
+	var k: AgentConflict = _k()
+	k.run({"action": "agentconflict_check", "agent": "a", "fichier": "f.gd"})
+	var r: Dictionary = k.run({"action": "agentconflict_check", "agent": "a", "fichier": "f.gd"})
+	if bool(r.get("conflit", true)):
+		return false
+	return true
+
+func test_arbitrage_priorite() -> bool:
+	var k: AgentConflict = _k()
+	k.run({"action": "agentconflict_check", "agent": "a", "fichier": "f.gd", "priorite": 1})
+	k.run({"action": "agentconflict_check", "agent": "b", "fichier": "f.gd", "priorite": 3})
+	var r: Dictionary = k.run({"action": "agentconflict_resolve", "fichier": "f.gd"})
+	if not str(r.get("resultat", "")).contains("gagnant : b"):
+		return false
+	return true
+
+func test_arbitrage_ordre() -> bool:
+	var k: AgentConflict = _k()
+	k.run({"action": "agentconflict_check", "agent": "a", "fichier": "f.gd", "priorite": 2})
+	k.run({"action": "agentconflict_check", "agent": "b", "fichier": "f.gd", "priorite": 2})
+	var r: Dictionary = k.run({"action": "agentconflict_resolve", "fichier": "f.gd"})
+	if not str(r.get("resultat", "")).contains("gagnant : a"):
+		return false
+	return true
+
+func test_resolve_sans_verrou() -> bool:
+	var k: AgentConflict = _k()
+	var r: Dictionary = k.run({"action": "agentconflict_resolve", "fichier": "rien.gd"})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_agentconflictkit/persist.json"
+	var k1: AgentConflict = AgentConflict.new(chemin_etat, Callable())
+	k1.run({"action": "agentconflict_check", "agent": "a", "fichier": "f.gd"})
+	var k2: AgentConflict = AgentConflict.new(chemin_etat, Callable())
+	if not k2.verrous.has("f.gd"):
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: AgentConflict = AgentConflict.new("user://t_agentconflictkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: AgentConflict = AgentConflict.new("user://t_agentconflictkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "agentconflict_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: AgentConflict = AgentConflict.new("user://t_agentconflictkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "agentconflict_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "agentconflict_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: AgentConflict = AgentConflict.new("user://t_agentconflictkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "agentconflict_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "agentconflict_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/agent_conflict.gd" $AgentConflict

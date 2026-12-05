@@ -82,16 +82,6 @@ class MetierCmd:
 			return ""
 		return str(s[0])
 
-
-	func run(args: Dictionary) -> Dictionary:
-		## point d entree metier : suggestions de commandes deterministes.
-		var prefix: String = str(args.get("prefix", args.get("prefixe", "")))
-		if prefix == "":
-			return {"ok": true, "resultat": "catalogue : " + str(COMMANDS.size()) + " commande(s) disponibles, commande phare : /export", "nb": COMMANDS.size()}
-		var s: Array = suggest(prefix)
-		if s.is_empty():
-			return {"ok": false, "resultat": "", "error": "aucune commande ne correspond au prefixe " + prefix}
-		return {"ok": true, "resultat": "suggestions pour " + prefix + " : " + ", ".join(s), "nb": s.size()}
 class MetierCmd2:
 	## Pur calcul et disque local : aucun reseau, aucune dependance.
 
@@ -222,20 +212,6 @@ class MetierCmd2:
 			lignes.append(str(ed.get("nom", "?")) + " -> " + str(ed.get("expansion", "")))
 		return "\n".join(lignes)
 
-
-	func run(args: Dictionary) -> Dictionary:
-		## point d entree metier : gestion deterministe des alias.
-		var op: String = str(args.get("op", args.get("cmd", "bilan")))
-		if op == "set" or op == "set_alias":
-			var rs: Dictionary = set_alias(str(args.get("nom", "")), str(args.get("expansion", "")))
-			var res: String = "alias " + str(rs.get("nom", "")) + " enregistre" if bool(rs.get("ok", false)) else str(rs.get("error", ""))
-			return {"ok": bool(rs.get("ok", false)), "resultat": res, "error": str(rs.get("error", ""))}
-		if op == "remove" or op == "supprimer":
-			var ok2: bool = remove(str(args.get("nom", "")))
-			var res2: String = "alias supprime" if ok2 else "alias absent"
-			return {"ok": ok2, "resultat": res2, "error": "" if ok2 else "alias absent"}
-		var total: int = _items.size()
-		return {"ok": true, "resultat": "bilan alias : " + str(total) + " alias enregistre(s) sur un plafond de " + str(PLAFOND), "total": total}
 class MetierCmd3:
 	## validation stricte des arguments avant execution (cles requises
 	## presentes, cles inconnues refusees), catalogue pret a injecter dans
@@ -244,9 +220,6 @@ class MetierCmd3:
 
 	const MAX_TOOLS: int = 128
 	const MAX_DESC: int = 240
-
-	class ToolRegistry extends RefCounted:
-		pass
 
 	static var _shared_inst: ToolRegistry = null
 
@@ -358,6 +331,8 @@ class MetierCmd3:
 	func validate(nom: String, args: Dictionary) -> Dictionary:
 		## validation AVANT execution : outil connu, cles requises presentes
 		## et non vides, cles inconnues refusees (cloisonnement strict).
+		var manquants: Array = []
+		var inconnus: Array = []
 		var out: Dictionary = {"ok": false, "error": "", "manquants": [], "inconnus": []}
 		var n: String = nom.strip_edges().to_lower()
 		if not _tools.has(n):
@@ -365,7 +340,6 @@ class MetierCmd3:
 			return out
 		var t: Dictionary = _tools[n]
 		var admis: Dictionary = {}
-		var manquants: Array = []
 		for r in (t.get("requis", []) as Array):
 			var rk: String = str(r)
 			admis[rk] = true
@@ -374,7 +348,6 @@ class MetierCmd3:
 				manquants.append(rk)
 		for o in (t.get("optionnels", []) as Array):
 			admis[str(o)] = true
-		var inconnus: Array = []
 		for k in args.keys():
 			if not admis.has(str(k)):
 				inconnus.append(str(k))
@@ -508,11 +481,11 @@ class MetierCmd5:
 	const MAX_TOKENS: int = 64
 
 	func parse(entree: String) -> Dictionary:
+		var jetons: PackedStringArray = PackedStringArray()
 		var out: Dictionary = {"ok": false, "error": "", "jetons": PackedStringArray()}
 		if entree.strip_edges() == "":
 			out["error"] = "entree vide"
 			return out
-		var jetons: PackedStringArray = PackedStringArray()
 		var courant: String = ""
 		var dans_guillemets: bool = false
 		var quelque_chose: bool = false
@@ -733,7 +706,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -795,6 +767,205 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+'@
+
+$CmdTest = @'
+extends RefCounted
+func test_cmd_run() -> String:
+	var k: Cmd = Cmd.new()
+	var r: Dictionary = k.run({"action": "cmd_run"})
+	if not bool(r.get("ok", false)): return "cmd_run : " + str(r.get("error", ""))
+	if str(r.get("resultat", "")).strip_edges() == "":
+		return "cmd_run : resultat vide"
+	return ""
+func test_cmd_bilan() -> String:
+	var k: Cmd = Cmd.new()
+	var r: Dictionary = k.run({"action": "cmd_bilan"})
+	if not bool(r.get("ok", false)): return "cmd_bilan : " + str(r.get("error", ""))
+	if str(r.get("resultat", "")).strip_edges() == "":
+		return "cmd_bilan : resultat vide"
+	return ""
+func test_configurer() -> String:
+	var k: Cmd = Cmd.new()
+	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
+	return ""
+func test_journal() -> String:
+	var k: Cmd = Cmd.new()
+	k.run({"action": "cmd_run"})
+	var r: Dictionary = k.run({"action": "journal"})
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
+	return ""
+func test_export_etat() -> String:
+	var k: Cmd = Cmd.new()
+	k.run({"action": "cmd_run"})
+	var r: Dictionary = k.run({"action": "export_etat"})
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v18b-1086"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
+	return ""
+func test_export_json() -> String:
+	var k: Cmd = Cmd.new()
+	k.run({"action": "cmd_run"})
+	var r: Dictionary = k.run({"action": "export_etat"})
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if str(r.get("resultat", "")).substr(0, 1) != "{":
+		return "export_etat : JSON inattendu"
+	return ""
+func test_recherche() -> String:
+	var k: Cmd = Cmd.new()
+	k.run({"action": "cmd_run"})
+	var r: Dictionary = k.run({"action": "recherche", "motif": "cmd_run"})
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("cmd_run"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
+	return ""
+func test_recherche_vide() -> String:
+	var k: Cmd = Cmd.new()
+	var r: Dictionary = k.run({"action": "recherche", "motif": "zz_inexistant_zz"})
+	if not bool(r.get("ok", false)): return "recherche vide : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("0 correspondance(s)"):
+		return "recherche vide : comptage inattendu : " + str(r.get("resultat", ""))
+	return ""
+func test_version() -> String:
+	var k: Cmd = Cmd.new()
+	var r: Dictionary = k.run({"action": "version"})
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v18b-1086"):
+		return "version inattendue : " + str(r.get("resultat", ""))
+	return ""
+func test_aide() -> String:
+	var k: Cmd = Cmd.new()
+	var r: Dictionary = k.run({"action": "aide"})
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
+	for outil: String in ["cmd_run", "cmd_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "reset", "version"]:
+		if not str(r.get("resultat", "")).contains(outil):
+			return "aide sans " + outil
+	return ""
+func test_reset() -> String:
+	var k: Cmd = Cmd.new()
+	k.run({"action": "cmd_run"})
+	k.run({"action": "configurer", "cle": "cle_test", "valeur": "v"})
+	var rep: String = k.reset_etat()
+	if rep != "etat reinitialise":
+		return "reset : " + rep
+	return ""
+func test_double_reset() -> String:
+	var k: Cmd = Cmd.new()
+	var rep1: String = k.reset_etat()
+	var rep2: String = k.reset_etat()
+	if rep1 != "etat reinitialise" or rep2 != "etat reinitialise":
+		return "double reset : " + rep1 + " / " + rep2
+	return ""
+func test_action_inconnue() -> String:
+	var k: Cmd = Cmd.new()
+	var r: Dictionary = k.run({"action": "action_inexistante"})
+	if bool(r.get("ok", true)): return "action inconnue acceptee"
+	return ""
+func test_rapport() -> String:
+	var k: Cmd = Cmd.new()
+	k.run({"action": "cmd_run"})
+	var rep: String = k.rapport()
+	if rep.strip_edges() == "":
+		return "rapport vide"
+	for marqueur: String in ["stats", "journal", "outils disponibles"]:
+		if not rep.contains(marqueur):
+			return "rapport sans " + marqueur
+	return ""
+func test_self_test() -> String:
+	var k: Cmd = Cmd.new()
+	var rep: String = k.self_test()
+	if rep != "":
+		return "self_test : " + rep
+	return ""
+func test_determinisme() -> String:
+	var k1: Cmd = Cmd.new()
+	var r1: Dictionary = k1.run({"action": "cmd_run"})
+	var k2: Cmd = Cmd.new()
+	var r2: Dictionary = k2.run({"action": "cmd_run"})
+	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
+		return "determinisme : appel en echec"
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
+		return "determinisme : resultats differents"
+	return ""
+func test_stats() -> String:
+	var k: Cmd = Cmd.new()
+	k.run({"action": "cmd_run"})
+	if int(k.stats["actions"]) != 1:
+		return "stats : actions = " + str(k.stats["actions"])
+	if k.journal.is_empty():
+		return "stats : journal vide"
+	return ""
+func test_journal_borne() -> String:
+	var k: Cmd = Cmd.new()
+	var n: int = 70
+	var i: int = 0
+	while i < n:
+		k.run({"action": "version"})
+		i += 1
+	if k.journal.size() > 64:
+		return "journal non borne : " + str(k.journal.size())
+	return ""
+func test_statistiques() -> String:
+	var k: Cmd = Cmd.new()
+	var r: Dictionary = k.run({"action": "statistiques"})
+	if not bool(r.get("ok", false)): return "statistiques : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("actions : 0"):
+		return "statistiques : compteur inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("taux de reussite : 0 %"):
+		return "statistiques : taux inattendu : " + str(r.get("resultat", ""))
+	return ""
+func test_paliers() -> String:
+	var k: Cmd = Cmd.new()
+	var r: Dictionary = k.run({"action": "paliers"})
+	if not bool(r.get("ok", false)): return "paliers : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plafond : 128"):
+		return "paliers : plafond absent : " + str(r.get("resultat", ""))
+	return ""
+func test_audit() -> String:
+	var k: Cmd = Cmd.new()
+	var r: Dictionary = k.run({"action": "audit"})
+	if not bool(r.get("ok", false)): return "audit : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("tout conforme"):
+		return "audit : verifications incompletes : " + str(r.get("resultat", ""))
+	return ""
+func test_calibrage() -> String:
+	var k: Cmd = Cmd.new()
+	var r: Dictionary = k.run({"action": "calibrage"})
+	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("items : 3"):
+		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("mots : 8"):
+		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
+	return ""
+func test_calibrage_refus() -> String:
+	var k: Cmd = Cmd.new()
+	var r: Dictionary = k.run({"action": "calibrage", "probe": ""})
+	if bool(r.get("ok", true)): return "calibrage : probe vide accepte"
+	return ""
+func test_actions_complete() -> String:
+	var k: Cmd = Cmd.new()
+	for a: String in ["cmd_run", "cmd_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
+		var r: Dictionary = k.run({"action": a})
+		if not bool(r.get("ok", false)):
+			return "action " + a + " en echec : " + str(r.get("error", ""))
+	return ""
+func test_plafond() -> String:
+	var k: Cmd = Cmd.new()
+	var refus_vus: int = 0
+	var i: int = 0
+	while i < 70:
+		var r: Dictionary = k.run({"action": "configurer", "cle": "cle_" + str(i), "valeur": "v"})
+		if not bool(r.get("ok", false)):
+			refus_vus += 1
+		i += 1
+	if refus_vus < 1:
+		return "plafond config non enforce : " + str(refus_vus)
+	return ""
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/cmdkit.gd" $Cmd

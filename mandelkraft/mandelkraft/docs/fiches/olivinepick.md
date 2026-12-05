@@ -1,0 +1,10 @@
+kit=13813
+ver=14812
+den=14000
+lot=1382.2
+volet=139
+nomkit=olivinepickkit
+gdb=olivinepick
+cls=OLIVINEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/olivine/olivinepick.gd
+resume=metier olivinepick : Olivines de poincon : echantillonneur selectif pondere pour la famille olivine, acteur direct du volet 139.

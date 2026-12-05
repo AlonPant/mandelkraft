@@ -33,14 +33,14 @@ func _k() -> PayloadCompact:
 func test_deduplication() -> bool:
 	var k: PayloadCompact = _k()
 	var r: Dictionary = k.run({"action": "payloadcompact_pack", "charge": "bloc repetition test\nbloc repetition test\nfin"})
-	if not String(r.get("resultat", "")).contains("[repete]"):
+	if not str(r.get("resultat", "")).contains("[repete]"):
 		return false
 	return true
 
 func test_court_non_deduplique() -> bool:
 	var k: PayloadCompact = _k()
 	var r: Dictionary = k.run({"action": "payloadcompact_pack", "charge": "court\ncourt\nfin"})
-	if String(r.get("resultat", "")).contains("[repete]"):
+	if str(r.get("resultat", "")).contains("[repete]"):
 		return false
 	return true
 
@@ -61,7 +61,7 @@ func test_charge_vide() -> bool:
 func test_stats_vides() -> bool:
 	var k: PayloadCompact = _k()
 	var r: Dictionary = k.run({"action": "payloadcompact_stats"})
-	if not String(r.get("resultat", "")).contains("aucun compactage"):
+	if not str(r.get("resultat", "")).contains("aucun compactage"):
 		return false
 	return true
 
@@ -69,7 +69,7 @@ func test_stats_cumulees() -> bool:
 	var k: PayloadCompact = _k()
 	k.run({"action": "payloadcompact_pack", "charge": "bloc repetition test\nbloc repetition test"})
 	var r: Dictionary = k.run({"action": "payloadcompact_stats"})
-	if not String(r.get("resultat", "")).contains("1 charge(s)"):
+	if not str(r.get("resultat", "")).contains("1 charge(s)"):
 		return false
 	return true
 
@@ -94,12 +94,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "payloadcompact_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: PayloadCompact = PayloadCompact.new("user://t_payloadcompactkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "payloadcompact_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "payloadcompact_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

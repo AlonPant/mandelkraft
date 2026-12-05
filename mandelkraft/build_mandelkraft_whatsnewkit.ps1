@@ -16,8 +16,8 @@
 #        var wn: RefCounted = load(wn_path).new()
 #        var wn_res: Dictionary = wn.call("run", args)
 #        if not bool(wn_res.get("ok", false)):
-#            return "ERROR: " + str(wn_res.get("error", ""))
-#        return "OK: " + str(wn_res.get("resultat", ""))
+#            return "ERROR: " + String(wn_res.get("error", ""))
+#        return "OK: " + String(wn_res.get("resultat", ""))
 #    "release_note": (même pattern avec addons/mandelkrafter/ai/tools/release_note.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -119,7 +119,7 @@ func run(args: Dictionary) -> Dictionary:
 				return {"ok": false, "error": "aucun changelog trouve dans : " + dossier}
 			var par_version: Dictionary = {}
 			for e_v in tous:
-				var ed: Dictionary = e_v
+				ed = e_v
 				var v: String = str(ed["version"])
 				if not par_version.has(v):
 					par_version[v] = []
@@ -168,7 +168,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "addons/mandelkrafter/ai/tools/whatsnew.gd" $WhatsNew
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/whatsnew.gd" $WhatsNew
 
 # 2. release_note.gd : TOOL release_note (compagnon)
 # ---------------------------------------------------------------------------
@@ -206,7 +206,7 @@ func run(args: Dictionary) -> Dictionary:
 	md.append("")
 	var courant: String = ""
 	for e_v in cible:
-		var ed: Dictionary = e_v
+		ed = e_v
 		if str(ed["fichier"]) != courant:
 			courant = str(ed["fichier"])
 			md.append("## " + courant)
@@ -262,6 +262,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "addons/mandelkrafter/ai/tools/release_note.gd" $ReleaseNote
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/release_note.gd" $ReleaseNote
 
 Write-Host "[WHATSNEWKIT] termine." -ForegroundColor Cyan

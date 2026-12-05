@@ -1,0 +1,1 @@
+kit: 25760\nvolet: 258\nlot: 2576\nnomkit: pouponfoldkit\ngdb: pouponfold\nchemin: ia/poupon/pouponfold.gd\nversion: 26759\nden: 26000\nresume: Poupons de figurine : pliage de cas identiques avec consommation pour la famille poupon, acteur direct du volet 258.\noutils: pouponfold_run, pouponfold_report\n

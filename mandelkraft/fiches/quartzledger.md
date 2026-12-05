@@ -1,0 +1,1 @@
+kit: 25871\nvolet: 259\nlot: 2588\nnomkit: quartzledgerkit\ngdb: quartzledger\nchemin: ia/quartz/quartzledger.gd\nversion: 26870\nden: 26000\nresume: Quartz de filon : etat des evenements horodate pour la famille quartz, acteur direct du volet 259.\noutils: quartzledger_run, quartzledger_report\n

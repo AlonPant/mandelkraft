@@ -228,7 +228,7 @@ class MetierUndoRedoMgr3:
 			elif int(now[path]) != int(snap[path]):
 				out.append("modifie : " + path)
 		for p in snap.keys():
-			var path: String = str(p)
+			path = str(p)
 			if not now.has(path):
 				out.append("supprime : " + path)
 		out.sort()
@@ -245,6 +245,7 @@ class MetierUndoRedoMgr4:
 
 	var origins: Dictionary = {}
 
+	const MAX_SAVED: int = 32
 	func detach(control: Control, title: String, size: Vector2i) -> Window:
 		## detache le panneau dans une fenetre native ; l origine (parent +
 		## index) est memorisee pour un retour propre.
@@ -288,9 +289,8 @@ class MetierUndoRedoMgr4:
 	func windows() -> Array:
 		return origins.keys()
 
-	var layout_path: String = "user://ia/docks.json"
+		var layout_path: String = "user://ia/docks.json"
 
-	const MAX_SAVED: int = 32
 
 	func save_layout() -> Dictionary:
 		## v6.23 : persiste titre -> position / taille des fenetres detachees
@@ -323,6 +323,7 @@ class MetierUndoRedoMgr4:
 	func load_layout() -> Dictionary:
 		## v6.23 : relit la disposition persistee ; fichier absent ou corrompu
 		## = disposition vide (aucun blocage).
+		var layouts: Dictionary = {}
 		var out: Dictionary = {"ok": true, "error": "", "layouts": {}}
 		if not FileAccess.file_exists(layout_path):
 			return out
@@ -338,7 +339,6 @@ class MetierUndoRedoMgr4:
 			out["ok"] = false
 			out["error"] = "structure de disposition invalide"
 			return out
-		var layouts: Dictionary = {}
 		for e in (data as Array):
 			var d: Dictionary = e if typeof(e) == TYPE_DICTIONARY else {}
 			var titre: String = str(d.get("titre", ""))
@@ -553,7 +553,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -617,6 +616,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$UndoRedoMgrTest = @'
 extends RefCounted
 func test_undoredomgr_run() -> String:
 	var k: UndoRedoMgr = UndoRedoMgr.new()
@@ -813,8 +813,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/mandelkraft.gd" $UndoRedoMgr

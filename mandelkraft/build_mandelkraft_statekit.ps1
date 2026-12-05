@@ -1,5 +1,5 @@
 # ============================================================================
-#  v6.52 : correction : state_delta : str(float) n existe pas ; str(float(...)).
+#  v6.52 : correction : state_delta : String(float) n existe pas ; str(float(...)).
 #  RE-COPIER ce monolithe.
 # ============================================================================
 

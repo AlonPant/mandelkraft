@@ -1,0 +1,1 @@
+kit: 25870\nvolet: 259\nlot: 2587\nnomkit: quartiermarkkit\ngdb: quartiermark\nchemin: ia/quartier/quartiermark.gd\nversion: 26869\nden: 26000\nresume: Quartiers de caserne : marqueur et recherche rapide par empreinte pour la famille quartier, acteur direct du volet 259.\noutils: quartiermark_run, quartiermark_report\n

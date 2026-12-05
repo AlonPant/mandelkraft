@@ -1,0 +1,10 @@
+kit=14010
+ver=15009
+den=15000
+lot=1401.9
+volet=141
+nomkit=radiumplankkit
+gdb=radiumplank
+cls=RADIUMPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/radium/radiumplank.gd
+resume=metier radiumplank : Radiums de thym : cadre de resultats planifies et revus pour la famille radium, acteur direct du volet 141.

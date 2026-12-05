@@ -1,0 +1,1 @@
+kit: 25996\nvolet: 260\nlot: 2600\nnomkit: reciffoldkit\ngdb: reciffold\nchemin: ia/recif/reciffold.gd\nversion: 26995\nden: 26000\nresume: Recifs de corail : pliage de cas identiques avec consommation pour la famille recif, acteur direct du volet 260.\noutils: reciffold_run, reciffold_report\n

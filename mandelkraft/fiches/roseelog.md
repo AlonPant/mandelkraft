@@ -1,0 +1,1 @@
+kit: 25967\nvolet: 260\nlot: 2597\nnomkit: roseelogkit\ngdb: roseelog\nchemin: ia/rosee/roseelog.gd\nversion: 26966\nden: 26000\nresume: Rosees de matin : journal avec rotation et lecture rejouable pour la famille rosee, acteur direct du volet 260.\noutils: roseelog_run, roseelog_report\n

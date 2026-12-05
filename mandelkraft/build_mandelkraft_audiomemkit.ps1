@@ -34,6 +34,8 @@ class MetierAudioMem:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var sons: Dictionary = {}
+	const ACTIONS: Array = ["audiomem_status", "audiomem_purge", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"audiomem_status": "_t_audiomem_status", "audiomem_purge": "_t_audiomem_purge", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func declarer_son(nom: String, mo: float, age_s: float) -> void:
 		sons[nom] = {"mo": mo, "age_s": age_s}
 	func _t_audiomem_purge(args: Dictionary) -> Dictionary:
@@ -59,8 +61,6 @@ class MetierAudioMem:
 		return "sons : " + str(sons.size()) + " - " + str(total) + " Mo"
 	func _t_audiomem_status(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["audiomem_status", "audiomem_purge", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"audiomem_status": "_t_audiomem_status", "audiomem_purge": "_t_audiomem_purge", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -340,7 +340,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -404,6 +403,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$AudioMemTest = @'
 extends RefCounted
 func test_audiomem_status() -> String:
 	var k: AudioMem = AudioMem.new()
@@ -600,7 +600,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/audiomemkit.gd" $AudioMem

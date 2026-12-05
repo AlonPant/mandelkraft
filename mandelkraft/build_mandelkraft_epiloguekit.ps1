@@ -17,8 +17,8 @@
 #       var ep_inst: RefCounted = load(ep_path).new()
 #       var ep_res: Dictionary = ep_inst.call("run", args)
 #       if not bool(ep_res.get("ok", false)):
-#           return "ERROR: " + str(ep_res.get("error", ""))
-#       return "OK: " + str(ep_res.get("resultat", ""))
+#           return "ERROR: " + String(ep_res.get("error", ""))
+#       return "OK: " + String(ep_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -109,43 +109,31 @@ func rapport() -> String:
 	lignes.append("lecons : " + str(lecons.size()))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "epilogue_build", "volet": "volet5", "livres": 100, "total": 100})
+	var r1: Dictionary = _t_epilogue_build({"volet": "volet5", "livres": 100, "total": 100})
 	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("COMPLETE"):
 		echecs += 1
 		notes.append("volet complet attendu")
-	var r2: Dictionary = run({"action": "epilogue_build", "volet": "volet9", "livres": 1})
+	var r2: Dictionary = _t_epilogue_build({"volet": "volet9", "livres": 1})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("volet inconnu accepte")
-	var r3: Dictionary = run({"action": "epilogue_build", "lecon": "plafonds partout"})
+	var r3: Dictionary = _t_epilogue_build({"lecon": "plafonds partout"})
 	if not bool(r3.get("ok", false)) or lecons.size() != 1:
 		echecs += 1
 		notes.append("lecon attendue")
-	var rex: Dictionary = run({"action": "epilogue_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: Epilogue = Epilogue.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_epilogue_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: Epilogue = Epilogue.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "bilans": bilans, "lecons": lecons, "entrees": entrees}
@@ -214,6 +202,124 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$EpilogueTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_bilan_volet(): echecs += 1
+	if not test_volet_en_cours(): echecs += 1
+	if not test_volet_inconnu(): echecs += 1
+	if not test_lecon(): echecs += 1
+	if not test_sans_argument(): echecs += 1
+	if not test_rapport_final(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[EPILOGUEKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[EPILOGUEKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_epiloguekit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> Epilogue:
+	return Epilogue.new("user://t_epiloguekit/etat.json", Callable())
+
+func test_bilan_volet() -> bool:
+	var k: Epilogue = _k()
+	var r: Dictionary = k.run({"action": "epilogue_build", "volet": "volet1", "livres": 100, "total": 100})
+	if not str(r.get("resultat", "")).contains("volet1 : 100/100 COMPLETE"):
+		return false
+	return true
+
+func test_volet_en_cours() -> bool:
+	var k: Epilogue = _k()
+	var r: Dictionary = k.run({"action": "epilogue_build", "volet": "volet2", "livres": 50, "total": 100})
+	if not str(r.get("resultat", "")).contains("EN COURS"):
+		return false
+	return true
+
+func test_volet_inconnu() -> bool:
+	var k: Epilogue = _k()
+	var r: Dictionary = k.run({"action": "epilogue_build", "volet": "volet9", "livres": 1})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_lecon() -> bool:
+	var k: Epilogue = _k()
+	var r: Dictionary = k.run({"action": "epilogue_build", "lecon": "l"})
+	if not str(r.get("resultat", "")).contains("lecon enregistree"):
+		return false
+	return true
+
+func test_sans_argument() -> bool:
+	var k: Epilogue = _k()
+	var r: Dictionary = k.run({"action": "epilogue_build"})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_rapport_final() -> bool:
+	var k: Epilogue = _k()
+	for v: String in ["volet1", "volet2", "volet3", "volet4", "volet5"]:
+		k.run({"action": "epilogue_build", "volet": v, "livres": 100, "total": 100})
+	var texte: String = k.rapport()
+	if not texte.contains("bilan des cinq volets") or not texte.contains("volet5 : 100/100"):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_epiloguekit/persist.json"
+	var k1: Epilogue = Epilogue.new(chemin_etat, Callable())
+	k1.run({"action": "epilogue_build", "volet": "volet1", "livres": 100, "total": 100})
+	var k2: Epilogue = Epilogue.new(chemin_etat, Callable())
+	if not k2.bilans.has("volet1"):
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: Epilogue = Epilogue.new("user://t_epiloguekit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: Epilogue = Epilogue.new("user://t_epiloguekit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "epilogue_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: Epilogue = Epilogue.new("user://t_epiloguekit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "epilogue_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "epilogue_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: Epilogue = Epilogue.new("user://t_epiloguekit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "epilogue_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "epilogue_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/epilogue.gd" $Epilogue

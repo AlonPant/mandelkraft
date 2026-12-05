@@ -121,7 +121,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -155,12 +154,13 @@ func _charger() -> void:
 	return
 func _sauver() -> bool:
 	return true
-func _empreinte(texte: String) -> int:
-	var h: int = 5381
-	for i: int in texte.length():
-		h = int((h * 33 + texte.unicode_at(i)) % 2147483647)
-	return h
-
+func _empreinte(txt: String) -> int:
+	var total: int = 0
+	var i: int = 0
+	while i < txt.length():
+		total = int((total * 31 + txt.unicode_at(i)) % 2147483647)
+		i += 1
+	return total
 func self_test() -> String:
 	var plan: Array = [[{"extrait": "etat du fichier a 10:00", "action": "evidence_seal"}, false], [{"numero": 1, "action": "evidence_read"}, false]]
 	for p: Array in plan:
@@ -181,6 +181,118 @@ func self_test() -> String:
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
+	return ""
+'@
+
+$EvidenceTest = @'
+extends RefCounted
+func test_evidence_seal() -> String:
+	var k: Evidence = Evidence.new()
+	var r: Dictionary = k.run({"extrait": "etat du fichier a 10:00", "action": "evidence_seal"})
+	if not bool(r.get("ok", false)): return "evidence_seal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("piece scellee"):
+		return "evidence_seal : resultat inattendu : " + str(r.get("resultat", ""))
+	return ""
+func test_evidence_read() -> String:
+	var k: Evidence = Evidence.new()
+	k.run({"extrait": "etat du fichier a 10:00", "action": "evidence_seal"})
+	var r: Dictionary = k.run({"numero": 1, "action": "evidence_read"})
+	if not bool(r.get("ok", false)): return "evidence_read : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("piece 1 :"):
+		return "evidence_read : resultat inattendu : " + str(r.get("resultat", ""))
+	return ""
+func test_configurer() -> String:
+	var k: Evidence = Evidence.new()
+	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
+	return ""
+func test_journal() -> String:
+	var k: Evidence = Evidence.new()
+	k.run({"extrait": "etat du fichier a 10:00", "action": "evidence_seal"})
+	var r: Dictionary = k.run({"action": "journal"})
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
+	return ""
+func test_export_etat() -> String:
+	var k: Evidence = Evidence.new()
+	k.run({"extrait": "etat du fichier a 10:00", "action": "evidence_seal"})
+	var r: Dictionary = k.run({"action": "export_etat"})
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-834"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
+	return ""
+func test_recherche() -> String:
+	var k: Evidence = Evidence.new()
+	k.run({"extrait": "etat du fichier a 10:00", "action": "evidence_seal"})
+	var r: Dictionary = k.run({"action": "recherche", "motif": "evidence_seal"})
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("correspondance"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
+	return ""
+func test_version() -> String:
+	var k: Evidence = Evidence.new()
+	var r: Dictionary = k.run({"action": "version"})
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-834"):
+		return "version inattendue : " + str(r.get("resultat", ""))
+	return ""
+func test_aide() -> String:
+	var k: Evidence = Evidence.new()
+	var r: Dictionary = k.run({"action": "aide"})
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
+	for outil: String in ["evidence_seal", "evidence_read", "configurer", "journal", "export_etat", "recherche"]:
+		if not str(r.get("resultat", "")).contains(outil):
+			return "aide sans " + outil
+	return ""
+func test_reset() -> String:
+	var k: Evidence = Evidence.new()
+	k.run({"extrait": "etat du fichier a 10:00", "action": "evidence_seal"})
+	k.run({"action": "configurer", "cle": "cle_test", "valeur": "v"})
+	var t: String = k.reset_etat()
+	if t != "etat reinitialise":
+		return "reset : " + t
+	return ""
+func test_action_inconnue() -> String:
+	var k: Evidence = Evidence.new()
+	var r: Dictionary = k.run({"action": "action_inexistante"})
+	if bool(r.get("ok", true)): return "action inconnue acceptee"
+	return ""
+func test_rapport() -> String:
+	var k: Evidence = Evidence.new()
+	k.run({"extrait": "etat du fichier a 10:00", "action": "evidence_seal"})
+	var t: String = k.rapport()
+	if t.strip_edges() == "":
+		return "rapport vide"
+	for marqueur: String in ["stats", "journal", "outils disponibles"]:
+		if not t.contains(marqueur):
+			return "rapport sans " + marqueur
+	return ""
+func test_self_test() -> String:
+	var k: Evidence = Evidence.new()
+	var t: String = k.self_test()
+	if t != "":
+		return "self_test : " + t
+	return ""
+func test_determinisme() -> String:
+	var k1: Evidence = Evidence.new()
+	var r1: Dictionary = k1.run({"extrait": "etat du fichier a 10:00", "action": "evidence_seal"})
+	var k2: Evidence = Evidence.new()
+	var r2: Dictionary = k2.run({"extrait": "etat du fichier a 10:00", "action": "evidence_seal"})
+	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
+		return "determinisme : appel en echec"
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
+		return "determinisme : resultats differents"
+	return ""
+func test_stats() -> String:
+	var k: Evidence = Evidence.new()
+	k.run({"extrait": "etat du fichier a 10:00", "action": "evidence_seal"})
+	if int(k.stats["actions"]) != 1:
+		return "stats : actions = " + str(k.stats["actions"])
+	if k.journal.is_empty():
+		return "stats : journal vide"
 	return ""
 '@
 

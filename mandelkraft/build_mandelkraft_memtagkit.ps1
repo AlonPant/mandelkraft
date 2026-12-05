@@ -74,7 +74,7 @@ func _taxonomie() -> Array:
 	var tous: Array = []
 	for cle in _etiquettes.keys():
 		for e in _etiquettes[cle]:
-			var nom: String = String(e)
+			var nom: String = str(e)
 			if not tous.has(nom): tous.append(nom)
 	return tous
 func etiquette(cle: String, liste: Array) -> bool:
@@ -84,7 +84,7 @@ func etiquette(cle: String, liste: Array) -> bool:
 	if _etiquettes.has(cle): actuelles = (_etiquettes[cle] as Array).duplicate()
 	var taxonomie: Array = _taxonomie()
 	for e in liste:
-		var nom: String = String(e).strip_edges().to_lower()
+		var nom: String = str(e).strip_edges().to_lower()
 		if nom.is_empty() or nom.length() > ETIQUETTE_MAX: continue
 		if actuelles.has(nom): continue
 		if actuelles.size() >= ETIQUETTES_MAX: continue
@@ -108,7 +108,7 @@ func filtre(nom: String) -> Array:
 	var resultats: Array = []
 	var nom_bas: String = nom.to_lower()
 	for cle in _etiquettes.keys():
-		if (_etiquettes[cle] as Array).has(nom_bas): resultats.append(String(cle))
+		if (_etiquettes[cle] as Array).has(nom_bas): resultats.append(str(cle))
 	return resultats
 func cles_etiquettes(cle: String) -> Array:
 	if not _etiquettes.has(cle): return []
@@ -116,23 +116,23 @@ func cles_etiquettes(cle: String) -> Array:
 func suggere(cle: String) -> Array:
 	var compte: Dictionary = {}
 	for autre in _etiquettes.keys():
-		if String(autre) == cle: continue
+		if str(autre) == cle: continue
 		for e in _etiquettes[autre]:
-			var nom: String = String(e)
+			var nom: String = str(e)
 			compte[nom] = int(compte.get(nom, 0)) + 1
 	var triees: Array = []
-	for nom in compte.keys(): triees.append({"nom": String(nom), "n": int(compte[nom])})
+	for nom in compte.keys(): triees.append({"nom": str(nom), "n": int(compte[nom])})
 	triees.sort_custom(func(a, b): return int(a["n"]) > int(b["n"]))
 	var resultats: Array = []
 	for i in range(triees.size()):
 		if resultats.size() >= SUGGESTIONS_MAX: break
-		resultats.append(String(triees[i]["nom"]))
+		resultats.append(str(triees[i]["nom"]))
 	return resultats
 func repartition() -> Dictionary:
 	var compte: Dictionary = {}
 	for cle in _etiquettes.keys():
 		for e in _etiquettes[cle]:
-			var nom: String = String(e)
+			var nom: String = str(e)
 			compte[nom] = int(compte.get(nom, 0)) + 1
 	return compte
 func rapport() -> Dictionary:
@@ -172,25 +172,25 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["etiquette", "retire", "filtre", "cles_etiquettes", "suggere", "repartition", "rapport", "sauve_etat", "charge_etat", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func memtag_ops_outil(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
+	var action: String = str(args.get("action", ""))
 	if action == "etiquette":
-		var fait: bool = etiquette(String(args.get("cle", "")), args.get("liste", []))
+		var fait: bool = etiquette(str(args.get("cle", "")), args.get("liste", []))
 		return {"ok": fait, "resultat": fait, "error": ""}
 	if action == "filtre":
-		var trouves: Array = filtre(String(args.get("nom", "")))
+		var trouves: Array = filtre(str(args.get("nom", "")))
 		return {"ok": true, "resultat": trouves, "error": ""}
 	return {"ok": false, "resultat": null, "error": "action inconnue"}
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"repartition": repartition, "rapport": rapport, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "etiquette": return etiquette(String(args.get("cle", "")), args.get("liste", []))
-	if action == "retire": return retire(String(args.get("cle", "")), String(args.get("nom", "")))
-	if action == "filtre": return filtre(String(args.get("nom", "")))
-	if action == "cles_etiquettes": return cles_etiquettes(String(args.get("cle", "")))
-	if action == "suggere": return suggere(String(args.get("cle", "")))
+	if action == "etiquette": return etiquette(str(args.get("cle", "")), args.get("liste", []))
+	if action == "retire": return retire(str(args.get("cle", "")), str(args.get("nom", "")))
+	if action == "filtre": return filtre(str(args.get("nom", "")))
+	if action == "cles_etiquettes": return cles_etiquettes(str(args.get("cle", "")))
+	if action == "suggere": return suggere(str(args.get("cle", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -229,7 +229,7 @@ func test_suggere() -> bool:
 	frache.etiquette("b", ["travail"])
 	frache.etiquette("c", ["travail", "maison"])
 	var suggestions: Array = frache.suggere("a")
-	var ok: bool = suggestions.size() >= 1 and String(suggestions[0]) == "travail"
+	var ok: bool = suggestions.size() >= 1 and str(suggestions[0]) == "travail"
 	ok = ok and suggestions.has("maison") and suggestions.has("rapide")
 	return ok and frache.suggere("absente").size() == 3 and frache.suggere("").size() == 3
 func test_repartition() -> bool:
@@ -267,7 +267,7 @@ func test_run() -> bool:
 	var mauvais = frache.run("memtag_ops", {"action": "inconnue"})
 	ok = ok and (mauvais is Dictionary) and not bool(mauvais["ok"]) and frache.run("memtag_ops", {}).has("error")
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and noms.has("etiquette") and noms.has(String(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
+	ok = ok and noms.has("etiquette") and noms.has(str(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
 	return ok and int(frache.run("rapport", {})["cles"]) == 1 and frache.run("retire", {"cle": "k", "nom": "alpha"}) == true and int(frache.run("rapport", {})["cles"]) == 0
 '@
 $DocMd = @'

@@ -1,0 +1,10 @@
+kit=13113
+ver=14112
+den=14000
+lot=1312.2
+volet=132
+nomkit=anilinepickkit
+gdb=anilinepick
+cls=ANILINEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/aniline/anilinepick.gd
+resume=metier anilinepick : Anilines de banc : echantillonneur selectif pondere pour la famille aniline, acteur direct du volet 132.

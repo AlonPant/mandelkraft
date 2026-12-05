@@ -1,0 +1,10 @@
+kit=13491
+ver=14490
+den=14000
+lot=1350
+volet=135
+nomkit=goitreplankkit
+gdb=goitreplank
+cls=GOITREPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/goitre/goitreplank.gd
+resume=metier goitreplank : Goitres de lampe : cadre de resultats planifies et revus pour la famille goitre, acteur direct du volet 135.

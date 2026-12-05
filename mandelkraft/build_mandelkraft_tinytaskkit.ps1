@@ -198,6 +198,7 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
+
 '@
 $TinyTaskTest = @'
 # test tinytaskkit - banc v6-66
@@ -300,6 +301,7 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/tiny_task.gd" $TinyTask

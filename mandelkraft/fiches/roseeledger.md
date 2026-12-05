@@ -1,0 +1,1 @@
+kit: 25962\nvolet: 260\nlot: 2597\nnomkit: roseeledgerkit\ngdb: roseeledger\nchemin: ia/rosee/roseeledger.gd\nversion: 26961\nden: 26000\nresume: Rosees de matin : etat des evenements horodate pour la famille rosee, acteur direct du volet 260.\noutils: roseeledger_run, roseeledger_report\n

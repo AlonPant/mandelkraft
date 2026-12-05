@@ -18,7 +18,7 @@ func test_enregistrement() -> String:
 	var h: RefCounted = _hb()
 	var r: Dictionary = h.call("register_peer", "client_a")
 	if not bool(r.get("ok", false)):
-		return "enregistrement attendu ok : " + String(r.get("error", ""))
+		return "enregistrement attendu ok : " + str(r.get("error", ""))
 	if int(h.call("peer_count")) != 1:
 		return "un pair attendu"
 	return ""
@@ -64,7 +64,7 @@ func test_purge_dead() -> String:
 	_t += 20000
 	h.call("mark_pong", "vivant")
 	var morts: Array = h.call("purge_dead")
-	if morts.size() != 1 or String(morts[0]) != "mort":
+	if morts.size() != 1 or str(morts[0]) != "mort":
 		return "purge attendue du seul pair mort, obtenu : " + str(morts)
 	if int(h.call("peer_count")) != 1:
 		return "un seul pair devrait rester"

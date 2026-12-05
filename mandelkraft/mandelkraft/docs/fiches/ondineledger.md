@@ -1,0 +1,10 @@
+kit=13826
+ver=14825
+den=14000
+lot=1383.5
+volet=139
+nomkit=ondineledgerkit
+gdb=ondineledger
+cls=ONDINELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/ondine/ondineledger.gd
+resume=metier ondineledger : Ondines de pointe : etat des evenements horodate pour la famille ondine, acteur direct du volet 139.

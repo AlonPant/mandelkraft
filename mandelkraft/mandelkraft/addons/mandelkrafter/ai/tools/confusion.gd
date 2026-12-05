@@ -24,13 +24,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_confusion_record(args: Dictionary) -> Dictionary:
 	## enregistre un verdict predit et le resultat reel.
-	var predite: String = String(args.get("predite", "")).strip_edges()
-	var reelle: String = String(args.get("reelle", "")).strip_edges()
+	var predite: String = str(args.get("predite", "")).strip_edges()
+	var reelle: String = str(args.get("reelle", "")).strip_edges()
 	if predite == "" or reelle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "predite et reelle requises"}
@@ -104,34 +104,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "confusion_record", "predite": "bug", "reelle": "bug"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("record en echec")
-var r2: Dictionary = run({"action": "confusion_record", "predite": "", "reelle": "bug"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("predite vide acceptee")
-var r3: Dictionary = run({"action": "confusion_report"})
-if not bool(r3.get("ok", false)):
-	echecs += 1
-	notes.append("report en echec")
-	var rex: Dictionary = run({"action": "confusion_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_confusion_record({"predite": "bug", "reelle": "bug"})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: Confusion = Confusion.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("record en echec")
+	var r2: Dictionary = _t_confusion_record({"predite": "", "reelle": "bug"})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("predite vide acceptee")
+	var r3: Dictionary = _t_confusion_report({})
+	if not bool(r3.get("ok", false)):
+		echecs += 1
+		notes.append("report en echec")
+		var rex: Dictionary = _t_confusion_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: Confusion = Confusion.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "matrice": matrice, "total": total, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("matrice") and typeof(d["matrice"]) == TYPE_DICTIONARY:
 		matrice = d["matrice"]
@@ -147,7 +147,7 @@ func _t_confusion_export(args: Dictionary) -> Dictionary:
 
 func _t_confusion_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

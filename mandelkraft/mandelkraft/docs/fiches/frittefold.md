@@ -1,0 +1,10 @@
+kit=13414
+ver=14413
+den=14000
+lot=1342.3
+volet=135
+nomkit=frittefoldkit
+gdb=frittefold
+cls=FRITTEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/fritte/frittefold.gd
+resume=metier frittefold : Frittes de gamboge : pliage de cas identiques avec consommation pour la famille fritte, acteur direct du volet 135.

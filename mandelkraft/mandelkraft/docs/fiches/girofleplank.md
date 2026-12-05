@@ -1,0 +1,10 @@
+kit=13473
+ver=14472
+den=14000
+lot=1348.2
+volet=135
+nomkit=girofleplankkit
+gdb=girofleplank
+cls=GIROFLEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/girofle/girofleplank.gd
+resume=metier girofleplank : Girofles de grenaille : cadre de resultats planifies et revus pour la famille girofle, acteur direct du volet 135.

@@ -17,8 +17,8 @@
 #       var ob_inst: RefCounted = load(ob_path).new()
 #       var ob_res: Dictionary = ob_inst.call("run", args)
 #       if not bool(ob_res.get("ok", false)):
-#           return "ERROR: " + str(ob_res.get("error", ""))
-#       return "OK: " + str(ob_res.get("resultat", ""))
+#           return "ERROR: " + String(ob_res.get("error", ""))
+#       return "OK: " + String(ob_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -107,43 +107,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "agentonboard_brief", "etat": "projet ok", "conventions": ["tabs"], "tache": "kit 471"})
+	var r1: Dictionary = _t_agentonboard_brief({"etat": "projet ok", "conventions": ["tabs"], "tache": "kit 471"})
 	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("[BRIEF] tache : kit 471"):
 		echecs += 1
 		notes.append("brief attendu")
-	var r2: Dictionary = run({"action": "agentonboard_brief", "etat": "", "tache": "x"})
+	var r2: Dictionary = _t_agentonboard_brief({"etat": "", "tache": "x"})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("etat vide accepte")
-	var r3: Dictionary = run({"action": "agentonboard_brief", "etat": "e", "tache": "t"})
+	var r3: Dictionary = _t_agentonboard_brief({"etat": "e", "tache": "t"})
 	if not bool(r3.get("ok", false)) or int(r3.get("taille", 0)) <= 0:
 		echecs += 1
 		notes.append("taille mesuree attendue")
-	var rex: Dictionary = run({"action": "agentonboard_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: AgentOnboard = AgentOnboard.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_agentonboard_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: AgentOnboard = AgentOnboard.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_brief": dernier_brief, "entrees": entrees}
@@ -208,6 +196,126 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$AgentOnboardTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_brief_complet(): echecs += 1
+	if not test_brief_minimal(): echecs += 1
+	if not test_taille(): echecs += 1
+	if not test_etat_manquant(): echecs += 1
+	if not test_tache_manquante(): echecs += 1
+	if not test_plafond(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[AGENTONBOARDKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[AGENTONBOARDKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_agentonboardkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> AgentOnboard:
+	return AgentOnboard.new("user://t_agentonboardkit/etat.json", Callable())
+
+func test_brief_complet() -> bool:
+	var k: AgentOnboard = _k()
+	var r: Dictionary = k.run({"action": "agentonboard_brief", "etat": "ok", "conventions": ["c1"], "tache": "t"})
+	var texte: String = str(r.get("resultat", ""))
+	if not texte.contains("etat : ok") or not texte.contains("conventions : c1") or not texte.contains("tache : t"):
+		return false
+	return true
+
+func test_brief_minimal() -> bool:
+	var k: AgentOnboard = _k()
+	var r: Dictionary = k.run({"action": "agentonboard_brief", "etat": "ok", "tache": "t"})
+	if not str(r.get("resultat", "")).contains("[BRIEF]"):
+		return false
+	return true
+
+func test_taille() -> bool:
+	var k: AgentOnboard = _k()
+	var r: Dictionary = k.run({"action": "agentonboard_brief", "etat": "ok", "tache": "t"})
+	if int(r.get("taille", 0)) <= 0:
+		return false
+	return true
+
+func test_etat_manquant() -> bool:
+	var k: AgentOnboard = _k()
+	var r: Dictionary = k.run({"action": "agentonboard_brief", "etat": "", "tache": "t"})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_tache_manquante() -> bool:
+	var k: AgentOnboard = _k()
+	var r: Dictionary = k.run({"action": "agentonboard_brief", "etat": "ok", "tache": ""})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_plafond() -> bool:
+	var k: AgentOnboard = _k()
+	var gros: String = ""
+	for i: int in range(300):
+		gros += "x"
+	var r: Dictionary = k.run({"action": "agentonboard_brief", "etat": gros, "tache": gros})
+	if str(r.get("alerte", "x")) == "":
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_agentonboardkit/persist.json"
+	var k1: AgentOnboard = AgentOnboard.new(chemin_etat, Callable())
+	k1.run({"action": "agentonboard_brief", "etat": "ok", "tache": "t"})
+	var k2: AgentOnboard = AgentOnboard.new(chemin_etat, Callable())
+	if k2.dernier_brief == "":
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: AgentOnboard = AgentOnboard.new("user://t_agentonboardkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: AgentOnboard = AgentOnboard.new("user://t_agentonboardkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "agentonboard_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: AgentOnboard = AgentOnboard.new("user://t_agentonboardkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "agentonboard_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "agentonboard_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: AgentOnboard = AgentOnboard.new("user://t_agentonboardkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "agentonboard_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "agentonboard_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/agent_onboard.gd" $AgentOnboard

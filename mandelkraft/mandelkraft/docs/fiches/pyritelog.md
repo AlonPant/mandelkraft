@@ -1,0 +1,10 @@
+kit=13994
+ver=14993
+den=14000
+lot=1400.3
+volet=140
+nomkit=pyritelogkit
+gdb=pyritelog
+cls=PYRITELOGKIT
+chemin=addons/mandelkrafter/ai/kits/pyrite/pyritelog.gd
+resume=metier pyritelog : Pyrites de tertre : journal avec rotation et lecture rejouable pour la famille pyrite, acteur direct du volet 140.

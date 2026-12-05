@@ -34,6 +34,8 @@ class MetierErrClass:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var compteurs: Dictionary = {}
+	const ACTIONS: Array = ["errclass_add", "errclass_report", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"errclass_add": "_t_errclass_add", "errclass_report": "_t_errclass_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func classifier(erreur: String) -> String:
 		var e: String = erreur.to_lower()
 		if e.contains("parse") or e.contains("syntax"): return "syntaxe"
@@ -59,8 +61,6 @@ class MetierErrClass:
 		return "erreurs par classe : " + str(compteurs)
 	func _t_errclass_report(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["errclass_add", "errclass_report", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"errclass_add": "_t_errclass_add", "errclass_report": "_t_errclass_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -344,7 +344,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -408,6 +407,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$ErrClassTest = @'
 extends RefCounted
 func test_errclass_add() -> String:
 	var k: ErrClass = ErrClass.new()
@@ -604,7 +604,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/errclasskit.gd" $ErrClass

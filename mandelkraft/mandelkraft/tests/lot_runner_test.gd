@@ -54,6 +54,8 @@ func _verifier_self_test() -> bool:
 class LotActionOk:
 	extends RefCounted
 
+	var tests: Array = [
+	var echecs: int = 0
 	func executer(nom: String) -> bool:
 		return true
 
@@ -64,7 +66,6 @@ class LotActionEchecB:
 		return nom != "b"
 
 func _initialize() -> void:
-	var tests: Array = [
 		["lot_simple", _verifier_lot_simple],
 		["lots_avec_echec", _verifier_lots_avec_echec],
 		["strict_arret", _verifier_strict_arret],
@@ -74,7 +75,6 @@ func _initialize() -> void:
 		["action_injectee", _verifier_action_injectee],
 		["self_test", _verifier_self_test],
 	]
-	var echecs: int = 0
 	for t in tests:
 		var nom: String = (t as Array)[0] as String
 		var fn: Callable = (t as Array)[1] as Callable

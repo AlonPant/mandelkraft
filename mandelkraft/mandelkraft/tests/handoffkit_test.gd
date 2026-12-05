@@ -9,28 +9,28 @@ func test_handoff_write() -> String:
 	_wipe()
 	var k: Handoff = Handoff.new("user://t_handoffkit/handoff_write.json")
 	var r: Dictionary = k.run({"etat": "ok", "restes": "tests", "action": "handoff_write"})
-	if not bool(r.get("ok", false)): return "handoff_write : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "handoff_write : " + str(r.get("error", ""))
 	return ""
 func test_handoff_read() -> String:
 	_wipe()
 	var k: Handoff = Handoff.new("user://t_handoffkit/handoff_read.json")
 	var r: Dictionary = k.run({"limite": "5", "action": "handoff_read"})
-	if not bool(r.get("ok", false)): return "handoff_read : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "handoff_read : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: Handoff = Handoff.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: Handoff = Handoff.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: Handoff = Handoff.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -82,7 +82,7 @@ func test_plafond() -> String:
 		var args: Dictionary = {"etat": "ok\" + str(i) + \"", "restes": "tests", "action": "handoff_write"}
 		var r: Dictionary = k.run(args)
 		if not bool(r.get("ok", false)):
-			return "plafond : refus a l entree " + str(i) + " : " + String(r.get("error", ""))
+			return "plafond : refus a l entree " + str(i) + " : " + str(r.get("error", ""))
 		i += 1
 	if k.entrees.size() != Handoff.PLAFOND:
 		return "plafond : " + str(k.entrees.size()) + " entrees au lieu de " + str(Handoff.PLAFOND)

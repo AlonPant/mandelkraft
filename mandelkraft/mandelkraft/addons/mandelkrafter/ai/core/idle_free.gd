@@ -28,18 +28,18 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_idlefree_enqueue(args: Dictionary) -> Dictionary:
-	var nom: String = String(args.get("nom", "")).strip_edges()
+	var nom: String = str(args.get("nom", "")).strip_edges()
 	if nom == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "nom manquant"}
 	if file.size() >= PLAFOND_FILE:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "file pleine"}
-	file.append({"nom": nom, "cible": String(args.get("cible", "cache")), "prioritaire": bool(args.get("prioritaire", false)), "soumise": _horodatage()})
+	file.append({"nom": nom, "cible": str(args.get("cible", "cache")), "prioritaire": bool(args.get("prioritaire", false)), "soumise": _horodatage()})
 	_sauver()
 	return {"ok": true, "resultat": "purge en file : " + nom, "error": ""}
 
@@ -52,7 +52,7 @@ func _t_idlefree_tick(args: Dictionary) -> Dictionary:
 	var purgees: Array = []
 	while purgees.size() < plafond and file.size() > 0:
 		var op: Dictionary = _pop_prioritaire()
-		purgees.append(String(op.get("nom", "")))
+		purgees.append(str(op.get("nom", "")))
 		purges += 1
 	if purgees.size() > 0:
 		_journaliser("tick", str(purgees.size()))
@@ -85,7 +85,7 @@ func _t_idlefree_flush(args: Dictionary) -> Dictionary:
 	var purgees: Array = []
 	while file.size() > 0:
 		var op: Dictionary = _pop_prioritaire()
-		purgees.append(String(op.get("nom", "")))
+		purgees.append(str(op.get("nom", "")))
 		purges += 1
 	if purgees.size() > 0:
 		_journaliser("flush", str(purgees.size()))
@@ -98,7 +98,7 @@ func _t_idlefree_export(args: Dictionary) -> Dictionary:
 
 func _t_idlefree_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -116,7 +116,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "file": file, "entrees": entrees, "purges": purges}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("file") and typeof(d["file"]) == TYPE_ARRAY:
 		file = d["file"]
@@ -148,11 +148,11 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r

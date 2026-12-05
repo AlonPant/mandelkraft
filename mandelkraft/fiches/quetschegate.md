@@ -1,0 +1,1 @@
+kit: 25893\nvolet: 259\nlot: 2590\nnomkit: quetschegatekit\ngdb: quetschegate\nchemin: ia/quetsche/quetschegate.gd\nversion: 26892\nden: 26000\nresume: Quetsches de lorraine : porte d acces avec erreurs explicites et reprise a la barre pour la famille quetsche, acteur direct du volet 259.\noutils: quetschegate_run, quetschegate_report\n

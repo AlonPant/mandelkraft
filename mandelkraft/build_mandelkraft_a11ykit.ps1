@@ -139,7 +139,7 @@ class MetierA11y:
 				lignes.append("- " + str(p["code"]) + " " + str(p["chemin"]) + " : " + str(p["detail"]))
 		return "\n".join(PackedStringArray(lignes)) + "\n"
 	func run(args: Dictionary) -> Dictionary:
-		var action: String = String(args.get("action", "a11y_run")).strip_edges()
+		var action: String = str(args.get("action", "a11y_run")).strip_edges()
 		if action != "a11y_run":
 			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
 		var ratio: float = ratio_noir_blanc()
@@ -150,54 +150,11 @@ class MetierA11y:
 	func self_test() -> Dictionary:
 		var r1: Dictionary = run({"action": "a11y_run"})
 		if not bool(r1.get("ok", true)):
-			return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": String(r1.get("error", "a11y_run en echec"))}
+			return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": str(r1.get("error", "a11y_run en echec"))}
 		var r2: Dictionary = run({"action": "action_inexistante"})
 		if bool(r2.get("ok", true)):
 			return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": "action inconnue acceptee"}
 		return {"ok": true, "resultat": "self_test a11ykit", "tests": 2, "echecs": 0, "notes": [], "error": ""}
-
-	func run(args: Dictionary) -> Dictionary:
-		var racine: Node = args.get("racine", null)
-		var echantillon: Node = racine
-		if echantillon == null:
-			echantillon = _fabrique_echantillon()
-		var ra: Dictionary = audit(echantillon)
-		if not bool(ra.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": "audit impossible"}
-		return {"ok": true, "resultat": report(ra), "error": ""}
-
-	func self_test() -> Dictionary:
-		var echecs: int = 0
-		var r1: float = ratio_noir_blanc()
-		if absf(r1 - 21.0) > 0.1:
-			echecs += 1
-		var r2: Dictionary = contraste_couleurs(Color(0, 0, 0), Color(1, 1, 1))
-		if not bool(r2.get("ok", false)):
-			echecs += 1
-		var r3: Dictionary = audit(_fabrique_echantillon())
-		if not bool(r3.get("ok", false)):
-			echecs += 1
-		var r4: int = focusables(_fabrique_echantillon())
-		if r4 < 1:
-			echecs += 1
-		return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": [], "resultat": "self_test a11ykit"}
-
-	func _fabrique_echantillon() -> Node:
-		var racine: Control = Control.new()
-		racine.name = "EchantillonA11y"
-		var b1: Button = Button.new()
-		b1.name = "BoutonValide"
-		b1.text = "ok"
-		b1.focus_mode = Control.FOCUS_ALL
-		b1.size = Vector2(64, 32)
-		racine.add_child(b1)
-		var b2: Button = Button.new()
-		b2.name = "BoutonLibelle"
-		b2.text = "action"
-		b2.focus_mode = Control.FOCUS_ALL
-		b2.size = Vector2(64, 32)
-		racine.add_child(b2)
-		return racine
 
 
 var chemin_fichier: String = ""
@@ -377,7 +334,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -441,6 +397,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$A11yTest = @'
 extends RefCounted
 func test_a11y_run() -> String:
 	var k: A11y = A11y.new()
@@ -636,7 +593,6 @@ func test_plafond() -> String:
 		i += 1
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
-	return ""
 	return ""
 '@
 

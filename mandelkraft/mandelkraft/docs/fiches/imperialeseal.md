@@ -1,0 +1,10 @@
+kit=13020
+ver=14019
+den=14000
+lot=1302.9
+volet=131
+nomkit=imperialesealkit
+gdb=imperialeseal
+cls=IMPERIALESEALKIT
+chemin=addons/mandelkrafter/ai/kits/imperiale/imperialeseal.gd
+resume=metier imperialeseal : Imperiales de platre : registre canonique signe pour la famille imperiale, acteur direct du volet 131.

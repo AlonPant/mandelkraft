@@ -17,8 +17,8 @@
 #       var ae_inst: RefCounted = load(ae_path).new()
 #       var ae_res: Dictionary = ae_inst.call("run", args)
 #       if not bool(ae_res.get("ok", false)):
-#           return "ERROR: " + str(ae_res.get("error", ""))
-#       return "OK: " + str(ae_res.get("resultat", ""))
+#           return "ERROR: " + String(ae_res.get("error", ""))
+#       return "OK: " + String(ae_res.get("resultat", ""))
 #   "agentetiquette_set":
 #       var ae2_path: String = "res://addons/mandelkrafter/ai/core/agent_etiquette.gd"
 #       if not ResourceLoader.exists(ae2_path):
@@ -26,8 +26,8 @@
 #       var ae2_inst: RefCounted = load(ae2_path).new()
 #       var ae2_res: Dictionary = ae2_inst.call("run", args)
 #       if not bool(ae2_res.get("ok", false)):
-#           return "ERROR: " + str(ae2_res.get("error", ""))
-#       return "OK: " + str(ae2_res.get("resultat", ""))
+#           return "ERROR: " + String(ae2_res.get("error", ""))
+#       return "OK: " + String(ae2_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -126,44 +126,32 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "agentetiquette_check", "message": "bonjour"})
+	var r1: Dictionary = _t_agentetiquette_check({"message": "bonjour"})
 	if not bool(r1.get("ok", false)) or int(r1.get("violations", []).size()) != 0:
 		echecs += 1
 		notes.append("message conforme attendu")
-	var r2: Dictionary = run({"action": "agentetiquette_set", "regle": "longueur_max", "valeur": "10"})
-	var r4: Dictionary = run({"action": "agentetiquette_check", "message": "message beaucoup trop long pour la regle"})
+	var r2: Dictionary = _t_agentetiquette_set({"regle": "longueur_max", "valeur": "10"})
+	var r4: Dictionary = _t_agentetiquette_check({"message": "message beaucoup trop long pour la regle"})
 	if not bool(r4.get("ok", false)) or int(r4.get("violations", []).size()) != 1:
 		echecs += 1
 		notes.append("violation de longueur attendue")
-	var r3: Dictionary = run({"action": "agentetiquette_set", "regle": "inconnue", "valeur": "x"})
+	var r3: Dictionary = _t_agentetiquette_set({"regle": "inconnue", "valeur": "x"})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("regle inconnue acceptee")
-	var rex: Dictionary = run({"action": "agentetiquette_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: AgentEtiquette = AgentEtiquette.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_agentetiquette_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: AgentEtiquette = AgentEtiquette.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "regles": regles, "dernier_rapport": dernier_rapport, "entrees": entrees}
@@ -230,6 +218,123 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$AgentEtiquetteTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_message_conforme(): echecs += 1
+	if not test_longueur_depassee(): echecs += 1
+	if not test_set_longueur(): echecs += 1
+	if not test_set_langue(): echecs += 1
+	if not test_regle_inconnue(): echecs += 1
+	if not test_message_vide(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[AGENTETIQUETTEKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[AGENTETIQUETTEKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_agentetiquettekit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> AgentEtiquette:
+	return AgentEtiquette.new("user://t_agentetiquettekit/etat.json", Callable())
+
+func test_message_conforme() -> bool:
+	var k: AgentEtiquette = _k()
+	var r: Dictionary = k.run({"action": "agentetiquette_check", "message": "ok"})
+	if int(r.get("violations", []).size()) != 0:
+		return false
+	return true
+
+func test_longueur_depassee() -> bool:
+	var k: AgentEtiquette = _k()
+	k.run({"action": "agentetiquette_set", "regle": "longueur_max", "valeur": "10"})
+	var r: Dictionary = k.run({"action": "agentetiquette_check", "message": "0123456789ABC"})
+	if int(r.get("violations", []).size()) != 1:
+		return false
+	return true
+
+func test_set_longueur() -> bool:
+	var k: AgentEtiquette = _k()
+	var r: Dictionary = k.run({"action": "agentetiquette_set", "regle": "longueur_max", "valeur": "100"})
+	if not str(r.get("resultat", "")).contains("longueur_max = 100"):
+		return false
+	return true
+
+func test_set_langue() -> bool:
+	var k: AgentEtiquette = _k()
+	var r: Dictionary = k.run({"action": "agentetiquette_set", "regle": "langue", "valeur": "en"})
+	if not str(r.get("resultat", "")).contains("langue = en"):
+		return false
+	return true
+
+func test_regle_inconnue() -> bool:
+	var k: AgentEtiquette = _k()
+	var r: Dictionary = k.run({"action": "agentetiquette_set", "regle": "x", "valeur": "1"})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_message_vide() -> bool:
+	var k: AgentEtiquette = _k()
+	var r: Dictionary = k.run({"action": "agentetiquette_check", "message": ""})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_agentetiquettekit/persist.json"
+	var k1: AgentEtiquette = AgentEtiquette.new(chemin_etat, Callable())
+	k1.run({"action": "agentetiquette_set", "regle": "langue", "valeur": "en"})
+	var k2: AgentEtiquette = AgentEtiquette.new(chemin_etat, Callable())
+	if str(k2.regles.get("langue", "")) != "en":
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: AgentEtiquette = AgentEtiquette.new("user://t_agentetiquettekit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: AgentEtiquette = AgentEtiquette.new("user://t_agentetiquettekit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "agentetiquette_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: AgentEtiquette = AgentEtiquette.new("user://t_agentetiquettekit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "agentetiquette_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "agentetiquette_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: AgentEtiquette = AgentEtiquette.new("user://t_agentetiquettekit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "agentetiquette_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "agentetiquette_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/agent_etiquette.gd" $AgentEtiquette

@@ -9,28 +9,28 @@ func test_texturemem_status() -> String:
 	_wipe()
 	var k: TextureMem = TextureMem.new("user://t_texturememkit/texturemem_status.json")
 	var r: Dictionary = k.run({"action": "texturemem_status"})
-	if not bool(r.get("ok", false)): return "texturemem_status : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "texturemem_status : " + str(r.get("error", ""))
 	return ""
 func test_texturemem_purge() -> String:
 	_wipe()
 	var k: TextureMem = TextureMem.new("user://t_texturememkit/texturemem_purge.json")
 	var r: Dictionary = k.run({"inactif_s": "60", "action": "texturemem_purge"})
-	if not bool(r.get("ok", false)): return "texturemem_purge : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "texturemem_purge : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: TextureMem = TextureMem.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: TextureMem = TextureMem.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: TextureMem = TextureMem.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -70,7 +70,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_texturememkit/persist.json"
 	var k1: TextureMem = TextureMem.new(chemin)
 	var r: Dictionary = k1.run({"inactif_s": "60", "action": "texturemem_purge"})
-	if not bool(r.get("ok", false)): return "persistence : texturemem_purge en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : texturemem_purge en echec : " + str(r.get("error", ""))
 	var k2: TextureMem = TextureMem.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

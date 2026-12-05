@@ -81,12 +81,12 @@ class MetierMatriceTool:
 		var ca: Array = a[0]
 		var lb0: Array = b[0]
 		if typeof(ca) != TYPE_ARRAY or typeof(lb0) != TYPE_ARRAY:
+			var ligne: Array = []
 			return {"ok": false, "erreur": "ligne invalide", "matrice": []}
 		if ca.size() != b.size():
 			return {"ok": false, "erreur": "dimensions incompatibles", "matrice": []}
 		var m: Array = []
 		for i: int in range(a.size()):
-			var ligne: Array = []
 			ligne.resize(lb0.size())
 			for j: int in range(lb0.size()):
 				var total: float = 0.0
@@ -102,10 +102,10 @@ class MetierMatriceTool:
 			return {"ok": false, "erreur": "matrice vide", "matrice": []}
 		var l0: Array = a[0]
 		if typeof(l0) != TYPE_ARRAY:
+			var ligne: Array = []
 			return {"ok": false, "erreur": "ligne invalide", "matrice": []}
 		var m: Array = []
 		for j: int in range(l0.size()):
-			var ligne: Array = []
 			ligne.resize(a.size())
 			for i: int in range(a.size()):
 				ligne[i] = float(a[i][j])
@@ -328,7 +328,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -392,6 +391,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$MatriceToolTest = @'
 extends RefCounted
 func test_matricetool_run() -> String:
 	var k: MatriceTool = MatriceTool.new()
@@ -588,8 +588,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/matrixkit.gd" $MatriceTool

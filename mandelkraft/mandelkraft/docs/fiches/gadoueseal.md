@@ -1,0 +1,10 @@
+kit=13429
+ver=14428
+den=14000
+lot=1343.8
+volet=135
+nomkit=gadouesealkit
+gdb=gadoueseal
+cls=GADOUESEALKIT
+chemin=addons/mandelkrafter/ai/kits/gadoue/gadoueseal.gd
+resume=metier gadoueseal : Gadoues de girouette : registre canonique signe pour la famille gadoue, acteur direct du volet 135.

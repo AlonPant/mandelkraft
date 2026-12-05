@@ -76,12 +76,12 @@ extends RefCounted
 const PLAFOND: int = 10000
 
 func run(args: Dictionary) -> Dictionary:
+	var valeurs: Array = []
 	var brut: Variant = args.get("valeurs", [])
 	if not (brut is Array) or (brut as Array).is_empty():
 		return {"ok": false, "error": "argument valeurs manquant ou vide"}
 	if (brut as Array).size() > PLAFOND:
 		return {"ok": false, "error": "plafond de " + str(PLAFOND) + " valeurs depasse"}
-	var valeurs: Array = []
 	for v in brut as Array:
 		if not (v is float) and not (v is int):
 			return {"ok": false, "error": "valeur non numerique : " + str(v)}
@@ -141,13 +141,13 @@ extends RefCounted
 const PLAFOND: int = 10000
 
 func run(args: Dictionary) -> Dictionary:
+	var valeurs: PackedFloat64Array = PackedFloat64Array()
 	var brut: Variant = args.get("valeurs", [])
 	if not (brut is Array) or (brut as Array).is_empty():
 		return {"ok": false, "error": "argument valeurs manquant ou vide"}
 	if (brut as Array).size() > PLAFOND:
 		return {"ok": false, "error": "plafond de " + str(PLAFOND) + " valeurs depasse"}
 	var seaux: int = clampi(int(args.get("seaux", 8)), 2, 32)
-	var valeurs: PackedFloat64Array = PackedFloat64Array()
 	for v in brut as Array:
 		if not (v is float) and not (v is int):
 			return {"ok": false, "error": "valeur non numerique : " + str(v)}

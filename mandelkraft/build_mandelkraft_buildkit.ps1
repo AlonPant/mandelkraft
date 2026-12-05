@@ -42,6 +42,7 @@ class MetierBuild:
 	var _history: Array = []
 
 	func list_presets() -> Dictionary:
+		var presets: Array = []
 		var out: Dictionary = {"ok": false, "error": "", "presets": []}
 		if not FileAccess.file_exists(chemin_cfg):
 			out["error"] = "fichier export_presets.cfg absent : " + chemin_cfg
@@ -51,7 +52,6 @@ class MetierBuild:
 		if err != OK:
 			out["error"] = "lecture impossible de export_presets.cfg (code " + str(err) + ")"
 			return out
-		var presets: Array = []
 		for section in cfg.get_sections():
 			var s: String = str(section)
 			if not s.begins_with("preset."):
@@ -222,6 +222,7 @@ class MetierBuild2:
 		return true
 
 	func pack(dossier: String, zip: String, nom_mod: String) -> Dictionary:
+		var octets: int = 0
 		var out: Dictionary = {"ok": false, "error": "", "fichiers": 0, "octets": 0}
 		if not DirAccess.dir_exists_absolute(dossier):
 			out["error"] = "dossier source inexistant : " + dossier
@@ -247,7 +248,6 @@ class MetierBuild2:
 			out["error"] = "ouverture du zip impossible (" + str(err) + ")"
 			return out
 		var entrees: Array = []
-		var octets: int = 0
 		for rel in chemins:
 			var chemin_complet: String = dossier + "/" + str(rel)
 			var f: FileAccess = FileAccess.open(chemin_complet, FileAccess.READ)
@@ -452,12 +452,12 @@ class MetierBuild3:
 		return true
 
 	func precharger(chemins: Array) -> Dictionary:
+		var demandes: int = 0
+		var refus: int = 0
 		var out: Dictionary = {"ok": false, "error": "", "demandes": 0, "refus": 0}
 		if chemins.is_empty():
 			out["error"] = "liste de chemins vide"
 			return out
-		var demandes: int = 0
-		var refus: int = 0
 		for c in chemins:
 			var chemin: String = str(c)
 			if chemin == "" or not ResourceLoader.exists(chemin):
@@ -732,7 +732,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -796,6 +795,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$BuildTest = @'
 extends RefCounted
 func test_build_run() -> String:
 	var k: Build = Build.new()
@@ -992,8 +992,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/buildkit.gd" $Build

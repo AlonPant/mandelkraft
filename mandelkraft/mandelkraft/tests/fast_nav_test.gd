@@ -44,6 +44,11 @@ func _verifier_reassociation() -> bool:
 	var v: Dictionary = r.enregistre("g", "b", true)
 	return bool(v.get("ok", false)) and str(r.resout("g").get("resultat", {}).get("cible", "")) == "b"
 
+func _verifier_liste() -> bool:
+	var r: Object = _fabriquer()
+	var v: Dictionary = r.liste()
+	return bool(v.get("ok", false))
+
 func _verifier_self_test() -> bool:
 	var r: Object = _fabriquer()
 	var st: Dictionary = r.self_test()

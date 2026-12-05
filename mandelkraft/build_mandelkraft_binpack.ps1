@@ -136,6 +136,7 @@ class MetierBinpack2:
 
 	var _table: PackedInt64Array = PackedInt64Array()
 
+	const MAX_FICHIER: int = 8388608
 	func _init() -> void:
 		_table.resize(256)
 		for i: int in range(256):
@@ -176,7 +177,6 @@ class MetierBinpack2:
 	func hexa_texte(s: String) -> String:
 		return hexa(s.to_utf8_buffer())
 
-	const MAX_FICHIER: int = 8388608
 
 	func empreinte_fichier(chemin: String) -> int:
 		## crc-32 d un fichier sur disque, lu octet par octet sans tampon intermediaire.
@@ -549,7 +549,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -613,6 +612,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$BinpackTest = @'
 extends RefCounted
 func test_binpack_run() -> String:
 	var k: Binpack = Binpack.new()
@@ -809,8 +809,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/binpack.gd" $Binpack

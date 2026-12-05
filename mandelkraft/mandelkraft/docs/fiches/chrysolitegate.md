@@ -1,0 +1,10 @@
+kit=13266
+ver=14265
+den=14000
+lot=1327.5
+volet=133
+nomkit=chrysolitegatekit
+gdb=chrysolitegate
+cls=CHRYSOLITEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/chrysolite/chrysolitegate.gd
+resume=metier chrysolitegate : Chrysolites de claustra : porte d acces avec erreurs explicites et reprise a la barre pour la famille chrysolite, acteur direct du volet 133.

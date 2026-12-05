@@ -1,0 +1,6 @@
+[TERRAINSCULPTKIT - integration v1.7 (fiche 1222, lot 123)]
+agentcorekit : dispatcher Nom == 'TERRAINSCULPTKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/terrain_sculpt.gd')
+TOOL terrainsculpt_sculpt -> _h_append (mode add, plafond 256)
+TOOL terrainsculpt_report -> _h_report
+cmdkit COMMANDS : /terrainsculptkit
+i18n fr/en : 2 cles 'TERRAINSCULPTKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

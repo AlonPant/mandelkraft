@@ -6,43 +6,43 @@ var k2: CsvStream = CsvStream.new()
 func test_csvstream_read() -> String:
 	var r: Dictionary = k2.run("csvstream_read", {"texte": "nom,age/mk,30"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec csvstream_read"))
+		return str(r.get("error", "echec csvstream_read"))
 	return ""
 
 func test_csvstream_write() -> String:
 	var r: Dictionary = k2.run("csvstream_write", {"texte": "nom,age/mk,30"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec csvstream_write"))
+		return str(r.get("error", "echec csvstream_write"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -70,7 +70,7 @@ func test_stats() -> String:
 func test_determinisme() -> String:
 	var r1: Dictionary = k2.run("csvstream_read", {"texte": "nom,age/mk,30"})
 	var r2: Dictionary = k2.run("csvstream_read", {"texte": "nom,age/mk,30"})
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "resultat non deterministe"
 	return ""
 

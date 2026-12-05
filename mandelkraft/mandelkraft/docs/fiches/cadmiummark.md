@@ -1,0 +1,10 @@
+kit=13206
+ver=14205
+den=14000
+lot=1321.5
+volet=133
+nomkit=cadmiummarkkit
+gdb=cadmiummark
+cls=CADMIUMMARKKIT
+chemin=addons/mandelkrafter/ai/kits/cadmium/cadmiummark.gd
+resume=metier cadmiummark : Cadmiums de canon : marqueur et recherche rapide par empreinte pour la famille cadmium, acteur direct du volet 133.

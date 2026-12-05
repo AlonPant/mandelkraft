@@ -116,6 +116,8 @@ func find_path(grille: PackedInt32Array, largeur: int, hauteur: int, depart: Vec
 	## rend {ok, chemin, cout, explores} ou {ok: false, error}. chemin =
 	## Array de Vector2i (depart et arrivee inclus), cout = somme des
 	## couts de deplacement, explores = nombre de cases developpees.
+	var explores: int = 0
+	var chemin: Array = []
 	var out: Dictionary = {"ok": false, "error": "", "chemin": [], "cout": 0.0, "explores": 0}
 	if largeur <= 0 or hauteur <= 0 or grille.size() != largeur * hauteur:
 		out["error"] = "dimensions incoherentes"
@@ -146,7 +148,6 @@ func find_path(grille: PackedInt32Array, largeur: int, hauteur: int, depart: Vec
 	var dirs: Array = DIRS_4
 	if diagonal:
 		dirs = DIRS_8
-	var explores: int = 0
 	var trouve: bool = false
 	while heap.size() > 0:
 		var cur: int = _heap_pop(heap)
@@ -182,7 +183,6 @@ func find_path(grille: PackedInt32Array, largeur: int, hauteur: int, depart: Vec
 	if not trouve:
 		out["error"] = "aucun chemin"
 		return out
-	var chemin: Array = []
 	var cur2: int = a_idx
 	while cur2 != -1:
 		chemin.append(Vector2i(cur2 % largeur, int(float(cur2) / float(largeur))))
@@ -579,7 +579,7 @@ func test_rapport() -> String:
 
 func _init() -> void:
 	var echecs: Array = []
-	for m in [
+	for m in [:
 		"test_fragment_vide", "test_index_fourni", "test_correspondance_exacte_nom",
 		"test_sous_sequence", "test_insensible_casse", "test_aucun_resultat",
 		"test_top_trie", "test_rapport"

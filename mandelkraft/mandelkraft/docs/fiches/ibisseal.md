@@ -1,0 +1,10 @@
+kit=13574
+ver=14573
+den=14000
+lot=1358.3
+volet=136
+nomkit=ibissealkit
+gdb=ibisseal
+cls=IBISSEALKIT
+chemin=addons/mandelkrafter/ai/kits/ibis/ibisseal.gd
+resume=metier ibisseal : Ibis de marbre : registre canonique signe pour la famille ibis, acteur direct du volet 136.

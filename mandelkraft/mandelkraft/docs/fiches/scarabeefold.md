@@ -1,0 +1,10 @@
+kit=14087
+ver=15086
+den=15000
+lot=1409.6
+volet=141
+nomkit=scarabeefoldkit
+gdb=scarabeefold
+cls=SCARABEEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/scarabee/scarabeefold.gd
+resume=metier scarabeefold : Scarabees de vigne : pliage de cas identiques avec consommation pour la famille scarabee, acteur direct du volet 141.

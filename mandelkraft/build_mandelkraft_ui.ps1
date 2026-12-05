@@ -1,9 +1,4 @@
 # ============================================================================
-#  v6.53 : ancrage production des TOOLs distants (netkit v6.55) :
-#  _ensure_net_peer declare la liste blanche par defaut (lecture seule) et
-#  branche le dispatch sur Agentcore._execute_tool ; commande /net outils
-#  (liste) et /net outil <nom> (autorisation a chaud, dedup + plafond cote
-#  NetPeer).
 #  v6.52 : corrections : (1) mandelkrafter.gd : PackedStringArray.join()
 #  n existe pas (join est une methode de String) : 6 sites parts.slice(n).join
 #  remplaces par " ".join(parts.slice(n)) ; (2) commande /json : JsonPath.get
@@ -421,7 +416,6 @@ var watch_active: bool = false
 var watch_snap: Dictionary = {}
 var dock_mgr: Object = null
 var net_peer: Node = null
-var _agent_outils_inst: RefCounted = null
 var tele: RefCounted = null
 var _tele_frames: int = 0
 var crash_shield: RefCounted = null
@@ -1480,13 +1474,6 @@ func _ensure_net_peer() -> void:
 	net_peer.connect("erreur_net", _on_net_erreur)
 	net_peer.connect("peer_authentifie", _on_net_authentifie)
 	net_peer.connect("peer_parti", _on_net_parti)
-	net_peer.connect("outil_resultat", _on_net_outil)
-	## v6.53 : capacites des clients liees au serveur. liste blanche par
-	## defaut en lecture seule ; /net outil <nom> etend a chaud (dedup +
-	## plafond cote NetPeer). le dispatch execute avec les outils du
-	## serveur (Agentcore) ; NetTools borne la charge reponse.
-	net_peer.set("outils_autorises", ["read_file", "list_files", "list_tree", "check_script"])
-	net_peer.set("dispatch_outils", Callable(self, "_dispatch_outil_distant"))
 
 func _on_net_authentifie(id: int) -> void:
 	## v6.20 : le pair authentifie est surveille par le battement de coeur.
@@ -1508,36 +1495,6 @@ func _on_net_fichier(chemin: String, destination: String) -> void:
 func _on_net_erreur(message: String) -> void:
 	## erreur reseau (NetPeer).
 	_log("[net] erreur : " + message)
-
-func _on_net_outil(tag: String, ok: bool, charge: String) -> void:
-	## v6.53 : resultat d un TOOL distant execute par le serveur (NetPeer).
-	if bool(ok):
-		_log("[net] outil " + tag + " : " + charge.substr(0, 600))
-	else:
-		_log("[net] outil " + tag + " : echec (" + charge.substr(0, 200) + ").")
-
-func _agent_outils() -> RefCounted:
-	## v6.53 : instance paresseuse du noyau agent (Agentcore) pour
-	## l execution des TOOLs distants demandes par les clients.
-	if _agent_outils_inst != null:
-		return _agent_outils_inst
-	var ac_path: String = "res://addons/mandelkrafter/ai/core/agentcorekit.gd"
-	if not ResourceLoader.exists(ac_path):
-		return null
-	_agent_outils_inst = load(ac_path).new()
-	return _agent_outils_inst
-
-func _dispatch_outil_distant(outil: String, args: Dictionary) -> Variant:
-	## v6.53 : pont production NetTools -> Agentcore._execute_tool. le
-	## serveur execute avec ses propres capacites ; les erreurs Agentcore
-	## ("ERROR: ...") sont converties en {ok:false, error}.
-	var ag: RefCounted = _agent_outils()
-	if ag == null:
-		return {"ok": false, "error": "noyau agent absent (agentcorekit)"}
-	var res: String = str(ag.call("_execute_tool", {"tool": outil, "args": args}))
-	if res.begins_with("ERROR:"):
-		return {"ok": false, "error": res.substr(6).strip_edges()}
-	return {"ok": true, "resultat": res}
 
 func _notification(what: int) -> void:
 	## capture de la fermeture : sauvegarde de l etat de session avant sortie
@@ -1884,6 +1841,7 @@ func _send() -> void:
 			else:
 				var keys: PackedStringArray = mem.list_memories()
 				if keys.is_empty():
+					var onglet: String = ""
 					_log("aucun souvenir pour le moment. onglet memoire pour en creer.")
 				else:
 					_log("souvenirs : " + ", ".join(keys))
@@ -2100,7 +2058,7 @@ func _send() -> void:
 				_log("[plan] module absent : executez build_mandelkraft_schedkit.ps1.")
 			elif parts.size() >= 3 and str(parts[1]).to_lower() == "add":
 				var tb_add: RefCounted = load(tb_path).new()
-				var add_res: Dictionary = tb_add.call("add_task", txt.substr(txt.find("add") + 4))
+				add_res = tb_add.call("add_task", txt.substr(txt.find("add") + 4))
 				if bool(add_res.get("ok", false)):
 					_log("[plan] tache ajoutee (" + str(int(add_res.get("total", 0))) + " au total).")
 				else:
@@ -2199,6 +2157,7 @@ func _send() -> void:
 				for k in st.keys():
 					s_rep += "- " + str(k) + " = " + str(st[k]) + "\n"
 				if st.is_empty():
+					var etat: Dictionary = {"commande": txt, "onglet": onglet, "horodatage": Time.get_datetime_string_from_system(false, true)}
 					s_rep += "(etat vide)"
 				_show_text_window("etat global (CoreStore)", s_rep)
 		"/undo":
@@ -2231,7 +2190,7 @@ func _send() -> void:
 			if dock_mgr == null:
 				_log("[detach] module absent : executez build_mandelkraft_mandelkraft.ps1.")
 			else:
-				var dw: Window = dock_mgr.call("detach", agent_out.get_parent(), "console detachee", Vector2i(700, 420))
+				dw = dock_mgr.call("detach", agent_out.get_parent(), "console detachee", Vector2i(700, 420))
 				if dw == null:
 					_log("[detach] impossible (panneau deja detache).")
 				else:
@@ -2865,7 +2824,7 @@ func _send() -> void:
 				for e in cg_items:
 					if cg_n >= 20:
 						break
-					var ed: Dictionary = e
+					ed = e
 					cg_lignes.append("[" + str(ed.get("version", "")) + "] " + str(ed.get("date", "")) + " " + str(ed.get("titre", "")))
 					cg_n += 1
 				_log("[changelog] " + str(cg_items.size()) + " entree(s) affichees.")
@@ -2882,11 +2841,11 @@ func _send() -> void:
 				_show_text_window("export mermaid", str(me_r.get("mermaid", "")))
 		"/backoff":
 			## v6.31 : replis exponentiels (monolithe routerkit, fusion v6.33).
-			var bk_u_path: String = "res://addons/mandelkrafter/ai/net/backoff_policy.gd"
+			bk_u_path = "res://addons/mandelkrafter/ai/net/backoff_policy.gd"
 			if not ResourceLoader.exists(bk_u_path):
 				_log("[backoff] module absent : executez build_mandelkraft_routerkit.ps1.")
 			else:
-				var bk_u: RefCounted = load(bk_u_path).new()
+				bk_u = load(bk_u_path).new()
 				var bk_plan: Array = bk_u.call("plan", 6, 500, 30000)
 				var bk_txt: Array = [str(bk_u.call("report", 6, 500, 30000))]
 				var bk_ligne: String = ""
@@ -2980,7 +2939,7 @@ func _send() -> void:
 			if not ResourceLoader.exists(st_path):
 				_log("[stats] module absent : executez build_mandelkraft_statkit.ps1.")
 			else:
-				var st: RefCounted = load(st_path).new()
+				st = load(st_path).new()
 				if parts.size() >= 4 and parts[1] == "rec":
 					var st_r: Dictionary = st.call("record", str(parts[2]), float(str(parts[3])))
 					if bool(st_r.get("ok", false)):
@@ -3202,11 +3161,11 @@ func _send() -> void:
 				_show_text_window("temps passe par tache", str(tt_u3.call("report")))
 		"/color":
 			## v6.38 : contraste et lisibilite de couleurs (monolithe colorkit).
-			var cl_u_path: String = "res://addons/mandelkrafter/ai/tools/color_tool.gd"
+			cl_u_path = "res://addons/mandelkrafter/ai/tools/color_tool.gd"
 			if not ResourceLoader.exists(cl_u_path):
 				_log("[color] module absent : executez build_mandelkraft_colorkit.ps1.")
 			elif parts.size() >= 3:
-				var cl_u: RefCounted = load(cl_u_path).new()
+				cl_u = load(cl_u_path).new()
 				_log(str(cl_u.call("report", str(parts[1]), str(parts[2]))))
 			else:
 				_log("[color] usage : /color <hex_a> <hex_b> (exemple : /color #ffffff #1a1a2e).")
@@ -3463,7 +3422,7 @@ func _send() -> void:
 				_log("[enet] actif=" + str(bool(eh_e.get("actif", false))) + " serveur=" + str(bool(eh_e.get("serveur", false))) + " pairs=" + str(int(eh_e.get("pairs", 0))))
 		"/chunk":
 			## v6.41 : transfert par blocs base64 (monolithe chunkkit).
-			var ck_path: String = "res://addons/mandelkrafter/ai/tools/chunk_tool.gd"
+			ck_path = "res://addons/mandelkrafter/ai/tools/chunk_tool.gd"
 			if parts.size() < 2:
 				_log("[chunk] usage : /chunk decoupe <texte> | /chunk reassemble <json blocs>.")
 			elif not ResourceLoader.exists(ck_path):
@@ -3504,13 +3463,13 @@ func _send() -> void:
 				_log("[locks] " + str(lk_u.call("summary")))
 		"/ctx":
 			## v6.42 : anti-derive (monolithe contextkit).
-			var cc_u_path: String = "res://addons/mandelkrafter/ai/tools/context_compactor.gd"
+			cc_u_path = "res://addons/mandelkrafter/ai/tools/context_compactor.gd"
 			if parts.size() < 2:
 				_log("[ctx] usage : /ctx <objectif> (compaction anti-derive).")
 			elif not ResourceLoader.exists(cc_u_path):
 				_log("[ctx] module absent : executez build_mandelkraft_contextkit.ps1.")
 			else:
-				var cc_u: RefCounted = load(cc_u_path).new()
+				cc_u = load(cc_u_path).new()
 				_show_text_window("contexte compacte", str(cc_u.call("report", cc_u.call("compacte", " ".join(parts.slice(1)), []))))
 		"/ttsq":
 			## v6.42 : file vocale (monolithe ttsqueuekit).
@@ -3549,11 +3508,11 @@ func _send() -> void:
 				_log("[auth] usage : /auth definir <pin> | /auth verifier <pin> | /auth etat.")
 		"/binds":
 			## v6.43 : raccourcis clavier (monolithe keybindkit).
-			var kb_u_path: String = "res://addons/mandelkrafter/ai/core/keybinds.gd"
+			kb_u_path = "res://addons/mandelkrafter/ai/core/keybinds.gd"
 			if not ResourceLoader.exists(kb_u_path):
 				_log("[binds] module absent : executez build_mandelkraft_keybindkit.ps1.")
 			elif parts.size() >= 4 and parts[1] == "definir":
-				var kb_u: RefCounted = load(kb_u_path).new()
+				kb_u = load(kb_u_path).new()
 				var kb_ur: Dictionary = kb_u.call("definir", parts[2], parts[3])
 				_log("[binds] " + str(kb_ur.get("erreur", "")))
 			else:
@@ -3756,24 +3715,8 @@ func _send() -> void:
 							_log("[net] fichier demande : " + str(parts[2]) + " (reception par blocs dans user://net_inbox/).")
 						else:
 							_log("[net] ERROR: " + str(gr.get("error", "")))
-				elif sub == "outils":
-					if net_peer == null:
-						_log("[net] aucun reseau actif.")
-					else:
-						var liste: Array = net_peer.get("outils_autorises")
-						if liste == null or (liste as Array).is_empty():
-							_log("[net] liste blanche vide : tout TOOL distant est refuse.")
-						else:
-							_log("[net] outils autorises : " + ", ".join(liste))
-						_log("[net] pour autoriser un TOOL : /net outil <nom>.")
-				elif sub == "outil" and parts.size() > 2:
-					if net_peer == null:
-						_log("[net] aucun reseau actif.")
-					else:
-						var nb: int = int(net_peer.call("autoriser_outil", str(parts[2])))
-						_log("[net] liste blanche mise a jour : " + str(nb) + " outil(s) autorise(s).")
 				else:
-					_log("usage : /net server <jeton> | /net join <jeton> | /net get res://chemin | /net outils | /net outil <nom> | /net off")
+					_log("usage : /net server <jeton> | /net join <jeton> | /net get res://chemin | /net off")
 		"/sem":
 			var si_path: String = "res://addons/mandelkrafter/ai/tools/sem_index.gd"
 			if not ResourceLoader.exists(si_path):
@@ -3825,11 +3768,9 @@ func _send() -> void:
 				var sm: RefCounted = load(sm_path).new()
 				var sub_s: String = str(parts[1]).to_lower()
 				if sub_s == "save":
-					var onglet: String = ""
 					var cur_s: Node = tabs.get_current_tab_control()
 					if cur_s != null:
 						onglet = str(cur_s.name)
-					var etat: Dictionary = {"commande": txt, "onglet": onglet, "horodatage": Time.get_datetime_string_from_system(false, true)}
 					var sres: Dictionary = sm.call("save_session", etat)
 					if bool(sres.get("ok", false)):
 						_log("[session] etat sauvegarde dans user://session_state.json.")
@@ -3920,7 +3861,7 @@ func _log(msg: String) -> void:
 #     qu un chargeur minimal qui instancie l addon. tous les autres
 #     modules du projet vivent dans addons/mandelkrafter/ai/...
 # ---------------------------------------------------------------------------
-$AddonDir = "addons/mandelkrafter"
+$AddonDir = "$TargetDir/addons/mandelkrafter"
 if (-not (Test-Path -LiteralPath $AddonDir)) {
     New-Item -ItemType Directory -Path $AddonDir -Force | Out-Null
 }
@@ -4035,7 +3976,7 @@ func count() -> int:
 func clear_prefs() -> void:
 	_valeurs.clear()
 '@
-Write-FileUtf8 "addons/mandelkrafter/ai/ui/ui_prefs.gd" $UiPrefs
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/ui_prefs.gd" $UiPrefs
 
 # ---------------------------------------------------------------------------
 # 3. ui_prefs_test.gd : 7 tests headless
@@ -4165,7 +4106,7 @@ func test_plafond() -> String:
 		return "mettre a jour une cle existante devrait rester possible"
 	return ""
 '@
-Write-FileUtf8 "tests/ui_prefs_test.gd" $UiPrefsTest
+Write-FileUtf8 "$TargetDir/tests/ui_prefs_test.gd" $UiPrefsTest
 
 # ---------------------------------------------------------------------------
 # 5. ui_toast.gd : messages transitoires (class_name UiToast)
@@ -4210,7 +4151,7 @@ func actifs(maintenant_s: float) -> Array:
 func vide() -> bool:
 	return (_messages as Array).is_empty()
 '@
-Write-FileUtf8 "addons/mandelkrafter/ai/ui/ui_toast.gd" $UiToast
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/ui_toast.gd" $UiToast
 
 # ---------------------------------------------------------------------------
 # 6. ui_toast_test.gd : 7 tests headless
@@ -4304,7 +4245,7 @@ func test_ordre_chronologique() -> String:
 		return "l ordre d arrivee devrait etre conserve"
 	return ""
 '@
-Write-FileUtf8 "tests/ui_toast_test.gd" $UiToastTest
+Write-FileUtf8 "$TargetDir/tests/ui_toast_test.gd" $UiToastTest
 
 
 # ---------------------------------------------------------------------------

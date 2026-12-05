@@ -89,6 +89,7 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
+
 func aide() -> String:
 	return "outils : " + ", ".join(["testreport_generate", "testreport_stats", "aide", "reset"])
 
@@ -139,6 +140,9 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "TestReportKit v6-66 lot 39 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
+func detail_rapport_bis() -> String:
+	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
+
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -182,12 +186,9 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
+
 '@
 $TestReportKitTest = @'
-# test testreportkit - banc v6-66
-extends RefCounted
-
-var k2: TestReportKit = TestReportKit.new()
 # test testreportkit - banc v6-66
 extends RefCounted
 
@@ -288,6 +289,11 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
+
+'@
+
+Write-FileUtf8 "addons/mandelkrafter/ai/core/test_report_kit.gd" $TestReportKit
+Write-FileUtf8 "tests/testreportkit_test.gd" $TestReportKitTest
 
 # verification
 $scripts = @($TestReportKit, $TestReportKitTest)

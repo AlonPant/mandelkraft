@@ -33,7 +33,7 @@ func _k() -> KnowledgeSnapshot:
 func test_make() -> bool:
 	var k: KnowledgeSnapshot = _k()
 	var r: Dictionary = k.run({"action": "knowledgesnapshot_make", "nom": "s", "savoirs": ["a"]})
-	if not String(r.get("resultat", "")).contains("1 savoirs"):
+	if not str(r.get("resultat", "")).contains("1 savoirs"):
 		return false
 	return true
 
@@ -41,7 +41,7 @@ func test_empreinte_deterministe() -> bool:
 	var k: KnowledgeSnapshot = _k()
 	var r1: Dictionary = k.run({"action": "knowledgesnapshot_make", "nom": "s1", "savoirs": ["a", "b"]})
 	var r2: Dictionary = k.run({"action": "knowledgesnapshot_make", "nom": "s2", "savoirs": ["a", "b"]})
-	if String(r1.get("empreinte", "")) != String(r2.get("empreinte", "")):
+	if str(r1.get("empreinte", "")) != str(r2.get("empreinte", "")):
 		return false
 	return true
 
@@ -57,7 +57,7 @@ func test_diff_ajout() -> bool:
 	k.run({"action": "knowledgesnapshot_make", "nom": "s1", "savoirs": ["a"]})
 	k.run({"action": "knowledgesnapshot_make", "nom": "s2", "savoirs": ["a", "b"]})
 	var r: Dictionary = k.run({"action": "knowledgesnapshot_diff", "avant": "s1", "apres": "s2"})
-	if not String(r.get("resultat", "")).contains("ajouts : b") or not String(r.get("resultat", "")).contains("retraits : aucun"):
+	if not str(r.get("resultat", "")).contains("ajouts : b") or not str(r.get("resultat", "")).contains("retraits : aucun"):
 		return false
 	return true
 
@@ -66,7 +66,7 @@ func test_diff_retrait() -> bool:
 	k.run({"action": "knowledgesnapshot_make", "nom": "s1", "savoirs": ["a", "b"]})
 	k.run({"action": "knowledgesnapshot_make", "nom": "s2", "savoirs": ["a"]})
 	var r: Dictionary = k.run({"action": "knowledgesnapshot_diff", "avant": "s1", "apres": "s2"})
-	if not String(r.get("resultat", "")).contains("retraits : b"):
+	if not str(r.get("resultat", "")).contains("retraits : b"):
 		return false
 	return true
 
@@ -99,12 +99,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "knowledgesnapshot_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: KnowledgeSnapshot = KnowledgeSnapshot.new("user://t_knowledgesnapshotkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "knowledgesnapshot_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "knowledgesnapshot_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

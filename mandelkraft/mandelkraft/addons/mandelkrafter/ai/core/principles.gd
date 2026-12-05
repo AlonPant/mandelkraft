@@ -23,19 +23,19 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_principles_list(args: Dictionary) -> Dictionary:
 	## liste les principes verrouilles.
 	var lignes: Array = []
 	for i: int in range(PRINCIPES.size()):
-		lignes.append(str(i + 1) + ". " + String(PRINCIPES[i]))
+		lignes.append(str(i + 1) + ". " + str(PRINCIPES[i]))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": "", "principes": PRINCIPES}
 
 func _t_principles_check(args: Dictionary) -> Dictionary:
 	## verifie la conformite d une livraison : local, marque, ascii, plafonds, tests (booleans).
-	var nom: String = String(args.get("livraison", ""))
+	var nom: String = str(args.get("livraison", ""))
 	if nom == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "livraison manquante"}
@@ -88,34 +88,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "principles_list"})
-if not bool(r1.get("ok", false)) or (r1.get("principes", []) as Array).size() != 5:
-	echecs += 1
-	notes.append("cinq principes attendus")
-var r2: Dictionary = run({"action": "principles_check", "livraison": "l1"})
-if not bool(r2.get("ok", false)) or not bool(r2.get("conforme", false)):
-	echecs += 1
-	notes.append("conformite attendue")
-var r3: Dictionary = run({"action": "principles_check", "livraison": "l2", "ascii": false})
-if not bool(r3.get("ok", false)) or bool(r3.get("conforme", true)):
-	echecs += 1
-	notes.append("rejet attendu")
-	var rex: Dictionary = run({"action": "principles_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_principles_list({})
+	if not bool(r1.get("ok", false)) or (r1.get("principes", []) as Array).size() != 5:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: Principles = Principles.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("cinq principes attendus")
+	var r2: Dictionary = _t_principles_check({"livraison": "l1"})
+	if not bool(r2.get("ok", false)) or not bool(r2.get("conforme", false)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("conformite attendue")
+	var r3: Dictionary = _t_principles_check({"livraison": "l2", "ascii": false})
+	if not bool(r3.get("ok", false)) or bool(r3.get("conforme", true)):
+		echecs += 1
+		notes.append("rejet attendu")
+		var rex: Dictionary = _t_principles_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: Principles = Principles.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "verifications": verifications, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("verifications") and typeof(d["verifications"]) == TYPE_ARRAY:
 		verifications = d["verifications"]
@@ -129,7 +129,7 @@ func _t_principles_export(args: Dictionary) -> Dictionary:
 
 func _t_principles_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

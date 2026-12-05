@@ -24,12 +24,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_blindspot_visiter(args: Dictionary) -> Dictionary:
 	## enregistre une visite de fichier (compteur).
-	var chemin: String = String(args.get("chemin", "")).strip_edges()
+	var chemin: String = str(args.get("chemin", "")).strip_edges()
 	if chemin == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "chemin manquant"}
@@ -110,34 +110,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("visiter en echec")
-var r2: Dictionary = run({"action": "blindspot_scan", "inventaire": ["res://a.gd", "res://b.gd"]})
-if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).contains("b.gd"):
-	echecs += 1
-	notes.append("scan attendu b.gd")
-var r3: Dictionary = run({"action": "blindspot_scan", "inventaire": []})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("inventaire vide accepte")
-	var rex: Dictionary = run({"action": "blindspot_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_blindspot_visiter({"chemin": "res://a.gd"})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: BlindSpot = BlindSpot.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("visiter en echec")
+	var r2: Dictionary = _t_blindspot_scan({"inventaire": ["res://a.gd", "res://b.gd"]})
+	if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("b.gd"):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("scan attendu b.gd")
+	var r3: Dictionary = _t_blindspot_scan({"inventaire": []})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("inventaire vide accepte")
+		var rex: Dictionary = _t_blindspot_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: BlindSpot = BlindSpot.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "visites": visites, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("visites") and typeof(d["visites"]) == TYPE_DICTIONARY:
 		visites = d["visites"]
@@ -151,7 +151,7 @@ func _t_blindspot_export(args: Dictionary) -> Dictionary:
 
 func _t_blindspot_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

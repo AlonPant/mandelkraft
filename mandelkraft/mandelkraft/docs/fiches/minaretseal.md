@@ -1,0 +1,10 @@
+kit=13720
+ver=14719
+den=14000
+lot=1372.9
+volet=138
+nomkit=minaretsealkit
+gdb=minaretseal
+cls=MINARETSEALKIT
+chemin=addons/mandelkrafter/ai/kits/minaret/minaretseal.gd
+resume=metier minaretseal : Minarets de pastille : registre canonique signe pour la famille minaret, acteur direct du volet 138.

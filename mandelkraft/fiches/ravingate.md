@@ -1,0 +1,1 @@
+kit: 25975\nvolet: 260\nlot: 2598\nnomkit: ravingatekit\ngdb: ravingate\nchemin: ia/ravin/ravingate.gd\nversion: 26974\nden: 26000\nresume: Ravins de causse : porte d acces avec erreurs explicites et reprise a la barre pour la famille ravin, acteur direct du volet 260.\noutils: ravingate_run, ravingate_report\n

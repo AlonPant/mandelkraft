@@ -1,0 +1,10 @@
+kit=13017
+ver=14016
+den=14000
+lot=1302.6
+volet=131
+nomkit=imperialeledgerkit
+gdb=imperialeledger
+cls=IMPERIALELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/imperiale/imperialeledger.gd
+resume=metier imperialeledger : Imperiales de platre : etat des evenements horodate pour la famille imperiale, acteur direct du volet 131.

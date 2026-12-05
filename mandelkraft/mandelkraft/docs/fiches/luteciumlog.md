@@ -1,0 +1,10 @@
+kit=13676
+ver=14675
+den=14000
+lot=1368.5
+volet=137
+nomkit=luteciumlogkit
+gdb=luteciumlog
+cls=LUTECIUMLOGKIT
+chemin=addons/mandelkrafter/ai/kits/lutecium/luteciumlog.gd
+resume=metier luteciumlog : Luteciums de panier : journal avec rotation et lecture rejouable pour la famille lutecium, acteur direct du volet 137.

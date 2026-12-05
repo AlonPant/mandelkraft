@@ -1,0 +1,1 @@
+kit: 25880\nvolet: 259\nlot: 2588\nnomkit: quartzguardkit\ngdb: quartzguard\nchemin: ia/quartz/quartzguard.gd\nversion: 26879\nden: 26000\nresume: Quartz de filon : sentinelle a seuils avec reprise mesuree pour la famille quartz, acteur direct du volet 259.\noutils: quartzguard_run, quartzguard_report\n

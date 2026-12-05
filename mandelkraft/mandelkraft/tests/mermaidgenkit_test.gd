@@ -33,14 +33,14 @@ func _k() -> MermaidGen:
 func test_entete() -> bool:
 	var k: MermaidGen = _k()
 	var r: Dictionary = k.run({"action": "mermaidgen_render", "noeuds": ["A"], "aretes": []})
-	if not String(r.get("resultat", "")).begins_with("graph TD"):
+	if not str(r.get("resultat", "")).begins_with("graph TD"):
 		return false
 	return true
 
 func test_arete() -> bool:
 	var k: MermaidGen = _k()
 	var r: Dictionary = k.run({"action": "mermaidgen_render", "noeuds": ["A", "B"], "aretes": ["A->B"]})
-	if not String(r.get("resultat", "")).contains("A --> B"):
+	if not str(r.get("resultat", "")).contains("A --> B"):
 		return false
 	return true
 
@@ -72,7 +72,7 @@ func test_compteur() -> bool:
 	var k: MermaidGen = _k()
 	k.run({"action": "mermaidgen_render", "noeuds": ["A"], "aretes": []})
 	k.run({"action": "mermaidgen_render", "noeuds": ["B"], "aretes": []})
-	if not String(k.rapport()).contains("rendus : 2"):
+	if not str(k.rapport()).contains("rendus : 2"):
 		return false
 	return true
 
@@ -97,12 +97,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "mermaidgen_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: MermaidGen = MermaidGen.new("user://t_mermaidgenkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "mermaidgen_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "mermaidgen_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

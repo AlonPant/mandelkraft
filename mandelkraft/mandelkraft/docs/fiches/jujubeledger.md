@@ -1,0 +1,10 @@
+kit=13617
+ver=14616
+den=14000
+lot=1362.6
+volet=137
+nomkit=jujubeledgerkit
+gdb=jujubeledger
+cls=JUJUBELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/jujube/jujubeledger.gd
+resume=metier jujubeledger : Jujubes de mortaise : etat des evenements horodate pour la famille jujube, acteur direct du volet 137.

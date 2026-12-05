@@ -1,0 +1,10 @@
+kit=13027
+ver=14026
+den=14000
+lot=1303.6
+volet=131
+nomkit=indigodrillkit
+gdb=indigodrill
+cls=INDIGODRILLKIT
+chemin=addons/mandelkrafter/ai/kits/indigo/indigodrill.gd
+resume=metier indigodrill : Indigos de portail : exercice complet de bout en bout avec rapport pour la famille indigo, acteur direct du volet 131.

@@ -44,7 +44,7 @@ func test_report_vide() -> bool:
 	var r: Dictionary = k.run({"action": "gcpressure_report"})
 	if not bool(r.get("ok", false)):
 		return false
-	if not String(r.get("resultat", "")).contains("aucune mesure"):
+	if not str(r.get("resultat", "")).contains("aucune mesure"):
 		return false
 	return true
 
@@ -65,7 +65,7 @@ func test_top_sites() -> bool:
 		k.run({"action": "gcpressure_record", "site": "chaud", "duree_ms": 5})
 	k.run({"action": "gcpressure_record", "site": "froid", "duree_ms": 5})
 	var r: Dictionary = k.run({"action": "gcpressure_report"})
-	if not String(r.get("resultat", "")).contains("chaud (3)"):
+	if not str(r.get("resultat", "")).contains("chaud (3)"):
 		return false
 	return true
 
@@ -103,12 +103,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "gcpressure_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: GcPressure = GcPressure.new("user://t_gcpressurekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "gcpressure_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "gcpressure_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

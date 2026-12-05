@@ -1,0 +1,10 @@
+kit=13533
+ver=14532
+den=14000
+lot=1354.2
+volet=136
+nomkit=griffuremarkkit
+gdb=griffuremark
+cls=GRIFFUREMARKKIT
+chemin=addons/mandelkrafter/ai/kits/griffure/griffuremark.gd
+resume=metier griffuremark : Griffures de liege : marqueur et recherche rapide par empreinte pour la famille griffure, acteur direct du volet 136.

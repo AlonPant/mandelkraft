@@ -33,7 +33,7 @@ func _k() -> SymlinkGuard:
 func test_inventaire() -> bool:
 	var k: SymlinkGuard = _k()
 	var r: Dictionary = k.run({"action": "symlinkguard_scan", "liens": {"a": "b"}})
-	if not String(r.get("resultat", "")).contains("liens : 1/"):
+	if not str(r.get("resultat", "")).contains("liens : 1/"):
 		return false
 	return true
 
@@ -68,7 +68,7 @@ func test_scan_vide() -> bool:
 func test_lecture_seule() -> bool:
 	var k: SymlinkGuard = _k()
 	k.run({"action": "symlinkguard_scan", "liens": {"a": "b", "b": "a"}})
-	if not String(k.rapport()).contains("stats") or k.liens.size() != 2:
+	if not str(k.rapport()).contains("stats") or k.liens.size() != 2:
 		return false
 	return true
 
@@ -93,12 +93,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "symlinkguard_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: SymlinkGuard = SymlinkGuard.new("user://t_symlinkguardkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "symlinkguard_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "symlinkguard_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

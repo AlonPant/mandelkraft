@@ -141,7 +141,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -198,6 +197,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$SchemaTest = @'
 extends RefCounted
 func test_schema_define() -> String:
 	var k: Schema = Schema.new()
@@ -307,8 +307,6 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/schema.gd" $Schema

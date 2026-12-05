@@ -1,0 +1,10 @@
+kit=13943
+ver=14942
+den=14000
+lot=1395.2
+volet=140
+nomkit=placageguardkit
+gdb=placageguard
+cls=PLACAGEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/placage/placageguard.gd
+resume=metier placageguard : Placages de stuc : sentinelle a seuils avec reprise mesuree pour la famille placage, acteur direct du volet 140.

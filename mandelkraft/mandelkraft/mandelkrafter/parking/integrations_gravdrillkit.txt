@@ -1,0 +1,6 @@
+[GRAVDRILLKIT - integration v1.7 (fiche 1240, lot 124)]
+agentcorekit : dispatcher Nom == 'GRAVDRILLKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/grav_drill.gd')
+TOOL gravdrill_run -> _h_run (mode read, plafond 128)
+TOOL gravdrill_report -> _h_report
+cmdkit COMMANDS : /gravdrillkit
+i18n fr/en : 2 cles 'GRAVDRILLKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

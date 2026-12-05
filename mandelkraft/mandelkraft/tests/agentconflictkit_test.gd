@@ -58,7 +58,7 @@ func test_arbitrage_priorite() -> bool:
 	k.run({"action": "agentconflict_check", "agent": "a", "fichier": "f.gd", "priorite": 1})
 	k.run({"action": "agentconflict_check", "agent": "b", "fichier": "f.gd", "priorite": 3})
 	var r: Dictionary = k.run({"action": "agentconflict_resolve", "fichier": "f.gd"})
-	if not String(r.get("resultat", "")).contains("gagnant : b"):
+	if not str(r.get("resultat", "")).contains("gagnant : b"):
 		return false
 	return true
 
@@ -67,7 +67,7 @@ func test_arbitrage_ordre() -> bool:
 	k.run({"action": "agentconflict_check", "agent": "a", "fichier": "f.gd", "priorite": 2})
 	k.run({"action": "agentconflict_check", "agent": "b", "fichier": "f.gd", "priorite": 2})
 	var r: Dictionary = k.run({"action": "agentconflict_resolve", "fichier": "f.gd"})
-	if not String(r.get("resultat", "")).contains("gagnant : a"):
+	if not str(r.get("resultat", "")).contains("gagnant : a"):
 		return false
 	return true
 
@@ -99,12 +99,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agentconflict_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentConflict = AgentConflict.new("user://t_agentconflictkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agentconflict_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agentconflict_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

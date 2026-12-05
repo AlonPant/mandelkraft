@@ -1,0 +1,10 @@
+kit=14054
+ver=15053
+den=15000
+lot=1406.3
+volet=141
+nomkit=safrandrillkit
+gdb=safrandrill
+cls=SAFRANDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/safran/safrandrill.gd
+resume=metier safrandrill : Safrans de trempe : exercice complet de bout en bout avec rapport pour la famille safran, acteur direct du volet 141.

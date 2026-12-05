@@ -105,6 +105,7 @@ func _valid_role(role: String) -> bool:
 
 func register(role: String, contenu: String) -> Dictionary:
 	## enregistre ou met a jour un prompt de role (version incrementee).
+	var version: int = 1
 	var out: Dictionary = {"ok": false, "error": "", "version": 0, "maj": false}
 	var r: String = role.strip_edges().to_lower()
 	if not _valid_role(r):
@@ -121,7 +122,6 @@ func register(role: String, contenu: String) -> Dictionary:
 	if not maj and _prompts.size() >= MAX_PROMPTS:
 		out["error"] = "plafond de " + str(MAX_PROMPTS) + " prompts atteint"
 		return out
-	var version: int = 1
 	if maj:
 		version = int((_prompts[r] as Dictionary).get("version", 1)) + 1
 	var date: String = Time.get_datetime_string_from_system(false, true)

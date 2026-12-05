@@ -1,0 +1,1 @@
+kit: 25960\nvolet: 260\nlot: 2596\nnomkit: rasoirfoldkit\ngdb: rasoirfold\nchemin: ia/rasoir/rasoirfold.gd\nversion: 26959\nden: 26000\nresume: Rasoirs de barbier : pliage de cas identiques avec consommation pour la famille rasoir, acteur direct du volet 260.\noutils: rasoirfold_run, rasoirfold_report\n

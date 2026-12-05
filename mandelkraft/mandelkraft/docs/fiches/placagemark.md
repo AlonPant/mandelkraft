@@ -1,0 +1,10 @@
+kit=13942
+ver=14941
+den=14000
+lot=1395.1
+volet=140
+nomkit=placagemarkkit
+gdb=placagemark
+cls=PLACAGEMARKKIT
+chemin=addons/mandelkrafter/ai/kits/placage/placagemark.gd
+resume=metier placagemark : Placages de stuc : marqueur et recherche rapide par empreinte pour la famille placage, acteur direct du volet 140.

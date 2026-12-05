@@ -1,0 +1,10 @@
+kit=13575
+ver=14574
+den=14000
+lot=1358.4
+volet=136
+nomkit=ibisgatekit
+gdb=ibisgate
+cls=IBISGATEKIT
+chemin=addons/mandelkrafter/ai/kits/ibis/ibisgate.gd
+resume=metier ibisgate : Ibis de marbre : porte d acces avec erreurs explicites et reprise a la barre pour la famille ibis, acteur direct du volet 136.

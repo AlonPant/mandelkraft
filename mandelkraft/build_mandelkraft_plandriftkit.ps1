@@ -40,7 +40,7 @@ func _t_plandrift_compare(args: Dictionary) -> Dictionary:
 			plan_liste.append(x)
 	var realise_liste: Array = []
 	for e: String in realise.split(";"):
-		var x: String = e.strip_edges()
+		x = e.strip_edges()
 		if x != "":
 			realise_liste.append(x)
 	manquants = plan_liste.filter(func(e: String) -> bool: return not realise_liste.has(e))
@@ -132,7 +132,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -189,6 +188,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$PlanDriftTest = @'
 extends RefCounted
 func test_plandrift_compare() -> String:
 	var k: PlanDrift = PlanDrift.new()
@@ -298,8 +298,6 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/plan_drift.gd" $PlanDrift

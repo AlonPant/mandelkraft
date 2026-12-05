@@ -28,15 +28,15 @@ const METIER: String = "MetierBackupRota"
 
 class MetierBackupRota:
 	const PLAFOND: int = 10
-	var chemin_fichier: String = ""
+	var chemin_fichier: String = "user://ia/backuprotakit.json"
 	var horloge: Callable = Callable()
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["backuprota_push", "backuprota_list", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"backuprota_push": "_t_backuprota_push", "backuprota_list": "_t_backuprota_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_backuprota_push(args: Dictionary) -> Dictionary:
 		var fichier: String = str(args.get("fichier", "")).strip_edges()
-		if fichier == "":
-			fichier = "demo"
 		if fichier == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "fichier attendu : fichier=<nom>"}
@@ -56,8 +56,6 @@ class MetierBackupRota:
 			i += 1
 		if parties.is_empty(): return {"ok": true, "resultat": "(vide)", "error": ""}
 		return {"ok": true, "resultat": "\n".join(parties), "error": ""}
-	const ACTIONS: Array = ["backuprota_push", "backuprota_list", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"backuprota_push": "_t_backuprota_push", "backuprota_list": "_t_backuprota_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -338,7 +336,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -402,6 +399,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$BackupRotaTest = @'
 extends RefCounted
 func test_backuprota_push() -> String:
 	var k: BackupRota = BackupRota.new()
@@ -598,7 +596,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/backuprotakit.gd" $BackupRota

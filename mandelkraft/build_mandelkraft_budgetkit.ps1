@@ -623,7 +623,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -657,6 +656,13 @@ func _charger() -> void:
 	return
 func _sauver() -> bool:
 	return true
+func _empreinte(txt: String) -> int:
+	var total: int = 0
+	var i: int = 0
+	while i < txt.length():
+		total = int((total * 31 + txt.unicode_at(i)) % 2147483647)
+		i += 1
+	return total
 func self_test() -> String:
 	var plan: Array = [[{"action": "budget_run"}, true], [{"action": "budget_bilan"}, false]]
 	for p: Array in plan:
@@ -687,6 +693,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$BudgetTest = @'
 extends RefCounted
 func test_budget_run() -> String:
 	var k: Budget = Budget.new()
@@ -883,8 +890,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/budgetkit.gd" $Budget

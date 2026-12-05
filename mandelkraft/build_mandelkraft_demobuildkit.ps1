@@ -33,22 +33,22 @@ class MetierDemoBuild:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["demobuild_set", "demobuild_build", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"demobuild_set": "_t_demobuild_set", "demobuild_build": "_t_demobuild_build", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_demobuild_set(args: Dictionary) -> Dictionary:
 		var profil: String = str(args.get("profil", "")).strip_edges()
 		if profil == "":
-			profil = "demo"
+			stats["refus"] = int(stats["refus"]) + 1
+			return {"ok": false, "resultat": "", "error": "profil attendu : profil=<nom>"}
 		config["profil"] = {"nom": profil, "inclus": "scenes,scripts", "exclus": "addons,tests", "date": _horodatage()}
 		_sauver()
 		return {"ok": true, "resultat": "profil de demonstration configure : " + profil, "error": ""}
 	func _t_demobuild_build(args: Dictionary) -> Dictionary:
 		var profil: String = str(args.get("profil", "")).strip_edges()
 		if profil == "":
-			profil = "demo"
-		if profil == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "profil attendu : profil=<nom>"}
-		if not config.has("profil") or str(config["profil"]["nom"]) != profil:
-			config["profil"] = {"nom": profil, "inclus": "scenes,scripts", "exclus": "addons,tests", "date": _horodatage()}
+		if not config.has("profil") or str(config["profil"]["nom"]) != profil: return {"ok": false, "resultat": "", "error": "profil inconnu : " + profil + " (demobuild_set requis)"}
 		if entrees.size() >= PLAFOND:
 			entrees.pop_at(0)
 		entrees.append({"date": _horodatage(), "profil": profil, "statut": "prepare"})
@@ -56,8 +56,6 @@ class MetierDemoBuild:
 		return {"ok": true, "resultat": "build de demonstration prepare : " + profil, "error": ""}
 	func detail_rapport() -> String:
 		return "builds de demonstration : " + str(entrees.size())
-	const ACTIONS: Array = ["demobuild_set", "demobuild_build", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"demobuild_set": "_t_demobuild_set", "demobuild_build": "_t_demobuild_build", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -338,7 +336,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -402,6 +399,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$DemoBuildTest = @'
 extends RefCounted
 func test_demobuild_set() -> String:
 	var k: DemoBuild = DemoBuild.new()
@@ -598,7 +596,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/demobuildkit.gd" $DemoBuild

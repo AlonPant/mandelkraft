@@ -22,7 +22,6 @@ extends RefCounted
 const PLAFOND: int = 128
 const ITEMS: String = "1|5|5|9|12|14|18|25"
 const BAC_HAUT: int = 9
-const CIBLE: int = 5
 const CATS: Array = ["bas", "milieu", "haut"]
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
@@ -94,6 +93,7 @@ func _t_histogram_report(args: Dictionary) -> Dictionary:
 	while gi3 < noms.size():
 		totale = totale + int(sommes[gi3])
 		gi3 += 1
+	lignes = []
 	lignes.append("groupes : " + str(noms.size()))
 	lignes.append("somme totale : " + str(totale))
 	if noms.size() > 0:
@@ -262,7 +262,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -319,6 +318,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$HistogramTest = @'
 extends RefCounted
 func test_histogram_run() -> String:
 	var k: Histogram = Histogram.new()
@@ -541,8 +541,6 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/tools/analysis/histogram.gd" $Histogram

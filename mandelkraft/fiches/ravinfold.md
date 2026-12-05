@@ -1,0 +1,1 @@
+kit: 25978\nvolet: 260\nlot: 2598\nnomkit: ravinfoldkit\ngdb: ravinfold\nchemin: ia/ravin/ravinfold.gd\nversion: 26977\nden: 26000\nresume: Ravins de causse : pliage de cas identiques avec consommation pour la famille ravin, acteur direct du volet 260.\noutils: ravinfold_run, ravinfold_report\n

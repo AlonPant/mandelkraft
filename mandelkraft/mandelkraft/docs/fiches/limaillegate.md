@@ -1,0 +1,10 @@
+kit=13657
+ver=14656
+den=14000
+lot=1366.6
+volet=137
+nomkit=limaillegatekit
+gdb=limaillegate
+cls=LIMAILLEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/limaille/limaillegate.gd
+resume=metier limaillegate : Limailles de niche : porte d acces avec erreurs explicites et reprise a la barre pour la famille limaille, acteur direct du volet 137.

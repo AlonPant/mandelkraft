@@ -1,0 +1,10 @@
+kit=13071
+ver=14070
+den=14000
+lot=1308
+volet=131
+nomkit=laitonledgerkit
+gdb=laitonledger
+cls=LAITONLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/laiton/laitonledger.gd
+resume=metier laitonledger : Laitons de rocade : etat des evenements horodate pour la famille laiton, acteur direct du volet 131.

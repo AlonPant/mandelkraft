@@ -1,0 +1,1 @@
+kit: 25771\nvolet: 258\nlot: 2578\nnomkit: prairieledgerkit\ngdb: prairieledger\nchemin: ia/prairie/prairieledger.gd\nversion: 26770\nden: 26000\nresume: Prairies de fauche : etat des evenements horodate pour la famille prairie, acteur direct du volet 258.\noutils: prairieledger_run, prairieledger_report\n

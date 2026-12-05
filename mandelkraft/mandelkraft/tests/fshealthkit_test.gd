@@ -40,7 +40,7 @@ func test_volume_sain() -> bool:
 func test_espace_faible() -> bool:
 	var k: FsHealth = _k()
 	var r: Dictionary = k.run({"action": "fshealth_check", "volumes": {"c": {"libre": 50, "total": 1000, "erreurs": 0, "acces_ms": 10}}})
-	if not String(String(r.get("resultat", ""))).contains("espace libre < 10%"):
+	if not str(str(r.get("resultat", ""))).contains("espace libre < 10%"):
 		return false
 	return true
 
@@ -68,7 +68,7 @@ func test_check_vide() -> bool:
 func test_plusieurs_volumes() -> bool:
 	var k: FsHealth = _k()
 	var r: Dictionary = k.run({"action": "fshealth_check", "volumes": {"c": {"libre": 500, "total": 1000, "erreurs": 0, "acces_ms": 10}, "d": {"libre": 10, "total": 1000, "erreurs": 0, "acces_ms": 10}}})
-	if not String(r.get("resultat", "")).contains("volumes : 2"):
+	if not str(r.get("resultat", "")).contains("volumes : 2"):
 		return false
 	return true
 
@@ -93,12 +93,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "fshealth_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: FsHealth = FsHealth.new("user://t_fshealthkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "fshealth_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "fshealth_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

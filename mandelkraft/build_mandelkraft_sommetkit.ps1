@@ -200,11 +200,11 @@ func test_enri_rapport() -> bool:
 		return false
 	var criteres: Dictionary = rapport.get("criteres", {})
 	return int(criteres.get("couverts", -1)) == 5 and not str(rapport.get("domaine", "")).is_empty()
-var _entrees: Dictionary = {}
-var _batch_en_cours: bool = false
-var _historique: Array = []
-var _nb_ecrits: int = 0
-var _nb_expires: int = 0
+	var _entrees: Dictionary = {}
+	var _batch_en_cours: bool = false
+	var _historique: Array = []
+	var _nb_ecrits: int = 0
+	var _nb_expires: int = 0
 func _note(action: String, cle: String) -> void:
 	if not _historique.is_empty() and str(_historique[_historique.size() - 1]["a"]) == action and str(_historique[_historique.size() - 1]["c"]) == cle: return
 	_historique.append({"a": action, "c": cle, "t": Time.get_ticks_msec()})
@@ -416,12 +416,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty()
 func test_stats() -> bool:
@@ -477,7 +477,6 @@ func test_run() -> bool:
 		return false
 	var autre = get_script().new()
 	return ok and int(autre.run("charge_etat", {})) >= 1 and autre.lit("disque") == 9 and frache.run("version", {}) == "6.0" and frache.run("purge_expirees", {}) == 0 and frache.run("import_etat", {"texte": "{}"}) == -1
-
 '@
 $DocMd = @'
 
@@ -492,7 +491,6 @@ Persistance : sauve_etat/charge_etat atomiques (FNV-1a), export_etat/import_etat
 
 
 Tests : self_test (6 points), banc 6 fonctions test_*
-
 '@
 $ContenuGD = $ContenuGD
 $DocMd = $DocMd

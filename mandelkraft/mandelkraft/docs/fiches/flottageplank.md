@@ -1,0 +1,10 @@
+kit=13410
+ver=14409
+den=14000
+lot=1341.9
+volet=135
+nomkit=flottageplankkit
+gdb=flottageplank
+cls=FLOTTAGEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/flottage/flottageplank.gd
+resume=metier flottageplank : Flottages de fourreau : cadre de resultats planifies et revus pour la famille flottage, acteur direct du volet 135.

@@ -1,0 +1,10 @@
+kit=13091
+ver=14090
+den=14000
+lot=1310
+volet=131
+nomkit=lauzeplankkit
+gdb=lauzeplank
+cls=LAUZEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/lauze/lauzeplank.gd
+resume=metier lauzeplank : Lauzes de tuilerie : cadre de resultats planifies et revus pour la famille lauze, acteur direct du volet 131.

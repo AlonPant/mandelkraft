@@ -1,0 +1,10 @@
+kit=13201
+ver=14200
+den=14000
+lot=1321
+volet=133
+nomkit=cadmiumsealkit
+gdb=cadmiumseal
+cls=CADMIUMSEALKIT
+chemin=addons/mandelkrafter/ai/kits/cadmium/cadmiumseal.gd
+resume=metier cadmiumseal : Cadmiums de canon : registre canonique signe pour la famille cadmium, acteur direct du volet 133.

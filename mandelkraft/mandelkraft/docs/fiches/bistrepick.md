@@ -1,0 +1,10 @@
+kit=13177
+ver=14176
+den=14000
+lot=1318.6
+volet=132
+nomkit=bistrepickkit
+gdb=bistrepick
+cls=BISTREPICKKIT
+chemin=addons/mandelkrafter/ai/kits/bistre/bistrepick.gd
+resume=metier bistrepick : Bistres de brouette : echantillonneur selectif pondere pour la famille bistre, acteur direct du volet 132.

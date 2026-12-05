@@ -1,0 +1,10 @@
+kit=13578
+ver=14577
+den=14000
+lot=1358.7
+volet=136
+nomkit=ibisfoldkit
+gdb=ibisfold
+cls=IBISFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/ibis/ibisfold.gd
+resume=metier ibisfold : Ibis de marbre : pliage de cas identiques avec consommation pour la famille ibis, acteur direct du volet 136.

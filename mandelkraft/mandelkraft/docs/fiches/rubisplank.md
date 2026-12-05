@@ -1,0 +1,10 @@
+kit=14037
+ver=15036
+den=15000
+lot=1404.6
+volet=141
+nomkit=rubisplankkit
+gdb=rubisplank
+cls=RUBISPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/rubis/rubisplank.gd
+resume=metier rubisplank : Rubis de tourneur : cadre de resultats planifies et revus pour la famille rubis, acteur direct du volet 141.

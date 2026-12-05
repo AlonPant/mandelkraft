@@ -1,0 +1,10 @@
+kit=13864
+ver=14863
+den=14000
+lot=1387.3
+volet=139
+nomkit=pagodeplankkit
+gdb=pagodeplank
+cls=PAGODEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/pagode/pagodeplank.gd
+resume=metier pagodeplank : Pagodes de rasoir : cadre de resultats planifies et revus pour la famille pagode, acteur direct du volet 139.

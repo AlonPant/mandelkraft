@@ -1,0 +1,6 @@
+[OPENROADKIT - integration v1.7 (fiche 1295, lot 130)]
+agentcorekit : dispatcher Nom == 'OPENROADKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/open_road.gd')
+TOOL openroad_propose -> _h_append (mode add, plafond 256)
+TOOL openroad_report -> _h_report
+cmdkit COMMANDS : /openroadkit
+i18n fr/en : 2 cles 'OPENROADKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

@@ -15,31 +15,31 @@ func _fabriquer() -> Object:
 
 func _verifier_set_ok() -> bool:
 	var s: Object = _fabriquer()
-	var v: Dictionary = s.set(["res://projet/"], [])
+	var v: Dictionary = s.definir(["res://projet/"], [])
 	return bool(v.get("ok", false))
 
 func _verifier_prefixe_invalide() -> bool:
 	var s: Object = _fabriquer()
-	var v: Dictionary = s.set([""], [])
+	var v: Dictionary = s.definir([""], [])
 	return not bool(v.get("ok", true))
 
 func _verifier_dans_autorise() -> bool:
 	var s: Object = _fabriquer()
-	s.set(["res://projet/"], [])
+	s.definir(["res://projet/"], [])
 	var c: Dictionary = s.check("res://projet/ai/x.gd")
 	var res: Dictionary = c.get("resultat", {}) as Dictionary
 	return bool(res.get("autorise", false))
 
 func _verifier_hors_refuse() -> bool:
 	var s: Object = _fabriquer()
-	s.set(["res://projet/"], ["res://projet/tmp/"])
+	s.definir(["res://projet/"], ["res://projet/tmp/"])
 	var c: Dictionary = s.check("res://projet/tmp/junk.txt")
 	var res: Dictionary = c.get("resultat", {}) as Dictionary
 	return not bool(res.get("autorise", true))
 
 func _verifier_non_declare() -> bool:
 	var s: Object = _fabriquer()
-	s.set(["res://projet/"], [])
+	s.definir(["res://projet/"], [])
 	var c: Dictionary = s.check("res://autre/x.gd")
 	var res: Dictionary = c.get("resultat", {}) as Dictionary
 	return not bool(res.get("autorise", true))
@@ -51,8 +51,8 @@ func _verifier_chemin_vide() -> bool:
 
 func _verifier_journal() -> bool:
 	var s: Object = _fabriquer()
-	s.set(["a/"], [])
-	s.set(["b/"], [])
+	s.definir(["a/"], [])
+	s.definir(["b/"], [])
 	var j: Dictionary = s.journal()
 	var res: Dictionary = j.get("resultat", {}) as Dictionary
 	return int(res.get("entrees", 0)) == 2

@@ -48,14 +48,14 @@ func test_longueur_depassee() -> bool:
 func test_set_longueur() -> bool:
 	var k: AgentEtiquette = _k()
 	var r: Dictionary = k.run({"action": "agentetiquette_set", "regle": "longueur_max", "valeur": "100"})
-	if not String(r.get("resultat", "")).contains("longueur_max = 100"):
+	if not str(r.get("resultat", "")).contains("longueur_max = 100"):
 		return false
 	return true
 
 func test_set_langue() -> bool:
 	var k: AgentEtiquette = _k()
 	var r: Dictionary = k.run({"action": "agentetiquette_set", "regle": "langue", "valeur": "en"})
-	if not String(r.get("resultat", "")).contains("langue = en"):
+	if not str(r.get("resultat", "")).contains("langue = en"):
 		return false
 	return true
 
@@ -78,7 +78,7 @@ func test_persistence() -> bool:
 	var k1: AgentEtiquette = AgentEtiquette.new(chemin_etat, Callable())
 	k1.run({"action": "agentetiquette_set", "regle": "langue", "valeur": "en"})
 	var k2: AgentEtiquette = AgentEtiquette.new(chemin_etat, Callable())
-	if String(k2.regles.get("langue", "")) != "en":
+	if str(k2.regles.get("langue", "")) != "en":
 		return false
 	return true
 
@@ -94,12 +94,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agentetiquette_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentEtiquette = AgentEtiquette.new("user://t_agentetiquettekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agentetiquette_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agentetiquette_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

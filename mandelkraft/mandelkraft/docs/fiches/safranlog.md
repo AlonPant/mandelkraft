@@ -1,0 +1,10 @@
+kit=14058
+ver=15057
+den=15000
+lot=1406.7
+volet=141
+nomkit=safranlogkit
+gdb=safranlog
+cls=SAFRANLOGKIT
+chemin=addons/mandelkrafter/ai/kits/safran/safranlog.gd
+resume=metier safranlog : Safrans de trempe : journal avec rotation et lecture rejouable pour la famille safran, acteur direct du volet 141.

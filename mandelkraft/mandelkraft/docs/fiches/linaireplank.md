@@ -1,0 +1,10 @@
+kit=13664
+ver=14663
+den=14000
+lot=1367.3
+volet=137
+nomkit=linaireplankkit
+gdb=linaireplank
+cls=LINAIREPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/linaire/linaireplank.gd
+resume=metier linaireplank : Linaires de niveau : cadre de resultats planifies et revus pour la famille linaire, acteur direct du volet 137.

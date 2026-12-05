@@ -1,0 +1,1 @@
+kit: 25982\nvolet: 260\nlot: 2599\nnomkit: rayonplankkit\ngdb: rayonplank\nchemin: ia/rayon/rayonplank.gd\nversion: 26981\nden: 26000\nresume: Rayons de miel : cadre de resultats planifies et revus pour la famille rayon, acteur direct du volet 260.\noutils: rayonplank_run, rayonplank_report\n

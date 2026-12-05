@@ -1,0 +1,10 @@
+kit=13583
+ver=14582
+den=14000
+lot=1359.2
+volet=136
+nomkit=ioduresealkit
+gdb=iodureseal
+cls=IODURESEALKIT
+chemin=addons/mandelkrafter/ai/kits/iodure/iodureseal.gd
+resume=metier iodureseal : Iodures de moire : registre canonique signe pour la famille iodure, acteur direct du volet 136.

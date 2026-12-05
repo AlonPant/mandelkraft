@@ -33,18 +33,16 @@ class MetierJsonSchemaKit:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["jsonschema_add", "jsonschema_check", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"jsonschema_add": "_t_jsonschema_add", "jsonschema_check": "_t_jsonschema_check", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_jsonschema_add(args: Dictionary) -> Dictionary:
 		var nom: String = str(args.get("nom", "")).strip_edges()
+		var requis: Array = []
 		var requis_txt: String = str(args.get("requis", "")).strip_edges()
-		if nom == "":
-			nom = "demo"
-		if requis_txt == "":
-			requis_txt = "demo"
 		if nom == "" or requis_txt == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : nom=<nom>;requis=champ1,champ2"}
 		if not config.has(nom) and config.size() >= PLAFOND: return {"ok": false, "resultat": "", "error": "plafond de schemas atteint (" + str(PLAFOND) + ")"}
-		var requis: Array = []
 		for r: String in requis_txt.split(","):
 			var champ: String = r.strip_edges()
 			if champ != "":
@@ -55,14 +53,6 @@ class MetierJsonSchemaKit:
 	func _t_jsonschema_check(args: Dictionary) -> Dictionary:
 		var nom: String = str(args.get("nom", "")).strip_edges()
 		var document: String = str(args.get("document", "")).strip_edges()
-		if nom == "":
-			nom = "demo"
-		if document == "":
-			document = "demo"
-		if nom == "":
-			nom = "demo"
-		if document == "":
-			document = "demo"
 		if nom == "" or document == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : nom=<nom>;document=chemin:x,texte:y"}
@@ -85,8 +75,6 @@ class MetierJsonSchemaKit:
 		return {"ok": true, "resultat": "document conforme au schema " + nom, "error": ""}
 	func detail_rapport() -> String:
 		return "schemas declares : " + str(config.size())
-	const ACTIONS: Array = ["jsonschema_add", "jsonschema_check", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"jsonschema_add": "_t_jsonschema_add", "jsonschema_check": "_t_jsonschema_check", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -370,7 +358,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -434,6 +421,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$JsonSchemaKitTest = @'
 extends RefCounted
 func test_jsonschema_add() -> String:
 	var k: JsonSchemaKit = JsonSchemaKit.new()
@@ -630,7 +618,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/jsonschemakit.gd" $JsonSchemaKit

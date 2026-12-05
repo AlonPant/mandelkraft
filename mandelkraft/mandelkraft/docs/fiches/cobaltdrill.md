@@ -1,0 +1,10 @@
+kit=13281
+ver=14280
+den=14000
+lot=1329
+volet=133
+nomkit=cobaltdrillkit
+gdb=cobaltdrill
+cls=COBALTDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/cobalt/cobaltdrill.gd
+resume=metier cobaltdrill : Cobalts de clos : exercice complet de bout en bout avec rapport pour la famille cobalt, acteur direct du volet 133.

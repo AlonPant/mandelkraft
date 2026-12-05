@@ -33,21 +33,21 @@ func _k() -> AgentMetrics:
 func test_rapport_simple() -> bool:
 	var k: AgentMetrics = _k()
 	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {"a": {"tours": 1, "outils": 1, "erreurs": 0, "succes": 1, "duree_ms": 10}}})
-	if not String(r.get("resultat", "")).contains("a : 1 tours"):
+	if not str(r.get("resultat", "")).contains("a : 1 tours"):
 		return false
 	return true
 
 func test_meilleur() -> bool:
 	var k: AgentMetrics = _k()
 	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 5, "erreurs": 0}, "b": {"succes": 1, "erreurs": 0}}})
-	if String(r.get("meilleur", "")) != "a":
+	if str(r.get("meilleur", "")) != "a":
 		return false
 	return true
 
 func test_score_negatif() -> bool:
 	var k: AgentMetrics = _k()
 	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 1, "erreurs": 5}, "b": {"succes": 0, "erreurs": 1}}})
-	if String(r.get("meilleur", "")) != "b":
+	if str(r.get("meilleur", "")) != "b":
 		return false
 	return true
 
@@ -61,7 +61,7 @@ func test_rapport_vide() -> bool:
 func test_comparaison() -> bool:
 	var k: AgentMetrics = _k()
 	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 1, "erreurs": 0}, "b": {"succes": 1, "erreurs": 0}}})
-	if not String(r.get("resultat", "")).contains("agents : 2/"):
+	if not str(r.get("resultat", "")).contains("agents : 2/"):
 		return false
 	return true
 
@@ -71,7 +71,7 @@ func test_plafond() -> bool:
 	for i: int in range(50):
 		m["a" + str(i)] = {"succes": 1, "erreurs": 0}
 	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": m})
-	if not String(r.get("resultat", "")).contains("agents : " + str(PLAFOND_AGENTS) + "/"):
+	if not str(r.get("resultat", "")).contains("agents : " + str(PLAFOND_AGENTS) + "/"):
 		return false
 	return true
 
@@ -96,12 +96,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agentmetrics_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentMetrics = AgentMetrics.new("user://t_agentmetricskit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agentmetrics_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agentmetrics_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

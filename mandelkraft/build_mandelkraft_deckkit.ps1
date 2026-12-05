@@ -88,6 +88,7 @@ class MetierDeck2:
 	## aucune ecriture fichier. ascii pur, typage strict.
 
 	func run(args: Dictionary) -> Dictionary:
+		var mains: Array = []
 		var mains_n: int = clampi(int(args.get("mains", 4)), 2, 10)
 		var graine: int = int(args.get("graine", 1))
 		if graine < 0:
@@ -97,7 +98,6 @@ class MetierDeck2:
 		if not bool(r.get("ok", false)):
 			return r
 		var cartes: Array = r.get("cartes", []) as Array
-		var mains: Array = []
 		for i in range(mains_n):
 			mains.append([])
 		var par_main: int = cartes.size() / mains_n
@@ -332,7 +332,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -396,6 +395,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$DeckTest = @'
 extends RefCounted
 func test_deck_run() -> String:
 	var k: Deck = Deck.new()
@@ -592,8 +592,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/deckkit.gd" $Deck

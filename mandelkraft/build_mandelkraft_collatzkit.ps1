@@ -50,7 +50,7 @@ class MetierCollatz:
 		if n != 1:
 			return {"ok": false, "error": "plafond de " + str(PLAFOND_ETAPES) + " etapes depasse"}
 		suite.append(1)
-		return {"ok": true, "suite": Array(suite), "etapes": etapes, "resultat": "1 -> 1 en " + str(etapes) + " etape(s), sommet " + str(Array(suite).max())}
+		return {"ok": true, "suite": Array(suite), "etapes": etapes, "resultat": "1 -> 1 en " + str(etapes) + " etape(s), sommet " + str(suite.max())}
 
 	func self_test() -> Dictionary:
 		var echecs: int = 0
@@ -320,7 +320,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -384,6 +383,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$CollatzTest = @'
 extends RefCounted
 func test_collatz_run() -> String:
 	var k: Collatz = Collatz.new()
@@ -580,8 +580,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/collatzkit.gd" $Collatz

@@ -1,0 +1,10 @@
+kit=13375
+ver=14374
+den=14000
+lot=1338.4
+volet=134
+nomkit=ecaillegatekit
+gdb=ecaillegate
+cls=ECAILLEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/ecaille/ecaillegate.gd
+resume=metier ecaillegate : Ecailles de four : porte d acces avec erreurs explicites et reprise a la barre pour la famille ecaille, acteur direct du volet 134.

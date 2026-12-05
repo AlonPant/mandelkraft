@@ -1,0 +1,1 @@
+kit: 25983\nvolet: 260\nlot: 2599\nnomkit: rayonsealkit\ngdb: rayonseal\nchemin: ia/rayon/rayonseal.gd\nversion: 26982\nden: 26000\nresume: Rayons de miel : registre canonique signe pour la famille rayon, acteur direct du volet 260.\noutils: rayonseal_run, rayonseal_report\n

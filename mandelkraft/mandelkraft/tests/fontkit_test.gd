@@ -9,34 +9,34 @@ func test_font_status() -> String:
 	_wipe()
 	var k: FontTool = FontTool.new("user://t_fontkit/font_status.json")
 	var r: Dictionary = k.run({"action": "font_status"})
-	if not bool(r.get("ok", false)): return "font_status : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "font_status : " + str(r.get("error", ""))
 	return ""
 func test_font_set() -> String:
 	_wipe()
 	var k: FontTool = FontTool.new("user://t_fontkit/font_set.json")
 	var r: Dictionary = k.run({"taille_min": "14", "action": "font_set"})
-	if not bool(r.get("ok", false)): return "font_set : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "font_set : " + str(r.get("error", ""))
 	return ""
 func test_font_declare() -> String:
 	_wipe()
 	var k: FontTool = FontTool.new("user://t_fontkit/font_declare.json")
 	var r: Dictionary = k.run({"police": "mono", "taille": "14", "action": "font_declare"})
-	if not bool(r.get("ok", false)): return "font_declare : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "font_declare : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: FontTool = FontTool.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: FontTool = FontTool.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: FontTool = FontTool.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -76,7 +76,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_fontkit/persist.json"
 	var k1: FontTool = FontTool.new(chemin)
 	var r: Dictionary = k1.run({"taille_min": "14", "action": "font_set"})
-	if not bool(r.get("ok", false)): return "persistence : font_set en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : font_set en echec : " + str(r.get("error", ""))
 	var k2: FontTool = FontTool.new(chemin)
 	if not (int(k2.config["taille_min"]) == 14):
 		return "persistence : etat perdu apres rechargement"

@@ -1,0 +1,10 @@
+kit=13701
+ver=14700
+den=14000
+lot=1371
+volet=138
+nomkit=marcassitesealkit
+gdb=marcassiteseal
+cls=MARCASSITESEALKIT
+chemin=addons/mandelkrafter/ai/kits/marcassite/marcassiteseal.gd
+resume=metier marcassiteseal : Marcassites de parquet : registre canonique signe pour la famille marcassite, acteur direct du volet 138.

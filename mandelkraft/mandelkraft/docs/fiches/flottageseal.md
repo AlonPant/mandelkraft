@@ -1,0 +1,10 @@
+kit=13401
+ver=14400
+den=14000
+lot=1341
+volet=135
+nomkit=flottagesealkit
+gdb=flottageseal
+cls=FLOTTAGESEALKIT
+chemin=addons/mandelkrafter/ai/kits/flottage/flottageseal.gd
+resume=metier flottageseal : Flottages de fourreau : registre canonique signe pour la famille flottage, acteur direct du volet 135.

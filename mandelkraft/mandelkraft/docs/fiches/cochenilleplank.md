@@ -1,0 +1,10 @@
+kit=13291
+ver=14290
+den=14000
+lot=1330
+volet=133
+nomkit=cochenilleplankkit
+gdb=cochenilleplank
+cls=COCHENILLEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/cochenille/cochenilleplank.gd
+resume=metier cochenilleplank : Cochenilles de coffre : cadre de resultats planifies et revus pour la famille cochenille, acteur direct du volet 133.

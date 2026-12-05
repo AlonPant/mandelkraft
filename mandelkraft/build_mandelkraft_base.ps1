@@ -259,7 +259,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -324,7 +323,6 @@ func detail_rapport() -> String:
 '@
 
 $BaseTest = @'
-extends RefCounted
 extends RefCounted
 func test_base_run() -> String:
 	var k: Base = Base.new()
@@ -521,13 +519,13 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/base.gd" $Base
 Write-FileUtf8 "tests/base_test.gd" $BaseTest
 
 # MANDELKRAFT-CORRECTIF-V2.0 : ecriture des fichiers cardinaux du socle
 $CorrProjectGodot = @'
-config_version=5
 config_version=5
 [application]
 config/name="Mandelkraft IDE"
@@ -540,7 +538,7 @@ general/text_to_speech=true
 AIDebogger="*res://addons/mandelkrafter/ai/core/ai_debogger.gd"
 AIMemoryStore="*res://servers/agent/ai_memory_store.gd"
 OllamaClient="*res://servers/ollama/ollama_client.gd"
-SagaClient="*res://servers/llm/saga_stream.gd"
+SagaClient="*res://servers/llm/saga_client.gd"
 TTSService="*res://servers/tts/tts_service.gd"
 ExportManager="*res://servers/export/export_manager.gd"
 AIAgentManager="*res://servers/agent/ai_agent_manager.gd"
@@ -553,6 +551,186 @@ window/subwindows/embed_subwindows=false
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+'@
+$CorrExportPresets = @'
+[preset.0]
+name="Windows Desktop"
+platform="Windows Desktop"
+runnable=true
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.txt,*.md,*.json,*.cfg"
+exclude_filter=""
+export_path="export_builds/windows/Mandelkraft.exe"
+patches=PackedStringArray()
+encryption_include_filters=""
+encryption_exclude_filters=""
+seed=0
+encrypt_pck=false
+encrypt_directory=false
+script_export_mode=2
+[preset.0.options]
+custom_template/debug=""
+custom_template/release=""
+binary_format/architecture="x86_64"
+binary_format/embed_pck=true
+[preset.1]
+name="Linux/X11"
+platform="Linux/X11"
+runnable=true
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.txt,*.md,*.json,*.cfg"
+exclude_filter=""
+export_path="export_builds/linux/Mandelkraft.x86_64"
+patches=PackedStringArray()
+encryption_include_filters=""
+encryption_exclude_filters=""
+seed=0
+encrypt_pck=false
+encrypt_directory=false
+script_export_mode=2
+[preset.1.options]
+custom_template/debug=""
+custom_template/release=""
+binary_format/architecture="x86_64"
+binary_format/embed_pck=true
+[preset.2]
+name="Web"
+platform="Web"
+runnable=true
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.txt,*.md,*.json,*.cfg"
+exclude_filter=""
+export_path="export_builds/web/index.html"
+patches=PackedStringArray()
+encryption_include_filters=""
+encryption_exclude_filters=""
+seed=0
+encrypt_pck=false
+encrypt_directory=false
+script_export_mode=2
+[preset.2.options]
+custom_template/debug=""
+custom_template/release=""
+variant/extensions_support=false
+variant/thread_support=false
+vram_texture_compression/for_desktop=true
+vram_texture_compression/for_mobile=false
+[preset.3]
+name="macOS"
+platform="macOS"
+runnable=false
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.txt,*.md,*.json,*.cfg"
+exclude_filter=""
+export_path="export_builds/macos/Mandelkraft.zip"
+patches=PackedStringArray()
+encryption_include_filters=""
+encryption_exclude_filters=""
+seed=0
+encrypt_pck=false
+encrypt_directory=false
+script_export_mode=2
+[preset.3.options]
+custom_template/debug=""
+custom_template/release=""
+application/bundle_identifier="com.mandelkraft.ide"
+'@
+$CorrModJson = @'
+{
+  "id": "mandelkraft_core",
+  "name": "Mandelkraft Engine",
+  "version": "6.0.0",
+  "description": "IDE agent-first local et autonome sous Godot 4 : missions multi-agents (architecte, codeurs en parallele, testeur), memoire persistante sur disque, connecteur cloud saga, apply_patch chirurgical, banc de tests headless, agent 60 tours par defaut (plafond 15250), streaming, liaison ollama, exports + projet zip",
+  "main_scene": "res://main.tscn",
+  "capabilities": [
+    "ollama_integration",
+    "ollama_process_binding",
+    "cloud_saga_connector",
+    "local_file_system_access",
+    "tool_calling",
+    "multi_turn_autonomy_60_default",
+    "plan_execute_verify_pipeline",
+    "streaming_responses",
+    "review_correction_cycles",
+    "auto_debogger",
+    "code_editor_gdscript",
+    "shader_preview",
+    "tts_local",
+    "canvas_workspace",
+    "headless_export",
+    "project_zip_export",
+    "project_final_log",
+    "modular_bootstrap",
+    "auto_diagnostic_final_log",
+    "persistent_memory_store",
+    "permanent_context_injection",
+    "multi_agent_mission_control",
+    "apply_patch_tool",
+    "headless_test_runner",
+    "gdscript_symbol_map",
+    "project_wide_rename",
+    "multi_workspace_isolation",
+    "visual_diff_viewer"
+  ]
+}
+'@
+$CorrBatOllama = @'
+@echo off
+rem mandelkraft : lanceur manuel du serveur ollama (secours).
+rem profil eco adapte a la machine (gtx 960 2 go / i7-4770k / 8 go ram) :
+rem une seule requete a la fois, modele garde en memoire 5 minutes.
+set OLLAMA_NUM_PARALLEL=1
+set OLLAMA_KEEP_ALIVE=5m
+set OLLAMA_HOST=127.0.0.1:11434
+echo demarrage du serveur ollama (profil eco : 1 requete a la fois, modele garde 5 min)...
+where ollama >nul 2>nul
+if errorlevel 1 (
+  echo [ERREUR] ollama n est pas installe ou n est pas dans le path.
+  echo installez ollama puis relancez ce fichier, ou laissez l ide le lancer.
+  pause
+  exit /b 1
+)
+ollama serve
+pause
+'@
+$CorrMainTscn = @'
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://main.gd" id="1_main"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+'@
+$CorrMainGd = @'
+# main.gd - point d entree du projet Mandelkraft (correctif v2.0)
+extends Node
+func _ready() -> void:
+	var chemin_base: String = "res://addons/mandelkrafter/ai/core/base.gd"
+	if not ResourceLoader.exists(chemin_base):
+		print("Mandelkraft : socle addons/mandelkrafter/ai/core/base.gd introuvable")
+		return
+	var script: GDScript = load(chemin_base) as GDScript
+	if script == null:
+		print("Mandelkraft : socle non parsable")
+		return
+	var base: Object = script.new()
+	if not base.has_method("run"):
+		print("Mandelkraft : socle sans methode run")
+		return
+	var r: Dictionary = base.call("run", {"action": "base_run"}) as Dictionary
+	if bool(r.get("ok", false)):
+		print("Mandelkraft : " + str(r.get("resultat", "")))
+	else:
+		print("Mandelkraft : erreur socle : " + str(r.get("error", "")))
+'@
 $CorrAutoloads = @{
 	"addons/mandelkrafter/ai/core/ai_debogger.gd" = "AIDebogger"
 	"servers/agent/ai_memory_store.gd" = "AIMemoryStore"

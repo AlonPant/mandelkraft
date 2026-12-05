@@ -33,7 +33,7 @@ func _k() -> AgentExplain:
 func test_explication_complete() -> bool:
 	var k: AgentExplain = _k()
 	var r: Dictionary = k.run({"action": "agentexplain_why", "decision": "d", "outil": "o", "fichier": "f"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("POURQUOI : d") or not texte.contains("outil : o") or not texte.contains("fichier : f"):
 		return false
 	return true
@@ -41,7 +41,7 @@ func test_explication_complete() -> bool:
 func test_decision_seule() -> bool:
 	var k: AgentExplain = _k()
 	var r: Dictionary = k.run({"action": "agentexplain_why", "decision": "d"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if texte.contains("outil :") or texte.contains("fichier :"):
 		return false
 	return true
@@ -74,7 +74,7 @@ func test_journal() -> bool:
 	var k: AgentExplain = _k()
 	k.run({"action": "agentexplain_why", "decision": "d1"})
 	k.run({"action": "agentexplain_why", "decision": "d2"})
-	if not String(rapport()).contains("journal : 2/"):
+	if not str(rapport()).contains("journal : 2/"):
 		return false
 	return true
 
@@ -99,12 +99,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "agentexplain_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: AgentExplain = AgentExplain.new("user://t_agentexplainkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "agentexplain_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "agentexplain_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

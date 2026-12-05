@@ -1,0 +1,10 @@
+kit=13889
+ver=14888
+den=14000
+lot=1389.8
+volet=139
+nomkit=peleringuardkit
+gdb=peleringuard
+cls=PELERINGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/pelerin/peleringuard.gd
+resume=metier peleringuard : Pelerins de salon : sentinelle a seuils avec reprise mesuree pour la famille pelerin, acteur direct du volet 139.

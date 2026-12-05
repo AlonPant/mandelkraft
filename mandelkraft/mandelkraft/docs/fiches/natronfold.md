@@ -1,0 +1,10 @@
+kit=13787
+ver=14786
+den=14000
+lot=1379.6
+volet=138
+nomkit=natronfoldkit
+gdb=natronfold
+cls=NATRONFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/natron/natronfold.gd
+resume=metier natronfold : Natrons de plomb : pliage de cas identiques avec consommation pour la famille natron, acteur direct du volet 138.

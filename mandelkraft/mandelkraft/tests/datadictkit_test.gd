@@ -6,43 +6,43 @@ var k2: DataDict = DataDict.new()
 func test_datadict_scan() -> String:
 	var r: Dictionary = k2.run("datadict_scan", {"fichier": "plan.json", "champ": "objectif", "type": "string"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec datadict_scan"))
+		return str(r.get("error", "echec datadict_scan"))
 	return ""
 
 func test_datadict_list() -> String:
 	var r: Dictionary = k2.run("datadict_list", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec datadict_list"))
+		return str(r.get("error", "echec datadict_list"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:

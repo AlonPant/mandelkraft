@@ -15,7 +15,7 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_dropoldest_set(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("items", ITEMS)).strip_edges()
+	var brut: String = str(args.get("items", ITEMS)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "items attendus"}
@@ -27,7 +27,7 @@ func _t_dropoldest_set(args: Dictionary) -> Dictionary:
 	var sommes: Array = []
 	var ri: int = 0
 	while ri < morceaux.size():
-		var parties: PackedStringArray = String(morceaux[ri]).split(":", true, 1)
+		var parties: PackedStringArray = str(morceaux[ri]).split(":", true, 1)
 		if parties.size() != 2:
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "item mal forme : nom:valeur attendu"}
@@ -42,12 +42,12 @@ func _t_dropoldest_set(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var gi: int = 0
 	while gi < noms.size():
-		lignes.append(String(noms[gi]) + " : " + str(int(sommes[gi])))
-		entrees.append(String(noms[gi]) + " = " + str(int(sommes[gi])))
+		lignes.append(str(noms[gi]) + " : " + str(int(sommes[gi])))
+		entrees.append(str(noms[gi]) + " = " + str(int(sommes[gi])))
 		gi += 1
 	return {"ok": true, "resultat": "dropoldest_set : " + ", ".join(lignes) + " (" + str(noms.size()) + " bac(s))", "error": ""}
 func _t_dropoldest_report(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("items", ITEMS)).strip_edges()
+	var brut: String = str(args.get("items", ITEMS)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "items attendus"}
@@ -59,7 +59,7 @@ func _t_dropoldest_report(args: Dictionary) -> Dictionary:
 	var sommes: Array = []
 	var ri: int = 0
 	while ri < morceaux.size():
-		var parties: PackedStringArray = String(morceaux[ri]).split(":", true, 1)
+		var parties: PackedStringArray = str(morceaux[ri]).split(":", true, 1)
 		if parties.size() != 2:
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "item mal forme : nom:valeur attendu"}
@@ -74,8 +74,8 @@ func _t_dropoldest_report(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var gi: int = 0
 	while gi < noms.size():
-		lignes.append(String(noms[gi]) + " : " + str(int(sommes[gi])))
-		entrees.append(String(noms[gi]) + " = " + str(int(sommes[gi])))
+		lignes.append(str(noms[gi]) + " : " + str(int(sommes[gi])))
+		entrees.append(str(noms[gi]) + " = " + str(int(sommes[gi])))
 		gi += 1
 	var totale: int = 0
 	var hidx: int = 0
@@ -88,17 +88,17 @@ func _t_dropoldest_report(args: Dictionary) -> Dictionary:
 	while gi3 < noms.size():
 		totale = totale + int(sommes[gi3])
 		gi3 += 1
-	var lignes: Array = []
+	lignes = []
 	lignes.append("groupes : " + str(noms.size()))
 	lignes.append("somme totale : " + str(totale))
 	if noms.size() > 0:
-		lignes.append("plus charge : " + String(noms[hidx]) + " (" + str(int(sommes[hidx])) + ")")
+		lignes.append("plus charge : " + str(noms[hidx]) + " (" + str(int(sommes[hidx])) + ")")
 	lignes.append("total : 3 tache(s)")
 	return {"ok": true, "resultat": "dropoldest_report : " + "\n".join(lignes), "error": ""}
 
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
-	var valeur: String = String(args.get("valeur", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
+	var valeur: String = str(args.get("valeur", "")).strip_edges()
 	if cle == "" or valeur == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle et valeur requises"}
@@ -115,7 +115,7 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < total:
-		lignes.append(String(journal[i]).split(" ", true, 1)[1])
+		lignes.append(str(journal[i]).split(" ", true, 1)[1])
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(total) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
@@ -125,17 +125,17 @@ func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "chemin": chemin, "config": config, "stats": stats, "entrees": entrees.size(), "journal": journal.size()}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges().to_lower()
+	var motif: String = str(args.get("motif", "")).strip_edges().to_lower()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "motif requis"}
 	var trouves: Array = []
 	for e: String in entrees:
-		if String(e).to_lower().contains(motif):
-			trouves.append("entree : " + String(e))
+		if str(e).to_lower().contains(motif):
+			trouves.append("entree : " + str(e))
 	for j: String in journal:
-		if String(j).to_lower().contains(motif):
-			trouves.append("evenement : " + String(j).split(" ", true, 1)[1])
+		if str(j).to_lower().contains(motif):
+			trouves.append("evenement : " + str(j).split(" ", true, 1)[1])
 	var suite: String = ""
 	if trouves.size() > 0:
 		suite = "\n" + "\n".join(trouves)
@@ -174,8 +174,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : dropoldest_set refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : dropoldest_report refuse"}
-	var va: String = String(ra.get("resultat", ""))
-	var vb: String = String(rb.get("resultat", ""))
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -184,7 +184,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("items", ITEMS)).strip_edges()
+	var brut: String = str(args.get("items", ITEMS)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "items attendus"}
@@ -198,7 +198,7 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var plusCourt: String = ""
 	while cg < morceaux.size():
-		var tok: String = String(morceaux[cg])
+		var tok: String = str(morceaux[cg])
 		if tok == "":
 			totalVides = totalVides + 1
 		else:
@@ -209,7 +209,7 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 			var ws: PackedStringArray = tok.split(" ")
 			var wi: int = 0
 			while wi < ws.size():
-				if String(ws[wi]) != "":
+				if str(ws[wi]) != "":
 					totalMots = totalMots + 1
 				wi += 1
 		cg += 1
@@ -254,11 +254,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -284,7 +284,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -296,15 +296,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "dropoldest_set"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

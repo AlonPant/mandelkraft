@@ -34,7 +34,7 @@ func test_visiter_et_scan() -> bool:
 	var k: BlindSpot = _k()
 	k.run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
 	var r: Dictionary = k.run({"action": "blindspot_scan", "inventaire": ["res://a.gd", "res://b.gd"]})
-	if String(r.get("resultat", "")) != "propositions d exploration : res://b.gd":
+	if str(r.get("resultat", "")) != "propositions d exploration : res://b.gd":
 		return false
 	return true
 
@@ -42,7 +42,7 @@ func test_scan_sans_angle_mort() -> bool:
 	var k: BlindSpot = _k()
 	k.run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
 	var r: Dictionary = k.run({"action": "blindspot_scan", "inventaire": ["res://a.gd"]})
-	if not String(r.get("resultat", "")).contains("aucun angle mort"):
+	if not str(r.get("resultat", "")).contains("aucun angle mort"):
 		return false
 	return true
 
@@ -73,7 +73,7 @@ func test_compteur_visites() -> bool:
 	k.run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
 	k.run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
 	var r: Dictionary = k.run({"action": "blindspot_report"})
-	if not String(r.get("resultat", "")).contains("res://a.gd : 2 visite(s)"):
+	if not str(r.get("resultat", "")).contains("res://a.gd : 2 visite(s)"):
 		return false
 	return true
 
@@ -98,12 +98,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "blindspot_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: BlindSpot = BlindSpot.new("user://t_blindspotkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "blindspot_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "blindspot_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

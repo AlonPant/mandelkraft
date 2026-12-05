@@ -1,0 +1,1 @@
+kit: 25865\nvolet: 259\nlot: 2587\nnomkit: quartiersealkit\ngdb: quartierseal\nchemin: ia/quartier/quartierseal.gd\nversion: 26864\nden: 26000\nresume: Quartiers de caserne : registre canonique signe pour la famille quartier, acteur direct du volet 259.\noutils: quartierseal_run, quartierseal_report\n

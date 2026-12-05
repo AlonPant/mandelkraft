@@ -1,0 +1,1 @@
+kit: 25999\nvolet: 260\nlot: 2600\nnomkit: recifledgerkit\ngdb: recifledger\nchemin: ia/recif/recifledger.gd\nversion: 26998\nden: 26000\nresume: Recifs de corail : etat des evenements horodate pour la famille recif, acteur direct du volet 260.\noutils: recifledger_run, recifledger_report\n

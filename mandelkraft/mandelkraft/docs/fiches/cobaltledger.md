@@ -1,0 +1,10 @@
+kit=13290
+ver=14289
+den=14000
+lot=1329.9
+volet=133
+nomkit=cobaltledgerkit
+gdb=cobaltledger
+cls=COBALTLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/cobalt/cobaltledger.gd
+resume=metier cobaltledger : Cobalts de clos : etat des evenements horodate pour la famille cobalt, acteur direct du volet 133.

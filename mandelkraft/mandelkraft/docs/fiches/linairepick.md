@@ -1,0 +1,10 @@
+kit=13668
+ver=14667
+den=14000
+lot=1367.7
+volet=137
+nomkit=linairepickkit
+gdb=linairepick
+cls=LINAIREPICKKIT
+chemin=addons/mandelkrafter/ai/kits/linaire/linairepick.gd
+resume=metier linairepick : Linaires de niveau : echantillonneur selectif pondere pour la famille linaire, acteur direct du volet 137.

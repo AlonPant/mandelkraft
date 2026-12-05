@@ -34,7 +34,7 @@ func test_add_et_resolve() -> bool:
 	var k: ToolAlias = _k()
 	k.run({"action": "toolalias_add", "alias": "pk", "canonique": "patchkit"})
 	var r: Dictionary = k.run({"action": "toolalias_resolve", "alias": "pk"})
-	if String(r.get("canonique", "")) != "patchkit":
+	if str(r.get("canonique", "")) != "patchkit":
 		return false
 	return true
 
@@ -57,7 +57,7 @@ func test_readdition_idempotente() -> bool:
 func test_resolve_sans_alias() -> bool:
 	var k: ToolAlias = _k()
 	var r: Dictionary = k.run({"action": "toolalias_resolve", "alias": "inconnu"})
-	if not bool(r.get("ok", false)) or String(r.get("canonique", "")) != "inconnu":
+	if not bool(r.get("ok", false)) or str(r.get("canonique", "")) != "inconnu":
 		return false
 	return true
 
@@ -80,7 +80,7 @@ func test_persistence() -> bool:
 	var k1: ToolAlias = ToolAlias.new(chemin_etat, Callable())
 	k1.run({"action": "toolalias_add", "alias": "p", "canonique": "patchkit"})
 	var k2: ToolAlias = ToolAlias.new(chemin_etat, Callable())
-	if String(k2.alias.get("p", "")) != "patchkit":
+	if str(k2.alias.get("p", "")) != "patchkit":
 		return false
 	return true
 
@@ -96,12 +96,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "toolalias_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ToolAlias = ToolAlias.new("user://t_toolaliaskit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "toolalias_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "toolalias_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

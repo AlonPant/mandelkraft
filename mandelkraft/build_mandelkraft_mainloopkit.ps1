@@ -52,7 +52,7 @@ class MetierMainLoop:
 
 	func mainloop_status(cle: String, valeur: String) -> Dictionary:
 		if cle.strip_edges() == "":
-			cle = "demo"
+			return {"ok": false, "error": "cle vide"}
 		if entrees.has(cle):
 			return {"ok": false, "error": "cle deja presente : " + cle}
 		if entrees.size() >= plafond_entrees:
@@ -72,7 +72,7 @@ class MetierMainLoop:
 
 	func supprime(cle: String) -> Dictionary:
 		if cle == "":
-			cle = "demo"
+			return {"ok": false, "error": "cle vide"}
 		if not entrees.has(cle):
 			return {"ok": false, "error": "cle inconnue : " + cle}
 		entrees.erase(cle)
@@ -174,7 +174,7 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_mainloop_status(args: Dictionary) -> Dictionary:
-	var met: MetierMainLoop = MetierMainLoop.new()
+	var met: MetierMainLoop = MetierMainLoopKit.new()
 	var a: Dictionary = {"action": "mainloop_status"}
 	var cles: Array = args.keys()
 	var i: int = 0
@@ -197,7 +197,7 @@ func _t_mainloop_status(args: Dictionary) -> Dictionary:
 			ri += 1
 	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_mainloop_set_budget(args: Dictionary) -> Dictionary:
-	var met: MetierMainLoop = MetierMainLoop.new()
+	var met: MetierMainLoop = MetierMainLoopKit.new()
 	var a: Dictionary = {"action": "mainloop_set_budget"}
 	var cles: Array = args.keys()
 	var i: int = 0
@@ -358,7 +358,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -422,6 +421,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$MainLoopTest = @'
 extends RefCounted
 func test_mainloop_status() -> String:
 	var k: MainLoopKit = MainLoopKit.new()
@@ -618,8 +618,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/mainloopkit.gd" $MainLoop

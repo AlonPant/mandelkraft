@@ -1,0 +1,10 @@
+kit=13861
+ver=14860
+den=14000
+lot=1387
+volet=139
+nomkit=pagodeguardkit
+gdb=pagodeguard
+cls=PAGODEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/pagode/pagodeguard.gd
+resume=metier pagodeguard : Pagodes de rasoir : sentinelle a seuils avec reprise mesuree pour la famille pagode, acteur direct du volet 139.

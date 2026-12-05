@@ -1,0 +1,10 @@
+kit=13658
+ver=14657
+den=14000
+lot=1366.7
+volet=137
+nomkit=limaillelogkit
+gdb=limaillelog
+cls=LIMAILLELOGKIT
+chemin=addons/mandelkrafter/ai/kits/limaille/limaillelog.gd
+resume=metier limaillelog : Limailles de niche : journal avec rotation et lecture rejouable pour la famille limaille, acteur direct du volet 137.

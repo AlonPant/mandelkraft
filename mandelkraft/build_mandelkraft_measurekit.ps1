@@ -61,6 +61,7 @@ function Write-FileUtf8 {
 $core = @'
 class_name MeasureKit
 extends RefCounted
+var horloge: Callable = Callable()
 
 # Measure : mesures simples. Moyenne, minimum et maximum d une
 # liste d entiers (liste vide refusee, plafond d echantillons) ;

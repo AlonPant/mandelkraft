@@ -1,0 +1,1 @@
+kit: 25957\nvolet: 260\nlot: 2596\nnomkit: rasoirgatekit\ngdb: rasoirgate\nchemin: ia/rasoir/rasoirgate.gd\nversion: 26956\nden: 26000\nresume: Rasoirs de barbier : porte d acces avec erreurs explicites et reprise a la barre pour la famille rasoir, acteur direct du volet 260.\noutils: rasoirgate_run, rasoirgate_report\n

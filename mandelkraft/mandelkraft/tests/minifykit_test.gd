@@ -33,28 +33,28 @@ func _k() -> Minify:
 func test_espaces_reduits() -> bool:
 	var k: Minify = _k()
 	var r: Dictionary = k.run({"action": "minify_run", "texte": "var  a  =  1"})
-	if String(r.get("texte", "")) != "var a = 1":
+	if str(r.get("texte", "")) != "var a = 1":
 		return false
 	return true
 
 func test_lignes_vides_retirees() -> bool:
 	var k: Minify = _k()
 	var r: Dictionary = k.run({"action": "minify_run", "texte": "a\n\n\nb"})
-	if String(r.get("texte", "")) != "a\nb":
+	if str(r.get("texte", "")) != "a\nb":
 		return false
 	return true
 
 func test_commentaires_conserves() -> bool:
 	var k: Minify = _k()
 	var r: Dictionary = k.run({"action": "minify_run", "texte": "# note\na"})
-	if not String(r.get("texte", "")).contains("# note"):
+	if not str(r.get("texte", "")).contains("# note"):
 		return false
 	return true
 
 func test_commentaires_retires() -> bool:
 	var k: Minify = _k()
 	var r: Dictionary = k.run({"action": "minify_run", "texte": "# note\na", "retire_commentaires": true})
-	if String(r.get("texte", "")).contains("#"):
+	if str(r.get("texte", "")).contains("#"):
 		return false
 	return true
 
@@ -93,12 +93,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "minify_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Minify = Minify.new("user://t_minifykit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "minify_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "minify_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

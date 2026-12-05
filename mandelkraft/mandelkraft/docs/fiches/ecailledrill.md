@@ -1,0 +1,10 @@
+kit=13372
+ver=14371
+den=14000
+lot=1338.1
+volet=134
+nomkit=ecailledrillkit
+gdb=ecailledrill
+cls=ECAILLEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/ecaille/ecailledrill.gd
+resume=metier ecailledrill : Ecailles de four : exercice complet de bout en bout avec rapport pour la famille ecaille, acteur direct du volet 134.

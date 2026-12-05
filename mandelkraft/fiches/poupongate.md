@@ -1,0 +1,1 @@
+kit: 25757\nvolet: 258\nlot: 2576\nnomkit: poupongatekit\ngdb: poupongate\nchemin: ia/poupon/poupongate.gd\nversion: 26756\nden: 26000\nresume: Poupons de figurine : porte d acces avec erreurs explicites et reprise a la barre pour la famille poupon, acteur direct du volet 258.\noutils: poupongate_run, poupongate_report\n

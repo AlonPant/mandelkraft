@@ -1,0 +1,1 @@
+kit: 25964\nvolet: 260\nlot: 2597\nnomkit: roseeplankkit\ngdb: roseeplank\nchemin: ia/rosee/roseeplank.gd\nversion: 26963\nden: 26000\nresume: Rosees de matin : cadre de resultats planifies et revus pour la famille rosee, acteur direct du volet 260.\noutils: roseeplank_run, roseeplank_report\n

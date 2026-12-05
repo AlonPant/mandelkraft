@@ -1,0 +1,10 @@
+kit=13347
+ver=14346
+den=14000
+lot=1335.6
+volet=134
+nomkit=diatomitesealkit
+gdb=diatomiteseal
+cls=DIATOMITESEALKIT
+chemin=addons/mandelkrafter/ai/kits/diatomite/diatomiteseal.gd
+resume=metier diatomiteseal : Diatomites de cuve : registre canonique signe pour la famille diatomite, acteur direct du volet 134.

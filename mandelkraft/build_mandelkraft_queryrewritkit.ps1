@@ -17,8 +17,8 @@
 #       var qr_inst: RefCounted = load(qr_path).new()
 #       var qr_res: Dictionary = qr_inst.call("run", args)
 #       if not bool(qr_res.get("ok", false)):
-#           return "ERROR: " + str(qr_res.get("error", ""))
-#       return "OK: " + str(qr_res.get("resultat", ""))
+#           return "ERROR: " + String(qr_res.get("error", ""))
+#       return "OK: " + String(qr_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -134,43 +134,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "queryrewrit_rewrite", "requete": "bug rendu", "type": "expansion"})
+	var r1: Dictionary = _t_queryrewrit_rewrite({"requete": "bug rendu", "type": "expansion"})
 	if not bool(r1.get("ok", false)) or not str(r1.get("reecrite", "")).contains("details"):
 		echecs += 1
 		notes.append("expansion attendue")
-	var r2: Dictionary = run({"action": "queryrewrit_rewrite", "requete": "x", "type": "magie"})
+	var r2: Dictionary = _t_queryrewrit_rewrite({"requete": "x", "type": "magie"})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("type inconnu accepte")
-	var r3: Dictionary = run({"action": "queryrewrit_stats"})
+	var r3: Dictionary = _t_queryrewrit_stats({})
 	if not bool(r3.get("ok", false)):
 		echecs += 1
 		notes.append("stats en echec")
-	var rex: Dictionary = run({"action": "queryrewrit_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: QueryRewrit = QueryRewrit.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_queryrewrit_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: QueryRewrit = QueryRewrit.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "reformulations": reformulations, "stats_adoption": stats_adoption, "entrees": entrees}
@@ -239,6 +227,124 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$QueryRewritTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_expansion(): echecs += 1
+	if not test_simplification(): echecs += 1
+	if not test_correction(): echecs += 1
+	if not test_type_inconnu(): echecs += 1
+	if not test_requete_manquante(): echecs += 1
+	if not test_adoption_mesuree(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[QUERYREWRITKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[QUERYREWRITKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_queryrewritkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> QueryRewrit:
+	return QueryRewrit.new("user://t_queryrewritkit/etat.json", Callable())
+
+func test_expansion() -> bool:
+	var k: QueryRewrit = _k()
+	var r: Dictionary = k.run({"action": "queryrewrit_rewrite", "requete": "bug rendu", "type": "expansion"})
+	if str(r.get("reecrite", "")) != "bug rendu details exemples":
+		return false
+	return true
+
+func test_simplification() -> bool:
+	var k: QueryRewrit = _k()
+	var r: Dictionary = k.run({"action": "queryrewrit_rewrite", "requete": "mot1 mot2 mot3 mot4 mot5", "type": "simplification"})
+	if str(r.get("reecrite", "")) != "mot1 mot2 mot3":
+		return false
+	return true
+
+func test_correction() -> bool:
+	var k: QueryRewrit = _k()
+	var r: Dictionary = k.run({"action": "queryrewrit_rewrite", "requete": "bug   rendu  ici", "type": "correction"})
+	if str(r.get("reecrite", "")) != "bug rendu ici":
+		return false
+	return true
+
+func test_type_inconnu() -> bool:
+	var k: QueryRewrit = _k()
+	var r: Dictionary = k.run({"action": "queryrewrit_rewrite", "requete": "x", "type": "magie"})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_requete_manquante() -> bool:
+	var k: QueryRewrit = _k()
+	var r: Dictionary = k.run({"action": "queryrewrit_rewrite", "requete": "", "type": "expansion"})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_adoption_mesuree() -> bool:
+	var k: QueryRewrit = _k()
+	k.run({"action": "queryrewrit_rewrite", "requete": "a", "type": "expansion", "adopte": true})
+	k.run({"action": "queryrewrit_rewrite", "requete": "b", "type": "expansion", "adopte": false})
+	var r: Dictionary = k.run({"action": "queryrewrit_stats"})
+	if not str(r.get("resultat", "")).contains("expansion : 1/2 (50 pourcent)"):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_queryrewritkit/persist.json"
+	var k1: QueryRewrit = QueryRewrit.new(chemin_etat, Callable())
+	k1.run({"action": "queryrewrit_rewrite", "requete": "a", "type": "expansion", "adopte": true})
+	var k2: QueryRewrit = QueryRewrit.new(chemin_etat, Callable())
+	if not k2.stats_adoption.has("expansion"):
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: QueryRewrit = QueryRewrit.new("user://t_queryrewritkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: QueryRewrit = QueryRewrit.new("user://t_queryrewritkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "queryrewrit_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: QueryRewrit = QueryRewrit.new("user://t_queryrewritkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "queryrewrit_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "queryrewrit_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: QueryRewrit = QueryRewrit.new("user://t_queryrewritkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "queryrewrit_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "queryrewrit_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/query_rewrit.gd" $QueryRewrit

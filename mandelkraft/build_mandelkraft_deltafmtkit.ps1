@@ -255,7 +255,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -312,6 +311,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$DeltaFmtTest = @'
 extends RefCounted
 func test_deltafmt_run() -> String:
 	var k: DeltaFmt = DeltaFmt.new()
@@ -534,8 +534,6 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/tools/fmt/delta_fmt.gd" $DeltaFmt

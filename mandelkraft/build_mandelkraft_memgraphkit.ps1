@@ -86,14 +86,14 @@ func lie(a: String, b: String, genre: String, poids: int = 1) -> bool:
 	if poids < 1 or poids > POIDS_MAX: return false
 	if _liens.size() >= LIENS_MAX: return false
 	for l in _liens:
-		if String(l["de"]) == a and String(l["vers"]) == b and String(l["genre"]) == genre: return false
+		if str(l["de"]) == a and str(l["vers"]) == b and str(l["genre"]) == genre: return false
 	_liens.append({"de": a, "vers": b, "genre": genre, "poids": poids})
 	emit_signal("change", "lie", a + ">" + b)
 	return true
 func delie(a: String, b: String, genre: String) -> bool:
 	for i in range(_liens.size()):
 		var l: Dictionary = _liens[i]
-		if String(l["de"]) == a and String(l["vers"]) == b and String(l["genre"]) == genre:
+		if str(l["de"]) == a and str(l["vers"]) == b and str(l["genre"]) == genre:
 			_liens.remove_at(i)
 			emit_signal("change", "delie", a + ">" + b)
 			return true
@@ -102,7 +102,7 @@ func voisins(cle: String) -> Array:
 	var resultats: Array = []
 	if not _noeuds.has(cle): return resultats
 	for l in _liens:
-		if String(l["de"]) == cle: resultats.append({"noeud": String(l["vers"]), "genre": String(l["genre"]), "poids": int(l["poids"])})
+		if str(l["de"]) == cle: resultats.append({"noeud": str(l["vers"]), "genre": str(l["genre"]), "poids": int(l["poids"])})
 	return resultats
 func traversee(depart: String, profondeur: int) -> Array:
 	var visites: Array = []
@@ -113,8 +113,8 @@ func traversee(depart: String, profondeur: int) -> Array:
 		var courant: Dictionary = file.pop_front()
 		if int(courant["prof"]) >= profondeur: continue
 		for l in _liens:
-			if String(l["de"]) == String(courant["noeud"]):
-				var suivant: String = String(l["vers"])
+			if str(l["de"]) == str(courant["noeud"]):
+				var suivant: String = str(l["vers"])
 				if not visites.has(suivant):
 					visites.append(suivant)
 					file.append({"noeud": suivant, "prof": int(courant["prof"]) + 1})
@@ -127,9 +127,9 @@ func _dfs(courant: String, arrivee: String, chemin: Array, score: int, profondeu
 		return
 	if profondeur >= PROFONDEUR_MAX: return
 	for l in _liens:
-		if String(l["de"]) == courant and not chemin.has(String(l["vers"])):
-			chemin.append(String(l["vers"]))
-			_dfs(String(l["vers"]), arrivee, chemin, score + int(l["poids"]), profondeur + 1)
+		if str(l["de"]) == courant and not chemin.has(str(l["vers"])):
+			chemin.append(str(l["vers"]))
+			_dfs(str(l["vers"]), arrivee, chemin, score + int(l["poids"]), profondeur + 1)
 			chemin.pop_back()
 func chemin_fort(depart: String, arrivee: String) -> Array:
 	_meilleur_chemin = []
@@ -164,7 +164,7 @@ func charge_etat() -> int:
 	if noeuds_etat.size() > NOEUDS_MAX or liens_etat.size() > LIENS_MAX: return 0
 	_noeuds = {}
 	for n in noeuds_etat:
-		_noeuds[String(n)] = true
+		_noeuds[str(n)] = true
 	_liens = liens_etat
 	return _noeuds.size()
 func aide() -> Array:
@@ -176,29 +176,29 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["ajoute", "lie", "delie", "voisins", "traversee", "chemin_fort", "rapport", "sauve_etat", "charge_etat", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func memgraph_ops_outil(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
+	var action: String = str(args.get("action", ""))
 	if action == "lie":
-		var fait: bool = lie(String(args.get("de", "")), String(args.get("vers", "")), String(args.get("genre", "")), int(args.get("poids", 1)))
+		var fait: bool = lie(str(args.get("de", "")), str(args.get("vers", "")), str(args.get("genre", "")), int(args.get("poids", 1)))
 		return {"ok": fait, "resultat": fait, "error": ""}
 	if action == "traversee":
-		var visites: Array = traversee(String(args.get("depart", "")), int(args.get("profondeur", 1)))
+		var visites: Array = traversee(str(args.get("depart", "")), int(args.get("profondeur", 1)))
 		return {"ok": true, "resultat": visites, "error": ""}
 	if action == "chemin_fort":
-		var chemin: Array = chemin_fort(String(args.get("depart", "")), String(args.get("arrivee", "")))
+		var chemin: Array = chemin_fort(str(args.get("depart", "")), str(args.get("arrivee", "")))
 		return {"ok": not chemin.is_empty(), "resultat": chemin, "error": ""}
 	return {"ok": false, "resultat": null, "error": "action inconnue"}
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"rapport": rapport, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "ajoute": return ajoute(String(args.get("cle", "")))
-	if action == "lie": return lie(String(args.get("de", "")), String(args.get("vers", "")), String(args.get("genre", "")), int(args.get("poids", 1)))
-	if action == "delie": return delie(String(args.get("de", "")), String(args.get("vers", "")), String(args.get("genre", "")))
-	if action == "voisins": return voisins(String(args.get("cle", "")))
-	if action == "traversee": return traversee(String(args.get("depart", "")), int(args.get("profondeur", 1)))
-	if action == "chemin_fort": return chemin_fort(String(args.get("depart", "")), String(args.get("arrivee", "")))
+	if action == "ajoute": return ajoute(str(args.get("cle", "")))
+	if action == "lie": return lie(str(args.get("de", "")), str(args.get("vers", "")), str(args.get("genre", "")), int(args.get("poids", 1)))
+	if action == "delie": return delie(str(args.get("de", "")), str(args.get("vers", "")), str(args.get("genre", "")))
+	if action == "voisins": return voisins(str(args.get("cle", "")))
+	if action == "traversee": return traversee(str(args.get("depart", "")), int(args.get("profondeur", 1)))
+	if action == "chemin_fort": return chemin_fort(str(args.get("depart", "")), str(args.get("arrivee", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -222,7 +222,7 @@ func test_liens() -> bool:
 	frache.ajoute("b")
 	frache.ajoute("c")
 	var ok: bool = frache.lie("a", "b", "cause", 2) and not frache.lie("a", "a", "cause") and not frache.lie("a", "c", "mauvais") and not frache.lie("a", "c", "cause", 0) and not frache.lie("a", "c", "cause", POIDS_MAX + 1)
-	ok = ok and not frache.lie("a", "b", "cause", 2) and frache.voisins("a").size() == 1 and String(frache.voisins("a")[0]["noeud"]) == "b" and int(frache.voisins("a")[0]["poids"]) == 2
+	ok = ok and not frache.lie("a", "b", "cause", 2) and frache.voisins("a").size() == 1 and str(frache.voisins("a")[0]["noeud"]) == "b" and int(frache.voisins("a")[0]["poids"]) == 2
 	ok = ok and frache.delie("a", "b", "cause") and not frache.delie("a", "b", "cause") and frache.voisins("a").is_empty()
 	return ok and frache.lie("a", "b", "cause") and frache.lie("b", "c", "suite") and frache.voisins("absent").is_empty()
 func test_traversee() -> bool:
@@ -233,7 +233,7 @@ func test_traversee() -> bool:
 	frache.lie("c", "d", "cause")
 	var ok: bool = frache.traversee("a", 1).size() == 2 and frache.traversee("a", 2).size() == 3 and frache.traversee("a", 3).size() == 4
 	ok = ok and frache.traversee("a", 0).is_empty() and frache.traversee("a", PROFONDEUR_MAX + 1).is_empty() and frache.traversee("absent", 2).is_empty()
-	return ok and String(frache.traversee("a", 3)[3]) == "d"
+	return ok and str(frache.traversee("a", 3)[3]) == "d"
 func test_chemin_fort() -> bool:
 	var frache = get_script().new()
 	for c in ["a", "b", "c"]: frache.ajoute(c)
@@ -241,7 +241,7 @@ func test_chemin_fort() -> bool:
 	frache.lie("b", "c", "suite", 2)
 	frache.lie("a", "c", "cause", 1)
 	var chemin: Array = frache.chemin_fort("a", "c")
-	var ok: bool = chemin.size() == 3 and String(chemin[0]) == "a" and String(chemin[1]) == "b" and String(chemin[2]) == "c"
+	var ok: bool = chemin.size() == 3 and str(chemin[0]) == "a" and str(chemin[1]) == "b" and str(chemin[2]) == "c"
 	ok = ok and frache.chemin_fort("a", "absent").is_empty() and frache.chemin_fort("absent", "c").is_empty()
 	frache.ajoute("x")
 	return ok and frache.chemin_fort("x", "a").is_empty() and frache.chemin_fort("a", "a").size() == 1
@@ -284,7 +284,7 @@ func test_run() -> bool:
 	var mauvais = frache.run("memgraph_ops", {"action": "inconnue"})
 	ok = ok and (mauvais is Dictionary) and not bool(mauvais["ok"]) and frache.run("memgraph_ops", {}).has("error")
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and noms.has("ajoute") and noms.has(String(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
+	ok = ok and noms.has("ajoute") and noms.has(str(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
 	return ok and int(frache.run("rapport", {})["liens"]) == 1 and frache.run("delie", {"de": "a", "vers": "b", "genre": "cause"}) == true
 '@
 $DocMd = @'

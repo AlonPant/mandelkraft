@@ -13,7 +13,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Color = @'
-# addons/mandelkrafter/ai/core/colorkit.gd - classe ColorKit - colorkit - INTERFACE - v18b-1096
+# addons/mandelkrafter/ai/core/colorkit.gd - classe Color - colorkit - INTERFACE - v18b-1096
 # INTERFACE : metier historique conserve en classe interne MetierColor,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -393,7 +393,7 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_color_run(args: Dictionary) -> Dictionary:
-	var met: MetierColor = MetierColor.new()
+	var met: MetierColor = MetierColorKit.new()
 	var a: Dictionary = {}
 	var defauts: Dictionary = {"couleur1": "#000000", "couleur2": "#ffffff"}
 	var cles: Array = ["couleur1", "couleur2"]
@@ -587,7 +587,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -651,6 +650,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$ColorTest = @'
 extends RefCounted
 func test_color_run() -> String:
 	var k: ColorKit = ColorKit.new()
@@ -846,7 +846,6 @@ func test_plafond() -> String:
 		i += 1
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
-	return ""
 	return ""
 '@
 

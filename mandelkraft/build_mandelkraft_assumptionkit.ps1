@@ -17,8 +17,8 @@
 #       var ass_inst: RefCounted = load(ass_path).new()
 #       var ass_res: Dictionary = ass_inst.call("run", args)
 #       if not bool(ass_res.get("ok", false)):
-#           return "ERROR: " + str(ass_res.get("error", ""))
-#       return "OK: " + str(ass_res.get("resultat", ""))
+#           return "ERROR: " + String(ass_res.get("error", ""))
+#       return "OK: " + String(ass_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -135,43 +135,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "assumption_add", "texte": "fichier present", "impact": "patch echoue"})
+	var r1: Dictionary = _t_assumption_add({"texte": "fichier present", "impact": "patch echoue"})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("add en echec")
-	var r2: Dictionary = run({"action": "assumption_add", "texte": "", "impact": "x"})
+	var r2: Dictionary = _t_assumption_add({"texte": "", "impact": "x"})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("texte vide accepte")
-	var r3: Dictionary = run({"action": "assumption_check", "id": "h1", "valide": false})
+	var r3: Dictionary = _t_assumption_check({"id": "h1", "valide": false})
 	if not bool(r3.get("ok", false)) or str(r3.get("etat", "")) != "invalide":
 		echecs += 1
 		notes.append("invalidation attendue")
-	var rex: Dictionary = run({"action": "assumption_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: Assumption = Assumption.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_assumption_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: Assumption = Assumption.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "hypotheses": hypotheses, "compteur": compteur, "entrees": entrees}
@@ -240,6 +228,136 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$AssumptionTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_add_ids_sequentiels(): echecs += 1
+	if not test_verifier(): echecs += 1
+	if not test_invalider_et_impact(): echecs += 1
+	if not test_id_inconnu(): echecs += 1
+	if not test_add_incomplet(): echecs += 1
+	if not test_report_etats(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[ASSUMPTIONKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[ASSUMPTIONKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_assumptionkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> Assumption:
+	return Assumption.new("user://t_assumptionkit/etat.json", Callable())
+
+func test_add_ids_sequentiels() -> bool:
+	var k: Assumption = _k()
+	var r1: Dictionary = k.run({"action": "assumption_add", "texte": "a", "impact": "i"})
+	var r2: Dictionary = k.run({"action": "assumption_add", "texte": "b", "impact": "j"})
+	if str(r1.get("id", "")) != "h1" or str(r2.get("id", "")) != "h2":
+		return false
+	return true
+
+func test_verifier() -> bool:
+	var k: Assumption = _k()
+	k.run({"action": "assumption_add", "texte": "a", "impact": "i"})
+	var r: Dictionary = k.run({"action": "assumption_check", "id": "h1", "valide": true})
+	if str(r.get("etat", "")) != "verifiee":
+		return false
+	return true
+
+func test_invalider_et_impact() -> bool:
+	var k: Assumption = _k()
+	k.run({"action": "assumption_add", "texte": "a", "impact": "patch echoue"})
+	var r: Dictionary = k.run({"action": "assumption_check", "id": "h1", "valide": false})
+	if not str(r.get("resultat", "")).contains("impact : patch echoue"):
+		return false
+	return true
+
+func test_id_inconnu() -> bool:
+	var k: Assumption = _k()
+	var r: Dictionary = k.run({"action": "assumption_check", "id": "h99", "valide": true})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_add_incomplet() -> bool:
+	var k: Assumption = _k()
+	var r: Dictionary = k.run({"action": "assumption_add", "texte": "a", "impact": ""})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_report_vide() -> bool:
+	var k: Assumption = _k()
+	var r: Dictionary = k.run({"action": "assumption_report"})
+	if not str(r.get("resultat", "")).contains("aucune hypothese"):
+		return false
+	return true
+
+func test_report_etats() -> bool:
+	var k: Assumption = _k()
+	k.run({"action": "assumption_add", "texte": "a", "impact": "i"})
+	k.run({"action": "assumption_add", "texte": "b", "impact": "j"})
+	k.run({"action": "assumption_check", "id": "h1", "valide": true})
+	k.run({"action": "assumption_check", "id": "h2", "valide": false})
+	var r: Dictionary = k.run({"action": "assumption_report"})
+	if not str(r.get("resultat", "")).contains("verifiees : 1 - invalides : 1"):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_assumptionkit/persist.json"
+	var k1: Assumption = Assumption.new(chemin_etat, Callable())
+	k1.run({"action": "assumption_add", "texte": "p", "impact": "q"})
+	var k2: Assumption = Assumption.new(chemin_etat, Callable())
+	if not k2.hypotheses.has("h1"):
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: Assumption = Assumption.new("user://t_assumptionkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: Assumption = Assumption.new("user://t_assumptionkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "assumption_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: Assumption = Assumption.new("user://t_assumptionkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "assumption_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "assumption_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: Assumption = Assumption.new("user://t_assumptionkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "assumption_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "assumption_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/assumption.gd" $Assumption

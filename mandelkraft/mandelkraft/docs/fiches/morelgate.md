@@ -1,0 +1,10 @@
+kit=13748
+ver=14747
+den=14000
+lot=1375.7
+volet=138
+nomkit=morelgatekit
+gdb=morelgate
+cls=MORELGATEKIT
+chemin=addons/mandelkrafter/ai/kits/morel/morelgate.gd
+resume=metier morelgate : Morels de pince : porte d acces avec erreurs explicites et reprise a la barre pour la famille morel, acteur direct du volet 138.

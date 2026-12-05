@@ -1,0 +1,10 @@
+kit=13884
+ver=14883
+den=14000
+lot=1389.3
+volet=139
+nomkit=peleringatekit
+gdb=peleringate
+cls=PELERINGATEKIT
+chemin=addons/mandelkrafter/ai/kits/pelerin/peleringate.gd
+resume=metier peleringate : Pelerins de salon : porte d acces avec erreurs explicites et reprise a la barre pour la famille pelerin, acteur direct du volet 139.

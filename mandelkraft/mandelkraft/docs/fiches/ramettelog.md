@@ -1,0 +1,10 @@
+kit=14012
+ver=15011
+den=15000
+lot=1402.1
+volet=141
+nomkit=ramettelogkit
+gdb=ramettelog
+cls=RAMETTELOGKIT
+chemin=addons/mandelkrafter/ai/kits/ramette/ramettelog.gd
+resume=metier ramettelog : Ramettes de tiroir : journal avec rotation et lecture rejouable pour la famille ramette, acteur direct du volet 141.

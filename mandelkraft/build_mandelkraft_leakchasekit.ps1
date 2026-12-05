@@ -28,11 +28,11 @@ var croissance: int = 0
 var candidates: Array = []
 var journal: Array = []
 func _t_leakchase_scan(args: Dictionary) -> Dictionary:
+	var serie: Array = []
 	var serie_txt: String = str(args.get("serie", "")).strip_edges()
 	if serie_txt == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "serie attendue : serie=10,12,14"}
-	var serie: Array = []
 	for v: String in serie_txt.split(","):
 		serie.append(clamp(int(v), -1000000, 1000000))
 	if serie.size() < 2 or serie.size() > 64:
@@ -121,7 +121,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	journal.clear()
-	croissance = 0
+	croissance.clear()
 	candidates.clear()
 	if has_method("_sauver"):
 		_sauver()
@@ -130,7 +130,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -187,6 +186,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$LeakChaseTest = @'
 extends RefCounted
 func test_leakchase_scan() -> String:
 	var k: LeakChase = LeakChase.new()
@@ -296,8 +296,6 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/leak_chase.gd" $LeakChase

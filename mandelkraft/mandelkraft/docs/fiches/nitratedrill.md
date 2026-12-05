@@ -1,0 +1,10 @@
+kit=13809
+ver=14808
+den=14000
+lot=1381.8
+volet=139
+nomkit=nitratedrillkit
+gdb=nitratedrill
+cls=NITRATEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/nitrate/nitratedrill.gd
+resume=metier nitratedrill : Nitrates de poele : exercice complet de bout en bout avec rapport pour la famille nitrate, acteur direct du volet 139.

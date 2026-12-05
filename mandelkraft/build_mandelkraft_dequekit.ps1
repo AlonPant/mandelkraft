@@ -34,6 +34,8 @@ class MetierDeque:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var elements: Array = []
+	const ACTIONS: Array = ["deque_push", "deque_pop", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"deque_push": "_t_deque_push", "deque_pop": "_t_deque_pop", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func premiere_valeur() -> String:
 		if elements.is_empty(): return "(vide)"
 		return str(elements[0])
@@ -68,8 +70,6 @@ class MetierDeque:
 		return {"ok": true, "resultat": "retire " + str(valeur) + " de l " + bout, "error": ""}
 	func detail_rapport() -> String:
 		return "file : " + str(elements.size()) + "/" + str(int(config.get("max_fenetre", PLAFOND))) + " elements, premiere valeur " + premiere_valeur()
-	const ACTIONS: Array = ["deque_push", "deque_pop", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"deque_push": "_t_deque_push", "deque_pop": "_t_deque_pop", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -318,7 +318,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -382,6 +381,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$DequeTest = @'
 extends RefCounted
 func test_deque_push() -> String:
 	var k: Deque = Deque.new()
@@ -578,7 +578,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/dequekit.gd" $Deque

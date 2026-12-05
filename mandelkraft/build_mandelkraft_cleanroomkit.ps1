@@ -34,10 +34,10 @@ class MetierCleanRoom:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var residus: Array = []
+	const ACTIONS: Array = ["cleanroom_scan", "cleanroom_apply", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"cleanroom_scan": "_t_cleanroom_scan", "cleanroom_apply": "_t_cleanroom_apply", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_cleanroom_scan(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("residus", "")).strip_edges()
-		if txt == "":
-			txt = "tmp.json,bak.log"
 		if txt == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "residus attendus : residus=tmp.json,bak.log"}
@@ -48,11 +48,10 @@ class MetierCleanRoom:
 				residus.append(nom)
 		return {"ok": true, "resultat": str(residus.size()) + " residu(s) detecte(s) : " + ", ".join(residus), "error": ""}
 	func _t_cleanroom_apply(args: Dictionary) -> Dictionary:
-		if args.has("confirm") and int(args.get("confirm", 0)) != 1:
+		if int(args.get("confirm", 0)) != 1:
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "confirmation requise : confirm=1 (chambre propre irreversible)"}
-		if residus.is_empty():
-			_t_cleanroom_scan({})
+		if residus.is_empty(): return {"ok": false, "resultat": "", "error": "aucun scan prealable (cleanroom_scan requis)"}
 		var n: int = residus.size()
 		if entrees.size() >= PLAFOND:
 			entrees.pop_at(0)
@@ -62,8 +61,6 @@ class MetierCleanRoom:
 		return {"ok": true, "resultat": str(n) + " residu(s) purge(s)", "error": ""}
 	func detail_rapport() -> String:
 		return "purges de chambre propre : " + str(entrees.size()) + ", residus en attente : " + str(residus.size())
-	const ACTIONS: Array = ["cleanroom_scan", "cleanroom_apply", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"cleanroom_scan": "_t_cleanroom_scan", "cleanroom_apply": "_t_cleanroom_apply", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -344,7 +341,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -408,6 +404,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$CleanRoomTest = @'
 extends RefCounted
 func test_cleanroom_scan() -> String:
 	var k: CleanRoom = CleanRoom.new()
@@ -604,7 +601,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/cleanroomkit.gd" $CleanRoom

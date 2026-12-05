@@ -77,6 +77,7 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
+
 func aide() -> String:
 	return "outils : " + ", ".join(["ongoing_define", "ongoing_stats", "aide", "reset"])
 
@@ -127,6 +128,9 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "OngoingKit v6-66 lot 40 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
+func detail_rapport_bis() -> String:
+	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
+
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -170,12 +174,9 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
+
 '@
 $OngoingKitTest = @'
-# test ongoingkit - banc v6-66
-extends RefCounted
-
-var k2: OngoingKit = OngoingKit.new()
 # test ongoingkit - banc v6-66
 extends RefCounted
 
@@ -276,6 +277,11 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
+
+'@
+
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ongoing_kit.gd" $OngoingKit
+Write-FileUtf8 "tests/ongoingkit_test.gd" $OngoingKitTest
 
 # verification
 $scripts = @($OngoingKit, $OngoingKitTest)

@@ -1,0 +1,10 @@
+kit=13645
+ver=14644
+den=14000
+lot=1365.4
+volet=137
+nomkit=lichendrillkit
+gdb=lichendrill
+cls=LICHENDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/lichen/lichendrill.gd
+resume=metier lichendrill : Lichens de moulin : exercice complet de bout en bout avec rapport pour la famille lichen, acteur direct du volet 137.

@@ -33,6 +33,8 @@ class MetierModelCard:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["modelcard_show", "modelcard_update", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"modelcard_show": "_t_modelcard_show", "modelcard_update": "_t_modelcard_update", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_modelcard_update(args: Dictionary) -> Dictionary:
 		var modele: String = str(args.get("modele", "")).strip_edges()
 		if modele == "":
@@ -58,8 +60,6 @@ class MetierModelCard:
 		return {"ok": true, "resultat": modele + " : " + str(config[modele]), "error": ""}
 	func detail_rapport() -> String:
 		return "fiches modeles : " + str(config.size())
-	const ACTIONS: Array = ["modelcard_show", "modelcard_update", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"modelcard_show": "_t_modelcard_show", "modelcard_update": "_t_modelcard_update", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -340,7 +340,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -404,6 +403,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$ModelCardTest = @'
 extends RefCounted
 func test_modelcard_show() -> String:
 	var k: ModelCard = ModelCard.new()
@@ -600,7 +600,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/modelcardkit.gd" $ModelCard

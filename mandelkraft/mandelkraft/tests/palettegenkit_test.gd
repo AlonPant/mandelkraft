@@ -2,29 +2,29 @@ extends RefCounted
 func test_palette_make() -> String:
 	var k: PaletteGen = PaletteGen.new()
 	var r: Dictionary = k.run({"accent": "ff6600", "action": "palette_make"})
-	if not bool(r.get("ok", false)): return "palette_make : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "palette_make : " + str(r.get("error", ""))
 	return ""
 func test_capacites() -> String:
 	var k: PaletteGen = PaletteGen.new()
 	var r: Dictionary = k.run({"action": "capacites"})
-	if not bool(r.get("ok", false)): return "capacites : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("plafond"): return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"): return "err refus"
+	if not bool(r.get("ok", false)): return "capacites : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plafond"): return "err plafond"
+	if not str(r.get("resultat", "")).contains("refus"): return "err refus"
 	return ""
 func test_version() -> String:
 	var k: PaletteGen = PaletteGen.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: PaletteGen = PaletteGen.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: PaletteGen = PaletteGen.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	var k: PaletteGen = PaletteGen.new()
@@ -60,6 +60,6 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"accent": "ff6600", "action": "palette_make"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""

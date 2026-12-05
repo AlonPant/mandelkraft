@@ -1,0 +1,10 @@
+kit=13044
+ver=14043
+den=14000
+lot=1305.3
+volet=131
+nomkit=ingletonledgerkit
+gdb=ingletonledger
+cls=INGLETONLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/ingleton/ingletonledger.gd
+resume=metier ingletonledger : Ingletons de pralin : etat des evenements horodate pour la famille ingleton, acteur direct du volet 131.

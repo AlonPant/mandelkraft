@@ -1,0 +1,10 @@
+kit=13357
+ver=14356
+den=14000
+lot=1336.6
+volet=134
+nomkit=doleritegatekit
+gdb=doleritegate
+cls=DOLERITEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/dolerite/doleritegate.gd
+resume=metier doleritegate : Dolerites de flacon : porte d acces avec erreurs explicites et reprise a la barre pour la famille dolerite, acteur direct du volet 134.

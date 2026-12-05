@@ -33,10 +33,10 @@ class MetierDupFile:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["dupfile_scan", "dupfile_list", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"dupfile_scan": "_t_dupfile_scan", "dupfile_list": "_t_dupfile_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_dupfile_scan(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("fichiers", "")).strip_edges()
-		if txt == "":
-			txt = "a.png:aa,b.png:aa"
 		if txt == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "fichiers attendus : fichiers=a.png:aa,b.png:aa"}
@@ -64,8 +64,6 @@ class MetierDupFile:
 		return "scans de doublons : " + str(entrees.size())
 	func _t_dupfile_list(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["dupfile_scan", "dupfile_list", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"dupfile_scan": "_t_dupfile_scan", "dupfile_list": "_t_dupfile_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -346,7 +344,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -410,6 +407,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$DupFileTest = @'
 extends RefCounted
 func test_dupfile_scan() -> String:
 	var k: DupFile = DupFile.new()
@@ -606,7 +604,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/dupfilekit.gd" $DupFile

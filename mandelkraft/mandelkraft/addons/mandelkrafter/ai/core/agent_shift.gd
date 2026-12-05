@@ -25,12 +25,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_agentshift_define(args: Dictionary) -> Dictionary:
 	## definit un shift : nom, debut (heure 0-23), fin (heure 0-23), plafond.
-	var nom: String = String(args.get("nom", ""))
+	var nom: String = str(args.get("nom", ""))
 	var debut: int = int(args.get("debut", -1))
 	var fin: int = int(args.get("fin", -1))
 	var plafond: int = int(args.get("plafond", 1))
@@ -110,34 +110,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "agentshift_define", "nom": "nuit", "debut": 22, "fin": 6, "plafond": 2})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("nuit defini"):
-	echecs += 1
-	notes.append("shift defini attendu")
-var r2: Dictionary = run({"action": "agentshift_define", "nom": "mauvais", "debut": 25, "fin": 6})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("heure invalide acceptee")
-var r3: Dictionary = run({"action": "agentshift_status", "heure": 23})
-if not bool(r3.get("ok", false)) or int(r3.get("actifs", []).size()) != 1:
-	echecs += 1
-	notes.append("shift nuit actif a 23h attendu")
-	var rex: Dictionary = run({"action": "agentshift_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_agentshift_define({"nom": "nuit", "debut": 22, "fin": 6, "plafond": 2})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("nuit defini"):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: AgentShift = AgentShift.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("shift defini attendu")
+	var r2: Dictionary = _t_agentshift_define({"nom": "mauvais", "debut": 25, "fin": 6})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("heure invalide acceptee")
+	var r3: Dictionary = _t_agentshift_status({"heure": 23})
+	if not bool(r3.get("ok", false)) or int(r3.get("actifs", []).size()) != 1:
+		echecs += 1
+		notes.append("shift nuit actif a 23h attendu")
+		var rex: Dictionary = _t_agentshift_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: AgentShift = AgentShift.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "shifts": shifts, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("shifts") and typeof(d["shifts"]) == TYPE_DICTIONARY:
 		shifts = d["shifts"]
@@ -153,7 +153,7 @@ func _t_agentshift_export(args: Dictionary) -> Dictionary:
 
 func _t_agentshift_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

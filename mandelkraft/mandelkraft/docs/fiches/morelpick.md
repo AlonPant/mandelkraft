@@ -1,0 +1,10 @@
+kit=13750
+ver=14749
+den=14000
+lot=1375.9
+volet=138
+nomkit=morelpickkit
+gdb=morelpick
+cls=MORELPICKKIT
+chemin=addons/mandelkrafter/ai/kits/morel/morelpick.gd
+resume=metier morelpick : Morels de pince : echantillonneur selectif pondere pour la famille morel, acteur direct du volet 138.

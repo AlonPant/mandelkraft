@@ -101,6 +101,6 @@ func test_parenthese_et_fichier_absent() -> String:
 	var r: Dictionary = sl.check_file(DIR_ESSAI + "absent.gdshader")
 	if bool(r["ok"]):
 		return "fichier absent devrait echouer"
-	if String(r["problemes"][0]["code"]) != "FICHIER_ABSENT":
+	if str(r["problemes"][0]["code"]) != "FICHIER_ABSENT":
 		return "code FICHIER_ABSENT attendu"
 	return ""

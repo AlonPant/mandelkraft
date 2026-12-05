@@ -1,0 +1,1 @@
+kit: 25986\nvolet: 260\nlot: 2599\nnomkit: rayonpickkit\ngdb: rayonpick\nchemin: ia/rayon/rayonpick.gd\nversion: 26985\nden: 26000\nresume: Rayons de miel : echantillonneur selectif pondere pour la famille rayon, acteur direct du volet 260.\noutils: rayonpick_run, rayonpick_report\n

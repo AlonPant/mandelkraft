@@ -34,7 +34,7 @@ func test_echo_conforme() -> bool:
 	var k: ToolEcho = _k()
 	var r: Dictionary = k.run({"action": "toolecho_call", "tool": "patch", "arguments": {"fichier": "a"}, "attendus": ["fichier"]})
 	var rep: Dictionary = r.get("reponse", {}) as Dictionary
-	if not bool(rep.get("ok", false)) or String(rep.get("resultat", "")) != "echo de patch":
+	if not bool(rep.get("ok", false)) or str(rep.get("resultat", "")) != "echo de patch":
 		return false
 	return true
 
@@ -42,7 +42,7 @@ func test_cle_manquante() -> bool:
 	var k: ToolEcho = _k()
 	var r: Dictionary = k.run({"action": "toolecho_call", "tool": "patch", "arguments": {}, "attendus": ["fichier"]})
 	var rep: Dictionary = r.get("reponse", {}) as Dictionary
-	if bool(rep.get("ok", true)) or not String(rep.get("error", "")).contains("fichier"):
+	if bool(rep.get("ok", true)) or not str(rep.get("error", "")).contains("fichier"):
 		return false
 	return true
 
@@ -67,7 +67,7 @@ func test_tool_manquant() -> bool:
 func test_attendus_vides() -> bool:
 	var k: ToolEcho = _k()
 	var r: Dictionary = k.run({"action": "toolecho_call", "tool": "x", "arguments": {}, "attendus": []})
-	if not String(r.get("resultat", "")).contains("conforme"):
+	if not str(r.get("resultat", "")).contains("conforme"):
 		return false
 	return true
 
@@ -100,12 +100,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "toolecho_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ToolEcho = ToolEcho.new("user://t_toolechokit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "toolecho_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "toolecho_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

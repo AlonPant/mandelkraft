@@ -1,0 +1,10 @@
+kit=13718
+ver=14717
+den=14000
+lot=1372.7
+volet=138
+nomkit=minaretdrillkit
+gdb=minaretdrill
+cls=MINARETDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/minaret/minaretdrill.gd
+resume=metier minaretdrill : Minarets de pastille : exercice complet de bout en bout avec rapport pour la famille minaret, acteur direct du volet 138.

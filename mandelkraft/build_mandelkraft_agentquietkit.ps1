@@ -17,8 +17,8 @@
 #       var aq_inst: RefCounted = load(aq_path).new()
 #       var aq_res: Dictionary = aq_inst.call("run", args)
 #       if not bool(aq_res.get("ok", false)):
-#           return "ERROR: " + str(aq_res.get("error", ""))
-#       return "OK: " + str(aq_res.get("resultat", ""))
+#           return "ERROR: " + String(aq_res.get("error", ""))
+#       return "OK: " + String(aq_res.get("resultat", ""))
 #   "agentquiet_status":
 #       var aq2_path: String = "res://addons/mandelkrafter/ai/ui/agent_quiet.gd"
 #       if not ResourceLoader.exists(aq2_path):
@@ -26,8 +26,8 @@
 #       var aq2_inst: RefCounted = load(aq2_path).new()
 #       var aq2_res: Dictionary = aq2_inst.call("run", args)
 #       if not bool(aq2_res.get("ok", false)):
-#           return "ERROR: " + str(aq2_res.get("error", ""))
-#       return "OK: " + str(aq2_res.get("resultat", ""))
+#           return "ERROR: " + String(aq2_res.get("error", ""))
+#       return "OK: " + String(aq2_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -116,43 +116,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "agentquiet_set", "categorie": "progres", "muette": true})
+	var r1: Dictionary = _t_agentquiet_set({"categorie": "progres", "muette": true})
 	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("muet"):
 		echecs += 1
 		notes.append("categorie muette attendue")
-	var r2: Dictionary = run({"action": "agentquiet_set", "categorie": "inconnue", "muette": true})
+	var r2: Dictionary = _t_agentquiet_set({"categorie": "inconnue", "muette": true})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("categorie inconnue acceptee")
-	var r3: Dictionary = run({"action": "agentquiet_set", "restaure": true})
+	var r3: Dictionary = _t_agentquiet_set({"restaure": true})
 	if not bool(r3.get("ok", false)) or muettes.size() != 0:
 		echecs += 1
 		notes.append("restauration attendue")
-	var rex: Dictionary = run({"action": "agentquiet_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: AgentQuiet = AgentQuiet.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_agentquiet_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: AgentQuiet = AgentQuiet.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "muettes": muettes, "entrees": entrees}
@@ -219,6 +207,127 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$AgentQuietTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_set_muette(): echecs += 1
+	if not test_set_audible(): echecs += 1
+	if not test_categorie_inconnue(): echecs += 1
+	if not test_status(): echecs += 1
+	if not test_essentiel_toujours(): echecs += 1
+	if not test_restauration(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[AGENTQUIETKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[AGENTQUIETKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_agentquietkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> AgentQuiet:
+	return AgentQuiet.new("user://t_agentquietkit/etat.json", Callable())
+
+func test_set_muette() -> bool:
+	var k: AgentQuiet = _k()
+	var r: Dictionary = k.run({"action": "agentquiet_set", "categorie": "progres", "muette": true})
+	if not str(r.get("resultat", "")).contains("progres : muet"):
+		return false
+	return true
+
+func test_set_audible() -> bool:
+	var k: AgentQuiet = _k()
+	k.run({"action": "agentquiet_set", "categorie": "progres", "muette": true})
+	var r: Dictionary = k.run({"action": "agentquiet_set", "categorie": "progres", "muette": false})
+	if not str(r.get("resultat", "")).contains("audible"):
+		return false
+	return true
+
+func test_categorie_inconnue() -> bool:
+	var k: AgentQuiet = _k()
+	var r: Dictionary = k.run({"action": "agentquiet_set", "categorie": "x", "muette": true})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_status() -> bool:
+	var k: AgentQuiet = _k()
+	k.run({"action": "agentquiet_set", "categorie": "details", "muette": true})
+	var r: Dictionary = k.run({"action": "agentquiet_status"})
+	if not str(r.get("resultat", "")).contains("muettes : 1/3"):
+		return false
+	return true
+
+func test_essentiel_toujours() -> bool:
+	var k: AgentQuiet = _k()
+	k.run({"action": "agentquiet_set", "categorie": "progres", "muette": true})
+	var r: Dictionary = k.run({"action": "agentquiet_status"})
+	if not str(r.get("resultat", "")).contains("essentiel : toujours affiche"):
+		return false
+	return true
+
+func test_restauration() -> bool:
+	var k: AgentQuiet = _k()
+	k.run({"action": "agentquiet_set", "categorie": "progres", "muette": true})
+	k.run({"action": "agentquiet_set", "categorie": "details", "muette": true})
+	k.run({"action": "agentquiet_set", "restaure": true})
+	if k.muettes.size() != 0:
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_agentquietkit/persist.json"
+	var k1: AgentQuiet = AgentQuiet.new(chemin_etat, Callable())
+	k1.run({"action": "agentquiet_set", "categorie": "rappels", "muette": true})
+	var k2: AgentQuiet = AgentQuiet.new(chemin_etat, Callable())
+	if not k2.muettes.has("rappels"):
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: AgentQuiet = AgentQuiet.new("user://t_agentquietkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: AgentQuiet = AgentQuiet.new("user://t_agentquietkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "agentquiet_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: AgentQuiet = AgentQuiet.new("user://t_agentquietkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "agentquiet_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "agentquiet_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: AgentQuiet = AgentQuiet.new("user://t_agentquietkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "agentquiet_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "agentquiet_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/ui/agent_quiet.gd" $AgentQuiet

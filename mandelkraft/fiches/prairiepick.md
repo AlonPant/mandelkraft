@@ -1,0 +1,1 @@
+kit: 25777\nvolet: 258\nlot: 2578\nnomkit: prairiepickkit\ngdb: prairiepick\nchemin: ia/prairie/prairiepick.gd\nversion: 26776\nden: 26000\nresume: Prairies de fauche : echantillonneur selectif pondere pour la famille prairie, acteur direct du volet 258.\noutils: prairiepick_run, prairiepick_report\n

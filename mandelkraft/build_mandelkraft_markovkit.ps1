@@ -167,7 +167,6 @@ func _t_markov_run(args: Dictionary) -> Dictionary:
 				else: rep += "\n" + rv
 			ri += 1
 	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
-var m: Dictionary = {"le": PackedStringArray(["chat", "dort"]), "chat": PackedStringArray(["le"]), "dort": PackedStringArray(["le"])}
 func _t_markov_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierMarkov2 = MetierMarkov2.new()
 	var a: Dictionary = {}
@@ -335,7 +334,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -399,8 +397,8 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$MarkovTest = @'
 extends RefCounted
-var m: Dictionary = {"le": PackedStringArray(["chat", "dort"]), "chat": PackedStringArray(["le"]), "dort": PackedStringArray(["le"])}
 func test_markov_run() -> String:
 	var k: Markov = Markov.new()
 	var r: Dictionary = k.run({"action": "markov_run", "corpus": "le chat dort le chat mange"})
@@ -596,8 +594,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/markovkit.gd" $Markov

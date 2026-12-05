@@ -1,0 +1,1 @@
+kit: 25994\nvolet: 260\nlot: 2600\nnomkit: reciflogkit\ngdb: reciflog\nchemin: ia/recif/reciflog.gd\nversion: 26993\nden: 26000\nresume: Recifs de corail : journal avec rotation et lecture rejouable pour la famille recif, acteur direct du volet 260.\noutils: reciflog_run, reciflog_report\n

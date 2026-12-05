@@ -1,0 +1,10 @@
+kit=14067
+ver=15066
+den=15000
+lot=1407.6
+volet=141
+nomkit=sarcloirlogkit
+gdb=sarcloirlog
+cls=SARCLOIRLOGKIT
+chemin=addons/mandelkrafter/ai/kits/sarcloir/sarcloirlog.gd
+resume=metier sarcloirlog : Sarcloirs de trou : journal avec rotation et lecture rejouable pour la famille sarcloir, acteur direct du volet 141.

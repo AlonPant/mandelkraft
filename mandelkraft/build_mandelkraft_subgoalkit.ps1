@@ -234,7 +234,8 @@ _T_	return true
 
 $GD_BLOCS_SOURCE = @"
 
-_T_# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
+_T_
+# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
 _T_func _trier(liste: Array, champ: String) -> Array:
 _T_	var sortie: Array = []
 _T_	var numerique: bool = champ == "id"
@@ -494,7 +495,8 @@ _T_	var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "tota
 _T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 _T_	return res
 
-_T_# --- handler _h_plan v1.7 : ebauche bornee de plan d action par categories ---
+_T_
+# --- handler _h_plan v1.7 : ebauche bornee de plan d action par categories ---
 _T_func _h_plan(args: Dictionary) -> Dictionary:
 _T_	var etapes: Array = []
 _T_	var regles: Dictionary = {}

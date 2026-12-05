@@ -1,0 +1,10 @@
+kit=13627
+ver=14626
+den=14000
+lot=1363.6
+volet=137
+nomkit=kerosenedrillkit
+gdb=kerosenedrill
+cls=KEROSENEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/kerosene/kerosenedrill.gd
+resume=metier kerosenedrill : Kerosenes de moucharabieh : exercice complet de bout en bout avec rapport pour la famille kerosene, acteur direct du volet 137.

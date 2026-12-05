@@ -17,8 +17,8 @@
 #       var ash_inst: RefCounted = load(ash_path).new()
 #       var ash_res: Dictionary = ash_inst.call("run", args)
 #       if not bool(ash_res.get("ok", false)):
-#           return "ERROR: " + str(ash_res.get("error", ""))
-#       return "OK: " + str(ash_res.get("resultat", ""))
+#           return "ERROR: " + String(ash_res.get("error", ""))
+#       return "OK: " + String(ash_res.get("resultat", ""))
 #   "agentshadow_report":
 #       var ash2_path: String = "res://addons/mandelkrafter/ai/core/agent_shadow.gd"
 #       if not ResourceLoader.exists(ash2_path):
@@ -26,8 +26,8 @@
 #       var ash2_inst: RefCounted = load(ash2_path).new()
 #       var ash2_res: Dictionary = ash2_inst.call("run", args)
 #       if not bool(ash2_res.get("ok", false)):
-#           return "ERROR: " + str(ash2_res.get("error", ""))
-#       return "OK: " + str(ash2_res.get("resultat", ""))
+#           return "ERROR: " + String(ash2_res.get("error", ""))
+#       return "OK: " + String(ash2_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -125,43 +125,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "agentshadow_start", "etape": "e1", "proposition": "creer le fichier"})
+	var r1: Dictionary = _t_agentshadow_start({"etape": "e1", "proposition": "creer le fichier"})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("proposition attendue")
-	var r2: Dictionary = run({"action": "agentshadow_report", "etape": "e1", "reel": "creer le fichier"})
+	var r2: Dictionary = _t_agentshadow_report({"etape": "e1", "reel": "creer le fichier"})
 	if not bool(r2.get("ok", false)) or bool(r2.get("ecart", true)):
 		echecs += 1
 		notes.append("pas d ecart attendu")
-	var r3: Dictionary = run({"action": "agentshadow_report", "etape": "inconnue", "reel": "x"})
+	var r3: Dictionary = _t_agentshadow_report({"etape": "inconnue", "reel": "x"})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("etape inconnue acceptee")
-	var rex: Dictionary = run({"action": "agentshadow_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: AgentShadow = AgentShadow.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_agentshadow_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: AgentShadow = AgentShadow.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "propositions": propositions, "ecarts": ecarts, "entrees": entrees}
@@ -230,6 +218,125 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$AgentShadowTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_proposition(): echecs += 1
+	if not test_proposition_manquante(): echecs += 1
+	if not test_ecart_oui(): echecs += 1
+	if not test_ecart_non(): echecs += 1
+	if not test_etape_inconnue(): echecs += 1
+	if not test_rapport_ecarts(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[AGENTSHADOWKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[AGENTSHADOWKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_agentshadowkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> AgentShadow:
+	return AgentShadow.new("user://t_agentshadowkit/etat.json", Callable())
+
+func test_proposition() -> bool:
+	var k: AgentShadow = _k()
+	var r: Dictionary = k.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p"})
+	if not str(r.get("resultat", "")).contains("e1"):
+		return false
+	return true
+
+func test_proposition_manquante() -> bool:
+	var k: AgentShadow = _k()
+	var r: Dictionary = k.run({"action": "agentshadow_start", "etape": "e1", "proposition": ""})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_ecart_oui() -> bool:
+	var k: AgentShadow = _k()
+	k.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p1"})
+	var r: Dictionary = k.run({"action": "agentshadow_report", "etape": "e1", "reel": "p2"})
+	if not bool(r.get("ecart", true)):
+		return false
+	return true
+
+func test_ecart_non() -> bool:
+	var k: AgentShadow = _k()
+	k.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p"})
+	var r: Dictionary = k.run({"action": "agentshadow_report", "etape": "e1", "reel": "p"})
+	if bool(r.get("ecart", true)):
+		return false
+	return true
+
+func test_etape_inconnue() -> bool:
+	var k: AgentShadow = _k()
+	var r: Dictionary = k.run({"action": "agentshadow_report", "etape": "zz", "reel": "x"})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_rapport_ecarts() -> bool:
+	var k: AgentShadow = _k()
+	k.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p1"})
+	k.run({"action": "agentshadow_report", "etape": "e1", "reel": "p2"})
+	if not str(k.rapport()).contains("ecarts : 1/"):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_agentshadowkit/persist.json"
+	var k1: AgentShadow = AgentShadow.new(chemin_etat, Callable())
+	k1.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p"})
+	var k2: AgentShadow = AgentShadow.new(chemin_etat, Callable())
+	if not k2.propositions.has("e1"):
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: AgentShadow = AgentShadow.new("user://t_agentshadowkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: AgentShadow = AgentShadow.new("user://t_agentshadowkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "agentshadow_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: AgentShadow = AgentShadow.new("user://t_agentshadowkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "agentshadow_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "agentshadow_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: AgentShadow = AgentShadow.new("user://t_agentshadowkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "agentshadow_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "agentshadow_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/agent_shadow.gd" $AgentShadow

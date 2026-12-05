@@ -13,7 +13,7 @@ var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_responsive_set(args: Dictionary) -> Dictionary:
 	var largeur: int = clampi(int(args.get("largeur", 800)), 200, 4096)
-	var disposition: String = String(args.get("disposition", "")).strip_edges()
+	var disposition: String = str(args.get("disposition", "")).strip_edges()
 	if disposition == "":
 		if largeur < 600:
 			disposition = "compacte"
@@ -30,7 +30,7 @@ func _t_responsive_set(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "disposition : " + disposition + " (largeur " + str(largeur) + " px)", "error": ""}
 
 func detail_rapport() -> String:
-	return "disposition : " + String(config.get("disposition", "normale")) + ", largeur : " + str(int(config.get("largeur", 800))) + " px"
+	return "disposition : " + str(config.get("disposition", "normale")) + ", largeur : " + str(int(config.get("largeur", 800))) + " px"
 
 func version() -> String:
 	return "responsivekit v6-66"
@@ -82,7 +82,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -108,7 +108,7 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "Responsive v6-66 lot 37 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
+func detail_rapport_bis() -> String:
 	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
 
 func self_test() -> String:
@@ -119,7 +119,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

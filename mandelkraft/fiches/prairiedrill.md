@@ -1,0 +1,1 @@
+kit: 25772\nvolet: 258\nlot: 2578\nnomkit: prairiedrillkit\ngdb: prairiedrill\nchemin: ia/prairie/prairiedrill.gd\nversion: 26771\nden: 26000\nresume: Prairies de fauche : exercice complet de bout en bout avec rapport pour la famille prairie, acteur direct du volet 258.\noutils: prairiedrill_run, prairiedrill_report\n

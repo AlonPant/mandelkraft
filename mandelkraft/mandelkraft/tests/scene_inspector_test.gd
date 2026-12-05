@@ -23,10 +23,10 @@ func test_inspect_node2d() -> String:
 	var racine: Node = _arbre()
 	var insp: SceneInspector = SceneInspector.new()
 	var info: Dictionary = insp.inspect_node(racine.get_child(0))
-	if String(info["classe"]) != "Node2D":
+	if str(info["classe"]) != "Node2D":
 		return "classe attendue Node2D"
 	var props: Dictionary = info["proprietes"]
-	if not String(props["position"]).contains("3"):
+	if not str(props["position"]).contains("3"):
 		return "position Node2D non extraite"
 	racine.free()
 	return ""
@@ -87,7 +87,7 @@ func test_noms_dupliques() -> String:
 	var res: Array = insp.noms_dupliques(racine)
 	if res.size() != 1:
 		return "un nom duplique attendu, obtenus " + str(res.size())
-	if not String(res[0]).contains("Twin"):
+	if not str(res[0]).contains("Twin"):
 		return "duplique attendu Twin"
 	racine.free()
 	return ""
@@ -115,7 +115,7 @@ func test_scripts_attaches() -> String:
 		return ""
 	if res.size() != 1:
 		return "un script attache attendu, obtenus " + str(res.size())
-	if not String(res[0]).contains("Equipe"):
+	if not str(res[0]).contains("Equipe"):
 		return "script attache attendu sur Equipe"
 	enfant.free()
 	racine.free()

@@ -1,0 +1,10 @@
+kit=13442
+ver=14441
+den=14000
+lot=1345.1
+volet=135
+nomkit=galbanummarkkit
+gdb=galbanummark
+cls=GALBANUMMARKKIT
+chemin=addons/mandelkrafter/ai/kits/galbanum/galbanummark.gd
+resume=metier galbanummark : Galbanums de gouache : marqueur et recherche rapide par empreinte pour la famille galbanum, acteur direct du volet 135.

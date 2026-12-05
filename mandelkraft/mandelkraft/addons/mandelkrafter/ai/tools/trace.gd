@@ -11,16 +11,16 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_trace_start(args: Dictionary) -> Dictionary:
-	var span: String = String(args.get("span", "")).strip_edges()
+	var span: String = str(args.get("span", "")).strip_edges()
 	if span == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "span attendu : span=<nom>"}
 	if config.has(span): return {"ok": false, "resultat": "", "error": "span deja ouvert : " + span}
-	config[span] = {"debut": _horodatage(), "parent": String(args.get("parent", "")), "fin": "", "statut": "ouvert"}
+	config[span] = {"debut": _horodatage(), "parent": str(args.get("parent", "")), "fin": "", "statut": "ouvert"}
 	_sauver()
 	return {"ok": true, "resultat": "span ouvert : " + span, "error": ""}
 func _t_trace_end(args: Dictionary) -> Dictionary:
-	var span: String = String(args.get("span", "")).strip_edges()
+	var span: String = str(args.get("span", "")).strip_edges()
 	if span == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "span attendu : span=<nom>"}
@@ -34,13 +34,13 @@ func detail_rapport() -> String:
 	var ouverts: int = 0
 	for cle: String in config.keys():
 		var s: Dictionary = config[cle]
-		if String(s["statut"]) == "ouvert":
+		if str(s["statut"]) == "ouvert":
 			ouverts += 1
 	return "spans : " + str(config.size()) + " (ouverts : " + str(ouverts) + ")"
 func _t_trace_dump(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": rapport(), "error": ""}
 const ACTIONS: Array = ["trace_start", "trace_end", "trace_dump", "aide", "reset", "version"]
-const METHODS: Dictionary = {"trace_start": "_t_trace_start", "trace_end": "_t_trace_end", "trace_dump": "_t_trace_dump", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+const METHODS: Dictionary = {"trace_start": "_t_trace_start", "trace_end": "_t_trace_end", "trace_dump": "_t_trace_dump", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -58,11 +58,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -81,7 +81,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -123,7 +123,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"

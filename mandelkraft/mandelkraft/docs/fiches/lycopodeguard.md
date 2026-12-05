@@ -1,0 +1,10 @@
+kit=13689
+ver=14688
+den=14000
+lot=1369.8
+volet=137
+nomkit=lycopodeguardkit
+gdb=lycopodeguard
+cls=LYCOPODEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/lycopode/lycopodeguard.gd
+resume=metier lycopodeguard : Lycopodes de papier : sentinelle a seuils avec reprise mesuree pour la famille lycopode, acteur direct du volet 137.

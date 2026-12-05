@@ -1,0 +1,10 @@
+kit=13528
+ver=14527
+den=14000
+lot=1353.7
+volet=136
+nomkit=grenatplankkit
+gdb=grenatplank
+cls=GRENATPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/grenat/grenatplank.gd
+resume=metier grenatplank : Grenats de lavoir : cadre de resultats planifies et revus pour la famille grenat, acteur direct du volet 136.

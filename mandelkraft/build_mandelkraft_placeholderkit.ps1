@@ -84,6 +84,7 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
+
 func aide() -> String:
 	return "outils : " + ", ".join(["placeholder_set", "placeholder_list", "aide", "reset"])
 
@@ -134,6 +135,9 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "Placeholder v6-66 lot 37 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
+func detail_rapport_bis() -> String:
+	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
+
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -177,12 +181,9 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
+
 '@
 $PlaceholderTest = @'
-# test placeholderkit - banc v6-66
-extends RefCounted
-
-var k2: Placeholder = Placeholder.new()
 # test placeholderkit - banc v6-66
 extends RefCounted
 
@@ -283,6 +284,11 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
+
+'@
+
+Write-FileUtf8 "addons/mandelkrafter/ai/ui/placeholder.gd" $Placeholder
+Write-FileUtf8 "tests/placeholderkit_test.gd" $PlaceholderTest
 
 # verification
 $scripts = @($Placeholder, $PlaceholderTest)

@@ -1,0 +1,1 @@
+kit: 25778\nvolet: 258\nlot: 2578\nnomkit: prairiefoldkit\ngdb: prairiefold\nchemin: ia/prairie/prairiefold.gd\nversion: 26777\nden: 26000\nresume: Prairies de fauche : pliage de cas identiques avec consommation pour la famille prairie, acteur direct du volet 258.\noutils: prairiefold_run, prairiefold_report\n

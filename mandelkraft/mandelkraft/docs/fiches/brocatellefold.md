@@ -1,0 +1,10 @@
+kit=13187
+ver=14186
+den=14000
+lot=1319.6
+volet=132
+nomkit=brocatellefoldkit
+gdb=brocatellefold
+cls=BROCATELLEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/brocatelle/brocatellefold.gd
+resume=metier brocatellefold : Brocatelles de calepin : pliage de cas identiques avec consommation pour la famille brocatelle, acteur direct du volet 132.

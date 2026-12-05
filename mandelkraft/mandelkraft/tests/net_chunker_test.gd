@@ -29,13 +29,13 @@ func test_aller_retour() -> String:
 	var src: String = _write_source(50000)
 	var enc: Dictionary = m.call("encode_file", src, 16384)
 	if not bool(enc.get("ok", false)):
-		return "encodage attendu ok : " + String(enc.get("error", ""))
+		return "encodage attendu ok : " + str(enc.get("error", ""))
 	if int(enc.get("total", 0)) != 4:
 		return "4 blocs attendus pour 50000 octets, obtenu : " + str(int(enc.get("total", 0)))
 	var parts: Dictionary = {0: enc["chunks"][0], 1: enc["chunks"][1], 2: enc["chunks"][2], 3: enc["chunks"][3]}
-	var w: Dictionary = m.call("write_assembled", TMP + "inbox.txt", parts, 4, String(enc.get("hash", "")))
+	var w: Dictionary = m.call("write_assembled", TMP + "inbox.txt", parts, 4, str(enc.get("hash", "")))
 	if not bool(w.get("ok", false)):
-		return "reassemblage attendu ok : " + String(w.get("error", ""))
+		return "reassemblage attendu ok : " + str(w.get("error", ""))
 	if int(w.get("size", 0)) != 50000:
 		return "taille reassemblee inattendue : " + str(int(w.get("size", 0)))
 	return ""
@@ -50,7 +50,7 @@ func test_corruption() -> String:
 	var a: Dictionary = m.call("assemble", parts, 2, "empreinte_fausse")
 	if bool(a.get("ok", true)):
 		return "une empreinte fausse devrait etre refusee"
-	if not String(a.get("error", "")).contains("empreinte"):
+	if not str(a.get("error", "")).contains("empreinte"):
 		return "l erreur devrait mentionner l empreinte"
 	return ""
 
@@ -62,7 +62,7 @@ func test_fragment_manquant() -> String:
 	var a: Dictionary = m.call("assemble", parts, 3, "")
 	if bool(a.get("ok", true)):
 		return "un fragment manquant devrait etre refuse"
-	if not String(a.get("error", "")).contains("manquant"):
+	if not str(a.get("error", "")).contains("manquant"):
 		return "l erreur devrait mentionner le fragment manquant"
 	return ""
 
@@ -77,7 +77,7 @@ func test_serveur_enet() -> String:
 	if not bool(r1.get("ok", false)):
 		n.call("stop")
 		n.queue_free()
-		return "creation du serveur attendue ok : " + String(r1.get("error", ""))
+		return "creation du serveur attendue ok : " + str(r1.get("error", ""))
 	var r2: Dictionary = n.call("start_server", "autre", 8092)
 	if bool(r2.get("ok", true)):
 		n.call("stop")

@@ -9,28 +9,28 @@ func test_watchdog_status() -> String:
 	_wipe()
 	var k: Watchdog = Watchdog.new("user://t_watchdogkit/watchdog_status.json")
 	var r: Dictionary = k.run({"action": "watchdog_status"})
-	if not bool(r.get("ok", false)): return "watchdog_status : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "watchdog_status : " + str(r.get("error", ""))
 	return ""
 func test_watchdog_set() -> String:
 	_wipe()
 	var k: Watchdog = Watchdog.new("user://t_watchdogkit/watchdog_set.json")
 	var r: Dictionary = k.run({"delai_s": "30", "action": "watchdog_set"})
-	if not bool(r.get("ok", false)): return "watchdog_set : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "watchdog_set : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: Watchdog = Watchdog.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: Watchdog = Watchdog.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: Watchdog = Watchdog.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()

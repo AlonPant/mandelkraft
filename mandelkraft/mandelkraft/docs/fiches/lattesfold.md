@@ -1,0 +1,10 @@
+kit=13087
+ver=14086
+den=14000
+lot=1309.6
+volet=131
+nomkit=lattesfoldkit
+gdb=lattesfold
+cls=LATTESFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/lattes/lattesfold.gd
+resume=metier lattesfold : Lattes de verger : pliage de cas identiques avec consommation pour la famille lattes, acteur direct du volet 131.

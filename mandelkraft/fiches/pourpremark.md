@@ -1,0 +1,1 @@
+kit: 25770\nvolet: 258\nlot: 2577\nnomkit: pourpremarkkit\ngdb: pourpremark\nchemin: ia/pourpre/pourpremark.gd\nversion: 26769\nden: 26000\nresume: Pourpres de cardinal : marqueur et recherche rapide par empreinte pour la famille pourpre, acteur direct du volet 258.\noutils: pourpremark_run, pourpremark_report\n

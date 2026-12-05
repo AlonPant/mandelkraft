@@ -1,0 +1,10 @@
+kit=13405
+ver=14404
+den=14000
+lot=1341.4
+volet=135
+nomkit=flottagefoldkit
+gdb=flottagefold
+cls=FLOTTAGEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/flottage/flottagefold.gd
+resume=metier flottagefold : Flottages de fourreau : pliage de cas identiques avec consommation pour la famille flottage, acteur direct du volet 135.

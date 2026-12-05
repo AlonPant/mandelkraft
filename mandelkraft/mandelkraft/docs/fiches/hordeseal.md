@@ -1,0 +1,10 @@
+kit=13565
+ver=14564
+den=14000
+lot=1357.4
+volet=136
+nomkit=hordesealkit
+gdb=hordeseal
+cls=HORDESEALKIT
+chemin=addons/mandelkrafter/ai/kits/horde/hordeseal.gd
+resume=metier hordeseal : Hordes de maquette : registre canonique signe pour la famille horde, acteur direct du volet 136.

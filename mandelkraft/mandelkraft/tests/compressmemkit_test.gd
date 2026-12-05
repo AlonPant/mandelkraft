@@ -34,7 +34,7 @@ func test_aller_retour() -> bool:
 	var k: CompressMem = _k()
 	var original: String = "aaaaaaaaaabbbcccccccdddddd"
 	var c: String = k.compresser(original)
-	if String(k.decompresser(c)) != original:
+	if str(k.decompresser(c)) != original:
 		return false
 	if c.length() >= original.length():
 		return false
@@ -54,7 +54,7 @@ func test_store_et_load() -> bool:
 	var r: Dictionary = k.run({"action": "compressmem_load", "cle": "cle1"})
 	if not bool(r.get("ok", false)):
 		return false
-	if String(r.get("donnees", "")) != "aaaabbbb":
+	if str(r.get("donnees", "")) != "aaaabbbb":
 		return false
 	return true
 
@@ -103,12 +103,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "compressmem_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: CompressMem = CompressMem.new("user://t_compressmemkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "compressmem_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "compressmem_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

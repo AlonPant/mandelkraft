@@ -25,12 +25,12 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var principes: Array = ["qualite", "securite", "style"]
-var version_charte: int = 1
+var version: int = 1
 var verdicts: Dictionary = {}
 var journal: Array = []
 func _t_charte_show(args: Dictionary) -> Dictionary:
-	entrees.append("show@v" + str(version_charte))
-	return {"ok": true, "resultat": "charte v" + str(version_charte) + " : " + ", ".join(principes), "error": ""}
+	entrees.append("show@v" + str(version))
+	return {"ok": true, "resultat": "charte v" + str(version) + " : " + ", ".join(principes), "error": ""}
 func _t_charte_check(args: Dictionary) -> Dictionary:
 	var principe: String = str(args.get("principe", "")).strip_edges()
 	if not principes.has(principe):
@@ -89,7 +89,7 @@ func _t_recherche(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "recherche " + motif + " : " + str(trouves.size()) + " correspondance(s)" + suite, "error": ""}
 func detail_rapport() -> String:
 	var lignes: Array = []
-	lignes.append("charte v" + str(version_charte) + ", principes : " + str(principes.size()) + ", verdicts : " + str(verdicts.size()))
+	lignes.append("charte v" + str(version) + ", principes : " + str(principes.size()) + ", verdicts : " + str(verdicts.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
 const ACTIONS: Array = ["charte_show", "charte_check", "configurer", "journal", "export_etat", "recherche", "aide", "reset", "version"]
@@ -109,7 +109,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	principes.clear()
-	version_charte = 0
+	version.clear()
 	verdicts.clear()
 	if has_method("_sauver"):
 		_sauver()
@@ -118,7 +118,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -175,6 +174,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$CharteTest = @'
 extends RefCounted
 func test_charte_show() -> String:
 	var k: Charte = Charte.new()
@@ -284,8 +284,6 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/charte.gd" $Charte

@@ -17,8 +17,8 @@
 #       var ql_inst: RefCounted = load(ql_path).new()
 #       var ql_res: Dictionary = ql_inst.call("run", args)
 #       if not bool(ql_res.get("ok", false)):
-#           return "ERROR: " + str(ql_res.get("error", ""))
-#       return "OK: " + str(ql_res.get("resultat", ""))
+#           return "ERROR: " + String(ql_res.get("error", ""))
+#       return "OK: " + String(ql_res.get("resultat", ""))
 #   "qualification_show":
 #       var ql2_path: String = "res://addons/mandelkrafter/ai/tools/qualification.gd"
 #       if not ResourceLoader.exists(ql2_path):
@@ -26,8 +26,8 @@
 #       var ql2_inst: RefCounted = load(ql2_path).new()
 #       var ql2_res: Dictionary = ql2_inst.call("run", args)
 #       if not bool(ql2_res.get("ok", false)):
-#           return "ERROR: " + str(ql2_res.get("error", ""))
-#       return "OK: " + str(ql2_res.get("resultat", ""))
+#           return "ERROR: " + String(ql2_res.get("error", ""))
+#       return "OK: " + String(ql2_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -132,43 +132,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "qualification_build", "monolithe": "m1", "tests": 10, "verdict": "OK", "empreinte": "abc123", "jules": true})
+	var r1: Dictionary = _t_qualification_build({"monolithe": "m1", "tests": 10, "verdict": "OK", "empreinte": "abc123", "jules": true})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("dossier attendu")
-	var r2: Dictionary = run({"action": "qualification_show", "monolithe": "m1"})
+	var r2: Dictionary = _t_qualification_show({"monolithe": "m1"})
 	if not bool(r2.get("ok", false)) or not bool(r2.get("conforme", false)):
 		echecs += 1
 		notes.append("conformite attendue")
-	var r3: Dictionary = run({"action": "qualification_show", "monolithe": "zz"})
+	var r3: Dictionary = _t_qualification_show({"monolithe": "zz"})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("dossier inconnu accepte")
-	var rex: Dictionary = run({"action": "qualification_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: Qualification = Qualification.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_qualification_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: Qualification = Qualification.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dossiers": dossiers, "entrees": entrees}
@@ -235,6 +223,127 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$QualificationTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_dossier_complet(): echecs += 1
+	if not test_dossier_incomplet(): echecs += 1
+	if not test_dossier_inconnu(): echecs += 1
+	if not test_monolithe_manquant(): echecs += 1
+	if not test_liste_manquantes(): echecs += 1
+	if not test_maj_dossier(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[QUALIFICATIONKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[QUALIFICATIONKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_qualificationkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> Qualification:
+	return Qualification.new("user://t_qualificationkit/etat.json", Callable())
+
+func test_dossier_complet() -> bool:
+	var k: Qualification = _k()
+	k.run({"action": "qualification_build", "monolithe": "m", "tests": 10, "verdict": "OK", "empreinte": "e1", "jules": true})
+	var r: Dictionary = k.run({"action": "qualification_show", "monolithe": "m"})
+	if not bool(r.get("conforme", false)):
+		return false
+	return true
+
+func test_dossier_incomplet() -> bool:
+	var k: Qualification = _k()
+	k.run({"action": "qualification_build", "monolithe": "m", "tests": 0, "verdict": "", "empreinte": "", "jules": false})
+	var r: Dictionary = k.run({"action": "qualification_show", "monolithe": "m"})
+	if bool(r.get("conforme", true)):
+		return false
+	return true
+
+func test_dossier_inconnu() -> bool:
+	var k: Qualification = _k()
+	var r: Dictionary = k.run({"action": "qualification_show", "monolithe": "zz"})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_monolithe_manquant() -> bool:
+	var k: Qualification = _k()
+	var r: Dictionary = k.run({"action": "qualification_build", "monolithe": ""})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_liste_manquantes() -> bool:
+	var k: Qualification = _k()
+	k.run({"action": "qualification_build", "monolithe": "m"})
+	var r: Dictionary = k.run({"action": "qualification_show", "monolithe": "m"})
+	if not str(r.get("resultat", "")).contains("tests") or not str(r.get("resultat", "")).contains("jules"):
+		return false
+	return true
+
+func test_maj_dossier() -> bool:
+	var k: Qualification = _k()
+	k.run({"action": "qualification_build", "monolithe": "m"})
+	k.run({"action": "qualification_build", "monolithe": "m", "tests": 10, "verdict": "OK", "empreinte": "e", "jules": true})
+	var r: Dictionary = k.run({"action": "qualification_show", "monolithe": "m"})
+	if not bool(r.get("conforme", false)):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_qualificationkit/persist.json"
+	var k1: Qualification = Qualification.new(chemin_etat, Callable())
+	k1.run({"action": "qualification_build", "monolithe": "m", "tests": 10})
+	var k2: Qualification = Qualification.new(chemin_etat, Callable())
+	if not k2.dossiers.has("m"):
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: Qualification = Qualification.new("user://t_qualificationkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: Qualification = Qualification.new("user://t_qualificationkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "qualification_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: Qualification = Qualification.new("user://t_qualificationkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "qualification_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "qualification_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: Qualification = Qualification.new("user://t_qualificationkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "qualification_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "qualification_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/qualification.gd" $Qualification

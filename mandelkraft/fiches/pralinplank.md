@@ -1,0 +1,1 @@
+kit: 25782\nvolet: 258\nlot: 2579\nnomkit: pralinplankkit\ngdb: pralinplank\nchemin: ia/pralin/pralinplank.gd\nversion: 26781\nden: 26000\nresume: Pralins de chocolaterie : cadre de resultats planifies et revus pour la famille pralin, acteur direct du volet 258.\noutils: pralinplank_run, pralinplank_report\n

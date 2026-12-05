@@ -1,0 +1,10 @@
+kit=13816
+ver=14815
+den=14000
+lot=1382.5
+volet=139
+nomkit=olivineguardkit
+gdb=olivineguard
+cls=OLIVINEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/olivine/olivineguard.gd
+resume=metier olivineguard : Olivines de poincon : sentinelle a seuils avec reprise mesuree pour la famille olivine, acteur direct du volet 139.

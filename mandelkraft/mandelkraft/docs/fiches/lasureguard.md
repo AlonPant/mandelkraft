@@ -1,0 +1,10 @@
+kit=13634
+ver=14633
+den=14000
+lot=1364.3
+volet=137
+nomkit=lasureguardkit
+gdb=lasureguard
+cls=LASUREGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/lasure/lasureguard.gd
+resume=metier lasureguard : Lasures de moule : sentinelle a seuils avec reprise mesuree pour la famille lasure, acteur direct du volet 137.

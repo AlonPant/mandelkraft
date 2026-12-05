@@ -34,6 +34,8 @@ class MetierEvalSuite:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var scores: Dictionary = {"traduire": 80, "resumer": 75, "corriger": 70, "outils": 85}
+	const ACTIONS: Array = ["evalsuite_run", "evalsuite_report", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"evalsuite_run": "_t_evalsuite_run", "evalsuite_report": "_t_evalsuite_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_evalsuite_run(args: Dictionary) -> Dictionary:
 		var liste: String = str(args.get("taches", "")).strip_edges()
 		if liste == "":
@@ -53,8 +55,6 @@ class MetierEvalSuite:
 		return "taches standardisees : " + str(scores.size())
 	func _t_evalsuite_report(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["evalsuite_run", "evalsuite_report", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"evalsuite_run": "_t_evalsuite_run", "evalsuite_report": "_t_evalsuite_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -303,7 +303,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -367,6 +366,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$EvalSuiteTest = @'
 extends RefCounted
 func test_evalsuite_run() -> String:
 	var k: EvalSuite = EvalSuite.new()
@@ -563,7 +563,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/evalsuitekit.gd" $EvalSuite

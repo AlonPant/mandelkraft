@@ -64,7 +64,7 @@ func test_empreinte_stable() -> bool:
 	var k: ContextReuse = _k()
 	var r1: Dictionary = k.run({"action": "contextreuse_save", "type": "t", "sections": ["a", "b"]})
 	var r2: Dictionary = k.run({"action": "contextreuse_save", "type": "t", "sections": ["a", "b"]})
-	if String(r1.get("empreinte", "")) != String(r2.get("empreinte", "")):
+	if str(r1.get("empreinte", "")) != str(r2.get("empreinte", "")):
 		return false
 	return true
 
@@ -74,7 +74,7 @@ func test_usages_comptes() -> bool:
 	k.run({"action": "contextreuse_apply", "type": "t"})
 	k.run({"action": "contextreuse_apply", "type": "t"})
 	var r: Dictionary = k.run({"action": "contextreuse_report"})
-	if not String(r.get("resultat", "")).contains("2 usage(s)"):
+	if not str(r.get("resultat", "")).contains("2 usage(s)"):
 		return false
 	return true
 
@@ -99,12 +99,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "contextreuse_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ContextReuse = ContextReuse.new("user://t_contextreusekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "contextreuse_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "contextreuse_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

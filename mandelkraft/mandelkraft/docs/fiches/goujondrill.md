@@ -1,0 +1,10 @@
+kit=13518
+ver=14517
+den=14000
+lot=1352.7
+volet=136
+nomkit=goujondrillkit
+gdb=goujondrill
+cls=GOUJONDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/goujon/goujondrill.gd
+resume=metier goujondrill : Goujons de lavis : exercice complet de bout en bout avec rapport pour la famille goujon, acteur direct du volet 136.

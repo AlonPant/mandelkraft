@@ -1,0 +1,10 @@
+kit=13078
+ver=14077
+den=14000
+lot=1308.7
+volet=131
+nomkit=laitonfoldkit
+gdb=laitonfold
+cls=LAITONFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/laiton/laitonfold.gd
+resume=metier laitonfold : Laitons de rocade : pliage de cas identiques avec consommation pour la famille laiton, acteur direct du volet 131.

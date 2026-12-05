@@ -1,0 +1,10 @@
+kit=13788
+ver=14787
+den=14000
+lot=1379.7
+volet=138
+nomkit=natronmarkkit
+gdb=natronmark
+cls=NATRONMARKKIT
+chemin=addons/mandelkrafter/ai/kits/natron/natronmark.gd
+resume=metier natronmark : Natrons de plomb : marqueur et recherche rapide par empreinte pour la famille natron, acteur direct du volet 138.

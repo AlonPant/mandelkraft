@@ -1,0 +1,10 @@
+kit=13013
+ver=14012
+den=14000
+lot=1302.2
+volet=131
+nomkit=imperialepickkit
+gdb=imperialepick
+cls=IMPERIALEPICKKIT
+chemin=addons/mandelkrafter/ai/kits/imperiale/imperialepick.gd
+resume=metier imperialepick : Imperiales de platre : echantillonneur selectif pondere pour la famille imperiale, acteur direct du volet 131.

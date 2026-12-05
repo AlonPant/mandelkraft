@@ -33,10 +33,10 @@ class MetierDistCheck:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["distcheck_set", "distcheck_eval", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"distcheck_set": "_t_distcheck_set", "distcheck_eval": "_t_distcheck_eval", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_distcheck_set(args: Dictionary) -> Dictionary:
 		var critere: String = str(args.get("critere", "")).strip_edges()
-		if critere == "":
-			critere = "demo"
 		if critere == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "critere attendu : critere=<nom>;seuil=<nombre>"}
@@ -46,10 +46,6 @@ class MetierDistCheck:
 		return {"ok": true, "resultat": "critere " + critere + " : seuil " + str(seuil), "error": ""}
 	func _t_distcheck_eval(args: Dictionary) -> Dictionary:
 		var critere: String = str(args.get("critere", "")).strip_edges()
-		if critere == "":
-			critere = "demo"
-		if critere == "":
-			critere = "demo"
 		if critere == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : critere=<nom>;valeur=<nombre>"}
@@ -67,8 +63,6 @@ class MetierDistCheck:
 	func detail_rapport() -> String:
 		var n_crit: int = maxi(0, config.size() - 1)
 		return "criteres declares : " + str(n_crit)
-	const ACTIONS: Array = ["distcheck_set", "distcheck_eval", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"distcheck_set": "_t_distcheck_set", "distcheck_eval": "_t_distcheck_eval", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -349,7 +343,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -413,6 +406,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$DistCheckTest = @'
 extends RefCounted
 func test_distcheck_set() -> String:
 	var k: DistCheck = DistCheck.new()
@@ -609,7 +603,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/distcheckkit.gd" $DistCheck

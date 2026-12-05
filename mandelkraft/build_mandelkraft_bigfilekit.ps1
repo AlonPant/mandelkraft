@@ -33,6 +33,8 @@ class MetierBigFile:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["bigfile_scan", "bigfile_set", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"bigfile_scan": "_t_bigfile_scan", "bigfile_set": "_t_bigfile_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_bigfile_set(args: Dictionary) -> Dictionary:
 		var seuil: int = clampi(int(args.get("seuil_mo", 5)), 1, 4096)
 		config["seuil_mo"] = seuil
@@ -40,8 +42,6 @@ class MetierBigFile:
 		return {"ok": true, "resultat": "seuil de gros fichier : " + str(seuil) + " Mo", "error": ""}
 	func _t_bigfile_scan(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("fichiers", "")).strip_edges()
-		if txt == "":
-			txt = "a.png:3,b.wav:12"
 		if txt == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "fichiers attendus : fichiers=a.png:3,b.wav:12 (taille en Mo)"}
@@ -58,8 +58,6 @@ class MetierBigFile:
 		return {"ok": true, "resultat": "gros fichiers : " + ", ".join(gros), "error": ""}
 	func detail_rapport() -> String:
 		return "seuil de gros fichier : " + str(int(config.get("seuil_mo", 5))) + " Mo"
-	const ACTIONS: Array = ["bigfile_scan", "bigfile_set", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"bigfile_scan": "_t_bigfile_scan", "bigfile_set": "_t_bigfile_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -340,7 +338,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -404,6 +401,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$BigFileTest = @'
 extends RefCounted
 func test_bigfile_scan() -> String:
 	var k: BigFile = BigFile.new()
@@ -600,7 +598,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/bigfilekit.gd" $BigFile

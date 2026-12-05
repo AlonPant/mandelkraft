@@ -1,0 +1,1 @@
+kit: 25796\nvolet: 258\nlot: 2580\nnomkit: prieurefoldkit\ngdb: prieurefold\nchemin: ia/prieure/prieurefold.gd\nversion: 26795\nden: 26000\nresume: Prieures de chapitre : pliage de cas identiques avec consommation pour la famille prieure, acteur direct du volet 258.\noutils: prieurefold_run, prieurefold_report\n

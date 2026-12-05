@@ -1,0 +1,10 @@
+kit=13987
+ver=14986
+den=14000
+lot=1399.6
+volet=140
+nomkit=pucefoldkit
+gdb=pucefold
+cls=PUCEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/puce/pucefold.gd
+resume=metier pucefold : Puces de tenon : pliage de cas identiques avec consommation pour la famille puce, acteur direct du volet 140.

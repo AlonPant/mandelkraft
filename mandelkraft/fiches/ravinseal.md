@@ -1,0 +1,1 @@
+kit: 25974\nvolet: 260\nlot: 2598\nnomkit: ravinsealkit\ngdb: ravinseal\nchemin: ia/ravin/ravinseal.gd\nversion: 26973\nden: 26000\nresume: Ravins de causse : registre canonique signe pour la famille ravin, acteur direct du volet 260.\noutils: ravinseal_run, ravinseal_report\n

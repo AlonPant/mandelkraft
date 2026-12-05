@@ -53,10 +53,10 @@ func _t_patcher_make(args: Dictionary) -> Dictionary:
 	_sauver()
 	return {"ok": true, "resultat": "paquet : " + str((paquet["ajoutes"] as Array).size()) + " ajoute(s), " + str((paquet["modifies"] as Array).size()) + " modifie(s)", "error": ""}
 func _t_patcher_apply(args: Dictionary) -> Dictionary:
+	var supprimes: Array = []
 	var supprimes_txt: String = str(args.get("supprimes", "")).strip_edges()
 	if not config.has("dernier_paquet"): return {"ok": false, "resultat": "", "error": "aucun paquet construit (patcher_make requis)"}
 	var paquet: Dictionary = config["dernier_paquet"]
-	var supprimes: Array = []
 	if supprimes_txt != "":
 		for s: String in supprimes_txt.split(","):
 			var nom: String = s.strip_edges()

@@ -12,8 +12,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_dragdrop_register(args: Dictionary) -> Dictionary:
-	var zone: String = String(args.get("zone", "")).strip_edges()
-	var accepte: String = String(args.get("accepte", "")).strip_edges()
+	var zone: String = str(args.get("zone", "")).strip_edges()
+	var accepte: String = str(args.get("accepte", "")).strip_edges()
 	if zone == "" or zone.length() > 24:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "zone requise (24 car max)"}
@@ -83,7 +83,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -109,7 +109,7 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "DragDrop v6-66 lot 37 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
+func detail_rapport_bis() -> String:
 	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
 
 func self_test() -> String:
@@ -120,7 +120,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

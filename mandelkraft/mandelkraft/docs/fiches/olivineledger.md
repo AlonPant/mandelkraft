@@ -1,0 +1,10 @@
+kit=13817
+ver=14816
+den=14000
+lot=1382.6
+volet=139
+nomkit=olivineledgerkit
+gdb=olivineledger
+cls=OLIVINELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/olivine/olivineledger.gd
+resume=metier olivineledger : Olivines de poincon : etat des evenements horodate pour la famille olivine, acteur direct du volet 139.

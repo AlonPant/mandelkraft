@@ -62,6 +62,7 @@ function Write-FileUtf8 {
 $core = @'
 class_name HeartbeatKit
 extends RefCounted
+var horloge: Callable = Callable()
 
 # Heartbeat : signes de vie d une tache de fond. Le moment du
 # dernier battement est enregistre via une horloge injectable

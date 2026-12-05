@@ -30,7 +30,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func compresser(donnees: String) -> String:
@@ -82,8 +82,8 @@ func _t_compressmem_set(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "plafond_taille : " + str(valeur), "error": ""}
 
 func _t_compressmem_store(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
-	var donnees: String = String(args.get("donnees", ""))
+	var cle: String = str(args.get("cle", "")).strip_edges()
+	var donnees: String = str(args.get("donnees", ""))
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle manquante"}
@@ -107,11 +107,11 @@ func _t_compressmem_store(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "buffer compresse : " + cle + " - " + str(donnees.length()) + " vers " + str(compresse.length()), "error": ""}
 
 func _t_compressmem_load(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "" or not buffers.has(cle):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle inconnue : " + cle}
-	var donnees: String = decompresser(String(buffers[cle]))
+	var donnees: String = decompresser(str(buffers[cle]))
 	if donnees == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "decompression impossible ou plafond atteint"}
@@ -124,7 +124,7 @@ func _journaliser(operation: String, cle: String) -> void:
 
 func _t_compressmem_purge(args: Dictionary) -> Dictionary:
 	## supprime un buffer compresse, ou tous, en ajustant octets_compresses.
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	var tout: bool = bool(args.get("tout", false))
 	if not tout and cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -132,11 +132,11 @@ func _t_compressmem_purge(args: Dictionary) -> Dictionary:
 	var purgees: Array = []
 	if tout:
 		for c: String in buffers.keys():
-			octets_compresses -= String(buffers[c]).length()
+			octets_compresses -= str(buffers[c]).length()
 			purgees.append(c)
 		buffers.clear()
 	elif buffers.has(cle):
-		octets_compresses -= String(buffers[cle]).length()
+		octets_compresses -= str(buffers[cle]).length()
 		buffers.erase(cle)
 		purgees.append(cle)
 	else:
@@ -154,7 +154,7 @@ func _t_compressmem_export(args: Dictionary) -> Dictionary:
 
 func _t_compressmem_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -172,7 +172,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "buffers": buffers, "entrees": entrees, "octets_bruts": octets_bruts, "octets_compresses": octets_compresses}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("buffers") and typeof(d["buffers"]) == TYPE_DICTIONARY:
 		buffers = d["buffers"]
@@ -207,11 +207,11 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -230,7 +230,7 @@ func self_test() -> Dictionary:
 	var notes: PackedStringArray = PackedStringArray()
 	var original: String = "aaaaaaaaaabbbcccccccdddddd"
 	var compresse: String = compresser(original)
-	if String(decompresser(compresse)) != original:
+	if str(decompresser(compresse)) != original:
 		echecs += 1
 		notes.append("aller-retour RLE en echec")
 	if decompresser("xyz") != "":

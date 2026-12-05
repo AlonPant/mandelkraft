@@ -9,28 +9,28 @@ func test_ollamatune_set() -> String:
 	_wipe()
 	var k: OllamaTune = OllamaTune.new("user://t_ollamatunekit/ollamatune_set.json")
 	var r: Dictionary = k.run({"modele": "qwen", "num_thread": "4", "action": "ollamatune_set"})
-	if not bool(r.get("ok", false)): return "ollamatune_set : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "ollamatune_set : " + str(r.get("error", ""))
 	return ""
 func test_ollamatune_show() -> String:
 	_wipe()
 	var k: OllamaTune = OllamaTune.new("user://t_ollamatunekit/ollamatune_show.json")
 	var r: Dictionary = k.run({"modele": "qwen", "action": "ollamatune_show"})
-	if not bool(r.get("ok", false)): return "ollamatune_show : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "ollamatune_show : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: OllamaTune = OllamaTune.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: OllamaTune = OllamaTune.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: OllamaTune = OllamaTune.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -70,7 +70,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_ollamatunekit/persist.json"
 	var k1: OllamaTune = OllamaTune.new(chemin)
 	var r: Dictionary = k1.run({"modele": "qwen", "num_thread": "4", "action": "ollamatune_set"})
-	if not bool(r.get("ok", false)): return "persistence : ollamatune_set en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : ollamatune_set en echec : " + str(r.get("error", ""))
 	var k2: OllamaTune = OllamaTune.new(chemin)
 	if not (bool(k2.config.has("qwen"))):
 		return "persistence : etat perdu apres rechargement"

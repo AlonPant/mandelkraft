@@ -85,7 +85,7 @@ func _evince() -> void:
 	for cle in _empreintes.keys():
 		var e: Dictionary = _empreintes[cle]
 		var score: int = int(e["hits"]) * 1000000000 + int(e["ms"])
-		if meilleur < 0 or score < meilleur: meilleur = score; cible = String(cle)
+		if meilleur < 0 or score < meilleur: meilleur = score; cible = str(cle)
 	if cible != "":
 		_empreintes.erase(cible)
 		_nb_evictions = _nb_evictions + 1
@@ -102,7 +102,7 @@ func cherche_criteres(duree_min: int, duree_max: int, intensite_min: int, intens
 		var e: Dictionary = _empreintes[cle]
 		var duree: int = int(e["duree_ms"])
 		var intensite: int = int(e["intensite"])
-		if duree >= duree_min and duree <= duree_max and intensite >= intensite_min and intensite <= intensite_max: resultats.append(String(cle))
+		if duree >= duree_min and duree <= duree_max and intensite >= intensite_min and intensite <= intensite_max: resultats.append(str(cle))
 	return resultats
 func oublie(cle: String) -> bool:
 	if not _empreintes.has(cle): return false
@@ -112,14 +112,14 @@ func oublie(cle: String) -> bool:
 func retention(nb: int) -> int:
 	if nb < 0 or nb >= _empreintes.size(): return 0
 	var triees: Array = []
-	for cle in _empreintes.keys(): triees.append({"cle": String(cle), "ms": int(_empreintes[cle]["ms"])})
+	for cle in _empreintes.keys(): triees.append({"cle": str(cle), "ms": int(_empreintes[cle]["ms"])})
 	triees.sort_custom(func(a, b): return int(a["ms"]) > int(b["ms"]))
 	var gardees: Dictionary = {}
 	for i in range(nb): gardees[triees[i]["cle"]] = true
 	var cles: Array = _empreintes.keys()
 	var evincees: int = 0
 	for cle in cles:
-		if not gardees.has(String(cle)):
+		if not gardees.has(str(cle)):
 			_empreintes.erase(cle)
 			evincees = evincees + 1
 	_nb_evictions = _nb_evictions + evincees
@@ -164,12 +164,12 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["empreinte", "lit", "cherche_criteres", "oublie", "retention", "rapport", "sauve_etat", "charge_etat", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func soundmem_ops_outil(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
+	var action: String = str(args.get("action", ""))
 	if action == "depose":
-		var fait: bool = empreinte(String(args.get("cle", "")), int(args.get("duree_ms", 0)), int(args.get("intensite", 0)))
+		var fait: bool = empreinte(str(args.get("cle", "")), int(args.get("duree_ms", 0)), int(args.get("intensite", 0)))
 		return {"ok": fait, "resultat": fait, "error": ""}
 	if action == "cherche":
 		var trouves: Array = cherche_criteres(int(args.get("duree_min", 0)), int(args.get("duree_max", DUREE_MAX)), int(args.get("intensite_min", 0)), int(args.get("intensite_max", INTENSITE_MAX)))
@@ -178,10 +178,10 @@ func soundmem_ops_outil(args: Dictionary) -> Dictionary:
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"rapport": rapport, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "empreinte": return empreinte(String(args.get("cle", "")), int(args.get("duree_ms", 0)), int(args.get("intensite", 0)))
-	if action == "lit": return lit(String(args.get("cle", "")))
+	if action == "empreinte": return empreinte(str(args.get("cle", "")), int(args.get("duree_ms", 0)), int(args.get("intensite", 0)))
+	if action == "lit": return lit(str(args.get("cle", "")))
 	if action == "cherche_criteres": return cherche_criteres(int(args.get("duree_min", 0)), int(args.get("duree_max", DUREE_MAX)), int(args.get("intensite_min", 0)), int(args.get("intensite_max", INTENSITE_MAX)))
-	if action == "oublie": return oublie(String(args.get("cle", "")))
+	if action == "oublie": return oublie(str(args.get("cle", "")))
 	if action == "retention": return retention(int(args.get("nb", 0)))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
@@ -190,6 +190,13 @@ func _dispatch_outil(action: String, args: Dictionary):
 			return soundmem_ops_outil(args)
 		_:
 			return null
+func _empreinte(txt: String) -> int:
+	var total: int = 0
+	var i: int = 0
+	while i < txt.length():
+		total = int((total * 31 + txt.unicode_at(i)) % 2147483647)
+		i += 1
+	return total
 func self_test() -> bool:
 	var ok: bool = true
 	for essai in ["test_empreinte", "test_criteres", "test_retention", "test_eviction", "test_rapport", "test_persistence", "test_run"]:
@@ -207,7 +214,7 @@ func test_criteres() -> bool:
 	frache.empreinte("court", 500, 10)
 	frache.empreinte("moyen", 5000, 50)
 	frache.empreinte("long", 60000, 90)
-	var ok: bool = frache.cherche_criteres(0, 1000, 0, 100).size() == 1 and String(frache.cherche_criteres(0, 1000, 0, 100)[0]) == "court"
+	var ok: bool = frache.cherche_criteres(0, 1000, 0, 100).size() == 1 and str(frache.cherche_criteres(0, 1000, 0, 100)[0]) == "court"
 	ok = ok and frache.cherche_criteres(0, 100000, 0, 100).size() == 3 and frache.cherche_criteres(4000, 6000, 40, 60).size() == 1
 	return ok and frache.cherche_criteres(0, 1000, 80, 100).is_empty() and frache.oublie("moyen") and frache.cherche_criteres(0, 100000, 0, 100).size() == 2
 func test_retention() -> bool:
@@ -243,7 +250,7 @@ func test_run() -> bool:
 	var mauvais = frache.run("soundmem_ops", {"action": "inconnue"})
 	ok = ok and (mauvais is Dictionary) and not bool(mauvais["ok"]) and frache.run("soundmem_ops", {}).has("error")
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and noms.has("empreinte") and noms.has(String(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
+	ok = ok and noms.has("empreinte") and noms.has(str(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
 	return ok and int(frache.run("rapport", {})["total"]) == 1 and frache.run("retention", {"nb": 0}) == 0 and frache.run("oublie", {"cle": "k"}) == true
 '@
 $DocMd = @'

@@ -62,6 +62,7 @@ function Write-FileUtf8 {
 $core = @'
 class_name MaintrelayKit
 extends RefCounted
+var horloge: Callable = Callable()
 
 # MaintRelay : relais de maintenance entre sessions. Messages
 # (auteur, texte) horodates via une horloge injectable ; prise

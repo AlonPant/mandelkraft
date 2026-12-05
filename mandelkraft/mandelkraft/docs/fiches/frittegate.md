@@ -1,0 +1,10 @@
+kit=13411
+ver=14410
+den=14000
+lot=1342
+volet=135
+nomkit=frittegatekit
+gdb=frittegate
+cls=FRITTEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/fritte/frittegate.gd
+resume=metier frittegate : Frittes de gamboge : porte d acces avec erreurs explicites et reprise a la barre pour la famille fritte, acteur direct du volet 135.

@@ -1,0 +1,10 @@
+kit=13302
+ver=14301
+den=14000
+lot=1331.1
+volet=134
+nomkit=colophanegatekit
+gdb=colophanegate
+cls=COLOPHANEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/colophane/colophanegate.gd
+resume=metier colophanegate : Colophanes de corbeille : porte d acces avec erreurs explicites et reprise a la barre pour la famille colophane, acteur direct du volet 134.

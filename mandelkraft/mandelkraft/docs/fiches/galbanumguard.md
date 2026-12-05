@@ -1,0 +1,10 @@
+kit=13443
+ver=14442
+den=14000
+lot=1345.2
+volet=135
+nomkit=galbanumguardkit
+gdb=galbanumguard
+cls=GALBANUMGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/galbanum/galbanumguard.gd
+resume=metier galbanumguard : Galbanums de gouache : sentinelle a seuils avec reprise mesuree pour la famille galbanum, acteur direct du volet 135.

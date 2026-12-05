@@ -15,8 +15,8 @@
 #        var ss: RefCounted = load(ss_path).new()
 #        var ss_res: Dictionary = ss.call("run", args)
 #        if not bool(ss_res.get("ok", false)):
-#            return "ERROR: " + str(ss_res.get("error", ""))
-#        return "OK: " + str(ss_res.get("resultat", ""))
+#            return "ERROR: " + String(ss_res.get("error", ""))
+#        return "OK: " + String(ss_res.get("resultat", ""))
 #    "signal_graph": (même pattern avec addons/mandelkrafter/ai/tools/signal_graph.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -162,7 +162,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 1, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(1 - echecs) + "/1 test reussi"}
 '@
 
-Write-FileUtf8 "addons/mandelkrafter/ai/tools/signal_scan.gd" $SignalScan
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/signal_scan.gd" $SignalScan
 
 # 2. signal_graph.gd : TOOL signal_graph (compagnon)
 # ---------------------------------------------------------------------------
@@ -204,13 +204,13 @@ func run(args: Dictionary) -> Dictionary:
 	var noms: PackedStringArray = PackedStringArray()
 	for nom_signal in index:
 		noms.append(str(nom_signal))
-	noms.sort()
+	noms.sort_custom(_tri_alpha)
 	if noms.size() > PLAFOND:
 		noms = noms.slice(0, PLAFOND)
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append(str(noms.size()) + " signal(aux)")
 	for nom_signal in noms:
-		var fiche: Dictionary = index[nom_signal]
+		fiche = index[nom_signal]
 		lignes.append("  signal " + str(nom_signal) + " :")
 		lignes.append("    declare  : " + (", ".join(fiche.get("declare", PackedStringArray())) if (fiche.get("declare", PackedStringArray()) as PackedStringArray).size() > 0 else "-"))
 		lignes.append("    emis     : " + (", ".join(fiche.get("emis", PackedStringArray())) if (fiche.get("emis", PackedStringArray()) as PackedStringArray).size() > 0 else "-"))
@@ -238,6 +238,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 1, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(1 - echecs) + "/1 test reussi"}
 '@
 
-Write-FileUtf8 "addons/mandelkrafter/ai/tools/signal_graph.gd" $SignalGraph
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/signal_graph.gd" $SignalGraph
 
 Write-Host "[SIGNALKIT] termine." -ForegroundColor Cyan

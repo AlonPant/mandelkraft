@@ -1,0 +1,1 @@
+kit: 25859\nvolet: 259\nlot: 2586\nnomkit: quadrillagepickkit\ngdb: quadrillagepick\nchemin: ia/quadrillage/quadrillagepick.gd\nversion: 26858\nden: 26000\nresume: Quadrillages de plan : echantillonneur selectif pondere pour la famille quadrillage, acteur direct du volet 259.\noutils: quadrillagepick_run, quadrillagepick_report\n

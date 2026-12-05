@@ -1,0 +1,1 @@
+kit: 25787\nvolet: 258\nlot: 2579\nnomkit: pralinfoldkit\ngdb: pralinfold\nchemin: ia/pralin/pralinfold.gd\nversion: 26786\nden: 26000\nresume: Pralins de chocolaterie : pliage de cas identiques avec consommation pour la famille pralin, acteur direct du volet 258.\noutils: pralinfold_run, pralinfold_report\n

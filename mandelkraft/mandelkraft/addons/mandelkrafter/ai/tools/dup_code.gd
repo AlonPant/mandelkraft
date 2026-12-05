@@ -24,7 +24,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _normaliser(texte: String) -> Array:
@@ -46,7 +46,7 @@ func _t_dupcode_scan(args: Dictionary) -> Dictionary:
 	var blocs: Dictionary = {}
 	var nb: int = 0
 	for f: String in fichiers:
-		var lignes: Array = _normaliser(String(fichiers[f]))
+		var lignes: Array = _normaliser(str(fichiers[f]))
 		var i: int = 0
 		while i + TAILLE_BLOC <= lignes.size() and nb < PLAFOND_BLOCS:
 			var cle: String = "\n".join(lignes.slice(i, i + TAILLE_BLOC))
@@ -63,7 +63,7 @@ func _t_dupcode_scan(args: Dictionary) -> Dictionary:
 			continue
 		for a: int in range(fs.size()):
 			for b: int in range(a + 1, fs.size()):
-				paires.append(String(fs[a]) + " <-> " + String(fs[b]))
+				paires.append(str(fs[a]) + " <-> " + str(fs[b]))
 	paires.sort()
 	var uniques: Array = []
 	for p: String in paires:
@@ -107,34 +107,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "dupcode_scan", "fichiers": {"a": "func x():\n\tprint(1)\n\tprint(2)\n\tprint(3)\n\tprint(4)\n", "b": "func x():\n\tprint(1)\n\tprint(2)\n\tprint(3)\n\tprint(4)\n"}})
-if not bool(r1.get("ok", false)) or int(r1.get("paires", []).size()) != 1:
-	echecs += 1
-	notes.append("paire attendue")
-var r2: Dictionary = run({"action": "dupcode_scan", "fichiers": {"a": "x"}})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("un seul fichier accepte")
-var r3: Dictionary = run({"action": "dupcode_scan", "fichiers": {"a": "# commentaire\n\n\tcode\n", "b": "code\n"}})
-if not bool(r3.get("ok", false)) or int(r3.get("paires", []).size()) != 0:
-	echecs += 1
-	notes.append("normalisation attendue : bloc trop court")
-	var rex: Dictionary = run({"action": "dupcode_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = run({"action": "dupcode_scan", "fichiers": {"a": "func x():\n\tprint(1)\n\tprint(2)\n\tprint(3)\n\tprint(4)\n", "b": "func x():\n\tprint(1)\n\tprint(2)\n\tprint(3)\n\tprint(4)\n"}})
+	if not bool(r1.get("ok", false)) or int(r1.get("paires", []).size()) != 1:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: DupCode = DupCode.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("paire attendue")
+	var r2: Dictionary = _t_dupcode_scan({"fichiers": {"a": "x"}})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("un seul fichier accepte")
+	var r3: Dictionary = _t_dupcode_scan({"fichiers": {"a": "# commentaire\n\n\tcode\n", "b": "code\n"}})
+	if not bool(r3.get("ok", false)) or int(r3.get("paires", []).size()) != 0:
+		echecs += 1
+		notes.append("normalisation attendue : bloc trop court")
+		var rex: Dictionary = _t_dupcode_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: DupCode = DupCode.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -146,7 +146,7 @@ func _t_dupcode_export(args: Dictionary) -> Dictionary:
 
 func _t_dupcode_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

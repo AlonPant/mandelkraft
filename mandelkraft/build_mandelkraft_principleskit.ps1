@@ -17,8 +17,8 @@
 #       var pr_inst: RefCounted = load(pr_path).new()
 #       var pr_res: Dictionary = pr_inst.call("run", args)
 #       if not bool(pr_res.get("ok", false)):
-#           return "ERROR: " + str(pr_res.get("error", ""))
-#       return "OK: " + str(pr_res.get("resultat", ""))
+#           return "ERROR: " + String(pr_res.get("error", ""))
+#       return "OK: " + String(pr_res.get("resultat", ""))
 #   "principles_list":
 #       var pr2_path: String = "res://addons/mandelkrafter/ai/core/principles.gd"
 #       if not ResourceLoader.exists(pr2_path):
@@ -26,8 +26,8 @@
 #       var pr2_inst: RefCounted = load(pr2_path).new()
 #       var pr2_res: Dictionary = pr2_inst.call("run", args)
 #       if not bool(pr2_res.get("ok", false)):
-#           return "ERROR: " + str(pr2_res.get("error", ""))
-#       return "OK: " + str(pr2_res.get("resultat", ""))
+#           return "ERROR: " + String(pr2_res.get("error", ""))
+#       return "OK: " + String(pr2_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -122,43 +122,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "principles_list"})
+	var r1: Dictionary = _t_principles_list({})
 	if not bool(r1.get("ok", false)) or (r1.get("principes", []) as Array).size() != 5:
 		echecs += 1
 		notes.append("cinq principes attendus")
-	var r2: Dictionary = run({"action": "principles_check", "livraison": "l1"})
+	var r2: Dictionary = _t_principles_check({"livraison": "l1"})
 	if not bool(r2.get("ok", false)) or not bool(r2.get("conforme", false)):
 		echecs += 1
 		notes.append("conformite attendue")
-	var r3: Dictionary = run({"action": "principles_check", "livraison": "l2", "ascii": false})
+	var r3: Dictionary = _t_principles_check({"livraison": "l2", "ascii": false})
 	if not bool(r3.get("ok", false)) or bool(r3.get("conforme", true)):
 		echecs += 1
 		notes.append("rejet attendu")
-	var rex: Dictionary = run({"action": "principles_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: Principles = Principles.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_principles_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: Principles = Principles.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "verifications": verifications, "entrees": entrees}
@@ -225,6 +213,123 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$PrinciplesTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_liste_principes(): echecs += 1
+	if not test_conforme(): echecs += 1
+	if not test_violation_ascii(): echecs += 1
+	if not test_violation_multiple(): echecs += 1
+	if not test_livraison_manquante(): echecs += 1
+	if not test_compteur(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[PRINCIPLESKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[PRINCIPLESKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_principleskit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> Principles:
+	return Principles.new("user://t_principleskit/etat.json", Callable())
+
+func test_liste_principes() -> bool:
+	var k: Principles = _k()
+	var r: Dictionary = k.run({"action": "principles_list"})
+	if not str(r.get("resultat", "")).contains("1. 100 pourcent local"):
+		return false
+	return true
+
+func test_conforme() -> bool:
+	var k: Principles = _k()
+	var r: Dictionary = k.run({"action": "principles_check", "livraison": "l"})
+	if not bool(r.get("conforme", false)):
+		return false
+	return true
+
+func test_violation_ascii() -> bool:
+	var k: Principles = _k()
+	var r: Dictionary = k.run({"action": "principles_check", "livraison": "l", "ascii": false})
+	if bool(r.get("conforme", true)) or not str(r.get("resultat", "")).contains("ascii pur"):
+		return false
+	return true
+
+func test_violation_multiple() -> bool:
+	var k: Principles = _k()
+	var r: Dictionary = k.run({"action": "principles_check", "livraison": "l", "local": false, "tests": false})
+	if bool(r.get("conforme", true)):
+		return false
+	return true
+
+func test_livraison_manquante() -> bool:
+	var k: Principles = _k()
+	var r: Dictionary = k.run({"action": "principles_check", "livraison": ""})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_compteur() -> bool:
+	var k: Principles = _k()
+	k.run({"action": "principles_check", "livraison": "l1"})
+	k.run({"action": "principles_check", "livraison": "l2"})
+	if not str(k.rapport()).contains("verifications : 2"):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_principleskit/persist.json"
+	var k1: Principles = Principles.new(chemin_etat, Callable())
+	k1.run({"action": "principles_check", "livraison": "l"})
+	var k2: Principles = Principles.new(chemin_etat, Callable())
+	if k2.verifications.size() != 1:
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: Principles = Principles.new("user://t_principleskit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: Principles = Principles.new("user://t_principleskit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "principles_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: Principles = Principles.new("user://t_principleskit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "principles_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "principles_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: Principles = Principles.new("user://t_principleskit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "principles_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "principles_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/principles.gd" $Principles

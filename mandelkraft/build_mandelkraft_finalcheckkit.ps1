@@ -34,11 +34,11 @@ class MetierFinalCheck:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	const PRIORITES: Array = ["haute", "moyenne", "basse"]
+	const ACTIONS: Array = ["finalcheck_declare", "finalcheck_done", "finalcheck_verdict", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"finalcheck_declare": "_t_finalcheck_declare", "finalcheck_done": "_t_finalcheck_done", "finalcheck_verdict": "_t_finalcheck_verdict", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_finalcheck_declare(args: Dictionary) -> Dictionary:
 		var critere: String = str(args.get("critere", "")).strip_edges()
 		var priorite: String = str(args.get("priorite", "moyenne")).strip_edges().to_lower()
-		if critere == "":
-			critere = "demo"
 		if critere == "" or not PRIORITES.has(priorite):
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : critere=<nom>;priorite=haute|moyenne|basse"}
@@ -49,9 +49,8 @@ class MetierFinalCheck:
 	func _t_finalcheck_done(args: Dictionary) -> Dictionary:
 		var critere: String = str(args.get("critere", "")).strip_edges()
 		if critere == "":
-			critere = "demo"
-		if not config.has(critere):
-			config[critere] = {"priorite": "haute", "fait": 0}
+			stats["refus"] = int(stats["refus"]) + 1
+			return {"ok": false, "resultat": "", "error": "args attendus : critere=<nom>;fait=1|0"}
 		if not config.has(critere): return {"ok": false, "resultat": "", "error": "critere non declare : " + critere}
 		(config[critere] as Dictionary)["fait"] = clampi(int(args.get("fait", 0)), 0, 1)
 		_sauver()
@@ -73,8 +72,6 @@ class MetierFinalCheck:
 		return "verification finale : " + str(faits) + "/" + str(total) + " -> " + verdict + (" (manquants : " + ", ".join(manquants) + ")" if not manquants.is_empty() else "")
 	func _t_finalcheck_verdict(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["finalcheck_declare", "finalcheck_done", "finalcheck_verdict", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"finalcheck_declare": "_t_finalcheck_declare", "finalcheck_done": "_t_finalcheck_done", "finalcheck_verdict": "_t_finalcheck_verdict", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -356,7 +353,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -420,6 +416,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$FinalCheckTest = @'
 extends RefCounted
 func test_finalcheck_declare() -> String:
 	var k: FinalCheck = FinalCheck.new()
@@ -616,7 +613,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/finalcheckkit.gd" $FinalCheck

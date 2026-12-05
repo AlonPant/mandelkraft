@@ -17,8 +17,8 @@
 #       var cs_inst: RefCounted = load(cs_path).new()
 #       var cs_res: Dictionary = cs_inst.call("run", args)
 #       if not bool(cs_res.get("ok", false)):
-#           return "ERROR: " + str(cs_res.get("error", ""))
-#       return "OK: " + str(cs_res.get("resultat", ""))
+#           return "ERROR: " + String(cs_res.get("error", ""))
+#       return "OK: " + String(cs_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -117,43 +117,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "colorscale_sample", "depart": "000000", "arrivee": "ffffff", "nombre": 3})
+	var r1: Dictionary = _t_colorscale_sample({"depart": "000000", "arrivee": "ffffff", "nombre": 3})
 	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("000000"):
 		echecs += 1
 		notes.append("echelle attendue")
-	var r2: Dictionary = run({"action": "colorscale_sample", "depart": "zz", "arrivee": "ffffff", "nombre": 3})
+	var r2: Dictionary = _t_colorscale_sample({"depart": "zz", "arrivee": "ffffff", "nombre": 3})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("hex invalide accepte")
-	var r3: Dictionary = run({"action": "colorscale_sample", "depart": "000000", "arrivee": "ffffff", "nombre": 1})
+	var r3: Dictionary = _t_colorscale_sample({"depart": "000000", "arrivee": "ffffff", "nombre": 1})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("nombre trop petit accepte")
-	var rex: Dictionary = run({"action": "colorscale_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ColorScale = ColorScale.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_colorscale_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ColorScale = ColorScale.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "echelles": echelles, "entrees": entrees}
@@ -220,6 +208,126 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$ColorScaleTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_bornes(): echecs += 1
+	if not test_milieu(): echecs += 1
+	if not test_deterministe(): echecs += 1
+	if not test_hex_invalide(): echecs += 1
+	if not test_nombre_hors_plafond(): echecs += 1
+	if not test_nombre_minimum(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[COLORSCALEKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[COLORSCALEKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_colorscalekit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> ColorScale:
+	return ColorScale.new("user://t_colorscalekit/etat.json", Callable())
+
+func test_bornes() -> bool:
+	var k: ColorScale = _k()
+	var r: Dictionary = k.run({"action": "colorscale_sample", "depart": "000000", "arrivee": "ffffff", "nombre": 3})
+	var c: Array = r.get("couleurs", [])
+	if c.size() != 3 or str(c[0]) != "000000" or str(c[2]) != "ffffff":
+		return false
+	return true
+
+func test_milieu() -> bool:
+	var k: ColorScale = _k()
+	var r: Dictionary = k.run({"action": "colorscale_sample", "depart": "000000", "arrivee": "ffffff", "nombre": 3})
+	var c: Array = r.get("couleurs", [])
+	if str(c[1]) != "808080":
+		return false
+	return true
+
+func test_deterministe() -> bool:
+	var k: ColorScale = _k()
+	var r1: Dictionary = k.run({"action": "colorscale_sample", "depart": "ff0000", "arrivee": "00ff00", "nombre": 5})
+	var r2: Dictionary = k.run({"action": "colorscale_sample", "depart": "ff0000", "arrivee": "00ff00", "nombre": 5})
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
+		return false
+	return true
+
+func test_hex_invalide() -> bool:
+	var k: ColorScale = _k()
+	var r: Dictionary = k.run({"action": "colorscale_sample", "depart": "zzz", "arrivee": "ffffff", "nombre": 3})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_nombre_hors_plafond() -> bool:
+	var k: ColorScale = _k()
+	var r: Dictionary = k.run({"action": "colorscale_sample", "depart": "000000", "arrivee": "ffffff", "nombre": 100})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_nombre_minimum() -> bool:
+	var k: ColorScale = _k()
+	var r: Dictionary = k.run({"action": "colorscale_sample", "depart": "000000", "arrivee": "ffffff", "nombre": 2})
+	var c: Array = r.get("couleurs", [])
+	if c.size() != 2:
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_colorscalekit/persist.json"
+	var k1: ColorScale = ColorScale.new(chemin_etat, Callable())
+	k1.run({"action": "colorscale_sample", "depart": "000000", "arrivee": "ffffff", "nombre": 3})
+	var k2: ColorScale = ColorScale.new(chemin_etat, Callable())
+	if k2.echelles.size() != 1:
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: ColorScale = ColorScale.new("user://t_colorscalekit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: ColorScale = ColorScale.new("user://t_colorscalekit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "colorscale_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: ColorScale = ColorScale.new("user://t_colorscalekit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "colorscale_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "colorscale_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: ColorScale = ColorScale.new("user://t_colorscalekit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "colorscale_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "colorscale_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/color_scale.gd" $ColorScale

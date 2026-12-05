@@ -645,7 +645,7 @@ func snapshot(dossier: String, nom: String) -> Dictionary:
 			total += 1
 	var manifeste: Dictionary = {"nom": nom, "stamp": stamp, "total": total, "fichiers": []}
 	for e in fichiers:
-		var f: Dictionary = e
+		f = e
 		var taille: int = 0
 		var fa: FileAccess = FileAccess.open(str(f.get("plein", "")), FileAccess.READ)
 		if fa != null:

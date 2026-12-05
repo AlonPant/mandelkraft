@@ -48,7 +48,7 @@ func test_extrait_publiques() -> String:
 	if noms.size() != 2:
 		return "deux fonctions publiques attendues, obtenues " + str(noms.size())
 	var params: Dictionary = f["params"]
-	if String(params["alpha"]) != "a: int, b: int":
+	if str(params["alpha"]) != "a: int, b: int":
 		return "parametres attendus a: int, b: int"
 	return ""
 
@@ -105,7 +105,7 @@ func test_gen_fichier_roundtrip() -> String:
 	var cible: String = DIR_SORTIE + "maclasse_test.gd"
 	var r: Dictionary = g.gen_fichier(cible, _source(), "MaClasse", false)
 	if not bool(r.get("ok", false)):
-		return "gen_fichier devrait reussir : " + String(r.get("error", ""))
+		return "gen_fichier devrait reussir : " + str(r.get("error", ""))
 	if int(r["tests"]) != 2:
 		return "deux tests attendus"
 	var f: FileAccess = FileAccess.open(cible, FileAccess.READ)

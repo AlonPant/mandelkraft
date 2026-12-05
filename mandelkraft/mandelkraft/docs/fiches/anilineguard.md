@@ -1,0 +1,10 @@
+kit=13116
+ver=14115
+den=14000
+lot=1312.5
+volet=132
+nomkit=anilineguardkit
+gdb=anilineguard
+cls=ANILINEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/aniline/anilineguard.gd
+resume=metier anilineguard : Anilines de banc : sentinelle a seuils avec reprise mesuree pour la famille aniline, acteur direct du volet 132.

@@ -1,0 +1,10 @@
+kit=13440
+ver=14439
+den=14000
+lot=1344.9
+volet=135
+nomkit=gaiaclogkit
+gdb=gaiaclog
+cls=GAIACLOGKIT
+chemin=addons/mandelkrafter/ai/kits/gaiac/gaiaclog.gd
+resume=metier gaiaclog : Gaiacs de glu : journal avec rotation et lecture rejouable pour la famille gaiac, acteur direct du volet 135.

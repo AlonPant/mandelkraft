@@ -14,11 +14,11 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_packedop_ops(args: Dictionary) -> Dictionary:
 	var op: String = str(args.get("op", "")).strip_edges().to_lower()
+	var valeurs: Array = []
 	var valeurs_txt: String = str(args.get("valeurs", "")).strip_edges()
 	if op == "" or valeurs_txt == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "args attendus : op=rotation|partition|fusion;valeurs=1,2,3,4"}
-	var valeurs: Array = []
 	for v: String in valeurs_txt.split(","):
 		valeurs.append(int(v.strip_edges()))
 	var resultat: Array = []

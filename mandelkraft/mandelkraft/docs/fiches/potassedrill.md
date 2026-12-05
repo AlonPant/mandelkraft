@@ -1,0 +1,10 @@
+kit=13972
+ver=14971
+den=14000
+lot=1398.1
+volet=140
+nomkit=potassedrillkit
+gdb=potassedrill
+cls=POTASSEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/potasse/potassedrill.gd
+resume=metier potassedrill : Potasses de tasseau : exercice complet de bout en bout avec rapport pour la famille potasse, acteur direct du volet 140.

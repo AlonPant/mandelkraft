@@ -1,0 +1,10 @@
+kit=13373
+ver=14372
+den=14000
+lot=1338.2
+volet=134
+nomkit=ecailleplankkit
+gdb=ecailleplank
+cls=ECAILLEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/ecaille/ecailleplank.gd
+resume=metier ecailleplank : Ecailles de four : cadre de resultats planifies et revus pour la famille ecaille, acteur direct du volet 134.

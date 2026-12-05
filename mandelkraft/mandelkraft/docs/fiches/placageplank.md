@@ -1,0 +1,10 @@
+kit=13946
+ver=14945
+den=14000
+lot=1395.5
+volet=140
+nomkit=placageplankkit
+gdb=placageplank
+cls=PLACAGEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/placage/placageplank.gd
+resume=metier placageplank : Placages de stuc : cadre de resultats planifies et revus pour la famille placage, acteur direct du volet 140.

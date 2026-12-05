@@ -33,16 +33,12 @@ class MetierAgentComm:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["agentcomm_send", "agentcomm_recv", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"agentcomm_send": "_t_agentcomm_send", "agentcomm_recv": "_t_agentcomm_recv", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_agentcomm_send(args: Dictionary) -> Dictionary:
 		var de: String = str(args.get("de", "")).strip_edges()
 		var a: String = str(args.get("a", "")).strip_edges()
 		var message: String = str(args.get("message", "")).strip_edges()
-		if de == "":
-			de = "demo"
-		if a == "":
-			a = "demo"
-		if message == "":
-			message = "demo"
 		if de == "" or a == "" or message == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : de=<agent>;a=<agent>;message=<texte>"}
@@ -57,8 +53,6 @@ class MetierAgentComm:
 	func _t_agentcomm_recv(args: Dictionary) -> Dictionary:
 		var a: String = str(args.get("a", "")).strip_edges()
 		if a == "":
-			a = "agent1"
-		if a == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "destinataire attendu : a=<agent>"}
 		if not config.has(a) or (config[a] as Array).is_empty(): return {"ok": true, "resultat": "(boite vide, lecture non bloquante)", "error": ""}
@@ -68,8 +62,6 @@ class MetierAgentComm:
 		return {"ok": true, "resultat": str(message["de"]) + " : " + str(message["message"]), "error": ""}
 	func detail_rapport() -> String:
 		return "boites aux lettres : " + str(config.size())
-	const ACTIONS: Array = ["agentcomm_send", "agentcomm_recv", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"agentcomm_send": "_t_agentcomm_send", "agentcomm_recv": "_t_agentcomm_recv", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -350,7 +342,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -414,6 +405,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$AgentCommTest = @'
 extends RefCounted
 func test_agentcomm_send() -> String:
 	var k: AgentComm = AgentComm.new()
@@ -610,7 +602,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/agentcommkit.gd" $AgentComm

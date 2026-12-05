@@ -1,0 +1,10 @@
+kit=13830
+ver=14829
+den=14000
+lot=1383.9
+volet=139
+nomkit=ondinegatekit
+gdb=ondinegate
+cls=ONDINEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/ondine/ondinegate.gd
+resume=metier ondinegate : Ondines de pointe : porte d acces avec erreurs explicites et reprise a la barre pour la famille ondine, acteur direct du volet 139.

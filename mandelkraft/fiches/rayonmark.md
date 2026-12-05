@@ -1,0 +1,1 @@
+kit: 25988\nvolet: 260\nlot: 2599\nnomkit: rayonmarkkit\ngdb: rayonmark\nchemin: ia/rayon/rayonmark.gd\nversion: 26987\nden: 26000\nresume: Rayons de miel : marqueur et recherche rapide par empreinte pour la famille rayon, acteur direct du volet 260.\noutils: rayonmark_run, rayonmark_report\n

@@ -1,0 +1,10 @@
+kit=13008
+ver=14007
+den=14000
+lot=1301.7
+volet=131
+nomkit=icebergledgerkit
+gdb=icebergledger
+cls=ICEBERGLEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/iceberg/icebergledger.gd
+resume=metier icebergledger : Icebergs de piton : etat des evenements horodate pour la famille iceberg, acteur direct du volet 131.

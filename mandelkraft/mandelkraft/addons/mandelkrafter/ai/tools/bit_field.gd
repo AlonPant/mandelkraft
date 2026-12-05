@@ -146,7 +146,7 @@ func lit(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": {"cle": "", "bit": bit, "lu": (_masque >> bit) & 1}, "error": ""}
 	return {"ok": false, "resultat": {}, "error": "drapeau inconnu : " + cle}
 
-var _masque: int = 0
+	var _masque: int = 0
 
 # --- protocole d essais commun (7 essais internes + introspection) ;
 # --- les cinq fonctions _lance/_plafond/_retour/_horodatage sont surchargees

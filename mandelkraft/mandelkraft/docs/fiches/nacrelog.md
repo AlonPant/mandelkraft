@@ -1,0 +1,10 @@
+kit=13776
+ver=14775
+den=14000
+lot=1378.5
+volet=138
+nomkit=nacrelogkit
+gdb=nacrelog
+cls=NACRELOGKIT
+chemin=addons/mandelkrafter/ai/kits/nacre/nacrelog.gd
+resume=metier nacrelog : Nacres de plateau : journal avec rotation et lecture rejouable pour la famille nacre, acteur direct du volet 138.

@@ -1,0 +1,10 @@
+kit=14046
+ver=15045
+den=15000
+lot=1405.5
+volet=141
+nomkit=saccharoseplankkit
+gdb=saccharoseplank
+cls=SACCHAROSEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/saccharose/saccharoseplank.gd
+resume=metier saccharoseplank : Saccharoses de travertin : cadre de resultats planifies et revus pour la famille saccharose, acteur direct du volet 141.

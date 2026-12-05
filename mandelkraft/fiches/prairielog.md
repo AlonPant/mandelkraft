@@ -1,0 +1,1 @@
+kit: 25776\nvolet: 258\nlot: 2578\nnomkit: prairielogkit\ngdb: prairielog\nchemin: ia/prairie/prairielog.gd\nversion: 26775\nden: 26000\nresume: Prairies de fauche : journal avec rotation et lecture rejouable pour la famille prairie, acteur direct du volet 258.\noutils: prairielog_run, prairielog_report\n

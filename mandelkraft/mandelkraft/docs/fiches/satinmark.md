@@ -1,0 +1,10 @@
+kit=14079
+ver=15078
+den=15000
+lot=1408.8
+volet=141
+nomkit=satinmarkkit
+gdb=satinmark
+cls=SATINMARKKIT
+chemin=addons/mandelkrafter/ai/kits/satin/satinmark.gd
+resume=metier satinmark : Satins de vase : marqueur et recherche rapide par empreinte pour la famille satin, acteur direct du volet 141.

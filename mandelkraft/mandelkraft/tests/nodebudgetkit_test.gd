@@ -9,28 +9,28 @@ func test_nodebudget_status() -> String:
 	_wipe()
 	var k: NodeBudget = NodeBudget.new("user://t_nodebudgetkit/nodebudget_status.json")
 	var r: Dictionary = k.run({"action": "nodebudget_status"})
-	if not bool(r.get("ok", false)): return "nodebudget_status : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "nodebudget_status : " + str(r.get("error", ""))
 	return ""
 func test_nodebudget_set() -> String:
 	_wipe()
 	var k: NodeBudget = NodeBudget.new("user://t_nodebudgetkit/nodebudget_set.json")
 	var r: Dictionary = k.run({"plafond_ui": "500", "action": "nodebudget_set"})
-	if not bool(r.get("ok", false)): return "nodebudget_set : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "nodebudget_set : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: NodeBudget = NodeBudget.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: NodeBudget = NodeBudget.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: NodeBudget = NodeBudget.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()

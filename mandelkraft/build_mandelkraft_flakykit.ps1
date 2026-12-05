@@ -28,15 +28,15 @@ const METIER: String = "MetierFlakyKit"
 
 class MetierFlakyKit:
 	const PLAFOND: int = 128
-	var chemin_fichier: String = ""
+	var chemin_fichier: String = "user://ia/flakykit.json"
 	var horloge: Callable = Callable()
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["flaky_note", "flaky_report", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"flaky_note": "_t_flaky_note", "flaky_report": "_t_flaky_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_flaky_note(args: Dictionary) -> Dictionary:
 		var nom: String = str(args.get("test", "")).strip_edges()
-		if nom == "":
-			nom = "demo"
 		if nom == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : test=<nom>;passe=1|0"}
@@ -65,8 +65,6 @@ class MetierFlakyKit:
 		return "tests suivis : " + str(config.size()) + " - " + ", ".join(lignes)
 	func _t_flaky_report(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["flaky_note", "flaky_report", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"flaky_note": "_t_flaky_note", "flaky_report": "_t_flaky_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -346,7 +344,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -410,6 +407,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$FlakyKitTest = @'
 extends RefCounted
 func test_flaky_note() -> String:
 	var k: FlakyKit = FlakyKit.new()
@@ -606,7 +604,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/flakykit.gd" $FlakyKit

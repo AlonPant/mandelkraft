@@ -33,7 +33,7 @@ func _k() -> SettingsCenter:
 func test_set_valide() -> bool:
 	var k: SettingsCenter = _k()
 	var r: Dictionary = k.run({"action": "settingscenter_set", "cle": "c", "valeur": "v", "valide": true})
-	if not String(r.get("resultat", "")).contains("c = v"):
+	if not str(r.get("resultat", "")).contains("c = v"):
 		return false
 	return true
 
@@ -48,7 +48,7 @@ func test_inventaire() -> bool:
 	var k: SettingsCenter = _k()
 	k.run({"action": "settingscenter_set", "cle": "a", "valeur": "1", "valide": true})
 	var r: Dictionary = k.run({"action": "settingscenter_list"})
-	if not String(r.get("resultat", "")).contains("a = 1"):
+	if not str(r.get("resultat", "")).contains("a = 1"):
 		return false
 	return true
 
@@ -57,7 +57,7 @@ func test_recherche() -> bool:
 	k.run({"action": "settingscenter_set", "cle": "delai_max", "valeur": "5", "valide": true})
 	k.run({"action": "settingscenter_set", "cle": "theme", "valeur": "sombre", "valide": true})
 	var r: Dictionary = k.run({"action": "settingscenter_list", "filtre": "delai"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("delai_max = 5") or texte.contains("theme"):
 		return false
 	return true
@@ -73,7 +73,7 @@ func test_journal() -> bool:
 	var k: SettingsCenter = _k()
 	k.run({"action": "settingscenter_set", "cle": "c", "valeur": "1", "valide": true})
 	k.run({"action": "settingscenter_set", "cle": "c", "valeur": "2", "valide": true})
-	if not String(k.rapport()).contains("journal : 2/"):
+	if not str(k.rapport()).contains("journal : 2/"):
 		return false
 	return true
 
@@ -98,12 +98,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "settingscenter_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: SettingsCenter = SettingsCenter.new("user://t_settingscenterkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "settingscenter_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "settingscenter_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

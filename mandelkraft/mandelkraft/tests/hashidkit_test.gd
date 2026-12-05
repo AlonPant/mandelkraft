@@ -33,21 +33,21 @@ func _k() -> HashId:
 func test_prefixe_fichier() -> bool:
 	var k: HashId = _k()
 	var r: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
-	if not String(r.get("id", "")).begins_with("f-"):
+	if not str(r.get("id", "")).begins_with("f-"):
 		return false
 	return true
 
 func test_prefixe_mission() -> bool:
 	var k: HashId = _k()
 	var r: Dictionary = k.run({"action": "hashid_make", "type": "mission", "contenu": "m1"})
-	if not String(r.get("id", "")).begins_with("m-"):
+	if not str(r.get("id", "")).begins_with("m-"):
 		return false
 	return true
 
 func test_prefixe_tool() -> bool:
 	var k: HashId = _k()
 	var r: Dictionary = k.run({"action": "hashid_make", "type": "tool", "contenu": "t1"})
-	if not String(r.get("id", "")).begins_with("t-"):
+	if not str(r.get("id", "")).begins_with("t-"):
 		return false
 	return true
 
@@ -55,7 +55,7 @@ func test_deterministe() -> bool:
 	var k: HashId = _k()
 	var r1: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
 	var r2: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
-	if String(r1.get("id", "")) != String(r2.get("id", "")):
+	if str(r1.get("id", "")) != str(r2.get("id", "")):
 		return false
 	return true
 
@@ -69,7 +69,7 @@ func test_type_inconnu() -> bool:
 func test_longueur() -> bool:
 	var k: HashId = _k()
 	var r: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
-	if String(r.get("id", "")).length() != 2 + LONGUEUR_EMPREINTE:
+	if str(r.get("id", "")).length() != 2 + LONGUEUR_EMPREINTE:
 		return false
 	return true
 
@@ -94,12 +94,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "hashid_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: HashId = HashId.new("user://t_hashidkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "hashid_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "hashid_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

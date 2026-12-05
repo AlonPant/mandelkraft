@@ -1,0 +1,10 @@
+kit=13241
+ver=14240
+den=14000
+lot=1325
+volet=133
+nomkit=carnationfoldkit
+gdb=carnationfold
+cls=CARNATIONFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/carnation/carnationfold.gd
+resume=metier carnationfold : Carnations de cheminee : pliage de cas identiques avec consommation pour la famille carnation, acteur direct du volet 133.

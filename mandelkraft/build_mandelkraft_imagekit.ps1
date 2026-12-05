@@ -19,7 +19,7 @@ $Image = @'
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
 # enrichi v18b-1224 : config cle/valeur, journal horodate borne (64), export d etat
 # JSON, recherche interne, audit, calibrage, 25 tests automatiques.
-class_name Imagekit
+class_name ImageKit
 extends RefCounted
 const PLAFOND: int = 128
 const PROBE: String = "probe alpha|probe beta gamma|probe delta epsilon"
@@ -235,7 +235,7 @@ class MetierImage2:
 		data[idx + 2] = int(c[2])
 		data[idx + 3] = 255
 
-	func _genere_texture(taille: int, type_txt: String, fond: Array, trace: Array, graine: int) -> PackedByteArray:
+	func _genere_texture(taille: int, type_txt: String, fond: Array, trait: Array, graine: int) -> PackedByteArray:
 		var data: PackedByteArray = PackedByteArray()
 		data.resize(taille * taille * 4)
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -249,7 +249,7 @@ class MetierImage2:
 				for y in range(taille):
 					for x in range(taille):
 						if x % pas == 0 or y % pas == 0:
-							_pose(data, taille, x, y, trace)
+							_pose(data, taille, x, y, trait)
 			"briques":
 				var h_brique: int = maxi(4, taille / 4)
 				var l_brique: int = maxi(8, taille / 2)
@@ -257,17 +257,17 @@ class MetierImage2:
 					var decal: int = (y / h_brique) % 2 * (l_brique / 2)
 					for x in range(taille):
 						if y % h_brique == 0 or (x + decal) % l_brique == 0:
-							_pose(data, taille, x, y, trace)
+							_pose(data, taille, x, y, trait)
 			"etoiles":
 				var n_etoiles: int = maxi(4, taille * taille / 256)
 				for _i in range(n_etoiles):
 					var sx: int = rng.randi_range(0, taille - 1)
 					var sy: int = rng.randi_range(0, taille - 1)
-					_pose(data, taille, sx, sy, trace)
+					_pose(data, taille, sx, sy, trait)
 					if sx + 1 < taille and sy + 1 < taille:
-						_pose(data, taille, sx + 1, sy, trace)
-						_pose(data, taille, sx, sy + 1, trace)
-						_pose(data, taille, sx + 1, sy + 1, trace)
+						_pose(data, taille, sx + 1, sy, trait)
+						_pose(data, taille, sx, sy + 1, trait)
+						_pose(data, taille, sx + 1, sy + 1, trait)
 		return data
 
 	func run(args: Dictionary) -> Dictionary:
@@ -279,12 +279,12 @@ class MetierImage2:
 				if not ["grille", "briques", "etoiles"].has(type_txt):
 					return {"ok": false, "error": "type inconnu : " + type_txt + " (grille, briques, etoiles)"}
 				var fond: Array = _parse_hex(str(args.get("fond", "#222233")))
-				var trace: Array = _parse_hex(str(args.get("trace", "#5555aa")))
-				if fond.is_empty() or trace.is_empty():
+				var trait: Array = _parse_hex(str(args.get("trait", "#5555aa")))
+				if fond.is_empty() or trait.is_empty():
 					return {"ok": false, "error": "couleurs hex invalides (format #rrggbb)"}
 				var graine: int = int(args.get("graine", 7))
 				var chemin: String = str(args.get("chemin", CHEMIN_DEFAUT))
-				var data: PackedByteArray = _genere_texture(taille, type_txt, fond, trace, graine)
+				var data: PackedByteArray = _genere_texture(taille, type_txt, fond, trait, graine)
 				var img: Image = Image.create(taille, taille, false, Image.FORMAT_RGBA8)
 				img.set_data(taille, taille, false, Image.FORMAT_RGBA8, data)
 				var tmp: String = chemin + ".tmp"
@@ -298,7 +298,7 @@ class MetierImage2:
 			"atlas":
 				var n_frames: int = clampi(int(args.get("frames", 4)), 2, 16)
 				var taille_frame: int = clampi(int(args.get("taille", 32)), 8, 256)
-				var chemin: String = str(args.get("chemin", "user://zk_atlas.png"))
+				chemin = str(args.get("chemin", "user://zk_atlas.png"))
 				var chemin_ig: String = "res://addons/mandelkrafter/ai/tools/image_gen.gd"
 				if not ResourceLoader.exists(chemin_ig):
 					return {"ok": false, "error": "module image_gen introuvable : executez d abord le monolithe imagekit"}
@@ -316,8 +316,8 @@ class MetierImage2:
 						return {"ok": false, "error": "frame " + str(i) + " illisible"}
 					atlas.blit_rect(img_f, Rect2i(0, 0, taille_frame, taille_frame), Vector2i(i * taille_frame, 0))
 					chemins_frames.append(chemin_frame)
-				var tmp: String = chemin + ".tmp"
-				var err: int = atlas.save_png(tmp)
+				tmp = chemin + ".tmp"
+				err = atlas.save_png(tmp)
 				for cf in chemins_frames:
 					DirAccess.remove_absolute(str(cf))
 				if err != OK:
@@ -368,9 +368,9 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_image_run(args: Dictionary) -> Dictionary:
-	var met: MetierImage = MetierImage.new()
+	var met: MetierImage = MetierImageKit.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "user://ia/image_generee.png"}
+	var defauts: Dictionary = {"width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t}
 	var cles: Array = ["width", "height", "type", "couleur1", "couleur2", "path"]
 	var i: int = 0
 	while i < cles.size():
@@ -398,7 +398,7 @@ func _t_image_run(args: Dictionary) -> Dictionary:
 func _t_image_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierImage2 = MetierImage2.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"type": "damier", "taille": 32, "chemin": "user://ia/texture_generee.png"}
+	var defauts: Dictionary = {"type": str(type_v), "taille": 32, "chemin": chemin_t}
 	var cles: Array = ["type", "taille", "chemin"]
 	var i: int = 0
 	while i < cles.size():
@@ -562,7 +562,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -597,7 +596,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"action": "image_run", "type": "", "couleur1": "", "couleur2": ""}, true], [{"action": "image_bilan", "type": str("damier"), "taille": 32, "chemin": "user://ia/texture_generee.png"}, false]]
+	var plan: Array = [[{"action": "image_run", "type": "", "couleur1": "", "couleur2": ""}, true], [{"action": "image_bilan", "type": str(type_v), "taille": 32, "chemin": chemin_t}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
@@ -626,76 +625,77 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$ImageTest = @'
 extends RefCounted
 func test_image_run() -> String:
-	var k: Image = Image.new()
-	var r: Dictionary = k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "res://ai_works/images/img_gen.png"})
+	var k: ImageKit = ImageKit.new()
+	var r: Dictionary = k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	if not bool(r.get("ok", false)): return "image_run : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "image_run : resultat vide"
 	return ""
 func test_image_bilan() -> String:
-	var k: Image = Image.new()
-	var r: Dictionary = k.run({"action": "image_bilan", "type": "noise", "taille": 32, "chemin": "res://ai_works/images/img_gen.png"})
+	var k: ImageKit = ImageKit.new()
+	var r: Dictionary = k.run({"action": "image_bilan", "type": str(type_v), "taille": 32, "chemin": chemin_t})
 	if not bool(r.get("ok", false)): return "image_bilan : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "image_bilan : resultat vide"
 	return ""
 func test_configurer() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
 	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("mode = strict"):
 		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
-	var k: Image = Image.new()
-	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "res://ai_works/images/img_gen.png"})
+	var k: ImageKit = ImageKit.new()
+	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	var r: Dictionary = k.run({"action": "journal"})
 	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("evenement"):
 		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
-	var k: Image = Image.new()
-	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "res://ai_works/images/img_gen.png"})
+	var k: ImageKit = ImageKit.new()
+	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	var r: Dictionary = k.run({"action": "export_etat"})
 	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("v18b-1224"):
 		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_export_json() -> String:
-	var k: Image = Image.new()
-	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "res://ai_works/images/img_gen.png"})
+	var k: ImageKit = ImageKit.new()
+	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	var r: Dictionary = k.run({"action": "export_etat"})
 	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).substr(0, 1) != "{":
 		return "export_etat : JSON inattendu"
 	return ""
 func test_recherche() -> String:
-	var k: Image = Image.new()
-	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "res://ai_works/images/img_gen.png"})
+	var k: ImageKit = ImageKit.new()
+	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "image_run"})
 	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("image_run"):
 		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_recherche_vide() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var r: Dictionary = k.run({"action": "recherche", "motif": "zz_inexistant_zz"})
 	if not bool(r.get("ok", false)): return "recherche vide : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("0 correspondance(s)"):
 		return "recherche vide : comptage inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var r: Dictionary = k.run({"action": "version"})
 	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("v18b-1224"):
 		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var r: Dictionary = k.run({"action": "aide"})
 	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["image_run", "image_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "reset", "version"]:
@@ -703,28 +703,28 @@ func test_aide() -> String:
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
-	var k: Image = Image.new()
-	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "res://ai_works/images/img_gen.png"})
+	var k: ImageKit = ImageKit.new()
+	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	k.run({"action": "configurer", "cle": "cle_test", "valeur": "v"})
 	var rep: String = k.reset_etat()
 	if rep != "etat reinitialise":
 		return "reset : " + rep
 	return ""
 func test_double_reset() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var rep1: String = k.reset_etat()
 	var rep2: String = k.reset_etat()
 	if rep1 != "etat reinitialise" or rep2 != "etat reinitialise":
 		return "double reset : " + rep1 + " / " + rep2
 	return ""
 func test_action_inconnue() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var r: Dictionary = k.run({"action": "action_inexistante"})
 	if bool(r.get("ok", true)): return "action inconnue acceptee"
 	return ""
 func test_rapport() -> String:
-	var k: Image = Image.new()
-	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "res://ai_works/images/img_gen.png"})
+	var k: ImageKit = ImageKit.new()
+	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	var rep: String = k.rapport()
 	if rep.strip_edges() == "":
 		return "rapport vide"
@@ -733,31 +733,31 @@ func test_rapport() -> String:
 			return "rapport sans " + marqueur
 	return ""
 func test_self_test() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var rep: String = k.self_test()
 	if rep != "":
 		return "self_test : " + rep
 	return ""
 func test_determinisme() -> String:
-	var k1: Image = Image.new()
-	var r1: Dictionary = k1.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "res://ai_works/images/img_gen.png"})
-	var k2: Image = Image.new()
-	var r2: Dictionary = k2.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "res://ai_works/images/img_gen.png"})
+	var k1: ImageKit = ImageKit.new()
+	var r1: Dictionary = k1.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
+	var k2: ImageKit = ImageKit.new()
+	var r2: Dictionary = k2.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
-	var k: Image = Image.new()
-	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "res://ai_works/images/img_gen.png"})
+	var k: ImageKit = ImageKit.new()
+	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
 func test_journal_borne() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var n: int = 70
 	var i: int = 0
 	while i < n:
@@ -767,7 +767,7 @@ func test_journal_borne() -> String:
 		return "journal non borne : " + str(k.journal.size())
 	return ""
 func test_statistiques() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var r: Dictionary = k.run({"action": "statistiques"})
 	if not bool(r.get("ok", false)): return "statistiques : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("actions : 0"):
@@ -776,21 +776,21 @@ func test_statistiques() -> String:
 		return "statistiques : taux inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_paliers() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var r: Dictionary = k.run({"action": "paliers"})
 	if not bool(r.get("ok", false)): return "paliers : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("plafond : 128"):
 		return "paliers : plafond absent : " + str(r.get("resultat", ""))
 	return ""
 func test_audit() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var r: Dictionary = k.run({"action": "audit"})
 	if not bool(r.get("ok", false)): return "audit : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("tout conforme"):
 		return "audit : verifications incompletes : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
 	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("items : 3"):
@@ -799,19 +799,19 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var r: Dictionary = k.run({"action": "calibrage", "probe": ""})
 	if bool(r.get("ok", true)): return "calibrage : probe vide accepte"
 	return ""
 func test_actions_complete() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	for a: String in ["image_run", "image_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
 		if not bool(r.get("ok", false)):
 			return "action " + a + " en echec : " + str(r.get("error", ""))
 	return ""
 func test_plafond() -> String:
-	var k: Image = Image.new()
+	var k: ImageKit = ImageKit.new()
 	var refus_vus: int = 0
 	var i: int = 0
 	while i < 70:
@@ -822,8 +822,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/imagekit.gd" $Image
@@ -832,7 +830,7 @@ Write-FileUtf8 "tests/imagekit_test.gd" $ImageTest
 $AllScripts = @($Image, $ImageTest); $problemes = 0
 for ($i = 0; $i -lt $AllScripts.Count; $i++) { $s = $AllScripts[$i]; foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[IMAGEKIT] err ascii" } }; if ($s -match ":=") { $problemes++; Write-Host "[IMAGEKIT] err walrus" } }
 $noutils = ([regex]::Matches($Image, "func _t_")).Count; if ($noutils -lt 13) { $problemes++; Write-Host "[IMAGEKIT] err outils ($noutils < 13)" }
-if (-not $Image.Contains("class_name Imagekit")) { $problemes++; Write-Host "[IMAGEKIT] err class_name" }
+if (-not $Image.Contains("class_name Image")) { $problemes++; Write-Host "[IMAGEKIT] err class_name" }
 if (-not $Image.Contains("extends RefCounted") -or -not $ImageTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[IMAGEKIT] err heritage" }
 if (-not $Image.Contains("func run(") -or -not $Image.Contains("func rapport(") -or -not $Image.Contains("func self_test(")) { $problemes++; Write-Host "[IMAGEKIT] err squelette" }
 if (-not $Image.Contains("class MetierImage:")) { $problemes++; Write-Host "[IMAGEKIT] err classe metier absente" }

@@ -1,0 +1,10 @@
+kit=13616
+ver=14615
+den=14000
+lot=1362.5
+volet=137
+nomkit=jujubeguardkit
+gdb=jujubeguard
+cls=JUJUBEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/jujube/jujubeguard.gd
+resume=metier jujubeguard : Jujubes de mortaise : sentinelle a seuils avec reprise mesuree pour la famille jujube, acteur direct du volet 137.

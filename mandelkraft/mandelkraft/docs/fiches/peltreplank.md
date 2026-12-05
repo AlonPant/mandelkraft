@@ -1,0 +1,10 @@
+kit=13891
+ver=14890
+den=14000
+lot=1390
+volet=139
+nomkit=peltreplankkit
+gdb=peltreplank
+cls=PELTREPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/peltre/peltreplank.gd
+resume=metier peltreplank : Peltres de sapin : cadre de resultats planifies et revus pour la famille peltre, acteur direct du volet 139.

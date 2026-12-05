@@ -36,6 +36,7 @@ from collections import Counter
 RE_HERESTRING = re.compile(r"^\s*(?:\[[A-Za-z_][\w\.\[\]]*\])?\s*\$([A-Za-z_][A-Za-z0-9_]*)\s*=\s*@([\'\"])\s*$")
 RE_SCALAIRE = re.compile(r"^\s*(?:\[[A-Za-z_][\w\.\[\]]*\])?\s*\$([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+?)\s*$")
 RE_CALL = re.compile(r"Write-FileUtf8(Kraft)?\s+([^\n]+)")
+RE_WRITEALL = re.compile(r"\[System\.IO\.File\]::WriteAllText\(\s*(\$[A-Za-z_][A-Za-z0-9_]*|\"[^\"]*\")\s*,\s*(\$[A-Za-z_][A-Za-z0-9_]*|\"[^\"]*\")")
 RE_VAR = re.compile(r"^\$([A-Za-z_][A-Za-z0-9_]*)$")
 RE_DOLLAR = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)")
 
@@ -113,10 +114,13 @@ class Simulateur:
         if expr == "$PSScriptRoot":
             return "@KIT@"
         if expr == "Get-RacineProjet":
-            return "@KIT@/mandelkrafter"
-        if len(expr) >= 2 and expr[0] in "\"'" and expr[-1] == expr[0]:
+            return "@KIT@/mandelkraft"
+        if len(expr) >= 2 and expr[0] in "\"'" and expr[-1] == expr[0] and expr.count(expr[0]) == 2:
             if expr[0] == '"':
-                return desescape(expr[1:-1])
+                valeur = desescape(expr[1:-1])
+                if "$" in valeur:
+                    valeur = self.interpoler_powershell(valeur, env)
+                return valeur
             return expr[1:-1].replace("''", "'")
         if RE_VAR.match(expr):
             return env.get(expr[1:])
@@ -130,6 +134,11 @@ class Simulateur:
                 vals.append(v)
             if not vals:
                 return None
+            racines = [k for k, v in enumerate(vals)
+                       if isinstance(v, str) and (v.startswith("@KIT@") or v.startswith("@PROJET@"))]
+            if len(vals) > 1 and racines:
+                k = racines[-1]
+                return "/".join(v.replace("\\", "/").strip("/") for v in vals[k:] if v != "")
             return "/".join(v.replace("\\", "/").strip("/") for v in vals if v != "")
         if "+" in expr:
             morceaux = self.split_plus(expr)
@@ -148,6 +157,23 @@ class Simulateur:
             if isinstance(table, dict) and cle in table:
                 return table[cle]
         return None
+
+    # ------------------------------------------------------------------
+    # interpolation des variables dans une chaine double-quotee PowerShell
+    # ------------------------------------------------------------------
+    def interpoler_powershell(self, valeur, env):
+        if "$(" in valeur:
+            return None
+        def remplacer(m):
+            nom = m.group(1)
+            v = env.get(nom)
+            if not isinstance(v, str):
+                raise KeyError(nom)
+            return v
+        try:
+            return re.sub(r"\$([A-Za-z_][A-Za-z0-9_]*)", remplacer, valeur)
+        except KeyError:
+            return None
 
     def split_plus(self, expr):
         morceaux = []
@@ -239,8 +265,13 @@ class Simulateur:
             return None, False
         if len(expr) >= 2 and expr[0] in "\"'" and expr[-1] == expr[0]:
             if expr[0] == '"':
-                return desescape(expr[1:-1]), True
-            return expr[1:-1].replace("''", "'"), True
+                valeur = desescape(expr[1:-1])
+                if "$" in valeur:
+                    valeur = self.interpoler_powershell(valeur, env)
+                    if valeur is None:
+                        return None, False
+                return valeur, True
+
         return None, False
 
     def cloquant(self, expr):
@@ -378,6 +409,16 @@ class Simulateur:
             if args.startswith("{"):
                 continue
             self.traiter_appel(args, kraft, env, herestrings, tableaux, racine, cible, nom_ps, hashtables)
+        for m in RE_WRITEALL.finditer(texte2):
+            chemin_val = self.resoudre_expr(m.group(1), env, nom_ps)
+            contenu_val = self.resoudre_expr(m.group(2), env, nom_ps)
+            if chemin_val is None or contenu_val is None:
+                continue
+            if not isinstance(contenu_val, str) or not contenu_val.strip():
+                continue
+            if "$" in chemin_val:
+                continue
+            self.ecrire_fichier(self.chemin_absolu(cible, chemin_val), contenu_val, True)
         self.stats["monolithes_traites"] += 1
 
     def retirer_foreach(self, texte):
@@ -465,25 +506,41 @@ class Simulateur:
     # resolution du chemin + ecriture
     # ------------------------------------------------------------------
     def chemin_absolu(self, cible_base, chemin):
+        ch = chemin.replace("\\", "/")
+        pos = max(ch.rfind("@KIT@"), ch.rfind("@PROJET@"))
+        if pos != -1:
+            if ch[pos:].startswith("@PROJET@"):
+                base = self.projet
+                rel = ch[pos + 8:].strip("/")
+            else:
+                base = self.kit
+                rel = ch[pos + 5:].strip("/")
+            return os.path.normpath(os.path.join(base, rel))
         if cible_base == "@PROJET@":
             base = self.projet
         else:
             base = self.kit
             reste = cible_base
+            posr = max(reste.rfind("@KIT@"), reste.rfind("@PROJET@"))
+            if posr > 0:
+                reste = reste[posr:]
             if reste.startswith("@KIT@"):
                 reste = reste[5:].strip("/")
+            if reste.startswith("@PROJET@"):
+                reste = reste[8:].strip("/")
             if reste not in ("", "."):
                 base = os.path.normpath(os.path.join(base, reste.replace("\\", "/")))
-        rel = chemin.replace("\\", "/").strip("/")
-        if rel.startswith("@KIT@/"):
-            rel = rel[6:]
+        rel = ch.strip("/")
         parties = rel.split("/")
         while parties and parties[0] in ("@KIT@", "@PROJET@"):
             parties.pop(0)
         rel = "/".join(parties)
-        if rel.startswith("mandelkraft/mandelkraft/"):
-            rel = rel[len("mandelkraft/mandelkraft/"):]
-        return os.path.normpath(os.path.join(base, rel))
+        final = os.path.normpath(os.path.join(base, rel))
+        projet_norm = os.path.normpath(os.path.join(self.kit, "mandelkraft"))
+        fantome = os.path.join(projet_norm, "mandelkraft")
+        while final == fantome or final.startswith(fantome + os.sep):
+            final = projet_norm + final[len(fantome):]
+        return final
 
     def traiter_appel(self, args, kraft, env, herestrings, tableaux, racine, cible, nom_ps, hashtables):
         args = args.strip().rstrip(";")
@@ -546,6 +603,10 @@ class Simulateur:
     def ecrire_fichier(self, chemin, contenu, kraft):
         if not contenu.strip():
             self.stats["contenus_vides"] += 1
+            return
+        if re.search(r'["\'+$()]', os.path.basename(chemin)) or not os.path.basename(chemin).strip():
+            self.non_resolus.append(chemin + "  (nom de fichier non resolu)")
+            self.stats["chemins_non_resolus"] += 1
             return
         if not contenu.endswith("\n"):
             contenu += "\n"

@@ -24,7 +24,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _dist(a: int, b: int) -> int:
@@ -35,7 +35,7 @@ func _dist(a: int, b: int) -> int:
 
 func _t_cbvis_check(args: Dictionary) -> Dictionary:
 	## evalue une palette (liste de hex sans diese) pour une vision declaree.
-	var vision: String = String(args.get("vision", ""))
+	var vision: String = str(args.get("vision", ""))
 	var couleurs: Array = args.get("couleurs", [])
 	if not VISIONS.has(vision):
 		stats["refus"] = int(stats["refus"]) + 1
@@ -46,8 +46,8 @@ func _t_cbvis_check(args: Dictionary) -> Dictionary:
 	var distances: Array = []
 	var min_dist: int = 999
 	for i: int in range(couleurs.size() - 1):
-		var c1: String = String(couleurs[i])
-		var c2: String = String(couleurs[i + 1])
+		var c1: String = str(couleurs[i])
+		var c2: String = str(couleurs[i + 1])
 		if c1.length() != 6 or c2.length() != 6:
 			return {"ok": false, "resultat": "", "error": "couleur hex invalide (rrvvbb)"}
 		var d: int = _dist(c1.hex_to_int() % 256, c2.hex_to_int() % 256) + _dist((c1.hex_to_int() / 256) % 256, (c2.hex_to_int() / 256) % 256)
@@ -92,34 +92,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "cbvis_check", "vision": "protanopie", "couleurs": ["ff0000", "00ff00"]})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("evaluation attendue")
-var r2: Dictionary = run({"action": "cbvis_check", "vision": "inconnue", "couleurs": ["ff0000", "00ff00"]})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("vision inconnue acceptee")
-var r3: Dictionary = run({"action": "cbvis_check", "vision": "tritanopie", "couleurs": ["ff0000"]})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("palette trop courte acceptee")
-	var rex: Dictionary = run({"action": "cbvis_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_cbvis_check({"vision": "protanopie", "couleurs": ["ff0000", "00ff00"]})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: CbVis = CbVis.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("evaluation attendue")
+	var r2: Dictionary = _t_cbvis_check({"vision": "inconnue", "couleurs": ["ff0000", "00ff00"]})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("vision inconnue acceptee")
+	var r3: Dictionary = _t_cbvis_check({"vision": "tritanopie", "couleurs": ["ff0000"]})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("palette trop courte acceptee")
+		var rex: Dictionary = _t_cbvis_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: CbVis = CbVis.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "palettes": palettes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("palettes") and typeof(d["palettes"]) == TYPE_ARRAY:
 		palettes = d["palettes"]
@@ -133,7 +133,7 @@ func _t_cbvis_export(args: Dictionary) -> Dictionary:
 
 func _t_cbvis_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

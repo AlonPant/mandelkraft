@@ -1,0 +1,126 @@
+class_name FrameBudget
+extends RefCounted
+
+## Moniteur de budget par image sans allocation. Les durees vivent dans
+## un anneau pre-alloue : enregistrer n alloue rien, ecrase le plus
+## ancien quand l anneau est plein. Un depassement est compte a chaque
+## enregistrement au-dela du budget. Le verdict sain exige un taux de
+## depassement d au plus 5 pourcent sur la fenetre.
+
+const MAX_ECHANTILLONS: int = 256
+
+var _temps: PackedFloat64Array = PackedFloat64Array()
+var _tete: int = 0
+var _nb: int = 0
+var _budget_ms: float = 16.6
+var _depassements: int = 0
+var _total: int = 0
+
+func _init(capacite: int = 120) -> void:
+	var c: int = clampi(capacite, 8, MAX_ECHANTILLONS)
+	_temps.resize(c)
+	for i: int in range(c):
+		_temps[i] = 0.0
+
+func definir_budget(ms: float) -> void:
+	## budget par image en millisecondes (borne 1-1000).
+	_budget_ms = clampf(ms, 1.0, 1000.0)
+
+func enregistrer(ms: float) -> bool:
+	## enregistre une duree d image O(1). retourne vrai si depassement.
+	var d: float = clampf(ms, 0.0, 60000.0)
+	_temps[_tete] = d
+	_tete = (_tete + 1) % _temps.size()
+	if _nb < _temps.size():
+		_nb += 1
+	_total += 1
+	if d > _budget_ms:
+		_depassements += 1
+		return true
+	return false
+
+func moyenne() -> float:
+	if _nb == 0:
+		return 0.0
+	var somme: float = 0.0
+	for i: int in range(_nb):
+		somme += _temps[i]
+	return somme / float(_nb)
+
+func pire() -> float:
+	if _nb == 0:
+		return 0.0
+	var p: float = 0.0
+	for i: int in range(_nb):
+		if _temps[i] > p:
+			p = _temps[i]
+	return p
+
+func taux_depassement() -> float:
+	## proportion de depassements depuis le debut (0 si rien enregistre).
+	if _total == 0:
+		return 0.0
+	return float(_depassements) / float(_total)
+
+func sain() -> bool:
+	return taux_depassement() <= 0.05
+
+func budget() -> float:
+	return _budget_ms
+
+func echantillons() -> int:
+	return _nb
+
+func reset() -> void:
+	for i: int in range(_temps.size()):
+		_temps[i] = 0.0
+	_tete = 0
+	_nb = 0
+	_depassements = 0
+	_total = 0
+
+func vers_dico() -> Dictionary:
+	## instantane complet de l etat, types serialisables (crashkit, sessionkit).
+	var d: Dictionary = {"marqueur": "v6-50"}
+	d["_temps"] = Array(_temps)
+	d["_tete"] = _tete
+	d["_nb"] = _nb
+	d["_budget_ms"] = _budget_ms
+	d["_depassements"] = _depassements
+	d["_total"] = _total
+	return d
+
+func charger_dico(d: Dictionary) -> bool:
+	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
+	if str(d.get("marqueur", "")) != "v6-50":
+		return false
+	var v: Variant = d.get("_temps", null)
+	if typeof(v) != TYPE_ARRAY and typeof(v) != TYPE_PACKED_FLOAT64_ARRAY:
+		return false
+	if typeof(d.get("_tete", null)) != TYPE_INT:
+		return false
+	if typeof(d.get("_nb", null)) != TYPE_INT:
+		return false
+	var b: Variant = d.get("_budget_ms", null)
+	if typeof(b) != TYPE_FLOAT and typeof(b) != TYPE_INT:
+		return false
+	if typeof(d.get("_depassements", null)) != TYPE_INT:
+		return false
+	if typeof(d.get("_total", null)) != TYPE_INT:
+		return false
+	_temps = _conv_f64(v)
+	_tete = int(d.get("_tete"))
+	_nb = int(d.get("_nb"))
+	_budget_ms = float(b)
+	_depassements = int(d.get("_depassements"))
+	_total = int(d.get("_total"))
+	return true
+
+func _conv_f64(a: Variant) -> PackedFloat64Array:
+	var r: PackedFloat64Array = PackedFloat64Array()
+	r.resize(a.size())
+	for i: int in range(a.size()):
+		r[i] = float(a[i])
+	return r
+func rapport() -> String:
+	return "budget image : moyenne " + String.num(moyenne(), 1) + " ms, pire " + String.num(pire(), 1) + " ms, depassements " + str(_depassements) + ", sain " + str(sain())

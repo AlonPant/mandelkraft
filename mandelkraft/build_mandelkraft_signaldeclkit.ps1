@@ -17,8 +17,8 @@
 #       var sd_inst: RefCounted = load(sd_path).new()
 #       var sd_res: Dictionary = sd_inst.call("run", args)
 #       if not bool(sd_res.get("ok", false)):
-#           return "ERROR: " + str(sd_res.get("error", ""))
-#       return "OK: " + str(sd_res.get("resultat", ""))
+#           return "ERROR: " + String(sd_res.get("error", ""))
+#       return "OK: " + String(sd_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -129,43 +129,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "signaldecl_scan", "declares": {"a.gd": ["termine"]}, "emissions": {"a.gd": ["termine"]}})
+	var r1: Dictionary = _t_signaldecl_scan({"declares": {"a.gd": ["termine"]}, "emissions": {"a.gd": ["termine"]}})
 	if not bool(r1.get("ok", false)) or int(r1.get("jamais_emis", []).size()) != 0 or int(r1.get("sans_declaration", []).size()) != 0:
 		echecs += 1
 		notes.append("signal coherent attendu")
-	var r2: Dictionary = run({"action": "signaldecl_scan", "declares": {"a.gd": ["jamais"]}, "emissions": {"a.gd": []}})
+	var r2: Dictionary = _t_signaldecl_scan({"declares": {"a.gd": ["jamais"]}, "emissions": {"a.gd": []}})
 	if not bool(r2.get("ok", false)) or int(r2.get("jamais_emis", []).size()) != 1:
 		echecs += 1
 		notes.append("signal jamais emis attendu")
-	var r3: Dictionary = run({"action": "signaldecl_scan", "declares": {"a.gd": []}, "emissions": {"a.gd": ["Fantome"]}})
+	var r3: Dictionary = _t_signaldecl_scan({"declares": {"a.gd": []}, "emissions": {"a.gd": ["Fantome"]}})
 	if not bool(r3.get("ok", false)) or int(r3.get("sans_declaration", []).size()) != 1:
 		echecs += 1
 		notes.append("emission sans declaration attendue")
-	var rex: Dictionary = run({"action": "signaldecl_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: SignalDecl = SignalDecl.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_signaldecl_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: SignalDecl = SignalDecl.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
@@ -230,6 +218,122 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$SignalDeclTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_signal_coherent(): echecs += 1
+	if not test_jamais_emis(): echecs += 1
+	if not test_sans_declaration(): echecs += 1
+	if not test_convention_majuscule(): echecs += 1
+	if not test_convention_ok(): echecs += 1
+	if not test_scan_vide(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[SIGNALDECLKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[SIGNALDECLKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_signaldeclkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> SignalDecl:
+	return SignalDecl.new("user://t_signaldeclkit/etat.json", Callable())
+
+func test_signal_coherent() -> bool:
+	var k: SignalDecl = _k()
+	var r: Dictionary = k.run({"action": "signaldecl_scan", "declares": {"a": ["ok"]}, "emissions": {"a": ["ok"]}})
+	if int(r.get("jamais_emis", []).size()) != 0 or int(r.get("sans_declaration", []).size()) != 0:
+		return false
+	return true
+
+func test_jamais_emis() -> bool:
+	var k: SignalDecl = _k()
+	var r: Dictionary = k.run({"action": "signaldecl_scan", "declares": {"a": ["x"]}, "emissions": {"a": []}})
+	if int(r.get("jamais_emis", []).size()) != 1:
+		return false
+	return true
+
+func test_sans_declaration() -> bool:
+	var k: SignalDecl = _k()
+	var r: Dictionary = k.run({"action": "signaldecl_scan", "declares": {"a": []}, "emissions": {"a": ["x"]}})
+	if int(r.get("sans_declaration", []).size()) != 1:
+		return false
+	return true
+
+func test_convention_majuscule() -> bool:
+	var k: SignalDecl = _k()
+	var r: Dictionary = k.run({"action": "signaldecl_scan", "declares": {"a": ["MonSignal"]}, "emissions": {"a": ["MonSignal"]}})
+	if int(r.get("conventions", []).size()) != 1:
+		return false
+	return true
+
+func test_convention_ok() -> bool:
+	var k: SignalDecl = _k()
+	var r: Dictionary = k.run({"action": "signaldecl_scan", "declares": {"a": ["mon_signal"]}, "emissions": {"a": ["mon_signal"]}})
+	if int(r.get("conventions", []).size()) != 0:
+		return false
+	return true
+
+func test_scan_vide() -> bool:
+	var k: SignalDecl = _k()
+	var r: Dictionary = k.run({"action": "signaldecl_scan", "declares": {}, "emissions": {}})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_signaldeclkit/persist.json"
+	var k1: SignalDecl = SignalDecl.new(chemin_etat, Callable())
+	k1.run({"action": "signaldecl_scan", "declares": {"a": ["x"]}, "emissions": {"a": ["x"]}})
+	var k2: SignalDecl = SignalDecl.new(chemin_etat, Callable())
+	if k2.dernier_rapport == "":
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: SignalDecl = SignalDecl.new("user://t_signaldeclkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: SignalDecl = SignalDecl.new("user://t_signaldeclkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "signaldecl_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: SignalDecl = SignalDecl.new("user://t_signaldeclkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "signaldecl_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "signaldecl_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: SignalDecl = SignalDecl.new("user://t_signaldeclkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "signaldecl_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "signaldecl_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/signal_decl.gd" $SignalDecl

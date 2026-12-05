@@ -18,8 +18,8 @@
 #        var rt: RefCounted = load(rt_path).new()
 #        var rt_res: Dictionary = rt.call("run", args)
 #        if not bool(rt_res.get("ok", false)):
-#            return "ERROR: " + str(rt_res.get("error", ""))
-#        return "OK: " + str(rt_res.get("resultat", ""))
+#            return "ERROR: " + String(rt_res.get("error", ""))
+#        return "OK: " + String(rt_res.get("resultat", ""))
 #    "regex_split": (même pattern avec addons/mandelkrafter/ai/tools/regex_split.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -91,7 +91,7 @@ func run(args: Dictionary) -> Dictionary:
 	for i in range(matches.size()):
 		var match_i: Dictionary = matches[i]
 		var ligne: String = "  [" + str(match_i.get("debut", 0)) + "] " + str(match_i.get("texte", ""))
-		var groupes: Array = match_i.get("groupes", [])
+		groupes = match_i.get("groupes", [])
 		if not groupes.is_empty():
 			ligne += "  groupes : " + ", ".join(groupes)
 		lignes.append(ligne)
@@ -116,7 +116,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "addons/mandelkrafter/ai/tools/regex_test.gd" $RegexTest
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/regex_test.gd" $RegexTest
 
 # 2. regex_split.gd : TOOL regex_split (compagnon)
 # ---------------------------------------------------------------------------
@@ -173,6 +173,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "addons/mandelkrafter/ai/tools/regex_split.gd" $RegexSplit
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/regex_split.gd" $RegexSplit
 
 Write-Host "[REGEXTEST] termine." -ForegroundColor Cyan

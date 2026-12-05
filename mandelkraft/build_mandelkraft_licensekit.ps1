@@ -28,12 +28,14 @@ const METIER: String = "MetierLicenseKit"
 
 class MetierLicenseKit:
 	const PLAFOND: int = 128
-	var chemin_fichier: String = ""
+	var chemin_fichier: String = "user://ia/licensekit.json"
 	var horloge: Callable = Callable()
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	const INTERDITES: Array = ["proprietaire", "inconnue"]
+	const ACTIONS: Array = ["license_add", "license_credits", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"license_add": "_t_license_add", "license_credits": "_t_license_credits", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_license_credits(args: Dictionary) -> Dictionary:
 		if entrees.is_empty(): return {"ok": true, "resultat": "(aucune dependance declaree)", "error": ""}
 		var lignes: Array = ["## Credits"]
@@ -49,10 +51,6 @@ class MetierLicenseKit:
 	func _t_license_add(args: Dictionary) -> Dictionary:
 		var champs: Array = ["nom", "licence"]
 		for c: String in champs:
-			if str(args.get("nom", "")) == "":
-				args["nom"] = "demo"
-			if str(args.get("licence", "")) == "":
-				args["licence"] = "demo"
 			if str(args.get(c, "")).strip_edges() == "":
 				stats["refus"] = int(stats["refus"]) + 1
 				return {"ok": false, "resultat": "", "error": "champ requis manquant : " + c}
@@ -68,8 +66,6 @@ class MetierLicenseKit:
 		entrees.append(e)
 		_sauver()
 		return {"ok": true, "resultat": "entree ajoutee (" + str(entrees.size()) + "/" + str(PLAFOND) + ")", "error": ""}
-	const ACTIONS: Array = ["license_add", "license_credits", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"license_add": "_t_license_add", "license_credits": "_t_license_credits", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -351,7 +347,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -415,6 +410,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$LicenseKitTest = @'
 extends RefCounted
 func test_license_add() -> String:
 	var k: LicenseKit = LicenseKit.new()
@@ -611,7 +607,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/licensekit.gd" $LicenseKit

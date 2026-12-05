@@ -1,0 +1,10 @@
+kit=13819
+ver=14818
+den=14000
+lot=1382.8
+volet=139
+nomkit=olivineplankkit
+gdb=olivineplank
+cls=OLIVINEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/olivine/olivineplank.gd
+resume=metier olivineplank : Olivines de poincon : cadre de resultats planifies et revus pour la famille olivine, acteur direct du volet 139.

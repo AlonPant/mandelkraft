@@ -1,0 +1,10 @@
+kit=13910
+ver=14909
+den=14000
+lot=1391.9
+volet=140
+nomkit=petaleplankkit
+gdb=petaleplank
+cls=PETALEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/petale/petaleplank.gd
+resume=metier petaleplank : Petales de sarcophage : cadre de resultats planifies et revus pour la famille petale, acteur direct du volet 140.

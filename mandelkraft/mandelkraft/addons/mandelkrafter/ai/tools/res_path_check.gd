@@ -23,7 +23,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_respathcheck_scan(args: Dictionary) -> Dictionary:
@@ -41,7 +41,7 @@ func _t_respathcheck_scan(args: Dictionary) -> Dictionary:
 			if nb >= PLAFOND_REFS:
 				break
 			nb += 1
-			var chemin: String = String(p)
+			var chemin: String = str(p)
 			if chemin == "" or not chemin.begins_with("res://"):
 				cassees.append(f + " : " + chemin)
 			elif not existantes.has(chemin):
@@ -86,34 +86,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "respathcheck_scan", "references": {"a.gd": ["res://x.tscn"]}, "existantes": ["res://x.tscn"]})
-if not bool(r1.get("ok", false)) or int(r1.get("manquantes", []).size()) != 0:
-	echecs += 1
-	notes.append("reference valide attendue")
-var r2: Dictionary = run({"action": "respathcheck_scan", "references": {"a.gd": ["res://y.tscn"]}, "existantes": []})
-if not bool(r2.get("ok", false)) or int(r2.get("manquantes", []).size()) != 1:
-	echecs += 1
-	notes.append("manquante attendue")
-var r3: Dictionary = run({"action": "respathcheck_scan", "references": {"a.gd": ["chemin/nu"]}, "existantes": []})
-if not bool(r3.get("ok", false)) or int(r3.get("cassees", []).size()) != 1:
-	echecs += 1
-	notes.append("reference cassee attendue")
-	var rex: Dictionary = run({"action": "respathcheck_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_respathcheck_scan({"references": {"a.gd": ["res://x.tscn"]}, "existantes": ["res://x.tscn"]})
+	if not bool(r1.get("ok", false)) or int(r1.get("manquantes", []).size()) != 0:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ResPathCheck = ResPathCheck.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("reference valide attendue")
+	var r2: Dictionary = _t_respathcheck_scan({"references": {"a.gd": ["res://y.tscn"]}, "existantes": []})
+	if not bool(r2.get("ok", false)) or int(r2.get("manquantes", []).size()) != 1:
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("manquante attendue")
+	var r3: Dictionary = _t_respathcheck_scan({"references": {"a.gd": ["chemin/nu"]}, "existantes": []})
+	if not bool(r3.get("ok", false)) or int(r3.get("cassees", []).size()) != 1:
+		echecs += 1
+		notes.append("reference cassee attendue")
+		var rex: Dictionary = _t_respathcheck_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ResPathCheck = ResPathCheck.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -125,7 +125,7 @@ func _t_respathcheck_export(args: Dictionary) -> Dictionary:
 
 func _t_respathcheck_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

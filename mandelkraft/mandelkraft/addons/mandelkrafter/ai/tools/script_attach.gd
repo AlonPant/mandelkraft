@@ -23,7 +23,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_scriptattach_scan(args: Dictionary) -> Dictionary:
@@ -40,12 +40,12 @@ func _t_scriptattach_scan(args: Dictionary) -> Dictionary:
 		if nb >= PLAFOND_ATTACHES:
 			break
 		nb += 1
-		var s: String = String(attaches[n])
+		var s: String = str(attaches[n])
 		if not scripts.has(s):
 			invalides.append(n + " : " + s + " (script inconnu)")
 	var vus: Dictionary = {}
 	for n: String in attaches:
-		vus[String(attaches[n])] = true
+		vus[str(attaches[n])] = true
 	var orphelins: Array = []
 	for s: String in scripts:
 		if not vus.has(s):
@@ -53,7 +53,7 @@ func _t_scriptattach_scan(args: Dictionary) -> Dictionary:
 	var manquants: Array = []
 	for n: String in attendus:
 		if not attaches.has(n):
-			manquants.append(n + " : " + String(attendus[n]) + " attendu")
+			manquants.append(n + " : " + str(attendus[n]) + " attendu")
 	var lignes: Array = []
 	lignes.append("attaches : " + str(nb) + "/" + str(PLAFOND_ATTACHES))
 	lignes.append("invalides : " + str(invalides.size()))
@@ -95,34 +95,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "scriptattach_scan", "attaches": {"Root": "res://a.gd"}, "scripts": ["res://a.gd"], "attendus": {}})
-if not bool(r1.get("ok", false)) or int(r1.get("invalides", []).size()) != 0 or int(r1.get("orphelins", []).size()) != 0:
-	echecs += 1
-	notes.append("attache valide attendu")
-var r2: Dictionary = run({"action": "scriptattach_scan", "attaches": {"Root": "res://fantome.gd"}, "scripts": [], "attendus": {}})
-if not bool(r2.get("ok", false)) or int(r2.get("invalides", []).size()) != 1:
-	echecs += 1
-	notes.append("script inconnu attendu")
-var r3: Dictionary = run({"action": "scriptattach_scan", "attaches": {}, "scripts": ["res://a.gd"], "attendus": {}})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("scan vide accepte")
-	var rex: Dictionary = run({"action": "scriptattach_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_scriptattach_scan({"attaches": {"Root": "res://a.gd"}, "scripts": ["res://a.gd"], "attendus": {}})
+	if not bool(r1.get("ok", false)) or int(r1.get("invalides", []).size()) != 0 or int(r1.get("orphelins", []).size()) != 0:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ScriptAttach = ScriptAttach.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("attache valide attendu")
+	var r2: Dictionary = _t_scriptattach_scan({"attaches": {"Root": "res://fantome.gd"}, "scripts": [], "attendus": {}})
+	if not bool(r2.get("ok", false)) or int(r2.get("invalides", []).size()) != 1:
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("script inconnu attendu")
+	var r3: Dictionary = _t_scriptattach_scan({"attaches": {}, "scripts": ["res://a.gd"], "attendus": {}})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("scan vide accepte")
+		var rex: Dictionary = _t_scriptattach_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ScriptAttach = ScriptAttach.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -134,7 +134,7 @@ func _t_scriptattach_export(args: Dictionary) -> Dictionary:
 
 func _t_scriptattach_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

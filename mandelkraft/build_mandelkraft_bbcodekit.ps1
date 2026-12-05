@@ -159,9 +159,9 @@ func _t_bbcode_run(args: Dictionary) -> Dictionary:
 func _t_bbcode_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierBbcode2 = MetierBbcode2.new()
 	var a: Dictionary = {}
+	var i: int = 0
 	var defauts: Dictionary = {"texte": "[b]gras[i]italique[/i][/b]"}
 	var cles: Array = ["texte"]
-	var i: int = 0
 	while i < cles.size():
 		if args.has(str(cles[i])):
 			a[str(cles[i])] = args[str(cles[i])]
@@ -323,7 +323,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -387,6 +386,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$BbcodeTest = @'
 extends RefCounted
 func test_bbcode_run() -> String:
 	var k: Bbcode = Bbcode.new()
@@ -583,8 +583,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/bbcodekit.gd" $Bbcode

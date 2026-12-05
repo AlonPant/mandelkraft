@@ -1,0 +1,10 @@
+kit=13572
+ver=14571
+den=14000
+lot=1358.1
+volet=136
+nomkit=ibisdrillkit
+gdb=ibisdrill
+cls=IBISDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/ibis/ibisdrill.gd
+resume=metier ibisdrill : Ibis de marbre : exercice complet de bout en bout avec rapport pour la famille ibis, acteur direct du volet 136.

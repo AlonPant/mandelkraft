@@ -1,0 +1,10 @@
+kit=13407
+ver=14406
+den=14000
+lot=1341.6
+volet=135
+nomkit=flottageguardkit
+gdb=flottageguard
+cls=FLOTTAGEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/flottage/flottageguard.gd
+resume=metier flottageguard : Flottages de fourreau : sentinelle a seuils avec reprise mesuree pour la famille flottage, acteur direct du volet 135.

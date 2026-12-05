@@ -33,7 +33,7 @@ func _k() -> ToolVersion:
 func test_bump_premiere_version() -> bool:
 	var k: ToolVersion = _k()
 	var r: Dictionary = k.run({"action": "toolversion_bump", "tool": "a", "note": "init"})
-	if not String(r.get("resultat", "")).contains("v0 -> v1"):
+	if not str(r.get("resultat", "")).contains("v0 -> v1"):
 		return false
 	return true
 
@@ -42,7 +42,7 @@ func test_bump_successif() -> bool:
 	k.run({"action": "toolversion_bump", "tool": "a"})
 	k.run({"action": "toolversion_bump", "tool": "a"})
 	var r: Dictionary = k.run({"action": "toolversion_show", "tool": "a"})
-	if not String(r.get("resultat", "")).contains("v2"):
+	if not str(r.get("resultat", "")).contains("v2"):
 		return false
 	return true
 
@@ -50,7 +50,7 @@ func test_changelog() -> bool:
 	var k: ToolVersion = _k()
 	k.run({"action": "toolversion_bump", "tool": "a", "note": "creation"})
 	var r: Dictionary = k.run({"action": "toolversion_show", "tool": "a"})
-	if not String(r.get("resultat", "")).contains("creation"):
+	if not str(r.get("resultat", "")).contains("creation"):
 		return false
 	return true
 
@@ -58,7 +58,7 @@ func test_signature() -> bool:
 	var k: ToolVersion = _k()
 	k.run({"action": "toolversion_bump", "tool": "a", "signature": "x:int"})
 	var r: Dictionary = k.run({"action": "toolversion_show", "tool": "a"})
-	if not String(r.get("resultat", "")).contains("x:int"):
+	if not str(r.get("resultat", "")).contains("x:int"):
 		return false
 	return true
 
@@ -97,12 +97,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "toolversion_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ToolVersion = ToolVersion.new("user://t_toolversionkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "toolversion_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "toolversion_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

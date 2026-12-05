@@ -1,0 +1,1 @@
+kit: 25991\nvolet: 260\nlot: 2600\nnomkit: recifplankkit\ngdb: recifplank\nchemin: ia/recif/recifplank.gd\nversion: 26990\nden: 26000\nresume: Recifs de corail : cadre de resultats planifies et revus pour la famille recif, acteur direct du volet 260.\noutils: recifplank_run, recifplank_report\n

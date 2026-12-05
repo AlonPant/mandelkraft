@@ -34,7 +34,7 @@ func test_add_et_check() -> bool:
 	var k: Policy = _k()
 	k.run({"action": "policy_add", "domaine": "ecriture", "condition": "gros", "action": "demander"})
 	var r: Dictionary = k.run({"action": "policy_check", "domaine": "ecriture", "decision": "patch gros fichier"})
-	if String(r.get("action", "")) != "demander":
+	if str(r.get("action", "")) != "demander":
 		return false
 	return true
 
@@ -42,7 +42,7 @@ func test_check_sans_match() -> bool:
 	var k: Policy = _k()
 	k.run({"action": "policy_add", "domaine": "ecriture", "condition": "gros", "action": "demander"})
 	var r: Dictionary = k.run({"action": "policy_check", "domaine": "ecriture", "decision": "petit fichier"})
-	if not String(r.get("resultat", "")).contains("aucune politique"):
+	if not str(r.get("resultat", "")).contains("aucune politique"):
 		return false
 	return true
 
@@ -50,7 +50,7 @@ func test_versionnement() -> bool:
 	var k: Policy = _k()
 	k.run({"action": "policy_add", "domaine": "d", "condition": "c", "action": "a1"})
 	var r: Dictionary = k.run({"action": "policy_add", "domaine": "d", "condition": "c", "action": "a2"})
-	if not String(r.get("resultat", "")).contains("v2"):
+	if not str(r.get("resultat", "")).contains("v2"):
 		return false
 	return true
 
@@ -66,9 +66,9 @@ func test_liste_filtre() -> bool:
 	k.run({"action": "policy_add", "domaine": "a", "condition": "c1", "action": "x"})
 	k.run({"action": "policy_add", "domaine": "b", "condition": "c2", "action": "y"})
 	var r: Dictionary = k.run({"action": "policy_list", "domaine": "b"})
-	if not String(r.get("resultat", "")).contains("b:c2"):
+	if not str(r.get("resultat", "")).contains("b:c2"):
 		return false
-	if String(r.get("resultat", "")).contains("a:c1"):
+	if str(r.get("resultat", "")).contains("a:c1"):
 		return false
 	return true
 
@@ -112,12 +112,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "policy_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Policy = Policy.new("user://t_policykit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "policy_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "policy_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,10 @@
+kit=13235
+ver=14234
+den=14000
+lot=1324.4
+volet=133
+nomkit=cardamineledgerkit
+gdb=cardamineledger
+cls=CARDAMINELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/cardamine/cardamineledger.gd
+resume=metier cardamineledger : Cardamines de chaudron : etat des evenements horodate pour la famille cardamine, acteur direct du volet 133.

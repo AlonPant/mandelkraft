@@ -1,0 +1,1 @@
+kit: 25863\nvolet: 259\nlot: 2587\nnomkit: quartierdrillkit\ngdb: quartierdrill\nchemin: ia/quartier/quartierdrill.gd\nversion: 26862\nden: 26000\nresume: Quartiers de caserne : exercice complet de bout en bout avec rapport pour la famille quartier, acteur direct du volet 259.\noutils: quartierdrill_run, quartierdrill_report\n

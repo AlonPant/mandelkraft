@@ -35,6 +35,8 @@ class MetierIoBudget:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var file_ecriture: Array = []
+	const ACTIONS: Array = ["iobudget_status", "iobudget_set", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"iobudget_status": "_t_iobudget_status", "iobudget_set": "_t_iobudget_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func soumettre(chemin: String, taille_ko: int, priorite: int) -> Dictionary:
 		if chemin.strip_edges() == "": return {"ok": false, "resultat": "", "error": "chemin attendu"}
 		if file_ecriture.size() >= PLAFOND:
@@ -56,8 +58,6 @@ class MetierIoBudget:
 		config["debit_max_ko"] = valeur
 		_sauver()
 		return {"ok": true, "resultat": "debit_max_ko : " + str(valeur), "error": ""}
-	const ACTIONS: Array = ["iobudget_status", "iobudget_set", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"iobudget_status": "_t_iobudget_status", "iobudget_set": "_t_iobudget_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -338,7 +338,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -402,6 +401,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$IoBudgetTest = @'
 extends RefCounted
 func test_iobudget_status() -> String:
 	var k: IoBudget = IoBudget.new()
@@ -598,7 +598,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/iobudgetkit.gd" $IoBudget

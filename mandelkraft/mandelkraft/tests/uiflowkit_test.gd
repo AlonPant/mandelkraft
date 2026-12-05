@@ -6,49 +6,49 @@ var k2: UiFlow = UiFlow.new()
 func test_uiflow_goto() -> String:
 	var r: Dictionary = k2.run("uiflow_goto", {"ecran": "editeur"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec uiflow_goto"))
+		return str(r.get("error", "echec uiflow_goto"))
 	return ""
 
 func test_uiflow_back() -> String:
 	var setup: Dictionary = k2.run("uiflow_goto;ecran=editeur", {})
 	if not bool(setup.get("ok", false)):
 		return "setup uiflow_goto;ecran=editeur en echec"
-	var setup: Dictionary = k2.run("uiflow_goto;ecran=apercu", {})
+	setup = k2.run("uiflow_goto;ecran=apercu", {})
 	if not bool(setup.get("ok", false)):
 		return "setup uiflow_goto;ecran=apercu en echec"
 	var r: Dictionary = k2.run("uiflow_back", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec uiflow_back"))
+		return str(r.get("error", "echec uiflow_back"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:

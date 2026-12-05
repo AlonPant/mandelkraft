@@ -311,7 +311,6 @@ class MetierDiffEngine:
 		return maxi(1, n)
 
 class MetierDiffEngine2:
-	extends Control
 	## DiffView : vue cote a cote coloree des differences entre deux fichiers.
 	## ouverte par la commande /diffview <ancien> <nouveau> de l interface.
 	## construite sur DiffEngine (monolithe diff) ; sans DiffEngine, un
@@ -710,6 +709,8 @@ class MetierDiffEngine5:
 	const MAX_HUNKS: int = 512
 
 	func apply_unified(diff_text: String, lignes: PackedStringArray) -> Dictionary:
+		var resultat: PackedStringArray = PackedStringArray()
+		var ajouts: int = 0
 		var out: Dictionary = {"ok": false, "error": "", "resultat": PackedStringArray(), "ajouts": 0}
 		if diff_text.strip_edges() == "":
 			out["error"] = "diff vide"
@@ -744,9 +745,7 @@ class MetierDiffEngine5:
 		if (frag as Array).size() > MAX_HUNKS:
 			out["error"] = "plafond de fragments depasse (" + str(MAX_HUNKS) + ")"
 			return out
-		var resultat: PackedStringArray = PackedStringArray()
 		var curseur: int = 0
-		var ajouts: int = 0
 		var index: int = 0
 		for h in (frag as Array):
 			var hd: Dictionary = h
@@ -983,7 +982,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -1047,6 +1045,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$DiffEngineTest = @'
 extends RefCounted
 func test_diffengine_run() -> String:
 	var k: DiffEngine = DiffEngine.new()
@@ -1243,9 +1242,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/diffkit.gd" $DiffEngine

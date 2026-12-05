@@ -182,6 +182,7 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
+
 '@
 $UiFlowTest = @'
 # test uiflowkit - banc v6-66
@@ -199,7 +200,7 @@ func test_uiflow_back() -> String:
 	var setup: Dictionary = k2.run("uiflow_goto;ecran=editeur", {})
 	if not bool(setup.get("ok", false)):
 		return "setup uiflow_goto;ecran=editeur en echec"
-	var setup2: Dictionary = k2.run("uiflow_goto;ecran=apercu", {})
+	setup = k2.run("uiflow_goto;ecran=apercu", {})
 	if not bool(setup.get("ok", false)):
 		return "setup uiflow_goto;ecran=apercu en echec"
 	var r: Dictionary = k2.run("uiflow_back", {})
@@ -290,6 +291,7 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/ui/ui_flow.gd" $UiFlow

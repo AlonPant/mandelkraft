@@ -1,0 +1,10 @@
+kit=13779
+ver=14778
+den=14000
+lot=1378.8
+volet=138
+nomkit=nacremarkkit
+gdb=nacremark
+cls=NACREMARKKIT
+chemin=addons/mandelkrafter/ai/kits/nacre/nacremark.gd
+resume=metier nacremark : Nacres de plateau : marqueur et recherche rapide par empreinte pour la famille nacre, acteur direct du volet 138.

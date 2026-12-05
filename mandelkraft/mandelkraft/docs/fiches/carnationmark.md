@@ -1,0 +1,10 @@
+kit=13242
+ver=14241
+den=14000
+lot=1325.1
+volet=133
+nomkit=carnationmarkkit
+gdb=carnationmark
+cls=CARNATIONMARKKIT
+chemin=addons/mandelkrafter/ai/kits/carnation/carnationmark.gd
+resume=metier carnationmark : Carnations de cheminee : marqueur et recherche rapide par empreinte pour la famille carnation, acteur direct du volet 133.

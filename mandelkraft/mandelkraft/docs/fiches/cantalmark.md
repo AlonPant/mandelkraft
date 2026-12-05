@@ -1,0 +1,10 @@
+kit=13224
+ver=14223
+den=14000
+lot=1323.3
+volet=133
+nomkit=cantalmarkkit
+gdb=cantalmark
+cls=CANTALMARKKIT
+chemin=addons/mandelkrafter/ai/kits/cantal/cantalmark.gd
+resume=metier cantalmark : Cantals de charpente : marqueur et recherche rapide par empreinte pour la famille cantal, acteur direct du volet 133.

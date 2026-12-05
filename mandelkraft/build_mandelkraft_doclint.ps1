@@ -185,7 +185,6 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
-var tmp: String = "res://addons/mandelkrafter/ai/core/base.gd"
 func _t_doclint_run(args: Dictionary) -> Dictionary:
 	var met: MetierDoclint = MetierDoclint.new()
 	var a: Dictionary = {}
@@ -381,7 +380,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -447,8 +445,6 @@ func detail_rapport() -> String:
 
 $DoclintTest = @'
 extends RefCounted
-extends RefCounted
-var tmp: String = "res://addons/mandelkrafter/ai/core"
 func test_doclint_run() -> String:
 	var k: Doclint = Doclint.new()
 	var r: Dictionary = k.run({"action": "doclint_run", "path": tmp})
@@ -644,7 +640,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/doclint.gd" $Doclint
 Write-FileUtf8 "tests/doclint_test.gd" $DoclintTest

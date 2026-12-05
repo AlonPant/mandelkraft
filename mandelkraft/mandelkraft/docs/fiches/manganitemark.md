@@ -1,0 +1,10 @@
+kit=13697
+ver=14696
+den=14000
+lot=1370.6
+volet=137
+nomkit=manganitemarkkit
+gdb=manganitemark
+cls=MANGANITEMARKKIT
+chemin=addons/mandelkrafter/ai/kits/manganite/manganitemark.gd
+resume=metier manganitemark : Manganites de paravent : marqueur et recherche rapide par empreinte pour la famille manganite, acteur direct du volet 137.

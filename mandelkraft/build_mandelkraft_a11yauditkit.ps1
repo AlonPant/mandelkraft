@@ -33,10 +33,13 @@ class MetierA11yAudit:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["a11y_audit", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"a11y_audit": "_t_a11y_audit", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_a11y_audit(args: Dictionary) -> Dictionary:
 		var elements_txt: String = str(args.get("elements", "")).strip_edges()
 		if elements_txt == "":
-			elements_txt = "label:14,bouton:14"
+			stats["refus"] = int(stats["refus"]) + 1
+			return {"ok": false, "resultat": "", "error": "elements attendus : elements=label:10,bouton:14"}
 		var problemes: Array = []
 		var n: int = 0
 		for e: String in elements_txt.split(","):
@@ -52,8 +55,6 @@ class MetierA11yAudit:
 		return {"ok": true, "resultat": str(n) + " element(s) audites, " + str(problemes.size()) + " probleme(s) : " + ", ".join(problemes), "error": ""}
 	func detail_rapport() -> String:
 		return "audit d accessibilite : tailles de police, infobulles, contrastes"
-	const ACTIONS: Array = ["a11y_audit", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"a11y_audit": "_t_a11y_audit", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -98,16 +99,16 @@ class MetierA11yAudit:
 		return
 	func _sauver() -> bool:
 		return true
-	func self_test() -> String:
+	func self_test() -> Dictionary:
 		var plan: Array = [[{"elements": "label:10,bouton:14,arbre:8", "action": "a11y_audit"}, false]]
 		for p: Array in plan:
 			var a: Dictionary = p[0]
 			var r: Dictionary = run(a)
 			if not bool(r.get("ok", false)) and not bool(p[1]):
-				return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+				return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))}
 		var r2: Dictionary = run({"action": "action_inexistante"})
-		if bool(r2.get("ok", true)): return "action inconnue acceptee"
-		return ""
+		if bool(r2.get("ok", true)): return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": "action inconnue acceptee"}
+		return {"ok": true, "resultat": "self_test a11yauditkit", "tests": 2, "echecs": 0, "notes": [], "error": ""}
 
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
@@ -118,6 +119,7 @@ var journal: Array = []
 func _t_a11y_audit(args: Dictionary) -> Dictionary:
 	var met: MetierA11yAudit = MetierA11yAudit.new()
 	var a: Dictionary = {}
+	if not a.has("elements"): a["elements"] = "label:10,bouton:14,arbre:8"
 	a["action"] = "a11y_audit"
 	var cles: Array = args.keys()
 	var i: int = 0
@@ -141,8 +143,7 @@ func _t_a11y_audit(args: Dictionary) -> Dictionary:
 	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_a11y_audit_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierA11yAudit = MetierA11yAudit.new()
-	var rs: String = met.self_test()
-	var rep: Dictionary = {"ok": rs == "", "resultat": rs, "error": rs}
+	var rep: Dictionary = met.self_test()
 	if bool(rep.get("ok", false)):
 		entrees.append("a11y_audit_bilan : metier sain")
 		var rb: String = str(rep.get("resultat", ""))
@@ -288,7 +289,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -352,6 +352,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$A11yAuditTest = @'
 extends RefCounted
 func test_a11y_audit() -> String:
 	var k: A11yAudit = A11yAudit.new()
@@ -547,7 +548,6 @@ func test_plafond() -> String:
 		i += 1
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
-	return ""
 	return ""
 '@
 

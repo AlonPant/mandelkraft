@@ -27,58 +27,333 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierSafetyGuard"
 
 class MetierSafetyGuard:
-	## metier safetyguard : garde anti-crash deterministe. verification
-	## planifiee du script racine, aucune creation de noeud, aucun reseau.
-	## typage strict, ascii sans accents.
+	[plugin]
 
-	var cible: String = "res://main.gd"
-	var verifications: int = 0
-
-	func run(args: Dictionary) -> Dictionary:
-		cible = str(args.get("cible", args.get("path", "res://main.gd")))
-		if cible == "":
-			cible = "res://main.gd"
-		verifications = 3
-		var garde: bool = ResourceLoader.exists(cible)
-		var etat: String = "present" if garde else "absent (garde activee)"
-		var r: Dictionary = {"ok": true, "resultat": "garde anti-crash : " + str(verifications) + " verification(s) sur " + cible + " : " + etat, "cible": cible, "verifications": verifications}
-		return r
+	name="mandelkraft_ai"
+	description="Mandelkraft : dock IA pour l editeur Godot (etat fournisseurs, inspection de scene, garde anti-crash)"
+	author="mandelkraft"
+	version="6.45"
+	script="mandelkraft_plugin.gd"
 
 class MetierSafetyGuard2:
-	## metier bilan : etat deterministe de la garde anti-crash.
+	@tool
+	extends EditorPlugin
 
-	var verifications: int = 0
-	var alertes: int = 0
+	## Point d entree du plugin editeur Mandelkraft : ajoute le dock
+	## Mandelkraft a l interface de l editeur, le retire proprement.
 
-	func run(args: Dictionary) -> Dictionary:
-		verifications = int(args.get("verifications", 3))
-		alertes = int(args.get("alertes", 0))
-		if verifications < 0:
-			verifications = 0
-		if alertes < 0:
-			alertes = 0
-		var jv: Variant = args.get("journal", [])
-		var evenements: int = 0
-		if jv is Array:
-			evenements = (jv as Array).size()
-		var r: Dictionary = {"ok": true, "resultat": "bilan garde : " + str(verifications) + " verification(s), " + str(alertes) + " alerte(s), " + str(evenements) + " evenement(s) journalises", "verifications": verifications, "alertes": alertes}
-		return r
+	const DOCK_SCENE: String = "res://addons/mandelkraft_ai/ui/mandelkraft_dock.tscn"
+	const DOCK_SCRIPT: String = "res://addons/mandelkraft_ai/ui/mandelkraft_dock.gd"
+
+	var dock: Control = null
+
+	func _enter_tree() -> void:
+		if ResourceLoader.exists(DOCK_SCENE):
+			var scene: PackedScene = load(DOCK_SCENE) as PackedScene
+			if scene != null:
+				dock = scene.instantiate() as Control
+		if dock == null and ResourceLoader.exists(DOCK_SCRIPT):
+			var script: Script = load(DOCK_SCRIPT) as Script
+			if script != null:
+				dock = Control.new()
+				dock.set_script(script)
+		if dock == null:
+			push_error("mandelkraft_ai : dock introuvable, plugin inactif")
+			return
+		dock.name = "Mandelkraft"
+		add_control_to_dock(EditorPlugin.DOCK_SLOT_LEFT_UL, dock)
+
+	func _exit_tree() -> void:
+		if dock != null:
+			remove_control_from_docks(dock)
+			dock.queue_free()
+			dock = null
 
 class MetierSafetyGuard3:
-	## metier reserve : tranche inactive du module garde editeur.
-	pass
+	@tool
+	extends Control
+
+	## Dock Mandelkraft de l editeur : etat des fournisseurs, inspection de
+	## la scene editee, garde anti-crash sur le script racine, console de
+	## messages. Construit en code, aucune scene obligatoire. Les actions
+	## passent par des gardes ResourceLoader.exists et retombent sur un
+	## message explicite si un module est absent.
+
+	const ROTATOR_SCRIPT: String = "res://addons/mandelkrafter/ai/net/provider_rotator.gd"
+	const INSPECTOR_SCRIPT: String = "res://addons/mandelkraft_ai/core/scene_inspector.gd"
+	const GUARD_SCRIPT: String = "res://addons/mandelkraft_ai/core/safety_guard.gd"
+
+	var sortie: RichTextLabel = null
+	var entree: LineEdit = null
+
+	func _ready() -> void:
+		var box: VBoxContainer = VBoxContainer.new()
+		box.set_anchors_preset(Control.PRESET_FULL_RECT)
+		add_child(box)
+		var titre: Label = Label.new()
+		titre.text = "Mandelkraft - assistant editeur"
+		box.add_child(titre)
+		sortie = RichTextLabel.new()
+		sortie.bbcode_enabled = false
+		sortie.scroll_following = true
+		sortie.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		box.add_child(sortie)
+		var b1: Button = Button.new()
+		b1.text = "inspecter la scene editee"
+		b1.pressed.connect(_on_inspecter)
+		box.add_child(b1)
+		var b2: Button = Button.new()
+		b2.text = "etat des fournisseurs ia"
+		b2.pressed.connect(_on_fournisseurs)
+		box.add_child(b2)
+		var b3: Button = Button.new()
+		b3.text = "verifier le script racine (garde anti-crash)"
+		b3.pressed.connect(_on_verifier)
+		box.add_child(b3)
+		entree = LineEdit.new()
+		entree.placeholder_text = "message journalise dans le dock (entree)"
+		entree.text_submitted.connect(_on_envoyer)
+		box.add_child(entree)
+		_log("dock mandelkraft pret (plugin editeur v6.50).")
+
+	func _log(ligne: String) -> void:
+		if sortie != null:
+			sortie.add_text(ligne + "\n")
+
+	func _interface_editeur() -> Object:
+		if Engine.has_singleton("EditorInterface"):
+			return Engine.get_singleton("EditorInterface")
+		return null
+
+	func _scene_racine() -> Node:
+		var ed: Object = _interface_editeur()
+		if ed == null:
+			return null
+		return ed.call("get_edited_scene_root") as Node
+
+	func _on_inspecter() -> void:
+		if not ResourceLoader.exists(INSPECTOR_SCRIPT):
+			_log("[inspection] module scene_inspector absent.")
+			return
+		var racine: Node = _scene_racine()
+		if racine == null:
+			_log("[inspection] aucune scene editee.")
+			return
+		var inspecteur: RefCounted = load(INSPECTOR_SCRIPT).new() as RefCounted
+		_log(str(inspecteur.call("inspecte", racine)))
+
+	func _on_fournisseurs() -> void:
+		if not ResourceLoader.exists(ROTATOR_SCRIPT):
+			_log("[rotator] module airotator absent (executez build_mandelkraft_airotator.ps1).")
+			return
+		var rotateur: RefCounted = load(ROTATOR_SCRIPT).new() as RefCounted
+		_log(str(rotateur.call("rapport")))
+
+	func _on_verifier() -> void:
+		if not ResourceLoader.exists(GUARD_SCRIPT):
+			_log("[garde] module safety_guard absent.")
+			return
+		var racine: Node = _scene_racine()
+		if racine == null:
+			_log("[garde] aucune scene editee.")
+			return
+		var s: Variant = racine.get_script()
+		if s == null or not (s is Script):
+			_log("[garde] la scene editee n a pas de script racine.")
+			return
+		var source: String = (s as Script).get_source_code()
+		if source == "":
+			_log("[garde] script vide ou externe : rien a verifier.")
+			return
+		var garde: RefCounted = load(GUARD_SCRIPT).new() as RefCounted
+		var r: Dictionary = garde.call("verifier_source", source)
+		var erreurs: Array = r.get("erreurs", [])
+		if (erreurs as Array).is_empty():
+			_log("[garde] script OK : aucune boucle suspecte detectee.")
+		else:
+			for e: String in erreurs:
+				_log("[garde] " + e)
+
+	func _on_envoyer(texte: String) -> void:
+		var t: String = texte.strip_edges()
+		if t == "":
+			return
+		_log("[chat] " + t + " (journalise ; le pont reseau est assure par Mandelkraft_GodotBridge.ps1).")
+		if entree != null:
+			entree.text = ""
 
 class MetierSafetyGuard4:
-	## metier reserve : tranche inactive du module garde editeur.
-	pass
+	[gd_scene load_steps=2 format=3 uid="uid://cmkaidock000045"]
+
+	[ext_resource type="Script" path="res://addons/mandelkraft_ai/ui/mandelkraft_dock.gd" id="1_mkdock"]
+
+	[node name="MandelkraftDock" type="Control"]
+	layout_mode = 3
+	anchors_preset = 15
+	anchor_right = 1.0
+	anchor_bottom = 1.0
+	grow_horizontal = 2
+	grow_vertical = 2
+	script = ExtResource("1_mkdock")
 
 class MetierSafetyGuard5:
-	## metier reserve : tranche inactive du module garde editeur.
-	pass
+	## detection d une boucle while true sans sortie. Pur calcul, aucun
+	## acces disque ni reseau ; horloge injectable pour les tests.
+
+	const MAX_RECURSION_DEPTH: int = 50
+	const MAX_EXECUTION_TIME_MS: float = 3000.0
+
+	var horloge: Callable = Callable()
+	var gardes: int = 0
+	var refus_profondeur: int = 0
+	var refus_temps: int = 0
+	var boucles_detectees: int = 0
+
+	func _ms() -> float:
+		if horloge.is_valid():
+			return float(horloge.call())
+		return float(Time.get_ticks_msec())
+
+	func profondeur_ok(profondeur: int) -> bool:
+		return profondeur <= MAX_RECURSION_DEPTH
+
+	func temps_ok(debut_ms: float) -> bool:
+		return (_ms() - debut_ms) <= MAX_EXECUTION_TIME_MS
+
+	func garde(profondeur: int, debut_ms: float) -> Dictionary:
+		gardes += 1
+		if not profondeur_ok(profondeur):
+			refus_profondeur += 1
+			return {"ok": false, "erreur": "profondeur de recursion au-dela du plafond : " + str(profondeur)}
+		if not temps_ok(debut_ms):
+			refus_temps += 1
+			return {"ok": false, "erreur": "temps d execution au-dela du plafond : " + str(int(_ms() - debut_ms)) + " ms"}
+		return {"ok": true, "erreur": ""}
+
+	func statistiques() -> Dictionary:
+		## compteurs d activite de la garde depuis le dernier remise_a_zero.
+		return {"gardes": gardes, "refus_profondeur": refus_profondeur, "refus_temps": refus_temps, "boucles_detectees": boucles_detectees}
+
+	func remise_a_zero() -> void:
+		gardes = 0
+		refus_profondeur = 0
+		refus_temps = 0
+		boucles_detectees = 0
+
+	func verifier_source(source: String) -> Dictionary:
+		var erreurs: Array = []
+		var lignes: PackedStringArray = source.split("\n")
+		var i: int = 0
+		while i < lignes.size():
+			var compact: String = _sans_commentaire(lignes[i]).strip_edges()
+			if compact.begins_with("while") and compact.contains("true"):
+				if not _boucle_gardee(lignes, i):
+					erreurs.append("ligne " + str(i + 1) + " : boucle while true sans break visible")
+					boucles_detectees += 1
+			i += 1
+		return {"ok": erreurs.is_empty(), "erreur": "", "erreurs": erreurs}
+
+	func _sans_commentaire(ligne: String) -> String:
+		var pos: int = ligne.find("#")
+		if pos < 0:
+			return ligne
+		return ligne.substr(0, pos)
+
+	func _boucle_gardee(lignes: PackedStringArray, index: int) -> bool:
+		var prof: int = _indentation(lignes[index])
+		var j: int = index + 1
+		while j < lignes.size():
+			var l: String = lignes[j]
+			if l.strip_edges() == "":
+				j += 1
+				continue
+			if _indentation(l) <= prof:
+				return false
+			var code: String = _sans_commentaire(l).strip_edges()
+			if code == "break" or code.begins_with("break "):
+				return true
+			j += 1
+		return false
+
+	func _indentation(ligne: String) -> int:
+		var n: int = 0
+		for i: int in ligne.length():
+			if ligne.unicode_at(i) == 9:
+				n += 1
+			else:
+				return n
+		return n
 
 class MetierSafetyGuard6:
-	## metier reserve : tranche inactive du module garde editeur.
-	pass
+	## Aucune dependance a l editeur : testable headless avec des noeuds
+	## construits a la main. Lecture seule : aucun noeud modifie.
+
+	const PROFONDEUR_MAX: int = 8
+	const MAX_NOEUDS: int = 2000
+
+	func hierarchie(racine: Node, profondeur_max: int = PROFONDEUR_MAX) -> PackedStringArray:
+		var lignes: PackedStringArray = PackedStringArray()
+		if racine == null:
+			return lignes
+		_parcours(racine, 0, clampi(profondeur_max, 1, PROFONDEUR_MAX), lignes)
+		return lignes
+
+	func _parcours(noeud: Node, profondeur: int, profondeur_max: int, lignes: PackedStringArray) -> void:
+		if lignes.size() >= MAX_NOEUDS:
+			return
+		var indent: String = ""
+		for i: int in range(profondeur):
+			indent += "  "
+		lignes.append(indent + str(noeud.name) + " (" + noeud.get_class() + ")")
+		if profondeur >= profondeur_max:
+			if noeud.get_child_count() > 0:
+				lignes.append(indent + "  ...")
+			return
+		for enfant: Node in noeud.get_children():
+			_parcours(enfant, profondeur + 1, profondeur_max, lignes)
+
+	func proprietes(noeud: Node) -> Dictionary:
+		var d: Dictionary = {"nom": str(noeud.name), "classe": noeud.get_class(), "enfants": noeud.get_child_count()}
+		if noeud is Node2D:
+			var n2: Node2D = noeud as Node2D
+			d["position"] = n2.position
+			d["rotation"] = n2.rotation
+			d["scale"] = n2.scale
+		if noeud is Node3D:
+			var n3: Node3D = noeud as Node3D
+			d["position_3d"] = n3.position
+			d["rotation_3d"] = n3.rotation
+		if noeud is Control:
+			var ct: Control = noeud as Control
+			d["taille"] = ct.size
+			d["visible"] = ct.visible
+		return d
+
+	func compte_noeuds(racine: Node) -> Dictionary:
+		## compte les noeuds de l arbre et la profondeur maximale, sans rendu texte.
+		var d: Dictionary = {"total": 0, "profondeur_max": 0}
+		if racine == null:
+			return d
+		_compte(racine, 0, d)
+		return d
+
+	func _compte(noeud: Node, profondeur: int, d: Dictionary) -> void:
+		d["total"] = int(d["total"]) + 1
+		if profondeur > int(d["profondeur_max"]):
+			d["profondeur_max"] = profondeur
+		for enfant: Node in noeud.get_children():
+			_compte(enfant, profondeur + 1, d)
+
+	func inspecte(racine: Node) -> String:
+		if racine == null:
+			return "inspection : arbre vide"
+		var lignes: PackedStringArray = hierarchie(racine)
+		var rapport: String = "inspection : " + str(lignes.size()) + " noeud(s)\n"
+		for l: String in lignes:
+			rapport += l + "\n"
+		return rapport
+
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
@@ -270,7 +545,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -334,6 +608,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$SafetyGuardTest = @'
 extends RefCounted
 func test_safetyguard_run() -> String:
 	var k: SafetyGuard = SafetyGuard.new()
@@ -530,8 +805,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/editorplugin.gd" $SafetyGuard
@@ -548,200 +821,3 @@ $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage"
 $ntests = ([regex]::Matches($SafetyGuardTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[EDITORPLUGIN] err tests ($ntests != 25)" }
 if ($problemes -gt 0) { Write-Host "[EDITORPLUGIN] v18b-1150 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[EDITORPLUGIN] v18b-1150 termine : module + test + verification OK - 13 TOOL(s) - 25 tests"
-
-extends RefCounted
-func test_safetyguard_run() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var r: Dictionary = k.run({"action": "safetyguard_run"})
-	if not bool(r.get("ok", false)): return "safetyguard_run : " + str(r.get("error", ""))
-	if str(r.get("resultat", "")).strip_edges() == "":
-		return "safetyguard_run : resultat vide"
-	return ""
-func test_safetyguard_bilan() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var r: Dictionary = k.run({"action": "safetyguard_bilan"})
-	if not bool(r.get("ok", false)): return "safetyguard_bilan : " + str(r.get("error", ""))
-	if str(r.get("resultat", "")).strip_edges() == "":
-		return "safetyguard_bilan : resultat vide"
-	return ""
-func test_configurer() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
-	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("mode = strict"):
-		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
-	return ""
-func test_journal() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	k.run({"action": "safetyguard_run"})
-	var r: Dictionary = k.run({"action": "journal"})
-	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("evenement"):
-		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
-	return ""
-func test_export_etat() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	k.run({"action": "safetyguard_run"})
-	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("v18b-1150"):
-		return "export_etat sans version : " + str(r.get("resultat", ""))
-	return ""
-func test_export_json() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	k.run({"action": "safetyguard_run"})
-	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
-	if str(r.get("resultat", "")).substr(0, 1) != "{":
-		return "export_etat : JSON inattendu"
-	return ""
-func test_recherche() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	k.run({"action": "safetyguard_run"})
-	var r: Dictionary = k.run({"action": "recherche", "motif": "safetyguard_run"})
-	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("safetyguard_run"):
-		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
-	return ""
-func test_recherche_vide() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var r: Dictionary = k.run({"action": "recherche", "motif": "zz_inexistant_zz"})
-	if not bool(r.get("ok", false)): return "recherche vide : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("0 correspondance(s)"):
-		return "recherche vide : comptage inattendu : " + str(r.get("resultat", ""))
-	return ""
-func test_version() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("v18b-1150"):
-		return "version inattendue : " + str(r.get("resultat", ""))
-	return ""
-func test_aide() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
-	for outil: String in ["safetyguard_run", "safetyguard_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "reset", "version"]:
-		if not str(r.get("resultat", "")).contains(outil):
-			return "aide sans " + outil
-	return ""
-func test_reset() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	k.run({"action": "safetyguard_run"})
-	k.run({"action": "configurer", "cle": "cle_test", "valeur": "v"})
-	var rep: String = k.reset_etat()
-	if rep != "etat reinitialise":
-		return "reset : " + rep
-	return ""
-func test_double_reset() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var rep1: String = k.reset_etat()
-	var rep2: String = k.reset_etat()
-	if rep1 != "etat reinitialise" or rep2 != "etat reinitialise":
-		return "double reset : " + rep1 + " / " + rep2
-	return ""
-func test_action_inconnue() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var r: Dictionary = k.run({"action": "action_inexistante"})
-	if bool(r.get("ok", true)): return "action inconnue acceptee"
-	return ""
-func test_rapport() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	k.run({"action": "safetyguard_run"})
-	var rep: String = k.rapport()
-	if rep.strip_edges() == "":
-		return "rapport vide"
-	for marqueur: String in ["stats", "journal", "outils disponibles"]:
-		if not rep.contains(marqueur):
-			return "rapport sans " + marqueur
-	return ""
-func test_self_test() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var rep: String = k.self_test()
-	if rep != "":
-		return "self_test : " + rep
-	return ""
-func test_determinisme() -> String:
-	var k1: SafetyGuard = SafetyGuard.new()
-	var r1: Dictionary = k1.run({"action": "safetyguard_run"})
-	var k2: SafetyGuard = SafetyGuard.new()
-	var r2: Dictionary = k2.run({"action": "safetyguard_run"})
-	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
-		return "determinisme : appel en echec"
-	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
-		return "determinisme : resultats differents"
-	return ""
-func test_stats() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	k.run({"action": "safetyguard_run"})
-	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + str(k.stats["actions"])
-	if k.journal.is_empty():
-		return "stats : journal vide"
-	return ""
-func test_journal_borne() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var n: int = 70
-	var i: int = 0
-	while i < n:
-		k.run({"action": "version"})
-		i += 1
-	if k.journal.size() > 64:
-		return "journal non borne : " + str(k.journal.size())
-	return ""
-func test_statistiques() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var r: Dictionary = k.run({"action": "statistiques"})
-	if not bool(r.get("ok", false)): return "statistiques : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("actions : 0"):
-		return "statistiques : compteur inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("taux de reussite : 0 %"):
-		return "statistiques : taux inattendu : " + str(r.get("resultat", ""))
-	return ""
-func test_paliers() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var r: Dictionary = k.run({"action": "paliers"})
-	if not bool(r.get("ok", false)): return "paliers : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("plafond : 128"):
-		return "paliers : plafond absent : " + str(r.get("resultat", ""))
-	return ""
-func test_audit() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var r: Dictionary = k.run({"action": "audit"})
-	if not bool(r.get("ok", false)): return "audit : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("tout conforme"):
-		return "audit : verifications incompletes : " + str(r.get("resultat", ""))
-	return ""
-func test_calibrage() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var r: Dictionary = k.run({"action": "calibrage"})
-	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("items : 3"):
-		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("mots : 8"):
-		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
-	return ""
-func test_calibrage_refus() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var r: Dictionary = k.run({"action": "calibrage", "probe": ""})
-	if bool(r.get("ok", true)): return "calibrage : probe vide accepte"
-	return ""
-func test_actions_complete() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	for a: String in ["safetyguard_run", "safetyguard_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
-		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
-	return ""
-func test_plafond() -> String:
-	var k: SafetyGuard = SafetyGuard.new()
-	var refus_vus: int = 0
-	var i: int = 0
-	while i < 70:
-		var r: Dictionary = k.run({"action": "configurer", "cle": "cle_" + str(i), "valeur": "v"})
-		if not bool(r.get("ok", false)):
-			refus_vus += 1
-		i += 1
-	if refus_vus < 1:
-		return "plafond config non enforce : " + str(refus_vus)
-	return ""

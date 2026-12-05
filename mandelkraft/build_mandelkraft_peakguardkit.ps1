@@ -16,8 +16,8 @@
 #       var pg: RefCounted = load(pg_path).new()
 #       var pg_res: Dictionary = pg.call("run", args)
 #       if not bool(pg_res.get("ok", false)):
-#           return "ERROR: " + str(pg_res.get("error", ""))
-#       return "OK: " + str(pg_res.get("resultat", ""))
+#           return "ERROR: " + String(pg_res.get("error", ""))
+#       return "OK: " + String(pg_res.get("resultat", ""))
 
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
@@ -203,7 +203,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus", action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -276,6 +275,7 @@ func _sauver() -> bool:
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
 '@
 
+$PeakGuardTest = @'
 extends SceneTree
 
 var echecs: int = 0
@@ -403,8 +403,6 @@ func test_import_invalide() -> bool:
 	if bool(r2.get("ok", true)):
 		return false
 	return true
-	return true
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/peak_guard.gd" $PeakGuard

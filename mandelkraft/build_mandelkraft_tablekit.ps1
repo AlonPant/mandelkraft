@@ -95,7 +95,7 @@ func render(entetes: Array, lignes: Array, largeur_max: int = MAX_CELLULE) -> Di
 	sortie.append(ligne_h)
 	sortie.append(separateur)
 	for ligne: Variant in lignes:
-		var vals: Array = ligne as Array
+		vals = ligne as Array
 		var l2: String = "|"
 		for i: int in range(vals.size()):
 			l2 += " " + _cellule(vals[i], int(largeurs[i])) + " |"
@@ -244,6 +244,7 @@ const MAX_COLONNES: int = 64
 const MAX_CELLULE: int = 4000
 
 func parse(texte: String, delimiteur: String = ",") -> Dictionary:
+	var lignes: Array = []
 	var out: Dictionary = {"ok": false, "error": "", "lignes": [], "nb_lignes": 0}
 	if delimiteur.length() != 1:
 		out["error"] = "le delimiteur doit etre un seul caractere"
@@ -251,7 +252,6 @@ func parse(texte: String, delimiteur: String = ",") -> Dictionary:
 	if texte.is_empty():
 		out["error"] = "texte vide"
 		return out
-	var lignes: Array = []
 	var ligne: Array = []
 	var cellule: String = ""
 	var cite: bool = false

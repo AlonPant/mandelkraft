@@ -33,10 +33,10 @@ class MetierDocCov:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["doccov_report", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"doccov_report": "_t_doccov_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_doccov_report(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("modules", "")).strip_edges()
-		if txt == "":
-			txt = "m1:2/5,m2:4/4"
 		if txt == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "modules attendus : modules=m1:2/5,m2:4/4"}
@@ -61,8 +61,6 @@ class MetierDocCov:
 		return {"ok": true, "resultat": rapport, "error": ""}
 	func detail_rapport() -> String:
 		return "couverture de documentation : methodes documentees / totales"
-	const ACTIONS: Array = ["doccov_report", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"doccov_report": "_t_doccov_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -150,8 +148,7 @@ func _t_doccov_report(args: Dictionary) -> Dictionary:
 	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_doccov_report_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierDocCov = MetierDocCov.new()
-	var rs: String = met.self_test()
-	var rep: Dictionary = {"ok": rs == "", "resultat": rs, "error": rs}
+	var rep: Dictionary = met.self_test()
 	if bool(rep.get("ok", false)):
 		entrees.append("doccov_report_bilan : metier sain")
 		var rb: String = str(rep.get("resultat", ""))
@@ -297,7 +294,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -361,6 +357,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$DocCovTest = @'
 extends RefCounted
 func test_doccov_report() -> String:
 	var k: DocCov = DocCov.new()
@@ -557,8 +554,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/doccovkit.gd" $DocCov

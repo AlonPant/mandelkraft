@@ -24,7 +24,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _taux(donnees: Array) -> float:
@@ -38,7 +38,7 @@ func _taux(donnees: Array) -> float:
 
 func _t_trustscore_record(args: Dictionary) -> Dictionary:
 	## enregistre une decision de l agent et son sort (approuvee, corrigee).
-	var action_faite: String = String(args.get("action_faite", "")).strip_edges()
+	var action_faite: String = str(args.get("action_faite", "")).strip_edges()
 	var approuvee: bool = bool(args.get("approuvee", false))
 	var corrigee: bool = bool(args.get("corrigee", false))
 	if action_faite == "":
@@ -103,34 +103,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "trustscore_record", "action_faite": "patch", "approuvee": true})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("record en echec")
-var r2: Dictionary = run({"action": "trustscore_report"})
-if not bool(r2.get("ok", false)) or absf(float(r2.get("taux", 0.0)) - 100.0) > 0.01:
-	echecs += 1
-	notes.append("taux approbation attendu")
-var r3: Dictionary = run({"action": "trustscore_record", "action_faite": ""})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("action vide acceptee")
-	var rex: Dictionary = run({"action": "trustscore_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_trustscore_record({"action_faite": "patch", "approuvee": true})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: TrustScore = TrustScore.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("record en echec")
+	var r2: Dictionary = _t_trustscore_report({})
+	if not bool(r2.get("ok", false)) or absf(float(r2.get("taux", 0.0)) - 100.0) > 0.01:
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("taux approbation attendu")
+	var r3: Dictionary = _t_trustscore_record({"action_faite": ""})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("action vide acceptee")
+		var rex: Dictionary = _t_trustscore_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: TrustScore = TrustScore.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "decisions": decisions, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("decisions") and typeof(d["decisions"]) == TYPE_ARRAY:
 		decisions = d["decisions"]
@@ -144,7 +144,7 @@ func _t_trustscore_export(args: Dictionary) -> Dictionary:
 
 func _t_trustscore_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

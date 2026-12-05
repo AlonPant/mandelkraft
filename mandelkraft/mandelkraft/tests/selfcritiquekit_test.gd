@@ -34,7 +34,7 @@ func test_conforme() -> bool:
 	var k: SelfCritique = _k()
 	k.run({"action": "selfcritique_define", "critere": "tests", "motcle": "tests:"})
 	var r: Dictionary = k.run({"action": "selfcritique_run", "livrable": "patch tests: ok"})
-	if not String(r.get("resultat", "")).contains("conforme"):
+	if not str(r.get("resultat", "")).contains("conforme"):
 		return false
 	return true
 
@@ -42,7 +42,7 @@ func test_probleme_detecte() -> bool:
 	var k: SelfCritique = _k()
 	k.run({"action": "selfcritique_define", "critere": "tests", "motcle": "tests:", "gravite": "majeur"})
 	var r: Dictionary = k.run({"action": "selfcritique_run", "livrable": "patch sans tests"})
-	if not String(r.get("resultat", "")).contains("tests (majeur)"):
+	if not str(r.get("resultat", "")).contains("tests (majeur)"):
 		return false
 	return true
 
@@ -50,7 +50,7 @@ func test_action_proposee() -> bool:
 	var k: SelfCritique = _k()
 	k.run({"action": "selfcritique_define", "critere": "docs", "motcle": "docs:"})
 	var r: Dictionary = k.run({"action": "selfcritique_run", "livrable": "code seul"})
-	if not String(r.get("resultat", "")).contains("action proposee : completer docs"):
+	if not str(r.get("resultat", "")).contains("action proposee : completer docs"):
 		return false
 	return true
 
@@ -71,7 +71,7 @@ func test_livrable_manquant() -> bool:
 func test_sans_criteres() -> bool:
 	var k: SelfCritique = _k()
 	var r: Dictionary = k.run({"action": "selfcritique_run", "livrable": "x"})
-	if not String(r.get("resultat", "")).contains("aucun critere"):
+	if not str(r.get("resultat", "")).contains("aucun critere"):
 		return false
 	return true
 
@@ -96,12 +96,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "selfcritique_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: SelfCritique = SelfCritique.new("user://t_selfcritiquekit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "selfcritique_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "selfcritique_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

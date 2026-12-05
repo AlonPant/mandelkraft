@@ -1,0 +1,1 @@
+kit: 25894\nvolet: 259\nlot: 2590\nnomkit: quetschelogkit\ngdb: quetschelog\nchemin: ia/quetsche/quetschelog.gd\nversion: 26893\nden: 26000\nresume: Quetsches de lorraine : journal avec rotation et lecture rejouable pour la famille quetsche, acteur direct du volet 259.\noutils: quetschelog_run, quetschelog_report\n

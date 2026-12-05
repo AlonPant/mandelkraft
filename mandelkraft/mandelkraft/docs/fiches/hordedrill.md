@@ -1,0 +1,10 @@
+kit=13563
+ver=14562
+den=14000
+lot=1357.2
+volet=136
+nomkit=hordedrillkit
+gdb=hordedrill
+cls=HORDEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/horde/hordedrill.gd
+resume=metier hordedrill : Hordes de maquette : exercice complet de bout en bout avec rapport pour la famille horde, acteur direct du volet 136.

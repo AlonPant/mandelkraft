@@ -74,9 +74,9 @@ func test_taux_par_type() -> bool:
 	var r: Dictionary = k.run({"action": "streak_report"})
 	if not bool(r.get("ok", false)):
 		return false
-	if not String(r.get("resultat", "")).contains("a : 1/2"):
+	if not str(r.get("resultat", "")).contains("a : 1/2"):
 		return false
-	if not String(r.get("resultat", "")).contains("b : 1/1"):
+	if not str(r.get("resultat", "")).contains("b : 1/1"):
 		return false
 	return true
 
@@ -85,7 +85,7 @@ func test_report_vide() -> bool:
 	var r: Dictionary = k.run({"action": "streak_report"})
 	if not bool(r.get("ok", false)):
 		return false
-	if not String(r.get("resultat", "")).contains("serie courante : 0"):
+	if not str(r.get("resultat", "")).contains("serie courante : 0"):
 		return false
 	return true
 
@@ -110,12 +110,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "streak_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Streak = Streak.new("user://t_streakkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "streak_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "streak_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

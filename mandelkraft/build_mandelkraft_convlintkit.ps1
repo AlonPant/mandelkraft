@@ -33,6 +33,8 @@ class MetierConvLint:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["convlint_check", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"convlint_check": "_t_convlint_check", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _walrus() -> String:
 		return char(58) + char(61)
 	func _t_convlint_check(args: Dictionary) -> Dictionary:
@@ -61,8 +63,6 @@ class MetierConvLint:
 		return {"ok": true, "resultat": "\n".join(problemes.slice(0, 10)), "error": ""}
 	func detail_rapport() -> String:
 		return "lint des conventions : ascii, walrus, indentation, mots cles"
-	const ACTIONS: Array = ["convlint_check", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"convlint_check": "_t_convlint_check", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -150,8 +150,7 @@ func _t_convlint_check(args: Dictionary) -> Dictionary:
 	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_convlint_check_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierConvLint = MetierConvLint.new()
-	var rs: String = met.self_test()
-	var rep: Dictionary = {"ok": rs == "", "resultat": rs, "error": rs}
+	var rep: Dictionary = met.self_test()
 	if bool(rep.get("ok", false)):
 		entrees.append("convlint_check_bilan : metier sain")
 		var rb: String = str(rep.get("resultat", ""))
@@ -297,7 +296,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -361,6 +359,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$ConvLintTest = @'
 extends RefCounted
 func test_convlint_check() -> String:
 	var k: ConvLint = ConvLint.new()
@@ -557,8 +556,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/convlintkit.gd" $ConvLint

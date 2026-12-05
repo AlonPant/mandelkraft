@@ -1,0 +1,6 @@
+[PROFMARKKIT - integration v1.7 (fiche 1281, lot 129)]
+agentcorekit : dispatcher Nom == 'PROFMARKKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/prof_mark.gd')
+TOOL profmark_mark -> _h_set (mode add, plafond 256)
+TOOL profmark_report -> _h_report
+cmdkit COMMANDS : /profmarkkit
+i18n fr/en : 2 cles 'PROFMARKKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

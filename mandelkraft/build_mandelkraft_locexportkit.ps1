@@ -33,14 +33,12 @@ class MetierLocExport:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["locexport_set", "locexport_export", "locexport_import", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"locexport_set": "_t_locexport_set", "locexport_export": "_t_locexport_export", "locexport_import": "_t_locexport_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_locexport_set(args: Dictionary) -> Dictionary:
 		var langue: String = str(args.get("langue", "")).strip_edges().to_lower()
 		var cle: String = str(args.get("cle", "")).strip_edges()
 		var valeur: String = str(args.get("valeur", "")).strip_edges()
-		if langue == "":
-			langue = "demo"
-		if cle == "":
-			cle = "demo"
 		if langue == "" or cle == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : langue=<code>;cle=<cle>;valeur=<texte>"}
@@ -51,8 +49,6 @@ class MetierLocExport:
 		return {"ok": true, "resultat": langue + "." + cle + " = " + valeur, "error": ""}
 	func _t_locexport_export(args: Dictionary) -> Dictionary:
 		var langue: String = str(args.get("langue", "")).strip_edges().to_lower()
-		if langue == "":
-			langue = "fr"
 		if langue == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "langue attendue : langue=<code>"}
@@ -79,8 +75,6 @@ class MetierLocExport:
 		return {"ok": true, "resultat": str(n) + " cle(s) importee(s) en " + langue, "error": ""}
 	func detail_rapport() -> String:
 		return "langues : " + str(config.size())
-	const ACTIONS: Array = ["locexport_set", "locexport_export", "locexport_import", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"locexport_set": "_t_locexport_set", "locexport_export": "_t_locexport_export", "locexport_import": "_t_locexport_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -361,7 +355,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -425,6 +418,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$LocExportTest = @'
 extends RefCounted
 func test_locexport_set() -> String:
 	var k: LocExport = LocExport.new()
@@ -621,7 +615,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/locexportkit.gd" $LocExport

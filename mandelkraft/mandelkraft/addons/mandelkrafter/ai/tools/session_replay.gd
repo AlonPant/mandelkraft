@@ -17,7 +17,7 @@ func _t_sessionreplay_play(args: Dictionary) -> Dictionary:
 	var i: int = debut - 1
 	while i < fin:
 		var e: Dictionary = entrees[i]
-		parties.append(str(i + 1) + ". " + String(e["prompt"]) + " -> " + String(e["reponse"]))
+		parties.append(str(i + 1) + ". " + str(e["prompt"]) + " -> " + str(e["reponse"]))
 		i += 1
 	return {"ok": true, "resultat": "\n".join(parties), "error": ""}
 func detail_rapport() -> String:
@@ -25,19 +25,19 @@ func detail_rapport() -> String:
 func _t_sessionreplay_record(args: Dictionary) -> Dictionary:
 	var champs: Array = ["prompt", "reponse"]
 	for c: String in champs:
-		if String(args.get(c, "")).strip_edges() == "":
+		if str(args.get(c, "")).strip_edges() == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "champ requis manquant : " + c}
 	var e: Dictionary = {"date": _horodatage()}
 	for c: String in champs:
-		e[c] = String(args.get(c, "")).strip_edges()
+		e[c] = str(args.get(c, "")).strip_edges()
 	if entrees.size() >= PLAFOND:
 		entrees.pop_at(0)
 	entrees.append(e)
 	_sauver()
 	return {"ok": true, "resultat": "entree ajoutee (" + str(entrees.size()) + "/" + str(PLAFOND) + ")", "error": ""}
 const ACTIONS: Array = ["sessionreplay_record", "sessionreplay_play", "aide", "reset", "version"]
-const METHODS: Dictionary = {"sessionreplay_record": "_t_sessionreplay_record", "sessionreplay_play": "_t_sessionreplay_play", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+const METHODS: Dictionary = {"sessionreplay_record": "_t_sessionreplay_record", "sessionreplay_play": "_t_sessionreplay_play", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -55,11 +55,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -78,7 +78,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -119,7 +119,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"

@@ -22,8 +22,8 @@
 #        var pm_a: RefCounted = load(pm_a_path).new()
 #        var pm_a_res: Dictionary = pm_a.call("run", args)
 #        if not bool(pm_a_res.get("ok", false)):
-#            return "ERROR: " + str(pm_a_res.get("error", ""))
-#        return "OK: " + str(pm_a_res.get("resultat", ""))
+#            return "ERROR: " + String(pm_a_res.get("error", ""))
+#        return "OK: " + String(pm_a_res.get("resultat", ""))
 #    "pinmem_list": (meme pattern avec addons/mandelkrafter/ai/core/pinmem_list.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -190,12 +190,11 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "addons/mandelkrafter/ai/core/pinmem_add.gd" $PinmemAdd
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/pinmem_add.gd" $PinmemAdd
 
 # 2. pinmem_list.gd : TOOL pinmem_list
 # ---------------------------------------------------------------------------
 $PinmemList = @'
-class_name PinMemList
 class_name PinMemList
 extends RefCounted
 ## pinmem_list : consultation des epingles memoire (module pinmemkit).
@@ -314,8 +313,8 @@ func self_test() -> Dictionary:
 		notes.append("tri alphabetique : azerty attendu en premier")
 	DirAccess.remove_absolute(chemin)
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
+'@
 
-
-Write-FileUtf8 "addons/mandelkrafter/ai/core/pinmem_list.gd" $PinmemList
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/pinmem_list.gd" $PinmemList
 
 Write-Host "[PINMEMKIT] termine." -ForegroundColor Cyan

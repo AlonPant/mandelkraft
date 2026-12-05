@@ -1,0 +1,10 @@
+kit=13061
+ver=14060
+den=14000
+lot=1307
+volet=131
+nomkit=kimonoguardkit
+gdb=kimonoguard
+cls=KIMONOGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/kimono/kimonoguard.gd
+resume=metier kimonoguard : Kimonos de pulpe : sentinelle a seuils avec reprise mesuree pour la famille kimono, acteur direct du volet 131.

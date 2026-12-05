@@ -1,0 +1,10 @@
+kit=13227
+ver=14226
+den=14000
+lot=1323.6
+volet=133
+nomkit=cantaldrillkit
+gdb=cantaldrill
+cls=CANTALDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/cantal/cantaldrill.gd
+resume=metier cantaldrill : Cantals de charpente : exercice complet de bout en bout avec rapport pour la famille cantal, acteur direct du volet 133.

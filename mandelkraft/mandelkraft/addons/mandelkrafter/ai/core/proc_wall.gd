@@ -12,7 +12,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_procwall_set(args: Dictionary) -> Dictionary:
-	var executable: String = String(args.get("executable", "")).strip_edges()
+	var executable: String = str(args.get("executable", "")).strip_edges()
 	if executable == "" or executable.length() > 60 or executable.contains(".."):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "executable requis (60 car max, sans remontee)"}
@@ -24,7 +24,7 @@ func _t_procwall_set(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "executable autorise : " + executable, "error": ""}
 
 func _t_procwall_check(args: Dictionary) -> Dictionary:
-	var executable: String = String(args.get("executable", "")).strip_edges()
+	var executable: String = str(args.get("executable", "")).strip_edges()
 	if executable == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "executable requis"}
@@ -87,7 +87,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -124,7 +124,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

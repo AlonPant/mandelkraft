@@ -328,12 +328,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:

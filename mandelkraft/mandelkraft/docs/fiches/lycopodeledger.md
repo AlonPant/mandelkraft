@@ -1,0 +1,10 @@
+kit=13690
+ver=14689
+den=14000
+lot=1369.9
+volet=137
+nomkit=lycopodeledgerkit
+gdb=lycopodeledger
+cls=LYCOPODELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/lycopode/lycopodeledger.gd
+resume=metier lycopodeledger : Lycopodes de papier : etat des evenements horodate pour la famille lycopode, acteur direct du volet 137.

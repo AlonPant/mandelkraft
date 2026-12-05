@@ -34,12 +34,12 @@ class MetierMissionRepo:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var templates: Dictionary = {}
+	const ACTIONS: Array = ["missionrepo_list", "missionrepo_run", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"missionrepo_list": "_t_missionrepo_list", "missionrepo_run": "_t_missionrepo_run", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func enregistrer(nom: String, objectif: String) -> void:
 		templates[nom] = objectif
 	func _t_missionrepo_run(args: Dictionary) -> Dictionary:
 		var nom: String = str(args.get("template", "")).strip_edges()
-		if nom == "":
-			nom = "demo"
 		if nom == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "template attendu : template=<nom>"}
@@ -62,8 +62,6 @@ class MetierMissionRepo:
 			i += 1
 		if parties.is_empty(): return {"ok": true, "resultat": "(vide)", "error": ""}
 		return {"ok": true, "resultat": "\n".join(parties), "error": ""}
-	const ACTIONS: Array = ["missionrepo_list", "missionrepo_run", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"missionrepo_list": "_t_missionrepo_list", "missionrepo_run": "_t_missionrepo_run", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -345,7 +343,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -409,6 +406,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$MissionRepoTest = @'
 extends RefCounted
 func test_missionrepo_list() -> String:
 	var k: MissionRepo = MissionRepo.new()
@@ -605,7 +603,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/missionrepokit.gd" $MissionRepo

@@ -1,0 +1,1 @@
+kit: 25972\nvolet: 260\nlot: 2598\nnomkit: ravindrillkit\ngdb: ravindrill\nchemin: ia/ravin/ravindrill.gd\nversion: 26971\nden: 26000\nresume: Ravins de causse : exercice complet de bout en bout avec rapport pour la famille ravin, acteur direct du volet 260.\noutils: ravindrill_run, ravindrill_report\n

@@ -1,0 +1,10 @@
+kit=13967
+ver=14966
+den=14000
+lot=1397.6
+volet=140
+nomkit=pomadelogkit
+gdb=pomadelog
+cls=POMADELOGKIT
+chemin=addons/mandelkrafter/ai/kits/pomade/pomadelog.gd
+resume=metier pomadelog : Pomades de tamis : journal avec rotation et lecture rejouable pour la famille pomade, acteur direct du volet 140.

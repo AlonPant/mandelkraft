@@ -16,7 +16,7 @@
 #  TOOL validate_project deja dispatche par agentcorekit v6.9 (interface
 #  amont inchangee ; champs supplementaires ignores par l ancien dispatch).
 #  BRANCHES DISPATCH pour les nouveautes (a coller dans _execute_tool) :
-#    "dep_check": (meme pattern avec addons/mandelkrafter/ai/tools/dep_check.gd)
+#    "dep_check": (même pattern avec addons/mandelkrafter/ai/tools/dep_check.gd)
 #    "module_test_all": (snippet complet dans la section Integration)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -233,7 +233,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "addons/mandelkrafter/ai/tools/project_validator.gd" $ProjectValidator
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/project_validator.gd" $ProjectValidator
 
 # 2. dep_check.gd : TOOL dep_check (compagnon v3.0)
 # ---------------------------------------------------------------------------
@@ -291,6 +291,7 @@ func _extraire(chemin: String, references: Dictionary) -> void:
 
 func run(args: Dictionary) -> Dictionary:
 	var racine: String = str(args.get("racine", "res://"))
+	var orphelins: PackedStringArray = PackedStringArray()
 	var chercher_orphelins: bool = str(args.get("orphelins", "1")) == "1"
 	var scripts: PackedStringArray = PackedStringArray()
 	var references: Dictionary = {}
@@ -301,7 +302,6 @@ func run(args: Dictionary) -> Dictionary:
 		if not FileAccess.file_exists(ref) and not DirAccess.dir_exists_absolute(ref):
 			for src_v in references[ref]:
 				manquantes.append({"file": str(src_v), "ref": ref})
-	var orphelins: PackedStringArray = PackedStringArray()
 	if chercher_orphelins:
 		for s_v in scripts:
 			var s: String = str(s_v)
@@ -362,6 +362,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "addons/mandelkrafter/ai/tools/dep_check.gd" $DepCheck
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/dep_check.gd" $DepCheck
 
 Write-Host "[VALIDATOR] termine." -ForegroundColor Cyan

@@ -1,0 +1,10 @@
+kit=13168
+ver=14167
+den=14000
+lot=1317.7
+volet=132
+nomkit=barbeaupickkit
+gdb=barbeaupick
+cls=BARBEAUPICKKIT
+chemin=addons/mandelkrafter/ai/kits/barbeau/barbeaupick.gd
+resume=metier barbeaupick : Barbeaux de braise : echantillonneur selectif pondere pour la famille barbeau, acteur direct du volet 132.

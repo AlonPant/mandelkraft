@@ -1,0 +1,1 @@
+kit: 25873\nvolet: 259\nlot: 2588\nnomkit: quartzplankkit\ngdb: quartzplank\nchemin: ia/quartz/quartzplank.gd\nversion: 26872\nden: 26000\nresume: Quartz de filon : cadre de resultats planifies et revus pour la famille quartz, acteur direct du volet 259.\noutils: quartzplank_run, quartzplank_report\n

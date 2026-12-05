@@ -1,0 +1,10 @@
+kit=13754
+ver=14753
+den=14000
+lot=1376.3
+volet=138
+nomkit=mosaiquedrillkit
+gdb=mosaiquedrill
+cls=MOSAIQUEDRILLKIT
+chemin=addons/mandelkrafter/ai/kits/mosaique/mosaiquedrill.gd
+resume=metier mosaiquedrill : Mosaiques de pinceau : exercice complet de bout en bout avec rapport pour la famille mosaique, acteur direct du volet 138.

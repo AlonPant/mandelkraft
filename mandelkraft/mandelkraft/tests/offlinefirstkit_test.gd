@@ -33,7 +33,7 @@ func _k() -> OfflineFirst:
 func test_declaration() -> bool:
 	var k: OfflineFirst = _k()
 	var r: Dictionary = k.run({"action": "offlinefirst_audit", "fonctionnalite": "chat", "chemin": "local"})
-	if not String(r.get("resultat", "")).contains("chat : local"):
+	if not str(r.get("resultat", "")).contains("chat : local"):
 		return false
 	return true
 
@@ -50,7 +50,7 @@ func test_couverture() -> bool:
 	k.run({"action": "offlinefirst_audit", "fonctionnalite": "b", "chemin": "degrade"})
 	k.run({"action": "offlinefirst_audit", "fonctionnalite": "c", "chemin": "refuse"})
 	var r: Dictionary = k.run({"action": "offlinefirst_audit"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("local : 1, degrade : 1, refuse : 1"):
 		return false
 	return true
@@ -59,21 +59,21 @@ func test_couverture_pleine() -> bool:
 	var k: OfflineFirst = _k()
 	k.run({"action": "offlinefirst_audit", "fonctionnalite": "a", "chemin": "local"})
 	var r: Dictionary = k.run({"action": "offlinefirst_audit"})
-	if not String(r.get("resultat", "")).contains("100%"):
+	if not str(r.get("resultat", "")).contains("100%"):
 		return false
 	return true
 
 func test_audit_vide() -> bool:
 	var k: OfflineFirst = _k()
 	var r: Dictionary = k.run({"action": "offlinefirst_audit"})
-	if not String(r.get("resultat", "")).contains("aucune fonctionnalite declaree"):
+	if not str(r.get("resultat", "")).contains("aucune fonctionnalite declaree"):
 		return false
 	return true
 
 func test_fonctionnalite_vide() -> bool:
 	var k: OfflineFirst = _k()
 	var r: Dictionary = k.run({"action": "offlinefirst_audit", "fonctionnalite": "", "chemin": "local"})
-	if bool(r.get("ok", true)) or r.has("couverture") == false and String(r.get("resultat", "")).contains("chat"):
+	if bool(r.get("ok", true)) or r.has("couverture") == false and str(r.get("resultat", "")).contains("chat"):
 		return false
 	return true
 
@@ -82,7 +82,7 @@ func test_persistence() -> bool:
 	var k1: OfflineFirst = OfflineFirst.new(chemin_etat, Callable())
 	k1.run({"action": "offlinefirst_audit", "fonctionnalite": "chat", "chemin": "local"})
 	var k2: OfflineFirst = OfflineFirst.new(chemin_etat, Callable())
-	if String(k2.fonctionnalites.get("chat", "")) != "local":
+	if str(k2.fonctionnalites.get("chat", "")) != "local":
 		return false
 	return true
 
@@ -98,12 +98,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "offlinefirst_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: OfflineFirst = OfflineFirst.new("user://t_offlinefirstkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "offlinefirst_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "offlinefirst_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,6 @@
+[AGENTPLANKIT - integration v1.7 (fiche 1261, lot 127)]
+agentcorekit : dispatcher Nom == 'AGENTPLANKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/agent_plan.gd')
+TOOL agentplan_set -> _h_set (mode add, plafond 256)
+TOOL agentplan_report -> _h_report
+cmdkit COMMANDS : /agentplankit
+i18n fr/en : 2 cles 'AGENTPLANKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

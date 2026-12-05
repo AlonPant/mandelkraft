@@ -54,15 +54,15 @@ func changes(snap: Dictionary, racine: String) -> Dictionary:
 	var cles: Array = courant.keys()
 	cles.sort()
 	for i: int in range(cles.size()):
-		var cle: String = String(cles[i])
+		var cle: String = str(cles[i])
 		if snap.has(cle):
-			if String(snap[cle]) != String(courant[cle]):
+			if str(snap[cle]) != str(courant[cle]):
 				modifies.append(cle)
 		else:
 			ajoutes.append(cle)
 	var anciennes: Array = snap.keys()
 	for i: int in range(anciennes.size()):
-		var cle2: String = String(anciennes[i])
+		var cle2: String = str(anciennes[i])
 		if not courant.has(cle2):
 			supprimes.append(cle2)
 	return {"modifies": modifies, "ajoutes": ajoutes, "supprimes": supprimes}
@@ -87,10 +87,10 @@ func plan(ch: Dictionary, dependances: Dictionary) -> PackedStringArray:
 	var modifies: Dictionary = {}
 	var mods: Array = ch.get("modifies", [])
 	for i: int in range(mods.size()):
-		modifies[String(mods[i])] = 1
+		modifies[str(mods[i])] = 1
 	var ajoutes: Array = ch.get("ajoutes", [])
 	for i: int in range(ajoutes.size()):
-		modifies[String(ajoutes[i])] = 1
+		modifies[str(ajoutes[i])] = 1
 	var ordre: PackedStringArray = PackedStringArray()
 	var restants: Dictionary = modifies.duplicate()
 	var garde: int = 0
@@ -100,7 +100,7 @@ func plan(ch: Dictionary, dependances: Dictionary) -> PackedStringArray:
 		var cles: Array = restants.keys()
 		cles.sort()
 		for i: int in range(cles.size()):
-			var cle: String = String(cles[i])
+			var cle: String = str(cles[i])
 			if _dependances_ok(cle, ordre, modifies, dependances):
 				ordre.append(cle)
 				restants.erase(cle)
@@ -109,14 +109,14 @@ func plan(ch: Dictionary, dependances: Dictionary) -> PackedStringArray:
 			var cles2: Array = restants.keys()
 			cles2.sort()
 			for i: int in range(cles2.size()):
-				ordre.append(String(cles2[i]))
+				ordre.append(str(cles2[i]))
 			restants.clear()
 	return ordre
 
 func _dependances_ok(cle: String, ordre: PackedStringArray, modifies: Dictionary, dependances: Dictionary) -> bool:
 	var deps: Array = dependances.get(cle, [])
 	for i: int in range(deps.size()):
-		var d: String = String(deps[i])
+		var d: String = str(deps[i])
 		if modifies.has(d) and not ordre.has(d):
 			return false
 	return true

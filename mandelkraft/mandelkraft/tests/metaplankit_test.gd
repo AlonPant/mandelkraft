@@ -6,7 +6,7 @@ var k2: MetaPlan = MetaPlan.new()
 func test_metaplan_choose() -> String:
 	var r: Dictionary = k2.run("metaplan_choose", {"mission": "refonte", "methode": "incrementale"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec metaplan_choose"))
+		return str(r.get("error", "echec metaplan_choose"))
 	return ""
 
 func test_metaplan_review() -> String:
@@ -15,37 +15,37 @@ func test_metaplan_review() -> String:
 		return "setup metaplan_choose;mission=refonte;methode=incrementale en echec"
 	var r: Dictionary = k2.run("metaplan_review", {"verdict": "ok"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec metaplan_review"))
+		return str(r.get("error", "echec metaplan_review"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:

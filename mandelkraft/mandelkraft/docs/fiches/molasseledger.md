@@ -1,0 +1,10 @@
+kit=13726
+ver=14725
+den=14000
+lot=1373.5
+volet=138
+nomkit=molasseledgerkit
+gdb=molasseledger
+cls=MOLASSELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/molasse/molasseledger.gd
+resume=metier molasseledger : Molasses de pelote : etat des evenements horodate pour la famille molasse, acteur direct du volet 138.

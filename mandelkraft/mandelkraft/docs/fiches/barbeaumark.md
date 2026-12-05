@@ -1,0 +1,10 @@
+kit=13170
+ver=14169
+den=14000
+lot=1317.9
+volet=132
+nomkit=barbeaumarkkit
+gdb=barbeaumark
+cls=BARBEAUMARKKIT
+chemin=addons/mandelkrafter/ai/kits/barbeau/barbeaumark.gd
+resume=metier barbeaumark : Barbeaux de braise : marqueur et recherche rapide par empreinte pour la famille barbeau, acteur direct du volet 132.

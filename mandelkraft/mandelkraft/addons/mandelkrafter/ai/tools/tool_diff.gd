@@ -23,7 +23,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_tooldiff_compare(args: Dictionary) -> Dictionary:
@@ -93,34 +93,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "tooldiff_compare", "avant": ["a", "b"], "apres": ["b", "c"], "dispatch": ["b", "c"]})
-if not bool(r1.get("ok", false)) or (r1.get("ajoutes", []) as Array) != ["c"]:
-	echecs += 1
-	notes.append("ajout c attendu")
-var r2: Dictionary = run({"action": "tooldiff_compare", "avant": [], "apres": []})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("versions vides acceptees")
-var r3: Dictionary = run({"action": "tooldiff_compare", "avant": ["a"], "apres": ["a"], "dispatch": []})
-if not String(r3.get("resultat", "")).contains("inchanges : 1"):
-	echecs += 1
-	notes.append("inchange attendu")
-	var rex: Dictionary = run({"action": "tooldiff_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_tooldiff_compare({"avant": ["a", "b"], "apres": ["b", "c"], "dispatch": ["b", "c"]})
+	if not bool(r1.get("ok", false)) or (r1.get("ajoutes", []) as Array) != ["c"]:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolDiff = ToolDiff.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("ajout c attendu")
+	var r2: Dictionary = _t_tooldiff_compare({"avant": [], "apres": []})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("versions vides acceptees")
+	var r3: Dictionary = _t_tooldiff_compare({"avant": ["a"], "apres": ["a"], "dispatch": []})
+	if not str(r3.get("resultat", "")).contains("inchanges : 1"):
+		echecs += 1
+		notes.append("inchange attendu")
+		var rex: Dictionary = _t_tooldiff_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolDiff = ToolDiff.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "historique": historique, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("historique") and typeof(d["historique"]) == TYPE_ARRAY:
 		historique = d["historique"]
@@ -134,7 +134,7 @@ func _t_tooldiff_export(args: Dictionary) -> Dictionary:
 
 func _t_tooldiff_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

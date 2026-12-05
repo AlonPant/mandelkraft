@@ -17,8 +17,8 @@
 #       var fc_inst: RefCounted = load(fc_path).new()
 #       var fc_res: Dictionary = fc_inst.call("run", args)
 #       if not bool(fc_res.get("ok", false)):
-#           return "ERROR: " + str(fc_res.get("error", ""))
-#       return "OK: " + str(fc_res.get("resultat", ""))
+#           return "ERROR: " + String(fc_res.get("error", ""))
+#       return "OK: " + String(fc_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -128,43 +128,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "fileclass_scan", "chemins": ["a.gd", "b.tscn", "c.md"]})
+	var r1: Dictionary = _t_fileclass_scan({"chemins": ["a.gd", "b.tscn", "c.md"]})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("scan en echec")
-	var r2: Dictionary = run({"action": "fileclass_scan", "chemins": []})
+	var r2: Dictionary = _t_fileclass_scan({"chemins": []})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("scan vide accepte")
-	var r3: Dictionary = run({"action": "fileclass_report"})
+	var r3: Dictionary = _t_fileclass_report({})
 	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("code : 1"):
 		echecs += 1
 		notes.append("rapport attendu")
-	var rex: Dictionary = run({"action": "fileclass_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: FileClass = FileClass.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_fileclass_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: FileClass = FileClass.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "classes": classes, "entrees": entrees}
@@ -231,6 +219,120 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$FileClassTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_code(): echecs += 1
+	if not test_scene(): echecs += 1
+	if not test_asset(): echecs += 1
+	if not test_doc_et_config(): echecs += 1
+	if not test_autre(): echecs += 1
+	if not test_scan_plafond(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[FILECLASSKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[FILECLASSKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_fileclasskit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> FileClass:
+	return FileClass.new("user://t_fileclasskit/etat.json", Callable())
+
+func test_code() -> bool:
+	var k: FileClass = _k()
+	if k._classer("scripts/joueur.gd") != "code":
+		return false
+	return true
+
+func test_scene() -> bool:
+	var k: FileClass = _k()
+	if k._classer("scenes/joueur.tscn") != "scene":
+		return false
+	return true
+
+func test_asset() -> bool:
+	var k: FileClass = _k()
+	if k._classer("art/logo.png") != "asset":
+		return false
+	return true
+
+func test_doc_et_config() -> bool:
+	var k: FileClass = _k()
+	if k._classer("lisezmoi.md") != "doc" or k._classer("prefs.json") != "config":
+		return false
+	return true
+
+func test_autre() -> bool:
+	var k: FileClass = _k()
+	if k._classer("donnees.bin") != "autre":
+		return false
+	return true
+
+func test_scan_plafond() -> bool:
+	var k: FileClass = _k()
+	var chemins: Array = []
+	for i: int in range(600):
+		chemins.append("f" + str(i) + ".gd")
+	k.run({"action": "fileclass_scan", "chemins": chemins})
+	if k.classes.size() != PLAFOND_FICHIERS:
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_fileclasskit/persist.json"
+	var k1: FileClass = FileClass.new(chemin_etat, Callable())
+	k1.run({"action": "fileclass_scan", "chemins": ["a.gd"]})
+	var k2: FileClass = FileClass.new(chemin_etat, Callable())
+	if not k2.classes.has("a.gd"):
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: FileClass = FileClass.new("user://t_fileclasskit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: FileClass = FileClass.new("user://t_fileclasskit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "fileclass_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: FileClass = FileClass.new("user://t_fileclasskit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "fileclass_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "fileclass_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: FileClass = FileClass.new("user://t_fileclasskit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "fileclass_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "fileclass_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/file_class.gd" $FileClass

@@ -1,0 +1,10 @@
+kit=13996
+ver=14995
+den=14000
+lot=1400.5
+volet=140
+nomkit=pyritefoldkit
+gdb=pyritefold
+cls=PYRITEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/pyrite/pyritefold.gd
+resume=metier pyritefold : Pyrites de tertre : pliage de cas identiques avec consommation pour la famille pyrite, acteur direct du volet 140.

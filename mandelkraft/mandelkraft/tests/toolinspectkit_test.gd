@@ -35,7 +35,7 @@ func test_show_dernier() -> bool:
 	k.enregistrer_appel("t", {"a": 1}, "OK: r1", 5)
 	k.enregistrer_appel("t", {"a": 2}, "OK: r2", 6)
 	var r: Dictionary = k.run({"action": "toolinspect_show", "tool": "t"})
-	if not String(r.get("resultat", "")).contains("r2"):
+	if not str(r.get("resultat", "")).contains("r2"):
 		return false
 	return true
 
@@ -43,7 +43,7 @@ func test_replay_arguments() -> bool:
 	var k: ToolInspect = _k()
 	k.enregistrer_appel("t", {"fichier": "x"}, "OK", 1)
 	var r: Dictionary = k.run({"action": "toolinspect_replay", "tool": "t"})
-	if String(r.get("arguments", {}).get("fichier", "")) != "x":
+	if str(r.get("arguments", {}).get("fichier", "")) != "x":
 		return false
 	return true
 
@@ -68,7 +68,7 @@ func test_plafond() -> bool:
 	if k.historique.size() != PLAFOND_HISTORIQUE:
 		return false
 	var r: Dictionary = k.run({"action": "toolinspect_show", "tool": "t"})
-	if not String(r.get("resultat", "")).contains("139"):
+	if not str(r.get("resultat", "")).contains("139"):
 		return false
 	return true
 
@@ -100,12 +100,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "toolinspect_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: ToolInspect = ToolInspect.new("user://t_toolinspectkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "toolinspect_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "toolinspect_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

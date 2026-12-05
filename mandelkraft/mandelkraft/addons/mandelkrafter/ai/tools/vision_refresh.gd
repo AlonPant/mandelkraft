@@ -24,12 +24,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_visionrefresh_run(args: Dictionary) -> Dictionary:
 	## passe de vision : declare un objectif et son etat (atteint:true/false), puis rapport des ecarts.
-	var nom: String = String(args.get("objectif", ""))
+	var nom: String = str(args.get("objectif", ""))
 	if nom == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "objectif manquant"}
@@ -86,34 +86,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "visionrefresh_run", "objectif": "o1", "atteint": true})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("aucun ecart"):
-	echecs += 1
-	notes.append("pas d ecart attendu")
-var r2: Dictionary = run({"action": "visionrefresh_run", "objectif": ""})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("objectif vide accepte")
-var r3: Dictionary = run({"action": "visionrefresh_run", "objectif": "o2", "atteint": false})
-if not bool(r3.get("ok", false)) or (r3.get("ecarts", []) as Array).size() != 1:
-	echecs += 1
-	notes.append("ecart attendu")
-	var rex: Dictionary = run({"action": "visionrefresh_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_visionrefresh_run({"objectif": "o1", "atteint": true})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("aucun ecart"):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: VisionRefresh = VisionRefresh.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("pas d ecart attendu")
+	var r2: Dictionary = _t_visionrefresh_run({"objectif": ""})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("objectif vide accepte")
+	var r3: Dictionary = _t_visionrefresh_run({"objectif": "o2", "atteint": false})
+	if not bool(r3.get("ok", false)) or (r3.get("ecarts", []) as Array).size() != 1:
+		echecs += 1
+		notes.append("ecart attendu")
+		var rex: Dictionary = _t_visionrefresh_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: VisionRefresh = VisionRefresh.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "objectifs": objectifs, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("objectifs") and typeof(d["objectifs"]) == TYPE_DICTIONARY:
 		objectifs = d["objectifs"]
@@ -127,7 +127,7 @@ func _t_visionrefresh_export(args: Dictionary) -> Dictionary:
 
 func _t_visionrefresh_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

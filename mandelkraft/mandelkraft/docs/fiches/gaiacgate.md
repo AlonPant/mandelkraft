@@ -1,0 +1,10 @@
+kit=13439
+ver=14438
+den=14000
+lot=1344.8
+volet=135
+nomkit=gaiacgatekit
+gdb=gaiacgate
+cls=GAIACGATEKIT
+chemin=addons/mandelkrafter/ai/kits/gaiac/gaiacgate.gd
+resume=metier gaiacgate : Gaiacs de glu : porte d acces avec erreurs explicites et reprise a la barre pour la famille gaiac, acteur direct du volet 135.

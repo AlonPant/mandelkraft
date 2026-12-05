@@ -1,0 +1,1 @@
+kit: 25898\nvolet: 259\nlot: 2590\nnomkit: quetscheguardkit\ngdb: quetscheguard\nchemin: ia/quetsche/quetscheguard.gd\nversion: 26897\nden: 26000\nresume: Quetsches de lorraine : sentinelle a seuils avec reprise mesuree pour la famille quetsche, acteur direct du volet 259.\noutils: quetscheguard_run, quetscheguard_report\n

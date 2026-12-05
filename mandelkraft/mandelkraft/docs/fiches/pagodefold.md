@@ -1,0 +1,10 @@
+kit=13869
+ver=14868
+den=14000
+lot=1387.8
+volet=139
+nomkit=pagodefoldkit
+gdb=pagodefold
+cls=PAGODEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/pagode/pagodefold.gd
+resume=metier pagodefold : Pagodes de rasoir : pliage de cas identiques avec consommation pour la famille pagode, acteur direct du volet 139.

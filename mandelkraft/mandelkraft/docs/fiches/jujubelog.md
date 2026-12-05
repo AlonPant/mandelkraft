@@ -1,0 +1,10 @@
+kit=13612
+ver=14611
+den=14000
+lot=1362.1
+volet=137
+nomkit=jujubelogkit
+gdb=jujubelog
+cls=JUJUBELOGKIT
+chemin=addons/mandelkrafter/ai/kits/jujube/jujubelog.gd
+resume=metier jujubelog : Jujubes de mortaise : journal avec rotation et lecture rejouable pour la famille jujube, acteur direct du volet 137.

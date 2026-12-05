@@ -125,7 +125,7 @@ func test_write_roundtrip() -> String:
 	var texte: String = g.gen_spec(spec)
 	var r: Dictionary = g.write_scene(DIR_ESSAI + "s.tscn", texte)
 	if not bool(r.get("ok", false)):
-		return "write_scene devrait reussir : " + String(r.get("error", ""))
+		return "write_scene devrait reussir : " + str(r.get("error", ""))
 	var f: FileAccess = FileAccess.open(DIR_ESSAI + "s.tscn", FileAccess.READ)
 	var lu: String = f.get_as_text()
 	f.close()

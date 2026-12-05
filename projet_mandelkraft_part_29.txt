@@ -5,185 +5,185 @@ Nombre total de fichiers .ps1 parses dans cette partie : 179
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_cartesledgerkit.ps1 : lignes 198 a 711
-build_mandelkraft_carteslogkit.ps1 : lignes 713 a 1226
-build_mandelkraft_cartesmarkkit.ps1 : lignes 1228 a 1741
-build_mandelkraft_cartespickkit.ps1 : lignes 1743 a 2256
-build_mandelkraft_cartesplankkit.ps1 : lignes 2258 a 2771
-build_mandelkraft_cartessealkit.ps1 : lignes 2773 a 3286
-build_mandelkraft_carthamedrillkit.ps1 : lignes 3288 a 3801
-build_mandelkraft_carthamefoldkit.ps1 : lignes 3803 a 4316
-build_mandelkraft_carthamegatekit.ps1 : lignes 4318 a 4831
-build_mandelkraft_carthameguardkit.ps1 : lignes 4833 a 5346
-build_mandelkraft_carthameledgerkit.ps1 : lignes 5348 a 5861
-build_mandelkraft_carthamelogkit.ps1 : lignes 5863 a 6376
-build_mandelkraft_carthamemarkkit.ps1 : lignes 6378 a 6891
-build_mandelkraft_carthamepickkit.ps1 : lignes 6893 a 7406
-build_mandelkraft_carthameplankkit.ps1 : lignes 7408 a 7921
-build_mandelkraft_carthamesealkit.ps1 : lignes 7923 a 8436
-build_mandelkraft_carvidrillkit.ps1 : lignes 8438 a 8951
-build_mandelkraft_carvifoldkit.ps1 : lignes 8953 a 9466
-build_mandelkraft_carvigatekit.ps1 : lignes 9468 a 9981
-build_mandelkraft_carviguardkit.ps1 : lignes 9983 a 10496
-build_mandelkraft_carviledgerkit.ps1 : lignes 10498 a 11011
-build_mandelkraft_carvilogkit.ps1 : lignes 11013 a 11526
-build_mandelkraft_carvimarkkit.ps1 : lignes 11528 a 12041
-build_mandelkraft_carvipickkit.ps1 : lignes 12043 a 12556
-build_mandelkraft_carviplankkit.ps1 : lignes 12558 a 13071
-build_mandelkraft_carvisealkit.ps1 : lignes 13073 a 13586
-build_mandelkraft_cascadebasinkit.ps1 : lignes 13588 a 14021
-build_mandelkraft_cascadedriftkit.ps1 : lignes 14023 a 14456
-build_mandelkraft_cascadedrillkit.ps1 : lignes 14458 a 14891
-build_mandelkraft_cascadefernkit.ps1 : lignes 14893 a 15326
-build_mandelkraft_cascaderailkit.ps1 : lignes 15328 a 15761
-build_mandelkraft_cascaderushkit.ps1 : lignes 15763 a 16196
-build_mandelkraft_cascadesillkit.ps1 : lignes 16198 a 16631
-build_mandelkraft_cascadespillkit.ps1 : lignes 16633 a 17066
-build_mandelkraft_cascadespraykit.ps1 : lignes 17068 a 17501
-build_mandelkraft_cascadeveilkit.ps1 : lignes 17503 a 17936
-build_mandelkraft_caseconflictkit.ps1 : lignes 17938 a 18162
-build_mandelkraft_caseconvkit.ps1 : lignes 18164 a 18610 (v1.5 - CaseConv - 1 TOOL(s))
-build_mandelkraft_casematedrillkit.ps1 : lignes 18612 a 19124
-build_mandelkraft_casematefoldkit.ps1 : lignes 19126 a 19638
-build_mandelkraft_casemategatekit.ps1 : lignes 19640 a 20152
-build_mandelkraft_casemateguardkit.ps1 : lignes 20154 a 20666
-build_mandelkraft_casemateledgerkit.ps1 : lignes 20668 a 21180
-build_mandelkraft_casematelogkit.ps1 : lignes 21182 a 21694
-build_mandelkraft_casematemarkkit.ps1 : lignes 21696 a 22208
-build_mandelkraft_casematepickkit.ps1 : lignes 22210 a 22722
-build_mandelkraft_casemateplankkit.ps1 : lignes 22724 a 23236
-build_mandelkraft_casematesealkit.ps1 : lignes 23238 a 23750
-build_mandelkraft_casierdrillkit.ps1 : lignes 23752 a 24265
-build_mandelkraft_casierfoldkit.ps1 : lignes 24267 a 24780
-build_mandelkraft_casiergatekit.ps1 : lignes 24782 a 25295
-build_mandelkraft_casierguardkit.ps1 : lignes 25297 a 25810
-build_mandelkraft_casierledgerkit.ps1 : lignes 25812 a 26325
-build_mandelkraft_casierlogkit.ps1 : lignes 26327 a 26840
-build_mandelkraft_casiermarkkit.ps1 : lignes 26842 a 27355
-build_mandelkraft_casierpickkit.ps1 : lignes 27357 a 27870
-build_mandelkraft_casierplankkit.ps1 : lignes 27872 a 28385
-build_mandelkraft_casiersealkit.ps1 : lignes 28387 a 28900
-build_mandelkraft_casquettedrillkit.ps1 : lignes 28902 a 29414
-build_mandelkraft_casquettefoldkit.ps1 : lignes 29416 a 29928
-build_mandelkraft_casquettegatekit.ps1 : lignes 29930 a 30442
-build_mandelkraft_casquetteguardkit.ps1 : lignes 30444 a 30956
-build_mandelkraft_casquetteledgerkit.ps1 : lignes 30958 a 31470
-build_mandelkraft_casquettelogkit.ps1 : lignes 31472 a 31984
-build_mandelkraft_casquettemarkkit.ps1 : lignes 31986 a 32498
-build_mandelkraft_casquettepickkit.ps1 : lignes 32500 a 33012
-build_mandelkraft_casquetteplankkit.ps1 : lignes 33014 a 33526
-build_mandelkraft_casquettesealkit.ps1 : lignes 33528 a 34040
-build_mandelkraft_cassette_cassettedrillkit.ps1 : lignes 34042 a 34550
-build_mandelkraft_cassette_cassettefoldkit.ps1 : lignes 34552 a 35060
-build_mandelkraft_cassette_cassettegatekit.ps1 : lignes 35062 a 35570
-build_mandelkraft_cassette_cassetteguardkit.ps1 : lignes 35572 a 36080
-build_mandelkraft_cassette_cassetteledgerkit.ps1 : lignes 36082 a 36590
-build_mandelkraft_cassette_cassettelogkit.ps1 : lignes 36592 a 37100
-build_mandelkraft_cassette_cassettemarkkit.ps1 : lignes 37102 a 37610
-build_mandelkraft_cassette_cassettepickkit.ps1 : lignes 37612 a 38120
-build_mandelkraft_cassette_cassetteplankkit.ps1 : lignes 38122 a 38630
-build_mandelkraft_cassette_cassettesealkit.ps1 : lignes 38632 a 39140
-build_mandelkraft_cassisdrillkit.ps1 : lignes 39142 a 39655
-build_mandelkraft_cassisfoldkit.ps1 : lignes 39657 a 40170
-build_mandelkraft_cassisgatekit.ps1 : lignes 40172 a 40685
-build_mandelkraft_cassisguardkit.ps1 : lignes 40687 a 41200
-build_mandelkraft_cassisledgerkit.ps1 : lignes 41202 a 41715
-build_mandelkraft_cassislogkit.ps1 : lignes 41717 a 42230
-build_mandelkraft_cassismarkkit.ps1 : lignes 42232 a 42745
-build_mandelkraft_cassispickkit.ps1 : lignes 42747 a 43260
-build_mandelkraft_cassisplankkit.ps1 : lignes 43262 a 43775
-build_mandelkraft_cassissealkit.ps1 : lignes 43777 a 44290
-build_mandelkraft_cassonadedrillkit.ps1 : lignes 44292 a 44805
-build_mandelkraft_cassonadefoldkit.ps1 : lignes 44807 a 45320
-build_mandelkraft_cassonadegatekit.ps1 : lignes 45322 a 45835
-build_mandelkraft_cassonadeguardkit.ps1 : lignes 45837 a 46350
-build_mandelkraft_cassonadeledgerkit.ps1 : lignes 46352 a 46865
-build_mandelkraft_cassonadelogkit.ps1 : lignes 46867 a 47380
-build_mandelkraft_cassonademarkkit.ps1 : lignes 47382 a 47895
-build_mandelkraft_cassonadepickkit.ps1 : lignes 47897 a 48410
-build_mandelkraft_cassonadeplankkit.ps1 : lignes 48412 a 48925
-build_mandelkraft_cassonadesealkit.ps1 : lignes 48927 a 49440
-build_mandelkraft_castordrillkit.ps1 : lignes 49442 a 49955
-build_mandelkraft_castorfoldkit.ps1 : lignes 49957 a 50470
-build_mandelkraft_castorgatekit.ps1 : lignes 50472 a 50985
-build_mandelkraft_castorguardkit.ps1 : lignes 50987 a 51500
-build_mandelkraft_castorledgerkit.ps1 : lignes 51502 a 52015
-build_mandelkraft_castorlogkit.ps1 : lignes 52017 a 52530
-build_mandelkraft_castormarkkit.ps1 : lignes 52532 a 53045
-build_mandelkraft_castorpickkit.ps1 : lignes 53047 a 53560
-build_mandelkraft_castorplankkit.ps1 : lignes 53562 a 54075
-build_mandelkraft_castorsealkit.ps1 : lignes 54077 a 54590
-build_mandelkraft_casuistedrillkit.ps1 : lignes 54592 a 55105
-build_mandelkraft_casuistefoldkit.ps1 : lignes 55107 a 55620
-build_mandelkraft_casuistegatekit.ps1 : lignes 55622 a 56135
-build_mandelkraft_casuisteguardkit.ps1 : lignes 56137 a 56650
-build_mandelkraft_casuisteledgerkit.ps1 : lignes 56652 a 57165
-build_mandelkraft_casuistelogkit.ps1 : lignes 57167 a 57680
-build_mandelkraft_casuistemarkkit.ps1 : lignes 57682 a 58195
-build_mandelkraft_casuistepickkit.ps1 : lignes 58197 a 58710
-build_mandelkraft_casuisteplankkit.ps1 : lignes 58712 a 59225
-build_mandelkraft_casuistesealkit.ps1 : lignes 59227 a 59740
-build_mandelkraft_catairedrillkit.ps1 : lignes 59742 a 60255
-build_mandelkraft_catairefoldkit.ps1 : lignes 60257 a 60770
-build_mandelkraft_catairegatekit.ps1 : lignes 60772 a 61285
-build_mandelkraft_cataireguardkit.ps1 : lignes 61287 a 61800
-build_mandelkraft_cataireledgerkit.ps1 : lignes 61802 a 62315
-build_mandelkraft_catairelogkit.ps1 : lignes 62317 a 62830
-build_mandelkraft_catairemarkkit.ps1 : lignes 62832 a 63345
-build_mandelkraft_catairepickkit.ps1 : lignes 63347 a 63860
-build_mandelkraft_cataireplankkit.ps1 : lignes 63862 a 64375
-build_mandelkraft_catairesealkit.ps1 : lignes 64377 a 64890
-build_mandelkraft_catalpadrillkit.ps1 : lignes 64892 a 65404
-build_mandelkraft_catalpafoldkit.ps1 : lignes 65406 a 65918
-build_mandelkraft_catalpagatekit.ps1 : lignes 65920 a 66432
-build_mandelkraft_catalpaguardkit.ps1 : lignes 66434 a 66946
-build_mandelkraft_catalpaledgerkit.ps1 : lignes 66948 a 67460
-build_mandelkraft_catalpalogkit.ps1 : lignes 67462 a 67974
-build_mandelkraft_catalpamarkkit.ps1 : lignes 67976 a 68488
-build_mandelkraft_catalpapickkit.ps1 : lignes 68490 a 69002
-build_mandelkraft_catalpaplankkit.ps1 : lignes 69004 a 69516
-build_mandelkraft_catalpasealkit.ps1 : lignes 69518 a 70030
-build_mandelkraft_catamarandrillkit.ps1 : lignes 70032 a 70544
-build_mandelkraft_catamaranfoldkit.ps1 : lignes 70546 a 71058
-build_mandelkraft_catamarangatekit.ps1 : lignes 71060 a 71572
-build_mandelkraft_catamaranguardkit.ps1 : lignes 71574 a 72086
-build_mandelkraft_catamaranledgerkit.ps1 : lignes 72088 a 72600
-build_mandelkraft_catamaranlogkit.ps1 : lignes 72602 a 73114
-build_mandelkraft_catamaranmarkkit.ps1 : lignes 73116 a 73628
-build_mandelkraft_catamaranpickkit.ps1 : lignes 73630 a 74142
-build_mandelkraft_catamaranplankkit.ps1 : lignes 74144 a 74656
-build_mandelkraft_catamaransealkit.ps1 : lignes 74658 a 75170
-build_mandelkraft_cataplasmedrillkit.ps1 : lignes 75172 a 75685
-build_mandelkraft_cataplasmefoldkit.ps1 : lignes 75687 a 76200
-build_mandelkraft_cataplasmegatekit.ps1 : lignes 76202 a 76715
-build_mandelkraft_cataplasmeguardkit.ps1 : lignes 76717 a 77230
-build_mandelkraft_cataplasmeledgerkit.ps1 : lignes 77232 a 77745
-build_mandelkraft_cataplasmelogkit.ps1 : lignes 77747 a 78260
-build_mandelkraft_cataplasmemarkkit.ps1 : lignes 78262 a 78775
-build_mandelkraft_cataplasmepickkit.ps1 : lignes 78777 a 79290
-build_mandelkraft_cataplasmeplankkit.ps1 : lignes 79292 a 79805
-build_mandelkraft_cataplasmesealkit.ps1 : lignes 79807 a 80320
-build_mandelkraft_catchuplimkit.ps1 : lignes 80322 a 81934
-build_mandelkraft_catchupplankit.ps1 : lignes 81936 a 82356
-build_mandelkraft_catechumedrillkit.ps1 : lignes 82358 a 82794
-build_mandelkraft_catechumefoldkit.ps1 : lignes 82796 a 83232
-build_mandelkraft_catechumegatekit.ps1 : lignes 83234 a 83670
-build_mandelkraft_catechumeguardkit.ps1 : lignes 83672 a 84108
-build_mandelkraft_catechumeledgerkit.ps1 : lignes 84110 a 84546
-build_mandelkraft_catechumelogkit.ps1 : lignes 84548 a 84984
-build_mandelkraft_catechumemarkkit.ps1 : lignes 84986 a 85422
-build_mandelkraft_catechumepickkit.ps1 : lignes 85424 a 85860
-build_mandelkraft_catechumeplankkit.ps1 : lignes 85862 a 86298
-build_mandelkraft_catechumesealkit.ps1 : lignes 86300 a 86736
-build_mandelkraft_catiminidrillkit.ps1 : lignes 86738 a 87251
-build_mandelkraft_catiminifoldkit.ps1 : lignes 87253 a 87766
-build_mandelkraft_catiminigatekit.ps1 : lignes 87768 a 88281
-build_mandelkraft_catiminiguardkit.ps1 : lignes 88283 a 88796
-build_mandelkraft_catiminiledgerkit.ps1 : lignes 88798 a 89311
-build_mandelkraft_catiminilogkit.ps1 : lignes 89313 a 89826
-build_mandelkraft_catiminimarkkit.ps1 : lignes 89828 a 90341
-build_mandelkraft_catiminipickkit.ps1 : lignes 90343 a 90856
-build_mandelkraft_catiminiplankkit.ps1 : lignes 90858 a 91371
+build_mandelkraft_cartesledgerkit.ps1 : lignes 198 a 707
+build_mandelkraft_carteslogkit.ps1 : lignes 709 a 1218
+build_mandelkraft_cartesmarkkit.ps1 : lignes 1220 a 1729
+build_mandelkraft_cartespickkit.ps1 : lignes 1731 a 2240
+build_mandelkraft_cartesplankkit.ps1 : lignes 2242 a 2751
+build_mandelkraft_cartessealkit.ps1 : lignes 2753 a 3262
+build_mandelkraft_carthamedrillkit.ps1 : lignes 3264 a 3773
+build_mandelkraft_carthamefoldkit.ps1 : lignes 3775 a 4284
+build_mandelkraft_carthamegatekit.ps1 : lignes 4286 a 4795
+build_mandelkraft_carthameguardkit.ps1 : lignes 4797 a 5306
+build_mandelkraft_carthameledgerkit.ps1 : lignes 5308 a 5817
+build_mandelkraft_carthamelogkit.ps1 : lignes 5819 a 6328
+build_mandelkraft_carthamemarkkit.ps1 : lignes 6330 a 6839
+build_mandelkraft_carthamepickkit.ps1 : lignes 6841 a 7350
+build_mandelkraft_carthameplankkit.ps1 : lignes 7352 a 7861
+build_mandelkraft_carthamesealkit.ps1 : lignes 7863 a 8372
+build_mandelkraft_carvidrillkit.ps1 : lignes 8374 a 8883
+build_mandelkraft_carvifoldkit.ps1 : lignes 8885 a 9394
+build_mandelkraft_carvigatekit.ps1 : lignes 9396 a 9905
+build_mandelkraft_carviguardkit.ps1 : lignes 9907 a 10416
+build_mandelkraft_carviledgerkit.ps1 : lignes 10418 a 10927
+build_mandelkraft_carvilogkit.ps1 : lignes 10929 a 11438
+build_mandelkraft_carvimarkkit.ps1 : lignes 11440 a 11949
+build_mandelkraft_carvipickkit.ps1 : lignes 11951 a 12460
+build_mandelkraft_carviplankkit.ps1 : lignes 12462 a 12971
+build_mandelkraft_carvisealkit.ps1 : lignes 12973 a 13482
+build_mandelkraft_cascadebasinkit.ps1 : lignes 13484 a 13917
+build_mandelkraft_cascadedriftkit.ps1 : lignes 13919 a 14352
+build_mandelkraft_cascadedrillkit.ps1 : lignes 14354 a 14787
+build_mandelkraft_cascadefernkit.ps1 : lignes 14789 a 15222
+build_mandelkraft_cascaderailkit.ps1 : lignes 15224 a 15657
+build_mandelkraft_cascaderushkit.ps1 : lignes 15659 a 16092
+build_mandelkraft_cascadesillkit.ps1 : lignes 16094 a 16527
+build_mandelkraft_cascadespillkit.ps1 : lignes 16529 a 16962
+build_mandelkraft_cascadespraykit.ps1 : lignes 16964 a 17397
+build_mandelkraft_cascadeveilkit.ps1 : lignes 17399 a 17832
+build_mandelkraft_caseconflictkit.ps1 : lignes 17834 a 18163
+build_mandelkraft_caseconvkit.ps1 : lignes 18165 a 18611
+build_mandelkraft_casematedrillkit.ps1 : lignes 18613 a 19125
+build_mandelkraft_casematefoldkit.ps1 : lignes 19127 a 19639
+build_mandelkraft_casemategatekit.ps1 : lignes 19641 a 20153
+build_mandelkraft_casemateguardkit.ps1 : lignes 20155 a 20667
+build_mandelkraft_casemateledgerkit.ps1 : lignes 20669 a 21181
+build_mandelkraft_casematelogkit.ps1 : lignes 21183 a 21695
+build_mandelkraft_casematemarkkit.ps1 : lignes 21697 a 22209
+build_mandelkraft_casematepickkit.ps1 : lignes 22211 a 22723
+build_mandelkraft_casemateplankkit.ps1 : lignes 22725 a 23237
+build_mandelkraft_casematesealkit.ps1 : lignes 23239 a 23751
+build_mandelkraft_casierdrillkit.ps1 : lignes 23753 a 24262
+build_mandelkraft_casierfoldkit.ps1 : lignes 24264 a 24773
+build_mandelkraft_casiergatekit.ps1 : lignes 24775 a 25284
+build_mandelkraft_casierguardkit.ps1 : lignes 25286 a 25795
+build_mandelkraft_casierledgerkit.ps1 : lignes 25797 a 26306
+build_mandelkraft_casierlogkit.ps1 : lignes 26308 a 26817
+build_mandelkraft_casiermarkkit.ps1 : lignes 26819 a 27328
+build_mandelkraft_casierpickkit.ps1 : lignes 27330 a 27839
+build_mandelkraft_casierplankkit.ps1 : lignes 27841 a 28350
+build_mandelkraft_casiersealkit.ps1 : lignes 28352 a 28861
+build_mandelkraft_casquettedrillkit.ps1 : lignes 28863 a 29375
+build_mandelkraft_casquettefoldkit.ps1 : lignes 29377 a 29889
+build_mandelkraft_casquettegatekit.ps1 : lignes 29891 a 30403
+build_mandelkraft_casquetteguardkit.ps1 : lignes 30405 a 30917
+build_mandelkraft_casquetteledgerkit.ps1 : lignes 30919 a 31431
+build_mandelkraft_casquettelogkit.ps1 : lignes 31433 a 31945
+build_mandelkraft_casquettemarkkit.ps1 : lignes 31947 a 32459
+build_mandelkraft_casquettepickkit.ps1 : lignes 32461 a 32973
+build_mandelkraft_casquetteplankkit.ps1 : lignes 32975 a 33487
+build_mandelkraft_casquettesealkit.ps1 : lignes 33489 a 34001
+build_mandelkraft_cassette_cassettedrillkit.ps1 : lignes 34003 a 34511
+build_mandelkraft_cassette_cassettefoldkit.ps1 : lignes 34513 a 35021
+build_mandelkraft_cassette_cassettegatekit.ps1 : lignes 35023 a 35531
+build_mandelkraft_cassette_cassetteguardkit.ps1 : lignes 35533 a 36041
+build_mandelkraft_cassette_cassetteledgerkit.ps1 : lignes 36043 a 36551
+build_mandelkraft_cassette_cassettelogkit.ps1 : lignes 36553 a 37061
+build_mandelkraft_cassette_cassettemarkkit.ps1 : lignes 37063 a 37571
+build_mandelkraft_cassette_cassettepickkit.ps1 : lignes 37573 a 38081
+build_mandelkraft_cassette_cassetteplankkit.ps1 : lignes 38083 a 38591
+build_mandelkraft_cassette_cassettesealkit.ps1 : lignes 38593 a 39101
+build_mandelkraft_cassisdrillkit.ps1 : lignes 39103 a 39612
+build_mandelkraft_cassisfoldkit.ps1 : lignes 39614 a 40123
+build_mandelkraft_cassisgatekit.ps1 : lignes 40125 a 40634
+build_mandelkraft_cassisguardkit.ps1 : lignes 40636 a 41145
+build_mandelkraft_cassisledgerkit.ps1 : lignes 41147 a 41656
+build_mandelkraft_cassislogkit.ps1 : lignes 41658 a 42167
+build_mandelkraft_cassismarkkit.ps1 : lignes 42169 a 42678
+build_mandelkraft_cassispickkit.ps1 : lignes 42680 a 43189
+build_mandelkraft_cassisplankkit.ps1 : lignes 43191 a 43700
+build_mandelkraft_cassissealkit.ps1 : lignes 43702 a 44211
+build_mandelkraft_cassonadedrillkit.ps1 : lignes 44213 a 44722
+build_mandelkraft_cassonadefoldkit.ps1 : lignes 44724 a 45233
+build_mandelkraft_cassonadegatekit.ps1 : lignes 45235 a 45744
+build_mandelkraft_cassonadeguardkit.ps1 : lignes 45746 a 46255
+build_mandelkraft_cassonadeledgerkit.ps1 : lignes 46257 a 46766
+build_mandelkraft_cassonadelogkit.ps1 : lignes 46768 a 47277
+build_mandelkraft_cassonademarkkit.ps1 : lignes 47279 a 47788
+build_mandelkraft_cassonadepickkit.ps1 : lignes 47790 a 48299
+build_mandelkraft_cassonadeplankkit.ps1 : lignes 48301 a 48810
+build_mandelkraft_cassonadesealkit.ps1 : lignes 48812 a 49321
+build_mandelkraft_castordrillkit.ps1 : lignes 49323 a 49832
+build_mandelkraft_castorfoldkit.ps1 : lignes 49834 a 50343
+build_mandelkraft_castorgatekit.ps1 : lignes 50345 a 50854
+build_mandelkraft_castorguardkit.ps1 : lignes 50856 a 51365
+build_mandelkraft_castorledgerkit.ps1 : lignes 51367 a 51876
+build_mandelkraft_castorlogkit.ps1 : lignes 51878 a 52387
+build_mandelkraft_castormarkkit.ps1 : lignes 52389 a 52898
+build_mandelkraft_castorpickkit.ps1 : lignes 52900 a 53409
+build_mandelkraft_castorplankkit.ps1 : lignes 53411 a 53920
+build_mandelkraft_castorsealkit.ps1 : lignes 53922 a 54431
+build_mandelkraft_casuistedrillkit.ps1 : lignes 54433 a 54942
+build_mandelkraft_casuistefoldkit.ps1 : lignes 54944 a 55453
+build_mandelkraft_casuistegatekit.ps1 : lignes 55455 a 55964
+build_mandelkraft_casuisteguardkit.ps1 : lignes 55966 a 56475
+build_mandelkraft_casuisteledgerkit.ps1 : lignes 56477 a 56986
+build_mandelkraft_casuistelogkit.ps1 : lignes 56988 a 57497
+build_mandelkraft_casuistemarkkit.ps1 : lignes 57499 a 58008
+build_mandelkraft_casuistepickkit.ps1 : lignes 58010 a 58519
+build_mandelkraft_casuisteplankkit.ps1 : lignes 58521 a 59030
+build_mandelkraft_casuistesealkit.ps1 : lignes 59032 a 59541
+build_mandelkraft_catairedrillkit.ps1 : lignes 59543 a 60052
+build_mandelkraft_catairefoldkit.ps1 : lignes 60054 a 60563
+build_mandelkraft_catairegatekit.ps1 : lignes 60565 a 61074
+build_mandelkraft_cataireguardkit.ps1 : lignes 61076 a 61585
+build_mandelkraft_cataireledgerkit.ps1 : lignes 61587 a 62096
+build_mandelkraft_catairelogkit.ps1 : lignes 62098 a 62607
+build_mandelkraft_catairemarkkit.ps1 : lignes 62609 a 63118
+build_mandelkraft_catairepickkit.ps1 : lignes 63120 a 63629
+build_mandelkraft_cataireplankkit.ps1 : lignes 63631 a 64140
+build_mandelkraft_catairesealkit.ps1 : lignes 64142 a 64651
+build_mandelkraft_catalpadrillkit.ps1 : lignes 64653 a 65165
+build_mandelkraft_catalpafoldkit.ps1 : lignes 65167 a 65679
+build_mandelkraft_catalpagatekit.ps1 : lignes 65681 a 66193
+build_mandelkraft_catalpaguardkit.ps1 : lignes 66195 a 66707
+build_mandelkraft_catalpaledgerkit.ps1 : lignes 66709 a 67221
+build_mandelkraft_catalpalogkit.ps1 : lignes 67223 a 67735
+build_mandelkraft_catalpamarkkit.ps1 : lignes 67737 a 68249
+build_mandelkraft_catalpapickkit.ps1 : lignes 68251 a 68763
+build_mandelkraft_catalpaplankkit.ps1 : lignes 68765 a 69277
+build_mandelkraft_catalpasealkit.ps1 : lignes 69279 a 69791
+build_mandelkraft_catamarandrillkit.ps1 : lignes 69793 a 70305
+build_mandelkraft_catamaranfoldkit.ps1 : lignes 70307 a 70819
+build_mandelkraft_catamarangatekit.ps1 : lignes 70821 a 71333
+build_mandelkraft_catamaranguardkit.ps1 : lignes 71335 a 71847
+build_mandelkraft_catamaranledgerkit.ps1 : lignes 71849 a 72361
+build_mandelkraft_catamaranlogkit.ps1 : lignes 72363 a 72875
+build_mandelkraft_catamaranmarkkit.ps1 : lignes 72877 a 73389
+build_mandelkraft_catamaranpickkit.ps1 : lignes 73391 a 73903
+build_mandelkraft_catamaranplankkit.ps1 : lignes 73905 a 74417
+build_mandelkraft_catamaransealkit.ps1 : lignes 74419 a 74931
+build_mandelkraft_cataplasmedrillkit.ps1 : lignes 74933 a 75442
+build_mandelkraft_cataplasmefoldkit.ps1 : lignes 75444 a 75953
+build_mandelkraft_cataplasmegatekit.ps1 : lignes 75955 a 76464
+build_mandelkraft_cataplasmeguardkit.ps1 : lignes 76466 a 76975
+build_mandelkraft_cataplasmeledgerkit.ps1 : lignes 76977 a 77486
+build_mandelkraft_cataplasmelogkit.ps1 : lignes 77488 a 77997
+build_mandelkraft_cataplasmemarkkit.ps1 : lignes 77999 a 78508
+build_mandelkraft_cataplasmepickkit.ps1 : lignes 78510 a 79019
+build_mandelkraft_cataplasmeplankkit.ps1 : lignes 79021 a 79530
+build_mandelkraft_cataplasmesealkit.ps1 : lignes 79532 a 80041
+build_mandelkraft_catchuplimkit.ps1 : lignes 80043 a 81268
+build_mandelkraft_catchupplankit.ps1 : lignes 81270 a 81690
+build_mandelkraft_catechumedrillkit.ps1 : lignes 81692 a 82128
+build_mandelkraft_catechumefoldkit.ps1 : lignes 82130 a 82566
+build_mandelkraft_catechumegatekit.ps1 : lignes 82568 a 83004
+build_mandelkraft_catechumeguardkit.ps1 : lignes 83006 a 83442
+build_mandelkraft_catechumeledgerkit.ps1 : lignes 83444 a 83880
+build_mandelkraft_catechumelogkit.ps1 : lignes 83882 a 84318
+build_mandelkraft_catechumemarkkit.ps1 : lignes 84320 a 84756
+build_mandelkraft_catechumepickkit.ps1 : lignes 84758 a 85194
+build_mandelkraft_catechumeplankkit.ps1 : lignes 85196 a 85632
+build_mandelkraft_catechumesealkit.ps1 : lignes 85634 a 86070
+build_mandelkraft_catiminidrillkit.ps1 : lignes 86072 a 86581
+build_mandelkraft_catiminifoldkit.ps1 : lignes 86583 a 87092
+build_mandelkraft_catiminigatekit.ps1 : lignes 87094 a 87603
+build_mandelkraft_catiminiguardkit.ps1 : lignes 87605 a 88114
+build_mandelkraft_catiminiledgerkit.ps1 : lignes 88116 a 88625
+build_mandelkraft_catiminilogkit.ps1 : lignes 88627 a 89136
+build_mandelkraft_catiminimarkkit.ps1 : lignes 89138 a 89647
+build_mandelkraft_catiminipickkit.ps1 : lignes 89649 a 90158
+build_mandelkraft_catiminiplankkit.ps1 : lignes 90160 a 90669
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -208,10 +208,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -723,10 +719,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -1238,10 +1230,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -1753,10 +1741,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -2268,10 +2252,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -2783,10 +2763,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -3298,10 +3274,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -3813,10 +3785,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -4328,10 +4296,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -4843,10 +4807,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -5358,10 +5318,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -5873,10 +5829,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -6388,10 +6340,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -6903,10 +6851,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -7418,10 +7362,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -7933,10 +7873,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -8448,10 +8384,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -8963,10 +8895,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -9478,10 +9406,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -9993,10 +9917,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -10508,10 +10428,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -11023,10 +10939,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -11538,10 +11450,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -12053,10 +11961,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -12568,10 +12472,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -13083,10 +12983,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -13916,12 +13812,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -14351,12 +14247,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -14786,12 +14682,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -15221,12 +15117,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -15656,12 +15552,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -16091,12 +15987,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -16526,12 +16422,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -16961,12 +16857,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -17396,12 +17292,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -17831,12 +17727,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -17955,8 +17851,8 @@ exit 0
 #       var cc_inst: RefCounted = load(cc_path).new()
 #       var cc_res: Dictionary = cc_inst.call("run", args)
 #       if not bool(cc_res.get("ok", false)):
-#           return "ERROR: " + str(cc_res.get("error", ""))
-#       return "OK: " + str(cc_res.get("resultat", ""))
+#           return "ERROR: " + String(cc_res.get("error", ""))
+#       return "OK: " + String(cc_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -18049,43 +17945,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "caseconflict_scan", "chemins": ["src/A.txt", "src/a.txt", "src/B.txt"]})
+	var r1: Dictionary = _t_caseconflict_scan({"chemins": ["src/A.txt", "src/a.txt", "src/B.txt"]})
 	if not bool(r1.get("ok", false)) or int(r1.get("conflits", []).size()) != 1:
 		echecs += 1
 		notes.append("1 conflit attendu")
-	var r2: Dictionary = run({"action": "caseconflict_scan", "chemins": []})
+	var r2: Dictionary = _t_caseconflict_scan({"chemins": []})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("scan vide accepte")
-	var r3: Dictionary = run({"action": "caseconflict_scan", "chemins": ["x/y.gd"]})
+	var r3: Dictionary = _t_caseconflict_scan({"chemins": ["x/y.gd"]})
 	if not bool(r3.get("ok", false)) or not int(r3.get("conflits", []).size()) == 0:
 		echecs += 1
 		notes.append("aucun conflit attendu")
-	var rex: Dictionary = run({"action": "caseconflict_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: CaseConflict = CaseConflict.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_caseconflict_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: CaseConflict = CaseConflict.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
@@ -18150,6 +18034,123 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$CaseConflictTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_conflit_simple(): echecs += 1
+	if not test_dossiers_separes(): echecs += 1
+	if not test_meme_nom_sans_conflit(): echecs += 1
+	if not test_scan_vide(): echecs += 1
+	if not test_jamais_automatique(): echecs += 1
+	if not test_tri_conflits(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[CASECONFLICTKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[CASECONFLICTKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_caseconflictkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> CaseConflict:
+	return CaseConflict.new("user://t_caseconflictkit/etat.json", Callable())
+
+func test_conflit_simple() -> bool:
+	var k: CaseConflict = _k()
+	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["src/A.txt", "src/a.txt"]})
+	if int(r.get("conflits", []).size()) != 1:
+		return false
+	return true
+
+func test_dossiers_separes() -> bool:
+	var k: CaseConflict = _k()
+	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["src/a.txt", "dst/a.txt"]})
+	if int(r.get("conflits", []).size()) != 0:
+		return false
+	return true
+
+func test_meme_nom_sans_conflit() -> bool:
+	var k: CaseConflict = _k()
+	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["src/a.txt", "src/a.txt"]})
+	if int(r.get("conflits", []).size()) != 0:
+		return false
+	return true
+
+func test_scan_vide() -> bool:
+	var k: CaseConflict = _k()
+	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": []})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_jamais_automatique() -> bool:
+	var k: CaseConflict = _k()
+	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["s/X.txt", "s/x.txt"]})
+	if not str(r.get("resultat", "")).contains("jamais automatique"):
+		return false
+	return true
+
+func test_tri_conflits() -> bool:
+	var k: CaseConflict = _k()
+	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["z/A.txt", "z/a.txt", "a/B.txt", "a/b.txt"]})
+	var conflits: Array = r.get("conflits", [])
+	if conflits.size() != 2 or str(conflits[0]["cle"]).begins_with("z/"):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_caseconflictkit/persist.json"
+	var k1: CaseConflict = CaseConflict.new(chemin_etat, Callable())
+	k1.run({"action": "caseconflict_scan", "chemins": ["a/X", "a/x"]})
+	var k2: CaseConflict = CaseConflict.new(chemin_etat, Callable())
+	if k2.dernier_rapport == "":
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: CaseConflict = CaseConflict.new("user://t_caseconflictkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: CaseConflict = CaseConflict.new("user://t_caseconflictkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "caseconflict_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: CaseConflict = CaseConflict.new("user://t_caseconflictkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "caseconflict_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "caseconflict_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: CaseConflict = CaseConflict.new("user://t_caseconflictkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "caseconflict_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "caseconflict_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/case_conflict.gd" $CaseConflict
@@ -23762,10 +23763,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -24277,10 +24274,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -24792,10 +24785,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -25307,10 +25296,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -25822,10 +25807,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -26337,10 +26318,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -26852,10 +26829,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -27367,10 +27340,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -27882,10 +27851,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -28397,10 +28362,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -39152,10 +39113,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -39667,10 +39624,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -40182,10 +40135,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -40697,10 +40646,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -41212,10 +41157,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -41727,10 +41668,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -42242,10 +42179,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -42757,10 +42690,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -43272,10 +43201,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -43787,10 +43712,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -44302,10 +44223,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -44817,10 +44734,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -45332,10 +45245,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -45847,10 +45756,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -46362,10 +46267,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -46877,10 +46778,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -47392,10 +47289,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -47907,10 +47800,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -48422,10 +48311,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -48937,10 +48822,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -49452,10 +49333,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -49967,10 +49844,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -50482,10 +50355,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -50997,10 +50866,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -51512,10 +51377,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -52027,10 +51888,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -52542,10 +52399,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -53057,10 +52910,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -53572,10 +53421,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -54087,10 +53932,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -54602,10 +54443,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -55117,10 +54954,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -55632,10 +55465,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -56147,10 +55976,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -56662,10 +56487,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -57177,10 +56998,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -57692,10 +57509,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -58207,10 +58020,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -58722,10 +58531,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -59237,10 +59042,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -59752,10 +59553,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -60267,10 +60064,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -60782,10 +60575,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -61297,10 +61086,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -61812,10 +61597,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -62327,10 +62108,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -62842,10 +62619,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -63357,10 +63130,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -63872,10 +63641,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -64387,10 +64152,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -75182,10 +74943,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -75697,10 +75454,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -76212,10 +75965,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -76727,10 +76476,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -77242,10 +76987,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -77757,10 +77498,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -78272,10 +78009,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -78787,10 +78520,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -79302,10 +79031,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -79817,10 +79542,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -80368,7 +80089,6 @@ class MetierCatchupLimKit:
 
 		enum EtatKit { ACTIF, VIDE, LIMITE, COMPLET }
 
-		var nom: String = NOM
 		var entrees: Array = []
 		var registre: Dictionary = {}
 		var retours: Array = []
@@ -80717,8 +80437,8 @@ class MetierCatchupLimKit:
 
 		func _h_export(args: Dictionary) -> Dictionary:
 			var filtre: String = _en_str(args.get("filtre"))
-			var texte: String = "# id;valeur;categorie;date\n"
 			var n: int = 0
+			var texte: String = "# id;valeur;categorie;date\n"
 			var i: int = 0
 			while i < entrees.size() and n < MAX_ITEMS:
 				var elt: Variant = entrees[i]
@@ -80808,559 +80528,172 @@ class MetierCatchupLimKit:
 			var objet: Dictionary = {"cle": cle, "valeur": valeur, "taille": registre.size()}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 			return res
-		# --- handler _h_append v1.7 : ajout borne, sans doublon, caracteres controles ---
-		func _h_append(args: Dictionary) -> Dictionary:
-			var valeur: String = _en_str(args.get("valeur"))
-			var erreur: String = _valeur_valide(valeur, "valeur")
-			if erreur != "":
-				var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
-				return refus
-			var categorie: String = _en_str(args.get("categorie"))
-			if categorie.length() > LIMITE_LONGUEUR or _texte_net(categorie) == false:
-				var trop: Dictionary = {"ok": false, "resultat": {}, "error": "categorie invalide ou trop longue"}
-				return trop
-			var ladate: String = _date_fr(args.get("date"))
-			if _texte_net(ladate) == false or ladate.length() > 40:
-				var hors: Dictionary = {"ok": false, "resultat": {}, "error": "date invalide"}
-				return hors
-			if entrees.size() >= MAX_ITEMS:
-				var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond des entrees atteint"}
-				return plein
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if _en_str(d.get("valeur")) == valeur and _en_str(d.get("categorie")) == categorie:
-						var double: Dictionary = {"ok": false, "resultat": {}, "error": "doublon exact refuse"}
-						return double
-				i += 1
-			_empiler()
-			var item: Dictionary = {
-				"id": entrees.size() + 1,
-				"valeur": valeur,
-				"categorie": categorie,
-				"date": ladate
-			}
-			entrees.append(item)
-			var ok: bool = _sauver()
-			if ok == false:
-				retours.pop_back()
-				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec
-			var objet: Dictionary = {"id": entrees.size(), "ajoutee": true, "retours": retours.size(), "integrite": _integrite()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_list v1.7 : liste pagee, filtree, triee ---
-		func _h_list(args: Dictionary) -> Dictionary:
-			var page: int = _en_int(args.get("page"), 1)
-			if page < 1:
-				page = 1
-			var par_page: int = _en_int(args.get("taille"), TAILLE_PAGE)
-			if par_page < 1:
-				par_page = 1
-			if par_page > TAILLE_PAGE:
-				par_page = TAILLE_PAGE
-			var filtre: String = _en_str(args.get("filtre"))
-			var tri: String = _en_str(args.get("tri"))
-			if tri != "valeur" and tri != "categorie" and tri != "date":
-				tri = "id"
-			var selection: Array = []
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if filtre == "":
-						selection.append(d.duplicate(true))
-					else:
-						var texte: String = _en_str(d.get("valeur"))
-						if texte.contains(filtre):
-							selection.append(d.duplicate(true))
-				i += 1
-			selection = _trier(selection, tri)
-			var total: int = selection.size()
-			var debut: int = (page - 1) * par_page
-			if debut > total:
-				debut = total
-			var fin: int = debut + par_page
-			if fin > total:
-				fin = total
-			var lignes: Array = selection.slice(debut, fin)
-			var objet: Dictionary = {"page": page, "total": total, "tri": tri, "filtre": filtre, "lignes": lignes}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_pick v1.7 : restitution par identifiant ou dernier,ordre trie optionnel ---
-		func _h_pick(args: Dictionary) -> Dictionary:
-			var cible: int = _en_int(args.get("id"), 0)
-			if cible == 0 and args.get("dernier") == true and entrees.size() > 0:
-				var dfin: Variant = entrees[entrees.size() - 1]
-				if dfin is Dictionary:
-					var dernier: Dictionary = dfin
-					var res_d: Dictionary = {"ok": true, "resultat": dernier.duplicate(true), "error": ""}
-					return res_d
-			if cible <= 0:
-				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "identifiant absent"}
-				return sans
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if _en_int(d.get("id"), 0) == cible:
-						var res: Dictionary = {"ok": true, "resultat": d.duplicate(true), "error": ""}
-						return res
-				i += 1
-			var absent: Dictionary = {"ok": false, "resultat": {}, "error": "entree introuvable : " + str(cible)}
-			return absent
-
-		# --- handler _h_run v1.7 : statistiques bornees avec mediane et ecart type ---
-		func _h_run(args: Dictionary) -> Dictionary:
-			var base: Array = entrees
-			var fournies: Variant = args.get("items")
-			if fournies is Array:
-				var liste: Array = fournies
-				if liste.size() > MAX_ITEMS:
-					var plein: Dictionary = {"ok": false, "resultat": {}, "error": "trop d elements fournis"}
-					return plein
-				base = liste
-			var filtre: String = _en_str(args.get("filtre"))
-			var longueurs: Array = []
-			var total: int = 0
-			var somme: int = 0
-			var mini: int = 0
-			var maxi: int = 0
-			var vides: int = 0
-			var categories: Array = []
-			var i: int = 0
-			while i < base.size():
-				var elt: Variant = base[i]
-				var texte: String = ""
-				var cat: String = ""
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					texte = _en_str(d.get("valeur"))
-					cat = _en_str(d.get("categorie"))
-				else:
-					texte = _en_str(elt)
-				if filtre == "" or texte.contains(filtre) or cat.contains(filtre):
-					total += 1
-					if texte == "":
-						vides += 1
-					somme += texte.length()
-					if mini == 0 or texte.length() < mini:
-						mini = texte.length()
-					if texte.length() > maxi:
-						maxi = texte.length()
-					if cat != "" and categories.has(cat) == false:
-						categories.append(cat)
-					if longueurs.size() < MAX_ITEMS:
-						longueurs.append(texte.length())
-				i += 1
-			var moyenne: float = 0.0
-			if total > 0:
-				moyenne = float(somme) / float(total)
-			var variance: float = 0.0
-			var ecart: float = 0.0
-			var mediane: float = 0.0
-			if total > 0:
-				var tri_l: Array = longueurs.duplicate()
-				tri_l.sort()
-				var moi: int = tri_l.size() / 2
-				if tri_l.size() % 2 == 1:
-					mediane = float(tri_l[moi])
-				elif tri_l.size() > 0:
-					mediane = float(tri_l[moi - 1] + tri_l[moi]) / 2.0
-				var j: int = 0
-				while j < tri_l.size():
-					var dif: float = float(tri_l[j]) - moyenne
-					variance += dif * dif
-					j += 1
-				variance = variance / float(tri_l.size())
-				ecart = sqrt(variance)
-			var objet: Dictionary = {
-				"total": total,
-				"somme": somme,
-				"mini": mini,
-				"maxi": maxi,
-				"moyenne": moyenne,
-				"mediane": mediane,
-				"ecart_type": ecart,
-				"vides": vides,
-				"categories": categories.size(),
-				"plafond": MAX_ITEMS
-			}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_scan v1.7 : recherche filtree avec compteur de correspondances ---
-		func _h_scan(args: Dictionary) -> Dictionary:
-			var motif: String = _en_str(args.get("motif"))
-			if motif == "":
-				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "motif vide"}
-				return sans
-			var champ: String = _en_str(args.get("champ"))
-			var trouvees: Array = []
-			var total: int = 0
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var cible: String = ""
-					if champ == "categorie":
-						cible = _en_str(d.get("categorie"))
-					else:
-						cible = _en_str(d.get("valeur"))
-					total += 1
-					if cible.contains(motif):
-						var deco: Dictionary = d.duplicate(true)
-						deco["trouve"] = true
-						trouvees.append(deco)
-				i += 1
-			var objet: Dictionary = {"motif": motif, "champ": champ, "total": total, "trouvees": trouvees, "plafond": MAX_ITEMS}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_group v1.7 : groupement par categorie (ou initiale) ---
-		func _h_group(args: Dictionary) -> Dictionary:
-			var mode: String = _en_str(args.get("mode"))
-			var initiale: bool = mode == "initiale"
-			var groupes: Dictionary = {}
-			var ordre: Array = []
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var cat: String = _en_str(d.get("categorie"))
-					if initiale:
-						if cat == "":
-							cat = "sans"
-						cat = cat.substr(0, 1)
-					if cat == "":
-						cat = "sans"
-					if groupes.has(cat):
-						groupes[cat] = int(groupes[cat]) + 1
-					else:
-						groupes[cat] = 1
-						if ordre.size() < MAX_ITEMS:
-							ordre.append(cat)
-				i += 1
-			var objet: Dictionary = {"mode": mode, "groupes": groupes.size(), "ordre": ordre, "tailles": groupes}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_plan v1.7 : ebauche bornee de plan d action par categories ---
-		func _h_plan(args: Dictionary) -> Dictionary:
-			var etapes: Array = []
-			var regles: Dictionary = {}
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var cat: String = _en_str(d.get("categorie"))
-					if cat == "":
-						cat = "sans"
-					if etapes.size() < 16:
-						if regles.has(cat) == false:
-							regles[cat] = true
-							var titre: String = ""
-							var cible: String = cat
-							if cible != "sans":
-								titre = "regroupement puis traitement de la categorie " + cible
-							else:
-								titre = "traitement des entrees sans categorie"
-							var etape: Dictionary = {
-								"rang": etapes.size() + 1,
-								"titre": titre,
-								"priorite": 1,
-								"plafond": MAX_ITEMS
-							}
-							if etapes.size() % 2 == 0:
-								etape["priorite"] = 2
-							etapes.append(etape)
-				i += 1
-			var objet: Dictionary = {"etapes": etapes, "nb_etapes": etapes.size()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_apply v1.7 : application fictive bornee du plan courant ---
-		func _h_apply(args: Dictionary) -> Dictionary:
-			var plan_fab: Dictionary = _h_plan({})
-			if plan_fab.get("ok") == false:
-				var vide: Dictionary = {"ok": false, "resultat": {}, "error": "aucun plan applicable"}
-				return vide
-			var contenu: Variant = plan_fab.get("resultat")
-			var plan_u: Dictionary = {}
-			if contenu is Dictionary:
-				plan_u = contenu
-			var etapes: Array = plan_u.get("etapes", [])
-			var appliquees: int = etapes.size()
-			var modifiees: int = 0
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if _en_str(d.get("categorie")) == "":
-						modifiees += 1
-				i += 1
-			_empiler()
-			var ok: bool = _sauver()
-			if ok == false:
-				retours.pop_back()
-				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec
-			var objet: Dictionary = {"appliquees": appliquees, "modifiees": modifiees, "plafond": MAX_ITEMS, "integrite": _integrite()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_build v1.7 : os build borne compose depuis les entrees ---
-		func _h_build(args: Dictionary) -> Dictionary:
-			var echafaudage: Array = []
-			var i: int = 0
-			while i < entrees.size() and echafaudage.size() < MAX_ITEMS:
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var brique: Dictionary = {
-						"id": _en_int(d.get("id"), 0),
-						"type": "os brique",
-						"nom": _en_str(d.get("valeur")),
-						"poids": 1.0
-					}
-					if _en_str(d.get("categorie")) != "":
-						brique["type"] = _en_str(d.get("categorie"))
-					echafaudage.append(brique)
-				i += 1
-			var poids_total: float = float(echafaudage.size())
-			var nom_os: String = "os build courante"
-			var nom: String = _en_str(args.get("nom"))
-			if nom != "" and nom.length() <= LIMITE_LONGUEUR:
-				nom_os = nom
-			var objet: Dictionary = {"nom": nom_os, "briques": echafaudage.size(), "poids_total": poids_total, "os": echafaudage}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_check v1.7 : audit de coherence sur seuil persiste ---
-		func _h_check(args: Dictionary) -> Dictionary:
-			var mise_a_jour: bool = false
-			var seuil_demande: String = _en_str(args.get("seuil"))
-			if seuil_demande != "":
-				if seuil_demande.length() > 16 or _texte_net(seuil_demande) == false:
-					var refus: Dictionary = {"ok": false, "resultat": {}, "error": "seuil invalide ou trop long"}
-					return refus
-				_empiler()
-				seuil_audit = seuil_demande
-				mise_a_jour = true
-			var nb: int = entrees.size()
-			var ok_seuil: bool = false
-			var seuil_nombre: int = 0
-			if seuil_audit.length() > 0:
-				seuil_nombre = int(seuil_audit) if seuil_audit.is_valid_int() else 0
-			if seuil_nombre > 0 and nb >= seuil_nombre:
-				ok_seuil = true
-			if nb > 0 and mini_cache == -1:
-				mini_cache = nb
-			if nb > maxi_cache:
-				maxi_cache = nb
-			if ok_seuil and mini_cache > nb:
-				mini_cache = nb
-			var doublons: int = 0
-			var vus: Dictionary = {}
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var val: String = _en_str(d.get("valeur"))
-					if vus.has(val):
-						doublons += 1
-					else:
-						vus[val] = true
-				i += 1
-			if mise_a_jour:
-				var ok_s: bool = _sauver()
-				if ok_s == false:
-					retours.pop_back()
-					var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-					return echec
-			var objet: Dictionary = {"entrees": nb, "seuil": seuil_audit, "seuil_atteint": ok_seuil, "doublons": doublons, "mini": mini_cache, "maxi": maxi_cache, "integrite": _integrite()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
-		func run(args: Dictionary) -> Dictionary:
-			var methode: String = _en_str(args.get("methode"))
-			if methode == "":
-				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "methode absente"}
-				return sans
-			var rep: Dictionary = {"ok": false, "resultat": {}, "error": "methode inconnue : " + methode}
-			var connu: bool = true
-			match methode:
-				"append":
-					rep = _h_append(args)
-				"set":
-					rep = _h_set(args)
-				"list":
-					rep = _h_list(args)
-				"pick":
-					rep = _h_pick(args)
-				"run":
-					rep = _h_run(args)
-				"scan":
-					rep = _h_scan(args)
-				"group":
-					rep = _h_group(args)
-				"plan":
-					rep = _h_plan(args)
-				"apply":
-					rep = _h_apply(args)
-				"build":
-					rep = _h_build(args)
-				"check":
-					rep = _h_check(args)
-				"report":
-					rep = _h_report(args)
-				"reset":
-					rep = _h_reset(args)
-				"health":
-					rep = _h_health(args)
-				"export":
-					rep = _h_export(args)
-				"import":
-					rep = _h_import(args)
-				_:
-					connu = false
-			if connu == false:
-				return rep
-			var ok: bool = rep.get("ok", false)
-			if ok == false:
-				return rep
-			var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
-			rep["resultat"]["effet"] = echo
+	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+	func run(args: Dictionary) -> Dictionary:
+		var methode: String = _en_str(args.get("methode"))
+		if methode == "":
+			var sans: Dictionary = {"ok": false, "resultat": {}, "error": "methode absente"}
+			return sans
+		var rep: Dictionary = {"ok": false, "resultat": {}, "error": "methode inconnue : " + methode}
+		var connu: bool = true
+		match methode:
+			"append":
+				rep = _h_append(args)
+			"set":
+				rep = _h_set(args)
+			"list":
+				rep = _h_list(args)
+			"pick":
+				rep = _h_pick(args)
+			"run":
+				rep = _h_run(args)
+			"scan":
+				rep = _h_scan(args)
+			"group":
+				rep = _h_group(args)
+			"plan":
+				rep = _h_plan(args)
+			"apply":
+				rep = _h_apply(args)
+			"build":
+				rep = _h_build(args)
+			"check":
+				rep = _h_check(args)
+			"report":
+				rep = _h_report(args)
+			"reset":
+				rep = _h_reset(args)
+			"health":
+				rep = _h_health(args)
+			"export":
+				rep = _h_export(args)
+			"import":
+				rep = _h_import(args)
+			_:
+				connu = false
+		if connu == false:
 			return rep
+		var ok: bool = rep.get("ok", false)
+		if ok == false:
+			return rep
+		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
+		rep["resultat"]["effet"] = echo
+		return rep
 
-		# --- aide(args) : liste des methodes 100 pour cent locales ---
-		func aide() -> Dictionary:
-			var lignes: Array = []
-			lignes.append("append : ajoute une entree bornee avec date, categorie et caracteres controles")
-			lignes.append("set : definit une cle du registre, caracteres controles")
-			lignes.append("list : liste pagee avec filtre et tri (valeur, categorie, date, id)")
-			lignes.append("pick : restitue une entree par id (ou dernier=true)")
-			lignes.append("run : statistiques avec moyenne, mediane, ecart type, mini, maxi")
-			lignes.append("scan : recherche par motif et champ avec compteur")
-			lignes.append("group : groupement des entrees par categorie")
-			lignes.append("plan : ebauche de plan d action par categories (duree mini)")
-			lignes.append("apply : applique le plan courant sur les entrees")
-			lignes.append("build : compose une structure os depuis les entrees")
-			lignes.append("check : audit de coherence avec doublons et seuil persiste")
-			lignes.append("report : rapport pagee, filtre, tri, plafonne")
-			lignes.append("reset : vide le kit (ou annule la derniere action avec annuler=true)")
-			lignes.append("health : diagnostic avec detecteur de caracteres interdits")
-			lignes.append("export : export CSV des entrees")
-			lignes.append("import : import CSV avec garde kit non vide")
-			lignes.append("aide, meta, changelog : introspection")
-			var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
-			return res
+	# --- aide(args) : liste des methodes 100 pour cent locales ---
+	func aide() -> Dictionary:
+		var lignes: Array = []
+		lignes.append("append : ajoute une entree bornee avec date, categorie et caracteres controles")
+		lignes.append("set : definit une cle du registre, caracteres controles")
+		lignes.append("list : liste pagee avec filtre et tri (valeur, categorie, date, id)")
+		lignes.append("pick : restitue une entree par id (ou dernier=true)")
+		lignes.append("run : statistiques avec moyenne, mediane, ecart type, mini, maxi")
+		lignes.append("scan : recherche par motif et champ avec compteur")
+		lignes.append("group : groupement des entrees par categorie")
+		lignes.append("plan : ebauche de plan d action par categories (duree mini)")
+		lignes.append("apply : applique le plan courant sur les entrees")
+		lignes.append("build : compose une structure os depuis les entrees")
+		lignes.append("check : audit de coherence avec doublons et seuil persiste")
+		lignes.append("report : rapport pagee, filtre, tri, plafonne")
+		lignes.append("reset : vide le kit (ou annule la derniere action avec annuler=true)")
+		lignes.append("health : diagnostic avec detecteur de caracteres interdits")
+		lignes.append("export : export CSV des entrees")
+		lignes.append("import : import CSV avec garde kit non vide")
+		lignes.append("aide, meta, changelog : introspection")
+		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		return res
 
-		# --- meta (args) : metadonnees ---
-		func meta() -> Dictionary:
-			var m: Dictionary = {
-				"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-				"kit": nom,
-				"version": "1.7",
-				"plafond_items": 256,
-				"pile_retours": 8,
-				"caracteres_interdits": '; " \\n \\r \\t /',
-				"checksum_integrite": MODULO_INTEGRITE
-			}
-			return m
+	# --- meta (args) : metadonnees ---
+	func meta() -> Dictionary:
+		var m: Dictionary = {
+			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
+			"kit": nom,
+			"version": "1.7",
+			"plafond_items": 256,
+			"pile_retours": 8,
+			"caracteres_interdits": '; " \\n \\r \\t /',
+			"checksum_integrite": MODULO_INTEGRITE
+		}
+		return m
 
-		# --- changelog (args) : historique des versions du kit ---
-		func changelog() -> Dictionary:
-			var hist: Array = []
-			hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
-			hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-			hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
-			var res: Dictionary = {"versions": hist, "plafond": 256}
-			return res
+	# --- changelog (args) : historique des versions du kit ---
+	func changelog() -> Dictionary:
+		var hist: Array = []
+		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
+		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		var res: Dictionary = {"versions": hist, "plafond": 256}
+		return res
 
-		# --- self_test (args) : autoverification anti-toujours-vert ; chaque cas attend un resultat PRECIS ---
-		func self_test() -> Dictionary:
-			var cols: Dictionary = {}
-			# cas 1 : ajout nominal -> ok attendu
-			var ok1: Dictionary = _h_append({"valeur": "entree un", "categorie": "essai", "date": _date_fr(0)})
-			cols["cas1"] = ok1.get("ok", false) == true
-			# cas 2 : doublon exact refuse -> erreur attendue
-			var ok2: Dictionary = _h_append({"valeur": "entree un", "categorie": "essai", "date": _date_fr(0)})
-			cols["cas2"] = ok2.get("ok", true) == false
-			# cas 3 : caractere interdit refuse -> erreur attendue
-			var texte_vice: String = "entree; deux"
-			var ok3: Dictionary = _h_append({"valeur": texte_vice, "categorie": "essai", "date": _date_fr(0)})
-			cols["cas3"] = ok3.get("ok", true) == false
-			# cas 4 : plafond borne -> le kit plafonne a 256 entrees, pas une de plus apres vidage partiel
-			var i: int = 0
-			var plein: bool = true
-			while i < 256:
-				var rep_i: Dictionary = _h_append({"valeur": "v" + str(i), "categorie": "flot", "date": _date_fr(0)})
-				if rep_i.get("ok", false) == false:
-					plein = false
-				i += 1
-			var trop: Dictionary = _h_append({"valeur": "depassement", "categorie": "flot", "date": _date_fr(0)})
-			cols["cas4"] = plein == true and trop.get("ok", true) == false and entrees.size() == 256
-			# cas 5 : statistiques mediane et ecart type coherentes sur 3 deuxieme valeurs apres reset
-			_h_reset({})
-			_h_append({"valeur": "aa", "categorie": "metrologie", "date": _date_fr(0)})
-			_h_append({"valeur": "bbbb", "categorie": "metrologie", "date": _date_fr(0)})
-			_h_append({"valeur": "cccccc", "categorie": "metrologie", "date": _date_fr(0)})
-			var stats: Dictionary = _h_run({})
-			var res_stats: Dictionary = {}
-			if stats.get("ok", false) == true:
-				res_stats = stats.get("resultat", {})
-			cols["cas5"] = _en_int(res_stats.get("total", 0), 0) == 3 and _en_flt(res_stats.get("ecart_type", 0.0), 0.0) >= 0.0
-			# cas 6 : len de list pagee ne depasse jamais la taille de page
-			var liste: Dictionary = _h_list({"page": 1, "taille": 2})
-			var res_liste: Dictionary = {}
-			if liste.get("ok", false) == true:
-				res_liste = liste.get("resultat", {})
-			var vue: Array = res_liste.get("lignes", [])
-			cols["cas6"] = vue.size() <= 2
-			# cas 7 : export CSV, puis reset, puis import CSV retrouve les 3 entrees d origine (round trip)
-			var exporte: Dictionary = _h_export({})
-			var csv: String = ""
-			if exporte.get("ok", false) == true:
-				csv = _en_str(exporte.get("resultat", {}).get("csv"))
-			_h_reset({})
-			var importe: Dictionary = _h_import({"csv": csv})
-			var nb_importees: int = 0
-			if importe.get("ok", false) == true:
-				nb_importees = _en_int(importe.get("resultat", {}).get("importees", 0), 0)
-			cols["cas7"] = nb_importees == 3 and entrees.size() == 3
-			# cas 8 : import refuse si kit non vide -> erreur attendue
-			var refus_import: Dictionary = _h_import({"csv": csv})
-			cols["cas8"] = refus_import.get("ok", true) == false
-			# cas 9 : integrite du checksum strictement positive et bornee
-			cols["cas9"] = _integrite() > 0 and _integrite() < MODULO_INTEGRITE
-			# cas 10 : reset d annulation : apres push, reset annuler vide puis pile non vide
-			_h_reset({})
-			_h_append({"valeur": "avant annulation", "categorie": "rappel", "date": _date_fr(0)})
-			var annule: Dictionary = _h_reset({"annuler": true})
-			cols["cas10"] = annule.get("ok", false) == true and entrees.is_empty() == true
-			var tout_vert: bool = true
-			for cle in cols.keys():
-				if cols[cle] != true:
-					tout_vert = false
-			return {"ok": tout_vert, "resultat": cols, "error": ""}
-
-class MetierCatchupLimKitLegacy:
-	var items: Array = []
-	var liens: Dictionary = {}
-	var purgees: int = 0
+	# --- self_test (args) : autoverification anti-toujours-vert ; chaque cas attend un resultat PRECIS ---
+	func self_test() -> Dictionary:
+		var cols: Dictionary = {}
+		# cas 1 : ajout nominal -> ok attendu
+		var ok1: Dictionary = _h_append({"valeur": "entree un", "categorie": "essai", "date": _date_fr(0)})
+		cols["cas1"] = ok1.get("ok", false) == true
+		# cas 2 : doublon exact refuse -> erreur attendue
+		var ok2: Dictionary = _h_append({"valeur": "entree un", "categorie": "essai", "date": _date_fr(0)})
+		cols["cas2"] = ok2.get("ok", true) == false
+		# cas 3 : caractere interdit refuse -> erreur attendue
+		var texte_vice: String = "entree; deux"
+		var ok3: Dictionary = _h_append({"valeur": texte_vice, "categorie": "essai", "date": _date_fr(0)})
+		cols["cas3"] = ok3.get("ok", true) == false
+		# cas 4 : plafond borne -> le kit plafonne a 256 entrees, pas une de plus apres vidage partiel
+		var i: int = 0
+		var plein: bool = true
+		while i < 256:
+			var rep_i: Dictionary = _h_append({"valeur": "v" + str(i), "categorie": "flot", "date": _date_fr(0)})
+			if rep_i.get("ok", false) == false:
+				plein = false
+			i += 1
+		var trop: Dictionary = _h_append({"valeur": "depassement", "categorie": "flot", "date": _date_fr(0)})
+		cols["cas4"] = plein == true and trop.get("ok", true) == false and entrees.size() == 256
+		# cas 5 : statistiques mediane et ecart type coherentes sur 3 deuxieme valeurs apres reset
+		_h_reset({})
+		_h_append({"valeur": "aa", "categorie": "metrologie", "date": _date_fr(0)})
+		_h_append({"valeur": "bbbb", "categorie": "metrologie", "date": _date_fr(0)})
+		_h_append({"valeur": "cccccc", "categorie": "metrologie", "date": _date_fr(0)})
+		var stats: Dictionary = _h_run({})
+		var res_stats: Dictionary = {}
+		if stats.get("ok", false) == true:
+			res_stats = stats.get("resultat", {})
+		cols["cas5"] = _en_int(res_stats.get("total", 0), 0) == 3 and _en_flt(res_stats.get("ecart_type", 0.0), 0.0) >= 0.0
+		# cas 6 : len de list pagee ne depasse jamais la taille de page
+		var liste: Dictionary = _h_list({"page": 1, "taille": 2})
+		var res_liste: Dictionary = {}
+		if liste.get("ok", false) == true:
+			res_liste = liste.get("resultat", {})
+		var vue: Array = res_liste.get("lignes", [])
+		cols["cas6"] = vue.size() <= 2
+		# cas 7 : export CSV, puis reset, puis import CSV retrouve les 3 entrees d origine (round trip)
+		var exporte: Dictionary = _h_export({})
+		var csv: String = ""
+		if exporte.get("ok", false) == true:
+			csv = _en_str(exporte.get("resultat", {}).get("csv"))
+		_h_reset({})
+		var importe: Dictionary = _h_import({"csv": csv})
+		var nb_importees: int = 0
+		if importe.get("ok", false) == true:
+			nb_importees = _en_int(importe.get("resultat", {}).get("importees", 0), 0)
+		cols["cas7"] = nb_importees == 3 and entrees.size() == 3
+		# cas 8 : import refuse si kit non vide -> erreur attendue
+		var refus_import: Dictionary = _h_import({"csv": csv})
+		cols["cas8"] = refus_import.get("ok", true) == false
+		# cas 9 : integrite du checksum strictement positive et bornee
+		cols["cas9"] = _integrite() > 0 and _integrite() < MODULO_INTEGRITE
+		# cas 10 : reset d annulation : apres push, reset annuler vide puis pile non vide
+		_h_reset({})
+		_h_append({"valeur": "avant annulation", "categorie": "rappel", "date": _date_fr(0)})
+		var annule: Dictionary = _h_reset({"annuler": true})
+		cols["cas10"] = annule.get("ok", false) == true and entrees.is_empty() == true
+		var tout_vert: bool = true
+		for cle in cols.keys():
+			if cols[cle] != true:
+				tout_vert = false
+		return {"ok": tout_vert, "resultat": cols, "error": ""}
+		var items: Array = []
+		var liens: Dictionary = {}
+		var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "catchuplimkit_new")).strip_edges()
@@ -81405,6 +80738,8 @@ class MetierCatchupLimKitLegacy:
 
 	func detail_rapport() -> String:
 		return "domaine : rattrapage plafonne : retards, remises a niveau, plafonds, rapport"
+
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
@@ -81619,7 +80954,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -81685,6 +81019,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$CatchupLimKitTest = @'
 extends RefCounted
 func test_catchuplim_set() -> String:
 	var k: CatchupLimKit = CatchupLimKit.new()
@@ -81910,7 +81245,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/catchuplimkit.gd" $CatchupLimKit
@@ -82251,12 +81585,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -86748,10 +86082,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -87263,10 +86593,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -87778,10 +87104,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -88293,10 +87615,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -88808,10 +88126,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -89323,10 +88637,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -89838,10 +89148,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -90353,10 +89659,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -90868,10 +90170,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)

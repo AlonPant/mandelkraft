@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ABPrompt = @'
-# ai/tools/ab_prompt.gd - classe ABPrompt - Kit 826 abpromptkit - lot 83 - IA - v9-826
+# addons/mandelkrafter/ai/tools/ab_prompt.gd - classe ABPrompt - Kit 826 abpromptkit - lot 83 - IA - v9-826
 # # test A/B de prompts : variantes declarees, assignation alternee,
 # # metriques (longueur, latence, score), verdict, rapport, sans
 # # reseau.
@@ -145,7 +145,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -202,6 +201,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$ABPromptTest = @'
 extends RefCounted
 func test_abprompt_run() -> String:
 	var k: ABPrompt = ABPrompt.new()
@@ -310,7 +310,6 @@ func test_stats() -> String:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
-	return ""
 	return ""
 '@
 

@@ -1,0 +1,10 @@
+kit=13833
+ver=14832
+den=14000
+lot=1384.2
+volet=139
+nomkit=opalinemarkkit
+gdb=opalinemark
+cls=OPALINEMARKKIT
+chemin=addons/mandelkrafter/ai/kits/opaline/opalinemark.gd
+resume=metier opalinemark : Opalines de pourpre : marqueur et recherche rapide par empreinte pour la famille opaline, acteur direct du volet 139.

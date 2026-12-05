@@ -1,0 +1,10 @@
+kit=13262
+ver=14261
+den=14000
+lot=1327.1
+volet=133
+nomkit=chrysoliteledgerkit
+gdb=chrysoliteledger
+cls=CHRYSOLITELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/chrysolite/chrysoliteledger.gd
+resume=metier chrysoliteledger : Chrysolites de claustra : etat des evenements horodate pour la famille chrysolite, acteur direct du volet 133.

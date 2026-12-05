@@ -1,0 +1,10 @@
+kit=13978
+ver=14977
+den=14000
+lot=1398.7
+volet=140
+nomkit=potassefoldkit
+gdb=potassefold
+cls=POTASSEFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/potasse/potassefold.gd
+resume=metier potassefold : Potasses de tasseau : pliage de cas identiques avec consommation pour la famille potasse, acteur direct du volet 140.

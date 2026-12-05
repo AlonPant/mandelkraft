@@ -29,7 +29,7 @@ func check_source(source: String, chemin: String) -> Dictionary:
 	var lignes: PackedStringArray = source.split("\n")
 	var accolades: int = 0
 	for i: int in range(lignes.size()):
-		var brute: String = String(lignes[i])
+		var brute: String = str(lignes[i])
 		var l: String = brute
 		var idx_com: int = l.find("//")
 		if idx_com != -1:
@@ -45,8 +45,8 @@ func check_source(source: String, chemin: String) -> Dictionary:
 		if trim.begins_with("uniform "):
 			nb_uniforms += 1
 			var ru: Dictionary = _verifie_declaration(trim, ligne_num, uniforms, "uniform", problemes)
-			if String(ru["type"]) != "" and not COULEURS.has(String(ru["type"])) and trim.contains("source_color"):
-				_probleme(problemes, ligne_num, "HINT_COULEUR", "source_color sur type non couleur : " + String(ru["type"]))
+			if str(ru["type"]) != "" and not COULEURS.has(str(ru["type"])) and trim.contains("source_color"):
+				_probleme(problemes, ligne_num, "HINT_COULEUR", "source_color sur type non couleur : " + str(ru["type"]))
 		elif trim.begins_with("varying "):
 			_verifie_declaration(trim, ligne_num, varyings, "varying", problemes)
 		else:
@@ -81,11 +81,11 @@ func _verifie_declaration(trim: String, ligne_num: int, vus: Dictionary, genre: 
 	if morceaux.size() < 2:
 		_probleme(problemes, ligne_num, "DECLARATION", genre + " mal forme")
 		return res
-	var t: String = String(morceaux[0])
+	var t: String = str(morceaux[0])
 	res["type"] = t
 	if not TYPES_CONNUS.has(t):
 		_probleme(problemes, ligne_num, "TYPE_INCONNU", "type " + genre + " inconnu : " + t)
-	var nom_brut: String = String(morceaux[1])
+	var nom_brut: String = str(morceaux[1])
 	var nom: String = nom_brut.split(":")[0].split("=")[0].strip_edges()
 	res["nom"] = nom
 	if vus.has(nom):
@@ -98,10 +98,10 @@ func _est_fonction(trim: String) -> String:
 	var morceaux: PackedStringArray = trim.split(" ", false)
 	if morceaux.size() < 2:
 		return ""
-	var t: String = String(morceaux[0])
+	var t: String = str(morceaux[0])
 	if not RETOURS.has(t):
 		return ""
-	var nom: String = String(morceaux[1])
+	var nom: String = str(morceaux[1])
 	var p: int = nom.find("(")
 	if p <= 0:
 		return ""
@@ -124,12 +124,12 @@ func check_file(chemin: String) -> Dictionary:
 func _rapport(r: Dictionary) -> String:
 	var lignes: Array = []
 	if bool(r["ok"]):
-		lignes.append("Shader valide : " + String(r["chemin"]))
+		lignes.append("Shader valide : " + str(r["chemin"]))
 	else:
-		lignes.append("Shader en erreur : " + String(r["chemin"]))
+		lignes.append("Shader en erreur : " + str(r["chemin"]))
 		var ps: Array = r["problemes"]
 		for i: int in range(ps.size()):
 			var p: Dictionary = ps[i]
-			lignes.append("  ligne " + str(int(p["ligne"])) + " " + String(p["code"]) + " : " + String(p["detail"]))
+			lignes.append("  ligne " + str(int(p["ligne"])) + " " + str(p["code"]) + " : " + str(p["detail"]))
 	lignes.append("uniforms : " + str(int(r["uniforms"])) + ", fonctions : " + str(int(r["fonctions"])))
 	return "\n".join(PackedStringArray(lignes))

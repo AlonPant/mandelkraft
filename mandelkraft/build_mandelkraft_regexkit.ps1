@@ -288,7 +288,7 @@ func _compile_noeud(noeud: Dictionary) -> bool:
 			_prog[l1][2] = _prog.size()
 		else:
 			for i in range(maxi - mini):
-				var s: int = _emit(["split", -1, -1])
+				s = _emit(["split", -1, -1])
 				if s < 0: return false
 				var corps2: int = _prog.size()
 				if not _compile_noeud(enfant): return false

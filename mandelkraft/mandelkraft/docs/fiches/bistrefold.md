@@ -1,0 +1,10 @@
+kit=13178
+ver=14177
+den=14000
+lot=1318.7
+volet=132
+nomkit=bistrefoldkit
+gdb=bistrefold
+cls=BISTREFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/bistre/bistrefold.gd
+resume=metier bistrefold : Bistres de brouette : pliage de cas identiques avec consommation pour la famille bistre, acteur direct du volet 132.

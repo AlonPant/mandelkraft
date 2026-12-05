@@ -1,0 +1,10 @@
+kit=13283
+ver=14282
+den=14000
+lot=1329.2
+volet=133
+nomkit=cobaltsealkit
+gdb=cobaltseal
+cls=COBALTSEALKIT
+chemin=addons/mandelkrafter/ai/kits/cobalt/cobaltseal.gd
+resume=metier cobaltseal : Cobalts de clos : registre canonique signe pour la famille cobalt, acteur direct du volet 133.

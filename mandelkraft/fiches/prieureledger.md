@@ -1,0 +1,1 @@
+kit: 25799\nvolet: 258\nlot: 2580\nnomkit: prieureledgerkit\ngdb: prieureledger\nchemin: ia/prieure/prieureledger.gd\nversion: 26798\nden: 26000\nresume: Prieures de chapitre : etat des evenements horodate pour la famille prieure, acteur direct du volet 258.\noutils: prieureledger_run, prieureledger_report\n

@@ -12,8 +12,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_placeholder_set(args: Dictionary) -> Dictionary:
-	var panneau: String = String(args.get("panneau", "")).strip_edges()
-	var message: String = String(args.get("message", "")).strip_edges()
+	var panneau: String = str(args.get("panneau", "")).strip_edges()
+	var message: String = str(args.get("message", "")).strip_edges()
 	if not PANNEAUX.has(panneau):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "panneau inconnu : " + panneau + " (panneaux : " + ", ".join(PANNEAUX) + ")"}
@@ -30,7 +30,7 @@ func detail_rapport() -> String:
 	var placeholders: Dictionary = config.get("placeholders", {})
 	var parties: Array = []
 	for p: String in PANNEAUX:
-		parties.append(p + " : " + String(placeholders.get(p, "(defaut)")))
+		parties.append(p + " : " + str(placeholders.get(p, "(defaut)")))
 	return char(10).join(parties)
 
 func version() -> String:
@@ -83,7 +83,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -109,7 +109,7 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "Placeholder v6-66 lot 37 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
+func detail_rapport_bis() -> String:
 	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
 
 func self_test() -> String:
@@ -120,7 +120,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

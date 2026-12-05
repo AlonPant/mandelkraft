@@ -1,0 +1,1 @@
+kit: 25971\nvolet: 260\nlot: 2598\nnomkit: ravinledgerkit\ngdb: ravinledger\nchemin: ia/ravin/ravinledger.gd\nversion: 26970\nden: 26000\nresume: Ravins de causse : etat des evenements horodate pour la famille ravin, acteur direct du volet 260.\noutils: ravinledger_run, ravinledger_report\n

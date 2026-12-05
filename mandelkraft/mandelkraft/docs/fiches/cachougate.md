@@ -1,0 +1,10 @@
+kit=13193
+ver=14192
+den=14000
+lot=1320.2
+volet=132
+nomkit=cachougatekit
+gdb=cachougate
+cls=CACHOUGATEKIT
+chemin=addons/mandelkrafter/ai/kits/cachou/cachougate.gd
+resume=metier cachougate : Cachous de camaieu : porte d acces avec erreurs explicites et reprise a la barre pour la famille cachou, acteur direct du volet 132.

@@ -34,7 +34,7 @@ func test_define_et_status() -> bool:
 	var k: Escalation = _k()
 	k.run({"action": "escalation_define", "domaine": "d", "niveau_max": 3, "echecs_requis": 2})
 	var r: Dictionary = k.run({"action": "escalation_status"})
-	if not String(r.get("resultat", "")).contains("d : niveau 1/3"):
+	if not str(r.get("resultat", "")).contains("d : niveau 1/3"):
 		return false
 	return true
 
@@ -57,7 +57,7 @@ func test_plafond_niveau_max() -> bool:
 	k.run({"action": "escalation_raise", "domaine": "d"})
 	k.run({"action": "escalation_raise", "domaine": "d"})
 	var r: Dictionary = k.run({"action": "escalation_status"})
-	if not String(r.get("resultat", "")).contains("d : niveau 2/2"):
+	if not str(r.get("resultat", "")).contains("d : niveau 2/2"):
 		return false
 	return true
 
@@ -79,7 +79,7 @@ func test_domaine_inconnu() -> bool:
 func test_status_vide() -> bool:
 	var k: Escalation = _k()
 	var r: Dictionary = k.run({"action": "escalation_status"})
-	if not String(r.get("resultat", "")).contains("aucune escalade"):
+	if not str(r.get("resultat", "")).contains("aucune escalade"):
 		return false
 	return true
 
@@ -112,12 +112,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "escalation_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Escalation = Escalation.new("user://t_escalationkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "escalation_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "escalation_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -11,7 +11,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_netwall_set(args: Dictionary) -> Dictionary:
-	var hote: String = String(args.get("hote", "")).strip_edges()
+	var hote: String = str(args.get("hote", "")).strip_edges()
 	if hote == "" or hote.length() > 100 or hote.contains("://"):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "hote requis (nom seul, sans scheme, 100 car max)"}
@@ -23,7 +23,7 @@ func _t_netwall_set(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "endpoint autorise : " + hote, "error": ""}
 
 func _t_netwall_check(args: Dictionary) -> Dictionary:
-	var url: String = String(args.get("url", "")).strip_edges()
+	var url: String = str(args.get("url", "")).strip_edges()
 	if not url.begins_with("http://") and not url.begins_with("https://"):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "url invalide (http:// ou https:// requis)"}
@@ -92,7 +92,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -129,7 +129,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

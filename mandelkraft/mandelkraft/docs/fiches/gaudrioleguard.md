@@ -1,0 +1,10 @@
+kit=13461
+ver=14460
+den=14000
+lot=1347
+volet=135
+nomkit=gaudrioleguardkit
+gdb=gaudrioleguard
+cls=GAUDRIOLEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/gaudriole/gaudrioleguard.gd
+resume=metier gaudrioleguard : Gaudrioles de greffe : sentinelle a seuils avec reprise mesuree pour la famille gaudriole, acteur direct du volet 135.

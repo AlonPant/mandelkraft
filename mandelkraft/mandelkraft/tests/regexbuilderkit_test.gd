@@ -33,14 +33,14 @@ func _k() -> RegexBuilder:
 func test_motif_nombre() -> bool:
 	var k: RegexBuilder = _k()
 	var r: Dictionary = k.run({"action": "regexbuilder_build", "motifs": ["nombre"]})
-	if String(r.get("regex", "")) != "^[0-9]+$":
+	if str(r.get("regex", "")) != "^[0-9]+$":
 		return false
 	return true
 
 func test_motifs_combines() -> bool:
 	var k: RegexBuilder = _k()
 	var r: Dictionary = k.run({"action": "regexbuilder_build", "motifs": ["nombre", "chemin"]})
-	if String(r.get("regex", "")) != "^[0-9]+[a-zA-Z0-9_/]+$":
+	if str(r.get("regex", "")) != "^[0-9]+[a-zA-Z0-9_/]+$":
 		return false
 	return true
 
@@ -54,14 +54,14 @@ func test_motif_inconnu() -> bool:
 func test_explication() -> bool:
 	var k: RegexBuilder = _k()
 	var r: Dictionary = k.run({"action": "regexbuilder_build", "motifs": ["date"]})
-	if not String(r.get("resultat", "")).contains("date -> [0-9]"):
+	if not str(r.get("resultat", "")).contains("date -> [0-9]"):
 		return false
 	return true
 
 func test_exemples_ok_et_non() -> bool:
 	var k: RegexBuilder = _k()
 	var r: Dictionary = k.run({"action": "regexbuilder_test", "regex": "^[0-9]+$", "exemples": ["7", "x"]})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if not texte.contains("7 : ok") or not texte.contains("x : non"):
 		return false
 	return true
@@ -94,12 +94,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "regexbuilder_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: RegexBuilder = RegexBuilder.new("user://t_regexbuilderkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "regexbuilder_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "regexbuilder_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

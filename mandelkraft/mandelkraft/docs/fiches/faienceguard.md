@@ -1,0 +1,10 @@
+kit=13389
+ver=14388
+den=14000
+lot=1339.8
+volet=134
+nomkit=faienceguardkit
+gdb=faienceguard
+cls=FAIENCEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/faience/faienceguard.gd
+resume=metier faienceguard : Faiences de fourche : sentinelle a seuils avec reprise mesuree pour la famille faience, acteur direct du volet 134.

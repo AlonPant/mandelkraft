@@ -179,6 +179,7 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
+
 '@
 $TodoUiTest = @'
 # test todokit - banc v6-66
@@ -267,9 +268,9 @@ func test_persistence() -> String:
 	return ""
 
 func test_plafond() -> String:
-	for i: int in range(TodoUi.PLAFOND + 2):
+	for i: int in range(PLAFOND + 2):
 		k2.run("todo_add", {"texte": "tache essai"})
-	if k2.entrees.size() > TodoUi.PLAFOND:
+	if k2.entrees.size() > PLAFOND:
 		return "plafond depasse"
 	return ""
 
@@ -297,6 +298,7 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/ui/todo_ui.gd" $TodoUi

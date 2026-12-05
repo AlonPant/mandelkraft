@@ -25,14 +25,14 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_selfcritique_define(args: Dictionary) -> Dictionary:
 	## declare un critere de critique : nom + mot-cle attendu + gravite (mineur ou majeur).
-	var critere: String = String(args.get("critere", "")).strip_edges()
-	var motcle: String = String(args.get("motcle", "")).strip_edges()
-	var gravite: String = String(args.get("gravite", "mineur")).strip_edges()
+	var critere: String = str(args.get("critere", "")).strip_edges()
+	var motcle: String = str(args.get("motcle", "")).strip_edges()
+	var gravite: String = str(args.get("gravite", "mineur")).strip_edges()
 	if critere == "" or motcle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "critere et motcle requis"}
@@ -47,7 +47,7 @@ func _t_selfcritique_define(args: Dictionary) -> Dictionary:
 
 func _t_selfcritique_run(args: Dictionary) -> Dictionary:
 	## applique la grille a un livrable : liste les criteres non satisfaits et les actions proposees.
-	var livrable: String = String(args.get("livrable", ""))
+	var livrable: String = str(args.get("livrable", ""))
 	if livrable == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "livrable manquant"}
@@ -58,8 +58,8 @@ func _t_selfcritique_run(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var cr: Dictionary = criteres[c] as Dictionary
-		if not livrable.contains(String(cr.get("motcle", ""))):
-			problemes.append(c + " (" + String(cr.get("gravite", "mineur")) + ")")
+		if not livrable.contains(str(cr.get("motcle", ""))):
+			problemes.append(c + " (" + str(cr.get("gravite", "mineur")) + ")")
 	if journal.size() >= PLAFOND_JOURNAL:
 		journal.pop_front()
 	journal.append({"problemes": problemes.size(), "horodatage": _horodatage()})
@@ -81,7 +81,7 @@ func _t_selfcritique_report(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var cr: Dictionary = criteres[c] as Dictionary
-		if String(cr.get("gravite", "")) == "majeur":
+		if str(cr.get("gravite", "")) == "majeur":
 			majeurs += 1
 	lignes.append("criteres majeurs : " + str(majeurs))
 	var total_problemes: int = 0
@@ -121,34 +121,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "selfcritique_define", "critere": "tests", "motcle": "tests:", "gravite": "majeur"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("define en echec")
-var r2: Dictionary = run({"action": "selfcritique_define", "critere": "x", "motcle": "y", "gravite": "grave"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("gravite inconnue acceptee")
-var r3: Dictionary = run({"action": "selfcritique_run", "livrable": "tests: ok"})
-if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("conforme"):
-	echecs += 1
-	notes.append("conformite attendue")
-	var rex: Dictionary = run({"action": "selfcritique_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_selfcritique_define({"critere": "tests", "motcle": "tests:", "gravite": "majeur"})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: SelfCritique = SelfCritique.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("define en echec")
+	var r2: Dictionary = _t_selfcritique_define({"critere": "x", "motcle": "y", "gravite": "grave"})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("gravite inconnue acceptee")
+	var r3: Dictionary = _t_selfcritique_run({"livrable": "tests: ok"})
+	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("conforme"):
+		echecs += 1
+		notes.append("conformite attendue")
+		var rex: Dictionary = _t_selfcritique_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: SelfCritique = SelfCritique.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "criteres": criteres, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("criteres") and typeof(d["criteres"]) == TYPE_DICTIONARY:
 		criteres = d["criteres"]
@@ -164,7 +164,7 @@ func _t_selfcritique_export(args: Dictionary) -> Dictionary:
 
 func _t_selfcritique_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

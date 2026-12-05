@@ -61,7 +61,7 @@ func test_scan_vide() -> bool:
 func test_jamais_automatique() -> bool:
 	var k: CaseConflict = _k()
 	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["s/X.txt", "s/x.txt"]})
-	if not String(r.get("resultat", "")).contains("jamais automatique"):
+	if not str(r.get("resultat", "")).contains("jamais automatique"):
 		return false
 	return true
 
@@ -69,7 +69,7 @@ func test_tri_conflits() -> bool:
 	var k: CaseConflict = _k()
 	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["z/A.txt", "z/a.txt", "a/B.txt", "a/b.txt"]})
 	var conflits: Array = r.get("conflits", [])
-	if conflits.size() != 2 or String(conflits[0]["cle"]).begins_with("z/"):
+	if conflits.size() != 2 or str(conflits[0]["cle"]).begins_with("z/"):
 		return false
 	return true
 
@@ -94,12 +94,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "caseconflict_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: CaseConflict = CaseConflict.new("user://t_caseconflictkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "caseconflict_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "caseconflict_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

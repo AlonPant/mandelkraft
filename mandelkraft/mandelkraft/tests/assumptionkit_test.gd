@@ -34,7 +34,7 @@ func test_add_ids_sequentiels() -> bool:
 	var k: Assumption = _k()
 	var r1: Dictionary = k.run({"action": "assumption_add", "texte": "a", "impact": "i"})
 	var r2: Dictionary = k.run({"action": "assumption_add", "texte": "b", "impact": "j"})
-	if String(r1.get("id", "")) != "h1" or String(r2.get("id", "")) != "h2":
+	if str(r1.get("id", "")) != "h1" or str(r2.get("id", "")) != "h2":
 		return false
 	return true
 
@@ -42,7 +42,7 @@ func test_verifier() -> bool:
 	var k: Assumption = _k()
 	k.run({"action": "assumption_add", "texte": "a", "impact": "i"})
 	var r: Dictionary = k.run({"action": "assumption_check", "id": "h1", "valide": true})
-	if String(r.get("etat", "")) != "verifiee":
+	if str(r.get("etat", "")) != "verifiee":
 		return false
 	return true
 
@@ -50,7 +50,7 @@ func test_invalider_et_impact() -> bool:
 	var k: Assumption = _k()
 	k.run({"action": "assumption_add", "texte": "a", "impact": "patch echoue"})
 	var r: Dictionary = k.run({"action": "assumption_check", "id": "h1", "valide": false})
-	if not String(r.get("resultat", "")).contains("impact : patch echoue"):
+	if not str(r.get("resultat", "")).contains("impact : patch echoue"):
 		return false
 	return true
 
@@ -71,7 +71,7 @@ func test_add_incomplet() -> bool:
 func test_report_vide() -> bool:
 	var k: Assumption = _k()
 	var r: Dictionary = k.run({"action": "assumption_report"})
-	if not String(r.get("resultat", "")).contains("aucune hypothese"):
+	if not str(r.get("resultat", "")).contains("aucune hypothese"):
 		return false
 	return true
 
@@ -82,7 +82,7 @@ func test_report_etats() -> bool:
 	k.run({"action": "assumption_check", "id": "h1", "valide": true})
 	k.run({"action": "assumption_check", "id": "h2", "valide": false})
 	var r: Dictionary = k.run({"action": "assumption_report"})
-	if not String(r.get("resultat", "")).contains("verifiees : 1 - invalides : 1"):
+	if not str(r.get("resultat", "")).contains("verifiees : 1 - invalides : 1"):
 		return false
 	return true
 
@@ -107,12 +107,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "assumption_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Assumption = Assumption.new("user://t_assumptionkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "assumption_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "assumption_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

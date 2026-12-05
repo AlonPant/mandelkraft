@@ -1,0 +1,1 @@
+kit: 25795\nvolet: 258\nlot: 2580\nnomkit: prieurepickkit\ngdb: prieurepick\nchemin: ia/prieure/prieurepick.gd\nversion: 26794\nden: 26000\nresume: Prieures de chapitre : echantillonneur selectif pondere pour la famille prieure, acteur direct du volet 258.\noutils: prieurepick_run, prieurepick_report\n

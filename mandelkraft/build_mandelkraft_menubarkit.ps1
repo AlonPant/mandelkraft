@@ -28,15 +28,15 @@ const METIER: String = "MetierMenuBarKit"
 
 class MetierMenuBarKit:
 	const PLAFOND: int = 128
-	var chemin_fichier: String = ""
+	var chemin_fichier: String = "user://ia/menubarkit.json"
 	var horloge: Callable = Callable()
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["menubar_add", "menubar_list", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"menubar_add": "_t_menubar_add", "menubar_list": "_t_menubar_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_menubar_list(args: Dictionary) -> Dictionary:
 		var menu: String = str(args.get("menu", "")).strip_edges()
-		if menu == "":
-			menu = "demo"
 		if menu == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "menu attendu : menu=<nom>"}
@@ -51,12 +51,6 @@ class MetierMenuBarKit:
 	func _t_menubar_add(args: Dictionary) -> Dictionary:
 		var champs: Array = ["menu", "item", "raccourci"]
 		for c: String in champs:
-			if str(args.get("menu", "")) == "":
-				args["menu"] = "demo"
-			if str(args.get("item", "")) == "":
-				args["item"] = "demo"
-			if str(args.get("raccourci", "")) == "":
-				args["raccourci"] = "demo"
 			if str(args.get(c, "")).strip_edges() == "":
 				stats["refus"] = int(stats["refus"]) + 1
 				return {"ok": false, "resultat": "", "error": "champ requis manquant : " + c}
@@ -68,8 +62,6 @@ class MetierMenuBarKit:
 		entrees.append(e)
 		_sauver()
 		return {"ok": true, "resultat": "entree ajoutee (" + str(entrees.size()) + "/" + str(PLAFOND) + ")", "error": ""}
-	const ACTIONS: Array = ["menubar_add", "menubar_list", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"menubar_add": "_t_menubar_add", "menubar_list": "_t_menubar_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -350,7 +342,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -414,6 +405,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$MenuBarKitTest = @'
 extends RefCounted
 func test_menubar_add() -> String:
 	var k: MenuBarKit = MenuBarKit.new()
@@ -610,7 +602,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/menubarkit.gd" $MenuBarKit

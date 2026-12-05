@@ -6,189 +6,189 @@ Nombre total de fichiers .ps1 parses dans cette partie : 184
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
 build_mandelkraft_rotadutykit.ps1 : lignes 203 a 636
-build_mandelkraft_rotakeykit.ps1 : lignes 638 a 904 (v1.4 - ROTAKEY - 1 TOOL(s))
+build_mandelkraft_rotakeykit.ps1 : lignes 638 a 904
 build_mandelkraft_rotasecretkit.ps1 : lignes 906 a 1299
-build_mandelkraft_rotauditkit.ps1 : lignes 1301 a 1881
-build_mandelkraft_rotisseriedrillkit.ps1 : lignes 1883 a 2395
-build_mandelkraft_rotisseriefoldkit.ps1 : lignes 2397 a 2909
-build_mandelkraft_rotisseriegatekit.ps1 : lignes 2911 a 3423
-build_mandelkraft_rotisserieguardkit.ps1 : lignes 3425 a 3937
-build_mandelkraft_rotisserieledgerkit.ps1 : lignes 3939 a 4451
-build_mandelkraft_rotisserielogkit.ps1 : lignes 4453 a 4965
-build_mandelkraft_rotisseriemarkkit.ps1 : lignes 4967 a 5479
-build_mandelkraft_rotisseriepickkit.ps1 : lignes 5481 a 5993
-build_mandelkraft_rotisserieplankkit.ps1 : lignes 5995 a 6507
-build_mandelkraft_rotisseriesealkit.ps1 : lignes 6509 a 7021
-build_mandelkraft_rouetdrillkit.ps1 : lignes 7023 a 7459
-build_mandelkraft_rouetfoldkit.ps1 : lignes 7461 a 7897
-build_mandelkraft_rouetgatekit.ps1 : lignes 7899 a 8335
-build_mandelkraft_rouetguardkit.ps1 : lignes 8337 a 8773
-build_mandelkraft_rouetledgerkit.ps1 : lignes 8775 a 9211
-build_mandelkraft_rouetlogkit.ps1 : lignes 9213 a 9649
-build_mandelkraft_rouetmarkkit.ps1 : lignes 9651 a 10087
-build_mandelkraft_rouetpickkit.ps1 : lignes 10089 a 10525
-build_mandelkraft_rouetplankkit.ps1 : lignes 10527 a 10963
-build_mandelkraft_rouetsealkit.ps1 : lignes 10965 a 11401
-build_mandelkraft_roulottedrillkit.ps1 : lignes 11403 a 11839
-build_mandelkraft_roulottefoldkit.ps1 : lignes 11841 a 12277
-build_mandelkraft_roulottegatekit.ps1 : lignes 12279 a 12715
-build_mandelkraft_roulotteguardkit.ps1 : lignes 12717 a 13153
-build_mandelkraft_roulotteledgerkit.ps1 : lignes 13155 a 13591
-build_mandelkraft_roulottelogkit.ps1 : lignes 13593 a 14029
-build_mandelkraft_roulottemarkkit.ps1 : lignes 14031 a 14467
-build_mandelkraft_roulottepickkit.ps1 : lignes 14469 a 14905
-build_mandelkraft_roulotteplankkit.ps1 : lignes 14907 a 15343
-build_mandelkraft_roulottesealkit.ps1 : lignes 15345 a 15781
-build_mandelkraft_routauditkit.ps1 : lignes 15783 a 16216
-build_mandelkraft_routclockkit.ps1 : lignes 16218 a 16651
-build_mandelkraft_routdrillkit.ps1 : lignes 16653 a 17086
-build_mandelkraft_routerkit.ps1 : lignes 17088 a 19121
-build_mandelkraft_routledgerkit.ps1 : lignes 19123 a 19556
-build_mandelkraft_routslotkit.ps1 : lignes 19558 a 19991
-build_mandelkraft_routwheelkit.ps1 : lignes 19993 a 20426
-build_mandelkraft_rowdiffkit.ps1 : lignes 20428 a 20682 (v1.4 - ROWDIFF - 1 TOOL(s))
-build_mandelkraft_rowfoldkit.ps1 : lignes 20684 a 21264
-build_mandelkraft_rowgroupkit.ps1 : lignes 21266 a 21838
-build_mandelkraft_rowlineagekit.ps1 : lignes 21840 a 23452
-build_mandelkraft_rtlguardkit.ps1 : lignes 23454 a 24313
-build_mandelkraft_rttledgerkit.ps1 : lignes 24315 a 24867
-build_mandelkraft_rubisdrillkit.ps1 : lignes 24869 a 25382
-build_mandelkraft_rubisfoldkit.ps1 : lignes 25384 a 25897
-build_mandelkraft_rubisgatekit.ps1 : lignes 25899 a 26412
-build_mandelkraft_rubisguardkit.ps1 : lignes 26414 a 26927
-build_mandelkraft_rubisledgerkit.ps1 : lignes 26929 a 27442
-build_mandelkraft_rubislogkit.ps1 : lignes 27444 a 27957
-build_mandelkraft_rubismarkkit.ps1 : lignes 27959 a 28472
-build_mandelkraft_rubispickkit.ps1 : lignes 28474 a 28987
-build_mandelkraft_rubisplankkit.ps1 : lignes 28989 a 29502
-build_mandelkraft_rubissealkit.ps1 : lignes 29504 a 30017
-build_mandelkraft_rummagedrillkit.ps1 : lignes 30019 a 30531
-build_mandelkraft_rummagefoldkit.ps1 : lignes 30533 a 31045
-build_mandelkraft_rummagegatekit.ps1 : lignes 31047 a 31559
-build_mandelkraft_rummageguardkit.ps1 : lignes 31561 a 32073
-build_mandelkraft_rummageledgerkit.ps1 : lignes 32075 a 32587
-build_mandelkraft_rummagelogkit.ps1 : lignes 32589 a 33101
-build_mandelkraft_rummagemarkkit.ps1 : lignes 33103 a 33615
-build_mandelkraft_rummagepickkit.ps1 : lignes 33617 a 34129
-build_mandelkraft_rummageplankkit.ps1 : lignes 34131 a 34643
-build_mandelkraft_rummagesealkit.ps1 : lignes 34645 a 35157
-build_mandelkraft_rungatekit.ps1 : lignes 35159 a 35722
-build_mandelkraft_runquotakit.ps1 : lignes 35724 a 35958 (v1.4 - RUNQUOTA - 1 TOOL(s))
-build_mandelkraft_rustinedrillkit.ps1 : lignes 35960 a 36396
-build_mandelkraft_rustinefoldkit.ps1 : lignes 36398 a 36834
-build_mandelkraft_rustinegatekit.ps1 : lignes 36836 a 37272
-build_mandelkraft_rustineguardkit.ps1 : lignes 37274 a 37710
-build_mandelkraft_rustineledgerkit.ps1 : lignes 37712 a 38148
-build_mandelkraft_rustinelogkit.ps1 : lignes 38150 a 38586
-build_mandelkraft_rustinemarkkit.ps1 : lignes 38588 a 39024
-build_mandelkraft_rustinepickkit.ps1 : lignes 39026 a 39462
-build_mandelkraft_rustineplankkit.ps1 : lignes 39464 a 39900
-build_mandelkraft_rustinesealkit.ps1 : lignes 39902 a 40338
-build_mandelkraft_rutabagadrillkit.ps1 : lignes 40340 a 40852
-build_mandelkraft_rutabagafoldkit.ps1 : lignes 40854 a 41366
-build_mandelkraft_rutabagagatekit.ps1 : lignes 41368 a 41880
-build_mandelkraft_rutabagaguardkit.ps1 : lignes 41882 a 42394
-build_mandelkraft_rutabagaledgerkit.ps1 : lignes 42396 a 42908
-build_mandelkraft_rutabagalogkit.ps1 : lignes 42910 a 43422
-build_mandelkraft_rutabagamarkkit.ps1 : lignes 43424 a 43936
-build_mandelkraft_rutabagapickkit.ps1 : lignes 43938 a 44450
-build_mandelkraft_rutabagaplankkit.ps1 : lignes 44452 a 44964
-build_mandelkraft_rutabagasealkit.ps1 : lignes 44966 a 45478
-build_mandelkraft_sable_sabledrillkit.ps1 : lignes 45480 a 45988
-build_mandelkraft_sable_sablefoldkit.ps1 : lignes 45990 a 46498
-build_mandelkraft_sable_sablegatekit.ps1 : lignes 46500 a 47008
-build_mandelkraft_sable_sableguardkit.ps1 : lignes 47010 a 47518
-build_mandelkraft_sable_sableledgerkit.ps1 : lignes 47520 a 48028
-build_mandelkraft_sable_sablelogkit.ps1 : lignes 48030 a 48538
-build_mandelkraft_sable_sablemarkkit.ps1 : lignes 48540 a 49048
-build_mandelkraft_sable_sablepickkit.ps1 : lignes 49050 a 49558
-build_mandelkraft_sable_sableplankkit.ps1 : lignes 49560 a 50068
-build_mandelkraft_sable_sablesealkit.ps1 : lignes 50070 a 50578
-build_mandelkraft_sablier_sablierdrillkit.ps1 : lignes 50580 a 51088
-build_mandelkraft_sablier_sablierfoldkit.ps1 : lignes 51090 a 51598
-build_mandelkraft_sablier_sabliergatekit.ps1 : lignes 51600 a 52108
-build_mandelkraft_sablier_sablierguardkit.ps1 : lignes 52110 a 52618
-build_mandelkraft_sablier_sablierledgerkit.ps1 : lignes 52620 a 53128
-build_mandelkraft_sablier_sablierlogkit.ps1 : lignes 53130 a 53638
-build_mandelkraft_sablier_sabliermarkkit.ps1 : lignes 53640 a 54148
-build_mandelkraft_sablier_sablierpickkit.ps1 : lignes 54150 a 54658
-build_mandelkraft_sablier_sablierplankkit.ps1 : lignes 54660 a 55168
-build_mandelkraft_sablier_sabliersealkit.ps1 : lignes 55170 a 55678
-build_mandelkraft_sablieredrillkit.ps1 : lignes 55680 a 56116
-build_mandelkraft_sablierefoldkit.ps1 : lignes 56118 a 56554
-build_mandelkraft_sablieregatekit.ps1 : lignes 56556 a 56992
-build_mandelkraft_sabliereguardkit.ps1 : lignes 56994 a 57430
-build_mandelkraft_sabliereledgerkit.ps1 : lignes 57432 a 57868
-build_mandelkraft_sablierelogkit.ps1 : lignes 57870 a 58306
-build_mandelkraft_sablieremarkkit.ps1 : lignes 58308 a 58744
-build_mandelkraft_sablierepickkit.ps1 : lignes 58746 a 59182
-build_mandelkraft_sabliereplankkit.ps1 : lignes 59184 a 59620
-build_mandelkraft_sablieresealkit.ps1 : lignes 59622 a 60058
-build_mandelkraft_sablierkit.ps1 : lignes 60060 a 60493
-build_mandelkraft_sablondrillkit.ps1 : lignes 60495 a 60931
-build_mandelkraft_sablonfoldkit.ps1 : lignes 60933 a 61369
-build_mandelkraft_sablongatekit.ps1 : lignes 61371 a 61807
-build_mandelkraft_sablonguardkit.ps1 : lignes 61809 a 62245
-build_mandelkraft_sablonledgerkit.ps1 : lignes 62247 a 62683
-build_mandelkraft_sablonlogkit.ps1 : lignes 62685 a 63121
-build_mandelkraft_sablonmarkkit.ps1 : lignes 63123 a 63559
-build_mandelkraft_sablonpickkit.ps1 : lignes 63561 a 63997
-build_mandelkraft_sablonplankkit.ps1 : lignes 63999 a 64435
-build_mandelkraft_sablonsealkit.ps1 : lignes 64437 a 64873
-build_mandelkraft_sabot_sabotdrillkit.ps1 : lignes 64875 a 65383
-build_mandelkraft_sabot_sabotfoldkit.ps1 : lignes 65385 a 65893
-build_mandelkraft_sabot_sabotgatekit.ps1 : lignes 65895 a 66403
-build_mandelkraft_sabot_sabotguardkit.ps1 : lignes 66405 a 66913
-build_mandelkraft_sabot_sabotledgerkit.ps1 : lignes 66915 a 67423
-build_mandelkraft_sabot_sabotlogkit.ps1 : lignes 67425 a 67933
-build_mandelkraft_sabot_sabotmarkkit.ps1 : lignes 67935 a 68443
-build_mandelkraft_sabot_sabotpickkit.ps1 : lignes 68445 a 68953
-build_mandelkraft_sabot_sabotplankkit.ps1 : lignes 68955 a 69463
-build_mandelkraft_sabot_sabotsealkit.ps1 : lignes 69465 a 69973
-build_mandelkraft_sabotdrillkit.ps1 : lignes 69975 a 70487
-build_mandelkraft_sabotfoldkit.ps1 : lignes 70489 a 71001
-build_mandelkraft_sabotgatekit.ps1 : lignes 71003 a 71515
-build_mandelkraft_sabotguardkit.ps1 : lignes 71517 a 72029
-build_mandelkraft_sabotinedrillkit.ps1 : lignes 72031 a 72467
-build_mandelkraft_sabotinefoldkit.ps1 : lignes 72469 a 72905
-build_mandelkraft_sabotinegatekit.ps1 : lignes 72907 a 73343
-build_mandelkraft_sabotineguardkit.ps1 : lignes 73345 a 73781
-build_mandelkraft_sabotineledgerkit.ps1 : lignes 73783 a 74219
-build_mandelkraft_sabotinelogkit.ps1 : lignes 74221 a 74657
-build_mandelkraft_sabotinemarkkit.ps1 : lignes 74659 a 75095
-build_mandelkraft_sabotinepickkit.ps1 : lignes 75097 a 75533
-build_mandelkraft_sabotineplankkit.ps1 : lignes 75535 a 75971
-build_mandelkraft_sabotinesealkit.ps1 : lignes 75973 a 76409
-build_mandelkraft_sabotledgerkit.ps1 : lignes 76411 a 76923
-build_mandelkraft_sabotlogkit.ps1 : lignes 76925 a 77437
-build_mandelkraft_sabotmarkkit.ps1 : lignes 77439 a 77951
-build_mandelkraft_sabotpickkit.ps1 : lignes 77953 a 78465
-build_mandelkraft_sabotplankkit.ps1 : lignes 78467 a 78979
-build_mandelkraft_sabotsealkit.ps1 : lignes 78981 a 79493
-build_mandelkraft_saccharosedrillkit.ps1 : lignes 79495 a 80008
-build_mandelkraft_saccharosefoldkit.ps1 : lignes 80010 a 80523
-build_mandelkraft_saccharosegatekit.ps1 : lignes 80525 a 81038
-build_mandelkraft_saccharoseguardkit.ps1 : lignes 81040 a 81553
-build_mandelkraft_saccharoseledgerkit.ps1 : lignes 81555 a 82068
-build_mandelkraft_saccharoselogkit.ps1 : lignes 82070 a 82583
-build_mandelkraft_saccharosemarkkit.ps1 : lignes 82585 a 83098
-build_mandelkraft_saccharosepickkit.ps1 : lignes 83100 a 83613
-build_mandelkraft_saccharoseplankkit.ps1 : lignes 83615 a 84128
-build_mandelkraft_saccharosesealkit.ps1 : lignes 84130 a 84643
-build_mandelkraft_sachet_sachetdrillkit.ps1 : lignes 84645 a 85153
-build_mandelkraft_sachet_sachetfoldkit.ps1 : lignes 85155 a 85663
-build_mandelkraft_sachet_sachetgatekit.ps1 : lignes 85665 a 86173
-build_mandelkraft_sachet_sachetguardkit.ps1 : lignes 86175 a 86683
-build_mandelkraft_sachet_sachetledgerkit.ps1 : lignes 86685 a 87193
-build_mandelkraft_sachet_sachetlogkit.ps1 : lignes 87195 a 87703
-build_mandelkraft_sachet_sachetmarkkit.ps1 : lignes 87705 a 88213
-build_mandelkraft_sachet_sachetpickkit.ps1 : lignes 88215 a 88723
-build_mandelkraft_sachet_sachetplankkit.ps1 : lignes 88725 a 89233
-build_mandelkraft_sachet_sachetsealkit.ps1 : lignes 89235 a 89743
-build_mandelkraft_safeareakit.ps1 : lignes 89745 a 90135
-build_mandelkraft_safebootkit.ps1 : lignes 90137 a 90378 (v1.4 - SAFEBOOT - 1 TOOL(s))
-build_mandelkraft_safetygatekit.ps1 : lignes 90380 a 90766
-build_mandelkraft_safetyrailkit.ps1 : lignes 90768 a 91161
+build_mandelkraft_rotauditkit.ps1 : lignes 1301 a 1879
+build_mandelkraft_rotisseriedrillkit.ps1 : lignes 1881 a 2393
+build_mandelkraft_rotisseriefoldkit.ps1 : lignes 2395 a 2907
+build_mandelkraft_rotisseriegatekit.ps1 : lignes 2909 a 3421
+build_mandelkraft_rotisserieguardkit.ps1 : lignes 3423 a 3935
+build_mandelkraft_rotisserieledgerkit.ps1 : lignes 3937 a 4449
+build_mandelkraft_rotisserielogkit.ps1 : lignes 4451 a 4963
+build_mandelkraft_rotisseriemarkkit.ps1 : lignes 4965 a 5477
+build_mandelkraft_rotisseriepickkit.ps1 : lignes 5479 a 5991
+build_mandelkraft_rotisserieplankkit.ps1 : lignes 5993 a 6505
+build_mandelkraft_rotisseriesealkit.ps1 : lignes 6507 a 7019
+build_mandelkraft_rouetdrillkit.ps1 : lignes 7021 a 7457
+build_mandelkraft_rouetfoldkit.ps1 : lignes 7459 a 7895
+build_mandelkraft_rouetgatekit.ps1 : lignes 7897 a 8333
+build_mandelkraft_rouetguardkit.ps1 : lignes 8335 a 8771
+build_mandelkraft_rouetledgerkit.ps1 : lignes 8773 a 9209
+build_mandelkraft_rouetlogkit.ps1 : lignes 9211 a 9647
+build_mandelkraft_rouetmarkkit.ps1 : lignes 9649 a 10085
+build_mandelkraft_rouetpickkit.ps1 : lignes 10087 a 10523
+build_mandelkraft_rouetplankkit.ps1 : lignes 10525 a 10961
+build_mandelkraft_rouetsealkit.ps1 : lignes 10963 a 11399
+build_mandelkraft_roulottedrillkit.ps1 : lignes 11401 a 11837
+build_mandelkraft_roulottefoldkit.ps1 : lignes 11839 a 12275
+build_mandelkraft_roulottegatekit.ps1 : lignes 12277 a 12713
+build_mandelkraft_roulotteguardkit.ps1 : lignes 12715 a 13151
+build_mandelkraft_roulotteledgerkit.ps1 : lignes 13153 a 13589
+build_mandelkraft_roulottelogkit.ps1 : lignes 13591 a 14027
+build_mandelkraft_roulottemarkkit.ps1 : lignes 14029 a 14465
+build_mandelkraft_roulottepickkit.ps1 : lignes 14467 a 14903
+build_mandelkraft_roulotteplankkit.ps1 : lignes 14905 a 15341
+build_mandelkraft_roulottesealkit.ps1 : lignes 15343 a 15779
+build_mandelkraft_routauditkit.ps1 : lignes 15781 a 16214
+build_mandelkraft_routclockkit.ps1 : lignes 16216 a 16649
+build_mandelkraft_routdrillkit.ps1 : lignes 16651 a 17084
+build_mandelkraft_routerkit.ps1 : lignes 17086 a 19119
+build_mandelkraft_routledgerkit.ps1 : lignes 19121 a 19554
+build_mandelkraft_routslotkit.ps1 : lignes 19556 a 19989
+build_mandelkraft_routwheelkit.ps1 : lignes 19991 a 20424
+build_mandelkraft_rowdiffkit.ps1 : lignes 20426 a 20680
+build_mandelkraft_rowfoldkit.ps1 : lignes 20682 a 21260
+build_mandelkraft_rowgroupkit.ps1 : lignes 21262 a 21833
+build_mandelkraft_rowlineagekit.ps1 : lignes 21835 a 23076
+build_mandelkraft_rtlguardkit.ps1 : lignes 23078 a 23940
+build_mandelkraft_rttledgerkit.ps1 : lignes 23942 a 24492
+build_mandelkraft_rubisdrillkit.ps1 : lignes 24494 a 25003
+build_mandelkraft_rubisfoldkit.ps1 : lignes 25005 a 25514
+build_mandelkraft_rubisgatekit.ps1 : lignes 25516 a 26025
+build_mandelkraft_rubisguardkit.ps1 : lignes 26027 a 26536
+build_mandelkraft_rubisledgerkit.ps1 : lignes 26538 a 27047
+build_mandelkraft_rubislogkit.ps1 : lignes 27049 a 27558
+build_mandelkraft_rubismarkkit.ps1 : lignes 27560 a 28069
+build_mandelkraft_rubispickkit.ps1 : lignes 28071 a 28580
+build_mandelkraft_rubisplankkit.ps1 : lignes 28582 a 29091
+build_mandelkraft_rubissealkit.ps1 : lignes 29093 a 29602
+build_mandelkraft_rummagedrillkit.ps1 : lignes 29604 a 30116
+build_mandelkraft_rummagefoldkit.ps1 : lignes 30118 a 30630
+build_mandelkraft_rummagegatekit.ps1 : lignes 30632 a 31144
+build_mandelkraft_rummageguardkit.ps1 : lignes 31146 a 31658
+build_mandelkraft_rummageledgerkit.ps1 : lignes 31660 a 32172
+build_mandelkraft_rummagelogkit.ps1 : lignes 32174 a 32686
+build_mandelkraft_rummagemarkkit.ps1 : lignes 32688 a 33200
+build_mandelkraft_rummagepickkit.ps1 : lignes 33202 a 33714
+build_mandelkraft_rummageplankkit.ps1 : lignes 33716 a 34228
+build_mandelkraft_rummagesealkit.ps1 : lignes 34230 a 34742
+build_mandelkraft_rungatekit.ps1 : lignes 34744 a 35305
+build_mandelkraft_runquotakit.ps1 : lignes 35307 a 35541
+build_mandelkraft_rustinedrillkit.ps1 : lignes 35543 a 35979
+build_mandelkraft_rustinefoldkit.ps1 : lignes 35981 a 36417
+build_mandelkraft_rustinegatekit.ps1 : lignes 36419 a 36855
+build_mandelkraft_rustineguardkit.ps1 : lignes 36857 a 37293
+build_mandelkraft_rustineledgerkit.ps1 : lignes 37295 a 37731
+build_mandelkraft_rustinelogkit.ps1 : lignes 37733 a 38169
+build_mandelkraft_rustinemarkkit.ps1 : lignes 38171 a 38607
+build_mandelkraft_rustinepickkit.ps1 : lignes 38609 a 39045
+build_mandelkraft_rustineplankkit.ps1 : lignes 39047 a 39483
+build_mandelkraft_rustinesealkit.ps1 : lignes 39485 a 39921
+build_mandelkraft_rutabagadrillkit.ps1 : lignes 39923 a 40435
+build_mandelkraft_rutabagafoldkit.ps1 : lignes 40437 a 40949
+build_mandelkraft_rutabagagatekit.ps1 : lignes 40951 a 41463
+build_mandelkraft_rutabagaguardkit.ps1 : lignes 41465 a 41977
+build_mandelkraft_rutabagaledgerkit.ps1 : lignes 41979 a 42491
+build_mandelkraft_rutabagalogkit.ps1 : lignes 42493 a 43005
+build_mandelkraft_rutabagamarkkit.ps1 : lignes 43007 a 43519
+build_mandelkraft_rutabagapickkit.ps1 : lignes 43521 a 44033
+build_mandelkraft_rutabagaplankkit.ps1 : lignes 44035 a 44547
+build_mandelkraft_rutabagasealkit.ps1 : lignes 44549 a 45061
+build_mandelkraft_sable_sabledrillkit.ps1 : lignes 45063 a 45571
+build_mandelkraft_sable_sablefoldkit.ps1 : lignes 45573 a 46081
+build_mandelkraft_sable_sablegatekit.ps1 : lignes 46083 a 46591
+build_mandelkraft_sable_sableguardkit.ps1 : lignes 46593 a 47101
+build_mandelkraft_sable_sableledgerkit.ps1 : lignes 47103 a 47611
+build_mandelkraft_sable_sablelogkit.ps1 : lignes 47613 a 48121
+build_mandelkraft_sable_sablemarkkit.ps1 : lignes 48123 a 48631
+build_mandelkraft_sable_sablepickkit.ps1 : lignes 48633 a 49141
+build_mandelkraft_sable_sableplankkit.ps1 : lignes 49143 a 49651
+build_mandelkraft_sable_sablesealkit.ps1 : lignes 49653 a 50161
+build_mandelkraft_sablier_sablierdrillkit.ps1 : lignes 50163 a 50671
+build_mandelkraft_sablier_sablierfoldkit.ps1 : lignes 50673 a 51181
+build_mandelkraft_sablier_sabliergatekit.ps1 : lignes 51183 a 51691
+build_mandelkraft_sablier_sablierguardkit.ps1 : lignes 51693 a 52201
+build_mandelkraft_sablier_sablierledgerkit.ps1 : lignes 52203 a 52711
+build_mandelkraft_sablier_sablierlogkit.ps1 : lignes 52713 a 53221
+build_mandelkraft_sablier_sabliermarkkit.ps1 : lignes 53223 a 53731
+build_mandelkraft_sablier_sablierpickkit.ps1 : lignes 53733 a 54241
+build_mandelkraft_sablier_sablierplankkit.ps1 : lignes 54243 a 54751
+build_mandelkraft_sablier_sabliersealkit.ps1 : lignes 54753 a 55261
+build_mandelkraft_sablieredrillkit.ps1 : lignes 55263 a 55699
+build_mandelkraft_sablierefoldkit.ps1 : lignes 55701 a 56137
+build_mandelkraft_sablieregatekit.ps1 : lignes 56139 a 56575
+build_mandelkraft_sabliereguardkit.ps1 : lignes 56577 a 57013
+build_mandelkraft_sabliereledgerkit.ps1 : lignes 57015 a 57451
+build_mandelkraft_sablierelogkit.ps1 : lignes 57453 a 57889
+build_mandelkraft_sablieremarkkit.ps1 : lignes 57891 a 58327
+build_mandelkraft_sablierepickkit.ps1 : lignes 58329 a 58765
+build_mandelkraft_sabliereplankkit.ps1 : lignes 58767 a 59203
+build_mandelkraft_sablieresealkit.ps1 : lignes 59205 a 59641
+build_mandelkraft_sablierkit.ps1 : lignes 59643 a 60076
+build_mandelkraft_sablondrillkit.ps1 : lignes 60078 a 60514
+build_mandelkraft_sablonfoldkit.ps1 : lignes 60516 a 60952
+build_mandelkraft_sablongatekit.ps1 : lignes 60954 a 61390
+build_mandelkraft_sablonguardkit.ps1 : lignes 61392 a 61828
+build_mandelkraft_sablonledgerkit.ps1 : lignes 61830 a 62266
+build_mandelkraft_sablonlogkit.ps1 : lignes 62268 a 62704
+build_mandelkraft_sablonmarkkit.ps1 : lignes 62706 a 63142
+build_mandelkraft_sablonpickkit.ps1 : lignes 63144 a 63580
+build_mandelkraft_sablonplankkit.ps1 : lignes 63582 a 64018
+build_mandelkraft_sablonsealkit.ps1 : lignes 64020 a 64456
+build_mandelkraft_sabot_sabotdrillkit.ps1 : lignes 64458 a 64966
+build_mandelkraft_sabot_sabotfoldkit.ps1 : lignes 64968 a 65476
+build_mandelkraft_sabot_sabotgatekit.ps1 : lignes 65478 a 65986
+build_mandelkraft_sabot_sabotguardkit.ps1 : lignes 65988 a 66496
+build_mandelkraft_sabot_sabotledgerkit.ps1 : lignes 66498 a 67006
+build_mandelkraft_sabot_sabotlogkit.ps1 : lignes 67008 a 67516
+build_mandelkraft_sabot_sabotmarkkit.ps1 : lignes 67518 a 68026
+build_mandelkraft_sabot_sabotpickkit.ps1 : lignes 68028 a 68536
+build_mandelkraft_sabot_sabotplankkit.ps1 : lignes 68538 a 69046
+build_mandelkraft_sabot_sabotsealkit.ps1 : lignes 69048 a 69556
+build_mandelkraft_sabotdrillkit.ps1 : lignes 69558 a 70070
+build_mandelkraft_sabotfoldkit.ps1 : lignes 70072 a 70584
+build_mandelkraft_sabotgatekit.ps1 : lignes 70586 a 71098
+build_mandelkraft_sabotguardkit.ps1 : lignes 71100 a 71612
+build_mandelkraft_sabotinedrillkit.ps1 : lignes 71614 a 72050
+build_mandelkraft_sabotinefoldkit.ps1 : lignes 72052 a 72488
+build_mandelkraft_sabotinegatekit.ps1 : lignes 72490 a 72926
+build_mandelkraft_sabotineguardkit.ps1 : lignes 72928 a 73364
+build_mandelkraft_sabotineledgerkit.ps1 : lignes 73366 a 73802
+build_mandelkraft_sabotinelogkit.ps1 : lignes 73804 a 74240
+build_mandelkraft_sabotinemarkkit.ps1 : lignes 74242 a 74678
+build_mandelkraft_sabotinepickkit.ps1 : lignes 74680 a 75116
+build_mandelkraft_sabotineplankkit.ps1 : lignes 75118 a 75554
+build_mandelkraft_sabotinesealkit.ps1 : lignes 75556 a 75992
+build_mandelkraft_sabotledgerkit.ps1 : lignes 75994 a 76506
+build_mandelkraft_sabotlogkit.ps1 : lignes 76508 a 77020
+build_mandelkraft_sabotmarkkit.ps1 : lignes 77022 a 77534
+build_mandelkraft_sabotpickkit.ps1 : lignes 77536 a 78048
+build_mandelkraft_sabotplankkit.ps1 : lignes 78050 a 78562
+build_mandelkraft_sabotsealkit.ps1 : lignes 78564 a 79076
+build_mandelkraft_saccharosedrillkit.ps1 : lignes 79078 a 79587
+build_mandelkraft_saccharosefoldkit.ps1 : lignes 79589 a 80098
+build_mandelkraft_saccharosegatekit.ps1 : lignes 80100 a 80609
+build_mandelkraft_saccharoseguardkit.ps1 : lignes 80611 a 81120
+build_mandelkraft_saccharoseledgerkit.ps1 : lignes 81122 a 81631
+build_mandelkraft_saccharoselogkit.ps1 : lignes 81633 a 82142
+build_mandelkraft_saccharosemarkkit.ps1 : lignes 82144 a 82653
+build_mandelkraft_saccharosepickkit.ps1 : lignes 82655 a 83164
+build_mandelkraft_saccharoseplankkit.ps1 : lignes 83166 a 83675
+build_mandelkraft_saccharosesealkit.ps1 : lignes 83677 a 84186
+build_mandelkraft_sachet_sachetdrillkit.ps1 : lignes 84188 a 84696
+build_mandelkraft_sachet_sachetfoldkit.ps1 : lignes 84698 a 85206
+build_mandelkraft_sachet_sachetgatekit.ps1 : lignes 85208 a 85716
+build_mandelkraft_sachet_sachetguardkit.ps1 : lignes 85718 a 86226
+build_mandelkraft_sachet_sachetledgerkit.ps1 : lignes 86228 a 86736
+build_mandelkraft_sachet_sachetlogkit.ps1 : lignes 86738 a 87246
+build_mandelkraft_sachet_sachetmarkkit.ps1 : lignes 87248 a 87756
+build_mandelkraft_sachet_sachetpickkit.ps1 : lignes 87758 a 88266
+build_mandelkraft_sachet_sachetplankkit.ps1 : lignes 88268 a 88776
+build_mandelkraft_sachet_sachetsealkit.ps1 : lignes 88778 a 89286
+build_mandelkraft_safeareakit.ps1 : lignes 89288 a 89678
+build_mandelkraft_safebootkit.ps1 : lignes 89680 a 89921
+build_mandelkraft_safetygatekit.ps1 : lignes 89923 a 90309
+build_mandelkraft_safetyrailkit.ps1 : lignes 90311 a 90704
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -531,12 +531,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -1194,12 +1194,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -1565,7 +1565,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -1631,6 +1630,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$RotAuditTest = @'
 extends RefCounted
 func test_rotaudit_run() -> String:
 	var k: RotAudit = RotAudit.new()
@@ -1856,8 +1856,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/rotauditkit.gd" $RotAudit
@@ -16111,12 +16109,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -16546,12 +16544,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -16981,12 +16979,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -17240,13 +17238,13 @@ func chain_for(tache: String) -> Array:
 	return []
 
 func pick(tache: String, charge: int = 0) -> Dictionary:
+	var rang: int = 0
+	var degrade: bool = false
 	var out: Dictionary = {"ok": false, "error": "", "model": "", "rang": 0, "degrade": false}
 	var chaine: Array = chain_for(tache)
 	if (chaine as Array).is_empty():
 		out["error"] = "aucune chaine pour la tache : " + tache
 		return out
-	var rang: int = 0
-	var degrade: bool = false
 	if int(charge) >= CHARGE_SEUIL and (chaine as Array).size() > 1:
 		degrade = true
 		rang = 1
@@ -17688,6 +17686,7 @@ func configure(categorie: String, max_minute: int, max_heure: int) -> Dictionary
 	return out
 
 func allow(categorie: String) -> Dictionary:
+	var minute: int = 0
 	var out: Dictionary = {"ok": false, "error": "", "minute": 0, "heure": 0}
 	if not _limites.has(categorie):
 		out["error"] = "categorie non configuree : " + categorie
@@ -17700,7 +17699,6 @@ func allow(categorie: String) -> Dictionary:
 		if int(e) >= seuil_h:
 			gardes.append(int(e))
 	_history[categorie] = gardes
-	var minute: int = 0
 	var seuil_m: int = maintenant - 60000
 	for e in gardes:
 		if int(e) >= seuil_m:
@@ -17723,15 +17721,15 @@ func allow(categorie: String) -> Dictionary:
 	return out
 
 func usage(categorie: String) -> Dictionary:
+	var minute: int = 0
+	var heure: int = 0
 	var out: Dictionary = {"ok": false, "error": "", "minute": 0, "heure": 0, "max_minute": 0, "max_heure": 0}
 	if not _limites.has(categorie):
 		out["error"] = "categorie non configuree : " + categorie
 		return out
 	var maintenant: int = _msec()
-	var minute: int = 0
 	var seuil_m: int = maintenant - 60000
 	var seuil_h: int = maintenant - 3600000
-	var heure: int = 0
 	for e in (_history[categorie] as Array):
 		if int(e) >= seuil_h:
 			heure += 1
@@ -18302,8 +18300,8 @@ func list_models() -> Array:
 func is_known_model(nom: String) -> bool:
 	return KNOWN_MODELS.has(nom)
 
-var _busy: bool = false
-var _prompt_id: String = ""
+	var _busy: bool = false
+	var _prompt_id: String = ""
 
 func generate_completion(prompt_id: String, prompt: String, model: String = "") -> void:
 	if _busy:
@@ -19451,12 +19449,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -19886,12 +19884,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -20321,12 +20319,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -20948,7 +20946,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -21014,6 +21011,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$RowFoldTest = @'
 extends RefCounted
 func test_rowfold_run() -> String:
 	var k: RowFold = RowFold.new()
@@ -21239,8 +21237,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/rowfoldkit.gd" $RowFold
@@ -21368,6 +21364,7 @@ func _t_rowgroup_report(args: Dictionary) -> Dictionary:
 	while gi3 < noms.size():
 		totale = totale + int(sommes[gi3])
 		gi3 += 1
+	lignes = []
 	lignes.append("groupes : " + str(noms.size()))
 	lignes.append("somme totale : " + str(totale))
 	if noms.size() > 0:
@@ -21536,7 +21533,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -21594,7 +21590,6 @@ func self_test() -> String:
 '@
 
 $RowGroupTest = @'
-extends RefCounted
 extends RefCounted
 func test_rowgroup_set() -> String:
 	var k: RowGroup = RowGroup.new()
@@ -21817,7 +21812,7 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ui/core/row_group.gd" $RowGroup
 Write-FileUtf8 "tests/rowgroupkit_test.gd" $RowGroupTest
@@ -21886,7 +21881,6 @@ class MetierRowLineageKit:
 
 		enum EtatKit { ACTIF, VIDE, LIMITE, COMPLET }
 
-		var nom: String = NOM
 		var entrees: Array = []
 		var registre: Dictionary = {}
 		var retours: Array = []
@@ -22235,8 +22229,8 @@ class MetierRowLineageKit:
 
 		func _h_export(args: Dictionary) -> Dictionary:
 			var filtre: String = _en_str(args.get("filtre"))
-			var texte: String = "# id;valeur;categorie;date\n"
 			var n: int = 0
+			var texte: String = "# id;valeur;categorie;date\n"
 			var i: int = 0
 			while i < entrees.size() and n < MAX_ITEMS:
 				var elt: Variant = entrees[i]
@@ -22342,543 +22336,172 @@ class MetierRowLineageKit:
 			var objet: Dictionary = {"id": entrees.size(), "ajoutee": true, "retours": retours.size(), "integrite": _integrite()}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 			return res
-		# --- handler _h_set v1.7 : cle bornee, caracteres controles ---
-		func _h_set(args: Dictionary) -> Dictionary:
-			var cle: String = _en_str(args.get("cle"))
-			var valeur: String = _en_str(args.get("valeur"))
-			if cle == "":
-				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "cle vide"}
-				return sans
-			if cle.length() > LIMITE_LONGUEUR or _texte_net(cle) == false:
-				var longue: Dictionary = {"ok": false, "resultat": {}, "error": "cle invalide ou trop longue"}
-				return longue
-			var erreur: String = _valeur_valide(valeur, "valeur")
-			if erreur != "":
-				var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
-				return refus
-			if registre.has(cle) == false and registre.size() >= MAX_ITEMS:
-				var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond du registre atteint"}
-				return plein
-			_empiler()
-			registre[cle] = valeur
-			var ok: bool = _sauver()
-			if ok == false:
-				retours.pop_back()
-				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec
-			var objet: Dictionary = {"cle": cle, "valeur": valeur, "taille": registre.size()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_list v1.7 : liste pagee, filtree, triee ---
-		func _h_list(args: Dictionary) -> Dictionary:
-			var page: int = _en_int(args.get("page"), 1)
-			if page < 1:
-				page = 1
-			var par_page: int = _en_int(args.get("taille"), TAILLE_PAGE)
-			if par_page < 1:
-				par_page = 1
-			if par_page > TAILLE_PAGE:
-				par_page = TAILLE_PAGE
-			var filtre: String = _en_str(args.get("filtre"))
-			var tri: String = _en_str(args.get("tri"))
-			if tri != "valeur" and tri != "categorie" and tri != "date":
-				tri = "id"
-			var selection: Array = []
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if filtre == "":
-						selection.append(d.duplicate(true))
-					else:
-						var texte: String = _en_str(d.get("valeur"))
-						if texte.contains(filtre):
-							selection.append(d.duplicate(true))
-				i += 1
-			selection = _trier(selection, tri)
-			var total: int = selection.size()
-			var debut: int = (page - 1) * par_page
-			if debut > total:
-				debut = total
-			var fin: int = debut + par_page
-			if fin > total:
-				fin = total
-			var lignes: Array = selection.slice(debut, fin)
-			var objet: Dictionary = {"page": page, "total": total, "tri": tri, "filtre": filtre, "lignes": lignes}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_pick v1.7 : restitution par identifiant ou dernier,ordre trie optionnel ---
-		func _h_pick(args: Dictionary) -> Dictionary:
-			var cible: int = _en_int(args.get("id"), 0)
-			if cible == 0 and args.get("dernier") == true and entrees.size() > 0:
-				var dfin: Variant = entrees[entrees.size() - 1]
-				if dfin is Dictionary:
-					var dernier: Dictionary = dfin
-					var res_d: Dictionary = {"ok": true, "resultat": dernier.duplicate(true), "error": ""}
-					return res_d
-			if cible <= 0:
-				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "identifiant absent"}
-				return sans
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if _en_int(d.get("id"), 0) == cible:
-						var res: Dictionary = {"ok": true, "resultat": d.duplicate(true), "error": ""}
-						return res
-				i += 1
-			var absent: Dictionary = {"ok": false, "resultat": {}, "error": "entree introuvable : " + str(cible)}
-			return absent
-
-		# --- handler _h_run v1.7 : statistiques bornees avec mediane et ecart type ---
-		func _h_run(args: Dictionary) -> Dictionary:
-			var base: Array = entrees
-			var fournies: Variant = args.get("items")
-			if fournies is Array:
-				var liste: Array = fournies
-				if liste.size() > MAX_ITEMS:
-					var plein: Dictionary = {"ok": false, "resultat": {}, "error": "trop d elements fournis"}
-					return plein
-				base = liste
-			var filtre: String = _en_str(args.get("filtre"))
-			var longueurs: Array = []
-			var total: int = 0
-			var somme: int = 0
-			var mini: int = 0
-			var maxi: int = 0
-			var vides: int = 0
-			var categories: Array = []
-			var i: int = 0
-			while i < base.size():
-				var elt: Variant = base[i]
-				var texte: String = ""
-				var cat: String = ""
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					texte = _en_str(d.get("valeur"))
-					cat = _en_str(d.get("categorie"))
-				else:
-					texte = _en_str(elt)
-				if filtre == "" or texte.contains(filtre) or cat.contains(filtre):
-					total += 1
-					if texte == "":
-						vides += 1
-					somme += texte.length()
-					if mini == 0 or texte.length() < mini:
-						mini = texte.length()
-					if texte.length() > maxi:
-						maxi = texte.length()
-					if cat != "" and categories.has(cat) == false:
-						categories.append(cat)
-					if longueurs.size() < MAX_ITEMS:
-						longueurs.append(texte.length())
-				i += 1
-			var moyenne: float = 0.0
-			if total > 0:
-				moyenne = float(somme) / float(total)
-			var variance: float = 0.0
-			var ecart: float = 0.0
-			var mediane: float = 0.0
-			if total > 0:
-				var tri_l: Array = longueurs.duplicate()
-				tri_l.sort()
-				var moi: int = tri_l.size() / 2
-				if tri_l.size() % 2 == 1:
-					mediane = float(tri_l[moi])
-				elif tri_l.size() > 0:
-					mediane = float(tri_l[moi - 1] + tri_l[moi]) / 2.0
-				var j: int = 0
-				while j < tri_l.size():
-					var dif: float = float(tri_l[j]) - moyenne
-					variance += dif * dif
-					j += 1
-				variance = variance / float(tri_l.size())
-				ecart = sqrt(variance)
-			var objet: Dictionary = {
-				"total": total,
-				"somme": somme,
-				"mini": mini,
-				"maxi": maxi,
-				"moyenne": moyenne,
-				"mediane": mediane,
-				"ecart_type": ecart,
-				"vides": vides,
-				"categories": categories.size(),
-				"plafond": MAX_ITEMS
-			}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_scan v1.7 : recherche filtree avec compteur de correspondances ---
-		func _h_scan(args: Dictionary) -> Dictionary:
-			var motif: String = _en_str(args.get("motif"))
-			if motif == "":
-				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "motif vide"}
-				return sans
-			var champ: String = _en_str(args.get("champ"))
-			var trouvees: Array = []
-			var total: int = 0
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var cible: String = ""
-					if champ == "categorie":
-						cible = _en_str(d.get("categorie"))
-					else:
-						cible = _en_str(d.get("valeur"))
-					total += 1
-					if cible.contains(motif):
-						var deco: Dictionary = d.duplicate(true)
-						deco["trouve"] = true
-						trouvees.append(deco)
-				i += 1
-			var objet: Dictionary = {"motif": motif, "champ": champ, "total": total, "trouvees": trouvees, "plafond": MAX_ITEMS}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_group v1.7 : groupement par categorie (ou initiale) ---
-		func _h_group(args: Dictionary) -> Dictionary:
-			var mode: String = _en_str(args.get("mode"))
-			var initiale: bool = mode == "initiale"
-			var groupes: Dictionary = {}
-			var ordre: Array = []
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var cat: String = _en_str(d.get("categorie"))
-					if initiale:
-						if cat == "":
-							cat = "sans"
-						cat = cat.substr(0, 1)
-					if cat == "":
-						cat = "sans"
-					if groupes.has(cat):
-						groupes[cat] = int(groupes[cat]) + 1
-					else:
-						groupes[cat] = 1
-						if ordre.size() < MAX_ITEMS:
-							ordre.append(cat)
-				i += 1
-			var objet: Dictionary = {"mode": mode, "groupes": groupes.size(), "ordre": ordre, "tailles": groupes}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_plan v1.7 : ebauche bornee de plan d action par categories ---
-		func _h_plan(args: Dictionary) -> Dictionary:
-			var etapes: Array = []
-			var regles: Dictionary = {}
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var cat: String = _en_str(d.get("categorie"))
-					if cat == "":
-						cat = "sans"
-					if etapes.size() < 16:
-						if regles.has(cat) == false:
-							regles[cat] = true
-							var titre: String = ""
-							var cible: String = cat
-							if cible != "sans":
-								titre = "regroupement puis traitement de la categorie " + cible
-							else:
-								titre = "traitement des entrees sans categorie"
-							var etape: Dictionary = {
-								"rang": etapes.size() + 1,
-								"titre": titre,
-								"priorite": 1,
-								"plafond": MAX_ITEMS
-							}
-							if etapes.size() % 2 == 0:
-								etape["priorite"] = 2
-							etapes.append(etape)
-				i += 1
-			var objet: Dictionary = {"etapes": etapes, "nb_etapes": etapes.size()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_apply v1.7 : application fictive bornee du plan courant ---
-		func _h_apply(args: Dictionary) -> Dictionary:
-			var plan_fab: Dictionary = _h_plan({})
-			if plan_fab.get("ok") == false:
-				var vide: Dictionary = {"ok": false, "resultat": {}, "error": "aucun plan applicable"}
-				return vide
-			var contenu: Variant = plan_fab.get("resultat")
-			var plan_u: Dictionary = {}
-			if contenu is Dictionary:
-				plan_u = contenu
-			var etapes: Array = plan_u.get("etapes", [])
-			var appliquees: int = etapes.size()
-			var modifiees: int = 0
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if _en_str(d.get("categorie")) == "":
-						modifiees += 1
-				i += 1
-			_empiler()
-			var ok: bool = _sauver()
-			if ok == false:
-				retours.pop_back()
-				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec
-			var objet: Dictionary = {"appliquees": appliquees, "modifiees": modifiees, "plafond": MAX_ITEMS, "integrite": _integrite()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_build v1.7 : os build borne compose depuis les entrees ---
-		func _h_build(args: Dictionary) -> Dictionary:
-			var echafaudage: Array = []
-			var i: int = 0
-			while i < entrees.size() and echafaudage.size() < MAX_ITEMS:
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var brique: Dictionary = {
-						"id": _en_int(d.get("id"), 0),
-						"type": "os brique",
-						"nom": _en_str(d.get("valeur")),
-						"poids": 1.0
-					}
-					if _en_str(d.get("categorie")) != "":
-						brique["type"] = _en_str(d.get("categorie"))
-					echafaudage.append(brique)
-				i += 1
-			var poids_total: float = float(echafaudage.size())
-			var nom_os: String = "os build courante"
-			var nom: String = _en_str(args.get("nom"))
-			if nom != "" and nom.length() <= LIMITE_LONGUEUR:
-				nom_os = nom
-			var objet: Dictionary = {"nom": nom_os, "briques": echafaudage.size(), "poids_total": poids_total, "os": echafaudage}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_check v1.7 : audit de coherence sur seuil persiste ---
-		func _h_check(args: Dictionary) -> Dictionary:
-			var mise_a_jour: bool = false
-			var seuil_demande: String = _en_str(args.get("seuil"))
-			if seuil_demande != "":
-				if seuil_demande.length() > 16 or _texte_net(seuil_demande) == false:
-					var refus: Dictionary = {"ok": false, "resultat": {}, "error": "seuil invalide ou trop long"}
-					return refus
-				_empiler()
-				seuil_audit = seuil_demande
-				mise_a_jour = true
-			var nb: int = entrees.size()
-			var ok_seuil: bool = false
-			var seuil_nombre: int = 0
-			if seuil_audit.length() > 0:
-				seuil_nombre = int(seuil_audit) if seuil_audit.is_valid_int() else 0
-			if seuil_nombre > 0 and nb >= seuil_nombre:
-				ok_seuil = true
-			if nb > 0 and mini_cache == -1:
-				mini_cache = nb
-			if nb > maxi_cache:
-				maxi_cache = nb
-			if ok_seuil and mini_cache > nb:
-				mini_cache = nb
-			var doublons: int = 0
-			var vus: Dictionary = {}
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var val: String = _en_str(d.get("valeur"))
-					if vus.has(val):
-						doublons += 1
-					else:
-						vus[val] = true
-				i += 1
-			if mise_a_jour:
-				var ok_s: bool = _sauver()
-				if ok_s == false:
-					retours.pop_back()
-					var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-					return echec
-			var objet: Dictionary = {"entrees": nb, "seuil": seuil_audit, "seuil_atteint": ok_seuil, "doublons": doublons, "mini": mini_cache, "maxi": maxi_cache, "integrite": _integrite()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
-		func run(args: Dictionary) -> Dictionary:
-			var methode: String = _en_str(args.get("methode"))
-			if methode == "":
-				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "methode absente"}
-				return sans
-			var rep: Dictionary = {"ok": false, "resultat": {}, "error": "methode inconnue : " + methode}
-			var connu: bool = true
-			match methode:
-				"append":
-					rep = _h_append(args)
-				"set":
-					rep = _h_set(args)
-				"list":
-					rep = _h_list(args)
-				"pick":
-					rep = _h_pick(args)
-				"run":
-					rep = _h_run(args)
-				"scan":
-					rep = _h_scan(args)
-				"group":
-					rep = _h_group(args)
-				"plan":
-					rep = _h_plan(args)
-				"apply":
-					rep = _h_apply(args)
-				"build":
-					rep = _h_build(args)
-				"check":
-					rep = _h_check(args)
-				"report":
-					rep = _h_report(args)
-				"reset":
-					rep = _h_reset(args)
-				"health":
-					rep = _h_health(args)
-				"export":
-					rep = _h_export(args)
-				"import":
-					rep = _h_import(args)
-				_:
-					connu = false
-			if connu == false:
-				return rep
-			var ok: bool = rep.get("ok", false)
-			if ok == false:
-				return rep
-			var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
-			rep["resultat"]["effet"] = echo
+	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+	func run(args: Dictionary) -> Dictionary:
+		var methode: String = _en_str(args.get("methode"))
+		if methode == "":
+			var sans: Dictionary = {"ok": false, "resultat": {}, "error": "methode absente"}
+			return sans
+		var rep: Dictionary = {"ok": false, "resultat": {}, "error": "methode inconnue : " + methode}
+		var connu: bool = true
+		match methode:
+			"append":
+				rep = _h_append(args)
+			"set":
+				rep = _h_set(args)
+			"list":
+				rep = _h_list(args)
+			"pick":
+				rep = _h_pick(args)
+			"run":
+				rep = _h_run(args)
+			"scan":
+				rep = _h_scan(args)
+			"group":
+				rep = _h_group(args)
+			"plan":
+				rep = _h_plan(args)
+			"apply":
+				rep = _h_apply(args)
+			"build":
+				rep = _h_build(args)
+			"check":
+				rep = _h_check(args)
+			"report":
+				rep = _h_report(args)
+			"reset":
+				rep = _h_reset(args)
+			"health":
+				rep = _h_health(args)
+			"export":
+				rep = _h_export(args)
+			"import":
+				rep = _h_import(args)
+			_:
+				connu = false
+		if connu == false:
 			return rep
+		var ok: bool = rep.get("ok", false)
+		if ok == false:
+			return rep
+		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
+		rep["resultat"]["effet"] = echo
+		return rep
 
-		# --- aide(args) : liste des methodes 100 pour cent locales ---
-		func aide() -> Dictionary:
-			var lignes: Array = []
-			lignes.append("append : ajoute une entree bornee avec date, categorie et caracteres controles")
-			lignes.append("set : definit une cle du registre, caracteres controles")
-			lignes.append("list : liste pagee avec filtre et tri (valeur, categorie, date, id)")
-			lignes.append("pick : restitue une entree par id (ou dernier=true)")
-			lignes.append("run : statistiques avec moyenne, mediane, ecart type, mini, maxi")
-			lignes.append("scan : recherche par motif et champ avec compteur")
-			lignes.append("group : groupement des entrees par categorie")
-			lignes.append("plan : ebauche de plan d action par categories (duree mini)")
-			lignes.append("apply : applique le plan courant sur les entrees")
-			lignes.append("build : compose une structure os depuis les entrees")
-			lignes.append("check : audit de coherence avec doublons et seuil persiste")
-			lignes.append("report : rapport pagee, filtre, tri, plafonne")
-			lignes.append("reset : vide le kit (ou annule la derniere action avec annuler=true)")
-			lignes.append("health : diagnostic avec detecteur de caracteres interdits")
-			lignes.append("export : export CSV des entrees")
-			lignes.append("import : import CSV avec garde kit non vide")
-			lignes.append("aide, meta, changelog : introspection")
-			var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
-			return res
+	# --- aide(args) : liste des methodes 100 pour cent locales ---
+	func aide() -> Dictionary:
+		var lignes: Array = []
+		lignes.append("append : ajoute une entree bornee avec date, categorie et caracteres controles")
+		lignes.append("set : definit une cle du registre, caracteres controles")
+		lignes.append("list : liste pagee avec filtre et tri (valeur, categorie, date, id)")
+		lignes.append("pick : restitue une entree par id (ou dernier=true)")
+		lignes.append("run : statistiques avec moyenne, mediane, ecart type, mini, maxi")
+		lignes.append("scan : recherche par motif et champ avec compteur")
+		lignes.append("group : groupement des entrees par categorie")
+		lignes.append("plan : ebauche de plan d action par categories (duree mini)")
+		lignes.append("apply : applique le plan courant sur les entrees")
+		lignes.append("build : compose une structure os depuis les entrees")
+		lignes.append("check : audit de coherence avec doublons et seuil persiste")
+		lignes.append("report : rapport pagee, filtre, tri, plafonne")
+		lignes.append("reset : vide le kit (ou annule la derniere action avec annuler=true)")
+		lignes.append("health : diagnostic avec detecteur de caracteres interdits")
+		lignes.append("export : export CSV des entrees")
+		lignes.append("import : import CSV avec garde kit non vide")
+		lignes.append("aide, meta, changelog : introspection")
+		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		return res
 
-		# --- meta (args) : metadonnees ---
-		func meta() -> Dictionary:
-			var m: Dictionary = {
-				"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-				"kit": nom,
-				"version": "1.7",
-				"plafond_items": 256,
-				"pile_retours": 8,
-				"caracteres_interdits": '; " \\n \\r \\t /',
-				"checksum_integrite": MODULO_INTEGRITE
-			}
-			return m
+	# --- meta (args) : metadonnees ---
+	func meta() -> Dictionary:
+		var m: Dictionary = {
+			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
+			"kit": nom,
+			"version": "1.7",
+			"plafond_items": 256,
+			"pile_retours": 8,
+			"caracteres_interdits": '; " \\n \\r \\t /',
+			"checksum_integrite": MODULO_INTEGRITE
+		}
+		return m
 
-		# --- changelog (args) : historique des versions du kit ---
-		func changelog() -> Dictionary:
-			var hist: Array = []
-			hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
-			hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-			hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
-			var res: Dictionary = {"versions": hist, "plafond": 256}
-			return res
+	# --- changelog (args) : historique des versions du kit ---
+	func changelog() -> Dictionary:
+		var hist: Array = []
+		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
+		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		var res: Dictionary = {"versions": hist, "plafond": 256}
+		return res
 
-		# --- self_test (args) : autoverification anti-toujours-vert ; chaque cas attend un resultat PRECIS ---
-		func self_test() -> Dictionary:
-			var cols: Dictionary = {}
-			# cas 1 : ajout nominal -> ok attendu
-			var ok1: Dictionary = _h_append({"valeur": "entree un", "categorie": "essai", "date": _date_fr(0)})
-			cols["cas1"] = ok1.get("ok", false) == true
-			# cas 2 : doublon exact refuse -> erreur attendue
-			var ok2: Dictionary = _h_append({"valeur": "entree un", "categorie": "essai", "date": _date_fr(0)})
-			cols["cas2"] = ok2.get("ok", true) == false
-			# cas 3 : caractere interdit refuse -> erreur attendue
-			var texte_vice: String = "entree; deux"
-			var ok3: Dictionary = _h_append({"valeur": texte_vice, "categorie": "essai", "date": _date_fr(0)})
-			cols["cas3"] = ok3.get("ok", true) == false
-			# cas 4 : plafond borne -> le kit plafonne a 256 entrees, pas une de plus apres vidage partiel
-			var i: int = 0
-			var plein: bool = true
-			while i < 256:
-				var rep_i: Dictionary = _h_append({"valeur": "v" + str(i), "categorie": "flot", "date": _date_fr(0)})
-				if rep_i.get("ok", false) == false:
-					plein = false
-				i += 1
-			var trop: Dictionary = _h_append({"valeur": "depassement", "categorie": "flot", "date": _date_fr(0)})
-			cols["cas4"] = plein == true and trop.get("ok", true) == false and entrees.size() == 256
-			# cas 5 : statistiques mediane et ecart type coherentes sur 3 deuxieme valeurs apres reset
-			_h_reset({})
-			_h_append({"valeur": "aa", "categorie": "metrologie", "date": _date_fr(0)})
-			_h_append({"valeur": "bbbb", "categorie": "metrologie", "date": _date_fr(0)})
-			_h_append({"valeur": "cccccc", "categorie": "metrologie", "date": _date_fr(0)})
-			var stats: Dictionary = _h_run({})
-			var res_stats: Dictionary = {}
-			if stats.get("ok", false) == true:
-				res_stats = stats.get("resultat", {})
-			cols["cas5"] = _en_int(res_stats.get("total", 0), 0) == 3 and _en_flt(res_stats.get("ecart_type", 0.0), 0.0) >= 0.0
-			# cas 6 : len de list pagee ne depasse jamais la taille de page
-			var liste: Dictionary = _h_list({"page": 1, "taille": 2})
-			var res_liste: Dictionary = {}
-			if liste.get("ok", false) == true:
-				res_liste = liste.get("resultat", {})
-			var vue: Array = res_liste.get("lignes", [])
-			cols["cas6"] = vue.size() <= 2
-			# cas 7 : export CSV, puis reset, puis import CSV retrouve les 3 entrees d origine (round trip)
-			var exporte: Dictionary = _h_export({})
-			var csv: String = ""
-			if exporte.get("ok", false) == true:
-				csv = _en_str(exporte.get("resultat", {}).get("csv"))
-			_h_reset({})
-			var importe: Dictionary = _h_import({"csv": csv})
-			var nb_importees: int = 0
-			if importe.get("ok", false) == true:
-				nb_importees = _en_int(importe.get("resultat", {}).get("importees", 0), 0)
-			cols["cas7"] = nb_importees == 3 and entrees.size() == 3
-			# cas 8 : import refuse si kit non vide -> erreur attendue
-			var refus_import: Dictionary = _h_import({"csv": csv})
-			cols["cas8"] = refus_import.get("ok", true) == false
-			# cas 9 : integrite du checksum strictement positive et bornee
-			cols["cas9"] = _integrite() > 0 and _integrite() < MODULO_INTEGRITE
-			# cas 10 : reset d annulation : apres push, reset annuler vide puis pile non vide
-			_h_reset({})
-			_h_append({"valeur": "avant annulation", "categorie": "rappel", "date": _date_fr(0)})
-			var annule: Dictionary = _h_reset({"annuler": true})
-			cols["cas10"] = annule.get("ok", false) == true and entrees.is_empty() == true
-			var tout_vert: bool = true
-			for cle in cols.keys():
-				if cols[cle] != true:
-					tout_vert = false
-			return {"ok": tout_vert, "resultat": cols, "error": ""}
-
-class MetierRowLineageKitLegacy:
-	var items: Array = []
-	var liens: Dictionary = {}
-	var purgees: int = 0
+	# --- self_test (args) : autoverification anti-toujours-vert ; chaque cas attend un resultat PRECIS ---
+	func self_test() -> Dictionary:
+		var cols: Dictionary = {}
+		# cas 1 : ajout nominal -> ok attendu
+		var ok1: Dictionary = _h_append({"valeur": "entree un", "categorie": "essai", "date": _date_fr(0)})
+		cols["cas1"] = ok1.get("ok", false) == true
+		# cas 2 : doublon exact refuse -> erreur attendue
+		var ok2: Dictionary = _h_append({"valeur": "entree un", "categorie": "essai", "date": _date_fr(0)})
+		cols["cas2"] = ok2.get("ok", true) == false
+		# cas 3 : caractere interdit refuse -> erreur attendue
+		var texte_vice: String = "entree; deux"
+		var ok3: Dictionary = _h_append({"valeur": texte_vice, "categorie": "essai", "date": _date_fr(0)})
+		cols["cas3"] = ok3.get("ok", true) == false
+		# cas 4 : plafond borne -> le kit plafonne a 256 entrees, pas une de plus apres vidage partiel
+		var i: int = 0
+		var plein: bool = true
+		while i < 256:
+			var rep_i: Dictionary = _h_append({"valeur": "v" + str(i), "categorie": "flot", "date": _date_fr(0)})
+			if rep_i.get("ok", false) == false:
+				plein = false
+			i += 1
+		var trop: Dictionary = _h_append({"valeur": "depassement", "categorie": "flot", "date": _date_fr(0)})
+		cols["cas4"] = plein == true and trop.get("ok", true) == false and entrees.size() == 256
+		# cas 5 : statistiques mediane et ecart type coherentes sur 3 deuxieme valeurs apres reset
+		_h_reset({})
+		_h_append({"valeur": "aa", "categorie": "metrologie", "date": _date_fr(0)})
+		_h_append({"valeur": "bbbb", "categorie": "metrologie", "date": _date_fr(0)})
+		_h_append({"valeur": "cccccc", "categorie": "metrologie", "date": _date_fr(0)})
+		var stats: Dictionary = _h_run({})
+		var res_stats: Dictionary = {}
+		if stats.get("ok", false) == true:
+			res_stats = stats.get("resultat", {})
+		cols["cas5"] = _en_int(res_stats.get("total", 0), 0) == 3 and _en_flt(res_stats.get("ecart_type", 0.0), 0.0) >= 0.0
+		# cas 6 : len de list pagee ne depasse jamais la taille de page
+		var liste: Dictionary = _h_list({"page": 1, "taille": 2})
+		var res_liste: Dictionary = {}
+		if liste.get("ok", false) == true:
+			res_liste = liste.get("resultat", {})
+		var vue: Array = res_liste.get("lignes", [])
+		cols["cas6"] = vue.size() <= 2
+		# cas 7 : export CSV, puis reset, puis import CSV retrouve les 3 entrees d origine (round trip)
+		var exporte: Dictionary = _h_export({})
+		var csv: String = ""
+		if exporte.get("ok", false) == true:
+			csv = _en_str(exporte.get("resultat", {}).get("csv"))
+		_h_reset({})
+		var importe: Dictionary = _h_import({"csv": csv})
+		var nb_importees: int = 0
+		if importe.get("ok", false) == true:
+			nb_importees = _en_int(importe.get("resultat", {}).get("importees", 0), 0)
+		cols["cas7"] = nb_importees == 3 and entrees.size() == 3
+		# cas 8 : import refuse si kit non vide -> erreur attendue
+		var refus_import: Dictionary = _h_import({"csv": csv})
+		cols["cas8"] = refus_import.get("ok", true) == false
+		# cas 9 : integrite du checksum strictement positive et bornee
+		cols["cas9"] = _integrite() > 0 and _integrite() < MODULO_INTEGRITE
+		# cas 10 : reset d annulation : apres push, reset annuler vide puis pile non vide
+		_h_reset({})
+		_h_append({"valeur": "avant annulation", "categorie": "rappel", "date": _date_fr(0)})
+		var annule: Dictionary = _h_reset({"annuler": true})
+		cols["cas10"] = annule.get("ok", false) == true and entrees.is_empty() == true
+		var tout_vert: bool = true
+		for cle in cols.keys():
+			if cols[cle] != true:
+				tout_vert = false
+		return {"ok": tout_vert, "resultat": cols, "error": ""}
+		var items: Array = []
+		var liens: Dictionary = {}
+		var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "rowlineagekit_new")).strip_edges()
@@ -22923,6 +22546,8 @@ class MetierRowLineageKitLegacy:
 
 	func detail_rapport() -> String:
 		return "domaine : lignage des lignes : provenances, transformations, tracabilite, rapport"
+
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
@@ -23137,7 +22762,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -23203,6 +22827,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$RowLineageKitTest = @'
 extends RefCounted
 func test_rowlineage_trace() -> String:
 	var k: RowLineageKit = RowLineageKit.new()
@@ -23428,7 +23053,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/rowlineagekit.gd" $RowLineageKit
@@ -23688,7 +23312,8 @@ _T_	return true
 
 $GD_BLOCS_SOURCE = @"
 
-_T_# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
+_T_
+# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
 _T_func _trier(liste: Array, champ: String) -> Array:
 _T_	var sortie: Array = []
 _T_	var numerique: bool = champ == "id"
@@ -23948,7 +23573,8 @@ _T_	var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "tota
 _T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 _T_	return res
 
-_T_# --- handler _h_check v1.7 : audit de coherence sur seuil persiste ---
+_T_
+# --- handler _h_check v1.7 : audit de coherence sur seuil persiste ---
 _T_func _h_check(args: Dictionary) -> Dictionary:
 _T_	var mise_a_jour: bool = false
 _T_	var seuil_demande: String = _en_str(args.get("seuil"))
@@ -23995,7 +23621,8 @@ _T_	var objet: Dictionary = {"entrees": nb, "seuil": seuil_audit, "seuil_atteint
 _T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 _T_	return res
 
-_T_# --- handler _h_set v1.7 : cle bornee, caracteres controles ---
+_T_
+# --- handler _h_set v1.7 : cle bornee, caracteres controles ---
 _T_func _h_set(args: Dictionary) -> Dictionary:
 _T_	var cle: String = _en_str(args.get("cle"))
 _T_	var valeur: String = _en_str(args.get("valeur"))
@@ -24567,7 +24194,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -24624,6 +24250,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$RttLedgerTest = @'
 extends RefCounted
 func test_rttledger_run() -> String:
 	var k: RttLedger = RttLedger.new()
@@ -24844,8 +24471,6 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/net/monitor/rtt_ledger.gd" $RttLedger
@@ -24877,10 +24502,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -25392,10 +25013,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -25907,10 +25524,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -26422,10 +26035,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -26937,10 +26546,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -27452,10 +27057,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -27967,10 +27568,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -28482,10 +28079,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -28997,10 +28590,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -29512,10 +29101,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -35422,7 +35007,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -35479,6 +35063,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$RunGateTest = @'
 extends RefCounted
 func test_rungate_set() -> String:
 	var k: RunGate = RunGate.new()
@@ -35699,8 +35284,6 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/run_gate.gd" $RunGate
@@ -60388,12 +59971,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -79503,10 +79086,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -80018,10 +79597,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -80533,10 +80108,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -81048,10 +80619,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -81563,10 +81130,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -82078,10 +81641,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -82593,10 +82152,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -83108,10 +82663,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -83623,10 +83174,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -84138,10 +83685,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -90029,12 +89572,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty()
 func test_stats() -> bool:
@@ -90660,12 +90203,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty()
 func test_stats() -> bool:
@@ -91056,12 +90599,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:

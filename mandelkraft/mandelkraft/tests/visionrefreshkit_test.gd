@@ -33,14 +33,14 @@ func _k() -> VisionRefresh:
 func test_objectif_atteint() -> bool:
 	var k: VisionRefresh = _k()
 	var r: Dictionary = k.run({"action": "visionrefresh_run", "objectif": "o", "atteint": true})
-	if not String(r.get("resultat", "")).contains("atteints : 1"):
+	if not str(r.get("resultat", "")).contains("atteints : 1"):
 		return false
 	return true
 
 func test_ecart() -> bool:
 	var k: VisionRefresh = _k()
 	var r: Dictionary = k.run({"action": "visionrefresh_run", "objectif": "o", "atteint": false})
-	if not String(r.get("resultat", "")).contains("ecarts : o"):
+	if not str(r.get("resultat", "")).contains("ecarts : o"):
 		return false
 	return true
 
@@ -49,7 +49,7 @@ func test_propositions_plafonnees() -> bool:
 	for i: int in range(8):
 		k.run({"action": "visionrefresh_run", "objectif": "o" + str(i), "atteint": false})
 	var r: Dictionary = k.run({"action": "visionrefresh_run", "objectif": "oz", "atteint": false})
-	if not String(r.get("resultat", "")).contains("propositions (5)"):
+	if not str(r.get("resultat", "")).contains("propositions (5)"):
 		return false
 	return true
 
@@ -57,7 +57,7 @@ func test_aucun_ecart() -> bool:
 	var k: VisionRefresh = _k()
 	k.run({"action": "visionrefresh_run", "objectif": "o", "atteint": true})
 	var r: Dictionary = k.run({"action": "visionrefresh_run", "objectif": "p", "atteint": true})
-	if not String(r.get("resultat", "")).contains("aucun ecart"):
+	if not str(r.get("resultat", "")).contains("aucun ecart"):
 		return false
 	return true
 
@@ -72,7 +72,7 @@ func test_maj_objectif() -> bool:
 	var k: VisionRefresh = _k()
 	k.run({"action": "visionrefresh_run", "objectif": "o", "atteint": false})
 	var r: Dictionary = k.run({"action": "visionrefresh_run", "objectif": "o", "atteint": true})
-	if not String(r.get("resultat", "")).contains("aucun ecart"):
+	if not str(r.get("resultat", "")).contains("aucun ecart"):
 		return false
 	return true
 
@@ -97,12 +97,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "visionrefresh_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: VisionRefresh = VisionRefresh.new("user://t_visionrefreshkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "visionrefresh_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "visionrefresh_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

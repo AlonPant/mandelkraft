@@ -1,0 +1,10 @@
+kit=13449
+ver=14448
+den=14000
+lot=1345.8
+volet=135
+nomkit=galbanumlogkit
+gdb=galbanumlog
+cls=GALBANUMLOGKIT
+chemin=addons/mandelkrafter/ai/kits/galbanum/galbanumlog.gd
+resume=metier galbanumlog : Galbanums de gouache : journal avec rotation et lecture rejouable pour la famille galbanum, acteur direct du volet 135.

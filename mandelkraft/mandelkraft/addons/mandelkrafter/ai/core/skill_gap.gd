@@ -11,7 +11,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_skillgap_report(args: Dictionary) -> Dictionary:
-	var tache: String = String(args.get("tache", "")).strip_edges()
+	var tache: String = str(args.get("tache", "")).strip_edges()
 	if tache == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tache requise"}
@@ -24,7 +24,7 @@ func _t_skillgap_report(args: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var ouverts: int = 0
 	for e: Dictionary in entrees:
-		if String(e.get("statut", "")) == "ouvert":
+		if str(e.get("statut", "")) == "ouvert":
 			ouverts += 1
 	return "ecarts ouverts : " + str(ouverts) + "/" + str(entrees.size()) + " (plafond " + str(PLAFOND) + ")"
 
@@ -78,7 +78,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -104,7 +104,7 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "SkillGap v6-66 lot 32 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
+func detail_rapport_bis() -> String:
 	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
 
 func self_test() -> String:
@@ -115,7 +115,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

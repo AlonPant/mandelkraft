@@ -332,6 +332,8 @@ func list_benchs() -> Array:
 	return out
 
 func run(nom: String) -> Dictionary:
+	var min_us: int = -1
+	var max_us: int = 0
 	var out: Dictionary = {"ok": false, "error": "", "nom": nom, "iterations": 0, "min_us": 0, "moy_us": 0.0, "max_us": 0, "total_ms": 0.0}
 	if busy_check.is_valid():
 		var busy: bool = bool(busy_check.call())
@@ -345,8 +347,6 @@ func run(nom: String) -> Dictionary:
 	var fn: Callable = bench["callable"]
 	var iters: int = int(bench["iterations"])
 	fn.call()
-	var min_us: int = -1
-	var max_us: int = 0
 	var total_us: int = 0
 	var i: int = 0
 	while i < iters:
@@ -625,8 +625,8 @@ func warm_sync(racine_scan: String = "") -> Dictionary:
 	return out
 
 func poll_progress() -> Dictionary:
-	var out: Dictionary = {"restants": 0, "charges_total": _charges.size(), "echecs_total": _echecs.size(), "nouveaux_charges": 0, "nouveaux_echecs": 0}
 	var restants: Array = []
+	var out: Dictionary = {"restants": 0, "charges_total": _charges.size(), "echecs_total": _echecs.size(), "nouveaux_charges": 0, "nouveaux_echecs": 0}
 	for c in _pending_list:
 		var chemin: String = str(c)
 		var statut: int = ResourceLoader.load_threaded_get_status(chemin)

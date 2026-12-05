@@ -183,6 +183,7 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
+
 '@
 $TemperatureKitTest = @'
 # test temperaturekit - banc v6-66
@@ -288,6 +289,7 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/temperature_kit.gd" $TemperatureKit

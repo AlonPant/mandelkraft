@@ -23,12 +23,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_timebox_set(args: Dictionary) -> Dictionary:
 	## declare ou met a jour une boite : tache, budget (minutes), consomme optionnel.
-	var tache: String = String(args.get("tache", ""))
+	var tache: String = str(args.get("tache", ""))
 	if tache == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tache manquante"}
@@ -45,7 +45,7 @@ func _t_timebox_set(args: Dictionary) -> Dictionary:
 
 func _t_timebox_status(args: Dictionary) -> Dictionary:
 	## bilan des boites : restant, alerte si consomme >= budget.
-	var tache: String = String(args.get("tache", ""))
+	var tache: String = str(args.get("tache", ""))
 	var cibles: Array = []
 	if tache == "":
 		for t: String in boites.keys():
@@ -95,34 +95,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "timebox_set", "tache": "tri", "budget": 20, "consomme": 5})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("5/20"):
-	echecs += 1
-	notes.append("boite attendue")
-var r2: Dictionary = run({"action": "timebox_set", "tache": "x", "budget": 0})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("budget nul accepte")
-var r3: Dictionary = run({"action": "timebox_status", "tache": "inconnue"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("tache inconnue acceptee")
-	var rex: Dictionary = run({"action": "timebox_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_timebox_set({"tache": "tri", "budget": 20, "consomme": 5})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("5/20"):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: TimeBox = TimeBox.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("boite attendue")
+	var r2: Dictionary = _t_timebox_set({"tache": "x", "budget": 0})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("budget nul accepte")
+	var r3: Dictionary = _t_timebox_status({"tache": "inconnue"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("tache inconnue acceptee")
+		var rex: Dictionary = _t_timebox_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: TimeBox = TimeBox.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "boites": boites, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("boites") and typeof(d["boites"]) == TYPE_DICTIONARY:
 		boites = d["boites"]
@@ -136,7 +136,7 @@ func _t_timebox_export(args: Dictionary) -> Dictionary:
 
 func _t_timebox_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

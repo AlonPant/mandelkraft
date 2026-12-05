@@ -17,8 +17,8 @@
 #       var cp_inst: RefCounted = load(cp_path).new()
 #       var cp_res: Dictionary = cp_inst.call("run", args)
 #       if not bool(cp_res.get("ok", false)):
-#           return "ERROR: " + str(cp_res.get("error", ""))
-#       return "OK: " + str(cp_res.get("resultat", ""))
+#           return "ERROR: " + String(cp_res.get("error", ""))
+#       return "OK: " + String(cp_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -132,43 +132,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "connpool_set", "plafond": 2})
+	var r1: Dictionary = _t_connpool_set({"plafond": 2})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("set plafond en echec")
-	var r2: Dictionary = run({"action": "connpool_set", "plafond": 0})
+	var r2: Dictionary = _t_connpool_set({"plafond": 0})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("plafond nul accepte")
-	var r3: Dictionary = run({"action": "connpool_stats"})
+	var r3: Dictionary = _t_connpool_stats({})
 	if not bool(r3.get("ok", false)):
 		echecs += 1
 		notes.append("stats en echec")
-	var rex: Dictionary = run({"action": "connpool_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ConnPool = ConnPool.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_connpool_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ConnPool = ConnPool.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "pool": pool, "acquisitions": acquisitions, "creations": creations, "refus_pool": refus_pool, "entrees": entrees}
@@ -241,6 +229,127 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$ConnPoolTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_set_plafond(): echecs += 1
+	if not test_plafond_invalide(): echecs += 1
+	if not test_acquisition_creation(): echecs += 1
+	if not test_plafond_par_hote(): echecs += 1
+	if not test_hote_vide(): echecs += 1
+	if not test_stats(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[CONNPOOLKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[CONNPOOLKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_connpoolkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> ConnPool:
+	return ConnPool.new("user://t_connpoolkit/etat.json", Callable())
+
+func test_set_plafond() -> bool:
+	var k: ConnPool = _k()
+	var r: Dictionary = k.run({"action": "connpool_set", "plafond": 3})
+	if not str(r.get("resultat", "")).contains("plafond par hote : 3"):
+		return false
+	return true
+
+func test_plafond_invalide() -> bool:
+	var k: ConnPool = _k()
+	var r: Dictionary = k.run({"action": "connpool_set", "plafond": 20})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_acquisition_creation() -> bool:
+	var k: ConnPool = _k()
+	k.acquisition("h1")
+	if int(k.pool.get("h1", 0)) != 1 or k.creations != 1:
+		return false
+	return true
+
+func test_plafond_par_hote() -> bool:
+	var k: ConnPool = _k()
+	k.run({"action": "connpool_set", "plafond": 1})
+	var a: Dictionary = k.acquisition("h1")
+	var b: Dictionary = k.acquisition("h1")
+	if bool(a.get("ok", false)) or bool(b.get("ok", true)):
+		return false
+	return true
+
+func test_hote_vide() -> bool:
+	var k: ConnPool = _k()
+	var r: Dictionary = k.acquisition("")
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_stats() -> bool:
+	var k: ConnPool = _k()
+	k.acquisition("h1")
+	k.acquisition("h1")
+	var r: Dictionary = k.run({"action": "connpool_stats"})
+	var texte: String = str(r.get("resultat", ""))
+	if not texte.contains("acquisitions : 2") or not texte.contains("creations : 1"):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_connpoolkit/persist.json"
+	var k1: ConnPool = ConnPool.new(chemin_etat, Callable())
+	k1.acquisition("h1")
+	var k2: ConnPool = ConnPool.new(chemin_etat, Callable())
+	if int(k2.pool.get("h1", 0)) != 1:
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: ConnPool = ConnPool.new("user://t_connpoolkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: ConnPool = ConnPool.new("user://t_connpoolkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "connpool_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: ConnPool = ConnPool.new("user://t_connpoolkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "connpool_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "connpool_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: ConnPool = ConnPool.new("user://t_connpoolkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "connpool_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "connpool_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/net/conn_pool.gd" $ConnPool

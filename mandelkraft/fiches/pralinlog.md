@@ -1,0 +1,1 @@
+kit: 25785\nvolet: 258\nlot: 2579\nnomkit: pralinlogkit\ngdb: pralinlog\nchemin: ia/pralin/pralinlog.gd\nversion: 26784\nden: 26000\nresume: Pralins de chocolaterie : journal avec rotation et lecture rejouable pour la famille pralin, acteur direct du volet 258.\noutils: pralinlog_run, pralinlog_report\n

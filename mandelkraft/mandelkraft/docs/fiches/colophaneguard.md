@@ -1,0 +1,10 @@
+kit=13307
+ver=14306
+den=14000
+lot=1331.6
+volet=134
+nomkit=colophaneguardkit
+gdb=colophaneguard
+cls=COLOPHANEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/colophane/colophaneguard.gd
+resume=metier colophaneguard : Colophanes de corbeille : sentinelle a seuils avec reprise mesuree pour la famille colophane, acteur direct du volet 134.

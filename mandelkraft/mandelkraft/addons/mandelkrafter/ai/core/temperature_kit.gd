@@ -12,7 +12,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_temperature_set(args: Dictionary) -> Dictionary:
-	var profil: String = String(args.get("profil", "")).strip_edges()
+	var profil: String = str(args.get("profil", "")).strip_edges()
 	if profil == "" or profil.length() > 24:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "profil requis (24 car max)"}
@@ -24,7 +24,7 @@ func _t_temperature_set(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "profil : " + profil + " (temperature " + str(temperature) + ", top_p " + str(clampf(1.0 - temperature / 4.0, 0.1, 1.0)) + ")", "error": ""}
 
 func _t_temperature_profile(args: Dictionary) -> Dictionary:
-	var profil: String = String(args.get("profil", "")).strip_edges()
+	var profil: String = str(args.get("profil", "")).strip_edges()
 	if profil == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "profil requis"}
@@ -85,7 +85,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -122,7 +122,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

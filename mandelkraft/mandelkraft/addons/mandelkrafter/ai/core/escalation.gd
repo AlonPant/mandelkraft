@@ -26,12 +26,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_escalation_define(args: Dictionary) -> Dictionary:
 	## declare une regle d escalade : domaine + niveau maximal + echecs requis pour monter.
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	var niveau_max: int = int(args.get("niveau_max", NIVEAU_MAX))
 	var echecs_requis: int = int(args.get("echecs_requis", 2))
 	if domaine == "":
@@ -51,7 +51,7 @@ func _t_escalation_define(args: Dictionary) -> Dictionary:
 
 func _t_escalation_raise(args: Dictionary) -> Dictionary:
 	## signale un echec : monte d un niveau quand les echecs repetes atteignent le seuil.
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	if domaine == "" or not niveaux.has(domaine):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "domaine inconnu : " + domaine}
@@ -114,34 +114,34 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "escalation_define", "domaine": "patch", "niveau_max": 3, "echecs_requis": 2})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("define en echec")
-var r2: Dictionary = run({"action": "escalation_define", "domaine": "x", "niveau_max": NIVEAU_MAX + 1})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("niveau_max hors bornes accepte")
-var r3: Dictionary = run({"action": "escalation_raise", "domaine": "inconnu"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("domaine inconnu accepte")
-	var rex: Dictionary = run({"action": "escalation_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_escalation_define({"domaine": "patch", "niveau_max": 3, "echecs_requis": 2})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: Escalation = Escalation.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("define en echec")
+	var r2: Dictionary = _t_escalation_define({"domaine": "x", "niveau_max": NIVEAU_MAX + 1})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("niveau_max hors bornes accepte")
+	var r3: Dictionary = _t_escalation_raise({"domaine": "inconnu"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("domaine inconnu accepte")
+		var rex: Dictionary = _t_escalation_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: Escalation = Escalation.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "niveaux": niveaux, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("niveaux") and typeof(d["niveaux"]) == TYPE_DICTIONARY:
 		niveaux = d["niveaux"]
@@ -157,7 +157,7 @@ func _t_escalation_export(args: Dictionary) -> Dictionary:
 
 func _t_escalation_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

@@ -1,0 +1,10 @@
+kit=13346
+ver=14345
+den=14000
+lot=1335.5
+volet=134
+nomkit=diatomiteplankkit
+gdb=diatomiteplank
+cls=DIATOMITEPLANKKIT
+chemin=addons/mandelkrafter/ai/kits/diatomite/diatomiteplank.gd
+resume=metier diatomiteplank : Diatomites de cuve : cadre de resultats planifies et revus pour la famille diatomite, acteur direct du volet 134.

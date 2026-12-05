@@ -152,13 +152,13 @@ func chain_for(tache: String) -> Array:
 	return []
 
 func pick(tache: String, charge: int = 0) -> Dictionary:
+	var rang: int = 0
+	var degrade: bool = false
 	var out: Dictionary = {"ok": false, "error": "", "model": "", "rang": 0, "degrade": false}
 	var chaine: Array = chain_for(tache)
 	if (chaine as Array).is_empty():
 		out["error"] = "aucune chaine pour la tache : " + tache
 		return out
-	var rang: int = 0
-	var degrade: bool = false
 	if int(charge) >= CHARGE_SEUIL and (chaine as Array).size() > 1:
 		degrade = true
 		rang = 1
@@ -600,6 +600,7 @@ func configure(categorie: String, max_minute: int, max_heure: int) -> Dictionary
 	return out
 
 func allow(categorie: String) -> Dictionary:
+	var minute: int = 0
 	var out: Dictionary = {"ok": false, "error": "", "minute": 0, "heure": 0}
 	if not _limites.has(categorie):
 		out["error"] = "categorie non configuree : " + categorie
@@ -612,7 +613,6 @@ func allow(categorie: String) -> Dictionary:
 		if int(e) >= seuil_h:
 			gardes.append(int(e))
 	_history[categorie] = gardes
-	var minute: int = 0
 	var seuil_m: int = maintenant - 60000
 	for e in gardes:
 		if int(e) >= seuil_m:
@@ -635,15 +635,15 @@ func allow(categorie: String) -> Dictionary:
 	return out
 
 func usage(categorie: String) -> Dictionary:
+	var minute: int = 0
+	var heure: int = 0
 	var out: Dictionary = {"ok": false, "error": "", "minute": 0, "heure": 0, "max_minute": 0, "max_heure": 0}
 	if not _limites.has(categorie):
 		out["error"] = "categorie non configuree : " + categorie
 		return out
 	var maintenant: int = _msec()
-	var minute: int = 0
 	var seuil_m: int = maintenant - 60000
 	var seuil_h: int = maintenant - 3600000
-	var heure: int = 0
 	for e in (_history[categorie] as Array):
 		if int(e) >= seuil_h:
 			heure += 1
@@ -1214,8 +1214,8 @@ func list_models() -> Array:
 func is_known_model(nom: String) -> bool:
 	return KNOWN_MODELS.has(nom)
 
-var _busy: bool = false
-var _prompt_id: String = ""
+	var _busy: bool = false
+	var _prompt_id: String = ""
 
 func generate_completion(prompt_id: String, prompt: String, model: String = "") -> void:
 	if _busy:

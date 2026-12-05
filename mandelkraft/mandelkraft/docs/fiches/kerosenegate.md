@@ -1,0 +1,10 @@
+kit=13630
+ver=14629
+den=14000
+lot=1363.9
+volet=137
+nomkit=kerosenegatekit
+gdb=kerosenegate
+cls=KEROSENEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/kerosene/kerosenegate.gd
+resume=metier kerosenegate : Kerosenes de moucharabieh : porte d acces avec erreurs explicites et reprise a la barre pour la famille kerosene, acteur direct du volet 137.

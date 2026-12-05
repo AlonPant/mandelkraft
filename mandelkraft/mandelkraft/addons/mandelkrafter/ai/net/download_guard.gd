@@ -26,12 +26,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_downloadguard_check(args: Dictionary) -> Dictionary:
 	## valide une URL avant telechargement : hote en liste blanche + taille declaree <= plafond.
-	var url: String = String(args.get("url", "")).strip_edges()
+	var url: String = str(args.get("url", "")).strip_edges()
 	var taille_mo: int = int(args.get("taille_mo", 0))
 	if url == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -92,35 +92,35 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-hotes["registry.ollama.ai"] = true
-var r1: Dictionary = run({"action": "downloadguard_check", "url": "https://registry.ollama.ai/modele", "taille_mo": 500})
-if not bool(r1.get("ok", false)) or String(r1.get("decision", "")) != "autorise":
-	echecs += 1
-	notes.append("telechargement liste attendu autorise")
-var r2: Dictionary = run({"action": "downloadguard_check", "url": "https://inconnu.example/x", "taille_mo": 1})
-if String(r2.get("decision", "autorise")) != "refuse":
-	echecs += 1
-	notes.append("hote non liste accepte")
-var r3: Dictionary = run({"action": "downloadguard_check", "url": ""})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("url vide acceptee")
-	var rex: Dictionary = run({"action": "downloadguard_export"})
-	if not bool(rex.get("ok", false)):
+	hotes["registry.ollama.ai"] = true
+	var r1: Dictionary = _t_downloadguard_check({"url": "https://registry.ollama.ai/modele", "taille_mo": 500})
+	if not bool(r1.get("ok", false)) or str(r1.get("decision", "")) != "autorise":
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: DownloadGuard = DownloadGuard.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("telechargement liste attendu autorise")
+	var r2: Dictionary = _t_downloadguard_check({"url": "https://inconnu.example/x", "taille_mo": 1})
+	if str(r2.get("decision", "autorise")) != "refuse":
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("hote non liste accepte")
+	var r3: Dictionary = _t_downloadguard_check({"url": ""})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("url vide acceptee")
+		var rex: Dictionary = _t_downloadguard_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: DownloadGuard = DownloadGuard.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "hotes": hotes, "journal": journal, "taille_max_mo": taille_max_mo, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("hotes") and typeof(d["hotes"]) == TYPE_DICTIONARY:
 		hotes = d["hotes"]
@@ -138,7 +138,7 @@ func _t_downloadguard_export(args: Dictionary) -> Dictionary:
 
 func _t_downloadguard_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

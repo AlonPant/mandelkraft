@@ -1,0 +1,1 @@
+kit: 25769\nvolet: 258\nlot: 2577\nnomkit: pourprefoldkit\ngdb: pourprefold\nchemin: ia/pourpre/pourprefold.gd\nversion: 26768\nden: 26000\nresume: Pourpres de cardinal : pliage de cas identiques avec consommation pour la famille pourpre, acteur direct du volet 258.\noutils: pourprefold_run, pourprefold_report\n

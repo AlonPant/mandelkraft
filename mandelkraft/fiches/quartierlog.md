@@ -1,0 +1,1 @@
+kit: 25867\nvolet: 259\nlot: 2587\nnomkit: quartierlogkit\ngdb: quartierlog\nchemin: ia/quartier/quartierlog.gd\nversion: 26866\nden: 26000\nresume: Quartiers de caserne : journal avec rotation et lecture rejouable pour la famille quartier, acteur direct du volet 259.\noutils: quartierlog_run, quartierlog_report\n

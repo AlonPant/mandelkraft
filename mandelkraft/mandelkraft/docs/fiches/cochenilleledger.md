@@ -1,0 +1,10 @@
+kit=13299
+ver=14298
+den=14000
+lot=1330.8
+volet=133
+nomkit=cochenilleledgerkit
+gdb=cochenilleledger
+cls=COCHENILLELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/cochenille/cochenilleledger.gd
+resume=metier cochenilleledger : Cochenilles de coffre : etat des evenements horodate pour la famille cochenille, acteur direct du volet 133.

@@ -11,8 +11,8 @@ func test_aller_retour() -> String:
 	var blocs: Array = t.call("decoupe", txt, 256)
 	var r: Dictionary = t.call("reassemble", blocs)
 	if not bool(r.get("ok", false)):
-		return "aller-retour : echec " + String(r.get("erreur", ""))
-	if String(r.get("texte", "")) != txt:
+		return "aller-retour : echec " + str(r.get("erreur", ""))
+	if str(r.get("texte", "")) != txt:
 		return "aller-retour : texte different"
 	return ""
 

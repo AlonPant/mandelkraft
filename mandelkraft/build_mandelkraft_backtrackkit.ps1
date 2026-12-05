@@ -234,7 +234,8 @@ _T_	return true
 
 $GD_BLOCS_SOURCE = @"
 
-_T_# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
+_T_
+# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
 _T_func _trier(liste: Array, champ: String) -> Array:
 _T_	var sortie: Array = []
 _T_	var numerique: bool = champ == "id"
@@ -494,7 +495,8 @@ _T_	var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "tota
 _T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 _T_	return res
 
-_T_# --- handler _h_set v1.7 : cle bornee, caracteres controles ---
+_T_
+# --- handler _h_set v1.7 : cle bornee, caracteres controles ---
 _T_func _h_set(args: Dictionary) -> Dictionary:
 _T_	var cle: String = _en_str(args.get("cle"))
 _T_	var valeur: String = _en_str(args.get("valeur"))
@@ -522,7 +524,8 @@ _T_	var objet: Dictionary = {"cle": cle, "valeur": valeur, "taille": registre.si
 _T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 _T_	return res
 
-_T_# --- handler _h_pick v1.7 : restitution par identifiant ou dernier,ordre trie optionnel ---
+_T_
+# --- handler _h_pick v1.7 : restitution par identifiant ou dernier,ordre trie optionnel ---
 _T_func _h_pick(args: Dictionary) -> Dictionary:
 _T_	var cible: int = _en_int(args.get("id"), 0)
 _T_	if cible == 0 and args.get("dernier") == true and entrees.size() > 0:

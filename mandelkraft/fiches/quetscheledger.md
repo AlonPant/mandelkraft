@@ -1,0 +1,1 @@
+kit: 25899\nvolet: 259\nlot: 2590\nnomkit: quetscheledgerkit\ngdb: quetscheledger\nchemin: ia/quetsche/quetscheledger.gd\nversion: 26898\nden: 26000\nresume: Quetsches de lorraine : etat des evenements horodate pour la famille quetsche, acteur direct du volet 259.\noutils: quetscheledger_run, quetscheledger_report\n

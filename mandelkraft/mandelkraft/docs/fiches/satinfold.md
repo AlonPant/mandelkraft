@@ -1,0 +1,10 @@
+kit=14078
+ver=15077
+den=15000
+lot=1408.7
+volet=141
+nomkit=satinfoldkit
+gdb=satinfold
+cls=SATINFOLDKIT
+chemin=addons/mandelkrafter/ai/kits/satin/satinfold.gd
+resume=metier satinfold : Satins de vase : pliage de cas identiques avec consommation pour la famille satin, acteur direct du volet 141.

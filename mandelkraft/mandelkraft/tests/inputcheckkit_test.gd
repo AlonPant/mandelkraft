@@ -47,7 +47,7 @@ func test_orphelin() -> bool:
 func test_action_manquante() -> bool:
 	var k: InputCheck = _k()
 	var r: Dictionary = k.run({"action": "inputcheck_audit", "declarees": ["a"], "utilisees": ["a", "z"], "touches": {}})
-	if not String(r.get("resultat", "")).contains("manquantes (utilisees non declarees) : 1"):
+	if not str(r.get("resultat", "")).contains("manquantes (utilisees non declarees) : 1"):
 		return false
 	return true
 
@@ -93,12 +93,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "inputcheck_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: InputCheck = InputCheck.new("user://t_inputcheckkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "inputcheck_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "inputcheck_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

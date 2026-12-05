@@ -43,6 +43,7 @@ class MetierDebugKit:
 	const MAX_DEPTH: int = 12
 
 	func audit_dir(root: String) -> Dictionary:
+		var problems: Array = []
 		var out: Dictionary = {"ok": false, "error": "", "files": 0, "problems": []}
 		var src: String = root.strip_edges()
 		if src == "":
@@ -51,7 +52,6 @@ class MetierDebugKit:
 		if not DirAccess.dir_exists_absolute(src):
 			out["error"] = "dossier introuvable : " + src
 			return out
-		var problems: Array = []
 		var counter: Dictionary = {"files": 0}
 		_audit_walk(src, problems, counter, 0)
 		out["ok"] = true
@@ -119,12 +119,12 @@ class MetierDebugKit:
 		return out
 
 	func autoloads_report(root_node: Node) -> Dictionary:
+		var presents: Array = []
+		var absents: Array = []
 		var out: Dictionary = {"ok": false, "error": "", "presents": [], "absents": []}
 		if root_node == null:
 			out["error"] = "noeud racine absent"
 			return out
-		var presents: Array = []
-		var absents: Array = []
 		for a_name in EXPECTED_AUTOLOADS:
 			var n: String = str(a_name)
 			if root_node.get_node_or_null(n) != null:
@@ -389,6 +389,7 @@ class MetierDebugKit3:
 		return out
 
 	func snapshot() -> Dictionary:
+		var octets: int = 0
 		var out: Dictionary = {"ok": false, "error": "", "cles": 0, "octets": 0}
 		var etat: Dictionary = {}
 		for k in _providers:
@@ -412,7 +413,6 @@ class MetierDebugKit3:
 			return out
 		out["ok"] = true
 		out["cles"] = etat.size()
-		var octets: int = 0
 		var fv: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
 		if fv != null:
 			octets = fv.get_length()
@@ -718,6 +718,9 @@ class MetierDebugKit6:
 	const LOG_PROJECT: String = "res://../project_final_log.txt"
 
 	func scan_file(path: String) -> Dictionary:
+		var lignes: int = 0
+		var erreurs: int = 0
+		var infos: int = 0
 		var out: Dictionary = {"ok": false, "error": "", "lignes": 0, "erreurs": 0, "infos": 0, "dernieres_erreurs": []}
 		var src: String = path.strip_edges()
 		if src == "":
@@ -731,9 +734,6 @@ class MetierDebugKit6:
 			out["error"] = "lecture impossible : " + src
 			return out
 		var dernieres: Array = []
-		var lignes: int = 0
-		var erreurs: int = 0
-		var infos: int = 0
 		while not f.eof_reached():
 			var line: String = f.get_line()
 			if line == "" and f.eof_reached():
@@ -815,6 +815,7 @@ class MetierDebugKit7:
 		dir.list_dir_end()
 
 	func measure(root: String) -> Dictionary:
+		var top: Array = []
 		var out: Dictionary = {"ok": false, "error": "", "octets": 0, "fichiers": 0, "top": []}
 		var src: String = root.strip_edges()
 		if src == "":
@@ -826,7 +827,6 @@ class MetierDebugKit7:
 		_tailles = {}
 		var compteur: Dictionary = {"fichiers": 0, "octets": 0}
 		_walk(src, compteur, 0)
-		var top: Array = []
 		var cles: Array = _tailles.keys()
 		cles.sort_custom(Callable(self, "_taille_decroissante"))
 		for i: int in range(mini(MAX_TOP, cles.size())):
@@ -1040,7 +1040,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -1104,6 +1103,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$DebugKitTest = @'
 extends RefCounted
 func test_debugkit_run() -> String:
 	var k: DebugKit = DebugKit.new()
@@ -1300,8 +1300,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/debug.gd" $DebugKit

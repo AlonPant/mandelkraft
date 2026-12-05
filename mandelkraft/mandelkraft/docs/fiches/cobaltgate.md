@@ -1,0 +1,10 @@
+kit=13284
+ver=14283
+den=14000
+lot=1329.3
+volet=133
+nomkit=cobaltgatekit
+gdb=cobaltgate
+cls=COBALTGATEKIT
+chemin=addons/mandelkrafter/ai/kits/cobalt/cobaltgate.gd
+resume=metier cobaltgate : Cobalts de clos : porte d acces avec erreurs explicites et reprise a la barre pour la famille cobalt, acteur direct du volet 133.

@@ -1,0 +1,1 @@
+kit: 25784\nvolet: 258\nlot: 2579\nnomkit: pralingatekit\ngdb: pralingate\nchemin: ia/pralin/pralingate.gd\nversion: 26783\nden: 26000\nresume: Pralins de chocolaterie : porte d acces avec erreurs explicites et reprise a la barre pour la famille pralin, acteur direct du volet 258.\noutils: pralingate_run, pralingate_report\n

@@ -82,7 +82,7 @@ func test_report_alertes() -> bool:
 	k.run({"action": "timeoutlib_set", "type": "lent", "delai": 10000})
 	k.run({"action": "timeoutlib_observer", "type": "lent", "duree": 9900})
 	var r: Dictionary = k.run({"action": "timeoutlib_report"})
-	if not String(r.get("resultat", "")).contains("operations trop longues : lent"):
+	if not str(r.get("resultat", "")).contains("operations trop longues : lent"):
 		return false
 	return true
 
@@ -107,12 +107,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "timeoutlib_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: TimeoutLib = TimeoutLib.new("user://t_timeoutlibkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "timeoutlib_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "timeoutlib_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

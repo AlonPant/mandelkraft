@@ -5,197 +5,197 @@ Nombre total de fichiers .ps1 parses dans cette partie : 191
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_henneledgerkit.ps1 : lignes 210 a 723
-build_mandelkraft_hennelogkit.ps1 : lignes 725 a 1238
-build_mandelkraft_hennemarkkit.ps1 : lignes 1240 a 1753
-build_mandelkraft_hennepickkit.ps1 : lignes 1755 a 2268
-build_mandelkraft_henneplankkit.ps1 : lignes 2270 a 2783
-build_mandelkraft_hennesealkit.ps1 : lignes 2785 a 3298
-build_mandelkraft_herbaldrillkit.ps1 : lignes 3300 a 3812
-build_mandelkraft_herbalfoldkit.ps1 : lignes 3814 a 4326
-build_mandelkraft_herbalgatekit.ps1 : lignes 4328 a 4840
-build_mandelkraft_herbalguardkit.ps1 : lignes 4842 a 5354
-build_mandelkraft_herballedgerkit.ps1 : lignes 5356 a 5868
-build_mandelkraft_herballogkit.ps1 : lignes 5870 a 6382
-build_mandelkraft_herbalmarkkit.ps1 : lignes 6384 a 6896
-build_mandelkraft_herbalpickkit.ps1 : lignes 6898 a 7410
-build_mandelkraft_herbalplankkit.ps1 : lignes 7412 a 7924
-build_mandelkraft_herbalsealkit.ps1 : lignes 7926 a 8438
-build_mandelkraft_herbariumdrillkit.ps1 : lignes 8440 a 8876
-build_mandelkraft_herbariumfoldkit.ps1 : lignes 8878 a 9314
-build_mandelkraft_herbariumgatekit.ps1 : lignes 9316 a 9752
-build_mandelkraft_herbariumguardkit.ps1 : lignes 9754 a 10190
-build_mandelkraft_herbariumledgerkit.ps1 : lignes 10192 a 10628
-build_mandelkraft_herbariumlogkit.ps1 : lignes 10630 a 11066
-build_mandelkraft_herbariummarkkit.ps1 : lignes 11068 a 11504
-build_mandelkraft_herbariumpickkit.ps1 : lignes 11506 a 11942
-build_mandelkraft_herbariumplankkit.ps1 : lignes 11944 a 12380
-build_mandelkraft_herbariumsealkit.ps1 : lignes 12382 a 12818
-build_mandelkraft_herbedrillkit.ps1 : lignes 12820 a 13333
-build_mandelkraft_herbefoldkit.ps1 : lignes 13335 a 13848
-build_mandelkraft_herbegatekit.ps1 : lignes 13850 a 14363
-build_mandelkraft_herbeguardkit.ps1 : lignes 14365 a 14878
-build_mandelkraft_herbeledgerkit.ps1 : lignes 14880 a 15393
-build_mandelkraft_herbelogkit.ps1 : lignes 15395 a 15908
-build_mandelkraft_herbemarkkit.ps1 : lignes 15910 a 16423
-build_mandelkraft_herbepickkit.ps1 : lignes 16425 a 16938
-build_mandelkraft_herbeplankkit.ps1 : lignes 16940 a 17453
-build_mandelkraft_herbesealkit.ps1 : lignes 17455 a 17968
-build_mandelkraft_herissondrillkit.ps1 : lignes 17970 a 18482
-build_mandelkraft_herissonfoldkit.ps1 : lignes 18484 a 18996
-build_mandelkraft_herissongatekit.ps1 : lignes 18998 a 19510
-build_mandelkraft_herissonguardkit.ps1 : lignes 19512 a 20024
-build_mandelkraft_herissonledgerkit.ps1 : lignes 20026 a 20538
-build_mandelkraft_herissonlogkit.ps1 : lignes 20540 a 21052
-build_mandelkraft_herissonmarkkit.ps1 : lignes 21054 a 21566
-build_mandelkraft_herissonpickkit.ps1 : lignes 21568 a 22080
-build_mandelkraft_herissonplankkit.ps1 : lignes 22082 a 22594
-build_mandelkraft_herissonsealkit.ps1 : lignes 22596 a 23108
-build_mandelkraft_herminettedrillkit.ps1 : lignes 23110 a 23546
-build_mandelkraft_herminettefoldkit.ps1 : lignes 23548 a 23984
-build_mandelkraft_herminettegatekit.ps1 : lignes 23986 a 24422
-build_mandelkraft_herminetteguardkit.ps1 : lignes 24424 a 24860
-build_mandelkraft_herminetteledgerkit.ps1 : lignes 24862 a 25298
-build_mandelkraft_herminettelogkit.ps1 : lignes 25300 a 25736
-build_mandelkraft_herminettemarkkit.ps1 : lignes 25738 a 26174
-build_mandelkraft_herminettepickkit.ps1 : lignes 26176 a 26612
-build_mandelkraft_herminetteplankkit.ps1 : lignes 26614 a 27050
-build_mandelkraft_herminettesealkit.ps1 : lignes 27052 a 27488
-build_mandelkraft_herse_hersedrillkit.ps1 : lignes 27490 a 27998
-build_mandelkraft_herse_hersefoldkit.ps1 : lignes 28000 a 28508
-build_mandelkraft_herse_hersegatekit.ps1 : lignes 28510 a 29018
-build_mandelkraft_herse_herseguardkit.ps1 : lignes 29020 a 29528
-build_mandelkraft_herse_herseledgerkit.ps1 : lignes 29530 a 30038
-build_mandelkraft_herse_herselogkit.ps1 : lignes 30040 a 30548
-build_mandelkraft_herse_hersemarkkit.ps1 : lignes 30550 a 31058
-build_mandelkraft_herse_hersepickkit.ps1 : lignes 31060 a 31568
-build_mandelkraft_herse_herseplankkit.ps1 : lignes 31570 a 32078
-build_mandelkraft_herse_hersesealkit.ps1 : lignes 32080 a 32588
-build_mandelkraft_hexkit.ps1 : lignes 32590 a 33312 (v6.40 - HEXADECIMAL - 8 TOOL(s))
-build_mandelkraft_hiboudrillkit.ps1 : lignes 33314 a 33750
-build_mandelkraft_hiboufoldkit.ps1 : lignes 33752 a 34188
-build_mandelkraft_hibougatekit.ps1 : lignes 34190 a 34626
-build_mandelkraft_hibouguardkit.ps1 : lignes 34628 a 35064
-build_mandelkraft_hibouledgerkit.ps1 : lignes 35066 a 35502
-build_mandelkraft_hiboulogkit.ps1 : lignes 35504 a 35940
-build_mandelkraft_hiboumarkkit.ps1 : lignes 35942 a 36378
-build_mandelkraft_hiboupickkit.ps1 : lignes 36380 a 36816
-build_mandelkraft_hibouplankkit.ps1 : lignes 36818 a 37254
-build_mandelkraft_hibousealkit.ps1 : lignes 37256 a 37692
-build_mandelkraft_highcontrastkit.ps1 : lignes 37694 a 38504
-build_mandelkraft_hingedrillkit.ps1 : lignes 38506 a 38942
-build_mandelkraft_hingefoldkit.ps1 : lignes 38944 a 39380
-build_mandelkraft_hingegatekit.ps1 : lignes 39382 a 39818
-build_mandelkraft_hingeguardkit.ps1 : lignes 39820 a 40256
-build_mandelkraft_hingeledgerkit.ps1 : lignes 40258 a 40694
-build_mandelkraft_hingelogkit.ps1 : lignes 40696 a 41132
-build_mandelkraft_hingemarkkit.ps1 : lignes 41134 a 41570
-build_mandelkraft_hingepickkit.ps1 : lignes 41572 a 42008
-build_mandelkraft_hingeplankkit.ps1 : lignes 42010 a 42446
-build_mandelkraft_hingesealkit.ps1 : lignes 42448 a 42884
-build_mandelkraft_hintbubblekit.ps1 : lignes 42886 a 43276
-build_mandelkraft_hintbudgetkit.ps1 : lignes 43278 a 43668
-build_mandelkraft_histogramkit.ps1 : lignes 43670 a 44234
-build_mandelkraft_historykit.ps1 : lignes 44236 a 44877
-build_mandelkraft_hitmaskkit.ps1 : lignes 44879 a 45275
-build_mandelkraft_hiver_hiverdrillkit.ps1 : lignes 45277 a 45785
-build_mandelkraft_hiver_hiverfoldkit.ps1 : lignes 45787 a 46295
-build_mandelkraft_hiver_hivergatekit.ps1 : lignes 46297 a 46805
-build_mandelkraft_hiver_hiverguardkit.ps1 : lignes 46807 a 47315
-build_mandelkraft_hiver_hiverledgerkit.ps1 : lignes 47317 a 47825
-build_mandelkraft_hiver_hiverlogkit.ps1 : lignes 47827 a 48335
-build_mandelkraft_hiver_hivermarkkit.ps1 : lignes 48337 a 48845
-build_mandelkraft_hiver_hiverpickkit.ps1 : lignes 48847 a 49355
-build_mandelkraft_hiver_hiverplankkit.ps1 : lignes 49357 a 49865
-build_mandelkraft_hiver_hiversealkit.ps1 : lignes 49867 a 50375
-build_mandelkraft_hochetdrillkit.ps1 : lignes 50377 a 50813
-build_mandelkraft_hochetfoldkit.ps1 : lignes 50815 a 51251
-build_mandelkraft_hochetgatekit.ps1 : lignes 51253 a 51689
-build_mandelkraft_hochetguardkit.ps1 : lignes 51691 a 52127
-build_mandelkraft_hochetledgerkit.ps1 : lignes 52129 a 52565
-build_mandelkraft_hochetlogkit.ps1 : lignes 52567 a 53003
-build_mandelkraft_hochetmarkkit.ps1 : lignes 53005 a 53441
-build_mandelkraft_hochetpickkit.ps1 : lignes 53443 a 53879
-build_mandelkraft_hochetplankkit.ps1 : lignes 53881 a 54317
-build_mandelkraft_hochetsealkit.ps1 : lignes 54319 a 54755
-build_mandelkraft_holdrepeatkit.ps1 : lignes 54757 a 55151
-build_mandelkraft_hollandaisdrillkit.ps1 : lignes 55153 a 55665
-build_mandelkraft_hollandaisfoldkit.ps1 : lignes 55667 a 56179
-build_mandelkraft_hollandaisgatekit.ps1 : lignes 56181 a 56693
-build_mandelkraft_hollandaisguardkit.ps1 : lignes 56695 a 57207
-build_mandelkraft_hollandaisledgerkit.ps1 : lignes 57209 a 57721
-build_mandelkraft_hollandaislogkit.ps1 : lignes 57723 a 58235
-build_mandelkraft_hollandaismarkkit.ps1 : lignes 58237 a 58749
-build_mandelkraft_hollandaispickkit.ps1 : lignes 58751 a 59263
-build_mandelkraft_hollandaisplankkit.ps1 : lignes 59265 a 59777
-build_mandelkraft_hollandaissealkit.ps1 : lignes 59779 a 60291
-build_mandelkraft_hopmeterkit.ps1 : lignes 60293 a 60888
-build_mandelkraft_hordedrillkit.ps1 : lignes 60890 a 61403
-build_mandelkraft_hordefoldkit.ps1 : lignes 61405 a 61918
-build_mandelkraft_hordegatekit.ps1 : lignes 61920 a 62433
-build_mandelkraft_hordeguardkit.ps1 : lignes 62435 a 62948
-build_mandelkraft_hordeledgerkit.ps1 : lignes 62950 a 63463
-build_mandelkraft_hordelogkit.ps1 : lignes 63465 a 63978
-build_mandelkraft_hordemarkkit.ps1 : lignes 63980 a 64493
-build_mandelkraft_hordepickkit.ps1 : lignes 64495 a 65008
-build_mandelkraft_hordeplankkit.ps1 : lignes 65010 a 65523
-build_mandelkraft_hordesealkit.ps1 : lignes 65525 a 66038
-build_mandelkraft_horizonkit.ps1 : lignes 66040 a 66354
-build_mandelkraft_hornfelsburinkit.ps1 : lignes 66356 a 66789
-build_mandelkraft_hornfelscarnetkit.ps1 : lignes 66791 a 67224
-build_mandelkraft_hornfelseschekit.ps1 : lignes 67226 a 67659
-build_mandelkraft_hornfelshameconkit.ps1 : lignes 67661 a 68094
-build_mandelkraft_hornfelsloupekit.ps1 : lignes 68096 a 68529
-build_mandelkraft_hornfelsmarteaukit.ps1 : lignes 68531 a 68964
-build_mandelkraft_hornfelspanierkit.ps1 : lignes 68966 a 69399
-build_mandelkraft_hornfelsplombeekit.ps1 : lignes 69401 a 69834
-build_mandelkraft_hostsfilekit.ps1 : lignes 69836 a 70262 (v1.5 - HostsFile - 1 TOOL(s))
-build_mandelkraft_hotdeckkit.ps1 : lignes 70264 a 70697
-build_mandelkraft_hotfolderkit.ps1 : lignes 70699 a 71089
-build_mandelkraft_hotpathkit.ps1 : lignes 71091 a 71261
-build_mandelkraft_hotreloadkit.ps1 : lignes 71263 a 71667
-build_mandelkraft_hotspotkit.ps1 : lignes 71669 a 72531
-build_mandelkraft_hotstripkit.ps1 : lignes 72533 a 72966
-build_mandelkraft_hottedrillkit.ps1 : lignes 72968 a 73404
-build_mandelkraft_hottefoldkit.ps1 : lignes 73406 a 73842
-build_mandelkraft_hottegatekit.ps1 : lignes 73844 a 74280
-build_mandelkraft_hotteguardkit.ps1 : lignes 74282 a 74718
-build_mandelkraft_hotteledgerkit.ps1 : lignes 74720 a 75156
-build_mandelkraft_hottelogkit.ps1 : lignes 75158 a 75594
-build_mandelkraft_hottemarkkit.ps1 : lignes 75596 a 76032
-build_mandelkraft_hottepickkit.ps1 : lignes 76034 a 76470
-build_mandelkraft_hotteplankkit.ps1 : lignes 76472 a 76908
-build_mandelkraft_hottesealkit.ps1 : lignes 76910 a 77346
-build_mandelkraft_houblondrillkit.ps1 : lignes 77348 a 77784
-build_mandelkraft_houblonfoldkit.ps1 : lignes 77786 a 78222
-build_mandelkraft_houblongatekit.ps1 : lignes 78224 a 78660
-build_mandelkraft_houblonguardkit.ps1 : lignes 78662 a 79098
-build_mandelkraft_houblonledgerkit.ps1 : lignes 79100 a 79536
-build_mandelkraft_houblonlogkit.ps1 : lignes 79538 a 79974
-build_mandelkraft_houblonmarkkit.ps1 : lignes 79976 a 80412
-build_mandelkraft_houblonneurdrillkit.ps1 : lignes 80414 a 80926
-build_mandelkraft_houblonneurfoldkit.ps1 : lignes 80928 a 81440
-build_mandelkraft_houblonneurgatekit.ps1 : lignes 81442 a 81954
-build_mandelkraft_houblonneurguardkit.ps1 : lignes 81956 a 82468
-build_mandelkraft_houblonneurledgerkit.ps1 : lignes 82470 a 82982
-build_mandelkraft_houblonneurlogkit.ps1 : lignes 82984 a 83496
-build_mandelkraft_houblonneurmarkkit.ps1 : lignes 83498 a 84010
-build_mandelkraft_houblonneurpickkit.ps1 : lignes 84012 a 84524
-build_mandelkraft_houblonneurplankkit.ps1 : lignes 84526 a 85038
-build_mandelkraft_houblonneursealkit.ps1 : lignes 85040 a 85552
-build_mandelkraft_houblonpickkit.ps1 : lignes 85554 a 85990
-build_mandelkraft_houblonplankkit.ps1 : lignes 85992 a 86428
-build_mandelkraft_houblonsealkit.ps1 : lignes 86430 a 86866
-build_mandelkraft_houle_houledrillkit.ps1 : lignes 86868 a 87376
-build_mandelkraft_houle_houlefoldkit.ps1 : lignes 87378 a 87886
-build_mandelkraft_houle_houlegatekit.ps1 : lignes 87888 a 88396
-build_mandelkraft_houle_houleguardkit.ps1 : lignes 88398 a 88906
-build_mandelkraft_houle_houleledgerkit.ps1 : lignes 88908 a 89416
-build_mandelkraft_houle_houlelogkit.ps1 : lignes 89418 a 89926
-build_mandelkraft_houle_houlemarkkit.ps1 : lignes 89928 a 90436
-build_mandelkraft_houle_houlepickkit.ps1 : lignes 90438 a 90946
-build_mandelkraft_houle_houleplankkit.ps1 : lignes 90948 a 91456
-build_mandelkraft_houle_houlesealkit.ps1 : lignes 91458 a 91966
+build_mandelkraft_henneledgerkit.ps1 : lignes 210 a 719
+build_mandelkraft_hennelogkit.ps1 : lignes 721 a 1230
+build_mandelkraft_hennemarkkit.ps1 : lignes 1232 a 1741
+build_mandelkraft_hennepickkit.ps1 : lignes 1743 a 2252
+build_mandelkraft_henneplankkit.ps1 : lignes 2254 a 2763
+build_mandelkraft_hennesealkit.ps1 : lignes 2765 a 3274
+build_mandelkraft_herbaldrillkit.ps1 : lignes 3276 a 3788
+build_mandelkraft_herbalfoldkit.ps1 : lignes 3790 a 4302
+build_mandelkraft_herbalgatekit.ps1 : lignes 4304 a 4816
+build_mandelkraft_herbalguardkit.ps1 : lignes 4818 a 5330
+build_mandelkraft_herballedgerkit.ps1 : lignes 5332 a 5844
+build_mandelkraft_herballogkit.ps1 : lignes 5846 a 6358
+build_mandelkraft_herbalmarkkit.ps1 : lignes 6360 a 6872
+build_mandelkraft_herbalpickkit.ps1 : lignes 6874 a 7386
+build_mandelkraft_herbalplankkit.ps1 : lignes 7388 a 7900
+build_mandelkraft_herbalsealkit.ps1 : lignes 7902 a 8414
+build_mandelkraft_herbariumdrillkit.ps1 : lignes 8416 a 8852
+build_mandelkraft_herbariumfoldkit.ps1 : lignes 8854 a 9290
+build_mandelkraft_herbariumgatekit.ps1 : lignes 9292 a 9728
+build_mandelkraft_herbariumguardkit.ps1 : lignes 9730 a 10166
+build_mandelkraft_herbariumledgerkit.ps1 : lignes 10168 a 10604
+build_mandelkraft_herbariumlogkit.ps1 : lignes 10606 a 11042
+build_mandelkraft_herbariummarkkit.ps1 : lignes 11044 a 11480
+build_mandelkraft_herbariumpickkit.ps1 : lignes 11482 a 11918
+build_mandelkraft_herbariumplankkit.ps1 : lignes 11920 a 12356
+build_mandelkraft_herbariumsealkit.ps1 : lignes 12358 a 12794
+build_mandelkraft_herbedrillkit.ps1 : lignes 12796 a 13305
+build_mandelkraft_herbefoldkit.ps1 : lignes 13307 a 13816
+build_mandelkraft_herbegatekit.ps1 : lignes 13818 a 14327
+build_mandelkraft_herbeguardkit.ps1 : lignes 14329 a 14838
+build_mandelkraft_herbeledgerkit.ps1 : lignes 14840 a 15349
+build_mandelkraft_herbelogkit.ps1 : lignes 15351 a 15860
+build_mandelkraft_herbemarkkit.ps1 : lignes 15862 a 16371
+build_mandelkraft_herbepickkit.ps1 : lignes 16373 a 16882
+build_mandelkraft_herbeplankkit.ps1 : lignes 16884 a 17393
+build_mandelkraft_herbesealkit.ps1 : lignes 17395 a 17904
+build_mandelkraft_herissondrillkit.ps1 : lignes 17906 a 18418
+build_mandelkraft_herissonfoldkit.ps1 : lignes 18420 a 18932
+build_mandelkraft_herissongatekit.ps1 : lignes 18934 a 19446
+build_mandelkraft_herissonguardkit.ps1 : lignes 19448 a 19960
+build_mandelkraft_herissonledgerkit.ps1 : lignes 19962 a 20474
+build_mandelkraft_herissonlogkit.ps1 : lignes 20476 a 20988
+build_mandelkraft_herissonmarkkit.ps1 : lignes 20990 a 21502
+build_mandelkraft_herissonpickkit.ps1 : lignes 21504 a 22016
+build_mandelkraft_herissonplankkit.ps1 : lignes 22018 a 22530
+build_mandelkraft_herissonsealkit.ps1 : lignes 22532 a 23044
+build_mandelkraft_herminettedrillkit.ps1 : lignes 23046 a 23482
+build_mandelkraft_herminettefoldkit.ps1 : lignes 23484 a 23920
+build_mandelkraft_herminettegatekit.ps1 : lignes 23922 a 24358
+build_mandelkraft_herminetteguardkit.ps1 : lignes 24360 a 24796
+build_mandelkraft_herminetteledgerkit.ps1 : lignes 24798 a 25234
+build_mandelkraft_herminettelogkit.ps1 : lignes 25236 a 25672
+build_mandelkraft_herminettemarkkit.ps1 : lignes 25674 a 26110
+build_mandelkraft_herminettepickkit.ps1 : lignes 26112 a 26548
+build_mandelkraft_herminetteplankkit.ps1 : lignes 26550 a 26986
+build_mandelkraft_herminettesealkit.ps1 : lignes 26988 a 27424
+build_mandelkraft_herse_hersedrillkit.ps1 : lignes 27426 a 27934
+build_mandelkraft_herse_hersefoldkit.ps1 : lignes 27936 a 28444
+build_mandelkraft_herse_hersegatekit.ps1 : lignes 28446 a 28954
+build_mandelkraft_herse_herseguardkit.ps1 : lignes 28956 a 29464
+build_mandelkraft_herse_herseledgerkit.ps1 : lignes 29466 a 29974
+build_mandelkraft_herse_herselogkit.ps1 : lignes 29976 a 30484
+build_mandelkraft_herse_hersemarkkit.ps1 : lignes 30486 a 30994
+build_mandelkraft_herse_hersepickkit.ps1 : lignes 30996 a 31504
+build_mandelkraft_herse_herseplankkit.ps1 : lignes 31506 a 32014
+build_mandelkraft_herse_hersesealkit.ps1 : lignes 32016 a 32524
+build_mandelkraft_hexkit.ps1 : lignes 32526 a 33248
+build_mandelkraft_hiboudrillkit.ps1 : lignes 33250 a 33686
+build_mandelkraft_hiboufoldkit.ps1 : lignes 33688 a 34124
+build_mandelkraft_hibougatekit.ps1 : lignes 34126 a 34562
+build_mandelkraft_hibouguardkit.ps1 : lignes 34564 a 35000
+build_mandelkraft_hibouledgerkit.ps1 : lignes 35002 a 35438
+build_mandelkraft_hiboulogkit.ps1 : lignes 35440 a 35876
+build_mandelkraft_hiboumarkkit.ps1 : lignes 35878 a 36314
+build_mandelkraft_hiboupickkit.ps1 : lignes 36316 a 36752
+build_mandelkraft_hibouplankkit.ps1 : lignes 36754 a 37190
+build_mandelkraft_hibousealkit.ps1 : lignes 37192 a 37628
+build_mandelkraft_highcontrastkit.ps1 : lignes 37630 a 38442
+build_mandelkraft_hingedrillkit.ps1 : lignes 38444 a 38880
+build_mandelkraft_hingefoldkit.ps1 : lignes 38882 a 39318
+build_mandelkraft_hingegatekit.ps1 : lignes 39320 a 39756
+build_mandelkraft_hingeguardkit.ps1 : lignes 39758 a 40194
+build_mandelkraft_hingeledgerkit.ps1 : lignes 40196 a 40632
+build_mandelkraft_hingelogkit.ps1 : lignes 40634 a 41070
+build_mandelkraft_hingemarkkit.ps1 : lignes 41072 a 41508
+build_mandelkraft_hingepickkit.ps1 : lignes 41510 a 41946
+build_mandelkraft_hingeplankkit.ps1 : lignes 41948 a 42384
+build_mandelkraft_hingesealkit.ps1 : lignes 42386 a 42822
+build_mandelkraft_hintbubblekit.ps1 : lignes 42824 a 43214
+build_mandelkraft_hintbudgetkit.ps1 : lignes 43216 a 43606
+build_mandelkraft_histogramkit.ps1 : lignes 43608 a 44170
+build_mandelkraft_historykit.ps1 : lignes 44172 a 44813
+build_mandelkraft_hitmaskkit.ps1 : lignes 44815 a 45211
+build_mandelkraft_hiver_hiverdrillkit.ps1 : lignes 45213 a 45721
+build_mandelkraft_hiver_hiverfoldkit.ps1 : lignes 45723 a 46231
+build_mandelkraft_hiver_hivergatekit.ps1 : lignes 46233 a 46741
+build_mandelkraft_hiver_hiverguardkit.ps1 : lignes 46743 a 47251
+build_mandelkraft_hiver_hiverledgerkit.ps1 : lignes 47253 a 47761
+build_mandelkraft_hiver_hiverlogkit.ps1 : lignes 47763 a 48271
+build_mandelkraft_hiver_hivermarkkit.ps1 : lignes 48273 a 48781
+build_mandelkraft_hiver_hiverpickkit.ps1 : lignes 48783 a 49291
+build_mandelkraft_hiver_hiverplankkit.ps1 : lignes 49293 a 49801
+build_mandelkraft_hiver_hiversealkit.ps1 : lignes 49803 a 50311
+build_mandelkraft_hochetdrillkit.ps1 : lignes 50313 a 50749
+build_mandelkraft_hochetfoldkit.ps1 : lignes 50751 a 51187
+build_mandelkraft_hochetgatekit.ps1 : lignes 51189 a 51625
+build_mandelkraft_hochetguardkit.ps1 : lignes 51627 a 52063
+build_mandelkraft_hochetledgerkit.ps1 : lignes 52065 a 52501
+build_mandelkraft_hochetlogkit.ps1 : lignes 52503 a 52939
+build_mandelkraft_hochetmarkkit.ps1 : lignes 52941 a 53377
+build_mandelkraft_hochetpickkit.ps1 : lignes 53379 a 53815
+build_mandelkraft_hochetplankkit.ps1 : lignes 53817 a 54253
+build_mandelkraft_hochetsealkit.ps1 : lignes 54255 a 54691
+build_mandelkraft_holdrepeatkit.ps1 : lignes 54693 a 55087
+build_mandelkraft_hollandaisdrillkit.ps1 : lignes 55089 a 55601
+build_mandelkraft_hollandaisfoldkit.ps1 : lignes 55603 a 56115
+build_mandelkraft_hollandaisgatekit.ps1 : lignes 56117 a 56629
+build_mandelkraft_hollandaisguardkit.ps1 : lignes 56631 a 57143
+build_mandelkraft_hollandaisledgerkit.ps1 : lignes 57145 a 57657
+build_mandelkraft_hollandaislogkit.ps1 : lignes 57659 a 58171
+build_mandelkraft_hollandaismarkkit.ps1 : lignes 58173 a 58685
+build_mandelkraft_hollandaispickkit.ps1 : lignes 58687 a 59199
+build_mandelkraft_hollandaisplankkit.ps1 : lignes 59201 a 59713
+build_mandelkraft_hollandaissealkit.ps1 : lignes 59715 a 60227
+build_mandelkraft_hopmeterkit.ps1 : lignes 60229 a 60822
+build_mandelkraft_hordedrillkit.ps1 : lignes 60824 a 61333
+build_mandelkraft_hordefoldkit.ps1 : lignes 61335 a 61844
+build_mandelkraft_hordegatekit.ps1 : lignes 61846 a 62355
+build_mandelkraft_hordeguardkit.ps1 : lignes 62357 a 62866
+build_mandelkraft_hordeledgerkit.ps1 : lignes 62868 a 63377
+build_mandelkraft_hordelogkit.ps1 : lignes 63379 a 63888
+build_mandelkraft_hordemarkkit.ps1 : lignes 63890 a 64399
+build_mandelkraft_hordepickkit.ps1 : lignes 64401 a 64910
+build_mandelkraft_hordeplankkit.ps1 : lignes 64912 a 65421
+build_mandelkraft_hordesealkit.ps1 : lignes 65423 a 65932
+build_mandelkraft_horizonkit.ps1 : lignes 65934 a 66246
+build_mandelkraft_hornfelsburinkit.ps1 : lignes 66248 a 66682
+build_mandelkraft_hornfelscarnetkit.ps1 : lignes 66684 a 67118
+build_mandelkraft_hornfelseschekit.ps1 : lignes 67120 a 67554
+build_mandelkraft_hornfelshameconkit.ps1 : lignes 67556 a 67990
+build_mandelkraft_hornfelsloupekit.ps1 : lignes 67992 a 68426
+build_mandelkraft_hornfelsmarteaukit.ps1 : lignes 68428 a 68862
+build_mandelkraft_hornfelspanierkit.ps1 : lignes 68864 a 69298
+build_mandelkraft_hornfelsplombeekit.ps1 : lignes 69300 a 69734
+build_mandelkraft_hostsfilekit.ps1 : lignes 69736 a 70162
+build_mandelkraft_hotdeckkit.ps1 : lignes 70164 a 70597
+build_mandelkraft_hotfolderkit.ps1 : lignes 70599 a 70989
+build_mandelkraft_hotpathkit.ps1 : lignes 70991 a 71161
+build_mandelkraft_hotreloadkit.ps1 : lignes 71163 a 71567
+build_mandelkraft_hotspotkit.ps1 : lignes 71569 a 72433
+build_mandelkraft_hotstripkit.ps1 : lignes 72435 a 72868
+build_mandelkraft_hottedrillkit.ps1 : lignes 72870 a 73306
+build_mandelkraft_hottefoldkit.ps1 : lignes 73308 a 73744
+build_mandelkraft_hottegatekit.ps1 : lignes 73746 a 74182
+build_mandelkraft_hotteguardkit.ps1 : lignes 74184 a 74620
+build_mandelkraft_hotteledgerkit.ps1 : lignes 74622 a 75058
+build_mandelkraft_hottelogkit.ps1 : lignes 75060 a 75496
+build_mandelkraft_hottemarkkit.ps1 : lignes 75498 a 75934
+build_mandelkraft_hottepickkit.ps1 : lignes 75936 a 76372
+build_mandelkraft_hotteplankkit.ps1 : lignes 76374 a 76810
+build_mandelkraft_hottesealkit.ps1 : lignes 76812 a 77248
+build_mandelkraft_houblondrillkit.ps1 : lignes 77250 a 77686
+build_mandelkraft_houblonfoldkit.ps1 : lignes 77688 a 78124
+build_mandelkraft_houblongatekit.ps1 : lignes 78126 a 78562
+build_mandelkraft_houblonguardkit.ps1 : lignes 78564 a 79000
+build_mandelkraft_houblonledgerkit.ps1 : lignes 79002 a 79438
+build_mandelkraft_houblonlogkit.ps1 : lignes 79440 a 79876
+build_mandelkraft_houblonmarkkit.ps1 : lignes 79878 a 80314
+build_mandelkraft_houblonneurdrillkit.ps1 : lignes 80316 a 80828
+build_mandelkraft_houblonneurfoldkit.ps1 : lignes 80830 a 81342
+build_mandelkraft_houblonneurgatekit.ps1 : lignes 81344 a 81856
+build_mandelkraft_houblonneurguardkit.ps1 : lignes 81858 a 82370
+build_mandelkraft_houblonneurledgerkit.ps1 : lignes 82372 a 82884
+build_mandelkraft_houblonneurlogkit.ps1 : lignes 82886 a 83398
+build_mandelkraft_houblonneurmarkkit.ps1 : lignes 83400 a 83912
+build_mandelkraft_houblonneurpickkit.ps1 : lignes 83914 a 84426
+build_mandelkraft_houblonneurplankkit.ps1 : lignes 84428 a 84940
+build_mandelkraft_houblonneursealkit.ps1 : lignes 84942 a 85454
+build_mandelkraft_houblonpickkit.ps1 : lignes 85456 a 85892
+build_mandelkraft_houblonplankkit.ps1 : lignes 85894 a 86330
+build_mandelkraft_houblonsealkit.ps1 : lignes 86332 a 86768
+build_mandelkraft_houle_houledrillkit.ps1 : lignes 86770 a 87278
+build_mandelkraft_houle_houlefoldkit.ps1 : lignes 87280 a 87788
+build_mandelkraft_houle_houlegatekit.ps1 : lignes 87790 a 88298
+build_mandelkraft_houle_houleguardkit.ps1 : lignes 88300 a 88808
+build_mandelkraft_houle_houleledgerkit.ps1 : lignes 88810 a 89318
+build_mandelkraft_houle_houlelogkit.ps1 : lignes 89320 a 89828
+build_mandelkraft_houle_houlemarkkit.ps1 : lignes 89830 a 90338
+build_mandelkraft_houle_houlepickkit.ps1 : lignes 90340 a 90848
+build_mandelkraft_houle_houleplankkit.ps1 : lignes 90850 a 91358
+build_mandelkraft_houle_houlesealkit.ps1 : lignes 91360 a 91868
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -218,10 +218,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -733,10 +729,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -1248,10 +1240,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -1763,10 +1751,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -2278,10 +2262,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -2793,10 +2773,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -12830,10 +12806,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -13345,10 +13317,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -13860,10 +13828,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -14375,10 +14339,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -14890,10 +14850,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -15405,10 +15361,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -15920,10 +15872,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -16435,10 +16383,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -16950,10 +16894,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -17465,10 +17405,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -37928,7 +37864,8 @@ _T_	return true
 
 $GD_BLOCS_SOURCE = @"
 
-_T_# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
+_T_
+# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
 _T_func _trier(liste: Array, champ: String) -> Array:
 _T_	var sortie: Array = []
 _T_	var numerique: bool = champ == "id"
@@ -38188,7 +38125,8 @@ _T_	var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "tota
 _T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 _T_	return res
 
-_T_# --- handler _h_set v1.7 : cle bornee, caracteres controles ---
+_T_
+# --- handler _h_set v1.7 : cle bornee, caracteres controles ---
 _T_func _h_set(args: Dictionary) -> Dictionary:
 _T_	var cle: String = _en_str(args.get("cle"))
 _T_	var valeur: String = _en_str(args.get("valeur"))
@@ -43170,12 +43108,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty()
 func test_stats() -> bool:
@@ -43562,12 +43500,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty()
 func test_stats() -> bool:
@@ -43692,7 +43630,6 @@ extends RefCounted
 const PLAFOND: int = 128
 const ITEMS: String = "1|5|5|9|12|14|18|25"
 const BAC_HAUT: int = 9
-const CIBLE: int = 5
 const CATS: Array = ["bas", "milieu", "haut"]
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
@@ -43764,6 +43701,7 @@ func _t_histogram_report(args: Dictionary) -> Dictionary:
 	while gi3 < noms.size():
 		totale = totale + int(sommes[gi3])
 		gi3 += 1
+	lignes = []
 	lignes.append("groupes : " + str(noms.size()))
 	lignes.append("somme totale : " + str(totale))
 	if noms.size() > 0:
@@ -43932,7 +43870,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -43989,6 +43926,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$HistogramTest = @'
 extends RefCounted
 func test_histogram_run() -> String:
 	var k: Histogram = Histogram.new()
@@ -44211,8 +44149,6 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/tools/analysis/histogram.gd" $Histogram
@@ -45170,12 +45106,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -55046,12 +54982,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -60586,7 +60522,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -60643,6 +60578,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$HopMeterTest = @'
 extends RefCounted
 func test_hopmeter_run() -> String:
 	var k: HopMeter = HopMeter.new()
@@ -60865,8 +60801,6 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/net/monitor/hop_meter.gd" $HopMeter
@@ -60898,10 +60832,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -61413,10 +61343,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -61928,10 +61854,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -62443,10 +62365,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -62958,10 +62876,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -63473,10 +63387,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -63988,10 +63898,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -64503,10 +64409,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -65018,10 +64920,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -65533,10 +65431,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -66169,7 +66063,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -66226,6 +66119,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$HorizonTest = @'
 extends RefCounted
 func test_horizon_set() -> String:
 	var k: Horizon = Horizon.new()
@@ -66335,8 +66229,6 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/horizon.gd" $Horizon
@@ -66768,6 +66660,7 @@ func self_test() -> Dictionary:
 # Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
 # Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
 # Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
 '@
 
 $destGd = Join-Path $racineProjet $cheminGd
@@ -67203,6 +67096,7 @@ func self_test() -> Dictionary:
 # Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
 # Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
 # Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
 '@
 
 $destGd = Join-Path $racineProjet $cheminGd
@@ -67638,6 +67532,7 @@ func self_test() -> Dictionary:
 # Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
 # Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
 # Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
 '@
 
 $destGd = Join-Path $racineProjet $cheminGd
@@ -68073,6 +67968,7 @@ func self_test() -> Dictionary:
 # Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
 # Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
 # Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
 '@
 
 $destGd = Join-Path $racineProjet $cheminGd
@@ -68508,6 +68404,7 @@ func self_test() -> Dictionary:
 # Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
 # Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
 # Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
 '@
 
 $destGd = Join-Path $racineProjet $cheminGd
@@ -68943,6 +68840,7 @@ func self_test() -> Dictionary:
 # Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
 # Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
 # Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
 '@
 
 $destGd = Join-Path $racineProjet $cheminGd
@@ -69378,6 +69276,7 @@ func self_test() -> Dictionary:
 # Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
 # Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
 # Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
 '@
 
 $destGd = Join-Path $racineProjet $cheminGd
@@ -69813,6 +69712,7 @@ func self_test() -> Dictionary:
 # Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
 # Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
 # Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+
 '@
 
 $destGd = Join-Path $racineProjet $cheminGd
@@ -70592,12 +70492,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:
@@ -70983,12 +70883,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty()
 func test_stats() -> bool:
@@ -71903,7 +71803,8 @@ _T_	return true
 
 $GD_BLOCS_SOURCE = @"
 
-_T_# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
+_T_
+# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
 _T_func _trier(liste: Array, champ: String) -> Array:
 _T_	var sortie: Array = []
 _T_	var numerique: bool = champ == "id"
@@ -72163,7 +72064,8 @@ _T_	var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "tota
 _T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 _T_	return res
 
-_T_# --- handler _h_run v1.7 : statistiques bornees avec mediane et ecart type ---
+_T_
+# --- handler _h_run v1.7 : statistiques bornees avec mediane et ecart type ---
 _T_func _h_run(args: Dictionary) -> Dictionary:
 _T_	var base: Array = entrees
 _T_	var fournies: Variant = args.get("items")
@@ -72861,12 +72763,12 @@ func test_plafonds() -> bool:
 	for i in range(PLAFOND_ENTREES_MAX):
 		if not frache.ecrit("cle_" + str(i), i):
 			return false
+	var trop: Array = []
 	if not frache.ecrit("trop", 1):
 		return false
 	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
 	var resultats: Array = frache.batch(operations)
 	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
 	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
 	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
 func test_stats() -> bool:

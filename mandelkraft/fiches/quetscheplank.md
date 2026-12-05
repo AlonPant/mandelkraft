@@ -1,0 +1,1 @@
+kit: 25891\nvolet: 259\nlot: 2590\nnomkit: quetscheplankkit\ngdb: quetscheplank\nchemin: ia/quetsche/quetscheplank.gd\nversion: 26890\nden: 26000\nresume: Quetsches de lorraine : cadre de resultats planifies et revus pour la famille quetsche, acteur direct du volet 259.\noutils: quetscheplank_run, quetscheplank_report\n

@@ -9,28 +9,28 @@ func test_handbook_show() -> String:
 	_wipe()
 	var k: Handbook = Handbook.new("user://t_handbookkit/handbook_show.json")
 	var r: Dictionary = k.run({"section": "commandes", "action": "handbook_show"})
-	if not bool(r.get("ok", false)): return "handbook_show : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "handbook_show : " + str(r.get("error", ""))
 	return ""
 func test_handbook_add() -> String:
 	_wipe()
 	var k: Handbook = Handbook.new("user://t_handbookkit/handbook_add.json")
 	var r: Dictionary = k.run({"titre": "mon_astuce", "contenu": "Tab complete", "action": "handbook_add"})
-	if not bool(r.get("ok", false)): return "handbook_add : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "handbook_add : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: Handbook = Handbook.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: Handbook = Handbook.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: Handbook = Handbook.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -70,7 +70,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_handbookkit/persist.json"
 	var k1: Handbook = Handbook.new(chemin)
 	var r: Dictionary = k1.run({"titre": "mon_astuce", "contenu": "Tab complete", "action": "handbook_add"})
-	if not bool(r.get("ok", false)): return "persistence : handbook_add en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : handbook_add en echec : " + str(r.get("error", ""))
 	var k2: Handbook = Handbook.new(chemin)
 	if not (bool(k2.config.has("mon_astuce"))):
 		return "persistence : etat perdu apres rechargement"

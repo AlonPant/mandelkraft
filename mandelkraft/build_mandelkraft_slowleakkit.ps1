@@ -28,11 +28,11 @@ var derive: int = 0
 var candidates: Array = []
 var journal: Array = []
 func _t_slowleak_scan(args: Dictionary) -> Dictionary:
+	var serie: Array = []
 	var serie_txt: String = str(args.get("serie", "")).strip_edges()
 	if serie_txt == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "serie attendue : serie=100,101,102"}
-	var serie: Array = []
 	for v: String in serie_txt.split(","):
 		serie.append(clamp(int(v), -1000000, 1000000))
 	if serie.size() < 4 or serie.size() > 128:
@@ -113,7 +113,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	journal.clear()
-	derive = 0
+	derive.clear()
 	candidates.clear()
 	if has_method("_sauver"):
 		_sauver()
@@ -122,7 +122,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -179,6 +178,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$SlowLeakTest = @'
 extends RefCounted
 func test_slowleak_scan() -> String:
 	var k: SlowLeak = SlowLeak.new()
@@ -288,8 +288,6 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/slow_leak.gd" $SlowLeak

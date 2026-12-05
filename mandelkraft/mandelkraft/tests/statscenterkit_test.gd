@@ -33,7 +33,7 @@ func _k() -> StatsCenter:
 func test_record() -> bool:
 	var k: StatsCenter = _k()
 	var r: Dictionary = k.run({"action": "statscenter_record", "source": "s", "valeur": 2})
-	if not String(r.get("resultat", "")).contains("s = 2"):
+	if not str(r.get("resultat", "")).contains("s = 2"):
 		return false
 	return true
 
@@ -41,7 +41,7 @@ func test_cumul() -> bool:
 	var k: StatsCenter = _k()
 	k.run({"action": "statscenter_record", "source": "s", "valeur": 1})
 	var r: Dictionary = k.run({"action": "statscenter_record", "source": "s", "valeur": 2})
-	if not String(r.get("resultat", "")).contains("s = 3"):
+	if not str(r.get("resultat", "")).contains("s = 3"):
 		return false
 	return true
 
@@ -55,7 +55,7 @@ func test_source_vide() -> bool:
 func test_tableau_vide() -> bool:
 	var k: StatsCenter = _k()
 	var r: Dictionary = k.run({"action": "statscenter_show"})
-	if not String(r.get("resultat", "")).contains("aucune statistique"):
+	if not str(r.get("resultat", "")).contains("aucune statistique"):
 		return false
 	return true
 
@@ -64,7 +64,7 @@ func test_tri_decroissant() -> bool:
 	k.run({"action": "statscenter_record", "source": "petit", "valeur": 1})
 	k.run({"action": "statscenter_record", "source": "grand", "valeur": 9})
 	var r: Dictionary = k.run({"action": "statscenter_show"})
-	var texte: String = String(r.get("resultat", ""))
+	var texte: String = str(r.get("resultat", ""))
 	if texte.begins_with("grand :") == false:
 		return false
 	return true
@@ -72,7 +72,7 @@ func test_tri_decroissant() -> bool:
 func test_defaut_valeur() -> bool:
 	var k: StatsCenter = _k()
 	var r: Dictionary = k.run({"action": "statscenter_record", "source": "s"})
-	if not String(r.get("resultat", "")).contains("s = 1"):
+	if not str(r.get("resultat", "")).contains("s = 1"):
 		return false
 	return true
 
@@ -97,12 +97,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "statscenter_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: StatsCenter = StatsCenter.new("user://t_statscenterkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "statscenter_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "statscenter_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

@@ -1,0 +1,1 @@
+kit: 25992\nvolet: 260\nlot: 2600\nnomkit: recifsealkit\ngdb: recifseal\nchemin: ia/recif/recifseal.gd\nversion: 26991\nden: 26000\nresume: Recifs de corail : registre canonique signe pour la famille recif, acteur direct du volet 260.\noutils: recifseal_run, recifseal_report\n

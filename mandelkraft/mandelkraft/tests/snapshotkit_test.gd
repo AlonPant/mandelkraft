@@ -9,35 +9,35 @@ func test_snapshot_make() -> String:
 	_wipe()
 	var k: SnapshotKit = SnapshotKit.new("user://t_snapshotkit/snapshot_make.json")
 	var r: Dictionary = k.run({"description": "avant patch", "action": "snapshot_make"})
-	if not bool(r.get("ok", false)): return "snapshot_make : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "snapshot_make : " + str(r.get("error", ""))
 	return ""
 func test_snapshot_list() -> String:
 	_wipe()
 	var k: SnapshotKit = SnapshotKit.new("user://t_snapshotkit/snapshot_list.json")
 	var r: Dictionary = k.run({"action": "snapshot_list"})
-	if not bool(r.get("ok", false)): return "snapshot_list : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "snapshot_list : " + str(r.get("error", ""))
 	return ""
 func test_snapshot_restore() -> String:
 	_wipe()
 	var k: SnapshotKit = SnapshotKit.new("user://t_snapshotkit/snapshot_restore.json")
 	k.run({"description": "avant patch"})
 	var r: Dictionary = k.run({"id": "1", "action": "snapshot_restore"})
-	if not bool(r.get("ok", false)): return "snapshot_restore : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "snapshot_restore : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: SnapshotKit = SnapshotKit.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: SnapshotKit = SnapshotKit.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: SnapshotKit = SnapshotKit.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -77,7 +77,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_snapshotkit/persist.json"
 	var k1: SnapshotKit = SnapshotKit.new(chemin)
 	var r: Dictionary = k1.run({"description": "avant patch", "action": "snapshot_make"})
-	if not bool(r.get("ok", false)): return "persistence : snapshot_make en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : snapshot_make en echec : " + str(r.get("error", ""))
 	var k2: SnapshotKit = SnapshotKit.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

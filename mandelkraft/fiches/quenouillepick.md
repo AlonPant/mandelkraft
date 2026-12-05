@@ -1,0 +1,1 @@
+kit: 25886\nvolet: 259\nlot: 2589\nnomkit: quenouillepickkit\ngdb: quenouillepick\nchemin: ia/quenouille/quenouillepick.gd\nversion: 26885\nden: 26000\nresume: Quenouilles de fileuse : echantillonneur selectif pondere pour la famille quenouille, acteur direct du volet 259.\noutils: quenouillepick_run, quenouillepick_report\n

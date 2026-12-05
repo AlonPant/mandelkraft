@@ -174,7 +174,7 @@ class MetierMdcheck2:
 		if f != null:
 			f.store_string("[ok](cible.md) [casse](absent.md) [web](https://exemple.test) [section](#ancre)\n")
 			f.close()
-		var r: Dictionary = run({"path": tmp})
+		var r: Dictionary = run({"path": tmp + "/doc.md"})
 		if not bool(r.get("ok", false)):
 			echecs += 1
 			notes.append("links : echec")
@@ -200,7 +200,6 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
-var tmp: String = "res://docs/fiches/ancredrill.md"
 func _t_mdcheck_run(args: Dictionary) -> Dictionary:
 	var met: MetierMdcheck = MetierMdcheck.new()
 	var a: Dictionary = {}
@@ -232,7 +231,7 @@ func _t_mdcheck_run(args: Dictionary) -> Dictionary:
 func _t_mdcheck_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierMdcheck2 = MetierMdcheck2.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"path": tmp}
+	var defauts: Dictionary = {"path": tmp + "/doc.md"}
 	var cles: Array = ["path"]
 	var i: int = 0
 	while i < cles.size():
@@ -396,7 +395,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -462,8 +460,6 @@ func detail_rapport() -> String:
 
 $MdcheckTest = @'
 extends RefCounted
-extends RefCounted
-var tmp: String = "res://docs/fiches/ancredrill.md"
 func test_mdcheck_run() -> String:
 	var k: Mdcheck = Mdcheck.new()
 	var r: Dictionary = k.run({"action": "mdcheck_run", "path": tmp})
@@ -473,7 +469,7 @@ func test_mdcheck_run() -> String:
 	return ""
 func test_mdcheck_bilan() -> String:
 	var k: Mdcheck = Mdcheck.new()
-	var r: Dictionary = k.run({"action": "mdcheck_bilan", "path": tmp})
+	var r: Dictionary = k.run({"action": "mdcheck_bilan", "path": tmp + "/doc.md"})
 	if not bool(r.get("ok", false)): return "mdcheck_bilan : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "mdcheck_bilan : resultat vide"
@@ -659,7 +655,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/mdcheck.gd" $Mdcheck
 Write-FileUtf8 "tests/mdcheck_test.gd" $MdcheckTest

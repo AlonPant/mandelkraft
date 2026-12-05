@@ -1,0 +1,6 @@
+[AUDITCYCLEKIT - integration v1.7 (fiche 1294, lot 130)]
+agentcorekit : dispatcher Nom == 'AUDITCYCLEKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/audit_cycle.gd')
+TOOL auditcycle_run -> _h_run (mode read, plafond 128)
+TOOL auditcycle_report -> _h_report
+cmdkit COMMANDS : /auditcyclekit
+i18n fr/en : 2 cles 'AUDITCYCLEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

@@ -82,22 +82,22 @@ func recit() -> String:
 	var sortie: String = ""
 	for i in range(_etapes.size()):
 		var e: Dictionary = _etapes[i]
-		sortie = sortie + str(i + 1) + ". [" + String(e["genre"]) + "] " + String(e["titre"]) + " : " + String(e["detail"]) + "\n"
+		sortie = sortie + str(i + 1) + ". [" + str(e["genre"]) + "] " + str(e["titre"]) + " : " + str(e["detail"]) + "\n"
 	return sortie
 func decisions() -> Array:
 	var resultats: Array = []
 	for e in _etapes:
-		if String(e["genre"]) == "decision": resultats.append(String(e["titre"]))
+		if str(e["genre"]) == "decision": resultats.append(str(e["titre"]))
 	return resultats
 func rapport() -> Dictionary:
 	var etapes_n: int = 0
 	var decisions_n: int = 0
 	var resultats_n: int = 0
 	for e in _etapes:
-		var genre: String = String(e["genre"])
+		var genre: String = str(e["genre"])
 		if genre == "etape": etapes_n = etapes_n + 1
 		elif genre == "decision": decisions_n = decisions_n + 1
-		else: resultats_n = resultats_n + 1
+		var else = resultats_n + 1
 	var duree: int = 0
 	if _etapes.size() > 1: duree = int(_etapes[_etapes.size() - 1]["t"]) - int(_etapes[0]["t"])
 	return {"total": _etapes.size(), "plafond": ETAPES_MAX, "etapes": etapes_n, "decisions": decisions_n, "resultats": resultats_n, "duree_ms": duree}
@@ -109,7 +109,7 @@ func import_etat(texte: String) -> int:
 	var etapes: Array = d["etapes"]
 	if etapes.size() > ETAPES_MAX: return -1
 	for e in etapes:
-		if not (e is Dictionary) or not GENRES.has(String(e.get("genre", ""))): return -1
+		if not (e is Dictionary) or not GENRES.has(str(e.get("genre", ""))): return -1
 	_etapes = etapes
 	emit_signal("change", "import", str(_etapes.size()))
 	return _etapes.size()
@@ -139,7 +139,7 @@ func charge_etat() -> int:
 	var etat: Array = donnees["etapes"]
 	if etat.size() > ETAPES_MAX: return 0
 	for e in etat:
-		if not (e is Dictionary) or not GENRES.has(String(e.get("genre", ""))): return 0
+		if not (e is Dictionary) or not GENRES.has(str(e.get("genre", ""))): return 0
 	_etapes = etat
 	return _etapes.size()
 func aide() -> Array:
@@ -151,12 +151,12 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["etape", "recit", "decisions", "rapport", "export_etat", "import_etat", "vide", "sauve_etat", "charge_etat", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func memstory_ops_outil(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
+	var action: String = str(args.get("action", ""))
 	if action == "etape":
-		var fait: bool = etape(String(args.get("genre", "")), String(args.get("titre", "")), String(args.get("detail", "")), int(args.get("t", 0)))
+		var fait: bool = etape(str(args.get("genre", "")), str(args.get("titre", "")), str(args.get("detail", "")), int(args.get("t", 0)))
 		return {"ok": fait, "resultat": fait, "error": ""}
 	if action == "recit":
 		var texte: String = recit()
@@ -165,8 +165,8 @@ func memstory_ops_outil(args: Dictionary) -> Dictionary:
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"recit": recit, "decisions": decisions, "rapport": rapport, "export_etat": export_etat, "vide": vide, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "etape": return etape(String(args.get("genre", "")), String(args.get("titre", "")), String(args.get("detail", "")), int(args.get("t", 0)))
-	if action == "import_etat": return import_etat(String(args.get("texte", "")))
+	if action == "etape": return etape(str(args.get("genre", "")), str(args.get("titre", "")), str(args.get("detail", "")), int(args.get("t", 0)))
+	if action == "import_etat": return import_etat(str(args.get("texte", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -202,7 +202,7 @@ func test_decisions() -> bool:
 	frache.etape("decision", "d2", "x", 30)
 	frache.etape("resultat", "r1", "x", 40)
 	var dec: Array = frache.decisions()
-	var ok: bool = dec.size() == 2 and String(dec[0]) == "d1" and String(dec[1]) == "d2"
+	var ok: bool = dec.size() == 2 and str(dec[0]) == "d1" and str(dec[1]) == "d2"
 	return ok and int(frache.rapport()["decisions"]) == 2 and int(frache.rapport()["resultats"]) == 1 and int(frache.rapport()["duree_ms"]) == 30
 func test_rapport() -> bool:
 	var frache = get_script().new()
@@ -240,11 +240,11 @@ func test_run() -> bool:
 	var r = frache.run("memstory_ops", {"action": "etape", "genre": "etape", "titre": "t", "detail": "d", "t": 1})
 	var ok: bool = (r is Dictionary) and bool(r["ok"])
 	var c = frache.run("memstory_ops", {"action": "recit"})
-	ok = ok and (c is Dictionary) and bool(c["ok"]) and String(c["resultat"]).contains("[etape] t : d")
+	ok = ok and (c is Dictionary) and bool(c["ok"]) and str(c["resultat"]).contains("[etape] t : d")
 	var mauvais = frache.run("memstory_ops", {"action": "inconnue"})
 	ok = ok and (mauvais is Dictionary) and not bool(mauvais["ok"]) and frache.run("memstory_ops", {}).has("error")
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and noms.has("etape") and noms.has(String(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
+	ok = ok and noms.has("etape") and noms.has(str(OUTILS[0]["nom"])) and frache.run("version", {}) == "6.0" and not frache.aide().is_empty()
 	return ok and frache.run("decisions", {}).is_empty() and int(frache.run("rapport", {})["total"]) == 1 and frache.run("import_etat", {"texte": "x"}) == -1
 '@
 $DocMd = @'

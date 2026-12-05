@@ -33,14 +33,14 @@ class MetierDocsBuild:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["docsbuild_set", "docsbuild_build", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"docsbuild_set": "_t_docsbuild_set", "docsbuild_build": "_t_docsbuild_build", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_docsbuild_set(args: Dictionary) -> Dictionary:
+		var formats: Array = []
 		var formats_txt: String = str(args.get("formats", "")).strip_edges()
-		if formats_txt == "":
-			formats_txt = "html,pdf"
 		if formats_txt == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "formats attendus : formats=html,pdf"}
-		var formats: Array = []
 		for f: String in formats_txt.split(","):
 			var nom: String = f.strip_edges()
 			if nom != "":
@@ -58,8 +58,6 @@ class MetierDocsBuild:
 		return {"ok": true, "resultat": "documentation preparee : " + ", ".join(formats), "error": ""}
 	func detail_rapport() -> String:
 		return "builds de documentation : " + str(entrees.size())
-	const ACTIONS: Array = ["docsbuild_set", "docsbuild_build", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"docsbuild_set": "_t_docsbuild_set", "docsbuild_build": "_t_docsbuild_build", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -340,7 +338,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -404,6 +401,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$DocsBuildTest = @'
 extends RefCounted
 func test_docsbuild_set() -> String:
 	var k: DocsBuild = DocsBuild.new()
@@ -600,7 +598,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/docsbuildkit.gd" $DocsBuild

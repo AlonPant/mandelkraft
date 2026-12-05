@@ -1,0 +1,1 @@
+kit: 26000\nvolet: 260\nlot: 2600\nnomkit: recifdrillkit\ngdb: recifdrill\nchemin: ia/recif/recifdrill.gd\nversion: 26999\nden: 26000\nresume: Recifs de corail : exercice complet de bout en bout avec rapport pour la famille recif, acteur direct du volet 260.\noutils: recifdrill_run, recifdrill_report\n

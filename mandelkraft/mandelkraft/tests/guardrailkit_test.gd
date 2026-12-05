@@ -9,28 +9,28 @@ func test_guardrail_check() -> String:
 	_wipe()
 	var k: Guardrail = Guardrail.new("user://t_guardrailkit/guardrail_check.json")
 	var r: Dictionary = k.run({"action": "guardrail_check"})
-	if not bool(r.get("ok", false)): return "guardrail_check : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "guardrail_check : " + str(r.get("error", ""))
 	return ""
 func test_guardrail_set() -> String:
 	_wipe()
 	var k: Guardrail = Guardrail.new("user://t_guardrailkit/guardrail_set.json")
 	var r: Dictionary = k.run({"interdire": "delete_file", "action": "guardrail_set"})
-	if not bool(r.get("ok", false)): return "guardrail_set : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "guardrail_set : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: Guardrail = Guardrail.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: Guardrail = Guardrail.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: Guardrail = Guardrail.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -70,7 +70,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_guardrailkit/persist.json"
 	var k1: Guardrail = Guardrail.new(chemin)
 	var r: Dictionary = k1.run({"action": "guardrail_check"})
-	if not bool(r.get("ok", false)): return "persistence : guardrail_check en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : guardrail_check en echec : " + str(r.get("error", ""))
 	var k2: Guardrail = Guardrail.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

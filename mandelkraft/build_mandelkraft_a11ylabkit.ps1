@@ -102,13 +102,13 @@ func _t_a11ylab_report(args: Dictionary) -> Dictionary:
 	while gi3 < noms.size():
 		totale = totale + int(sommes[gi3])
 		gi3 += 1
-	var synthese: Array = []
-	synthese.append("groupes : " + str(noms.size()))
+	lignes = []
+	lignes.append("groupes : " + str(noms.size()))
 	lignes.append("somme totale : " + str(totale))
 	if noms.size() > 0:
-		synthese.append("plus charge : " + str(noms[hidx]) + " (" + str(int(sommes[hidx])) + ")")
-	synthese.append("total : 3 reglage(s)")
-	return {"ok": true, "resultat": "a11ylab_report : " + "\n".join(synthese), "error": ""}
+		lignes.append("plus charge : " + str(noms[hidx]) + " (" + str(int(sommes[hidx])) + ")")
+	lignes.append("total : 3 reglage(s)")
+	return {"ok": true, "resultat": "a11ylab_report : " + "\n".join(lignes), "error": ""}
 
 func _t_configurer(args: Dictionary) -> Dictionary:
 	var cle: String = str(args.get("cle", "")).strip_edges()
@@ -271,7 +271,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -328,6 +327,7 @@ func self_test() -> String:
 	return ""
 '@
 
+$A11yLabTest = @'
 extends RefCounted
 func test_a11ylab_run() -> String:
 	var k: A11yLab = A11yLab.new()
@@ -550,8 +550,6 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/tools/dev/a11y_lab.gd" $A11yLab

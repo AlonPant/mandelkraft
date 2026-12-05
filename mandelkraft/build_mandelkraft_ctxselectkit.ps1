@@ -33,13 +33,11 @@ class MetierCtxSelect:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["ctxselect_pick", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"ctxselect_pick": "_t_ctxselect_pick", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_ctxselect_pick(args: Dictionary) -> Dictionary:
 		var candidats_txt: String = str(args.get("candidats", "")).strip_edges()
 		var requete: String = str(args.get("requete", "")).strip_edges().to_lower()
-		if candidats_txt == "":
-			candidats_txt = "f1:5,f2:3"
-		if requete == "":
-			requete = "f1:5,f2:3"
 		if candidats_txt == "" or requete == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : candidats=f1:5,f2:3;requete=<mots>"}
@@ -64,8 +62,6 @@ class MetierCtxSelect:
 		return int(a[0]) > int(b[0])
 	func detail_rapport() -> String:
 		return "selection de contexte : scoring lexical + fraicheur + taille"
-	const ACTIONS: Array = ["ctxselect_pick", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"ctxselect_pick": "_t_ctxselect_pick", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -153,8 +149,7 @@ func _t_ctxselect_pick(args: Dictionary) -> Dictionary:
 	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_ctxselect_pick_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierCtxSelect = MetierCtxSelect.new()
-	var rs: String = met.self_test()
-	var rep: Dictionary = {"ok": rs == "", "resultat": rs, "error": rs}
+	var rep: Dictionary = met.self_test()
 	if bool(rep.get("ok", false)):
 		entrees.append("ctxselect_pick_bilan : metier sain")
 		var rb: String = str(rep.get("resultat", ""))
@@ -300,7 +295,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -364,6 +358,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$CtxSelectTest = @'
 extends RefCounted
 func test_ctxselect_pick() -> String:
 	var k: CtxSelect = CtxSelect.new()
@@ -560,8 +555,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/ctxselectkit.gd" $CtxSelect

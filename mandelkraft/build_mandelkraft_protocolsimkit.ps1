@@ -17,8 +17,8 @@
 #       var ps_inst: RefCounted = load(ps_path).new()
 #       var ps_res: Dictionary = ps_inst.call("run", args)
 #       if not bool(ps_res.get("ok", false)):
-#           return "ERROR: " + str(ps_res.get("error", ""))
-#       return "OK: " + str(ps_res.get("resultat", ""))
+#           return "ERROR: " + String(ps_res.get("error", ""))
+#       return "OK: " + String(ps_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -127,43 +127,31 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "protocolsim_run", "scenario": "base", "etapes": [{"type": "connexion", "nom": "c1"}, {"type": "tool", "nom": "aide"}, {"type": "verdict", "nom": "v1"}, {"type": "arret", "nom": "a1"}]})
+	var r1: Dictionary = _t_protocolsim_run({"scenario": "base", "etapes": [{"type": "connexion", "nom": "c1"}, {"type": "tool", "nom": "aide"}, {"type": "verdict", "nom": "v1"}, {"type": "arret", "nom": "a1"}]})
 	if not bool(r1.get("ok", false)) or not bool(r1.get("conforme", false)):
 		echecs += 1
 		notes.append("scenario conforme attendu")
-	var r2: Dictionary = run({"action": "protocolsim_run", "scenario": "mauvais", "etapes": [{"type": "tool", "nom": "aide"}]})
+	var r2: Dictionary = _t_protocolsim_run({"scenario": "mauvais", "etapes": [{"type": "tool", "nom": "aide"}]})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("session sans connexion acceptee")
-	var r3: Dictionary = run({"action": "protocolsim_run", "scenario": ""})
+	var r3: Dictionary = _t_protocolsim_run({"scenario": ""})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("scenario vide accepte")
-	var rex: Dictionary = run({"action": "protocolsim_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ProtocolSim = ProtocolSim.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		var rex: Dictionary = _t_protocolsim_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ProtocolSim = ProtocolSim.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "scenarios": scenarios, "entrees": entrees}
@@ -230,6 +218,123 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+'@
+
+$ProtocolSimTest = @'
+extends SceneTree
+
+var echecs: int = 0
+
+func _init() -> void:
+	_preparer()
+	if not test_session_conforme(): echecs += 1
+	if not test_sans_connexion(): echecs += 1
+	if not test_sans_arret(): echecs += 1
+	if not test_type_inconnu(): echecs += 1
+	if not test_scenario_reutilise(): echecs += 1
+	if not test_scenario_inconnu(): echecs += 1
+	if not test_persistence(): echecs += 1
+	if not test_self_test(): echecs += 1
+	if not test_export_import(): echecs += 1
+	if not test_import_invalide(): echecs += 1
+	if echecs == 0:
+		print("[PROTOCOLSIMKIT] tests : 10/10 OK")
+		quit(0)
+	else:
+		print("[PROTOCOLSIMKIT] tests : " + str(echecs) + " echec(s)")
+		quit(1)
+
+func _preparer() -> void:
+	var dossier: String = "user://t_protocolsimkit"
+	if DirAccess.dir_exists_absolute(dossier):
+		for f: String in DirAccess.get_files_at(dossier):
+			DirAccess.remove_absolute(dossier + "/" + f)
+
+func _k() -> ProtocolSim:
+	return ProtocolSim.new("user://t_protocolsimkit/etat.json", Callable())
+
+func test_session_conforme() -> bool:
+	var k: ProtocolSim = _k()
+	var r: Dictionary = k.run({"action": "protocolsim_run", "scenario": "s", "etapes": [{"type": "connexion", "nom": "c"}, {"type": "tool", "nom": "aide"}, {"type": "verdict", "nom": "v"}, {"type": "arret", "nom": "a"}]})
+	if not bool(r.get("conforme", false)):
+		return false
+	return true
+
+func test_sans_connexion() -> bool:
+	var k: ProtocolSim = _k()
+	var r: Dictionary = k.run({"action": "protocolsim_run", "scenario": "s", "etapes": [{"type": "tool", "nom": "aide"}, {"type": "arret", "nom": "a"}]})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_sans_arret() -> bool:
+	var k: ProtocolSim = _k()
+	var r: Dictionary = k.run({"action": "protocolsim_run", "scenario": "s", "etapes": [{"type": "connexion", "nom": "c"}, {"type": "tool", "nom": "aide"}]})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_type_inconnu() -> bool:
+	var k: ProtocolSim = _k()
+	var r: Dictionary = k.run({"action": "protocolsim_run", "scenario": "s", "etapes": [{"type": "connexion", "nom": "c"}, {"type": "musique", "nom": "x"}, {"type": "arret", "nom": "a"}]})
+	if not bool(r.get("ok", false)) or bool(r.get("conforme", true)):
+		return false
+	return true
+
+func test_scenario_reutilise() -> bool:
+	var k: ProtocolSim = _k()
+	k.run({"action": "protocolsim_run", "scenario": "s", "etapes": [{"type": "connexion", "nom": "c"}, {"type": "arret", "nom": "a"}]})
+	var r: Dictionary = k.run({"action": "protocolsim_run", "scenario": "s"})
+	if not bool(r.get("ok", false)) or not bool(r.get("conforme", false)):
+		return false
+	return true
+
+func test_scenario_inconnu() -> bool:
+	var k: ProtocolSim = _k()
+	var r: Dictionary = k.run({"action": "protocolsim_run", "scenario": "fantome"})
+	if bool(r.get("ok", true)):
+		return false
+	return true
+
+func test_persistence() -> bool:
+	var chemin_etat: String = "user://t_protocolsimkit/persist.json"
+	var k1: ProtocolSim = ProtocolSim.new(chemin_etat, Callable())
+	k1.run({"action": "protocolsim_run", "scenario": "p", "etapes": [{"type": "connexion", "nom": "c"}, {"type": "arret", "nom": "a"}]})
+	var k2: ProtocolSim = ProtocolSim.new(chemin_etat, Callable())
+	if not k2.scenarios.has("p"):
+		return false
+	return true
+
+func test_self_test() -> bool:
+	var k: ProtocolSim = ProtocolSim.new("user://t_protocolsimkit/selftest.json", Callable())
+	var r: Dictionary = k.self_test()
+	if not bool(r.get("ok", false)):
+		return false
+	return true
+
+func test_export_import() -> bool:
+	var k1: ProtocolSim = ProtocolSim.new("user://t_protocolsimkit/roundtrip.json", Callable())
+	var r1: Dictionary = k1.run({"action": "protocolsim_export"})
+	if not bool(r1.get("ok", false)):
+		return false
+	var instantane: String = str(r1.get("resultat", ""))
+	var k2: ProtocolSim = ProtocolSim.new("user://t_protocolsimkit/roundtrip2.json", Callable())
+	if not bool(k2.run({"action": "protocolsim_import", "instantane": instantane}).get("ok", false)):
+		return false
+	var r3: Dictionary = k2.run({"action": "protocolsim_export"})
+	if str(r3.get("resultat", "")) != instantane:
+		return false
+	return true
+
+func test_import_invalide() -> bool:
+	var k: ProtocolSim = ProtocolSim.new("user://t_protocolsimkit/invalide.json", Callable())
+	var r1: Dictionary = k.run({"action": "protocolsim_import", "instantane": "pas du json"})
+	if bool(r1.get("ok", true)):
+		return false
+	var r2: Dictionary = k.run({"action": "protocolsim_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
+	if bool(r2.get("ok", true)):
+		return false
+	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/protocol_sim.gd" $ProtocolSim

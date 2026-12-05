@@ -1,0 +1,10 @@
+kit=13712
+ver=14711
+den=14000
+lot=1372.1
+volet=138
+nomkit=minaretlogkit
+gdb=minaretlog
+cls=MINARETLOGKIT
+chemin=addons/mandelkrafter/ai/kits/minaret/minaretlog.gd
+resume=metier minaretlog : Minarets de pastille : journal avec rotation et lecture rejouable pour la famille minaret, acteur direct du volet 138.

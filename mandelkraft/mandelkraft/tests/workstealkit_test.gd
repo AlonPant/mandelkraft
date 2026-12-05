@@ -9,35 +9,35 @@ func test_worksteal_stats() -> String:
 	_wipe()
 	var k: WorkSteal = WorkSteal.new("user://t_workstealkit/t.json")
 	var r: Dictionary = k.run({"action": "worksteal_stats"})
-	if not bool(r.get("ok", false)): return "worksteal_stats : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "worksteal_stats : " + str(r.get("error", ""))
 	return ""
 func test_worksteal_set() -> String:
 	_wipe()
 	var k: WorkSteal = WorkSteal.new("user://t_workstealkit/t.json")
 	var r: Dictionary = k.run({"seuil": "3", "action": "worksteal_set"})
-	if not bool(r.get("ok", false)): return "worksteal_set : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "worksteal_set : " + str(r.get("error", ""))
 	return ""
 func test_capacites() -> String:
 	var k: WorkSteal = WorkSteal.new()
 	var r: Dictionary = k.run({"action": "capacites"})
-	if not bool(r.get("ok", false)): return "capacites : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("plafond"): return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"): return "err refus"
+	if not bool(r.get("ok", false)): return "capacites : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plafond"): return "err plafond"
+	if not str(r.get("resultat", "")).contains("refus"): return "err refus"
 	return ""
 func test_version() -> String:
 	var k: WorkSteal = WorkSteal.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: WorkSteal = WorkSteal.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: WorkSteal = WorkSteal.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -77,7 +77,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_workstealkit/t.json"
 	var k1: WorkSteal = WorkSteal.new(chemin)
 	var r: Dictionary = k1.run({"seuil": "3", "action": "worksteal_set"})
-	if not bool(r.get("ok", false)): return "persistence : worksteal_set en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : worksteal_set en echec : " + str(r.get("error", ""))
 	var k2: WorkSteal = WorkSteal.new(chemin)
 	if not (int(k2.config["seuil"]) == 3):
 		return "persistence : etat perdu apres rechargement"

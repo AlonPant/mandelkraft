@@ -1,0 +1,10 @@
+kit=13475
+ver=14474
+den=14000
+lot=1348.4
+volet=135
+nomkit=giroflegatekit
+gdb=giroflegate
+cls=GIROFLEGATEKIT
+chemin=addons/mandelkrafter/ai/kits/girofle/giroflegate.gd
+resume=metier giroflegate : Girofles de grenaille : porte d acces avec erreurs explicites et reprise a la barre pour la famille girofle, acteur direct du volet 135.

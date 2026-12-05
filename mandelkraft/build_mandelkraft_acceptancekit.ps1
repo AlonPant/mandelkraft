@@ -52,7 +52,7 @@ class MetierAcceptance:
 
 	func acceptance_add(cle: String, valeur: String) -> Dictionary:
 		if cle.strip_edges() == "":
-			cle = "demo"
+			return {"ok": false, "error": "cle vide"}
 		if entrees.has(cle):
 			return {"ok": false, "error": "cle deja presente : " + cle}
 		if entrees.size() >= plafond_entrees:
@@ -72,7 +72,7 @@ class MetierAcceptance:
 
 	func supprime(cle: String) -> Dictionary:
 		if cle == "":
-			cle = "demo"
+			return {"ok": false, "error": "cle vide"}
 		if not entrees.has(cle):
 			return {"ok": false, "error": "cle inconnue : " + cle}
 		entrees.erase(cle)
@@ -175,9 +175,9 @@ var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_acceptance_add(args: Dictionary) -> Dictionary:
 	var met: MetierAcceptance = MetierAcceptance.new()
+	var a: Dictionary = {"action": "acceptance_add"}
 	if not a.has("cle"): a["cle"] = "probe"
 	if not a.has("valeur"): a["valeur"] = PROBE
-	var a: Dictionary = {"action": "acceptance_add"}
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
@@ -360,7 +360,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -424,6 +423,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$AcceptanceTest = @'
 extends RefCounted
 func test_acceptance_add() -> String:
 	var k: Acceptance = Acceptance.new()
@@ -619,7 +619,6 @@ func test_plafond() -> String:
 		i += 1
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
-	return ""
 	return ""
 '@
 

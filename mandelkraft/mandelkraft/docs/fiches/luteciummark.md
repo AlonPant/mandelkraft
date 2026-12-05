@@ -1,0 +1,10 @@
+kit=13679
+ver=14678
+den=14000
+lot=1368.8
+volet=137
+nomkit=luteciummarkkit
+gdb=luteciummark
+cls=LUTECIUMMARKKIT
+chemin=addons/mandelkrafter/ai/kits/lutecium/luteciummark.gd
+resume=metier luteciummark : Luteciums de panier : marqueur et recherche rapide par empreinte pour la famille lutecium, acteur direct du volet 137.

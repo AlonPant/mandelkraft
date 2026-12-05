@@ -1,0 +1,1 @@
+kit: 25878\nvolet: 259\nlot: 2588\nnomkit: quartzfoldkit\ngdb: quartzfold\nchemin: ia/quartz/quartzfold.gd\nversion: 26877\nden: 26000\nresume: Quartz de filon : pliage de cas identiques avec consommation pour la famille quartz, acteur direct du volet 259.\noutils: quartzfold_run, quartzfold_report\n

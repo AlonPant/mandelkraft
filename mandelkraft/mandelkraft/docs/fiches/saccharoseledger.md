@@ -1,0 +1,10 @@
+kit=14044
+ver=15043
+den=15000
+lot=1405.3
+volet=141
+nomkit=saccharoseledgerkit
+gdb=saccharoseledger
+cls=SACCHAROSELEDGERKIT
+chemin=addons/mandelkrafter/ai/kits/saccharose/saccharoseledger.gd
+resume=metier saccharoseledger : Saccharoses de travertin : etat des evenements horodate pour la famille saccharose, acteur direct du volet 141.

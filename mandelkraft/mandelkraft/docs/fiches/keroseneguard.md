@@ -1,0 +1,10 @@
+kit=13625
+ver=14624
+den=14000
+lot=1363.4
+volet=137
+nomkit=keroseneguardkit
+gdb=keroseneguard
+cls=KEROSENEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/kerosene/keroseneguard.gd
+resume=metier keroseneguard : Kerosenes de moucharabieh : sentinelle a seuils avec reprise mesuree pour la famille kerosene, acteur direct du volet 137.

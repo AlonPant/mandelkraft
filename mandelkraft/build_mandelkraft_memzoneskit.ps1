@@ -84,6 +84,7 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
+
 func aide() -> String:
 	return "outils : " + ", ".join(["memzones_purge", "memzones_status", "aide", "reset"])
 
@@ -134,6 +135,9 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "MemZones v6-66 lot 31 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
+func detail_rapport_bis() -> String:
+	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
+
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -177,12 +181,9 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
+
 '@
 $MemZonesTest = @'
-# test memzoneskit - banc v6-66
-extends RefCounted
-
-var k2: MemZones = MemZones.new()
 # test memzoneskit - banc v6-66
 extends RefCounted
 
@@ -283,6 +284,11 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
+
+'@
+
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_zones.gd" $MemZones
+Write-FileUtf8 "tests/memzoneskit_test.gd" $MemZonesTest
 
 # verification
 $scripts = @($MemZones, $MemZonesTest)

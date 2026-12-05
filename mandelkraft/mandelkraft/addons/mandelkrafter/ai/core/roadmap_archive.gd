@@ -11,9 +11,9 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_roadmaparchive_archive(args: Dictionary) -> Dictionary:
-	var volet: String = String(args.get("volet", "")).strip_edges()
-	var verdict: String = String(args.get("verdict", "")).strip_edges()
-	var lecons: String = String(args.get("lecons", "")).strip_edges()
+	var volet: String = str(args.get("volet", "")).strip_edges()
+	var verdict: String = str(args.get("verdict", "")).strip_edges()
+	var lecons: String = str(args.get("lecons", "")).strip_edges()
 	if volet == "" or verdict == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "volet et verdict requis"}
@@ -78,7 +78,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -104,7 +104,7 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "RoadmapArchive v6-66 lot 40 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
+func detail_rapport_bis() -> String:
 	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
 
 func self_test() -> String:
@@ -115,7 +115,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

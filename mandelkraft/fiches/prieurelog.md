@@ -1,0 +1,1 @@
+kit: 25794\nvolet: 258\nlot: 2580\nnomkit: prieurelogkit\ngdb: prieurelog\nchemin: ia/prieure/prieurelog.gd\nversion: 26793\nden: 26000\nresume: Prieures de chapitre : journal avec rotation et lecture rejouable pour la famille prieure, acteur direct du volet 258.\noutils: prieurelog_run, prieurelog_report\n

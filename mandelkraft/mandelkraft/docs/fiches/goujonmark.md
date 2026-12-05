@@ -1,0 +1,10 @@
+kit=13515
+ver=14514
+den=14000
+lot=1352.4
+volet=136
+nomkit=goujonmarkkit
+gdb=goujonmark
+cls=GOUJONMARKKIT
+chemin=addons/mandelkrafter/ai/kits/goujon/goujonmark.gd
+resume=metier goujonmark : Goujons de lavis : marqueur et recherche rapide par empreinte pour la famille goujon, acteur direct du volet 136.

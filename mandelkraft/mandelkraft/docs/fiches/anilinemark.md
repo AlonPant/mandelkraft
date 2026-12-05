@@ -1,0 +1,10 @@
+kit=13115
+ver=14114
+den=14000
+lot=1312.4
+volet=132
+nomkit=anilinemarkkit
+gdb=anilinemark
+cls=ANILINEMARKKIT
+chemin=addons/mandelkrafter/ai/kits/aniline/anilinemark.gd
+resume=metier anilinemark : Anilines de banc : marqueur et recherche rapide par empreinte pour la famille aniline, acteur direct du volet 132.

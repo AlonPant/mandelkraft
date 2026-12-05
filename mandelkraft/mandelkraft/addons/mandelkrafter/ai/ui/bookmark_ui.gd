@@ -11,8 +11,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_bookmark_add(args: Dictionary) -> Dictionary:
-	var nom: String = String(args.get("nom", "")).strip_edges()
-	var fichier: String = String(args.get("fichier", "")).strip_edges()
+	var nom: String = str(args.get("nom", "")).strip_edges()
+	var fichier: String = str(args.get("fichier", "")).strip_edges()
 	if nom == "" or nom.contains(" ") or nom.length() > 32:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "nom requis (sans espace, 32 car max)"}
@@ -27,13 +27,13 @@ func _t_bookmark_add(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "signet pose : " + nom + " -> " + fichier + ":" + str(ligne), "error": ""}
 
 func _t_bookmark_goto(args: Dictionary) -> Dictionary:
-	var nom: String = String(args.get("nom", "")).strip_edges()
+	var nom: String = str(args.get("nom", "")).strip_edges()
 	var signets: Dictionary = config.get("signets", {})
 	if not signets.has(nom):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "signet inconnu : " + nom}
 	var s: Dictionary = signets[nom]
-	return {"ok": true, "resultat": "saut vers " + String(s.get("fichier", "?")) + ":" + str(int(s.get("ligne", 1))), "error": ""}
+	return {"ok": true, "resultat": "saut vers " + str(s.get("fichier", "?")) + ":" + str(int(s.get("ligne", 1))), "error": ""}
 
 func version() -> String:
 	return "bookmarkkit v6-66"
@@ -85,7 +85,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -122,7 +122,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

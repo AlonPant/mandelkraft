@@ -34,6 +34,8 @@ class MetierArgValid:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var schemas: Dictionary = {"write_file": ["chemin", "contenu"], "apply_unified": ["chemin", "patch"]}
+	const ACTIONS: Array = ["argvalid_check", "argvalid_schema", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"argvalid_check": "_t_argvalid_check", "argvalid_schema": "_t_argvalid_schema", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func declarer_schema(outil: String, requis: Array) -> void:
 		schemas[outil] = requis
 	func _t_argvalid_check(args: Dictionary) -> Dictionary:
@@ -68,8 +70,6 @@ class MetierArgValid:
 		return {"ok": true, "resultat": outil + " requiert : " + ", ".join(schemas[outil]), "error": ""}
 	func detail_rapport() -> String:
 		return "schemas declares : " + str(schemas.size())
-	const ACTIONS: Array = ["argvalid_check", "argvalid_schema", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"argvalid_check": "_t_argvalid_check", "argvalid_schema": "_t_argvalid_schema", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -352,7 +352,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -416,6 +415,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$ArgValidTest = @'
 extends RefCounted
 func test_argvalid_check() -> String:
 	var k: ArgValid = ArgValid.new()
@@ -612,7 +612,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/argvalidkit.gd" $ArgValid

@@ -44,7 +44,7 @@ class MetierCharmap:
 				var car: String = String.chr(code)
 				return {"ok": true, "caractere": car, "resultat": str(code) + " -> \"" + car + "\" (" + _echap(code) + ")"}
 			"car_vers_code":
-				var car: String = str(args.get("caractere", ""))
+				car = str(args.get("caractere", ""))
 				if car.length() != 1:
 					return {"ok": false, "error": "un seul caractere attendu"}
 				var code_c: int = car.unicode_at(0)
@@ -373,7 +373,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -437,6 +436,7 @@ func detail_rapport() -> String:
 	return "\n".join(lignes)
 '@
 
+$CharmapTest = @'
 extends RefCounted
 func test_charmap_run() -> String:
 	var k: Charmap = Charmap.new()
@@ -633,8 +633,6 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
-	return ""
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/charmapkit.gd" $Charmap

@@ -1,0 +1,10 @@
+kit=14015
+ver=15014
+den=15000
+lot=1402.4
+volet=141
+nomkit=ramettemarkkit
+gdb=ramettemark
+cls=RAMETTEMARKKIT
+chemin=addons/mandelkrafter/ai/kits/ramette/ramettemark.gd
+resume=metier ramettemark : Ramettes de tiroir : marqueur et recherche rapide par empreinte pour la famille ramette, acteur direct du volet 141.

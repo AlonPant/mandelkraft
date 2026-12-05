@@ -1,0 +1,10 @@
+kit=13298
+ver=14297
+den=14000
+lot=1330.7
+volet=133
+nomkit=cochenilleguardkit
+gdb=cochenilleguard
+cls=COCHENILLEGUARDKIT
+chemin=addons/mandelkrafter/ai/kits/cochenille/cochenilleguard.gd
+resume=metier cochenilleguard : Cochenilles de coffre : sentinelle a seuils avec reprise mesuree pour la famille cochenille, acteur direct du volet 133.

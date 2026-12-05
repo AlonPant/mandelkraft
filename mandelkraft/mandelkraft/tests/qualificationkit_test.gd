@@ -64,7 +64,7 @@ func test_liste_manquantes() -> bool:
 	var k: Qualification = _k()
 	k.run({"action": "qualification_build", "monolithe": "m"})
 	var r: Dictionary = k.run({"action": "qualification_show", "monolithe": "m"})
-	if not String(r.get("resultat", "")).contains("tests") or not String(r.get("resultat", "")).contains("jules"):
+	if not str(r.get("resultat", "")).contains("tests") or not str(r.get("resultat", "")).contains("jules"):
 		return false
 	return true
 
@@ -98,12 +98,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "qualification_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Qualification = Qualification.new("user://t_qualificationkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "qualification_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "qualification_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 

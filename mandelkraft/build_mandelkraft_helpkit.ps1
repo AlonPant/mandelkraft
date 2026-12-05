@@ -437,7 +437,7 @@ var _fin_btn: Button = null
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	var mouse_filter = Control.MOUSE_FILTER_STOP
 	_dim = ColorRect.new()
 	_dim.color = DIM
 	_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
