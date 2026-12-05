@@ -20,6 +20,8 @@ class MetierChaosKit:
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	const PANNES: Array = ["latence reseau", "fichier manquant", "reponse tronquee", "quota depasse", "processus muet"]
 	var injections: Array = []
+	const ACTIONS: Array = ["chaos_inject", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"chaos_inject": "_t_chaos_inject", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_chaos_inject(args: Dictionary) -> Dictionary:
 		var graine: int = int(args.get("graine", 0))
 		if graine < 0:
@@ -39,8 +41,6 @@ class MetierChaosKit:
 		return {"ok": true, "resultat": "pannes injectees (simulees) : " + ", ".join(parties), "error": ""}
 	func detail_rapport() -> String:
 		return "injections de chaos : " + str(injections.size()) + " (aucun effet reel)"
-	const ACTIONS: Array = ["chaos_inject", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"chaos_inject": "_t_chaos_inject", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

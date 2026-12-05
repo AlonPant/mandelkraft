@@ -34,6 +34,8 @@ class MetierAgentXray:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var etats: Dictionary = {}
+	const ACTIONS: Array = ["agentxray_show", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"agentxray_show": "_t_agentxray_show", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func declarer_etat(agent: String, etat: Dictionary) -> void:
 		etats[agent] = etat
 	func _t_agentxray_show(args: Dictionary) -> Dictionary:
@@ -46,8 +48,6 @@ class MetierAgentXray:
 		return {"ok": true, "resultat": agent + " : " + str(etats[agent]), "error": ""}
 	func detail_rapport() -> String:
 		return "agents introspectables : " + str(etats.size())
-	const ACTIONS: Array = ["agentxray_show", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"agentxray_show": "_t_agentxray_show", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

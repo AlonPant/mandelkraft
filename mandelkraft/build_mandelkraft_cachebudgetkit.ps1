@@ -35,6 +35,8 @@ class MetierCacheBudget:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var caches: Dictionary = {}
+	const ACTIONS: Array = ["cachebudget_status", "cachebudget_set", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"cachebudget_status": "_t_cachebudget_status", "cachebudget_set": "_t_cachebudget_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func declarer_cache(nom: String, taille_mo: int) -> void:
 		caches[nom] = taille_mo
 	func total_mo() -> int:
@@ -73,8 +75,6 @@ class MetierCacheBudget:
 		config["plafond_mo"] = valeur
 		_sauver()
 		return {"ok": true, "resultat": "plafond_mo : " + str(valeur), "error": ""}
-	const ACTIONS: Array = ["cachebudget_status", "cachebudget_set", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"cachebudget_status": "_t_cachebudget_status", "cachebudget_set": "_t_cachebudget_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

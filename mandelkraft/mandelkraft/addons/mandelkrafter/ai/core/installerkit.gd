@@ -18,6 +18,8 @@ class MetierInstallerGen:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["installer_make", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"installer_make": "_t_installer_make", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_installer_make(args: Dictionary) -> Dictionary:
 		var nom: String = str(args.get("nom", "")).strip_edges()
 		var version: String = str(args.get("version", "")).strip_edges()
@@ -34,8 +36,6 @@ class MetierInstallerGen:
 		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 	func detail_rapport() -> String:
 		return "gabarit d installateur : batch Windows deterministe"
-	const ACTIONS: Array = ["installer_make", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"installer_make": "_t_installer_make", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

@@ -18,6 +18,8 @@ class MetierClipBoardKit:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["clipboard_push", "clipboard_paste", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"clipboard_push": "_t_clipboard_push", "clipboard_paste": "_t_clipboard_paste", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _masquer(texte: String) -> String:
 		var secrets: Array = ["api_key=", "password=", "token="]
 		var resultat: String = texte
@@ -45,8 +47,6 @@ class MetierClipBoardKit:
 		return "presse-papiers : " + str(entrees.size()) + "/" + str(PLAFOND) + ", dernier " + str(entrees[entrees.size() - 1]["texte"])
 	func _t_clipboard_paste(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["clipboard_push", "clipboard_paste", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"clipboard_push": "_t_clipboard_push", "clipboard_paste": "_t_clipboard_paste", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

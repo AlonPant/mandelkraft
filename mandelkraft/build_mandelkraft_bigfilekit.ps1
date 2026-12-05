@@ -33,6 +33,8 @@ class MetierBigFile:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["bigfile_scan", "bigfile_set", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"bigfile_scan": "_t_bigfile_scan", "bigfile_set": "_t_bigfile_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_bigfile_set(args: Dictionary) -> Dictionary:
 		var seuil: int = clampi(int(args.get("seuil_mo", 5)), 1, 4096)
 		config["seuil_mo"] = seuil
@@ -56,8 +58,6 @@ class MetierBigFile:
 		return {"ok": true, "resultat": "gros fichiers : " + ", ".join(gros), "error": ""}
 	func detail_rapport() -> String:
 		return "seuil de gros fichier : " + str(int(config.get("seuil_mo", 5))) + " Mo"
-	const ACTIONS: Array = ["bigfile_scan", "bigfile_set", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"bigfile_scan": "_t_bigfile_scan", "bigfile_set": "_t_bigfile_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

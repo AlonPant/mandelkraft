@@ -33,6 +33,8 @@ class MetierBackupRota:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["backuprota_push", "backuprota_list", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"backuprota_push": "_t_backuprota_push", "backuprota_list": "_t_backuprota_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_backuprota_push(args: Dictionary) -> Dictionary:
 		var fichier: String = str(args.get("fichier", "")).strip_edges()
 		if fichier == "":
@@ -54,8 +56,6 @@ class MetierBackupRota:
 			i += 1
 		if parties.is_empty(): return {"ok": true, "resultat": "(vide)", "error": ""}
 		return {"ok": true, "resultat": "\n".join(parties), "error": ""}
-	const ACTIONS: Array = ["backuprota_push", "backuprota_list", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"backuprota_push": "_t_backuprota_push", "backuprota_list": "_t_backuprota_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

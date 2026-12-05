@@ -207,6 +207,7 @@ class MetierDocGen2:
 		return rx
 
 	func extract_file(chemin: String) -> Dictionary:
+		var doc: Dictionary = {"chemin": chemin, "classe": "", "herite": "", "methodes": [], "signaux": []}
 		var out: Dictionary = {"ok": false, "error": "", "doc": {}}
 		if not chemin.ends_with(".gd"):
 			out["error"] = "fichier non gdscript : " + chemin
@@ -224,7 +225,6 @@ class MetierDocGen2:
 		if lignes.size() > MAX_LINES:
 			out["error"] = "fichier trop volumineux (" + str(lignes.size()) + " lignes)"
 			return out
-		var doc: Dictionary = {"chemin": chemin, "classe": "", "herite": "", "methodes": [], "signaux": []}
 		var docs_pend: Array = []
 		var rx_class: RegEx = _re("^class_name\\s+([A-Za-z_][A-Za-z0-9_]*)")
 		var rx_ext: RegEx = _re("^extends\\s+([A-Za-z_][A-Za-z0-9_]*)")

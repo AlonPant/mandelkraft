@@ -287,7 +287,7 @@ func _lang_pack() -> RefCounted:
 	if _pack_script == null:
 		var p: String = "res://addons/mandelkrafter/ai/core/lang_pack.gd"
 		if ResourceLoader.exists(p):
-			_pack_script = load(p) as GDScript
+			var _pack_script = load(p) as GDScript
 	if _pack_script != null:
 		return _pack_script.new()
 	return null

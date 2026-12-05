@@ -501,7 +501,7 @@ class MetierPreviewPaneKit:
 			var objet: Dictionary = {"id": entrees.size(), "ajoutee": true, "retours": retours.size(), "integrite": _integrite()}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 			return res
-# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
 		if methode == "":
@@ -664,9 +664,9 @@ class MetierPreviewPaneKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-	var items: Array = []
-	var liens: Dictionary = {}
-	var purgees: int = 0
+		var items: Array = []
+		var liens: Dictionary = {}
+		var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "previewpanekit_new")).strip_edges()

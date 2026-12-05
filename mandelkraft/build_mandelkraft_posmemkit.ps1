@@ -112,7 +112,7 @@ func rapport() -> Dictionary:
 	var zones: int = 0
 	for cle in _elements.keys():
 		if str(_elements[cle]["genre"]) == "point": points = points + 1
-		else: zones = zones + 1
+		var else = zones + 1
 	return {"total": _elements.size(), "plafond": ELEMENTS_MAX, "points": points, "zones": zones, "notes": _nb_notes}
 func sauve_etat() -> bool:
 	DirAccess.make_dir_recursive_absolute("user://mandelkraft")

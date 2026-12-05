@@ -108,29 +108,29 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var doc: Dictionary = {"a": {"b": [10, 20, 30]}}
-var r1: Dictionary = run({"action": "jsonpath_query", "chemin": "a.b.1", "document": doc})
-if not bool(r1.get("ok", false)) or str(r1.get("resultat", "")) != "20":
-	echecs += 1
-	notes.append("extraction par indice attendue")
-var r2: Dictionary = run({"action": "jsonpath_query", "chemin": "a.z", "document": doc})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("chemin absent accepte")
-var r3: Dictionary = run({"action": "jsonpath_query", "chemin": "", "document": doc})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("chemin vide accepte")
-	var rex: Dictionary = run({"action": "jsonpath_export"})
-	if not bool(rex.get("ok", false)):
+	var doc: Dictionary = {"a": {"b": [10, 20, 30]}}
+	var r1: Dictionary = _t_jsonpath_query({"chemin": "a.b.1", "document": doc})
+	if not bool(r1.get("ok", false)) or str(r1.get("resultat", "")) != "20":
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: JsonPath = JsonPath.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("extraction par indice attendue")
+	var r2: Dictionary = _t_jsonpath_query({"chemin": "a.z", "document": doc})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("chemin absent accepte")
+	var r3: Dictionary = _t_jsonpath_query({"chemin": "", "document": doc})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("chemin vide accepte")
+		var rex: Dictionary = _t_jsonpath_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: JsonPath = JsonPath.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "requetes": requetes, "entrees": entrees}

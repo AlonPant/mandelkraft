@@ -20,6 +20,8 @@ class MetierAutopilot:
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var file_etapes: Array = []
 	var en_cours: bool = false
+	const ACTIONS: Array = ["autopilot_start", "autopilot_stop", "autopilot_status", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"autopilot_start": "_t_autopilot_start", "autopilot_stop": "_t_autopilot_stop", "autopilot_status": "_t_autopilot_status", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_autopilot_start(args: Dictionary) -> Dictionary:
 		var etapes: Array = []
 		var liste: String = str(args.get("etapes", "")).strip_edges()
@@ -60,8 +62,6 @@ class MetierAutopilot:
 		return "etat : " + etat + " - file : " + str(file_etapes.size()) + " etape(s)"
 	func _t_autopilot_status(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["autopilot_start", "autopilot_stop", "autopilot_status", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"autopilot_start": "_t_autopilot_start", "autopilot_stop": "_t_autopilot_stop", "autopilot_status": "_t_autopilot_status", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

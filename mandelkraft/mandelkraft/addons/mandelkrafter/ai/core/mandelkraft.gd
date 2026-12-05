@@ -230,6 +230,7 @@ class MetierUndoRedoMgr4:
 
 	var origins: Dictionary = {}
 
+	const MAX_SAVED: int = 32
 	func detach(control: Control, title: String, size: Vector2i) -> Window:
 		## detache le panneau dans une fenetre native ; l origine (parent +
 		## index) est memorisee pour un retour propre.
@@ -273,9 +274,8 @@ class MetierUndoRedoMgr4:
 	func windows() -> Array:
 		return origins.keys()
 
-	var layout_path: String = "user://ia/docks.json"
+		var layout_path: String = "user://ia/docks.json"
 
-	const MAX_SAVED: int = 32
 
 	func save_layout() -> Dictionary:
 		## v6.23 : persiste titre -> position / taille des fenetres detachees

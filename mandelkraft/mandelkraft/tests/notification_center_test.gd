@@ -7,7 +7,7 @@ func _nc() -> RefCounted:
 	n.set("horloge", Callable(self, "_horloge"))
 	return n
 
-var _t: int = 1000
+	var _t: int = 1000
 
 func _horloge() -> int:
 	_t += 1

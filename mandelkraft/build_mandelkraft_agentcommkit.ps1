@@ -33,6 +33,8 @@ class MetierAgentComm:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["agentcomm_send", "agentcomm_recv", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"agentcomm_send": "_t_agentcomm_send", "agentcomm_recv": "_t_agentcomm_recv", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_agentcomm_send(args: Dictionary) -> Dictionary:
 		var de: String = str(args.get("de", "")).strip_edges()
 		var a: String = str(args.get("a", "")).strip_edges()
@@ -60,8 +62,6 @@ class MetierAgentComm:
 		return {"ok": true, "resultat": str(message["de"]) + " : " + str(message["message"]), "error": ""}
 	func detail_rapport() -> String:
 		return "boites aux lettres : " + str(config.size())
-	const ACTIONS: Array = ["agentcomm_send", "agentcomm_recv", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"agentcomm_send": "_t_agentcomm_send", "agentcomm_recv": "_t_agentcomm_recv", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

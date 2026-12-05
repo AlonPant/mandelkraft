@@ -30408,6 +30408,8 @@ class MetierLlamaBridge:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var sonde: Callable = Callable()
+	const ACTIONS: Array = ["llamabridge_status", "llamabridge_ping", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"llamabridge_status": "_t_llamabridge_status", "llamabridge_ping": "_t_llamabridge_ping", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func installer_sonde(sonde_injectee: Callable) -> void:
 		sonde = sonde_injectee
 	func _t_llamabridge_ping(args: Dictionary) -> Dictionary:
@@ -30423,8 +30425,6 @@ class MetierLlamaBridge:
 		return "pont llama.cpp : " + etat
 	func _t_llamabridge_status(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["llamabridge_status", "llamabridge_ping", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"llamabridge_status": "_t_llamabridge_status", "llamabridge_ping": "_t_llamabridge_ping", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -38252,6 +38252,8 @@ class MetierLocExport:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["locexport_set", "locexport_export", "locexport_import", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"locexport_set": "_t_locexport_set", "locexport_export": "_t_locexport_export", "locexport_import": "_t_locexport_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_locexport_set(args: Dictionary) -> Dictionary:
 		var langue: String = str(args.get("langue", "")).strip_edges().to_lower()
 		var cle: String = str(args.get("cle", "")).strip_edges()
@@ -38292,8 +38294,6 @@ class MetierLocExport:
 		return {"ok": true, "resultat": str(n) + " cle(s) importee(s) en " + langue, "error": ""}
 	func detail_rapport() -> String:
 		return "langues : " + str(config.size())
-	const ACTIONS: Array = ["locexport_set", "locexport_export", "locexport_import", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"locexport_set": "_t_locexport_set", "locexport_export": "_t_locexport_export", "locexport_import": "_t_locexport_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -57765,31 +57765,31 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var long: String = "racine"
-for i: int in range(30):
-	long += "/dossier-tres-long-numero-" + str(i)
-var r1: Dictionary = run({"action": "longpath_scan", "chemins": [long, "court.txt"]})
-if not bool(r1.get("ok", false)) or int(r1.get("depassements", []).size()) != 1:
-	echecs += 1
-	notes.append("depassement attendu")
-var r2: Dictionary = run({"action": "longpath_scan", "chemins": []})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("scan vide accepte")
-var r3: Dictionary = run({"action": "longpath_scan", "chemins": ["a.txt"]})
-if not bool(r3.get("ok", false)) or not int(r3.get("depassements", []).size()) == 0:
-	echecs += 1
-	notes.append("aucun depassement attendu")
-	var rex: Dictionary = run({"action": "longpath_export"})
-	if not bool(rex.get("ok", false)):
+	var long: String = "racine"
+	for i: int in range(30):
+		long += "/dossier-tres-long-numero-" + str(i)
+	var r1: Dictionary = _t_longpath_scan({"chemins": [long, "court.txt"]})
+	if not bool(r1.get("ok", false)) or int(r1.get("depassements", []).size()) != 1:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: LongPath = LongPath.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("depassement attendu")
+	var r2: Dictionary = _t_longpath_scan({"chemins": []})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("scan vide accepte")
+	var r3: Dictionary = _t_longpath_scan({"chemins": ["a.txt"]})
+	if not bool(r3.get("ok", false)) or not int(r3.get("depassements", []).size()) == 0:
+		echecs += 1
+		notes.append("aucun depassement attendu")
+		var rex: Dictionary = _t_longpath_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: LongPath = LongPath.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
@@ -58805,7 +58805,7 @@ class MetierLongTurnKit:
 			var objet: Dictionary = {"etapes": etapes, "nb_etapes": etapes.size()}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 			return res
-# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
 		if methode == "":
@@ -58968,9 +58968,9 @@ class MetierLongTurnKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-	var items: Array = []
-	var liens: Dictionary = {}
-	var purgees: int = 0
+		var items: Array = []
+		var liens: Dictionary = {}
+		var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "longturnkit_new")).strip_edges()
@@ -72647,6 +72647,8 @@ func _verifier_self_test() -> bool:
 class LotActionOk:
 	extends RefCounted
 
+	var tests: Array = [
+	var echecs: int = 0
 	func executer(nom: String) -> bool:
 		return true
 
@@ -72657,7 +72659,6 @@ class LotActionEchecB:
 		return nom != "b"
 
 func _initialize() -> void:
-	var tests: Array = [
 		["lot_simple", _verifier_lot_simple],
 		["lots_avec_echec", _verifier_lots_avec_echec],
 		["strict_arret", _verifier_strict_arret],
@@ -72667,7 +72668,6 @@ func _initialize() -> void:
 		["action_injectee", _verifier_action_injectee],
 		["self_test", _verifier_self_test],
 	]
-	var echecs: int = 0
 	for t in tests:
 		var nom: String = (t as Array)[0] as String
 		var fn: Callable = (t as Array)[1] as Callable

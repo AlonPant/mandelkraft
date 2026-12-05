@@ -33,6 +33,8 @@ class MetierLessons:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["lessons_extract", "lessons_inject", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"lessons_extract": "_t_lessons_extract", "lessons_inject": "_t_lessons_inject", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_lessons_extract(args: Dictionary) -> Dictionary:
 		var texte: String = str(args.get("texte", "")).strip_edges()
 		if texte == "":
@@ -67,8 +69,6 @@ class MetierLessons:
 		return {"ok": true, "resultat": "\n".join(parties), "error": ""}
 	func detail_rapport() -> String:
 		return "lecons : " + str(entrees.size()) + "/" + str(PLAFOND)
-	const ACTIONS: Array = ["lessons_extract", "lessons_inject", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"lessons_extract": "_t_lessons_extract", "lessons_inject": "_t_lessons_inject", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

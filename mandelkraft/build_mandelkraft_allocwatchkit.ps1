@@ -34,6 +34,8 @@ class MetierAllocWatch:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var sites: Dictionary = {}
+	const ACTIONS: Array = ["allocwatch_note", "allocwatch_top", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"allocwatch_note": "_t_allocwatch_note", "allocwatch_top": "_t_allocwatch_top", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_allocwatch_note(args: Dictionary) -> Dictionary:
 		var site: String = str(args.get("site", "")).strip_edges()
 		var taille: int = int(args.get("taille", 0))
@@ -51,8 +53,6 @@ class MetierAllocWatch:
 		return "sites d allocation : " + str(sites.size()) + "/" + str(PLAFOND)
 	func _t_allocwatch_top(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["allocwatch_note", "allocwatch_top", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"allocwatch_note": "_t_allocwatch_note", "allocwatch_top": "_t_allocwatch_top", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

@@ -19,6 +19,8 @@ class MetierErrClass:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var compteurs: Dictionary = {}
+	const ACTIONS: Array = ["errclass_add", "errclass_report", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"errclass_add": "_t_errclass_add", "errclass_report": "_t_errclass_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func classifier(erreur: String) -> String:
 		var e: String = erreur.to_lower()
 		if e.contains("parse") or e.contains("syntax"): return "syntaxe"
@@ -44,8 +46,6 @@ class MetierErrClass:
 		return "erreurs par classe : " + str(compteurs)
 	func _t_errclass_report(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["errclass_add", "errclass_report", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"errclass_add": "_t_errclass_add", "errclass_report": "_t_errclass_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

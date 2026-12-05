@@ -122,28 +122,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "driftwatch_track", "metrique": "longueur", "valeur": 120, "periode": "p0"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("track en echec")
-var r2: Dictionary = run({"action": "driftwatch_track", "metrique": "x", "valeur": -1})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("valeur negative acceptee")
-var r3: Dictionary = run({"action": "driftwatch_report", "metrique": "longueur"})
-if not bool(r3.get("ok", false)):
-	echecs += 1
-	notes.append("report en echec")
-	var rex: Dictionary = run({"action": "driftwatch_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_driftwatch_track({"metrique": "longueur", "valeur": 120, "periode": "p0"})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: DriftWatch = DriftWatch.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("track en echec")
+	var r2: Dictionary = _t_driftwatch_track({"metrique": "x", "valeur": -1})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("valeur negative acceptee")
+	var r3: Dictionary = _t_driftwatch_report({"metrique": "longueur"})
+	if not bool(r3.get("ok", false)):
+		echecs += 1
+		notes.append("report en echec")
+		var rex: Dictionary = _t_driftwatch_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: DriftWatch = DriftWatch.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "mesures": mesures, "alertes": alertes, "entrees": entrees}

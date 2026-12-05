@@ -91,28 +91,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "agentshadow_start", "etape": "e1", "proposition": "creer le fichier"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("proposition attendue")
-var r2: Dictionary = run({"action": "agentshadow_report", "etape": "e1", "reel": "creer le fichier"})
-if not bool(r2.get("ok", false)) or bool(r2.get("ecart", true)):
-	echecs += 1
-	notes.append("pas d ecart attendu")
-var r3: Dictionary = run({"action": "agentshadow_report", "etape": "inconnue", "reel": "x"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("etape inconnue acceptee")
-	var rex: Dictionary = run({"action": "agentshadow_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_agentshadow_start({"etape": "e1", "proposition": "creer le fichier"})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: AgentShadow = AgentShadow.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("proposition attendue")
+	var r2: Dictionary = _t_agentshadow_report({"etape": "e1", "reel": "creer le fichier"})
+	if not bool(r2.get("ok", false)) or bool(r2.get("ecart", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("pas d ecart attendu")
+	var r3: Dictionary = _t_agentshadow_report({"etape": "inconnue", "reel": "x"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("etape inconnue acceptee")
+		var rex: Dictionary = _t_agentshadow_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: AgentShadow = AgentShadow.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "propositions": propositions, "ecarts": ecarts, "entrees": entrees}

@@ -102,28 +102,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "protocolsim_run", "scenario": "base", "etapes": [{"type": "connexion", "nom": "c1"}, {"type": "tool", "nom": "aide"}, {"type": "verdict", "nom": "v1"}, {"type": "arret", "nom": "a1"}]})
-if not bool(r1.get("ok", false)) or not bool(r1.get("conforme", false)):
-	echecs += 1
-	notes.append("scenario conforme attendu")
-var r2: Dictionary = run({"action": "protocolsim_run", "scenario": "mauvais", "etapes": [{"type": "tool", "nom": "aide"}]})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("session sans connexion acceptee")
-var r3: Dictionary = run({"action": "protocolsim_run", "scenario": ""})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("scenario vide accepte")
-	var rex: Dictionary = run({"action": "protocolsim_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_protocolsim_run({"scenario": "base", "etapes": [{"type": "connexion", "nom": "c1"}, {"type": "tool", "nom": "aide"}, {"type": "verdict", "nom": "v1"}, {"type": "arret", "nom": "a1"}]})
+	if not bool(r1.get("ok", false)) or not bool(r1.get("conforme", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ProtocolSim = ProtocolSim.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("scenario conforme attendu")
+	var r2: Dictionary = _t_protocolsim_run({"scenario": "mauvais", "etapes": [{"type": "tool", "nom": "aide"}]})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("session sans connexion acceptee")
+	var r3: Dictionary = _t_protocolsim_run({"scenario": ""})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("scenario vide accepte")
+		var rex: Dictionary = _t_protocolsim_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ProtocolSim = ProtocolSim.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "scenarios": scenarios, "entrees": entrees}

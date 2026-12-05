@@ -11,7 +11,7 @@ func _store() -> RefCounted:
 	s.call("load_user")
 	return s
 
-var _t: int = 5000
+	var _t: int = 5000
 
 func _horloge() -> int:
 	_t += 1

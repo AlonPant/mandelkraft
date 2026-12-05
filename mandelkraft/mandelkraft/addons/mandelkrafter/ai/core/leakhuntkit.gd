@@ -19,6 +19,8 @@ class MetierLeakhunt:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var instantanes: Array = []
+	const ACTIONS: Array = ["leakhunt_start", "leakhunt_report", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"leakhunt_start": "_t_leakhunt_start", "leakhunt_report": "_t_leakhunt_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_leakhunt_start(args: Dictionary) -> Dictionary:
 		var mesures: String = str(args.get("mesures", "")).strip_edges()
 		if mesures == "":
@@ -51,8 +53,6 @@ class MetierLeakhunt:
 		return {"ok": true, "resultat": "suspects : " + ", ".join(suspects), "error": ""}
 	func detail_rapport() -> String:
 		return "instantanes : " + str(instantanes.size()) + "/" + str(PLAFOND)
-	const ACTIONS: Array = ["leakhunt_start", "leakhunt_report", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"leakhunt_start": "_t_leakhunt_start", "leakhunt_report": "_t_leakhunt_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

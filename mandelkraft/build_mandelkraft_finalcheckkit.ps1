@@ -34,6 +34,8 @@ class MetierFinalCheck:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	const PRIORITES: Array = ["haute", "moyenne", "basse"]
+	const ACTIONS: Array = ["finalcheck_declare", "finalcheck_done", "finalcheck_verdict", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"finalcheck_declare": "_t_finalcheck_declare", "finalcheck_done": "_t_finalcheck_done", "finalcheck_verdict": "_t_finalcheck_verdict", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_finalcheck_declare(args: Dictionary) -> Dictionary:
 		var critere: String = str(args.get("critere", "")).strip_edges()
 		var priorite: String = str(args.get("priorite", "moyenne")).strip_edges().to_lower()
@@ -70,8 +72,6 @@ class MetierFinalCheck:
 		return "verification finale : " + str(faits) + "/" + str(total) + " -> " + verdict + (" (manquants : " + ", ".join(manquants) + ")" if not manquants.is_empty() else "")
 	func _t_finalcheck_verdict(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["finalcheck_declare", "finalcheck_done", "finalcheck_verdict", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"finalcheck_declare": "_t_finalcheck_declare", "finalcheck_done": "_t_finalcheck_done", "finalcheck_verdict": "_t_finalcheck_verdict", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

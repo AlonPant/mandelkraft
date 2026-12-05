@@ -90,28 +90,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "provenance_lookup", "fichier": "a.gd", "monolithe": "streamloadkit", "version": "v1-2", "mission": "m1"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("declaration attendue")
-var r2: Dictionary = run({"action": "provenance_report", "fichier": "a.gd"})
-if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("streamloadkit"):
-	echecs += 1
-	notes.append("rapport attendu")
-var r3: Dictionary = run({"action": "provenance_report", "fichier": "zz.gd"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("fichier sans provenance accepte")
-	var rex: Dictionary = run({"action": "provenance_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_provenance_lookup({"fichier": "a.gd", "monolithe": "streamloadkit", "version": "v1-2", "mission": "m1"})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: Provenance = Provenance.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("declaration attendue")
+	var r2: Dictionary = _t_provenance_report({"fichier": "a.gd"})
+	if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("streamloadkit"):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("rapport attendu")
+	var r3: Dictionary = _t_provenance_report({"fichier": "zz.gd"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("fichier sans provenance accepte")
+		var rex: Dictionary = _t_provenance_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: Provenance = Provenance.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "registre": registre, "entrees": entrees}

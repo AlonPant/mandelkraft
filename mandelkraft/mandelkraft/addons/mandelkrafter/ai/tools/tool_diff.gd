@@ -93,28 +93,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "tooldiff_compare", "avant": ["a", "b"], "apres": ["b", "c"], "dispatch": ["b", "c"]})
-if not bool(r1.get("ok", false)) or (r1.get("ajoutes", []) as Array) != ["c"]:
-	echecs += 1
-	notes.append("ajout c attendu")
-var r2: Dictionary = run({"action": "tooldiff_compare", "avant": [], "apres": []})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("versions vides acceptees")
-var r3: Dictionary = run({"action": "tooldiff_compare", "avant": ["a"], "apres": ["a"], "dispatch": []})
-if not str(r3.get("resultat", "")).contains("inchanges : 1"):
-	echecs += 1
-	notes.append("inchange attendu")
-	var rex: Dictionary = run({"action": "tooldiff_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_tooldiff_compare({"avant": ["a", "b"], "apres": ["b", "c"], "dispatch": ["b", "c"]})
+	if not bool(r1.get("ok", false)) or (r1.get("ajoutes", []) as Array) != ["c"]:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolDiff = ToolDiff.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("ajout c attendu")
+	var r2: Dictionary = _t_tooldiff_compare({"avant": [], "apres": []})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("versions vides acceptees")
+	var r3: Dictionary = _t_tooldiff_compare({"avant": ["a"], "apres": ["a"], "dispatch": []})
+	if not str(r3.get("resultat", "")).contains("inchanges : 1"):
+		echecs += 1
+		notes.append("inchange attendu")
+		var rex: Dictionary = _t_tooldiff_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolDiff = ToolDiff.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "historique": historique, "entrees": entrees}

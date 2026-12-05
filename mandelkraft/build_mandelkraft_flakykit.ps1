@@ -33,6 +33,8 @@ class MetierFlakyKit:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["flaky_note", "flaky_report", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"flaky_note": "_t_flaky_note", "flaky_report": "_t_flaky_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_flaky_note(args: Dictionary) -> Dictionary:
 		var nom: String = str(args.get("test", "")).strip_edges()
 		if nom == "":
@@ -63,8 +65,6 @@ class MetierFlakyKit:
 		return "tests suivis : " + str(config.size()) + " - " + ", ".join(lignes)
 	func _t_flaky_report(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["flaky_note", "flaky_report", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"flaky_note": "_t_flaky_note", "flaky_report": "_t_flaky_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

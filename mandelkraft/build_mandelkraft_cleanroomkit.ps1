@@ -34,6 +34,8 @@ class MetierCleanRoom:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var residus: Array = []
+	const ACTIONS: Array = ["cleanroom_scan", "cleanroom_apply", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"cleanroom_scan": "_t_cleanroom_scan", "cleanroom_apply": "_t_cleanroom_apply", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_cleanroom_scan(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("residus", "")).strip_edges()
 		if txt == "":
@@ -59,8 +61,6 @@ class MetierCleanRoom:
 		return {"ok": true, "resultat": str(n) + " residu(s) purge(s)", "error": ""}
 	func detail_rapport() -> String:
 		return "purges de chambre propre : " + str(entrees.size()) + ", residus en attente : " + str(residus.size())
-	const ACTIONS: Array = ["cleanroom_scan", "cleanroom_apply", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"cleanroom_scan": "_t_cleanroom_scan", "cleanroom_apply": "_t_cleanroom_apply", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

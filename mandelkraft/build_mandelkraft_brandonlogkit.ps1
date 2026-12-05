@@ -10,10 +10,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)

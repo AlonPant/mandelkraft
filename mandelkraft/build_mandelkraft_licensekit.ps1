@@ -34,6 +34,8 @@ class MetierLicenseKit:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	const INTERDITES: Array = ["proprietaire", "inconnue"]
+	const ACTIONS: Array = ["license_add", "license_credits", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"license_add": "_t_license_add", "license_credits": "_t_license_credits", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_license_credits(args: Dictionary) -> Dictionary:
 		if entrees.is_empty(): return {"ok": true, "resultat": "(aucune dependance declaree)", "error": ""}
 		var lignes: Array = ["## Credits"]
@@ -64,8 +66,6 @@ class MetierLicenseKit:
 		entrees.append(e)
 		_sauver()
 		return {"ok": true, "resultat": "entree ajoutee (" + str(entrees.size()) + "/" + str(PLAFOND) + ")", "error": ""}
-	const ACTIONS: Array = ["license_add", "license_credits", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"license_add": "_t_license_add", "license_credits": "_t_license_credits", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

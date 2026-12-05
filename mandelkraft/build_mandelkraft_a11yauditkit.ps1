@@ -33,6 +33,8 @@ class MetierA11yAudit:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["a11y_audit", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"a11y_audit": "_t_a11y_audit", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_a11y_audit(args: Dictionary) -> Dictionary:
 		var elements_txt: String = str(args.get("elements", "")).strip_edges()
 		if elements_txt == "":
@@ -53,8 +55,6 @@ class MetierA11yAudit:
 		return {"ok": true, "resultat": str(n) + " element(s) audites, " + str(problemes.size()) + " probleme(s) : " + ", ".join(problemes), "error": ""}
 	func detail_rapport() -> String:
 		return "audit d accessibilite : tailles de police, infobulles, contrastes"
-	const ACTIONS: Array = ["a11y_audit", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"a11y_audit": "_t_a11y_audit", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

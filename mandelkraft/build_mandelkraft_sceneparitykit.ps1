@@ -118,28 +118,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "sceneparity_check", "scenes": {"main.tscn": {"noeuds": ["Root", "Root/UI"], "references": ["Root/UI"], "connexions": ["Root:UI:pressed"]}}})
-if not bool(r1.get("ok", false)) or int(r1.get("alertes", []).size()) != 0:
-	echecs += 1
-	notes.append("scene coherente attendue")
-var r2: Dictionary = run({"action": "sceneparity_check", "scenes": {"a.tscn": {"noeuds": ["Root"], "references": ["Root/Fantome"], "connexions": []}}})
-if not bool(r2.get("ok", false)) or int(r2.get("alertes", []).size()) != 1:
-	echecs += 1
-	notes.append("noeud absent attendu")
-var r3: Dictionary = run({"action": "sceneparity_check", "scenes": {}})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("check vide accepte")
-	var rex: Dictionary = run({"action": "sceneparity_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_sceneparity_check({"scenes": {"main.tscn": {"noeuds": ["Root", "Root/UI"], "references": ["Root/UI"], "connexions": ["Root:UI:pressed"]}}})
+	if not bool(r1.get("ok", false)) or int(r1.get("alertes", []).size()) != 0:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: SceneParity = SceneParity.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("scene coherente attendue")
+	var r2: Dictionary = _t_sceneparity_check({"scenes": {"a.tscn": {"noeuds": ["Root"], "references": ["Root/Fantome"], "connexions": []}}})
+	if not bool(r2.get("ok", false)) or int(r2.get("alertes", []).size()) != 1:
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("noeud absent attendu")
+	var r3: Dictionary = _t_sceneparity_check({"scenes": {}})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("check vide accepte")
+		var rex: Dictionary = _t_sceneparity_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: SceneParity = SceneParity.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}

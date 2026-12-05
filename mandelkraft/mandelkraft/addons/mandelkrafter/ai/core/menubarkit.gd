@@ -18,6 +18,8 @@ class MetierMenuBarKit:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["menubar_add", "menubar_list", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"menubar_add": "_t_menubar_add", "menubar_list": "_t_menubar_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_menubar_list(args: Dictionary) -> Dictionary:
 		var menu: String = str(args.get("menu", "")).strip_edges()
 		if menu == "":
@@ -45,8 +47,6 @@ class MetierMenuBarKit:
 		entrees.append(e)
 		_sauver()
 		return {"ok": true, "resultat": "entree ajoutee (" + str(entrees.size()) + "/" + str(PLAFOND) + ")", "error": ""}
-	const ACTIONS: Array = ["menubar_add", "menubar_list", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"menubar_add": "_t_menubar_add", "menubar_list": "_t_menubar_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

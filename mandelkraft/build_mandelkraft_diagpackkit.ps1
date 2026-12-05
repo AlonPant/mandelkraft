@@ -33,6 +33,8 @@ class MetierDiagPack:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["diagpack_collect", "diagpack_list", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"diagpack_collect": "_t_diagpack_collect", "diagpack_list": "_t_diagpack_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_diagpack_collect(args: Dictionary) -> Dictionary:
 		var ram_mo: float = float(args.get("ram_mo", 0.0))
 		var fps: float = float(args.get("fps", 0.0))
@@ -55,8 +57,6 @@ class MetierDiagPack:
 			i += 1
 		if parties.is_empty(): return {"ok": true, "resultat": "(vide)", "error": ""}
 		return {"ok": true, "resultat": "\n".join(parties), "error": ""}
-	const ACTIONS: Array = ["diagpack_collect", "diagpack_list", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"diagpack_collect": "_t_diagpack_collect", "diagpack_list": "_t_diagpack_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

@@ -19,6 +19,8 @@ class MetierDeque:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var elements: Array = []
+	const ACTIONS: Array = ["deque_push", "deque_pop", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"deque_push": "_t_deque_push", "deque_pop": "_t_deque_pop", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func premiere_valeur() -> String:
 		if elements.is_empty(): return "(vide)"
 		return str(elements[0])
@@ -53,8 +55,6 @@ class MetierDeque:
 		return {"ok": true, "resultat": "retire " + str(valeur) + " de l " + bout, "error": ""}
 	func detail_rapport() -> String:
 		return "file : " + str(elements.size()) + "/" + str(int(config.get("max_fenetre", PLAFOND))) + " elements, premiere valeur " + premiere_valeur()
-	const ACTIONS: Array = ["deque_push", "deque_pop", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"deque_push": "_t_deque_push", "deque_pop": "_t_deque_pop", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

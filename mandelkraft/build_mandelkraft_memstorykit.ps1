@@ -97,7 +97,7 @@ func rapport() -> Dictionary:
 		var genre: String = str(e["genre"])
 		if genre == "etape": etapes_n = etapes_n + 1
 		elif genre == "decision": decisions_n = decisions_n + 1
-		else: resultats_n = resultats_n + 1
+		var else = resultats_n + 1
 	var duree: int = 0
 	if _etapes.size() > 1: duree = int(_etapes[_etapes.size() - 1]["t"]) - int(_etapes[0]["t"])
 	return {"total": _etapes.size(), "plafond": ETAPES_MAX, "etapes": etapes_n, "decisions": decisions_n, "resultats": resultats_n, "duree_ms": duree}

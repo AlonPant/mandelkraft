@@ -173,28 +173,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "timeoutlib_set", "type": "inf", "delai": 5000})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("set en echec")
-var r2: Dictionary = run({"action": "timeoutlib_set", "type": "inf", "delai": DELAI_MIN - 1})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("delai hors bornes accepte")
-var r3: Dictionary = run({"action": "timeoutlib_get", "type": "inconnu"})
-if not bool(r3.get("ok", false)) or int(r3.get("delai", -1)) != DELAI_DEFAUT:
-	echecs += 1
-	notes.append("defaut attendu")
-	var rex: Dictionary = run({"action": "timeoutlib_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_timeoutlib_set({"type": "inf", "delai": 5000})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: TimeoutLib = TimeoutLib.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("set en echec")
+	var r2: Dictionary = _t_timeoutlib_set({"type": "inf", "delai": DELAI_MIN - 1})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("delai hors bornes accepte")
+	var r3: Dictionary = _t_timeoutlib_get({"type": "inconnu"})
+	if not bool(r3.get("ok", false)) or int(r3.get("delai", -1)) != DELAI_DEFAUT:
+		echecs += 1
+		notes.append("defaut attendu")
+		var rex: Dictionary = _t_timeoutlib_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: TimeoutLib = TimeoutLib.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "delais": delais, "observations": observations, "entrees": entrees}

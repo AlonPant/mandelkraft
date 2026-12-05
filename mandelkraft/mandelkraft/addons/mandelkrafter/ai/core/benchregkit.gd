@@ -18,6 +18,8 @@ class MetierBenchReg:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["benchreg_note", "benchreg_compare", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"benchreg_note": "_t_benchreg_note", "benchreg_compare": "_t_benchreg_compare", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_benchreg_note(args: Dictionary) -> Dictionary:
 		var banc: String = str(args.get("banc", "")).strip_edges()
 		var duree: float = float(args.get("duree_ms", 0.0))
@@ -48,8 +50,6 @@ class MetierBenchReg:
 		return {"ok": true, "resultat": banc + " : " + str(ecart) + " pourcent, pas de regression", "error": ""}
 	func detail_rapport() -> String:
 		return "bancs suivis : " + str(config.size())
-	const ACTIONS: Array = ["benchreg_note", "benchreg_compare", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"benchreg_note": "_t_benchreg_note", "benchreg_compare": "_t_benchreg_compare", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

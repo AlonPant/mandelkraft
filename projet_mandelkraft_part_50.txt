@@ -41,157 +41,157 @@ build_mandelkraft_exportpresetkit.ps1 : lignes 15733 a 16166
 build_mandelkraft_exportreplaykit.ps1 : lignes 16168 a 16601
 build_mandelkraft_exportseedkit.ps1 : lignes 16603 a 17036
 build_mandelkraft_extgrepkit.ps1 : lignes 17038 a 17616
-build_mandelkraft_fabliaudrillkit.ps1 : lignes 17618 a 18131
-build_mandelkraft_fabliaufoldkit.ps1 : lignes 18133 a 18646
-build_mandelkraft_fabliaugatekit.ps1 : lignes 18648 a 19161
-build_mandelkraft_fabliauguardkit.ps1 : lignes 19163 a 19676
-build_mandelkraft_fabliauledgerkit.ps1 : lignes 19678 a 20191
-build_mandelkraft_fabliaulogkit.ps1 : lignes 20193 a 20706
-build_mandelkraft_fabliaumarkkit.ps1 : lignes 20708 a 21221
-build_mandelkraft_fabliaupickkit.ps1 : lignes 21223 a 21736
-build_mandelkraft_fabliauplankkit.ps1 : lignes 21738 a 22251
-build_mandelkraft_fabliausealkit.ps1 : lignes 22253 a 22766
-build_mandelkraft_facadierdrillkit.ps1 : lignes 22768 a 23280
-build_mandelkraft_facadierfoldkit.ps1 : lignes 23282 a 23794
-build_mandelkraft_facadiergatekit.ps1 : lignes 23796 a 24308
-build_mandelkraft_facadierguardkit.ps1 : lignes 24310 a 24822
-build_mandelkraft_facadierledgerkit.ps1 : lignes 24824 a 25336
-build_mandelkraft_facadierlogkit.ps1 : lignes 25338 a 25850
-build_mandelkraft_facadiermarkkit.ps1 : lignes 25852 a 26364
-build_mandelkraft_facadierpickkit.ps1 : lignes 26366 a 26878
-build_mandelkraft_facadierplankkit.ps1 : lignes 26880 a 27392
-build_mandelkraft_facadiersealkit.ps1 : lignes 27394 a 27906
-build_mandelkraft_facetcountkit.ps1 : lignes 27908 a 28486
-build_mandelkraft_facetkit.ps1 : lignes 28488 a 29125
-build_mandelkraft_fagot_fagotdrillkit.ps1 : lignes 29127 a 29635
-build_mandelkraft_fagot_fagotfoldkit.ps1 : lignes 29637 a 30145
-build_mandelkraft_fagot_fagotgatekit.ps1 : lignes 30147 a 30655
-build_mandelkraft_fagot_fagotguardkit.ps1 : lignes 30657 a 31165
-build_mandelkraft_fagot_fagotledgerkit.ps1 : lignes 31167 a 31675
-build_mandelkraft_fagot_fagotlogkit.ps1 : lignes 31677 a 32185
-build_mandelkraft_fagot_fagotmarkkit.ps1 : lignes 32187 a 32695
-build_mandelkraft_fagot_fagotpickkit.ps1 : lignes 32697 a 33205
-build_mandelkraft_fagot_fagotplankkit.ps1 : lignes 33207 a 33715
-build_mandelkraft_fagot_fagotsealkit.ps1 : lignes 33717 a 34225
-build_mandelkraft_fagotdrillkit.ps1 : lignes 34227 a 34663
-build_mandelkraft_fagoteurdrillkit.ps1 : lignes 34665 a 35101
-build_mandelkraft_fagoteurfoldkit.ps1 : lignes 35103 a 35539
-build_mandelkraft_fagoteurgatekit.ps1 : lignes 35541 a 35977
-build_mandelkraft_fagoteurguardkit.ps1 : lignes 35979 a 36415
-build_mandelkraft_fagoteurledgerkit.ps1 : lignes 36417 a 36853
-build_mandelkraft_fagoteurlogkit.ps1 : lignes 36855 a 37291
-build_mandelkraft_fagoteurmarkkit.ps1 : lignes 37293 a 37729
-build_mandelkraft_fagoteurpickkit.ps1 : lignes 37731 a 38167
-build_mandelkraft_fagoteurplankkit.ps1 : lignes 38169 a 38605
-build_mandelkraft_fagoteursealkit.ps1 : lignes 38607 a 39043
-build_mandelkraft_fagotfoldkit.ps1 : lignes 39045 a 39481
-build_mandelkraft_fagotgatekit.ps1 : lignes 39483 a 39919
-build_mandelkraft_fagotguardkit.ps1 : lignes 39921 a 40357
-build_mandelkraft_fagotindrillkit.ps1 : lignes 40359 a 40871
-build_mandelkraft_fagotinfoldkit.ps1 : lignes 40873 a 41385
-build_mandelkraft_fagotingatekit.ps1 : lignes 41387 a 41899
-build_mandelkraft_fagotinguardkit.ps1 : lignes 41901 a 42413
-build_mandelkraft_fagotinledgerkit.ps1 : lignes 42415 a 42927
-build_mandelkraft_fagotinlogkit.ps1 : lignes 42929 a 43441
-build_mandelkraft_fagotinmarkkit.ps1 : lignes 43443 a 43955
-build_mandelkraft_fagotinpickkit.ps1 : lignes 43957 a 44469
-build_mandelkraft_fagotinplankkit.ps1 : lignes 44471 a 44983
-build_mandelkraft_fagotinsealkit.ps1 : lignes 44985 a 45497
-build_mandelkraft_fagotledgerkit.ps1 : lignes 45499 a 45935
-build_mandelkraft_fagotlogkit.ps1 : lignes 45937 a 46373
-build_mandelkraft_fagotmarkkit.ps1 : lignes 46375 a 46811
-build_mandelkraft_fagotpickkit.ps1 : lignes 46813 a 47249
-build_mandelkraft_fagotplankkit.ps1 : lignes 47251 a 47687
-build_mandelkraft_fagotsealkit.ps1 : lignes 47689 a 48125
-build_mandelkraft_fagottobemolkit.ps1 : lignes 48127 a 48561
-build_mandelkraft_fagottodiesekit.ps1 : lignes 48563 a 48997
-build_mandelkraft_fagottofauxkit.ps1 : lignes 48999 a 49433
-build_mandelkraft_fagottoliaisonkit.ps1 : lignes 49435 a 49869
-build_mandelkraft_fagottopointkit.ps1 : lignes 49871 a 50305
-build_mandelkraft_fagottorasetekit.ps1 : lignes 50307 a 50741
-build_mandelkraft_fagottoserpettekit.ps1 : lignes 50743 a 51177
-build_mandelkraft_fagottotondeusekit.ps1 : lignes 51179 a 51613
-build_mandelkraft_faiencedrillkit.ps1 : lignes 51615 a 52128
-build_mandelkraft_faiencefoldkit.ps1 : lignes 52130 a 52643
-build_mandelkraft_faiencegatekit.ps1 : lignes 52645 a 53158
-build_mandelkraft_faienceguardkit.ps1 : lignes 53160 a 53673
-build_mandelkraft_faienceledgerkit.ps1 : lignes 53675 a 54188
-build_mandelkraft_faiencelogkit.ps1 : lignes 54190 a 54703
-build_mandelkraft_faiencemarkkit.ps1 : lignes 54705 a 55218
-build_mandelkraft_faiencepickkit.ps1 : lignes 55220 a 55733
-build_mandelkraft_faienceplankkit.ps1 : lignes 55735 a 56248
-build_mandelkraft_faiencesealkit.ps1 : lignes 56250 a 56763
-build_mandelkraft_failoverkit.ps1 : lignes 56765 a 57190
-build_mandelkraft_failoverswitchkit.ps1 : lignes 57192 a 57829
-build_mandelkraft_failprobekit.ps1 : lignes 57831 a 58264
-build_mandelkraft_failsetkit.ps1 : lignes 58266 a 58699
-build_mandelkraft_failureatlaskit.ps1 : lignes 58701 a 59016
-build_mandelkraft_fairsharekit.ps1 : lignes 59018 a 59408
-build_mandelkraft_faisceaudrillkit.ps1 : lignes 59410 a 59922
-build_mandelkraft_faisceaufoldkit.ps1 : lignes 59924 a 60436
-build_mandelkraft_faisceaugatekit.ps1 : lignes 60438 a 60950
-build_mandelkraft_faisceauguardkit.ps1 : lignes 60952 a 61464
-build_mandelkraft_faisceauledgerkit.ps1 : lignes 61466 a 61978
-build_mandelkraft_faisceaulogkit.ps1 : lignes 61980 a 62492
-build_mandelkraft_faisceaumarkkit.ps1 : lignes 62494 a 63006
-build_mandelkraft_faisceaupickkit.ps1 : lignes 63008 a 63520
-build_mandelkraft_faisceauplankkit.ps1 : lignes 63522 a 64034
-build_mandelkraft_faisceausealkit.ps1 : lignes 64036 a 64548
-build_mandelkraft_falbaladrillkit.ps1 : lignes 64550 a 64986
-build_mandelkraft_falbalafoldkit.ps1 : lignes 64988 a 65424
-build_mandelkraft_falbalagatekit.ps1 : lignes 65426 a 65862
-build_mandelkraft_falbalaguardkit.ps1 : lignes 65864 a 66300
-build_mandelkraft_falbalaledgerkit.ps1 : lignes 66302 a 66738
-build_mandelkraft_falbalalogkit.ps1 : lignes 66740 a 67176
-build_mandelkraft_falbalamarkkit.ps1 : lignes 67178 a 67614
-build_mandelkraft_falbalapickkit.ps1 : lignes 67616 a 68052
-build_mandelkraft_falbalaplankkit.ps1 : lignes 68054 a 68490
-build_mandelkraft_falbalasealkit.ps1 : lignes 68492 a 68928
-build_mandelkraft_fallbackplankit.ps1 : lignes 68930 a 69508
-build_mandelkraft_fanaldrillkit.ps1 : lignes 69510 a 69946
-build_mandelkraft_fanalfoldkit.ps1 : lignes 69948 a 70384
-build_mandelkraft_fanalgatekit.ps1 : lignes 70386 a 70822
-build_mandelkraft_fanalguardkit.ps1 : lignes 70824 a 71260
-build_mandelkraft_fanalledgerkit.ps1 : lignes 71262 a 71698
-build_mandelkraft_fanallogkit.ps1 : lignes 71700 a 72136
-build_mandelkraft_fanalmarkkit.ps1 : lignes 72138 a 72574
-build_mandelkraft_fanalpickkit.ps1 : lignes 72576 a 73012
-build_mandelkraft_fanalplankkit.ps1 : lignes 73014 a 73450
-build_mandelkraft_fanalsealkit.ps1 : lignes 73452 a 73888
-build_mandelkraft_fanefoehnkit.ps1 : lignes 73890 a 74324
-build_mandelkraft_fanefourchekit.ps1 : lignes 74326 a 74760
-build_mandelkraft_fanegauliskit.ps1 : lignes 74762 a 75196
-build_mandelkraft_fanegrelekit.ps1 : lignes 75198 a 75632
-build_mandelkraft_faneharmattankit.ps1 : lignes 75634 a 76068
-build_mandelkraft_fanehumuskit.ps1 : lignes 76070 a 76504
-build_mandelkraft_fanejacherekit.ps1 : lignes 76506 a 76940
-build_mandelkraft_fanelevantekit.ps1 : lignes 76942 a 77376
-build_mandelkraft_faneusedrillkit.ps1 : lignes 77378 a 77890
-build_mandelkraft_faneusefoldkit.ps1 : lignes 77892 a 78404
-build_mandelkraft_faneusegatekit.ps1 : lignes 78406 a 78918
-build_mandelkraft_faneuseguardkit.ps1 : lignes 78920 a 79432
-build_mandelkraft_faneuseledgerkit.ps1 : lignes 79434 a 79946
-build_mandelkraft_faneuselogkit.ps1 : lignes 79948 a 80460
-build_mandelkraft_faneusemarkkit.ps1 : lignes 80462 a 80974
-build_mandelkraft_faneusepickkit.ps1 : lignes 80976 a 81488
-build_mandelkraft_faneuseplankkit.ps1 : lignes 81490 a 82002
-build_mandelkraft_faneusesealkit.ps1 : lignes 82004 a 82516
-build_mandelkraft_faniondrillkit.ps1 : lignes 82518 a 83030
-build_mandelkraft_fanionfoldkit.ps1 : lignes 83032 a 83544
-build_mandelkraft_faniongatekit.ps1 : lignes 83546 a 84058
-build_mandelkraft_fanionguardkit.ps1 : lignes 84060 a 84572
-build_mandelkraft_fanionledgerkit.ps1 : lignes 84574 a 85086
-build_mandelkraft_fanionlogkit.ps1 : lignes 85088 a 85600
-build_mandelkraft_fanionmarkkit.ps1 : lignes 85602 a 86114
-build_mandelkraft_fanionpickkit.ps1 : lignes 86116 a 86628
-build_mandelkraft_fanionplankkit.ps1 : lignes 86630 a 87142
-build_mandelkraft_fanionsealkit.ps1 : lignes 87144 a 87656
-build_mandelkraft_faqgenkit.ps1 : lignes 87658 a 87981
-build_mandelkraft_fardeaudrillkit.ps1 : lignes 87983 a 88495
-build_mandelkraft_fardeaufoldkit.ps1 : lignes 88497 a 89009
-build_mandelkraft_fardeaugatekit.ps1 : lignes 89011 a 89523
-build_mandelkraft_fardeauguardkit.ps1 : lignes 89525 a 90037
-build_mandelkraft_fardeauledgerkit.ps1 : lignes 90039 a 90551
+build_mandelkraft_fabliaudrillkit.ps1 : lignes 17618 a 18127
+build_mandelkraft_fabliaufoldkit.ps1 : lignes 18129 a 18638
+build_mandelkraft_fabliaugatekit.ps1 : lignes 18640 a 19149
+build_mandelkraft_fabliauguardkit.ps1 : lignes 19151 a 19660
+build_mandelkraft_fabliauledgerkit.ps1 : lignes 19662 a 20171
+build_mandelkraft_fabliaulogkit.ps1 : lignes 20173 a 20682
+build_mandelkraft_fabliaumarkkit.ps1 : lignes 20684 a 21193
+build_mandelkraft_fabliaupickkit.ps1 : lignes 21195 a 21704
+build_mandelkraft_fabliauplankkit.ps1 : lignes 21706 a 22215
+build_mandelkraft_fabliausealkit.ps1 : lignes 22217 a 22726
+build_mandelkraft_facadierdrillkit.ps1 : lignes 22728 a 23240
+build_mandelkraft_facadierfoldkit.ps1 : lignes 23242 a 23754
+build_mandelkraft_facadiergatekit.ps1 : lignes 23756 a 24268
+build_mandelkraft_facadierguardkit.ps1 : lignes 24270 a 24782
+build_mandelkraft_facadierledgerkit.ps1 : lignes 24784 a 25296
+build_mandelkraft_facadierlogkit.ps1 : lignes 25298 a 25810
+build_mandelkraft_facadiermarkkit.ps1 : lignes 25812 a 26324
+build_mandelkraft_facadierpickkit.ps1 : lignes 26326 a 26838
+build_mandelkraft_facadierplankkit.ps1 : lignes 26840 a 27352
+build_mandelkraft_facadiersealkit.ps1 : lignes 27354 a 27866
+build_mandelkraft_facetcountkit.ps1 : lignes 27868 a 28446
+build_mandelkraft_facetkit.ps1 : lignes 28448 a 29085
+build_mandelkraft_fagot_fagotdrillkit.ps1 : lignes 29087 a 29595
+build_mandelkraft_fagot_fagotfoldkit.ps1 : lignes 29597 a 30105
+build_mandelkraft_fagot_fagotgatekit.ps1 : lignes 30107 a 30615
+build_mandelkraft_fagot_fagotguardkit.ps1 : lignes 30617 a 31125
+build_mandelkraft_fagot_fagotledgerkit.ps1 : lignes 31127 a 31635
+build_mandelkraft_fagot_fagotlogkit.ps1 : lignes 31637 a 32145
+build_mandelkraft_fagot_fagotmarkkit.ps1 : lignes 32147 a 32655
+build_mandelkraft_fagot_fagotpickkit.ps1 : lignes 32657 a 33165
+build_mandelkraft_fagot_fagotplankkit.ps1 : lignes 33167 a 33675
+build_mandelkraft_fagot_fagotsealkit.ps1 : lignes 33677 a 34185
+build_mandelkraft_fagotdrillkit.ps1 : lignes 34187 a 34623
+build_mandelkraft_fagoteurdrillkit.ps1 : lignes 34625 a 35061
+build_mandelkraft_fagoteurfoldkit.ps1 : lignes 35063 a 35499
+build_mandelkraft_fagoteurgatekit.ps1 : lignes 35501 a 35937
+build_mandelkraft_fagoteurguardkit.ps1 : lignes 35939 a 36375
+build_mandelkraft_fagoteurledgerkit.ps1 : lignes 36377 a 36813
+build_mandelkraft_fagoteurlogkit.ps1 : lignes 36815 a 37251
+build_mandelkraft_fagoteurmarkkit.ps1 : lignes 37253 a 37689
+build_mandelkraft_fagoteurpickkit.ps1 : lignes 37691 a 38127
+build_mandelkraft_fagoteurplankkit.ps1 : lignes 38129 a 38565
+build_mandelkraft_fagoteursealkit.ps1 : lignes 38567 a 39003
+build_mandelkraft_fagotfoldkit.ps1 : lignes 39005 a 39441
+build_mandelkraft_fagotgatekit.ps1 : lignes 39443 a 39879
+build_mandelkraft_fagotguardkit.ps1 : lignes 39881 a 40317
+build_mandelkraft_fagotindrillkit.ps1 : lignes 40319 a 40831
+build_mandelkraft_fagotinfoldkit.ps1 : lignes 40833 a 41345
+build_mandelkraft_fagotingatekit.ps1 : lignes 41347 a 41859
+build_mandelkraft_fagotinguardkit.ps1 : lignes 41861 a 42373
+build_mandelkraft_fagotinledgerkit.ps1 : lignes 42375 a 42887
+build_mandelkraft_fagotinlogkit.ps1 : lignes 42889 a 43401
+build_mandelkraft_fagotinmarkkit.ps1 : lignes 43403 a 43915
+build_mandelkraft_fagotinpickkit.ps1 : lignes 43917 a 44429
+build_mandelkraft_fagotinplankkit.ps1 : lignes 44431 a 44943
+build_mandelkraft_fagotinsealkit.ps1 : lignes 44945 a 45457
+build_mandelkraft_fagotledgerkit.ps1 : lignes 45459 a 45895
+build_mandelkraft_fagotlogkit.ps1 : lignes 45897 a 46333
+build_mandelkraft_fagotmarkkit.ps1 : lignes 46335 a 46771
+build_mandelkraft_fagotpickkit.ps1 : lignes 46773 a 47209
+build_mandelkraft_fagotplankkit.ps1 : lignes 47211 a 47647
+build_mandelkraft_fagotsealkit.ps1 : lignes 47649 a 48085
+build_mandelkraft_fagottobemolkit.ps1 : lignes 48087 a 48521
+build_mandelkraft_fagottodiesekit.ps1 : lignes 48523 a 48957
+build_mandelkraft_fagottofauxkit.ps1 : lignes 48959 a 49393
+build_mandelkraft_fagottoliaisonkit.ps1 : lignes 49395 a 49829
+build_mandelkraft_fagottopointkit.ps1 : lignes 49831 a 50265
+build_mandelkraft_fagottorasetekit.ps1 : lignes 50267 a 50701
+build_mandelkraft_fagottoserpettekit.ps1 : lignes 50703 a 51137
+build_mandelkraft_fagottotondeusekit.ps1 : lignes 51139 a 51573
+build_mandelkraft_faiencedrillkit.ps1 : lignes 51575 a 52084
+build_mandelkraft_faiencefoldkit.ps1 : lignes 52086 a 52595
+build_mandelkraft_faiencegatekit.ps1 : lignes 52597 a 53106
+build_mandelkraft_faienceguardkit.ps1 : lignes 53108 a 53617
+build_mandelkraft_faienceledgerkit.ps1 : lignes 53619 a 54128
+build_mandelkraft_faiencelogkit.ps1 : lignes 54130 a 54639
+build_mandelkraft_faiencemarkkit.ps1 : lignes 54641 a 55150
+build_mandelkraft_faiencepickkit.ps1 : lignes 55152 a 55661
+build_mandelkraft_faienceplankkit.ps1 : lignes 55663 a 56172
+build_mandelkraft_faiencesealkit.ps1 : lignes 56174 a 56683
+build_mandelkraft_failoverkit.ps1 : lignes 56685 a 57110
+build_mandelkraft_failoverswitchkit.ps1 : lignes 57112 a 57749
+build_mandelkraft_failprobekit.ps1 : lignes 57751 a 58184
+build_mandelkraft_failsetkit.ps1 : lignes 58186 a 58619
+build_mandelkraft_failureatlaskit.ps1 : lignes 58621 a 58936
+build_mandelkraft_fairsharekit.ps1 : lignes 58938 a 59328
+build_mandelkraft_faisceaudrillkit.ps1 : lignes 59330 a 59842
+build_mandelkraft_faisceaufoldkit.ps1 : lignes 59844 a 60356
+build_mandelkraft_faisceaugatekit.ps1 : lignes 60358 a 60870
+build_mandelkraft_faisceauguardkit.ps1 : lignes 60872 a 61384
+build_mandelkraft_faisceauledgerkit.ps1 : lignes 61386 a 61898
+build_mandelkraft_faisceaulogkit.ps1 : lignes 61900 a 62412
+build_mandelkraft_faisceaumarkkit.ps1 : lignes 62414 a 62926
+build_mandelkraft_faisceaupickkit.ps1 : lignes 62928 a 63440
+build_mandelkraft_faisceauplankkit.ps1 : lignes 63442 a 63954
+build_mandelkraft_faisceausealkit.ps1 : lignes 63956 a 64468
+build_mandelkraft_falbaladrillkit.ps1 : lignes 64470 a 64906
+build_mandelkraft_falbalafoldkit.ps1 : lignes 64908 a 65344
+build_mandelkraft_falbalagatekit.ps1 : lignes 65346 a 65782
+build_mandelkraft_falbalaguardkit.ps1 : lignes 65784 a 66220
+build_mandelkraft_falbalaledgerkit.ps1 : lignes 66222 a 66658
+build_mandelkraft_falbalalogkit.ps1 : lignes 66660 a 67096
+build_mandelkraft_falbalamarkkit.ps1 : lignes 67098 a 67534
+build_mandelkraft_falbalapickkit.ps1 : lignes 67536 a 67972
+build_mandelkraft_falbalaplankkit.ps1 : lignes 67974 a 68410
+build_mandelkraft_falbalasealkit.ps1 : lignes 68412 a 68848
+build_mandelkraft_fallbackplankit.ps1 : lignes 68850 a 69428
+build_mandelkraft_fanaldrillkit.ps1 : lignes 69430 a 69866
+build_mandelkraft_fanalfoldkit.ps1 : lignes 69868 a 70304
+build_mandelkraft_fanalgatekit.ps1 : lignes 70306 a 70742
+build_mandelkraft_fanalguardkit.ps1 : lignes 70744 a 71180
+build_mandelkraft_fanalledgerkit.ps1 : lignes 71182 a 71618
+build_mandelkraft_fanallogkit.ps1 : lignes 71620 a 72056
+build_mandelkraft_fanalmarkkit.ps1 : lignes 72058 a 72494
+build_mandelkraft_fanalpickkit.ps1 : lignes 72496 a 72932
+build_mandelkraft_fanalplankkit.ps1 : lignes 72934 a 73370
+build_mandelkraft_fanalsealkit.ps1 : lignes 73372 a 73808
+build_mandelkraft_fanefoehnkit.ps1 : lignes 73810 a 74244
+build_mandelkraft_fanefourchekit.ps1 : lignes 74246 a 74680
+build_mandelkraft_fanegauliskit.ps1 : lignes 74682 a 75116
+build_mandelkraft_fanegrelekit.ps1 : lignes 75118 a 75552
+build_mandelkraft_faneharmattankit.ps1 : lignes 75554 a 75988
+build_mandelkraft_fanehumuskit.ps1 : lignes 75990 a 76424
+build_mandelkraft_fanejacherekit.ps1 : lignes 76426 a 76860
+build_mandelkraft_fanelevantekit.ps1 : lignes 76862 a 77296
+build_mandelkraft_faneusedrillkit.ps1 : lignes 77298 a 77810
+build_mandelkraft_faneusefoldkit.ps1 : lignes 77812 a 78324
+build_mandelkraft_faneusegatekit.ps1 : lignes 78326 a 78838
+build_mandelkraft_faneuseguardkit.ps1 : lignes 78840 a 79352
+build_mandelkraft_faneuseledgerkit.ps1 : lignes 79354 a 79866
+build_mandelkraft_faneuselogkit.ps1 : lignes 79868 a 80380
+build_mandelkraft_faneusemarkkit.ps1 : lignes 80382 a 80894
+build_mandelkraft_faneusepickkit.ps1 : lignes 80896 a 81408
+build_mandelkraft_faneuseplankkit.ps1 : lignes 81410 a 81922
+build_mandelkraft_faneusesealkit.ps1 : lignes 81924 a 82436
+build_mandelkraft_faniondrillkit.ps1 : lignes 82438 a 82950
+build_mandelkraft_fanionfoldkit.ps1 : lignes 82952 a 83464
+build_mandelkraft_faniongatekit.ps1 : lignes 83466 a 83978
+build_mandelkraft_fanionguardkit.ps1 : lignes 83980 a 84492
+build_mandelkraft_fanionledgerkit.ps1 : lignes 84494 a 85006
+build_mandelkraft_fanionlogkit.ps1 : lignes 85008 a 85520
+build_mandelkraft_fanionmarkkit.ps1 : lignes 85522 a 86034
+build_mandelkraft_fanionpickkit.ps1 : lignes 86036 a 86548
+build_mandelkraft_fanionplankkit.ps1 : lignes 86550 a 87062
+build_mandelkraft_fanionsealkit.ps1 : lignes 87064 a 87576
+build_mandelkraft_faqgenkit.ps1 : lignes 87578 a 87901
+build_mandelkraft_fardeaudrillkit.ps1 : lignes 87903 a 88415
+build_mandelkraft_fardeaufoldkit.ps1 : lignes 88417 a 88929
+build_mandelkraft_fardeaugatekit.ps1 : lignes 88931 a 89443
+build_mandelkraft_fardeauguardkit.ps1 : lignes 89445 a 89957
+build_mandelkraft_fardeauledgerkit.ps1 : lignes 89959 a 90471
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -4910,6 +4910,8 @@ class MetierEvalSuite:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var scores: Dictionary = {"traduire": 80, "resumer": 75, "corriger": 70, "outils": 85}
+	const ACTIONS: Array = ["evalsuite_run", "evalsuite_report", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"evalsuite_run": "_t_evalsuite_run", "evalsuite_report": "_t_evalsuite_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_evalsuite_run(args: Dictionary) -> Dictionary:
 		var liste: String = str(args.get("taches", "")).strip_edges()
 		if liste == "":
@@ -4929,8 +4931,6 @@ class MetierEvalSuite:
 		return "taches standardisees : " + str(scores.size())
 	func _t_evalsuite_report(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["evalsuite_run", "evalsuite_report", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"evalsuite_run": "_t_evalsuite_run", "evalsuite_report": "_t_evalsuite_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -9054,28 +9054,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "exception_declare", "id": "x1", "module": "m", "cas": "vide", "attendu": "refus"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("declare en echec")
-var r2: Dictionary = run({"action": "exception_declare", "id": "", "module": "m", "cas": "a", "attendu": "b"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("id vide accepte")
-var r3: Dictionary = run({"action": "exception_report"})
-if not bool(r3.get("ok", false)):
-	echecs += 1
-	notes.append("report en echec")
-	var rex: Dictionary = run({"action": "exception_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_exception_declare({"id": "x1", "module": "m", "cas": "vide", "attendu": "refus"})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: Exception = Exception.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("declare en echec")
+	var r2: Dictionary = _t_exception_declare({"id": "", "module": "m", "cas": "a", "attendu": "b"})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("id vide accepte")
+	var r3: Dictionary = _t_exception_report({})
+	if not bool(r3.get("ok", false)):
+		echecs += 1
+		notes.append("report en echec")
+		var rex: Dictionary = _t_exception_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: Exception = Exception.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "exceptions": exceptions, "entrees": entrees}
@@ -17628,10 +17628,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -18143,10 +18139,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -18658,10 +18650,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -19173,10 +19161,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -19688,10 +19672,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -20203,10 +20183,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -20718,10 +20694,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -21233,10 +21205,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -21748,10 +21716,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -22263,10 +22227,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
@@ -51623,10 +51583,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -52138,10 +52094,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -52653,10 +52605,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -53168,10 +53116,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -53683,10 +53627,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -54198,10 +54138,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -54713,10 +54649,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -55228,10 +55160,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -55743,10 +55671,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -56258,10 +56182,6 @@ if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
     param([string] $Chemin, [string] $Contenu)
@@ -87760,28 +87680,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "faqgen_build", "question": "Comment trier ?", "reponse": "avec fileclasskit"})
-if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("freq 1"):
-	echecs += 1
-	notes.append("entree attendue")
-var r2: Dictionary = run({"action": "faqgen_build", "question": "", "reponse": ""})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("entree vide acceptee")
-var r3: Dictionary = run({"action": "faqgen_build", "question": "Comment trier ?", "reponse": "avec fileclasskit"})
-if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("freq 2"):
-	echecs += 1
-	notes.append("frequence attendue")
-	var rex: Dictionary = run({"action": "faqgen_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_faqgen_build({"question": "Comment trier ?", "reponse": "avec fileclasskit"})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("freq 1"):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: FaqGen = FaqGen.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("entree attendue")
+	var r2: Dictionary = _t_faqgen_build({"question": "", "reponse": ""})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("entree vide acceptee")
+	var r3: Dictionary = _t_faqgen_build({"question": "Comment trier ?", "reponse": "avec fileclasskit"})
+	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("freq 2"):
+		echecs += 1
+		notes.append("frequence attendue")
+		var rex: Dictionary = _t_faqgen_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: FaqGen = FaqGen.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "faq": faq, "entrees": entrees}

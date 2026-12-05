@@ -114,28 +114,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "visionrefresh_run", "objectif": "o1", "atteint": true})
-if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("aucun ecart"):
-	echecs += 1
-	notes.append("pas d ecart attendu")
-var r2: Dictionary = run({"action": "visionrefresh_run", "objectif": ""})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("objectif vide accepte")
-var r3: Dictionary = run({"action": "visionrefresh_run", "objectif": "o2", "atteint": false})
-if not bool(r3.get("ok", false)) or (r3.get("ecarts", []) as Array).size() != 1:
-	echecs += 1
-	notes.append("ecart attendu")
-	var rex: Dictionary = run({"action": "visionrefresh_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_visionrefresh_run({"objectif": "o1", "atteint": true})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("aucun ecart"):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: VisionRefresh = VisionRefresh.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("pas d ecart attendu")
+	var r2: Dictionary = _t_visionrefresh_run({"objectif": ""})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("objectif vide accepte")
+	var r3: Dictionary = _t_visionrefresh_run({"objectif": "o2", "atteint": false})
+	if not bool(r3.get("ok", false)) or (r3.get("ecarts", []) as Array).size() != 1:
+		echecs += 1
+		notes.append("ecart attendu")
+		var rex: Dictionary = _t_visionrefresh_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: VisionRefresh = VisionRefresh.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "objectifs": objectifs, "entrees": entrees}

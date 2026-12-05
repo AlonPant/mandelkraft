@@ -33,6 +33,8 @@ class MetierJsonlKit:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["jsonl_add", "jsonl_tail", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"jsonl_add": "_t_jsonl_add", "jsonl_tail": "_t_jsonl_tail", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_jsonl_add(args: Dictionary) -> Dictionary:
 		var ligne: String = str(args.get("ligne", "")).strip_edges()
 		if ligne == "":
@@ -62,8 +64,6 @@ class MetierJsonlKit:
 		return {"ok": true, "resultat": "\n".join(parties), "error": ""}
 	func detail_rapport() -> String:
 		return "journal JSONL : " + str(entrees.size()) + "/" + str(PLAFOND) + " ligne(s)"
-	const ACTIONS: Array = ["jsonl_add", "jsonl_tail", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"jsonl_add": "_t_jsonl_add", "jsonl_tail": "_t_jsonl_tail", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

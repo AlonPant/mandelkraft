@@ -33,6 +33,8 @@ class MetierDupFile:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["dupfile_scan", "dupfile_list", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"dupfile_scan": "_t_dupfile_scan", "dupfile_list": "_t_dupfile_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_dupfile_scan(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("fichiers", "")).strip_edges()
 		if txt == "":
@@ -62,8 +64,6 @@ class MetierDupFile:
 		return "scans de doublons : " + str(entrees.size())
 	func _t_dupfile_list(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["dupfile_scan", "dupfile_list", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"dupfile_scan": "_t_dupfile_scan", "dupfile_list": "_t_dupfile_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

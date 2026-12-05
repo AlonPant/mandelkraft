@@ -33,6 +33,8 @@ class MetierDocsBuild:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["docsbuild_set", "docsbuild_build", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"docsbuild_set": "_t_docsbuild_set", "docsbuild_build": "_t_docsbuild_build", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_docsbuild_set(args: Dictionary) -> Dictionary:
 		var formats: Array = []
 		var formats_txt: String = str(args.get("formats", "")).strip_edges()
@@ -56,8 +58,6 @@ class MetierDocsBuild:
 		return {"ok": true, "resultat": "documentation preparee : " + ", ".join(formats), "error": ""}
 	func detail_rapport() -> String:
 		return "builds de documentation : " + str(entrees.size())
-	const ACTIONS: Array = ["docsbuild_set", "docsbuild_build", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"docsbuild_set": "_t_docsbuild_set", "docsbuild_build": "_t_docsbuild_build", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

@@ -33,6 +33,8 @@ class MetierLocExport:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["locexport_set", "locexport_export", "locexport_import", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"locexport_set": "_t_locexport_set", "locexport_export": "_t_locexport_export", "locexport_import": "_t_locexport_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_locexport_set(args: Dictionary) -> Dictionary:
 		var langue: String = str(args.get("langue", "")).strip_edges().to_lower()
 		var cle: String = str(args.get("cle", "")).strip_edges()
@@ -73,8 +75,6 @@ class MetierLocExport:
 		return {"ok": true, "resultat": str(n) + " cle(s) importee(s) en " + langue, "error": ""}
 	func detail_rapport() -> String:
 		return "langues : " + str(config.size())
-	const ACTIONS: Array = ["locexport_set", "locexport_export", "locexport_import", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"locexport_set": "_t_locexport_set", "locexport_export": "_t_locexport_export", "locexport_import": "_t_locexport_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

@@ -19,6 +19,8 @@ class MetierMissionRepo:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var templates: Dictionary = {}
+	const ACTIONS: Array = ["missionrepo_list", "missionrepo_run", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"missionrepo_list": "_t_missionrepo_list", "missionrepo_run": "_t_missionrepo_run", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func enregistrer(nom: String, objectif: String) -> void:
 		templates[nom] = objectif
 	func _t_missionrepo_run(args: Dictionary) -> Dictionary:
@@ -45,8 +47,6 @@ class MetierMissionRepo:
 			i += 1
 		if parties.is_empty(): return {"ok": true, "resultat": "(vide)", "error": ""}
 		return {"ok": true, "resultat": "\n".join(parties), "error": ""}
-	const ACTIONS: Array = ["missionrepo_list", "missionrepo_run", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"missionrepo_list": "_t_missionrepo_list", "missionrepo_run": "_t_missionrepo_run", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

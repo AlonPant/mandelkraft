@@ -6895,28 +6895,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "timebox_set", "tache": "tri", "budget": 20, "consomme": 5})
-if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("5/20"):
-	echecs += 1
-	notes.append("boite attendue")
-var r2: Dictionary = run({"action": "timebox_set", "tache": "x", "budget": 0})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("budget nul accepte")
-var r3: Dictionary = run({"action": "timebox_status", "tache": "inconnue"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("tache inconnue acceptee")
-	var rex: Dictionary = run({"action": "timebox_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_timebox_set({"tache": "tri", "budget": 20, "consomme": 5})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("5/20"):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: TimeBox = TimeBox.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("boite attendue")
+	var r2: Dictionary = _t_timebox_set({"tache": "x", "budget": 0})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("budget nul accepte")
+	var r3: Dictionary = _t_timebox_status({"tache": "inconnue"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("tache inconnue acceptee")
+		var rex: Dictionary = _t_timebox_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: TimeBox = TimeBox.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "boites": boites, "entrees": entrees}
@@ -8135,28 +8135,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "timeoutlib_set", "type": "inf", "delai": 5000})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("set en echec")
-var r2: Dictionary = run({"action": "timeoutlib_set", "type": "inf", "delai": DELAI_MIN - 1})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("delai hors bornes accepte")
-var r3: Dictionary = run({"action": "timeoutlib_get", "type": "inconnu"})
-if not bool(r3.get("ok", false)) or int(r3.get("delai", -1)) != DELAI_DEFAUT:
-	echecs += 1
-	notes.append("defaut attendu")
-	var rex: Dictionary = run({"action": "timeoutlib_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_timeoutlib_set({"type": "inf", "delai": 5000})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: TimeoutLib = TimeoutLib.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("set en echec")
+	var r2: Dictionary = _t_timeoutlib_set({"type": "inf", "delai": DELAI_MIN - 1})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("delai hors bornes accepte")
+	var r3: Dictionary = _t_timeoutlib_get({"type": "inconnu"})
+	if not bool(r3.get("ok", false)) or int(r3.get("delai", -1)) != DELAI_DEFAUT:
+		echecs += 1
+		notes.append("defaut attendu")
+		var rex: Dictionary = _t_timeoutlib_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: TimeoutLib = TimeoutLib.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "delais": delais, "observations": observations, "entrees": entrees}
@@ -8853,7 +8853,7 @@ class MetierTimeReportKit:
 			var objet: Dictionary = {"nom": nom_os, "briques": echafaudage.size(), "poids_total": poids_total, "os": echafaudage}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 			return res
-# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
 		if methode == "":
@@ -9016,9 +9016,9 @@ class MetierTimeReportKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-	var items: Array = []
-	var liens: Dictionary = {}
-	var purgees: int = 0
+		var items: Array = []
+		var liens: Dictionary = {}
+		var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "timereportkit_new")).strip_edges()
@@ -10794,7 +10794,7 @@ class MetierTimingChaosKit:
 			var objet: Dictionary = {"cle": cle, "valeur": valeur, "taille": registre.size()}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 			return res
-# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
 		if methode == "":
@@ -10957,9 +10957,9 @@ class MetierTimingChaosKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-	var items: Array = []
-	var liens: Dictionary = {}
-	var purgees: int = 0
+		var items: Array = []
+		var liens: Dictionary = {}
+		var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "timingchaoskit_new")).strip_edges()
@@ -44444,7 +44444,7 @@ class MetierToneCheckKit:
 			}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 			return res
-# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
 		if methode == "":
@@ -44607,9 +44607,9 @@ class MetierToneCheckKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-	var items: Array = []
-	var liens: Dictionary = {}
-	var purgees: int = 0
+		var items: Array = []
+		var liens: Dictionary = {}
+		var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "tonecheckkit_new")).strip_edges()
@@ -55190,28 +55190,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "toolalias_add", "alias": "pk", "canonique": "patchkit"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("add en echec")
-var r2: Dictionary = run({"action": "toolalias_add", "alias": "pk", "canonique": "autre"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("ambiguite acceptee")
-var r3: Dictionary = run({"action": "toolalias_resolve", "alias": "pk"})
-if not bool(r3.get("ok", false)) or str(r3.get("canonique", "")) != "patchkit":
-	echecs += 1
-	notes.append("resolution attendue")
-	var rex: Dictionary = run({"action": "toolalias_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_toolalias_add({"alias": "pk", "canonique": "patchkit"})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolAlias = ToolAlias.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("add en echec")
+	var r2: Dictionary = _t_toolalias_add({"alias": "pk", "canonique": "autre"})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("ambiguite acceptee")
+	var r3: Dictionary = _t_toolalias_resolve({"alias": "pk"})
+	if not bool(r3.get("ok", false)) or str(r3.get("canonique", "")) != "patchkit":
+		echecs += 1
+		notes.append("resolution attendue")
+		var rex: Dictionary = _t_toolalias_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolAlias = ToolAlias.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "alias": alias, "entrees": entrees}
@@ -55920,28 +55920,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "tooldiff_compare", "avant": ["a", "b"], "apres": ["b", "c"], "dispatch": ["b", "c"]})
-if not bool(r1.get("ok", false)) or (r1.get("ajoutes", []) as Array) != ["c"]:
-	echecs += 1
-	notes.append("ajout c attendu")
-var r2: Dictionary = run({"action": "tooldiff_compare", "avant": [], "apres": []})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("versions vides acceptees")
-var r3: Dictionary = run({"action": "tooldiff_compare", "avant": ["a"], "apres": ["a"], "dispatch": []})
-if not str(r3.get("resultat", "")).contains("inchanges : 1"):
-	echecs += 1
-	notes.append("inchange attendu")
-	var rex: Dictionary = run({"action": "tooldiff_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_tooldiff_compare({"avant": ["a", "b"], "apres": ["b", "c"], "dispatch": ["b", "c"]})
+	if not bool(r1.get("ok", false)) or (r1.get("ajoutes", []) as Array) != ["c"]:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolDiff = ToolDiff.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("ajout c attendu")
+	var r2: Dictionary = _t_tooldiff_compare({"avant": [], "apres": []})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("versions vides acceptees")
+	var r3: Dictionary = _t_tooldiff_compare({"avant": ["a"], "apres": ["a"], "dispatch": []})
+	if not str(r3.get("resultat", "")).contains("inchanges : 1"):
+		echecs += 1
+		notes.append("inchange attendu")
+		var rex: Dictionary = _t_tooldiff_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolDiff = ToolDiff.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "historique": historique, "entrees": entrees}
@@ -56244,28 +56244,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "toolecho_call", "tool": "patch", "arguments": {"fichier": "a"}, "attendus": ["fichier"]})
-if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("conforme"):
-	echecs += 1
-	notes.append("echo conforme attendu")
-var r2: Dictionary = run({"action": "toolecho_call", "tool": ""})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("tool vide accepte")
-var r3: Dictionary = run({"action": "toolecho_call", "tool": "x", "arguments": {}, "attendus": ["a"]})
-if str(r3.get("resultat", "")).contains("conforme"):
-	echecs += 1
-	notes.append("cle manquante non detectee")
-	var rex: Dictionary = run({"action": "toolecho_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_toolecho_call({"tool": "patch", "arguments": {"fichier": "a"}, "attendus": ["fichier"]})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("conforme"):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolEcho = ToolEcho.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("echo conforme attendu")
+	var r2: Dictionary = _t_toolecho_call({"tool": ""})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("tool vide accepte")
+	var r3: Dictionary = _t_toolecho_call({"tool": "x", "arguments": {}, "attendus": ["a"]})
+	if str(r3.get("resultat", "")).contains("conforme"):
+		echecs += 1
+		notes.append("cle manquante non detectee")
+		var rex: Dictionary = _t_toolecho_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolEcho = ToolEcho.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "journal": journal, "entrees": entrees}
@@ -56586,28 +56586,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "toolerrorcode_add", "tool": "patch", "code": "E1", "message_fr": "fichier absent", "message_en": "file missing", "remede": "verifier le chemin"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("add en echec")
-var r2: Dictionary = run({"action": "toolerrorcode_lookup", "tool": "patch", "code": "E1"})
-if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("file missing"):
-	echecs += 1
-	notes.append("lookup attendu")
-var r3: Dictionary = run({"action": "toolerrorcode_lookup", "tool": "patch", "code": "E9"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("code inconnu accepte")
-	var rex: Dictionary = run({"action": "toolerrorcode_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_toolerrorcode_add({"tool": "patch", "code": "E1", "message_fr": "fichier absent", "message_en": "file missing", "remede": "verifier le chemin"})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolErrorCode = ToolErrorCode.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("add en echec")
+	var r2: Dictionary = _t_toolerrorcode_lookup({"tool": "patch", "code": "E1"})
+	if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("file missing"):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("lookup attendu")
+	var r3: Dictionary = _t_toolerrorcode_lookup({"tool": "patch", "code": "E9"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("code inconnu accepte")
+		var rex: Dictionary = _t_toolerrorcode_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolErrorCode = ToolErrorCode.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "codes": codes, "entrees": entrees}
@@ -56930,28 +56930,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "toolgraph_build", "sequence": ["aide", "patch", "verdict"]})
-if not bool(r1.get("ok", false)) or int(r1.get("aretes", 0)) != 2:
-	echecs += 1
-	notes.append("arretes attendus : 2")
-var r2: Dictionary = run({"action": "toolgraph_build", "sequence": []})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("sequence vide acceptee")
-var r3: Dictionary = run({"action": "toolgraph_build", "sequence": ["aide"]})
-if not bool(r3.get("ok", false)) or int(r3.get("aretes", 0)) != 2:
-	echecs += 1
-	notes.append("sequence singleton sans arrete")
-	var rex: Dictionary = run({"action": "toolgraph_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_toolgraph_build({"sequence": ["aide", "patch", "verdict"]})
+	if not bool(r1.get("ok", false)) or int(r1.get("aretes", 0)) != 2:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolGraph = ToolGraph.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("arretes attendus : 2")
+	var r2: Dictionary = _t_toolgraph_build({"sequence": []})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("sequence vide acceptee")
+	var r3: Dictionary = _t_toolgraph_build({"sequence": ["aide"]})
+	if not bool(r3.get("ok", false)) or int(r3.get("aretes", 0)) != 2:
+		echecs += 1
+		notes.append("sequence singleton sans arrete")
+		var rex: Dictionary = _t_toolgraph_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolGraph = ToolGraph.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "sequences": sequences, "aretes": aretes, "entrees": entrees}
@@ -57273,29 +57273,29 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-enregistrer_appel("patch", {"fichier": "a.txt"}, "OK: ecrit", 12)
-var r1: Dictionary = run({"action": "toolinspect_show", "tool": "patch"})
-if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("OK: ecrit"):
-	echecs += 1
-	notes.append("show attendu")
-var r2: Dictionary = run({"action": "toolinspect_replay", "tool": "patch"})
-if not bool(r2.get("ok", false)) or not r2.has("arguments"):
-	echecs += 1
-	notes.append("replay attendu")
-var r3: Dictionary = run({"action": "toolinspect_show", "tool": "inconnu"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("tool sans appel accepte")
-	var rex: Dictionary = run({"action": "toolinspect_export"})
-	if not bool(rex.get("ok", false)):
+	enregistrer_appel("patch", {"fichier": "a.txt"}, "OK: ecrit", 12)
+	var r1: Dictionary = _t_toolinspect_show({"tool": "patch"})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("OK: ecrit"):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolInspect = ToolInspect.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("show attendu")
+	var r2: Dictionary = _t_toolinspect_replay({"tool": "patch"})
+	if not bool(r2.get("ok", false)) or not r2.has("arguments"):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("replay attendu")
+	var r3: Dictionary = _t_toolinspect_show({"tool": "inconnu"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("tool sans appel accepte")
+		var rex: Dictionary = _t_toolinspect_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolInspect = ToolInspect.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "historique": historique, "entrees": entrees}
@@ -57616,28 +57616,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "toolperf_record", "tool": "patch", "duree": 120})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("record en echec")
-var r2: Dictionary = run({"action": "toolperf_record", "tool": "x", "duree": -1})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("duree negative acceptee")
-var r3: Dictionary = run({"action": "toolperf_report"})
-if not bool(r3.get("ok", false)):
-	echecs += 1
-	notes.append("report en echec")
-	var rex: Dictionary = run({"action": "toolperf_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_toolperf_record({"tool": "patch", "duree": 120})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolPerf = ToolPerf.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("record en echec")
+	var r2: Dictionary = _t_toolperf_record({"tool": "x", "duree": -1})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("duree negative acceptee")
+	var r3: Dictionary = _t_toolperf_report({})
+	if not bool(r3.get("ok", false)):
+		echecs += 1
+		notes.append("report en echec")
+		var rex: Dictionary = _t_toolperf_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolPerf = ToolPerf.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "mesures": mesures, "entrees": entrees}
@@ -57952,28 +57952,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "toolresult_check", "domaine": "fichiers", "resultat": {"ok": true, "resultat": "r", "error": ""}})
-if not bool(r1.get("ok", false)) or not bool(r1.get("conforme", false)):
-	echecs += 1
-	notes.append("resultat universel attendu conforme")
-var r2: Dictionary = run({"action": "toolresult_check", "domaine": "fichiers", "resultat": {"ok": true}})
-if bool(r2.get("conforme", true)):
-	echecs += 1
-	notes.append("champs manquants non detectes")
-var r3: Dictionary = run({"action": "toolresult_check", "domaine": "", "resultat": {}})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("domaine vide accepte")
-	var rex: Dictionary = run({"action": "toolresult_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_toolresult_check({"domaine": "fichiers", "resultat": {"ok": true, "resultat": "r", "error": ""}})
+	if not bool(r1.get("ok", false)) or not bool(r1.get("conforme", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolResult = ToolResult.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("resultat universel attendu conforme")
+	var r2: Dictionary = _t_toolresult_check({"domaine": "fichiers", "resultat": {"ok": true}})
+	if bool(r2.get("conforme", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("champs manquants non detectes")
+	var r3: Dictionary = _t_toolresult_check({"domaine": "", "resultat": {}})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("domaine vide accepte")
+		var rex: Dictionary = _t_toolresult_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolResult = ToolResult.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "normes": normes, "non_conformites": non_conformites, "entrees": entrees}
@@ -59789,7 +59789,7 @@ class MetierTooltipDeckKit:
 			var objet: Dictionary = {"cle": cle, "valeur": valeur, "taille": registre.size()}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 			return res
-# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
 		if methode == "":
@@ -59952,9 +59952,9 @@ class MetierTooltipDeckKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-	var items: Array = []
-	var liens: Dictionary = {}
-	var purgees: int = 0
+		var items: Array = []
+		var liens: Dictionary = {}
+		var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "tooltipdeckkit_new")).strip_edges()
@@ -60659,28 +60659,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "toolversion_bump", "tool": "patch", "signature": "fichier:string", "note": "creation"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("bump en echec")
-var r2: Dictionary = run({"action": "toolversion_show", "tool": "patch"})
-if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("v2"):
-	echecs += 1
-	notes.append("show attendu en v2")
-var r3: Dictionary = run({"action": "toolversion_show", "tool": "inconnu"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("tool inconnu accepte")
-	var rex: Dictionary = run({"action": "toolversion_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_toolversion_bump({"tool": "patch", "signature": "fichier:string", "note": "creation"})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolVersion = ToolVersion.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("bump en echec")
+	var r2: Dictionary = _t_toolversion_show({"tool": "patch"})
+	if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("v2"):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("show attendu en v2")
+	var r3: Dictionary = _t_toolversion_show({"tool": "inconnu"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("tool inconnu accepte")
+		var rex: Dictionary = _t_toolversion_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolVersion = ToolVersion.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "versions": versions, "signatures": signatures, "changelogs": changelogs, "entrees": entrees}

@@ -18,6 +18,8 @@ class MetierConvLint:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["convlint_check", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"convlint_check": "_t_convlint_check", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _walrus() -> String:
 		return char(58) + char(61)
 	func _t_convlint_check(args: Dictionary) -> Dictionary:
@@ -46,8 +48,6 @@ class MetierConvLint:
 		return {"ok": true, "resultat": "\n".join(problemes.slice(0, 10)), "error": ""}
 	func detail_rapport() -> String:
 		return "lint des conventions : ascii, walrus, indentation, mots cles"
-	const ACTIONS: Array = ["convlint_check", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"convlint_check": "_t_convlint_check", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

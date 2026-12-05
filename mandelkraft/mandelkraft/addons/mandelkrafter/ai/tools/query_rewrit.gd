@@ -109,28 +109,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "queryrewrit_rewrite", "requete": "bug rendu", "type": "expansion"})
-if not bool(r1.get("ok", false)) or not str(r1.get("reecrite", "")).contains("details"):
-	echecs += 1
-	notes.append("expansion attendue")
-var r2: Dictionary = run({"action": "queryrewrit_rewrite", "requete": "x", "type": "magie"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("type inconnu accepte")
-var r3: Dictionary = run({"action": "queryrewrit_stats"})
-if not bool(r3.get("ok", false)):
-	echecs += 1
-	notes.append("stats en echec")
-	var rex: Dictionary = run({"action": "queryrewrit_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_queryrewrit_rewrite({"requete": "bug rendu", "type": "expansion"})
+	if not bool(r1.get("ok", false)) or not str(r1.get("reecrite", "")).contains("details"):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: QueryRewrit = QueryRewrit.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("expansion attendue")
+	var r2: Dictionary = _t_queryrewrit_rewrite({"requete": "x", "type": "magie"})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("type inconnu accepte")
+	var r3: Dictionary = _t_queryrewrit_stats({})
+	if not bool(r3.get("ok", false)):
+		echecs += 1
+		notes.append("stats en echec")
+		var rex: Dictionary = _t_queryrewrit_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: QueryRewrit = QueryRewrit.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "reformulations": reformulations, "stats_adoption": stats_adoption, "entrees": entrees}

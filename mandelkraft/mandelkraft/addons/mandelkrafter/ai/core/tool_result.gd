@@ -82,28 +82,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "toolresult_check", "domaine": "fichiers", "resultat": {"ok": true, "resultat": "r", "error": ""}})
-if not bool(r1.get("ok", false)) or not bool(r1.get("conforme", false)):
-	echecs += 1
-	notes.append("resultat universel attendu conforme")
-var r2: Dictionary = run({"action": "toolresult_check", "domaine": "fichiers", "resultat": {"ok": true}})
-if bool(r2.get("conforme", true)):
-	echecs += 1
-	notes.append("champs manquants non detectes")
-var r3: Dictionary = run({"action": "toolresult_check", "domaine": "", "resultat": {}})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("domaine vide accepte")
-	var rex: Dictionary = run({"action": "toolresult_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_toolresult_check({"domaine": "fichiers", "resultat": {"ok": true, "resultat": "r", "error": ""}})
+	if not bool(r1.get("ok", false)) or not bool(r1.get("conforme", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ToolResult = ToolResult.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("resultat universel attendu conforme")
+	var r2: Dictionary = _t_toolresult_check({"domaine": "fichiers", "resultat": {"ok": true}})
+	if bool(r2.get("conforme", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("champs manquants non detectes")
+	var r3: Dictionary = _t_toolresult_check({"domaine": "", "resultat": {}})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("domaine vide accepte")
+		var rex: Dictionary = _t_toolresult_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ToolResult = ToolResult.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "normes": normes, "non_conformites": non_conformites, "entrees": entrees}

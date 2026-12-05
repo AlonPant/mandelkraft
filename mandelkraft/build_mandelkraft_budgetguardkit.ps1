@@ -35,6 +35,8 @@ class MetierBudgetGuard:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var consommation: Dictionary = {"tours": 0, "tokens": 0, "secondes": 0.0}
+	const ACTIONS: Array = ["budgetguard_status", "budgetguard_set", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"budgetguard_status": "_t_budgetguard_status", "budgetguard_set": "_t_budgetguard_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func consommer(tours: int, tokens: int, secondes: float) -> Dictionary:
 		consommation["tours"] = int(consommation["tours"]) + tours
 		consommation["tokens"] = int(consommation["tokens"]) + tokens
@@ -55,8 +57,6 @@ class MetierBudgetGuard:
 		config["tours_max"] = valeur
 		_sauver()
 		return {"ok": true, "resultat": "tours_max : " + str(valeur), "error": ""}
-	const ACTIONS: Array = ["budgetguard_status", "budgetguard_set", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"budgetguard_status": "_t_budgetguard_status", "budgetguard_set": "_t_budgetguard_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

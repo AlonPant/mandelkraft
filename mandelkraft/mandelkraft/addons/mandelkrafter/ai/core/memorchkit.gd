@@ -21,6 +21,8 @@ class MetierMemOrch:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var sondes: Dictionary = {}
+	const ACTIONS: Array = ["memorch_status", "memorch_decide", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"memorch_status": "_t_memorch_status", "memorch_decide": "_t_memorch_decide", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func declarer_sonde(nom: String, libre_mo: float) -> void:
 		sondes[nom] = libre_mo
 	func _t_memorch_decide(args: Dictionary) -> Dictionary:
@@ -55,8 +57,6 @@ class MetierMemOrch:
 		return "sondes : " + ", ".join(parties)
 	func _t_memorch_status(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": rapport(), "error": ""}
-	const ACTIONS: Array = ["memorch_status", "memorch_decide", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"memorch_status": "_t_memorch_status", "memorch_decide": "_t_memorch_decide", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

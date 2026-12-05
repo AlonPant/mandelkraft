@@ -91,28 +91,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "inputcheck_audit", "declarees": ["saut", "tir"], "utilisees": ["saut", "tir"], "touches": {"saut": "Espace", "tir": "Clic"}})
-if not bool(r1.get("ok", false)) or int(r1.get("orphelins", []).size()) != 0 or int(r1.get("doublons", []).size()) != 0:
-	echecs += 1
-	notes.append("audit sain attendu")
-var r2: Dictionary = run({"action": "inputcheck_audit", "declarees": ["saut", "inutile"], "utilisees": ["saut"], "touches": {}})
-if not bool(r2.get("ok", false)) or int(r2.get("orphelins", []).size()) != 1:
-	echecs += 1
-	notes.append("orphelin attendu")
-var r3: Dictionary = run({"action": "inputcheck_audit", "declarees": ["a", "b"], "utilisees": ["a", "b"], "touches": {"a": "X", "b": "X"}})
-if not bool(r3.get("ok", false)) or int(r3.get("doublons", []).size()) != 1:
-	echecs += 1
-	notes.append("doublon de touche attendu")
-	var rex: Dictionary = run({"action": "inputcheck_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_inputcheck_audit({"declarees": ["saut", "tir"], "utilisees": ["saut", "tir"], "touches": {"saut": "Espace", "tir": "Clic"}})
+	if not bool(r1.get("ok", false)) or int(r1.get("orphelins", []).size()) != 0 or int(r1.get("doublons", []).size()) != 0:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: InputCheck = InputCheck.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("audit sain attendu")
+	var r2: Dictionary = _t_inputcheck_audit({"declarees": ["saut", "inutile"], "utilisees": ["saut"], "touches": {}})
+	if not bool(r2.get("ok", false)) or int(r2.get("orphelins", []).size()) != 1:
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("orphelin attendu")
+	var r3: Dictionary = _t_inputcheck_audit({"declarees": ["a", "b"], "utilisees": ["a", "b"], "touches": {"a": "X", "b": "X"}})
+	if not bool(r3.get("ok", false)) or int(r3.get("doublons", []).size()) != 1:
+		echecs += 1
+		notes.append("doublon de touche attendu")
+		var rex: Dictionary = _t_inputcheck_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: InputCheck = InputCheck.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}

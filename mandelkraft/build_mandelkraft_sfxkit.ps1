@@ -97,7 +97,7 @@ func run(args: Dictionary) -> Dictionary:
 	var taille: int = ENTETE + donnees.size()
 	return {"ok": true, "dest": dest, "octets": taille, "resultat": "WAV " + type + " ecrit : " + dest + " (" + str(duree_ms) + " ms, " + str(taille) + " octets, graine " + str(_rng.seed) + ")"}
 
-var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 ## ecriture atomique : tmp puis rename.
 func _sauver_wav(pcm: PackedByteArray, dest: String) -> bool:

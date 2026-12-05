@@ -18,6 +18,8 @@ class MetierModelCard:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["modelcard_show", "modelcard_update", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"modelcard_show": "_t_modelcard_show", "modelcard_update": "_t_modelcard_update", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_modelcard_update(args: Dictionary) -> Dictionary:
 		var modele: String = str(args.get("modele", "")).strip_edges()
 		if modele == "":
@@ -43,8 +45,6 @@ class MetierModelCard:
 		return {"ok": true, "resultat": modele + " : " + str(config[modele]), "error": ""}
 	func detail_rapport() -> String:
 		return "fiches modeles : " + str(config.size())
-	const ACTIONS: Array = ["modelcard_show", "modelcard_update", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"modelcard_show": "_t_modelcard_show", "modelcard_update": "_t_modelcard_update", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

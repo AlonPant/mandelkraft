@@ -157,28 +157,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "feedbackweight_update", "texte": "toujours tester", "event": "confirme"})
-if not bool(r1.get("ok", false)) or int(r1.get("poids", 0)) != POIDS_DEFAUT + PAS_DEFAUT:
-	echecs += 1
-	notes.append("confirmation attendue")
-var r2: Dictionary = run({"action": "feedbackweight_update", "texte": "x", "event": "peutetre"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("event inconnu accepte")
-var r3: Dictionary = run({"action": "feedbackweight_list"})
-if not bool(r3.get("ok", false)):
-	echecs += 1
-	notes.append("list en echec")
-	var rex: Dictionary = run({"action": "feedbackweight_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_feedbackweight_update({"texte": "toujours tester", "event": "confirme"})
+	if not bool(r1.get("ok", false)) or int(r1.get("poids", 0)) != POIDS_DEFAUT + PAS_DEFAUT:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: FeedbackWeight = FeedbackWeight.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("confirmation attendue")
+	var r2: Dictionary = _t_feedbackweight_update({"texte": "x", "event": "peutetre"})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("event inconnu accepte")
+	var r3: Dictionary = _t_feedbackweight_list({})
+	if not bool(r3.get("ok", false)):
+		echecs += 1
+		notes.append("list en echec")
+		var rex: Dictionary = _t_feedbackweight_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: FeedbackWeight = FeedbackWeight.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "lecons": lecons, "compteur": compteur, "entrees": entrees}

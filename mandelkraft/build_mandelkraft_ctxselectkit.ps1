@@ -33,6 +33,8 @@ class MetierCtxSelect:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["ctxselect_pick", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"ctxselect_pick": "_t_ctxselect_pick", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_ctxselect_pick(args: Dictionary) -> Dictionary:
 		var candidats_txt: String = str(args.get("candidats", "")).strip_edges()
 		var requete: String = str(args.get("requete", "")).strip_edges().to_lower()
@@ -60,8 +62,6 @@ class MetierCtxSelect:
 		return int(a[0]) > int(b[0])
 	func detail_rapport() -> String:
 		return "selection de contexte : scoring lexical + fraicheur + taille"
-	const ACTIONS: Array = ["ctxselect_pick", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"ctxselect_pick": "_t_ctxselect_pick", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

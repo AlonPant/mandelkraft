@@ -200,11 +200,11 @@ func test_enri_rapport() -> bool:
 		return false
 	var criteres: Dictionary = rapport.get("criteres", {})
 	return int(criteres.get("couverts", -1)) == 5 and not str(rapport.get("domaine", "")).is_empty()
-var _entrees: Dictionary = {}
-var _batch_en_cours: bool = false
-var _historique: Array = []
-var _nb_ecrits: int = 0
-var _nb_expires: int = 0
+	var _entrees: Dictionary = {}
+	var _batch_en_cours: bool = false
+	var _historique: Array = []
+	var _nb_ecrits: int = 0
+	var _nb_expires: int = 0
 func _note(action: String, cle: String) -> void:
 	if not _historique.is_empty() and str(_historique[_historique.size() - 1]["a"]) == action and str(_historique[_historique.size() - 1]["c"]) == cle: return
 	_historique.append({"a": action, "c": cle, "t": Time.get_ticks_msec()})

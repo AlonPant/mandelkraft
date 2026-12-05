@@ -19,6 +19,8 @@ class MetierDataMig:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var etapes: Array = []
+	const ACTIONS: Array = ["datamig_declare", "datamig_run", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"datamig_declare": "_t_datamig_declare", "datamig_run": "_t_datamig_run", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_datamig_declare(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("etapes", "")).strip_edges()
 		if txt == "":
@@ -44,8 +46,6 @@ class MetierDataMig:
 		return {"ok": true, "resultat": " ; ".join(parties), "error": ""}
 	func detail_rapport() -> String:
 		return "migrations appliquees : " + str(entrees.size()) + ", etapes declarees : " + str(etapes.size())
-	const ACTIONS: Array = ["datamig_declare", "datamig_run", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"datamig_declare": "_t_datamig_declare", "datamig_run": "_t_datamig_run", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

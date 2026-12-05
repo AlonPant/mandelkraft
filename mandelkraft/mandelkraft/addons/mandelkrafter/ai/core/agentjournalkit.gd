@@ -18,6 +18,8 @@ class MetierAgentJournal:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["agentjournal_add", "agentjournal_read", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"agentjournal_add": "_t_agentjournal_add", "agentjournal_read": "_t_agentjournal_read", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func detail_rapport() -> String:
 		return "journal des missions : " + str(entrees.size()) + "/" + str(PLAFOND) + " entrees"
 	func _t_agentjournal_add(args: Dictionary) -> Dictionary:
@@ -43,8 +45,6 @@ class MetierAgentJournal:
 			i += 1
 		if parties.is_empty(): return {"ok": true, "resultat": "(vide)", "error": ""}
 		return {"ok": true, "resultat": "\n".join(parties), "error": ""}
-	const ACTIONS: Array = ["agentjournal_add", "agentjournal_read", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"agentjournal_add": "_t_agentjournal_add", "agentjournal_read": "_t_agentjournal_read", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

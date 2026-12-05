@@ -19,6 +19,8 @@ class MetierErrDict:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	const BASE: Dictionary = {"walrus": "inference walrus interdite dans tout le projet", "cannot infer": "variable non typee : typer explicitement en Godot 4", "hides an autoload": "class_name identique a un autoload : supprimer le class_name", "expression manquante": "frontmatter colle dans le ps1 : ne garder que le corps"}
+	const ACTIONS: Array = ["errdict_lookup", "errdict_add", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"errdict_lookup": "_t_errdict_lookup", "errdict_add": "_t_errdict_add", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_errdict_lookup(args: Dictionary) -> Dictionary:
 		var mot: String = str(args.get("mot", "")).strip_edges().to_lower()
 		if mot == "":
@@ -43,8 +45,6 @@ class MetierErrDict:
 		return {"ok": true, "resultat": "entree ajoutee : " + mot, "error": ""}
 	func detail_rapport() -> String:
 		return "dictionnaire d erreurs : " + str(BASE.size()) + " de base + " + str(config.size()) + " personnelle(s)"
-	const ACTIONS: Array = ["errdict_lookup", "errdict_add", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"errdict_lookup": "_t_errdict_lookup", "errdict_add": "_t_errdict_add", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

@@ -142,28 +142,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "escalation_define", "domaine": "patch", "niveau_max": 3, "echecs_requis": 2})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("define en echec")
-var r2: Dictionary = run({"action": "escalation_define", "domaine": "x", "niveau_max": NIVEAU_MAX + 1})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("niveau_max hors bornes accepte")
-var r3: Dictionary = run({"action": "escalation_raise", "domaine": "inconnu"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("domaine inconnu accepte")
-	var rex: Dictionary = run({"action": "escalation_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_escalation_define({"domaine": "patch", "niveau_max": 3, "echecs_requis": 2})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: Escalation = Escalation.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("define en echec")
+	var r2: Dictionary = _t_escalation_define({"domaine": "x", "niveau_max": NIVEAU_MAX + 1})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("niveau_max hors bornes accepte")
+	var r3: Dictionary = _t_escalation_raise({"domaine": "inconnu"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("domaine inconnu accepte")
+		var rex: Dictionary = _t_escalation_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: Escalation = Escalation.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "niveaux": niveaux, "journal": journal, "entrees": entrees}

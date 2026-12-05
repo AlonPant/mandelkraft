@@ -18,6 +18,8 @@ class MetierDistCheck:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["distcheck_set", "distcheck_eval", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"distcheck_set": "_t_distcheck_set", "distcheck_eval": "_t_distcheck_eval", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_distcheck_set(args: Dictionary) -> Dictionary:
 		var critere: String = str(args.get("critere", "")).strip_edges()
 		if critere == "":
@@ -46,8 +48,6 @@ class MetierDistCheck:
 	func detail_rapport() -> String:
 		var n_crit: int = maxi(0, config.size() - 1)
 		return "criteres declares : " + str(n_crit)
-	const ACTIONS: Array = ["distcheck_set", "distcheck_eval", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"distcheck_set": "_t_distcheck_set", "distcheck_eval": "_t_distcheck_eval", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

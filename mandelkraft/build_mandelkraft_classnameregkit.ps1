@@ -131,28 +131,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "classnamereg_scan", "classes": {"a.gd": "MaClasse"}, "autoloads": []})
-if not bool(r1.get("ok", false)) or int(r1.get("doublons", []).size()) != 0 or int(r1.get("collisions", []).size()) != 0:
-	echecs += 1
-	notes.append("classe valide attendue")
-var r2: Dictionary = run({"action": "classnamereg_scan", "classes": {"a.gd": "X", "b.gd": "X"}})
-if not bool(r2.get("ok", false)) or int(r2.get("doublons", []).size()) != 1:
-	echecs += 1
-	notes.append("doublon attendu")
-var r3: Dictionary = run({"action": "classnamereg_scan", "classes": {"a.gd": "ma_classe"}, "autoloads": []})
-if not bool(r3.get("ok", false)) or int(r3.get("conventions", []).size()) != 1:
-	echecs += 1
-	notes.append("convention attendue")
-	var rex: Dictionary = run({"action": "classnamereg_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_classnamereg_scan({"classes": {"a.gd": "MaClasse"}, "autoloads": []})
+	if not bool(r1.get("ok", false)) or int(r1.get("doublons", []).size()) != 0 or int(r1.get("collisions", []).size()) != 0:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: ClassNameReg = ClassNameReg.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("classe valide attendue")
+	var r2: Dictionary = _t_classnamereg_scan({"classes": {"a.gd": "X", "b.gd": "X"}})
+	if not bool(r2.get("ok", false)) or int(r2.get("doublons", []).size()) != 1:
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("doublon attendu")
+	var r3: Dictionary = _t_classnamereg_scan({"classes": {"a.gd": "ma_classe"}, "autoloads": []})
+	if not bool(r3.get("ok", false)) or int(r3.get("conventions", []).size()) != 1:
+		echecs += 1
+		notes.append("convention attendue")
+		var rex: Dictionary = _t_classnamereg_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: ClassNameReg = ClassNameReg.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}

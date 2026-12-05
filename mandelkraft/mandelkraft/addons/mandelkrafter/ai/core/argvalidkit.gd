@@ -19,6 +19,8 @@ class MetierArgValid:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var schemas: Dictionary = {"write_file": ["chemin", "contenu"], "apply_unified": ["chemin", "patch"]}
+	const ACTIONS: Array = ["argvalid_check", "argvalid_schema", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"argvalid_check": "_t_argvalid_check", "argvalid_schema": "_t_argvalid_schema", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func declarer_schema(outil: String, requis: Array) -> void:
 		schemas[outil] = requis
 	func _t_argvalid_check(args: Dictionary) -> Dictionary:
@@ -53,8 +55,6 @@ class MetierArgValid:
 		return {"ok": true, "resultat": outil + " requiert : " + ", ".join(schemas[outil]), "error": ""}
 	func detail_rapport() -> String:
 		return "schemas declares : " + str(schemas.size())
-	const ACTIONS: Array = ["argvalid_check", "argvalid_schema", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"argvalid_check": "_t_argvalid_check", "argvalid_schema": "_t_argvalid_schema", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

@@ -19,6 +19,8 @@ class MetierCmdSuggest:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var frequences: Dictionary = {}
+	const ACTIONS: Array = ["cmdsuggest_note", "cmdsuggest_top", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"cmdsuggest_note": "_t_cmdsuggest_note", "cmdsuggest_top": "_t_cmdsuggest_top", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_cmdsuggest_note(args: Dictionary) -> Dictionary:
 		var commande: String = str(args.get("commande", "")).strip_edges()
 		if commande == "":
@@ -45,8 +47,6 @@ class MetierCmdSuggest:
 		return int(a[0]) > int(b[0])
 	func detail_rapport() -> String:
 		return "commandes suivies : " + str(frequences.size()) + "/" + str(PLAFOND)
-	const ACTIONS: Array = ["cmdsuggest_note", "cmdsuggest_top", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"cmdsuggest_note": "_t_cmdsuggest_note", "cmdsuggest_top": "_t_cmdsuggest_top", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

@@ -20,6 +20,8 @@ class MetierIoBudget:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var file_ecriture: Array = []
+	const ACTIONS: Array = ["iobudget_status", "iobudget_set", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"iobudget_status": "_t_iobudget_status", "iobudget_set": "_t_iobudget_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func soumettre(chemin: String, taille_ko: int, priorite: int) -> Dictionary:
 		if chemin.strip_edges() == "": return {"ok": false, "resultat": "", "error": "chemin attendu"}
 		if file_ecriture.size() >= PLAFOND:
@@ -41,8 +43,6 @@ class MetierIoBudget:
 		config["debit_max_ko"] = valeur
 		_sauver()
 		return {"ok": true, "resultat": "debit_max_ko : " + str(valeur), "error": ""}
-	const ACTIONS: Array = ["iobudget_status", "iobudget_set", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"iobudget_status": "_t_iobudget_status", "iobudget_set": "_t_iobudget_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

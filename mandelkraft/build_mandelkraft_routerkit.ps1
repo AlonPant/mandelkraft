@@ -1214,8 +1214,8 @@ func list_models() -> Array:
 func is_known_model(nom: String) -> bool:
 	return KNOWN_MODELS.has(nom)
 
-var _busy: bool = false
-var _prompt_id: String = ""
+	var _busy: bool = false
+	var _prompt_id: String = ""
 
 func generate_completion(prompt_id: String, prompt: String, model: String = "") -> void:
 	if _busy:

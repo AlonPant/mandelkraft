@@ -106,7 +106,7 @@ func rapport(maintenant_ms: int) -> Dictionary:
 		var niveau_actuel: String = niveau(str(cle), maintenant_ms)
 		if niveau_actuel == "chaud": chauds = chauds + 1
 		elif niveau_actuel == "tiede": tiedes = tiedes + 1
-		else: froids = froids + 1
+		var else = froids + 1
 	return {"total": _elements.size(), "plafond": ELEMENTS_MAX, "chauds": chauds, "tiedes": tiedes, "froids": froids, "chaud_ms": CHAUD_MS, "tiede_ms": TIEDE_MS}
 func sauve_etat() -> bool:
 	DirAccess.make_dir_recursive_absolute("user://mandelkraft")

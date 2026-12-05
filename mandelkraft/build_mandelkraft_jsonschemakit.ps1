@@ -33,6 +33,8 @@ class MetierJsonSchemaKit:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["jsonschema_add", "jsonschema_check", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"jsonschema_add": "_t_jsonschema_add", "jsonschema_check": "_t_jsonschema_check", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_jsonschema_add(args: Dictionary) -> Dictionary:
 		var nom: String = str(args.get("nom", "")).strip_edges()
 		var requis: Array = []
@@ -73,8 +75,6 @@ class MetierJsonSchemaKit:
 		return {"ok": true, "resultat": "document conforme au schema " + nom, "error": ""}
 	func detail_rapport() -> String:
 		return "schemas declares : " + str(config.size())
-	const ACTIONS: Array = ["jsonschema_add", "jsonschema_check", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"jsonschema_add": "_t_jsonschema_add", "jsonschema_check": "_t_jsonschema_check", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

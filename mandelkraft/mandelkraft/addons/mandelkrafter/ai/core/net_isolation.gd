@@ -85,31 +85,31 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-run({"action": "netisolation_check", "point": "ollama_local", "autorise": true})
-run({"action": "netisolation_check", "point": "web", "autorise": false})
-mode_isole = true
-var r1: Dictionary = run({"action": "netisolation_check", "point": "ollama_local"})
-if bool(r1.get("fuite", true)):
-	echecs += 1
-	notes.append("point autorise signale comme fuite")
-var r2: Dictionary = run({"action": "netisolation_check", "point": "web"})
-if not bool(r2.get("fuite", false)):
-	echecs += 1
-	notes.append("fuite non detectee")
-var r3: Dictionary = run({"action": "netisolation_check", "point": "inconnu"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("point inconnu accepte")
-	var rex: Dictionary = run({"action": "netisolation_export"})
-	if not bool(rex.get("ok", false)):
+	_t_netisolation_check({"point": "ollama_local", "autorise": true})
+	_t_netisolation_check({"point": "web", "autorise": false})
+	mode_isole = true
+	var r1: Dictionary = _t_netisolation_check({"point": "ollama_local"})
+	if bool(r1.get("fuite", true)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: NetIsolation = NetIsolation.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("point autorise signale comme fuite")
+	var r2: Dictionary = _t_netisolation_check({"point": "web"})
+	if not bool(r2.get("fuite", false)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("fuite non detectee")
+	var r3: Dictionary = _t_netisolation_check({"point": "inconnu"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("point inconnu accepte")
+		var rex: Dictionary = _t_netisolation_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: NetIsolation = NetIsolation.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "points": points, "fuites": fuites, "mode_isole": mode_isole, "entrees": entrees}

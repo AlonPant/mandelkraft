@@ -1808,6 +1808,7 @@ func _send() -> void:
 				for k in st.keys():
 					s_rep += "- " + str(k) + " = " + str(st[k]) + "\n"
 				if st.is_empty():
+					var etat: Dictionary = {"commande": txt, "onglet": onglet, "horodatage": Time.get_datetime_string_from_system(false, true)}
 					s_rep += "(etat vide)"
 				_show_text_window("etat global (CoreStore)", s_rep)
 		"/undo":
@@ -3421,7 +3422,6 @@ func _send() -> void:
 					var cur_s: Node = tabs.get_current_tab_control()
 					if cur_s != null:
 						onglet = str(cur_s.name)
-					var etat: Dictionary = {"commande": txt, "onglet": onglet, "horodatage": Time.get_datetime_string_from_system(false, true)}
 					var sres: Dictionary = sm.call("save_session", etat)
 					if bool(sres.get("ok", false)):
 						_log("[session] etat sauvegarde dans user://session_state.json.")

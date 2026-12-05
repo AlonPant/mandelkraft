@@ -34,6 +34,8 @@ class MetierDryRun:
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	var plan: Array = []
+	const ACTIONS: Array = ["dryrun_plan", "dryrun_run", "dryrun_set", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"dryrun_plan": "_t_dryrun_plan", "dryrun_run": "_t_dryrun_run", "dryrun_set": "_t_dryrun_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func planifier(operations: Array) -> void:
 		plan = operations
 	func _t_dryrun_plan(args: Dictionary) -> Dictionary:
@@ -68,8 +70,6 @@ class MetierDryRun:
 		return {"ok": true, "resultat": "mode simulation " + etat, "error": ""}
 	func detail_rapport() -> String:
 		return "operations simulees : " + str(entrees.size()) + ", plan en attente : " + str(plan.size())
-	const ACTIONS: Array = ["dryrun_plan", "dryrun_run", "dryrun_set", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"dryrun_plan": "_t_dryrun_plan", "dryrun_run": "_t_dryrun_run", "dryrun_set": "_t_dryrun_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

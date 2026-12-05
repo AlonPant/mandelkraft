@@ -33,6 +33,8 @@ class MetierDocCov:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["doccov_report", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"doccov_report": "_t_doccov_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_doccov_report(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("modules", "")).strip_edges()
 		if txt == "":
@@ -59,8 +61,6 @@ class MetierDocCov:
 		return {"ok": true, "resultat": rapport, "error": ""}
 	func detail_rapport() -> String:
 		return "couverture de documentation : methodes documentees / totales"
-	const ACTIONS: Array = ["doccov_report", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"doccov_report": "_t_doccov_report", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

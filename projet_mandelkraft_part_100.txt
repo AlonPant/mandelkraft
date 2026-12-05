@@ -7583,28 +7583,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "streak_record", "type_tache": "patch", "reussie": true})
-if not bool(r1.get("ok", false)) or int(r1.get("resultat", "-1").split(": ")[1]) != 1:
-	echecs += 1
-	notes.append("serie attendue a 1")
-var r2: Dictionary = run({"action": "streak_record", "type_tache": "patch", "reussie": false})
-if not bool(r2.get("ok", false)):
-	echecs += 1
-	notes.append("echec non enregistre")
-var r3: Dictionary = run({"action": "streak_record", "type_tache": ""})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("type vide accepte")
-	var rex: Dictionary = run({"action": "streak_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_streak_record({"type_tache": "patch", "reussie": true})
+	if not bool(r1.get("ok", false)) or int(r1.get("resultat", "-1").split(": ")[1]) != 1:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: Streak = Streak.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("serie attendue a 1")
+	var r2: Dictionary = _t_streak_record({"type_tache": "patch", "reussie": false})
+	if not bool(r2.get("ok", false)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("echec non enregistre")
+	var r3: Dictionary = _t_streak_record({"type_tache": ""})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("type vide accepte")
+		var rex: Dictionary = _t_streak_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: Streak = Streak.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "serie_courante": serie_courante, "meilleure_serie": meilleure_serie, "interruptions": interruptions, "historique": historique, "entrees": entrees}
@@ -29650,28 +29650,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "successpattern_record", "steps": ["lire", "patcher", "tester"], "succes": true})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("record en echec")
-var r2: Dictionary = run({"action": "successpattern_record", "steps": [], "succes": true})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("steps vides acceptes")
-var r3: Dictionary = run({"action": "successpattern_scan", "seuil": 99})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("seuil hors bornes accepte")
-	var rex: Dictionary = run({"action": "successpattern_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_successpattern_record({"steps": ["lire", "patcher", "tester"], "succes": true})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: SuccessPattern = SuccessPattern.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("record en echec")
+	var r2: Dictionary = _t_successpattern_record({"steps": [], "succes": true})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("steps vides acceptes")
+	var r3: Dictionary = _t_successpattern_scan({"seuil": 99})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("seuil hors bornes accepte")
+		var rex: Dictionary = _t_successpattern_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: SuccessPattern = SuccessPattern.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "sequences": sequences, "patterns": patterns, "entrees": entrees}
@@ -46562,7 +46562,7 @@ class MetierSummitKit:
 			var objet: Dictionary = {"nom": nom_os, "briques": echafaudage.size(), "poids_total": poids_total, "os": echafaudage}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 			return res
-# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
 		if methode == "":
@@ -46725,9 +46725,9 @@ class MetierSummitKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-	var items: Array = []
-	var liens: Dictionary = {}
-	var purgees: int = 0
+		var items: Array = []
+		var liens: Dictionary = {}
+		var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "summitkit_new")).strip_edges()
@@ -47834,7 +47834,7 @@ class MetierSumScoreKit:
 			}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 			return res
-# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
 		if methode == "":
@@ -47997,9 +47997,9 @@ class MetierSumScoreKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-	var items: Array = []
-	var liens: Dictionary = {}
-	var purgees: int = 0
+		var items: Array = []
+		var liens: Dictionary = {}
+		var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "sumscorekit_new")).strip_edges()
@@ -61545,28 +61545,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "symlinkguard_scan", "liens": {"a": "b", "b": "a"}})
-if not bool(r1.get("ok", false)) or int(r1.get("boucles", []).size()) != 2:
-	echecs += 1
-	notes.append("boucle attendue")
-var r2: Dictionary = run({"action": "symlinkguard_scan", "liens": {}})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("scan vide accepte")
-var r3: Dictionary = run({"action": "symlinkguard_scan", "liens": {"l": "../ext"}})
-if not bool(r3.get("ok", false)) or int(r3.get("hors_projet", []).size()) != 1:
-	echecs += 1
-	notes.append("lien hors projet attendu")
-	var rex: Dictionary = run({"action": "symlinkguard_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_symlinkguard_scan({"liens": {"a": "b", "b": "a"}})
+	if not bool(r1.get("ok", false)) or int(r1.get("boucles", []).size()) != 2:
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: SymlinkGuard = SymlinkGuard.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("boucle attendue")
+	var r2: Dictionary = _t_symlinkguard_scan({"liens": {}})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("scan vide accepte")
+	var r3: Dictionary = _t_symlinkguard_scan({"liens": {"l": "../ext"}})
+	if not bool(r3.get("ok", false)) or int(r3.get("hors_projet", []).size()) != 1:
+		echecs += 1
+		notes.append("lien hors projet attendu")
+		var rex: Dictionary = _t_symlinkguard_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: SymlinkGuard = SymlinkGuard.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "liens": liens, "entrees": entrees}
@@ -63150,7 +63150,7 @@ class MetierSyncFlushKit:
 			}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
 			return res
-# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
 		if methode == "":
@@ -63313,9 +63313,9 @@ class MetierSyncFlushKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-	var items: Array = []
-	var liens: Dictionary = {}
-	var purgees: int = 0
+		var items: Array = []
+		var liens: Dictionary = {}
+		var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "syncflushkit_new")).strip_edges()

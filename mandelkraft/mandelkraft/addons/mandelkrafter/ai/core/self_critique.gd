@@ -121,28 +121,28 @@ func rapport() -> String:
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "selfcritique_define", "critere": "tests", "motcle": "tests:", "gravite": "majeur"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("define en echec")
-var r2: Dictionary = run({"action": "selfcritique_define", "critere": "x", "motcle": "y", "gravite": "grave"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("gravite inconnue acceptee")
-var r3: Dictionary = run({"action": "selfcritique_run", "livrable": "tests: ok"})
-if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("conforme"):
-	echecs += 1
-	notes.append("conformite attendue")
-	var rex: Dictionary = run({"action": "selfcritique_export"})
-	if not bool(rex.get("ok", false)):
+	var r1: Dictionary = _t_selfcritique_define({"critere": "tests", "motcle": "tests:", "gravite": "majeur"})
+	if not bool(r1.get("ok", false)):
 		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: SelfCritique = SelfCritique.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		notes.append("define en echec")
+	var r2: Dictionary = _t_selfcritique_define({"critere": "x", "motcle": "y", "gravite": "grave"})
+	if bool(r2.get("ok", true)):
 		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+		notes.append("gravite inconnue acceptee")
+	var r3: Dictionary = _t_selfcritique_run({"livrable": "tests: ok"})
+	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("conforme"):
+		echecs += 1
+		notes.append("conformite attendue")
+		var rex: Dictionary = _t_selfcritique_export({})
+		if not bool(rex.get("ok", false)):
+			echecs += 1
+			notes.append("export en echec")
+		var vch: Dictionary = vers_dico()
+		var vc: SelfCritique = SelfCritique.new()
+		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+			echecs += 1
+			notes.append("aller-retour dico en echec")
+		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "criteres": criteres, "journal": journal, "entrees": entrees}

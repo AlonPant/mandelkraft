@@ -18,6 +18,8 @@ class MetierDemoBuild:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["demobuild_set", "demobuild_build", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"demobuild_set": "_t_demobuild_set", "demobuild_build": "_t_demobuild_build", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_demobuild_set(args: Dictionary) -> Dictionary:
 		var profil: String = str(args.get("profil", "")).strip_edges()
 		if profil == "":
@@ -39,8 +41,6 @@ class MetierDemoBuild:
 		return {"ok": true, "resultat": "build de demonstration prepare : " + profil, "error": ""}
 	func detail_rapport() -> String:
 		return "builds de demonstration : " + str(entrees.size())
-	const ACTIONS: Array = ["demobuild_set", "demobuild_build", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"demobuild_set": "_t_demobuild_set", "demobuild_build": "_t_demobuild_build", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:

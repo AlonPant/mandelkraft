@@ -18,6 +18,8 @@ class MetierCoverEst:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	const ACTIONS: Array = ["coverest_est", "aide", "reset", "version"]
+	const METHODS: Dictionary = {"coverest_est": "_t_coverest_est", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_coverest_est(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("modules", "")).strip_edges()
 		if txt == "":
@@ -52,8 +54,6 @@ class MetierCoverEst:
 		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 	func detail_rapport() -> String:
 		return "estimation de couverture : methodes testees / totales"
-	const ACTIONS: Array = ["coverest_est", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"coverest_est": "_t_coverest_est", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
