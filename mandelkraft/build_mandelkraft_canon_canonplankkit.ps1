@@ -1,6 +1,6 @@
 # Mandelkraft - volet 253 - kit 25219/26000 - lot 2522
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Canons de bastion : cadre de resultats planifies et revus pour la famille canon, acteur d
+# Metier : Canons de bastion : cadre de resultats planifies et revus pour la famille canon, acteur direct du volet 253.
 # CheminGD : ia/canon/canonplank.gd
 # TOOLs : canonplank_run, canonplank_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/canon", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25219`nvolet: 253`nlot: 2522`nnomkit: canonplankkit`ngdb: canonplank`nchemin: ia/canon/canonplank.gd`nversion: 26218`nden: 26000`nresume: Canons de bastion : cadre de resultats planifies et revus pour la famille canon, acteur d`noutils: canonplank_run, canonplank_report`n"
+$FicheTxt = "kit: 25219`nvolet: 253`nlot: 2522`nnomkit: canonplankkit`ngdb: canonplank`nchemin: ia/canon/canonplank.gd`nversion: 26218`nden: 26000`nresume: Canons de bastion : cadre de resultats planifies et revus pour la famille canon, acteur direct du volet 253.`noutils: canonplank_run, canonplank_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/canonplank.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Canons de bastion : cadre de resultats planifies et revus pour la famille canon, acteur d
+# Metier : Canons de bastion : cadre de resultats planifies et revus pour la famille canon, acteur direct du volet 253.
 # kit 25219 / canonplankkit - volet 253 / lot 2522 - version 26218
 const LOT_KIT: String = "2522"
 const VOLET_KIT: String = "253"

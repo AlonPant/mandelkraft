@@ -1,6 +1,6 @@
 # Mandelkraft - volet 253 - kit 25201/26000 - lot 2521
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Caches de contrebandier : registre canonique signe pour la famille cache, acteur direct du volet 253.
 # CheminGD : ia/cache/cacheseal.gd
 # TOOLs : cacheseal_run, cacheseal_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/cache", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25201`nvolet: 253`nlot: 2521`nnomkit: cachesealkit`ngdb: cacheseal`nchemin: ia/cache/cacheseal.gd`nversion: 26200`nden: 26000`nresume: `noutils: cacheseal_run, cacheseal_report`n"
+$FicheTxt = "kit: 25201`nvolet: 253`nlot: 2521`nnomkit: cachesealkit`ngdb: cacheseal`nchemin: ia/cache/cacheseal.gd`nversion: 26200`nden: 26000`nresume: Caches de contrebandier : registre canonique signe pour la famille cache, acteur direct du volet 253.`noutils: cacheseal_run, cacheseal_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/cacheseal.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Caches de contrebandier : registre canonique signe pour la famille cache, acteur direct du volet 253.
 # kit 25201 / cachesealkit - volet 253 / lot 2521 - version 26200
 const LOT_KIT: String = "2521"
 const VOLET_KIT: String = "253"

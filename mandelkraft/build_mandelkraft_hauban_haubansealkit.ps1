@@ -1,6 +1,6 @@
 # Mandelkraft - volet 255 - kit 25401/26000 - lot 2541
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Ha
+# Metier : Haubans de mat : registre canonique signe pour la famille hauban, acteur direct du volet 255.
 # CheminGD : ia/hauban/haubanseal.gd
 # TOOLs : haubanseal_run, haubanseal_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/hauban", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25401`nvolet: 255`nlot: 2541`nnomkit: haubansealkit`ngdb: haubanseal`nchemin: ia/hauban/haubanseal.gd`nversion: 26400`nden: 26000`nresume: Ha`noutils: haubanseal_run, haubanseal_report`n"
+$FicheTxt = "kit: 25401`nvolet: 255`nlot: 2541`nnomkit: haubansealkit`ngdb: haubanseal`nchemin: ia/hauban/haubanseal.gd`nversion: 26400`nden: 26000`nresume: Haubans de mat : registre canonique signe pour la famille hauban, acteur direct du volet 255.`noutils: haubanseal_run, haubanseal_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/haubanseal.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Ha
+# Metier : Haubans de mat : registre canonique signe pour la famille hauban, acteur direct du volet 255.
 # kit 25401 / haubansealkit - volet 255 / lot 2541 - version 26400
 const LOT_KIT: String = "2541"
 const VOLET_KIT: String = "255"

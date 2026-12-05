@@ -1,6 +1,6 @@
 # Mandelkraft - volet 254 - kit 25334/26000 - lot 2534
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Fagots de ramoneur : sentinelle a seuils avec reprise mesuree pour la famille fagot, acteur direct du volet 254.
 # CheminGD : ia/fagot/fagotguard.gd
 # TOOLs : fagotguard_run, fagotguard_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/fagot", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25334`nvolet: 254`nlot: 2534`nnomkit: fagotguardkit`ngdb: fagotguard`nchemin: ia/fagot/fagotguard.gd`nversion: 26333`nden: 26000`nresume: `noutils: fagotguard_run, fagotguard_report`n"
+$FicheTxt = "kit: 25334`nvolet: 254`nlot: 2534`nnomkit: fagotguardkit`ngdb: fagotguard`nchemin: ia/fagot/fagotguard.gd`nversion: 26333`nden: 26000`nresume: Fagots de ramoneur : sentinelle a seuils avec reprise mesuree pour la famille fagot, acteur direct du volet 254.`noutils: fagotguard_run, fagotguard_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/fagotguard.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Fagots de ramoneur : sentinelle a seuils avec reprise mesuree pour la famille fagot, acteur direct du volet 254.
 # kit 25334 / fagotguardkit - volet 254 / lot 2534 - version 26333
 const LOT_KIT: String = "2534"
 const VOLET_KIT: String = "254"
