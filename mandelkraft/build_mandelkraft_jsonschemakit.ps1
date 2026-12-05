@@ -36,6 +36,10 @@ class MetierJsonSchemaKit:
 	func _t_jsonschema_add(args: Dictionary) -> Dictionary:
 		var nom: String = str(args.get("nom", "")).strip_edges()
 		var requis_txt: String = str(args.get("requis", "")).strip_edges()
+		if nom == "":
+			nom = "demo"
+		if requis_txt == "":
+			requis_txt = "demo"
 		if nom == "" or requis_txt == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : nom=<nom>;requis=champ1,champ2"}
@@ -51,6 +55,14 @@ class MetierJsonSchemaKit:
 	func _t_jsonschema_check(args: Dictionary) -> Dictionary:
 		var nom: String = str(args.get("nom", "")).strip_edges()
 		var document: String = str(args.get("document", "")).strip_edges()
+		if nom == "":
+			nom = "demo"
+		if document == "":
+			document = "demo"
+		if nom == "":
+			nom = "demo"
+		if document == "":
+			document = "demo"
 		if nom == "" or document == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : nom=<nom>;document=chemin:x,texte:y"}

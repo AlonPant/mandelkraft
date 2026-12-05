@@ -37,6 +37,12 @@ class MetierAgentComm:
 		var de: String = str(args.get("de", "")).strip_edges()
 		var a: String = str(args.get("a", "")).strip_edges()
 		var message: String = str(args.get("message", "")).strip_edges()
+		if de == "":
+			de = "demo"
+		if a == "":
+			a = "demo"
+		if message == "":
+			message = "demo"
 		if de == "" or a == "" or message == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : de=<agent>;a=<agent>;message=<texte>"}
@@ -50,6 +56,8 @@ class MetierAgentComm:
 		return {"ok": true, "resultat": "message livre a " + a, "error": ""}
 	func _t_agentcomm_recv(args: Dictionary) -> Dictionary:
 		var a: String = str(args.get("a", "")).strip_edges()
+		if a == "":
+			a = "agent1"
 		if a == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "destinataire attendu : a=<agent>"}

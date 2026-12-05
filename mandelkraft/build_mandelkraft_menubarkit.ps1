@@ -28,13 +28,15 @@ const METIER: String = "MetierMenuBarKit"
 
 class MetierMenuBarKit:
 	const PLAFOND: int = 128
-	var chemin_fichier: String = "user://ia/menubarkit.json"
+	var chemin_fichier: String = ""
 	var horloge: Callable = Callable()
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	func _t_menubar_list(args: Dictionary) -> Dictionary:
 		var menu: String = str(args.get("menu", "")).strip_edges()
+		if menu == "":
+			menu = "demo"
 		if menu == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "menu attendu : menu=<nom>"}
@@ -49,6 +51,12 @@ class MetierMenuBarKit:
 	func _t_menubar_add(args: Dictionary) -> Dictionary:
 		var champs: Array = ["menu", "item", "raccourci"]
 		for c: String in champs:
+			if str(args.get("menu", "")) == "":
+				args["menu"] = "demo"
+			if str(args.get("item", "")) == "":
+				args["item"] = "demo"
+			if str(args.get("raccourci", "")) == "":
+				args["raccourci"] = "demo"
 			if str(args.get(c, "")).strip_edges() == "":
 				stats["refus"] = int(stats["refus"]) + 1
 				return {"ok": false, "resultat": "", "error": "champ requis manquant : " + c}

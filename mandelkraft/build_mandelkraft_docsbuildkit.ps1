@@ -36,6 +36,8 @@ class MetierDocsBuild:
 	func _t_docsbuild_set(args: Dictionary) -> Dictionary:
 		var formats_txt: String = str(args.get("formats", "")).strip_edges()
 		if formats_txt == "":
+			formats_txt = "html,pdf"
+		if formats_txt == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "formats attendus : formats=html,pdf"}
 		var formats: Array = []

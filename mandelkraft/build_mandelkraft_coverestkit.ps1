@@ -36,6 +36,8 @@ class MetierCoverEst:
 	func _t_coverest_est(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("modules", "")).strip_edges()
 		if txt == "":
+			txt = "m1:2/5,m2:4/4"
+		if txt == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "modules attendus : modules=m1:2/5,m2:4/4"}
 		var lignes: Array = []

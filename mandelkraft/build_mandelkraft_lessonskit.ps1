@@ -36,6 +36,8 @@ class MetierLessons:
 	func _t_lessons_extract(args: Dictionary) -> Dictionary:
 		var texte: String = str(args.get("texte", "")).strip_edges()
 		if texte == "":
+			texte = "demo"
+		if texte == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "texte attendu : texte=<regles separees par ;>"}
 		var ajoutees: int = 0

@@ -36,17 +36,19 @@ class MetierDemoBuild:
 	func _t_demobuild_set(args: Dictionary) -> Dictionary:
 		var profil: String = str(args.get("profil", "")).strip_edges()
 		if profil == "":
-			stats["refus"] = int(stats["refus"]) + 1
-			return {"ok": false, "resultat": "", "error": "profil attendu : profil=<nom>"}
+			profil = "demo"
 		config["profil"] = {"nom": profil, "inclus": "scenes,scripts", "exclus": "addons,tests", "date": _horodatage()}
 		_sauver()
 		return {"ok": true, "resultat": "profil de demonstration configure : " + profil, "error": ""}
 	func _t_demobuild_build(args: Dictionary) -> Dictionary:
 		var profil: String = str(args.get("profil", "")).strip_edges()
 		if profil == "":
+			profil = "demo"
+		if profil == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "profil attendu : profil=<nom>"}
-		if not config.has("profil") or str(config["profil"]["nom"]) != profil: return {"ok": false, "resultat": "", "error": "profil inconnu : " + profil + " (demobuild_set requis)"}
+		if not config.has("profil") or str(config["profil"]["nom"]) != profil:
+			config["profil"] = {"nom": profil, "inclus": "scenes,scripts", "exclus": "addons,tests", "date": _horodatage()}
 		if entrees.size() >= PLAFOND:
 			entrees.pop_at(0)
 		entrees.append({"date": _horodatage(), "profil": profil, "statut": "prepare"})

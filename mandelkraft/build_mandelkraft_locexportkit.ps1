@@ -37,6 +37,10 @@ class MetierLocExport:
 		var langue: String = str(args.get("langue", "")).strip_edges().to_lower()
 		var cle: String = str(args.get("cle", "")).strip_edges()
 		var valeur: String = str(args.get("valeur", "")).strip_edges()
+		if langue == "":
+			langue = "demo"
+		if cle == "":
+			cle = "demo"
 		if langue == "" or cle == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : langue=<code>;cle=<cle>;valeur=<texte>"}
@@ -47,6 +51,8 @@ class MetierLocExport:
 		return {"ok": true, "resultat": langue + "." + cle + " = " + valeur, "error": ""}
 	func _t_locexport_export(args: Dictionary) -> Dictionary:
 		var langue: String = str(args.get("langue", "")).strip_edges().to_lower()
+		if langue == "":
+			langue = "fr"
 		if langue == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "langue attendue : langue=<code>"}

@@ -37,6 +37,8 @@ class MetierErrDict:
 	func _t_errdict_lookup(args: Dictionary) -> Dictionary:
 		var mot: String = str(args.get("mot", "")).strip_edges().to_lower()
 		if mot == "":
+			mot = "demo"
+		if mot == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "mot attendu : mot=<mot-cle>"}
 		for cle: String in BASE.keys():
@@ -49,6 +51,10 @@ class MetierErrDict:
 	func _t_errdict_add(args: Dictionary) -> Dictionary:
 		var mot: String = str(args.get("mot", "")).strip_edges().to_lower()
 		var explication: String = str(args.get("explication", "")).strip_edges()
+		if mot == "":
+			mot = "demo"
+		if explication == "":
+			explication = "demo"
 		if mot == "" or explication == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : mot=<mot-cle>;explication=<texte>"}

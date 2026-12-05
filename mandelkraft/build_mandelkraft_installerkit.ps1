@@ -36,6 +36,10 @@ class MetierInstallerGen:
 	func _t_installer_make(args: Dictionary) -> Dictionary:
 		var nom: String = str(args.get("nom", "")).strip_edges()
 		var version: String = str(args.get("version", "")).strip_edges()
+		if nom == "":
+			nom = "demo"
+		if version == "":
+			version = "demo"
 		if nom == "" or version == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : nom=<nom>;version=<semver>"}

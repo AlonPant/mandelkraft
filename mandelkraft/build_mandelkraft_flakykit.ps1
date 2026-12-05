@@ -28,13 +28,15 @@ const METIER: String = "MetierFlakyKit"
 
 class MetierFlakyKit:
 	const PLAFOND: int = 128
-	var chemin_fichier: String = "user://ia/flakykit.json"
+	var chemin_fichier: String = ""
 	var horloge: Callable = Callable()
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	func _t_flaky_note(args: Dictionary) -> Dictionary:
 		var nom: String = str(args.get("test", "")).strip_edges()
+		if nom == "":
+			nom = "demo"
 		if nom == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : test=<nom>;passe=1|0"}

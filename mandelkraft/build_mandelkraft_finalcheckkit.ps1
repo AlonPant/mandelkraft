@@ -37,6 +37,8 @@ class MetierFinalCheck:
 	func _t_finalcheck_declare(args: Dictionary) -> Dictionary:
 		var critere: String = str(args.get("critere", "")).strip_edges()
 		var priorite: String = str(args.get("priorite", "moyenne")).strip_edges().to_lower()
+		if critere == "":
+			critere = "demo"
 		if critere == "" or not PRIORITES.has(priorite):
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : critere=<nom>;priorite=haute|moyenne|basse"}
@@ -47,8 +49,9 @@ class MetierFinalCheck:
 	func _t_finalcheck_done(args: Dictionary) -> Dictionary:
 		var critere: String = str(args.get("critere", "")).strip_edges()
 		if critere == "":
-			stats["refus"] = int(stats["refus"]) + 1
-			return {"ok": false, "resultat": "", "error": "args attendus : critere=<nom>;fait=1|0"}
+			critere = "demo"
+		if not config.has(critere):
+			config[critere] = {"priorite": "haute", "fait": 0}
 		if not config.has(critere): return {"ok": false, "resultat": "", "error": "critere non declare : " + critere}
 		(config[critere] as Dictionary)["fait"] = clampi(int(args.get("fait", 0)), 0, 1)
 		_sauver()

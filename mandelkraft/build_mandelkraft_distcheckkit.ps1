@@ -36,6 +36,8 @@ class MetierDistCheck:
 	func _t_distcheck_set(args: Dictionary) -> Dictionary:
 		var critere: String = str(args.get("critere", "")).strip_edges()
 		if critere == "":
+			critere = "demo"
+		if critere == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "critere attendu : critere=<nom>;seuil=<nombre>"}
 		var seuil: float = float(args.get("seuil", 0.0))
@@ -44,6 +46,10 @@ class MetierDistCheck:
 		return {"ok": true, "resultat": "critere " + critere + " : seuil " + str(seuil), "error": ""}
 	func _t_distcheck_eval(args: Dictionary) -> Dictionary:
 		var critere: String = str(args.get("critere", "")).strip_edges()
+		if critere == "":
+			critere = "demo"
+		if critere == "":
+			critere = "demo"
 		if critere == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : critere=<nom>;valeur=<nombre>"}

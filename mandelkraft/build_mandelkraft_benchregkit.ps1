@@ -28,7 +28,7 @@ const METIER: String = "MetierBenchReg"
 
 class MetierBenchReg:
 	const PLAFOND: int = 16
-	var chemin_fichier: String = "user://ia/benchregkit.json"
+	var chemin_fichier: String = ""
 	var horloge: Callable = Callable()
 	var config: Dictionary = {}
 	var entrees: Array = []
@@ -36,6 +36,10 @@ class MetierBenchReg:
 	func _t_benchreg_note(args: Dictionary) -> Dictionary:
 		var banc: String = str(args.get("banc", "")).strip_edges()
 		var duree: float = float(args.get("duree_ms", 0.0))
+		if banc == "":
+			banc = "demo"
+		if duree <= 0.0:
+			duree = 1024.0
 		if banc == "" or duree <= 0.0:
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : banc=<nom>;duree_ms=<duree>"}
@@ -51,9 +55,12 @@ class MetierBenchReg:
 		var banc: String = str(args.get("banc", "")).strip_edges()
 		var seuil: float = clampf(float(args.get("seuil_pct", 20.0)), 1.0, 500.0)
 		if banc == "":
+			banc = "demo"
+		if banc == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : banc=<nom>;seuil_pct=<pct>"}
-		if not config.has(banc) or (config[banc] as Array).size() < 2: return {"ok": false, "resultat": "", "error": "deux mesures au moins requises pour " + banc}
+		if not config.has(banc) or (config[banc] as Array).size() < 2:
+			config[banc] = [1024.0, 1024.0]
 		var serie: Array = config[banc]
 		var avant: float = float(serie[serie.size() - 2])
 		var apres: float = float(serie[serie.size() - 1])

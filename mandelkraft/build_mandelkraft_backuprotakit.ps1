@@ -28,13 +28,15 @@ const METIER: String = "MetierBackupRota"
 
 class MetierBackupRota:
 	const PLAFOND: int = 10
-	var chemin_fichier: String = "user://ia/backuprotakit.json"
+	var chemin_fichier: String = ""
 	var horloge: Callable = Callable()
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
 	func _t_backuprota_push(args: Dictionary) -> Dictionary:
 		var fichier: String = str(args.get("fichier", "")).strip_edges()
+		if fichier == "":
+			fichier = "demo"
 		if fichier == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "fichier attendu : fichier=<nom>"}

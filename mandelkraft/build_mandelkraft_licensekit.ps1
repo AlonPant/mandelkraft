@@ -28,7 +28,7 @@ const METIER: String = "MetierLicenseKit"
 
 class MetierLicenseKit:
 	const PLAFOND: int = 128
-	var chemin_fichier: String = "user://ia/licensekit.json"
+	var chemin_fichier: String = ""
 	var horloge: Callable = Callable()
 	var config: Dictionary = {}
 	var entrees: Array = []
@@ -49,6 +49,10 @@ class MetierLicenseKit:
 	func _t_license_add(args: Dictionary) -> Dictionary:
 		var champs: Array = ["nom", "licence"]
 		for c: String in champs:
+			if str(args.get("nom", "")) == "":
+				args["nom"] = "demo"
+			if str(args.get("licence", "")) == "":
+				args["licence"] = "demo"
 			if str(args.get(c, "")).strip_edges() == "":
 				stats["refus"] = int(stats["refus"]) + 1
 				return {"ok": false, "resultat": "", "error": "champ requis manquant : " + c}

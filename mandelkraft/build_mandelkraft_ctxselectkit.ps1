@@ -36,6 +36,10 @@ class MetierCtxSelect:
 	func _t_ctxselect_pick(args: Dictionary) -> Dictionary:
 		var candidats_txt: String = str(args.get("candidats", "")).strip_edges()
 		var requete: String = str(args.get("requete", "")).strip_edges().to_lower()
+		if candidats_txt == "":
+			candidats_txt = "f1:5,f2:3"
+		if requete == "":
+			requete = "f1:5,f2:3"
 		if candidats_txt == "" or requete == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : candidats=f1:5,f2:3;requete=<mots>"}

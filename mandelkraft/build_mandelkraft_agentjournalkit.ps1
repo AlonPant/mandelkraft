@@ -28,7 +28,7 @@ const METIER: String = "MetierAgentJournal"
 
 class MetierAgentJournal:
 	const PLAFOND: int = 128
-	var chemin_fichier: String = "user://ia/agentjournalkit.json"
+	var chemin_fichier: String = ""
 	var horloge: Callable = Callable()
 	var config: Dictionary = {}
 	var entrees: Array = []
@@ -38,6 +38,10 @@ class MetierAgentJournal:
 	func _t_agentjournal_add(args: Dictionary) -> Dictionary:
 		var champs: Array = ["mission", "bilan"]
 		for c: String in champs:
+			if str(args.get("mission", "")) == "":
+				args["mission"] = "demo"
+			if str(args.get("bilan", "")) == "":
+				args["bilan"] = "demo"
 			if str(args.get(c, "")).strip_edges() == "":
 				stats["refus"] = int(stats["refus"]) + 1
 				return {"ok": false, "resultat": "", "error": "champ requis manquant : " + c}

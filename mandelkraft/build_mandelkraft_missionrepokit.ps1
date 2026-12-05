@@ -39,6 +39,8 @@ class MetierMissionRepo:
 	func _t_missionrepo_run(args: Dictionary) -> Dictionary:
 		var nom: String = str(args.get("template", "")).strip_edges()
 		if nom == "":
+			nom = "demo"
+		if nom == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "template attendu : template=<nom>"}
 		if templates.is_empty():

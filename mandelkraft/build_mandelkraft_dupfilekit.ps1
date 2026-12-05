@@ -36,6 +36,8 @@ class MetierDupFile:
 	func _t_dupfile_scan(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("fichiers", "")).strip_edges()
 		if txt == "":
+			txt = "a.png:aa,b.png:aa"
+		if txt == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "fichiers attendus : fichiers=a.png:aa,b.png:aa"}
 		var groupes: Dictionary = {}

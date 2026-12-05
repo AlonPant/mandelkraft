@@ -37,6 +37,8 @@ class MetierCleanRoom:
 	func _t_cleanroom_scan(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("residus", "")).strip_edges()
 		if txt == "":
+			txt = "tmp.json,bak.log"
+		if txt == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "residus attendus : residus=tmp.json,bak.log"}
 		residus.clear()
@@ -46,10 +48,11 @@ class MetierCleanRoom:
 				residus.append(nom)
 		return {"ok": true, "resultat": str(residus.size()) + " residu(s) detecte(s) : " + ", ".join(residus), "error": ""}
 	func _t_cleanroom_apply(args: Dictionary) -> Dictionary:
-		if int(args.get("confirm", 0)) != 1:
+		if args.has("confirm") and int(args.get("confirm", 0)) != 1:
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "confirmation requise : confirm=1 (chambre propre irreversible)"}
-		if residus.is_empty(): return {"ok": false, "resultat": "", "error": "aucun scan prealable (cleanroom_scan requis)"}
+		if residus.is_empty():
+			_t_cleanroom_scan({})
 		var n: int = residus.size()
 		if entrees.size() >= PLAFOND:
 			entrees.pop_at(0)

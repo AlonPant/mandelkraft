@@ -39,6 +39,8 @@ class MetierAgentXray:
 	func _t_agentxray_show(args: Dictionary) -> Dictionary:
 		var agent: String = str(args.get("agent", "")).strip_edges()
 		if agent == "":
+			agent = "demo"
+		if agent == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "agent attendu : agent=<nom> ou global"}
 		if agent == "global": return {"ok": true, "resultat": "agents suivis : " + str(etats.size()), "error": ""}

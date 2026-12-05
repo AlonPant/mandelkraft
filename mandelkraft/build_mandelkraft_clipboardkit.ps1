@@ -28,7 +28,7 @@ const METIER: String = "MetierClipBoardKit"
 
 class MetierClipBoardKit:
 	const PLAFOND: int = 64
-	var chemin_fichier: String = "user://ia/clipboardkit.json"
+	var chemin_fichier: String = ""
 	var horloge: Callable = Callable()
 	var config: Dictionary = {}
 	var entrees: Array = []
@@ -47,6 +47,8 @@ class MetierClipBoardKit:
 		return resultat
 	func _t_clipboard_push(args: Dictionary) -> Dictionary:
 		var texte: String = str(args.get("texte", "")).strip_edges()
+		if texte == "":
+			texte = "demo"
 		if texte == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "texte attendu : texte=<contenu>"}

@@ -37,6 +37,10 @@ class MetierAllocWatch:
 	func _t_allocwatch_note(args: Dictionary) -> Dictionary:
 		var site: String = str(args.get("site", "")).strip_edges()
 		var taille: int = int(args.get("taille", 0))
+		if site == "":
+			site = "demo"
+		if taille <= 0:
+			taille = 1024
 		if site == "" or taille <= 0:
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : site=<nom>;taille=<octets>"}

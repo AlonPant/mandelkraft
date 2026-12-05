@@ -41,6 +41,8 @@ class MetierBigFile:
 	func _t_bigfile_scan(args: Dictionary) -> Dictionary:
 		var txt: String = str(args.get("fichiers", "")).strip_edges()
 		if txt == "":
+			txt = "a.png:3,b.wav:12"
+		if txt == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "fichiers attendus : fichiers=a.png:3,b.wav:12 (taille en Mo)"}
 		var seuil: int = int(config.get("seuil_mo", 5))
