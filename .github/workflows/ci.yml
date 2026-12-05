@@ -70,4 +70,9 @@ jobs:
       - name: Banc de tests res://tests
         run: |
           cd mandelkraft/mandelkraft
-          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless -s "$GITHUB_WORKSPACE/ci/banc_tests.gd"
+          set -o pipefail
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless -s "$GITHUB_WORKSPACE/ci/banc_tests.gd" 2>&1 | tee /tmp/banc.log
+          if grep -E "ERROR|SCRIPT ERROR" /tmp/banc.log | grep -qv "fontconfig"; then
+            echo "Erreurs pendant le banc de tests"
+            exit 1
+          fi
