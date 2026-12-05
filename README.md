@@ -76,6 +76,22 @@ Nommage : `build_mandelkraft_<famille>_<nomkit>.ps1`. Marqueurs miroir : `[START
 
 Extraire le bloc `[START/build_X.ps1]` ... `[build_X.ps1/END]` du volet vise, l'enregistrer comme `build_X.ps1`, puis : `powershell -ExecutionPolicy Bypass -File build_X.ps1` depuis le dossier du projet Godot. Chaque kit ecrit 2 fichiers verifies : `ia/<famille>/<gdb>.gd` et `fiches/<gdb>.md`.
 
+## Gestion multi-comptes IA
+
+`outils/gestion_comptes_ia.ps1` gere autant de comptes d'agents IA en ligne que l'on souhaite (GitHub Copilot, OpenAI, Anthropic, Mistral, Gemini ou endpoint personnalise) et repartit les executions en respectant les limites de chaque compte (requetes/minute et requetes/jour).
+
+- Aucun secret stocke : le registre `outils/comptes_ia.json` garde uniquement le nom de la variable d'environnement qui contient chaque jeton.
+- `choisir` rend le compte actif suivant dont les deux fenetres (minute, jour) ne sont pas saturees (round-robin, code 2 si tout est sature) ; `enregistrer-usage` compte la requete effectuee.
+- `etat` affiche l'usage courant de chaque compte ; `definir-limites` ajuste les quotas ; `reinitialiser` remet les compteurs a zero.
+
+Exemple :
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_comptes_ia.ps1 ajouter -Nom copilot1 -Fournisseur github -VarJeton MON_JETON_COPILOT_1 -Rpm 50 -Rpd 2000
+powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_comptes_ia.ps1 choisir
+powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_comptes_ia.ps1 enregistrer-usage -Nom copilot1
+```
+
 ## Parts et monolithes
 
 Les parts `projet_mandelkraft_part_1.txt` a `part_110.txt` sont la fusion compactee des monolithes du dossier `mandelkraft/` (format `[START/nom.ps1]` ... `[nom.ps1/END]`, limite 3.8 Mo par partie, aucun bloc coupe). L'index `projet_mandelkraft_index_global.txt` liste les 20181 monolithes `build_mandelkraft_*.ps1` avec leur partie, leurs plages de lignes et leur taille.
