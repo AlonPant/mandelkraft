@@ -416,7 +416,7 @@ Write-FileUtf8 "$TargetDir/tests/prompt_library_test.gd" $PromptLibraryTest
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe
 # ---------------------------------------------------------------------------
-$AllScripts = @($PromptLibrary, $PromptLibraryTest, $ContextCompactor, $ContextCompactorTest)
+$AllScripts = @($PromptLibrary, $PromptLibraryTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count

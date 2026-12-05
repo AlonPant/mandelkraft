@@ -4,6 +4,28 @@
 #    class_name extends RefCounted (pas un autoload). typage strict, ascii,
 #    tabs. pur refcounted : utilisable depuis un thread du pool.
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# en-tete standard reconstruit : ancrage CWD, cible et ecriture UTF-8.
+# ---------------------------------------------------------------------------
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
+$TargetDir = "mandelkraft"
+
+function Write-FileUtf8([string]$Path, [string]$Content) {
+    if (Test-Path -LiteralPath $Path) {
+        Write-Host "deja present, conserve : $Path" -ForegroundColor DarkGray
+        return
+    }
+    $Parent = Split-Path -Parent $Path
+    if (-not (Test-Path -LiteralPath $Parent)) {
+        New-Item -ItemType Directory -Path $Parent -Force | Out-Null
+    }
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    Write-Host "installe : $Path" -ForegroundColor Green
+}
+
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $SnipVault = @'

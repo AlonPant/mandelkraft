@@ -35896,14 +35896,14 @@ class MetierLiveops2:
 		var echecs: int = 0
 		var notes: PackedStringArray = PackedStringArray()
 		var faits: Dictionary = {}
-		var exec := func(op: Dictionary) -> String:
+		var exec: Callable = func(op: Dictionary) -> String:
 			if String(op.get("outil", "")) == "boom":
 				return "ERROR: echec simule"
 			faits[String(op.get("args", {}).get("path", "?"))] = true
 			return "OK: fait"
-		var snap := func(path: String) -> Dictionary:
+		var snap: Callable = func(path: String) -> Dictionary:
 			return {"ok": true, "backup": path + ".bak"}
-		var restore := func(path: String, backup: String) -> Dictionary:
+		var restore: Callable = func(path: String, backup: String) -> Dictionary:
 			faits.erase(path)
 			return {"ok": true}
 		var handlers: Dictionary = {"exec": exec, "snapshot": snap, "restore": restore}
