@@ -1,5 +1,5 @@
 # ============================================================================
-#  outils/gestion_comptes_ia.ps1 - GESTIONNAIRE MULTI-COMPTES IA v1.0
+#  outils/gestion_comptes_ia.ps1 - GESTIONNAIRE MULTI-COMPTES IA v1.1
 #
 #  Permet d ajouter autant de comptes d agents IA en ligne que l on souhaite
 #  (GitHub Copilot, OpenAI, Anthropic, Mistral, Gemini, endpoint personnalise)
@@ -28,6 +28,8 @@
 #    choisir                    rend le compte eligible suivant (round-robin)
 #    enregistrer-usage -Nom <nom>   compte une requete pour ce compte
 #    etat                       tableau des usages et limites
+#    verifier [-Nom <nom>]      verifie la presence des variables d environnement
+#    exporter [-Chemin <fichier>]  rapport CSV des comptes et de leur usage
 #    reinitialiser [-Nom <nom>] remet les compteurs a zero (tous ou un compte)
 #    aide
 #
@@ -43,6 +45,7 @@ param(
     [int]$Rpm = 0,
     [int]$Rpd = 0,
     [string]$Notes = "",
+    [string]$Chemin = "",
     [string]$DossierDonnees = ""
 )
 
@@ -77,6 +80,12 @@ function Ecrire-Registre($Comptes) {
 function Trouver-Compte($Comptes, [string]$NomCompte) {
     foreach ($c in $Comptes) { if ($c.nom -eq $NomCompte) { return $c } }
     return $null
+}
+$FournisseursAutorises = @("github", "openai", "anthropic", "mistral", "gemini", "autre")
+function Champ-Csv($Valeur) {
+    $texte = [string]$Valeur
+    if ($texte -match '[";,\r\n]') { return '"' + $texte.Replace('"', '""') + '"' }
+    return $texte
 }
 
 # --- etat d usage ------------------------------------------------------------
@@ -139,24 +148,31 @@ switch ($Commande.ToLower()) {
     "aide" {
         Write-Host "gestion_comptes_ia - registre multi-comptes IA avec limites par compte"
         Write-Host "Commandes : ajouter, lister, supprimer, activer, desactiver, definir-limites,"
-        Write-Host "            choisir, enregistrer-usage, etat, reinitialiser, aide"
+        Write-Host "            choisir, enregistrer-usage, etat, verifier, exporter, reinitialiser, aide"
         Write-Host "Exemples :"
         Write-Host "  .\outils\gestion_comptes_ia.ps1 ajouter -Nom copilot1 -Fournisseur github -VarJeton MISTRAL_COPILOT_1_JETON -Rpm 50 -Rpd 2000"
         Write-Host "  .\outils\gestion_comptes_ia.ps1 choisir"
         Write-Host "  .\outils\gestion_comptes_ia.ps1 enregistrer-usage -Nom copilot1"
+        Write-Host "  .\outils\gestion_comptes_ia.ps1 verifier"
+        Write-Host "  .\outils\gestion_comptes_ia.ps1 exporter -Chemin rapport.csv"
         Write-Host "choisir ne compte pas l usage : appelez enregistrer-usage apres chaque requete effectuee."
+        Write-Host "verifier rend le code 1 si au moins une variable d environnement manque (utilisable en pre-vol)."
     }
 
     "ajouter" {
         if ($Nom -eq "") { Echec "ajouter : -Nom obligatoire" }
         if ($Fournisseur -eq "") { Echec "ajouter : -Fournisseur obligatoire (github, openai, anthropic, mistral, gemini, autre)" }
+        $fournisseurBasse = $Fournisseur.ToLower()
+        if ($FournisseursAutorises -notcontains $fournisseurBasse) {
+            Echec ("ajouter : fournisseur inconnu '{0}' (autorises : {1})" -f $Fournisseur, ($FournisseursAutorises -join ", "))
+        }
         if ($VarJeton -eq "") { Echec "ajouter : -VarJeton obligatoire (nom de la variable d environnement du jeton, jamais le jeton lui-meme)" }
         $Comptes = @(Lire-Registre)
         if ($null -ne (Trouver-Compte $Comptes $Nom)) { Echec "compte deja present : $Nom" }
         $rpmFinale = $(if ($Rpm -gt 0) { $Rpm } else { 0 })
         $rpdFinale = $(if ($Rpd -gt 0) { $Rpd } else { 0 })
         $Comptes += [pscustomobject]@{
-            nom = $Nom ; fournisseur = $Fournisseur.ToLower() ; var_jeton = $VarJeton
+            nom = $Nom ; fournisseur = $fournisseurBasse ; var_jeton = $VarJeton
             rpm = $rpmFinale ; rpd = $rpdFinale ; notes = $Notes
         }
         Ecrire-Registre $Comptes
@@ -267,6 +283,48 @@ switch ($Commande.ToLower()) {
             $vueJour = $(if ($c.rpd -gt 0) { "$($u.jour)/$($c.rpd)" } else { "$($u.jour)/-" })
             Info ("{0}  [{1}]  minute:{2}  jour:{3}  total:{4}" -f $c.nom, $statut, $vueMinute, $vueJour, $u.total)
         }
+    }
+
+    "verifier" {
+        $Comptes = @(Lire-Registre)
+        if ($Comptes.Count -eq 0) { Info "registre vide (utilisez ajouter)" ; exit 0 }
+        $Cibles = $Comptes
+        if ($Nom -ne "") {
+            $c = Trouver-Compte $Comptes $Nom
+            if ($null -eq $c) { Echec "compte inconnu : $Nom" }
+            $Cibles = @($c)
+        }
+        $Manquants = 0
+        foreach ($c in $Cibles) {
+            $present = [bool][Environment]::GetEnvironmentVariable($c.var_jeton)
+            if ($present) {
+                Ok ("{0} : variable {1} presente" -f $c.nom, $c.var_jeton)
+            } else {
+                Write-Host ("[MANQUE] {0} : variable {1} absente de l environnement" -f $c.nom, $c.var_jeton) -ForegroundColor Yellow
+                $Manquants = $Manquants + 1
+            }
+        }
+        if ($Manquants -gt 0) { Echec "$Manquants variable(s) d environnement manquante(s)" }
+        Ok "toutes les variables d environnement sont presentes"
+    }
+
+    "exporter" {
+        $Comptes = @(Lire-Registre)
+        if ($Comptes.Count -eq 0) { Info "registre vide (utilisez ajouter)" ; exit 0 }
+        $CheminRapport = $Chemin
+        if ($CheminRapport -eq "") { $CheminRapport = Join-Path $DossierDonnees "_rapport_comptes_ia.csv" }
+        $Carte = Lire-Etat
+        $Lignes = @("nom,fournisseur,var_jeton,jeton_present,rpm,rpd,usage_minute,usage_jour,total,actif")
+        foreach ($c in $Comptes) {
+            $e = Etat-De $Carte $c.nom
+            $u = Usage-Compte $e $c
+            $jetonPresent = $(if ([Environment]::GetEnvironmentVariable($c.var_jeton)) { "oui" } else { "non" })
+            $statut = $(if ($e.actif) { "oui" } else { "non" })
+            $Lignes += ((Champ-Csv $c.nom) + "," + (Champ-Csv $c.fournisseur) + "," + (Champ-Csv $c.var_jeton) + "," +
+                $jetonPresent + "," + $c.rpm + "," + $c.rpd + "," + $u.minute + "," + $u.jour + "," + $u.total + "," + $statut)
+        }
+        [System.IO.File]::WriteAllLines($CheminRapport, $Lignes, $Utf8)
+        Ok ("rapport exporte : $CheminRapport ($($Comptes.Count) compte(s))")
     }
 
     "reinitialiser" {

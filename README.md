@@ -126,6 +126,8 @@ Extraire le bloc `[START/build_X.ps1]` ... `[build_X.ps1/END]` du volet vise, l'
 - Aucun secret stocke : le registre `outils/comptes_ia.json` garde uniquement le nom de la variable d'environnement qui contient chaque jeton.
 - `choisir` rend le compte actif suivant dont les deux fenetres (minute, jour) ne sont pas saturees (round-robin, code 2 si tout est sature) ; `enregistrer-usage` compte la requete effectuee.
 - `etat` affiche l'usage courant de chaque compte ; `definir-limites` ajuste les quotas ; `reinitialiser` remet les compteurs a zero.
+- `verifier` controle la presence de chaque variable d'environnement declaree (code 1 si au moins une manque, utilisable en pre-vol) ; `exporter` ecrit un rapport CSV des comptes et de leur usage (`-Chemin` pour changer l'emplacement, par defaut `outils/_rapport_comptes_ia.csv`, hors depot).
+- `ajouter` accepte uniquement les fournisseurs de la liste blanche : github, openai, anthropic, mistral, gemini, autre.
 
 Exemple :
 
