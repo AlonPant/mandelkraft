@@ -129,7 +129,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_comptes_ia.ps
 
 ## Parts et monolithes
 
-Les parts `projet_mandelkraft_part_1.txt` a `part_110.txt` sont la fusion compactee des monolithes du dossier `mandelkraft/` (format `[START/nom.ps1]` ... `[nom.ps1/END]`, limite 3.8 Mo par partie, aucun bloc coupe). L'index `projet_mandelkraft_index_global.txt` liste les 20191 monolithes `build_mandelkraft_*.ps1` avec leur partie, leurs plages de lignes et leur taille.
+Les parts `projet_mandelkraft_part_1.txt` a `part_110.txt` sont la fusion compactee des monolithes du dossier `mandelkraft/` (format `[START/nom.ps1]` ... `[nom.ps1/END]`, limite 3.8 Mo par partie, aucun bloc coupe). L'index `projet_mandelkraft_index_global.txt` liste les 20234 monolithes `build_mandelkraft_*.ps1` avec leur partie, leurs plages de lignes et leur taille.
 
 - Les 110 parts sont regenerees par une fusion globale v3.3 (ordre trie, en-tete + INDEX_SUMMARY + AI_STRATEGY dans chaque partie, plages calculees par la formule `19 + n` du fusionneur).
 - Chaque bloc de part est identique ligne a ligne au monolithe source `mandelkraft/` (20 191/20 191).
