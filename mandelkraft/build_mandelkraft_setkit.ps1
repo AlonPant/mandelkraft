@@ -130,7 +130,7 @@ func est_sous_ensemble(a: Array, b: Array) -> bool:
 func stats() -> Dictionary:
 	return {"operations": _operations, "refus": _refus, "plafond": PLAFOND_TAILLE_MAX, "version": VERSION}
 func setops(arguments: Dictionary) -> Dictionary:
-	var operation: String = String(arguments.get("operation", ""))
+	var operation: String = str(arguments.get("operation", ""))
 	var a: Array = arguments.get("a", [])
 	var b: Array = arguments.get("b", [])
 	if not (a is Array) or not (b is Array): return {"ok": false, "error": "arguments non tableaux"}
@@ -159,7 +159,7 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["union", "intersection", "difference", "est_sous_ensemble", "dedup_stable", "normalise", "stats", "sauve_etat", "aide", "version", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"stats": stats, "sauve_etat": sauve_etat, "aide": aide, "version": version, "self_test": self_test}

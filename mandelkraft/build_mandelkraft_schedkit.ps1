@@ -114,7 +114,7 @@ func submit(tag: String, callable: Callable, priorite: String = "normale", budge
 	var i: int = 0
 	while i < _queue.size():
 		var e: Dictionary = _queue[i]
-		if int(PRIO_RANG.get(String(e.get("prio", "normale")), 1)) < rang:
+		if int(PRIO_RANG.get(str(e.get("prio", "normale")), 1)) < rang:
 			pos = i
 			break
 		i += 1
@@ -137,7 +137,7 @@ func cancel(tag: String) -> bool:
 	var i: int = 0
 	while i < _queue.size():
 		var e: Dictionary = _queue[i]
-		if String(e.get("tag", "")) == tag:
+		if str(e.get("tag", "")) == tag:
 			_queue.remove_at(i)
 			return true
 		i += 1
@@ -147,7 +147,7 @@ func queue_tags() -> PackedStringArray:
 	## tags de la file, dans l ordre de dispatch prevu.
 	var out: PackedStringArray = PackedStringArray()
 	for e in _queue:
-		out.append(String((e as Dictionary).get("tag", "")))
+		out.append(str((e as Dictionary).get("tag", "")))
 	return out
 
 func queue_count() -> int:
@@ -187,7 +187,7 @@ func _recolte() -> void:
 	p.call("poll")
 	var results: Dictionary = p.call("results")
 	for cle in results.keys():
-		var tag: String = String(cle)
+		var tag: String = str(cle)
 		if not tag.begins_with("sched_"):
 			continue
 		tag = tag.trim_prefix("sched_")
@@ -198,7 +198,7 @@ func _recolte() -> void:
 		_ajoute_resultat(tag, results[cle], int(e.get("budget", BUDGET_MIN)), Time.get_ticks_msec() - int(e.get("debut", 0)))
 
 func _lance(e: Dictionary) -> void:
-	var tag: String = String(e.get("tag", ""))
+	var tag: String = str(e.get("tag", ""))
 	var callable: Callable = e.get("callable", Callable())
 	var budget: int = int(e.get("budget", BUDGET_MIN))
 	var p: Object = _resolve_pool()
@@ -217,13 +217,13 @@ func _ajoute_resultat(tag: String, res: Variant, budget: int, duree: int) -> voi
 	if depasse:
 		_depasses += 1
 	if typeof(res) == TYPE_DICTIONARY and (res as Dictionary).has("error"):
-		_done.append({"tag": tag, "ok": false, "error": String((res as Dictionary).get("error", "")), "duree_ms": duree, "budget_depasse": depasse})
+		_done.append({"tag": tag, "ok": false, "error": str((res as Dictionary).get("error", "")), "duree_ms": duree, "budget_depasse": depasse})
 	else:
 		_done.append({"tag": tag, "ok": true, "resultat": res, "duree_ms": duree, "budget_depasse": depasse})
 	while _done.size() > MAX_DONE:
 		_done.remove_at(0)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/scheduler.gd" $Scheduler
+Write-FileUtf8 "addons/mandelkrafter/ai/core/scheduler.gd" $Scheduler
 
 # ---------------------------------------------------------------------------
 # 2. tests/scheduler_test.gd : 8 tests headless (faux pool, aucun reseau).
@@ -261,7 +261,7 @@ func test_submit_sync() -> String:
 	s.set("force_sync", true)
 	var r: Dictionary = s.call("submit", "t1", Callable(self, "_job_const"))
 	if not bool(r.get("ok", false)):
-		return "soumission attendue ok : " + String(r.get("error", ""))
+		return "soumission attendue ok : " + str(r.get("error", ""))
 	s.call("poll")
 	var res: Array = s.call("take_results")
 	if res.size() != 1:
@@ -278,7 +278,7 @@ func test_tag_vide() -> String:
 	var r: Dictionary = s.call("submit", "  ", Callable(self, "_job_const"))
 	if bool(r.get("ok", true)):
 		return "un tag vide devrait etre refuse"
-	if String(r.get("error", "")) == "":
+	if str(r.get("error", "")) == "":
 		return "l erreur devrait etre explicite"
 	return ""
 
@@ -317,7 +317,7 @@ func test_ordre_file() -> String:
 	var tags: PackedStringArray = s.call("queue_tags")
 	if tags.size() != 3:
 		return "trois taches attendues en file, obtenu : " + str(tags.size())
-	if String(tags[0]) != "b_haute" or String(tags[1]) != "c_normale" or String(tags[2]) != "a_basse":
+	if str(tags[0]) != "b_haute" or str(tags[1]) != "c_normale" or str(tags[2]) != "a_basse":
 		return "ordre attendu haute, normale, basse : " + " ".join(tags)
 	s.call("poll")
 	if int(s.call("pending_count")) != 2:
@@ -354,7 +354,7 @@ func test_depassement() -> String:
 		return "un depassement attendu au compteur"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/scheduler_test.gd" $SchedulerTest
+Write-FileUtf8 "tests/scheduler_test.gd" $SchedulerTest
 
 # ---------------------------------------------------------------------------
 # 3. task_board.gd : plan de taches (class_name TaskBoard)
@@ -389,13 +389,13 @@ func _load_board() -> Dictionary:
 	if parsed is Dictionary:
 		var obj: Variant = parsed.get("objectif", "")
 		if obj is String:
-			out["objectif"] = String(obj)
+			out["objectif"] = str(obj)
 		var tches: Variant = parsed.get("taches", [])
 		if tches is Array:
 			var clean: Array = []
 			for t in tches:
 				if t is Dictionary and t.has("texte"):
-					clean.append({"texte": String(t["texte"]), "fait": bool(t.get("fait", false))})
+					clean.append({"texte": str(t["texte"]), "fait": bool(t.get("fait", false))})
 			out["taches"] = clean
 	return out
 
@@ -413,7 +413,7 @@ func _save_board(board: Dictionary) -> Dictionary:
 func set_plan(objectif: String, taches: Array) -> Dictionary:
 	var clean: Array = []
 	for t in taches:
-		var txt: String = String(t).strip_edges()
+		var txt: String = str(t).strip_edges()
 		if txt != "":
 			clean.append({"texte": txt, "fait": false})
 	var board: Dictionary = {"objectif": objectif.strip_edges(), "date": Time.get_datetime_string_from_system(), "taches": clean}
@@ -433,7 +433,7 @@ func add_task(texte: String) -> Dictionary:
 	board["taches"] = tches
 	var res: Dictionary = _save_board(board)
 	if not bool(res.get("ok", false)):
-		out["error"] = String(res.get("error", ""))
+		out["error"] = str(res.get("error", ""))
 		return out
 	out["ok"] = true
 	out["total"] = tches.size()
@@ -452,7 +452,7 @@ func set_done(index: int, fait: bool) -> Dictionary:
 	board["taches"] = tches
 	var res: Dictionary = _save_board(board)
 	if not bool(res.get("ok", false)):
-		out["error"] = String(res.get("error", ""))
+		out["error"] = str(res.get("error", ""))
 		return out
 	out["ok"] = true
 	return out
@@ -472,7 +472,7 @@ func remove_done() -> Dictionary:
 	board["taches"] = kept
 	var res: Dictionary = _save_board(board)
 	if not bool(res.get("ok", false)):
-		out["error"] = String(res.get("error", ""))
+		out["error"] = str(res.get("error", ""))
 		return out
 	out["ok"] = true
 	out["retirees"] = retired
@@ -480,7 +480,7 @@ func remove_done() -> Dictionary:
 
 func list_tasks() -> Dictionary:
 	var board: Dictionary = _load_board()
-	var out: Dictionary = {"ok": true, "error": "", "objectif": String(board["objectif"]), "taches": board["taches"]}
+	var out: Dictionary = {"ok": true, "error": "", "objectif": str(board["objectif"]), "taches": board["taches"]}
 	return out
 
 func summary() -> String:
@@ -490,12 +490,12 @@ func summary() -> String:
 	for t in tches:
 		if bool(t.get("fait", false) if t is Dictionary else false):
 			done += 1
-	var obj: String = String(board["objectif"])
+	var obj: String = str(board["objectif"])
 	if obj == "":
 		obj = "(aucun objectif)"
 	return obj + " - " + str(done) + "/" + str(tches.size()) + " tache(s)"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/task_board.gd" $TaskBoard
+Write-FileUtf8 "addons/mandelkrafter/ai/core/task_board.gd" $TaskBoard
 
 # ---------------------------------------------------------------------------
 # 4. tests/task_board_test.gd : 4 tests headless (fichier temporaire
@@ -522,11 +522,11 @@ func test_set_et_liste() -> String:
 	var r: Dictionary = tb.call("set_plan", "construire l editeur", ["creer l onglet", "brancher les signaux", "ecrire les tests"])
 	if not bool(r.get("ok", false)):
 		_clean()
-		return "set_plan attendu ok : " + String(r.get("error", ""))
+		return "set_plan attendu ok : " + str(r.get("error", ""))
 	var tb2: RefCounted = _fresh()
 	var l: Dictionary = tb2.call("list_tasks")
 	_clean()
-	if String(l.get("objectif", "")) != "construire l editeur":
+	if str(l.get("objectif", "")) != "construire l editeur":
 		return "objectif attendu apres relecture"
 	var tches: Array = l.get("taches", [])
 	if tches.size() != 3:
@@ -542,7 +542,7 @@ func test_coche_et_decoche() -> String:
 	var d: Dictionary = tb.call("set_done", 2, true)
 	if not bool(d.get("ok", false)):
 		_clean()
-		return "set_done attendu ok : " + String(d.get("error", ""))
+		return "set_done attendu ok : " + str(d.get("error", ""))
 	var bad: Dictionary = tb.call("set_done", 9, true)
 	if bool(bad.get("ok", false)):
 		_clean()
@@ -567,7 +567,7 @@ func test_ajout_et_purge() -> String:
 	var l: Dictionary = tb.call("list_tasks")
 	var tches: Array = l.get("taches", [])
 	_clean()
-	if tches.size() != 1 or String(tches[0].get("texte", "")) != "b":
+	if tches.size() != 1 or str(tches[0].get("texte", "")) != "b":
 		return "seule la tache b devrait rester"
 	return ""
 
@@ -586,7 +586,7 @@ func test_resume() -> String:
 		return "resume attendu mission test - 1/3, obtenu : " + s
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/task_board_test.gd" $TaskBoardTest
+Write-FileUtf8 "tests/task_board_test.gd" $TaskBoardTest
 
 # 5. time_tracker.gd : suivi du temps par tache (class_name TimeTracker)
 # ---------------------------------------------------------------------------
@@ -675,7 +675,7 @@ func stop() -> Dictionary:
 		last_report = {"ok": false, "error": "aucune session active"}
 		return {}
 	var fin: int = _maintenant()
-	var session: Dictionary = {"tache": String(active.get("tache", "")), "debut": int(active.get("debut", 0)), "fin": fin}
+	var session: Dictionary = {"tache": str(active.get("tache", "")), "debut": int(active.get("debut", 0)), "fin": fin}
 	sessions.push_front(session)
 	while sessions.size() > MAX_SESSIONS:
 		sessions.pop_back()
@@ -686,14 +686,14 @@ func total(tache: String) -> int:
 	var somme: int = 0
 	for s: Variant in sessions:
 		var sess: Dictionary = s
-		if String(sess.get("tache", "")) == tache:
+		if str(sess.get("tache", "")) == tache:
 			somme += int(sess.get("fin", 0)) - int(sess.get("debut", 0))
 	return somme
 
 func tasks() -> Array:
 	var noms: Array = []
 	for s: Variant in sessions:
-		var nom: String = String((s as Dictionary).get("tache", ""))
+		var nom: String = str((s as Dictionary).get("tache", ""))
 		if not noms.has(nom):
 			noms.append(nom)
 	noms.sort()
@@ -715,10 +715,10 @@ func report() -> String:
 		return "temps : (aucune session)"
 	var lignes: Array = []
 	for n: Variant in noms:
-		lignes.append(String(n) + " : " + str(int(total(String(n)))) + " s")
+		lignes.append(str(n) + " : " + str(int(total(str(n)))) + " s")
 	return "temps (" + str(sessions.size()) + " sessions) :\n" + "\n".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/time_tracker.gd" $TimeTracker
+Write-FileUtf8 "addons/mandelkrafter/ai/core/time_tracker.gd" $TimeTracker
 
 
 # ---------------------------------------------------------------------------
@@ -797,7 +797,7 @@ func test_taches_triees() -> String:
 	t.call("start", "alpha")
 	t.call("stop")
 	var noms: Array = t.call("tasks")
-	if noms.size() != 2 or String(noms[0]) != "alpha":
+	if noms.size() != 2 or str(noms[0]) != "alpha":
 		return "les taches devraient etre triees : " + str(noms)
 	_clean()
 	return ""
@@ -856,7 +856,7 @@ func test_corrompu_vide() -> String:
 	_clean()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/time_tracker_test.gd" $TimeTrackerTest
+Write-FileUtf8 "tests/time_tracker_test.gd" $TimeTrackerTest
 
 
 
@@ -877,7 +877,6 @@ Write-FileUtf8 "$TargetDir/tests/time_tracker_test.gd" $TimeTrackerTest
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
 [System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[CRONKIT] installation du module planification v6.40..." -ForegroundColor Cyan
@@ -914,9 +913,9 @@ func parse_regle(regle: String) -> Dictionary:
 	var bornes: Array = [[0, 59], [0, 23], [1, 31], [1, 12], [0, 6]]
 	var vals: Array = []
 	for i: int in range(5):
-		var v: Array = _champ(String(champs[i]), int(bornes[i][0]), int(bornes[i][1]))
+		var v: Array = _champ(str(champs[i]), int(bornes[i][0]), int(bornes[i][1]))
 		if v.is_empty():
-			return {"ok": false, "error": "champ " + str(i + 1) + " invalide : " + String(champs[i])}
+			return {"ok": false, "error": "champ " + str(i + 1) + " invalide : " + str(champs[i])}
 		vals.append(v)
 	return {"ok": true, "error": "", "vals": vals}
 
@@ -995,7 +994,7 @@ func report(r: Dictionary) -> String:
 		morceaux.append("%04d-%02d-%02d %02d:%02d" % [int(d.get("year", 0)), int(d.get("month", 0)), int(d.get("day", 0)), int(d.get("hour", 0)), int(d.get("minute", 0))])
 	return "cron : " + str(morceaux.size()) + " occurrence(s) : " + ", ".join(morceaux)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/cron_tool.gd" $CronTool
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/cron_tool.gd" $CronTool
 
 $CronToolTest = @'
 extends RefCounted
@@ -1016,7 +1015,7 @@ func test_parse_simple() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("parse_regle", "30 2 1 1 *")
 	if not bool(r.get("ok", false)):
-		return "parse : echec " + String(r.get("error", ""))
+		return "parse : echec " + str(r.get("error", ""))
 	return ""
 
 func test_parse_invalide() -> String:
@@ -1033,7 +1032,7 @@ func test_prochaines_joker() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("prochaines_depuis", "0 12 * * *", _epoch(10, 8, 0), 3)
 	if not bool(r.get("ok", false)):
-		return "joker : echec " + String(r.get("error", ""))
+		return "joker : echec " + str(r.get("error", ""))
 	var dates: Array = r.get("dates", [])
 	if dates.size() != 3:
 		return "joker : 3 dates attendues"
@@ -1083,12 +1082,12 @@ func test_nb_borne() -> String:
 func test_report() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("prochaines_depuis", "5 4 * * *", _epoch(10, 0, 0), 1)
-	var rep: String = String(t.call("report", r))
+	var rep: String = str(t.call("report", r))
 	if not rep.begins_with("cron : 1 occurrence(s) : 2026-06-10 04:05"):
 		return "report : inattendu " + rep
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/cron_tool_test.gd" $CronToolTest
+Write-FileUtf8 "tests/cron_tool_test.gd" $CronToolTest
 
 # ---------------------------------------------------------------------------
 # 1. todo_scanner.gd : detection TODO / FIXME / NOTE / HACK / XXX (class_name TodoScanner)
@@ -1121,13 +1120,13 @@ func _marque_dans(ligne: String) -> String:
 		else:
 			if mot != "":
 				for m in MARQUES:
-					if mot == String(m):
+					if mot == str(m):
 						return mot
 			mot = ""
 		i += 1
 	if mot != "":
 		for m2 in MARQUES:
-			if mot == String(m2):
+			if mot == str(m2):
 				return mot
 	return ""
 
@@ -1183,7 +1182,7 @@ func scan(dossier: String, marque: String = "") -> Dictionary:
 	if marque != "":
 		var connu: bool = false
 		for m in MARQUES:
-			if String(m).to_lower() == marque.to_lower():
+			if str(m).to_lower() == marque.to_lower():
 				connu = true
 				break
 		if not connu:
@@ -1199,7 +1198,7 @@ func scan(dossier: String, marque: String = "") -> Dictionary:
 
 func report(res: Dictionary) -> String:
 	if not bool(res.get("ok", false)):
-		last_report = "erreur : " + String(res.get("error", ""))
+		last_report = "erreur : " + str(res.get("error", ""))
 		return last_report
 	var lignes: Array = []
 	lignes.append("total : " + str(int(res.get("total", 0))) + " marqueur(s) dans " + str(int(res.get("fichiers", 0))) + " fichier(s)")
@@ -1207,11 +1206,11 @@ func report(res: Dictionary) -> String:
 		lignes.append("plafond de " + str(PLAFOND_ITEMS) + " items atteint")
 	for it in res.get("items", []):
 		var id: Dictionary = it
-		lignes.append("[" + String(id.get("marque", "?")) + "] " + String(id.get("chemin", "?")) + ":" + str(int(id.get("ligne", 0))) + " : " + String(id.get("texte", "")))
+		lignes.append("[" + str(id.get("marque", "?")) + "] " + str(id.get("chemin", "?")) + ":" + str(int(id.get("ligne", 0))) + " : " + str(id.get("texte", "")))
 	last_report = "\n".join(lignes)
 	return last_report
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/todo_scanner.gd" $TodoScanner
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/todo_scanner.gd" $TodoScanner
 
 # ---------------------------------------------------------------------------
 # 2. tests/todo_scanner_test.gd : 8 tests headless
@@ -1273,7 +1272,7 @@ func test_todo_commentaire_gd() -> String:
 		return "un marqueur TODO attendu"
 	var items: Array = r.get("items", [])
 	var it: Dictionary = items[0]
-	if String(it.get("marque", "")) != "TODO":
+	if str(it.get("marque", "")) != "TODO":
 		return "marque TODO attendue"
 	return ""
 
@@ -1318,7 +1317,7 @@ func test_rapport() -> String:
 	_ecrire("f.gd", "# HACK a revoir\n")
 	var t: RefCounted = _mod()
 	var r: Dictionary = t.call("scan", TMP, "")
-	var rep: String = String(t.call("report", r))
+	var rep: String = str(t.call("report", r))
 	if not rep.contains("HACK"):
 		return "le rapport devrait citer la marque HACK"
 	return ""
@@ -1340,7 +1339,7 @@ func _init() -> void:
 		for e in echecs:
 			print("ECHEC " + e)
 '@
-Write-FileUtf8 "$TargetDir/tests/todo_scanner_test.gd" $TodoScannerTest
+Write-FileUtf8 "tests/todo_scanner_test.gd" $TodoScannerTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe (Scheduler + TaskBoard + TimeTracker)

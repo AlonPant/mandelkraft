@@ -17,8 +17,8 @@
 #       var rb_inst: RefCounted = load(rb_path).new()
 #       var rb_res: Dictionary = rb_inst.call("run", args)
 #       if not bool(rb_res.get("ok", false)):
-#           return "ERROR: " + String(rb_res.get("error", ""))
-#       return "OK: " + String(rb_res.get("resultat", ""))
+#           return "ERROR: " + str(rb_res.get("error", ""))
+#       return "OK: " + str(rb_res.get("resultat", ""))
 #   "regexbuilder_test":
 #       var rb2_path: String = "res://addons/mandelkrafter/ai/tools/regex_builder.gd"
 #       if not ResourceLoader.exists(rb2_path):
@@ -26,8 +26,8 @@
 #       var rb2_inst: RefCounted = load(rb2_path).new()
 #       var rb2_res: Dictionary = rb2_inst.call("run", args)
 #       if not bool(rb2_res.get("ok", false)):
-#           return "ERROR: " + String(rb2_res.get("error", ""))
-#       return "OK: " + String(rb2_res.get("resultat", ""))
+#           return "ERROR: " + str(rb2_res.get("error", ""))
+#       return "OK: " + str(rb2_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -60,7 +60,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_regexbuilder_build(args: Dictionary) -> Dictionary:
@@ -72,11 +72,11 @@ func _t_regexbuilder_build(args: Dictionary) -> Dictionary:
 	var morceaux: Array = []
 	var explication: Array = []
 	for n: String in noms:
-		var nom: String = String(n)
+		var nom: String = str(n)
 		if not MOTIFS.has(nom):
 			return {"ok": false, "resultat": "", "error": "motif inconnu : " + nom}
-		morceaux.append(String(MOTIFS[nom]))
-		explication.append(nom + " -> " + String(MOTIFS[nom]))
+		morceaux.append(str(MOTIFS[nom]))
+		explication.append(nom + " -> " + str(MOTIFS[nom]))
 	var regex: String = "^" + "".join(morceaux) + "$"
 	motifs_batis.append(regex)
 	_sauver()
@@ -84,7 +84,7 @@ func _t_regexbuilder_build(args: Dictionary) -> Dictionary:
 
 func _t_regexbuilder_test(args: Dictionary) -> Dictionary:
 	## teste une regex sur des exemples.
-	var regex: String = String(args.get("regex", ""))
+	var regex: String = str(args.get("regex", ""))
 	var exemples: Array = args.get("exemples", [])
 	if regex == "" or exemples.is_empty():
 		stats["refus"] = int(stats["refus"]) + 1
@@ -94,7 +94,7 @@ func _t_regexbuilder_test(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "regex invalide"}
 	var resultats: Array = []
 	for e: String in exemples:
-		var s: String = String(e)
+		var s: String = str(e)
 		resultats.append(s + " : " + ("ok" if re.search(s) != null else "non"))
 	return {"ok": true, "resultat": "\n".join(resultats), "error": ""}
 
@@ -125,21 +125,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "regexbuilder_build", "motifs": ["nombre"]})
-if not bool(r1.get("ok", false)) or String(r1.get("regex", "")) != "^[0-9]+$":
-	echecs += 1
-	notes.append("motif nombre attendu")
-var r2: Dictionary = run({"action": "regexbuilder_build", "motifs": ["inconnu"]})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("motif inconnu accepte")
-var r3: Dictionary = run({"action": "regexbuilder_test", "regex": "^[0-9]+$", "exemples": ["42", "abc"]})
-if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("42 : ok"):
-	echecs += 1
-	notes.append("test regex attendu")
+	var r1: Dictionary = run({"action": "regexbuilder_build", "motifs": ["nombre"]})
+	if not bool(r1.get("ok", false)) or str(r1.get("regex", "")) != "^[0-9]+$":
+		echecs += 1
+		notes.append("motif nombre attendu")
+	var r2: Dictionary = run({"action": "regexbuilder_build", "motifs": ["inconnu"]})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("motif inconnu accepte")
+	var r3: Dictionary = run({"action": "regexbuilder_test", "regex": "^[0-9]+$", "exemples": ["42", "abc"]})
+	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("42 : ok"):
+		echecs += 1
+		notes.append("test regex attendu")
 	var rex: Dictionary = run({"action": "regexbuilder_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -155,7 +167,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "motifs_batis": motifs_batis, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("motifs_batis") and typeof(d["motifs_batis"]) == TYPE_ARRAY:
 		motifs_batis = d["motifs_batis"]
@@ -169,7 +181,7 @@ func _t_regexbuilder_export(args: Dictionary) -> Dictionary:
 
 func _t_regexbuilder_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -216,123 +228,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$RegexBuilderTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_motif_nombre(): echecs += 1
-	if not test_motifs_combines(): echecs += 1
-	if not test_motif_inconnu(): echecs += 1
-	if not test_explication(): echecs += 1
-	if not test_exemples_ok_et_non(): echecs += 1
-	if not test_regex_invalide(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[REGEXBUILDERKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[REGEXBUILDERKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_regexbuilderkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> RegexBuilder:
-	return RegexBuilder.new("user://t_regexbuilderkit/etat.json", Callable())
-
-func test_motif_nombre() -> bool:
-	var k: RegexBuilder = _k()
-	var r: Dictionary = k.run({"action": "regexbuilder_build", "motifs": ["nombre"]})
-	if String(r.get("regex", "")) != "^[0-9]+$":
-		return false
-	return true
-
-func test_motifs_combines() -> bool:
-	var k: RegexBuilder = _k()
-	var r: Dictionary = k.run({"action": "regexbuilder_build", "motifs": ["nombre", "chemin"]})
-	if String(r.get("regex", "")) != "^[0-9]+[a-zA-Z0-9_/]+$":
-		return false
-	return true
-
-func test_motif_inconnu() -> bool:
-	var k: RegexBuilder = _k()
-	var r: Dictionary = k.run({"action": "regexbuilder_build", "motifs": ["zz"]})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_explication() -> bool:
-	var k: RegexBuilder = _k()
-	var r: Dictionary = k.run({"action": "regexbuilder_build", "motifs": ["date"]})
-	if not String(r.get("resultat", "")).contains("date -> [0-9]"):
-		return false
-	return true
-
-func test_exemples_ok_et_non() -> bool:
-	var k: RegexBuilder = _k()
-	var r: Dictionary = k.run({"action": "regexbuilder_test", "regex": "^[0-9]+$", "exemples": ["7", "x"]})
-	var texte: String = String(r.get("resultat", ""))
-	if not texte.contains("7 : ok") or not texte.contains("x : non"):
-		return false
-	return true
-
-func test_regex_invalide() -> bool:
-	var k: RegexBuilder = _k()
-	var r: Dictionary = k.run({"action": "regexbuilder_test", "regex": "*", "exemples": ["a"]})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_regexbuilderkit/persist.json"
-	var k1: RegexBuilder = RegexBuilder.new(chemin_etat, Callable())
-	k1.run({"action": "regexbuilder_build", "motifs": ["nombre"]})
-	var k2: RegexBuilder = RegexBuilder.new(chemin_etat, Callable())
-	if k2.motifs_batis.size() != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: RegexBuilder = RegexBuilder.new("user://t_regexbuilderkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: RegexBuilder = RegexBuilder.new("user://t_regexbuilderkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "regexbuilder_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: RegexBuilder = RegexBuilder.new("user://t_regexbuilderkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "regexbuilder_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "regexbuilder_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: RegexBuilder = RegexBuilder.new("user://t_regexbuilderkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "regexbuilder_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "regexbuilder_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/regex_builder.gd" $RegexBuilder

@@ -37,7 +37,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_attention_focus(args: Dictionary) -> Dictionary:
-	var cible: String = String(args.get("cible", "")).strip_edges()
+	var cible: String = str(args.get("cible", "")).strip_edges()
 	if cible == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cible requise"}
@@ -47,7 +47,7 @@ func _t_attention_focus(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "attention portee sur : " + cible, "error": ""}
 
 func detail_rapport() -> String:
-	var cible: String = String(config.get("cible", "aucune"))
+	var cible: String = str(config.get("cible", "aucune"))
 	var commutations: int = int(config.get("commutations", 0))
 	var verdict: String = "focus stable"
 	if commutations > 8:
@@ -79,7 +79,6 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
-
 func aide() -> String:
 	return "outils : " + ", ".join(["attention_focus", "attention_stats", "aide", "reset"])
 
@@ -104,7 +103,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -130,9 +129,6 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "AttentionKit v6-66 lot 32 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
-	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
-
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -141,7 +137,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -176,9 +172,12 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
-
 '@
 $AttentionKitTest = @'
+# test attentionkit - banc v6-66
+extends RefCounted
+
+var k2: AttentionKit = AttentionKit.new()
 # test attentionkit - banc v6-66
 extends RefCounted
 
@@ -187,43 +186,43 @@ var k2: AttentionKit = AttentionKit.new()
 func test_attention_focus() -> String:
 	var r: Dictionary = k2.run("attention_focus", {"cible": "main.gd"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec attention_focus"))
+		return str(r.get("error", "echec attention_focus"))
 	return ""
 
 func test_attention_stats() -> String:
 	var r: Dictionary = k2.run("attention_stats", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec attention_stats"))
+		return str(r.get("error", "echec attention_stats"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -279,11 +278,6 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
-
-'@
-
-Write-FileUtf8 "addons/mandelkrafter/ai/core/attention_kit.gd" $AttentionKit
-Write-FileUtf8 "tests/attentionkit_test.gd" $AttentionKitTest
 
 # verification
 $scripts = @($AttentionKit, $AttentionKitTest)

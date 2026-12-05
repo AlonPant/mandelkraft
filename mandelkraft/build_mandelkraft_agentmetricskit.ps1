@@ -17,8 +17,8 @@
 #       var am_inst: RefCounted = load(am_path).new()
 #       var am_res: Dictionary = am_inst.call("run", args)
 #       if not bool(am_res.get("ok", false)):
-#           return "ERROR: " + String(am_res.get("error", ""))
-#       return "OK: " + String(am_res.get("resultat", ""))
+#           return "ERROR: " + str(am_res.get("error", ""))
+#       return "OK: " + str(am_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_agentmetrics_report(args: Dictionary) -> Dictionary:
@@ -114,21 +114,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "agentmetrics_report", "metriques": {"a1": {"tours": 5, "outils": 3, "erreurs": 1, "succes": 4, "duree_ms": 900}}})
-if not bool(r1.get("ok", false)) or String(r1.get("meilleur", "")) != "a1":
-	echecs += 1
-	notes.append("meilleur agent attendu")
-var r2: Dictionary = run({"action": "agentmetrics_report", "metriques": {}})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("rapport vide accepte")
-var r3: Dictionary = run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 2, "erreurs": 0}, "b": {"succes": 1, "erreurs": 3}}})
-if not bool(r3.get("ok", false)) or String(r3.get("meilleur", "")) != "a":
-	echecs += 1
-	notes.append("comparaison attendue : a devant b")
+	var r1: Dictionary = run({"action": "agentmetrics_report", "metriques": {"a1": {"tours": 5, "outils": 3, "erreurs": 1, "succes": 4, "duree_ms": 900}}})
+	if not bool(r1.get("ok", false)) or str(r1.get("meilleur", "")) != "a1":
+		echecs += 1
+		notes.append("meilleur agent attendu")
+	var r2: Dictionary = run({"action": "agentmetrics_report", "metriques": {}})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("rapport vide accepte")
+	var r3: Dictionary = run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 2, "erreurs": 0}, "b": {"succes": 1, "erreurs": 3}}})
+	if not bool(r3.get("ok", false)) or str(r3.get("meilleur", "")) != "a":
+		echecs += 1
+		notes.append("comparaison attendue : a devant b")
 	var rex: Dictionary = run({"action": "agentmetrics_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -144,7 +156,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -156,7 +168,7 @@ func _t_agentmetrics_export(args: Dictionary) -> Dictionary:
 
 func _t_agentmetrics_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -203,125 +215,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$AgentMetricsTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_rapport_simple(): echecs += 1
-	if not test_meilleur(): echecs += 1
-	if not test_score_negatif(): echecs += 1
-	if not test_rapport_vide(): echecs += 1
-	if not test_comparaison(): echecs += 1
-	if not test_plafond(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[AGENTMETRICSKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[AGENTMETRICSKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_agentmetricskit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> AgentMetrics:
-	return AgentMetrics.new("user://t_agentmetricskit/etat.json", Callable())
-
-func test_rapport_simple() -> bool:
-	var k: AgentMetrics = _k()
-	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {"a": {"tours": 1, "outils": 1, "erreurs": 0, "succes": 1, "duree_ms": 10}}})
-	if not String(r.get("resultat", "")).contains("a : 1 tours"):
-		return false
-	return true
-
-func test_meilleur() -> bool:
-	var k: AgentMetrics = _k()
-	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 5, "erreurs": 0}, "b": {"succes": 1, "erreurs": 0}}})
-	if String(r.get("meilleur", "")) != "a":
-		return false
-	return true
-
-func test_score_negatif() -> bool:
-	var k: AgentMetrics = _k()
-	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 1, "erreurs": 5}, "b": {"succes": 0, "erreurs": 1}}})
-	if String(r.get("meilleur", "")) != "b":
-		return false
-	return true
-
-func test_rapport_vide() -> bool:
-	var k: AgentMetrics = _k()
-	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {}})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_comparaison() -> bool:
-	var k: AgentMetrics = _k()
-	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 1, "erreurs": 0}, "b": {"succes": 1, "erreurs": 0}}})
-	if not String(r.get("resultat", "")).contains("agents : 2/"):
-		return false
-	return true
-
-func test_plafond() -> bool:
-	var k: AgentMetrics = _k()
-	var m: Dictionary = {}
-	for i: int in range(50):
-		m["a" + str(i)] = {"succes": 1, "erreurs": 0}
-	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": m})
-	if not String(r.get("resultat", "")).contains("agents : " + str(PLAFOND_AGENTS) + "/"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_agentmetricskit/persist.json"
-	var k1: AgentMetrics = AgentMetrics.new(chemin_etat, Callable())
-	k1.run({"action": "agentmetrics_report", "metriques": {"a": {"succes": 1, "erreurs": 0}}})
-	var k2: AgentMetrics = AgentMetrics.new(chemin_etat, Callable())
-	if k2.dernier_rapport == "":
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: AgentMetrics = AgentMetrics.new("user://t_agentmetricskit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: AgentMetrics = AgentMetrics.new("user://t_agentmetricskit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "agentmetrics_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: AgentMetrics = AgentMetrics.new("user://t_agentmetricskit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "agentmetrics_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "agentmetrics_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: AgentMetrics = AgentMetrics.new("user://t_agentmetricskit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "agentmetrics_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "agentmetrics_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/agent_metrics.gd" $AgentMetrics

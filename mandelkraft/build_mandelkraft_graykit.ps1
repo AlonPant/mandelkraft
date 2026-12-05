@@ -16,8 +16,8 @@
 #        var ge: RefCounted = load(ge_path).new()
 #        var ge_res: Dictionary = ge.call("run", args)
 #        if not bool(ge_res.get("ok", false)):
-#            return "ERROR: " + String(ge_res.get("error", ""))
-#        return "OK: " + String(ge_res.get("resultat", ""))
+#            return "ERROR: " + str(ge_res.get("error", ""))
+#        return "OK: " + str(ge_res.get("resultat", ""))
 #    "gray_decode": (meme pattern avec addons/mandelkrafter/ai/tools/gray_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -80,15 +80,15 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"n": 0, "bits": 3})
-	if int(r.get("gray", -1)) != 0 or String(r.get("binaire", "")) != "000":
+	if int(r.get("gray", -1)) != 0 or str(r.get("binaire", "")) != "000":
 		echecs += 1
 		notes.append("0 : attendu 000")
 	var r2: Dictionary = run({"n": 1, "bits": 3})
-	if int(r2.get("gray", -1)) != 1 or String(r2.get("binaire", "")) != "001":
+	if int(r2.get("gray", -1)) != 1 or str(r2.get("binaire", "")) != "001":
 		echecs += 1
 		notes.append("1 : attendu 001")
 	var r3: Dictionary = run({"n": 2, "bits": 3})
-	if int(r3.get("gray", -1)) != 3 or String(r3.get("binaire", "")) != "011":
+	if int(r3.get("gray", -1)) != 3 or str(r3.get("binaire", "")) != "011":
 		echecs += 1
 		notes.append("2 : attendu 011")
 	var e1: Dictionary = run({"n": -5})
@@ -98,7 +98,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/gray_encode.gd" $GrayEncode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/gray_encode.gd" $GrayEncode
 
 # 2. gray_decode.gd : TOOL gray_decode (compagnon)
 # ---------------------------------------------------------------------------
@@ -139,6 +139,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/gray_decode.gd" $GrayDecode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/gray_decode.gd" $GrayDecode
 
 Write-Host "[GRAYKIT] termine." -ForegroundColor Cyan

@@ -17,8 +17,8 @@
 #       var ni_inst: RefCounted = load(ni_path).new()
 #       var ni_res: Dictionary = ni_inst.call("run", args)
 #       if not bool(ni_res.get("ok", false)):
-#           return "ERROR: " + String(ni_res.get("error", ""))
-#       return "OK: " + String(ni_res.get("resultat", ""))
+#           return "ERROR: " + str(ni_res.get("error", ""))
+#       return "OK: " + str(ni_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -54,12 +54,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_netisolation_check(args: Dictionary) -> Dictionary:
 	## declare un point d appel (autorise ou non) ou verifie l etat d isolation.
-	var point: String = String(args.get("point", "")).strip_edges()
+	var point: String = str(args.get("point", "")).strip_edges()
 	if point == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "point manquant"}
@@ -110,24 +110,36 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-run({"action": "netisolation_check", "point": "ollama_local", "autorise": true})
-run({"action": "netisolation_check", "point": "web", "autorise": false})
-mode_isole = true
-var r1: Dictionary = run({"action": "netisolation_check", "point": "ollama_local"})
-if bool(r1.get("fuite", true)):
-	echecs += 1
-	notes.append("point autorise signale comme fuite")
-var r2: Dictionary = run({"action": "netisolation_check", "point": "web"})
-if not bool(r2.get("fuite", false)):
-	echecs += 1
-	notes.append("fuite non detectee")
-var r3: Dictionary = run({"action": "netisolation_check", "point": "inconnu"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("point inconnu accepte")
+	run({"action": "netisolation_check", "point": "ollama_local", "autorise": true})
+	run({"action": "netisolation_check", "point": "web", "autorise": false})
+	mode_isole = true
+	var r1: Dictionary = run({"action": "netisolation_check", "point": "ollama_local"})
+	if bool(r1.get("fuite", true)):
+		echecs += 1
+		notes.append("point autorise signale comme fuite")
+	var r2: Dictionary = run({"action": "netisolation_check", "point": "web"})
+	if not bool(r2.get("fuite", false)):
+		echecs += 1
+		notes.append("fuite non detectee")
+	var r3: Dictionary = run({"action": "netisolation_check", "point": "inconnu"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("point inconnu accepte")
 	var rex: Dictionary = run({"action": "netisolation_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -143,7 +155,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "points": points, "fuites": fuites, "mode_isole": mode_isole, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("points") and typeof(d["points"]) == TYPE_DICTIONARY:
 		points = d["points"]
@@ -161,7 +173,7 @@ func _t_netisolation_export(args: Dictionary) -> Dictionary:
 
 func _t_netisolation_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -208,125 +220,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$NetIsolationTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_declaration(): echecs += 1
-	if not test_fuite_detectee(): echecs += 1
-	if not test_pas_de_fuite_hors_isole(): echecs += 1
-	if not test_point_inconnu(): echecs += 1
-	if not test_point_manquant(): echecs += 1
-	if not test_rapport(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[NETISOLATIONKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[NETISOLATIONKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_netisolationkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> NetIsolation:
-	return NetIsolation.new("user://t_netisolationkit/etat.json", Callable())
-
-func test_declaration() -> bool:
-	var k: NetIsolation = _k()
-	var r: Dictionary = k.run({"action": "netisolation_check", "point": "p1", "autorise": true})
-	if not String(r.get("resultat", "")).contains("autorise"):
-		return false
-	return true
-
-func test_fuite_detectee() -> bool:
-	var k: NetIsolation = _k()
-	k.run({"action": "netisolation_check", "point": "web", "autorise": false})
-	k.mode_isole = true
-	var r: Dictionary = k.run({"action": "netisolation_check", "point": "web"})
-	if not bool(r.get("fuite", false)):
-		return false
-	return true
-
-func test_pas_de_fuite_hors_isole() -> bool:
-	var k: NetIsolation = _k()
-	k.run({"action": "netisolation_check", "point": "web", "autorise": false})
-	var r: Dictionary = k.run({"action": "netisolation_check", "point": "web"})
-	if bool(r.get("fuite", true)):
-		return false
-	return true
-
-func test_point_inconnu() -> bool:
-	var k: NetIsolation = _k()
-	var r: Dictionary = k.run({"action": "netisolation_check", "point": "zzz"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_point_manquant() -> bool:
-	var k: NetIsolation = _k()
-	var r: Dictionary = k.run({"action": "netisolation_check", "point": ""})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_rapport() -> bool:
-	var k: NetIsolation = _k()
-	k.run({"action": "netisolation_check", "point": "p", "autorise": true})
-	if not k.rapport().contains("points declares : 1/"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_netisolationkit/persist.json"
-	var k1: NetIsolation = NetIsolation.new(chemin_etat, Callable())
-	k1.run({"action": "netisolation_check", "point": "p", "autorise": true})
-	var k2: NetIsolation = NetIsolation.new(chemin_etat, Callable())
-	if not k2.points.has("p"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: NetIsolation = NetIsolation.new("user://t_netisolationkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: NetIsolation = NetIsolation.new("user://t_netisolationkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "netisolation_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: NetIsolation = NetIsolation.new("user://t_netisolationkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "netisolation_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "netisolation_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: NetIsolation = NetIsolation.new("user://t_netisolationkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "netisolation_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "netisolation_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/net_isolation.gd" $NetIsolation

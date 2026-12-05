@@ -33,7 +33,7 @@ func _levenshtein(a: String, b: String) -> int:
 		i += 1
 	return int(precedent[b.length()])
 func _t_spellui_check(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", "")).strip_edges().to_lower()
+	var texte: String = str(args.get("texte", "")).strip_edges().to_lower()
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte attendu : texte=<mot ou phrase>"}
@@ -82,11 +82,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -103,7 +103,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -115,7 +115,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
 	return ""
@@ -125,29 +125,29 @@ extends RefCounted
 func test_spellui_check() -> String:
 	var k: SpellCheckUi = SpellCheckUi.new()
 	var r: Dictionary = k.run({"texte": "prference", "action": "spellui_check"})
-	if not bool(r.get("ok", false)): return "spellui_check : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "spellui_check : " + str(r.get("error", ""))
 	return ""
 func test_capacites() -> String:
 	var k: SpellCheckUi = SpellCheckUi.new()
 	var r: Dictionary = k.run({"action": "capacites"})
-	if not bool(r.get("ok", false)): return "capacites : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("plafond"): return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"): return "err refus"
+	if not bool(r.get("ok", false)): return "capacites : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plafond"): return "err plafond"
+	if not str(r.get("resultat", "")).contains("refus"): return "err refus"
 	return ""
 func test_version() -> String:
 	var k: SpellCheckUi = SpellCheckUi.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: SpellCheckUi = SpellCheckUi.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: SpellCheckUi = SpellCheckUi.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	var k: SpellCheckUi = SpellCheckUi.new()
@@ -184,7 +184,7 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"texte": "prference", "action": "spellui_check"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 '@

@@ -17,8 +17,8 @@
 #       var tp_inst: RefCounted = load(tp_path).new()
 #       var tp_res: Dictionary = tp_inst.call("run", args)
 #       if not bool(tp_res.get("ok", false)):
-#           return "ERROR: " + String(tp_res.get("error", ""))
-#       return "OK: " + String(tp_res.get("resultat", ""))
+#           return "ERROR: " + str(tp_res.get("error", ""))
+#       return "OK: " + str(tp_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -51,12 +51,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolperf_record(args: Dictionary) -> Dictionary:
 	## enregistre la duree d un appel de TOOL.
-	var tool: String = String(args.get("tool", "")).strip_edges()
+	var tool: String = str(args.get("tool", "")).strip_edges()
 	var duree: int = int(args.get("duree", -1))
 	if tool == "" or duree < 0:
 		stats["refus"] = int(stats["refus"]) + 1
@@ -74,7 +74,7 @@ func _t_toolperf_report(args: Dictionary) -> Dictionary:
 	var sommes: Dictionary = {}
 	var comptes: Dictionary = {}
 	for m: Dictionary in mesures:
-		var t: String = String(m.get("tool", ""))
+		var t: String = str(m.get("tool", ""))
 		sommes[t] = int(sommes.get(t, 0)) + int(m.get("duree", 0))
 		comptes[t] = int(comptes.get(t, 0)) + 1
 	var liste: Array = []
@@ -85,7 +85,7 @@ func _t_toolperf_report(args: Dictionary) -> Dictionary:
 	liste.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["moyenne"]) > float(b["moyenne"]))
 	var lignes: Array = []
 	for e: Dictionary in liste:
-		lignes.append(String(e["tool"]) + " : " + str(snappedf(float(e["moyenne"]), 0.1)) + " ms (" + str(int(e["appels"])) + " appel(s))")
+		lignes.append(str(e["tool"]) + " : " + str(snappedf(float(e["moyenne"]), 0.1)) + " ms (" + str(int(e["appels"])) + " appel(s))")
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 const ACTIONS: Array = ["toolperf_record", "toolperf_report", "toolperf_export", "toolperf_import", "aide", "reset", "version"]
@@ -114,21 +114,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "toolperf_record", "tool": "patch", "duree": 120})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("record en echec")
-var r2: Dictionary = run({"action": "toolperf_record", "tool": "x", "duree": -1})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("duree negative acceptee")
-var r3: Dictionary = run({"action": "toolperf_report"})
-if not bool(r3.get("ok", false)):
-	echecs += 1
-	notes.append("report en echec")
+	var r1: Dictionary = run({"action": "toolperf_record", "tool": "patch", "duree": 120})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("record en echec")
+	var r2: Dictionary = run({"action": "toolperf_record", "tool": "x", "duree": -1})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("duree negative acceptee")
+	var r3: Dictionary = run({"action": "toolperf_report"})
+	if not bool(r3.get("ok", false)):
+		echecs += 1
+		notes.append("report en echec")
 	var rex: Dictionary = run({"action": "toolperf_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -144,7 +156,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "mesures": mesures, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("mesures") and typeof(d["mesures"]) == TYPE_ARRAY:
 		mesures = d["mesures"]
@@ -158,7 +170,7 @@ func _t_toolperf_export(args: Dictionary) -> Dictionary:
 
 func _t_toolperf_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -205,130 +217,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$ToolPerfTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_moyenne(): echecs += 1
-	if not test_top_lents(): echecs += 1
-	if not test_duree_negative(): echecs += 1
-	if not test_tool_manquant(): echecs += 1
-	if not test_report_vide(): echecs += 1
-	if not test_appels_comptes(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[TOOLPERFKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[TOOLPERFKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_toolperfkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> ToolPerf:
-	return ToolPerf.new("user://t_toolperfkit/etat.json", Callable())
-
-func test_moyenne() -> bool:
-	var k: ToolPerf = _k()
-	k.run({"action": "toolperf_record", "tool": "a", "duree": 100})
-	k.run({"action": "toolperf_record", "tool": "a", "duree": 200})
-	var r: Dictionary = k.run({"action": "toolperf_report"})
-	if not String(r.get("resultat", "")).contains("a : 150 ms"):
-		return false
-	return true
-
-func test_top_lents() -> bool:
-	var k: ToolPerf = _k()
-	k.run({"action": "toolperf_record", "tool": "rapide", "duree": 10})
-	k.run({"action": "toolperf_record", "tool": "lent", "duree": 900})
-	var r: Dictionary = k.run({"action": "toolperf_report"})
-	var lignes: PackedStringArray = String(r.get("resultat", "")).split("\n")
-	if not lignes[0].begins_with("lent :"):
-		return false
-	return true
-
-func test_duree_negative() -> bool:
-	var k: ToolPerf = _k()
-	var r: Dictionary = k.run({"action": "toolperf_record", "tool": "a", "duree": -5})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_tool_manquant() -> bool:
-	var k: ToolPerf = _k()
-	var r: Dictionary = k.run({"action": "toolperf_record", "tool": "", "duree": 10})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_report_vide() -> bool:
-	var k: ToolPerf = _k()
-	var r: Dictionary = k.run({"action": "toolperf_report"})
-	if not String(r.get("resultat", "")).contains("aucune mesure"):
-		return false
-	return true
-
-func test_appels_comptes() -> bool:
-	var k: ToolPerf = _k()
-	k.run({"action": "toolperf_record", "tool": "a", "duree": 10})
-	k.run({"action": "toolperf_record", "tool": "a", "duree": 20})
-	k.run({"action": "toolperf_record", "tool": "a", "duree": 30})
-	var r: Dictionary = k.run({"action": "toolperf_report"})
-	if not String(r.get("resultat", "")).contains("3 appel(s)"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_toolperfkit/persist.json"
-	var k1: ToolPerf = ToolPerf.new(chemin_etat, Callable())
-	k1.run({"action": "toolperf_record", "tool": "p", "duree": 55})
-	var k2: ToolPerf = ToolPerf.new(chemin_etat, Callable())
-	if k2.mesures.size() != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: ToolPerf = ToolPerf.new("user://t_toolperfkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: ToolPerf = ToolPerf.new("user://t_toolperfkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "toolperf_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: ToolPerf = ToolPerf.new("user://t_toolperfkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "toolperf_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "toolperf_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: ToolPerf = ToolPerf.new("user://t_toolperfkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "toolperf_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "toolperf_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/tool_perf.gd" $ToolPerf

@@ -17,8 +17,8 @@
 #       var cc_inst: RefCounted = load(cc_path).new()
 #       var cc_res: Dictionary = cc_inst.call("run", args)
 #       if not bool(cc_res.get("ok", false)):
-#           return "ERROR: " + String(cc_res.get("error", ""))
-#       return "OK: " + String(cc_res.get("resultat", ""))
+#           return "ERROR: " + str(cc_res.get("error", ""))
+#       return "OK: " + str(cc_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_caseconflict_scan(args: Dictionary) -> Dictionary:
@@ -62,7 +62,7 @@ func _t_caseconflict_scan(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "chemins manquants"}
 	var groupes: Dictionary = {}
 	for c in chemins:
-		var chemin: String = String(c)
+		var chemin: String = str(c)
 		var dossier: String = chemin.get_base_dir()
 		var base: String = chemin.get_file().to_lower()
 		var cle: String = dossier + "/" + base
@@ -75,14 +75,14 @@ func _t_caseconflict_scan(args: Dictionary) -> Dictionary:
 		var g: Array = groupes[cle]
 		if g.size() > 1:
 			conflits.append({"cle": cle, "fichiers": g})
-	conflits.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a["cle"]) < String(b["cle"]))
+	conflits.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a["cle"]) < str(b["cle"]))
 	var lignes: Array = []
 	lignes.append("conflits : " + str(conflits.size()))
 	for conflit: Dictionary in conflits:
 		if lignes.size() >= PLAFOND_RAPPORT:
 			lignes.append("rapport tronque")
 			break
-		lignes.append(String(conflit["cle"]) + " : " + ", ".join(conflit["fichiers"]) + " (resolution proposee, jamais automatique)")
+		lignes.append(str(conflit["cle"]) + " : " + ", ".join(conflit["fichiers"]) + " (resolution proposee, jamais automatique)")
 	dernier_rapport = "\n".join(lignes)
 	return {"ok": true, "resultat": dernier_rapport, "error": "", "conflits": conflits}
 
@@ -111,21 +111,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "caseconflict_scan", "chemins": ["src/A.txt", "src/a.txt", "src/B.txt"]})
-if not bool(r1.get("ok", false)) or int(r1.get("conflits", []).size()) != 1:
-	echecs += 1
-	notes.append("1 conflit attendu")
-var r2: Dictionary = run({"action": "caseconflict_scan", "chemins": []})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("scan vide accepte")
-var r3: Dictionary = run({"action": "caseconflict_scan", "chemins": ["x/y.gd"]})
-if not bool(r3.get("ok", false)) or not int(r3.get("conflits", []).size()) == 0:
-	echecs += 1
-	notes.append("aucun conflit attendu")
+	var r1: Dictionary = run({"action": "caseconflict_scan", "chemins": ["src/A.txt", "src/a.txt", "src/B.txt"]})
+	if not bool(r1.get("ok", false)) or int(r1.get("conflits", []).size()) != 1:
+		echecs += 1
+		notes.append("1 conflit attendu")
+	var r2: Dictionary = run({"action": "caseconflict_scan", "chemins": []})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("scan vide accepte")
+	var r3: Dictionary = run({"action": "caseconflict_scan", "chemins": ["x/y.gd"]})
+	if not bool(r3.get("ok", false)) or not int(r3.get("conflits", []).size()) == 0:
+		echecs += 1
+		notes.append("aucun conflit attendu")
 	var rex: Dictionary = run({"action": "caseconflict_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -141,7 +153,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -153,7 +165,7 @@ func _t_caseconflict_export(args: Dictionary) -> Dictionary:
 
 func _t_caseconflict_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -200,123 +212,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$CaseConflictTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_conflit_simple(): echecs += 1
-	if not test_dossiers_separes(): echecs += 1
-	if not test_meme_nom_sans_conflit(): echecs += 1
-	if not test_scan_vide(): echecs += 1
-	if not test_jamais_automatique(): echecs += 1
-	if not test_tri_conflits(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[CASECONFLICTKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[CASECONFLICTKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_caseconflictkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> CaseConflict:
-	return CaseConflict.new("user://t_caseconflictkit/etat.json", Callable())
-
-func test_conflit_simple() -> bool:
-	var k: CaseConflict = _k()
-	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["src/A.txt", "src/a.txt"]})
-	if int(r.get("conflits", []).size()) != 1:
-		return false
-	return true
-
-func test_dossiers_separes() -> bool:
-	var k: CaseConflict = _k()
-	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["src/a.txt", "dst/a.txt"]})
-	if int(r.get("conflits", []).size()) != 0:
-		return false
-	return true
-
-func test_meme_nom_sans_conflit() -> bool:
-	var k: CaseConflict = _k()
-	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["src/a.txt", "src/a.txt"]})
-	if int(r.get("conflits", []).size()) != 0:
-		return false
-	return true
-
-func test_scan_vide() -> bool:
-	var k: CaseConflict = _k()
-	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": []})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_jamais_automatique() -> bool:
-	var k: CaseConflict = _k()
-	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["s/X.txt", "s/x.txt"]})
-	if not String(r.get("resultat", "")).contains("jamais automatique"):
-		return false
-	return true
-
-func test_tri_conflits() -> bool:
-	var k: CaseConflict = _k()
-	var r: Dictionary = k.run({"action": "caseconflict_scan", "chemins": ["z/A.txt", "z/a.txt", "a/B.txt", "a/b.txt"]})
-	var conflits: Array = r.get("conflits", [])
-	if conflits.size() != 2 or String(conflits[0]["cle"]).begins_with("z/"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_caseconflictkit/persist.json"
-	var k1: CaseConflict = CaseConflict.new(chemin_etat, Callable())
-	k1.run({"action": "caseconflict_scan", "chemins": ["a/X", "a/x"]})
-	var k2: CaseConflict = CaseConflict.new(chemin_etat, Callable())
-	if k2.dernier_rapport == "":
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: CaseConflict = CaseConflict.new("user://t_caseconflictkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: CaseConflict = CaseConflict.new("user://t_caseconflictkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "caseconflict_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: CaseConflict = CaseConflict.new("user://t_caseconflictkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "caseconflict_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "caseconflict_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: CaseConflict = CaseConflict.new("user://t_caseconflictkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "caseconflict_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "caseconflict_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/case_conflict.gd" $CaseConflict

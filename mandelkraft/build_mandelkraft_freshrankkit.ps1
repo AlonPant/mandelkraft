@@ -21,8 +21,8 @@
 #        var fr_s: RefCounted = load(fr_s_path).new()
 #        var fr_s_res: Dictionary = fr_s.call("run", args)
 #        if not bool(fr_s_res.get("ok", false)):
-#            return "ERROR: " + String(fr_s_res.get("error", ""))
-#        return "OK: " + String(fr_s_res.get("resultat", ""))
+#            return "ERROR: " + str(fr_s_res.get("error", ""))
+#        return "OK: " + str(fr_s_res.get("resultat", ""))
 #    "freshrank_set": (meme pattern avec addons/mandelkrafter/ai/core/freshrank_set.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -106,19 +106,19 @@ func _ecrire_atomique(chemin: String, donnees: Dictionary) -> bool:
 	return true
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", ""))
-	var chemin: String = String(args.get("store", STORE_DEFAUT))
+	var action: String = str(args.get("action", ""))
+	var chemin: String = str(args.get("store", STORE_DEFAUT))
 	var racine: Dictionary = _lire_store(chemin)
 	var entrees: Dictionary = racine.get("entrees", {}) as Dictionary
 	if action == "declarer":
-		var cle: String = String(args.get("cle", ""))
+		var cle: String = str(args.get("cle", ""))
 		if cle == "":
 			return {"ok": false, "error": "cle manquante"}
 		if not entrees.has(cle) and entrees.size() >= PLAFOND_ENTREES:
 			return {"ok": false, "error": "plafond de " + str(PLAFOND_ENTREES) + " entrees atteint"}
 		entrees[cle] = {"horodatage": _maintenant(args)}
 	elif action == "retirer":
-		var cle_r: String = String(args.get("cle", ""))
+		var cle_r: String = str(args.get("cle", ""))
 		if not entrees.has(cle_r):
 			return {"ok": false, "error": "entree inconnue : " + cle_r}
 		entrees.erase(cle_r)
@@ -208,7 +208,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/freshrank_set.gd" $FreshrankSet
+Write-FileUtf8 "addons/mandelkrafter/ai/core/freshrank_set.gd" $FreshrankSet
 
 # 2. freshrank_scan.gd : TOOL freshrank_scan
 # ---------------------------------------------------------------------------
@@ -223,6 +223,7 @@ extends RefCounted
 
 const PLAFOND_TOP: int = 50
 const DEMI_VIE_DEFAUT: int = 1209600
+const PLAFOND_DEMI_VIE: int = 2592000
 const FACTEUR_PERIME: int = 7
 const STORE_DEFAUT: String = "user://ia/freshrank.json"
 
@@ -258,7 +259,7 @@ func _cmp_score(a: Dictionary, b: Dictionary) -> bool:
 	return float(a.get("score", 0.0)) > float(b.get("score", 0.0))
 
 func run(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("store", STORE_DEFAUT))
+	var chemin: String = str(args.get("store", STORE_DEFAUT))
 	var racine: Dictionary = _lire_store(chemin)
 	var entrees: Dictionary = racine.get("entrees", {}) as Dictionary
 	var demi_vie: int = clampi(int(racine.get("demi_vie", DEMI_VIE_DEFAUT)), 60, PLAFOND_DEMI_VIE)
@@ -283,7 +284,7 @@ func run(args: Dictionary) -> Dictionary:
 	if purger:
 		for c in classes:
 			if float(c.get("score", 0.0)) < 0.008:
-				entrees.erase(String(c.get("cle", "")))
+				entrees.erase(str(c.get("cle", "")))
 				purges += 1
 		if purges > 0:
 			racine["entrees"] = entrees
@@ -291,7 +292,7 @@ func run(args: Dictionary) -> Dictionary:
 				return {"ok": false, "error": "ecriture impossible : " + chemin}
 	var lignes: Array = []
 	for c in top:
-		lignes.append(String(c.get("cle", "")) + " : " + str(snappedf(float(c.get("score", 0.0)), 0.001)))
+		lignes.append(str(c.get("cle", "")) + " : " + str(snappedf(float(c.get("score", 0.0)), 0.001)))
 	return {"ok": true, "demi_vie": demi_vie, "total": entrees.size(), "top": top, "purges": purges, "resultat": "\n".join(lignes) if lignes.size() > 0 else "aucune entree"}
 
 func aide() -> Array:
@@ -319,7 +320,7 @@ func self_test() -> Dictionary:
 	f.close()
 	var r2: Dictionary = run({"store": chemin, "maintenant": 1000})
 	var top: Array = r2.get("top", []) as Array
-	if top.size() != 3 or String((top[0] as Dictionary).get("cle", "")) != "recent":
+	if top.size() != 3 or str((top[0] as Dictionary).get("cle", "")) != "recent":
 		echecs += 1
 		notes.append("classement : recent attendu en tete")
 	var r3: Dictionary = run({"store": chemin, "maintenant": 9000, "purger": true})
@@ -336,7 +337,7 @@ func self_test() -> Dictionary:
 	ff.close()
 	var r4: Dictionary = run({"store": chemin, "maintenant": 1000})
 	var top_r4: Array = r4.get("top", []) as Array
-	if top_r4.size() != 2 or String((top_r4[0] as Dictionary).get("cle", "")) != "futur" or float((top_r4[0] as Dictionary).get("score", 0.0)) < 0.999:
+	if top_r4.size() != 2 or str((top_r4[0] as Dictionary).get("cle", "")) != "futur" or float((top_r4[0] as Dictionary).get("score", 0.0)) < 0.999:
 		echecs += 1
 		notes.append("age negatif : score 1.0 attendu pour l entree future")
 	var racine_dv: Dictionary = _lire_store(chemin)
@@ -370,6 +371,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/freshrank_scan.gd" $FreshrankScan
+Write-FileUtf8 "addons/mandelkrafter/ai/core/freshrank_scan.gd" $FreshrankScan
 
 Write-Host "[FRESHRANKKIT] termine." -ForegroundColor Cyan

@@ -1,5 +1,5 @@
 # ============================================================================
-#  v6.52 : correction : state_delta : String(float) n existe pas ; str(float(...)).
+#  v6.52 : correction : state_delta : str(float) n existe pas ; str(float(...)).
 #  RE-COPIER ce monolithe.
 # ============================================================================
 
@@ -52,7 +52,7 @@ func instantane(etat: Dictionary) -> Dictionary:
 			break
 		if typeof(cle) != TYPE_STRING:
 			continue
-		r[String(cle)] = float(etat[cle])
+		r[str(cle)] = float(etat[cle])
 		compte += 1
 	return r
 
@@ -89,7 +89,7 @@ func empreinte(etat: Dictionary) -> String:
 	var h: HashingContext = HashingContext.new()
 	h.start(HashingContext.HASH_SHA256)
 	for cle in cles:
-		h.update(String(cle).to_utf8_buffer())
+		h.update(str(cle).to_utf8_buffer())
 		h.update(str(float(etat[cle])).to_utf8_buffer())
 	return h.finish().hex_encode()
 

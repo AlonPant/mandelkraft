@@ -38,7 +38,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_canary_run(args: Dictionary) -> Dictionary:
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	if domaine == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "domaine requis (" + ", ".join(DOMAINES) + ")"}
@@ -79,7 +79,6 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
-
 func aide() -> String:
 	return "outils : " + ", ".join(["canary_run", "canary_set", "aide", "reset"])
 
@@ -107,7 +106,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -133,9 +132,6 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "CanaryKit v6-66 lot 39 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
-	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
-
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -144,7 +140,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -179,9 +175,12 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
-
 '@
 $CanaryKitTest = @'
+# test canarykit - banc v6-66
+extends RefCounted
+
+var k2: CanaryKit = CanaryKit.new()
 # test canarykit - banc v6-66
 extends RefCounted
 
@@ -190,43 +189,43 @@ var k2: CanaryKit = CanaryKit.new()
 func test_canary_run() -> String:
 	var r: Dictionary = k2.run("canary_run", {"domaine": "memoire"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec canary_run"))
+		return str(r.get("error", "echec canary_run"))
 	return ""
 
 func test_canary_set() -> String:
 	var r: Dictionary = k2.run("canary_set", {"intervalle_min": "5"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec canary_set"))
+		return str(r.get("error", "echec canary_set"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -282,11 +281,6 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
-
-'@
-
-Write-FileUtf8 "addons/mandelkrafter/ai/core/canary_kit.gd" $CanaryKit
-Write-FileUtf8 "tests/canarykit_test.gd" $CanaryKitTest
 
 # verification
 $scripts = @($CanaryKit, $CanaryKitTest)

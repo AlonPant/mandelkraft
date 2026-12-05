@@ -177,7 +177,7 @@ func vers_dico() -> Dictionary:
 
 func charger_dico(d: Dictionary) -> bool:
 	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
-	if String(d.get("marqueur", "")) != "v6-50":
+	if str(d.get("marqueur", "")) != "v6-50":
 		return false
 	var pxa: Variant = d.get("_pos_x", null)
 	var pya: Variant = d.get("_pos_y", null)
@@ -331,14 +331,14 @@ func test_reset() -> String:
 	p.reset()
 	if p.nb_corps() != 0:
 		return "apres reset il ne devrait plus y avoir de corps"
-	if String(p.rapport()).find("0 corps") < 0:
+	if str(p.rapport()).find("0 corps") < 0:
 		return "le rapport devrait montrer zero corps"
 	return ""
 
 func test_rapport() -> String:
 	var p: PhysSolver = _p()
 	p.ajouter_corps(Vector2.ZERO, 1.0, 1.0)
-	if String(p.rapport()).find("1 corps") < 0:
+	if str(p.rapport()).find("1 corps") < 0:
 		return "le rapport devrait compter les corps"
 	return ""
 '@

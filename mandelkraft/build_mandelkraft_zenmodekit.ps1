@@ -13,7 +13,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_zen_toggle(args: Dictionary) -> Dictionary:
-	var panneau: String = String(args.get("panneau", "")).strip_edges()
+	var panneau: String = str(args.get("panneau", "")).strip_edges()
 	if panneau == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "panneau attendu : panneau=<nom>"}
@@ -61,11 +61,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -84,7 +84,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -125,7 +125,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
 	return ""
@@ -142,35 +142,35 @@ func test_zen_toggle() -> String:
 	_wipe()
 	var k: ZenMode = ZenMode.new("user://t_zenmodekit/t.json")
 	var r: Dictionary = k.run({"panneau": "console", "action": "zen_toggle"})
-	if not bool(r.get("ok", false)): return "zen_toggle : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "zen_toggle : " + str(r.get("error", ""))
 	return ""
 func test_zen_restore() -> String:
 	_wipe()
 	var k: ZenMode = ZenMode.new("user://t_zenmodekit/t.json")
 	var r: Dictionary = k.run({"action": "zen_restore"})
-	if not bool(r.get("ok", false)): return "zen_restore : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "zen_restore : " + str(r.get("error", ""))
 	return ""
 func test_capacites() -> String:
 	var k: ZenMode = ZenMode.new()
 	var r: Dictionary = k.run({"action": "capacites"})
-	if not bool(r.get("ok", false)): return "capacites : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("plafond"): return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"): return "err refus"
+	if not bool(r.get("ok", false)): return "capacites : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plafond"): return "err plafond"
+	if not str(r.get("resultat", "")).contains("refus"): return "err refus"
 	return ""
 func test_version() -> String:
 	var k: ZenMode = ZenMode.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: ZenMode = ZenMode.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: ZenMode = ZenMode.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -210,7 +210,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_zenmodekit/t.json"
 	var k1: ZenMode = ZenMode.new(chemin)
 	var r: Dictionary = k1.run({"panneau": "console", "action": "zen_toggle"})
-	if not bool(r.get("ok", false)): return "persistence : zen_toggle en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : zen_toggle en echec : " + str(r.get("error", ""))
 	var k2: ZenMode = ZenMode.new(chemin)
 	if not (bool(k2.config["console"]) == true):
 		return "persistence : etat perdu apres rechargement"

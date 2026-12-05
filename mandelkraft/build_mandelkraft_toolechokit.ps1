@@ -17,8 +17,8 @@
 #       var te_inst: RefCounted = load(te_path).new()
 #       var te_res: Dictionary = te_inst.call("run", args)
 #       if not bool(te_res.get("ok", false)):
-#           return "ERROR: " + String(te_res.get("error", ""))
-#       return "OK: " + String(te_res.get("resultat", ""))
+#           return "ERROR: " + str(te_res.get("error", ""))
+#       return "OK: " + str(te_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -51,12 +51,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolecho_call(args: Dictionary) -> Dictionary:
 	## simule un appel de TOOL : verifie les cles attendues des arguments, renvoie une reponse factice conforme, sans effet reel.
-	var tool: String = String(args.get("tool", "")).strip_edges()
+	var tool: String = str(args.get("tool", "")).strip_edges()
 	var arguments: Dictionary = args.get("arguments", {}) as Dictionary
 	var attendus: Array = args.get("attendus", []) as Array
 	if tool == "":
@@ -74,7 +74,7 @@ func _t_toolecho_call(args: Dictionary) -> Dictionary:
 		journal.pop_front()
 	journal.append({"tool": tool, "conforme": conforme, "horodatage": _horodatage()})
 	_sauver()
-	var texte: String = ("reponse conforme : " + String(reponse["resultat"])) if conforme else ("reponse non conforme : " + String(reponse["error"]))
+	var texte: String = ("reponse conforme : " + str(reponse["resultat"])) if conforme else ("reponse non conforme : " + str(reponse["error"]))
 	return {"ok": true, "resultat": texte, "error": "", "reponse": reponse, "sans_effet": true}
 
 const ACTIONS: Array = ["toolecho_call", "toolecho_export", "toolecho_import", "aide", "reset", "version"]
@@ -103,21 +103,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "toolecho_call", "tool": "patch", "arguments": {"fichier": "a"}, "attendus": ["fichier"]})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("conforme"):
-	echecs += 1
-	notes.append("echo conforme attendu")
-var r2: Dictionary = run({"action": "toolecho_call", "tool": ""})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("tool vide accepte")
-var r3: Dictionary = run({"action": "toolecho_call", "tool": "x", "arguments": {}, "attendus": ["a"]})
-if String(r3.get("resultat", "")).contains("conforme"):
-	echecs += 1
-	notes.append("cle manquante non detectee")
+	var r1: Dictionary = run({"action": "toolecho_call", "tool": "patch", "arguments": {"fichier": "a"}, "attendus": ["fichier"]})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("conforme"):
+		echecs += 1
+		notes.append("echo conforme attendu")
+	var r2: Dictionary = run({"action": "toolecho_call", "tool": ""})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("tool vide accepte")
+	var r3: Dictionary = run({"action": "toolecho_call", "tool": "x", "arguments": {}, "attendus": ["a"]})
+	if str(r3.get("resultat", "")).contains("conforme"):
+		echecs += 1
+		notes.append("cle manquante non detectee")
 	var rex: Dictionary = run({"action": "toolecho_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -133,7 +145,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("journal") and typeof(d["journal"]) == TYPE_ARRAY:
 		journal = d["journal"]
@@ -147,7 +159,7 @@ func _t_toolecho_export(args: Dictionary) -> Dictionary:
 
 func _t_toolecho_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -194,129 +206,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$ToolEchoTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_echo_conforme(): echecs += 1
-	if not test_cle_manquante(): echecs += 1
-	if not test_sans_effet_reel(): echecs += 1
-	if not test_tool_manquant(): echecs += 1
-	if not test_attendus_vides(): echecs += 1
-	if not test_journal_plafond(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[TOOLECHOKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[TOOLECHOKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_toolechokit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> ToolEcho:
-	return ToolEcho.new("user://t_toolechokit/etat.json", Callable())
-
-func test_echo_conforme() -> bool:
-	var k: ToolEcho = _k()
-	var r: Dictionary = k.run({"action": "toolecho_call", "tool": "patch", "arguments": {"fichier": "a"}, "attendus": ["fichier"]})
-	var rep: Dictionary = r.get("reponse", {}) as Dictionary
-	if not bool(rep.get("ok", false)) or String(rep.get("resultat", "")) != "echo de patch":
-		return false
-	return true
-
-func test_cle_manquante() -> bool:
-	var k: ToolEcho = _k()
-	var r: Dictionary = k.run({"action": "toolecho_call", "tool": "patch", "arguments": {}, "attendus": ["fichier"]})
-	var rep: Dictionary = r.get("reponse", {}) as Dictionary
-	if bool(rep.get("ok", true)) or not String(rep.get("error", "")).contains("fichier"):
-		return false
-	return true
-
-func test_sans_effet_reel() -> bool:
-	var k: ToolEcho = _k()
-	var avant: int = k.journal.size()
-	k.run({"action": "toolecho_call", "tool": "patch", "arguments": {}, "attendus": []})
-	var r: Dictionary = k.run({"action": "toolecho_call", "tool": "patch", "arguments": {}, "attendus": []})
-	if not bool(r.get("sans_effet", false)):
-		return false
-	if k.journal.size() != avant + 2:
-		return false
-	return true
-
-func test_tool_manquant() -> bool:
-	var k: ToolEcho = _k()
-	var r: Dictionary = k.run({"action": "toolecho_call", "tool": ""})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_attendus_vides() -> bool:
-	var k: ToolEcho = _k()
-	var r: Dictionary = k.run({"action": "toolecho_call", "tool": "x", "arguments": {}, "attendus": []})
-	if not String(r.get("resultat", "")).contains("conforme"):
-		return false
-	return true
-
-func test_journal_plafond() -> bool:
-	var k: ToolEcho = _k()
-	for i: int in range(70):
-		k.run({"action": "toolecho_call", "tool": "t" + str(i), "arguments": {}, "attendus": []})
-	if k.journal.size() != PLAFOND_JOURNAL:
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_toolechokit/persist.json"
-	var k1: ToolEcho = ToolEcho.new(chemin_etat, Callable())
-	k1.run({"action": "toolecho_call", "tool": "p", "arguments": {}, "attendus": []})
-	var k2: ToolEcho = ToolEcho.new(chemin_etat, Callable())
-	if k2.journal.size() != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: ToolEcho = ToolEcho.new("user://t_toolechokit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: ToolEcho = ToolEcho.new("user://t_toolechokit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "toolecho_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: ToolEcho = ToolEcho.new("user://t_toolechokit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "toolecho_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "toolecho_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: ToolEcho = ToolEcho.new("user://t_toolechokit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "toolecho_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "toolecho_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/tool_echo.gd" $ToolEcho

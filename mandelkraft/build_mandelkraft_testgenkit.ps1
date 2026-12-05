@@ -91,11 +91,11 @@ func gen_squelette(nom_classe: String, fonctions: Dictionary) -> String:
 	lignes.append("# Squelette genere pour " + nom_classe + " : completer chaque test.")
 	lignes.append("")
 	for i: int in range(noms.size()):
-		var nom: String = String(noms[i])
+		var nom: String = str(noms[i])
 		var marqueur: String = ""
 		if statiques.has(nom):
 			marqueur = " (statique)"
-		var p: String = String(params.get(nom, ""))
+		var p: String = str(params.get(nom, ""))
 		lignes.append("func test_" + nom + "() -> String:")
 		lignes.append("\t# " + nom + marqueur + " params : " + p)
 		lignes.append("\treturn \"TODO " + nom + "\"")
@@ -163,7 +163,7 @@ func _scan_rec(dossier_scan: String, profondeur: int, sortie_dir: String, inclur
 				if bool(r.get("ok", false)):
 					res["generes"] = int(res["generes"]) + 1
 				else:
-					res["erreurs"].append(chemin + " : " + String(r.get("error", "")))
+					res["erreurs"].append(chemin + " : " + str(r.get("error", "")))
 		nom = dir.get_next()
 	dir.list_dir_end()
 '@
@@ -219,7 +219,7 @@ func test_extrait_publiques() -> String:
 	if noms.size() != 2:
 		return "deux fonctions publiques attendues, obtenues " + str(noms.size())
 	var params: Dictionary = f["params"]
-	if String(params["alpha"]) != "a: int, b: int":
+	if str(params["alpha"]) != "a: int, b: int":
 		return "parametres attendus a: int, b: int"
 	return ""
 
@@ -276,7 +276,7 @@ func test_gen_fichier_roundtrip() -> String:
 	var cible: String = DIR_SORTIE + "maclasse_test.gd"
 	var r: Dictionary = g.gen_fichier(cible, _source(), "MaClasse", false)
 	if not bool(r.get("ok", false)):
-		return "gen_fichier devrait reussir : " + String(r.get("error", ""))
+		return "gen_fichier devrait reussir : " + str(r.get("error", ""))
 	if int(r["tests"]) != 2:
 		return "deux tests attendus"
 	var f: FileAccess = FileAccess.open(cible, FileAccess.READ)

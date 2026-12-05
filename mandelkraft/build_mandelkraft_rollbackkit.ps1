@@ -149,9 +149,9 @@ func restore(chemin: String) -> Dictionary:
 		return out
 	var dernier: Dictionary = pile.pop_back() as Dictionary
 	out["ok"] = true
-	out["contenu"] = String(dernier.get("contenu", ""))
+	out["contenu"] = str(dernier.get("contenu", ""))
 	out["horodatage"] = int(dernier.get("horodatage", 0))
-	out["empreinte"] = String(dernier.get("empreinte", ""))
+	out["empreinte"] = str(dernier.get("empreinte", ""))
 	if pile.is_empty():
 		_piles.erase(chemin)
 	return out
@@ -163,7 +163,7 @@ func snapshots(chemin: String) -> Array:
 	var pile: Array = _piles[chemin] as Array
 	for s in pile:
 		var sd: Dictionary = s as Dictionary
-		out.append({"horodatage": int(sd.get("horodatage", 0)), "empreinte": String(sd.get("empreinte", ""))})
+		out.append({"horodatage": int(sd.get("horodatage", 0)), "empreinte": str(sd.get("empreinte", ""))})
 	return out
 
 func fichiers() -> Array:
@@ -195,13 +195,13 @@ func report() -> String:
 	ks.sort()
 	for k in ks:
 		var pile: Array = _piles[k] as Array
-		lignes.append(String(k) + " (" + str(pile.size()) + " instantane(s))")
+		lignes.append(str(k) + " (" + str(pile.size()) + " instantane(s))")
 	var pont: String = "inactif"
 	if proof != null:
 		pont = "actif"
 	return "rollback (" + str(count()) + " instantanes, pont proofloop " + pont + ") : " + ", ".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/rollback_store.gd" $RollbackStore
+Write-FileUtf8 "addons/mandelkrafter/ai/core/rollback_store.gd" $RollbackStore
 
 # ---------------------------------------------------------------------------
 # 2. rollback_store_test.gd : 8 tests headless (pont reel sur ProofLoop)
@@ -243,11 +243,11 @@ func test_snapshot_et_restore() -> String:
 	var rb: RefCounted = _rb()
 	var s: Dictionary = rb.call("snapshot", TMP + "/a.gd", "version 1")
 	if not bool(s.get("ok", false)):
-		return "snapshot refuse : " + String(s.get("error", ""))
+		return "snapshot refuse : " + str(s.get("error", ""))
 	var r: Dictionary = rb.call("restore", TMP + "/a.gd")
 	if not bool(r.get("ok", false)):
-		return "restore refuse : " + String(r.get("error", ""))
-	if String(r.get("contenu", "")) != "version 1":
+		return "restore refuse : " + str(r.get("error", ""))
+	if str(r.get("contenu", "")) != "version 1":
 		return "le contenu restaure devrait etre l instantane"
 	if int(rb.call("count")) != 0:
 		return "restore devrait consommer l instantane"
@@ -259,8 +259,8 @@ func test_restore_sans_snapshot() -> String:
 	var r: Dictionary = rb.call("restore", TMP + "/inconnu.gd")
 	if bool(r.get("ok", true)):
 		return "restore sans instantane devrait echouer"
-	if not String(r.get("error", "")).contains("aucun instantane"):
-		return "message inattendu : " + String(r.get("error", ""))
+	if not str(r.get("error", "")).contains("aucun instantane"):
+		return "message inattendu : " + str(r.get("error", ""))
 	return ""
 
 func test_dernier_instantane_gagne() -> String:
@@ -270,10 +270,10 @@ func test_dernier_instantane_gagne() -> String:
 	rb.call("snapshot", TMP + "/a.gd", "v2")
 	rb.call("snapshot", TMP + "/a.gd", "v3")
 	var r: Dictionary = rb.call("restore", TMP + "/a.gd")
-	if String(r.get("contenu", "")) != "v3":
+	if str(r.get("contenu", "")) != "v3":
 		return "restore devrait rendre le dernier instantane"
 	var r2: Dictionary = rb.call("restore", TMP + "/a.gd")
-	if String(r2.get("contenu", "")) != "v2":
+	if str(r2.get("contenu", "")) != "v2":
 		return "le second restore devrait rendre l avant-dernier"
 	return ""
 
@@ -290,7 +290,7 @@ func test_plafond_par_fichier() -> String:
 	if snaps.size() != 8:
 		return "snapshots devrait lister 8 metadonnees"
 	var r: Dictionary = rb.call("restore", TMP + "/a.gd")
-	if String(r.get("contenu", "")) != "v11":
+	if str(r.get("contenu", "")) != "v11":
 		return "le plus ancien devrait avoir ete evince (pop_front)"
 	return ""
 
@@ -303,7 +303,7 @@ func test_pont_proofloop() -> String:
 	var emp: String = "essai-identique-1"
 	var n1: Dictionary = rb.call("note_failure", TMP + "/a.gd", emp)
 	if not bool(n1.get("ok", false)):
-		return "note_failure refuse : " + String(n1.get("error", ""))
+		return "note_failure refuse : " + str(n1.get("error", ""))
 	if bool(n1.get("rollback_conseille", true)):
 		return "un seul echec ne devrait pas conseiller le rollback"
 	rb.call("note_failure", TMP + "/a.gd", emp)
@@ -313,7 +313,7 @@ func test_pont_proofloop() -> String:
 	if not bool(rb.call("rollback_needed", TMP + "/a.gd", emp)):
 		return "rollback_needed devrait confirmer avec un instantane present"
 	var r: Dictionary = rb.call("restore", TMP + "/a.gd")
-	if String(r.get("contenu", "")) != "etat sain":
+	if str(r.get("contenu", "")) != "etat sain":
 		return "le rollback devrait rendre l etat sain"
 	return ""
 
@@ -355,7 +355,7 @@ func test_plafond_fichiers_et_report() -> String:
 	var fs: Array = rb.call("fichiers")
 	if fs.size() != 64:
 		return "64 fichiers suivis attendus, obtenus : " + str(fs.size())
-	var rep: String = String(rb.call("report"))
+	var rep: String = str(rb.call("report"))
 	if not rep.contains("64"):
 		return "le report devrait compter les fichiers suivis"
 	rb.call("clear_all")
@@ -363,7 +363,7 @@ func test_plafond_fichiers_et_report() -> String:
 		return "clear_all devrait vider les piles"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/rollback_store_test.gd" $RollbackStoreTest
+Write-FileUtf8 "tests/rollback_store_test.gd" $RollbackStoreTest
 
 # ---------------------------------------------------------------------------
 # 3. proof_loop.gd : boucle de preuve (class_name ProofLoop)
@@ -433,7 +433,7 @@ func stats() -> Dictionary:
 	## {essais, prouvees, echecs, en_alternative}.
 	var en_alt: int = 0
 	for empreinte in _echecs.keys():
-		if should_try_alternative(String(empreinte)):
+		if should_try_alternative(str(empreinte)):
 			en_alt += 1
 	var ok_total: int = 0
 	for e in _history:
@@ -454,7 +454,7 @@ func reset() -> void:
 	_proves = {}
 	_history = []
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/proof_loop.gd" $ProofLoop
+Write-FileUtf8 "addons/mandelkrafter/ai/core/proof_loop.gd" $ProofLoop
 
 # ---------------------------------------------------------------------------
 # 4. tests/proof_loop_test.gd : 8 tests headless.
@@ -472,7 +472,7 @@ func test_preuve() -> String:
 	var p: RefCounted = _pl()
 	var r: Dictionary = p.call("record_attempt", "abc123", "")
 	if not bool(r.get("ok", false)):
-		return "essai ok attendu : " + String(r.get("error", ""))
+		return "essai ok attendu : " + str(r.get("error", ""))
 	if not bool(r.get("prouve", false)):
 		return "un essai sans erreur devrait prouver l empreinte"
 	if not bool(p.call("is_proven", "abc123")):
@@ -483,7 +483,7 @@ func test_echec_simple() -> String:
 	var p: RefCounted = _pl()
 	var r: Dictionary = p.call("record_attempt", "abc123", "2 tests en echec")
 	if not bool(r.get("ok", false)):
-		return "echec journalise attendu : " + String(r.get("error", ""))
+		return "echec journalise attendu : " + str(r.get("error", ""))
 	if bool(r.get("prouve", true)):
 		return "un echec ne devrait pas prouver"
 	if bool(p.call("is_proven", "abc123")):
@@ -541,7 +541,7 @@ func test_plafond_historique() -> String:
 	if h.size() != 64:
 		return "historique attendu plafonne a 64, obtenu : " + str(h.size())
 	var premiere: Dictionary = h[0]
-	if String(premiere.get("empreinte", "")) != "emp_6":
+	if str(premiere.get("empreinte", "")) != "emp_6":
 		return "les plus anciens devraient partir en premier (emp_6 attendu)"
 	return ""
 
@@ -573,7 +573,7 @@ func test_stats() -> String:
 		return "1 empreinte en alternative attendue"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/proof_loop_test.gd" $ProofLoopTest
+Write-FileUtf8 "tests/proof_loop_test.gd" $ProofLoopTest
 
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_backupkit.ps1 (contenu byte-exact, v6.42) ---
@@ -638,20 +638,20 @@ func snapshot(dossier: String, nom: String) -> Dictionary:
 	var total: int = 0
 	for e in fichiers:
 		var f: Dictionary = e
-		var cible: String = dest_dir + String(f.get("rel", ""))
+		var cible: String = dest_dir + str(f.get("rel", ""))
 		DirAccess.make_dir_recursive_absolute(cible.get_base_dir())
-		var erreur: Error = DirAccess.copy_absolute(String(f.get("plein", "")), cible)
+		var erreur: Error = DirAccess.copy_absolute(str(f.get("plein", "")), cible)
 		if erreur == OK:
 			total += 1
 	var manifeste: Dictionary = {"nom": nom, "stamp": stamp, "total": total, "fichiers": []}
 	for e in fichiers:
 		var f: Dictionary = e
 		var taille: int = 0
-		var fa: FileAccess = FileAccess.open(String(f.get("plein", "")), FileAccess.READ)
+		var fa: FileAccess = FileAccess.open(str(f.get("plein", "")), FileAccess.READ)
 		if fa != null:
 			taille = fa.get_length()
 			fa.close()
-		manifeste["fichiers"].append({"chemin": String(f.get("rel", "")), "taille": taille})
+		manifeste["fichiers"].append({"chemin": str(f.get("rel", "")), "taille": taille})
 	var fm: FileAccess = FileAccess.open(dest_dir.path_join("manifeste.json"), FileAccess.WRITE)
 	if fm != null:
 		fm.store_string(JSON.stringify(manifeste))
@@ -685,11 +685,11 @@ func restore(nom: String, stamp: String, dest: String) -> Dictionary:
 	var total: int = 0
 	for e in fichiers:
 		var f: Dictionary = e
-		if String(f.get("rel", "")) == "/manifeste.json":
+		if str(f.get("rel", "")) == "/manifeste.json":
 			continue
-		var cible: String = dest + String(f.get("rel", ""))
+		var cible: String = dest + str(f.get("rel", ""))
 		DirAccess.make_dir_recursive_absolute(cible.get_base_dir())
-		var erreur: Error = DirAccess.copy_absolute(String(f.get("plein", "")), cible)
+		var erreur: Error = DirAccess.copy_absolute(str(f.get("plein", "")), cible)
 		if erreur == OK:
 			total += 1
 	return {"ok": true, "error": "", "total": total}
@@ -699,7 +699,7 @@ func prune(nom: String, garder: int) -> int:
 	var supprimes: int = 0
 	var i: int = garder
 	while i < snaps.size():
-		var chemin: String = racine.path_join(nom).path_join(String(snaps[i]))
+		var chemin: String = racine.path_join(nom).path_join(str(snaps[i]))
 		_rmpath(chemin)
 		supprimes += 1
 		i += 1
@@ -735,7 +735,7 @@ func report() -> String:
 		noms.sort()
 	return "sauvegardes dans " + racine + " : " + (", ".join(noms) if noms.size() > 0 else "aucune")
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/backup_rotator.gd" $BackupRotator
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/backup_rotator.gd" $BackupRotator
 
 # ---------------------------------------------------------------------------
 # 2. tests/backup_rotator_test.gd : 8 tests headless (dossier isole nettoye).
@@ -805,7 +805,7 @@ func test_snapshot_et_copie() -> String:
 		return "le snapshot devrait reussir"
 	if int(res.get("total", 0)) != 2:
 		return "2 fichiers attendus (main.gd + notes.txt), obtenu : " + str(int(res.get("total", 0)))
-	var stamp: String = String(res.get("stamp", ""))
+	var stamp: String = str(res.get("stamp", ""))
 	if stamp.length() != 26:
 		return "le stamp devrait faire 26 caracteres"
 	var fa: FileAccess = FileAccess.open(TMP_DIR + "/backups/projet/" + stamp + "/main.gd", FileAccess.READ)
@@ -823,7 +823,7 @@ func test_nom_invalide() -> String:
 	var res: Dictionary = r.call("snapshot", _projet(), "")
 	if bool(res.get("ok", true)):
 		return "un nom vide devrait etre refuse"
-	if not String(res.get("error", "")).contains("invalide"):
+	if not str(res.get("error", "")).contains("invalide"):
 		return "l erreur devrait etre explicite"
 	_wipe()
 	return ""
@@ -838,7 +838,7 @@ func test_dossier_absent_ou_vide() -> String:
 	var res2: Dictionary = r.call("snapshot", TMP_DIR + "/vide", "projet")
 	if bool(res2.get("ok", true)):
 		return "un dossier vide devrait etre refuse"
-	if not String(res2.get("error", "")).contains("vide"):
+	if not str(res2.get("error", "")).contains("vide"):
 		return "l erreur de dossier vide devrait etre explicite"
 	_wipe()
 	return ""
@@ -848,7 +848,7 @@ func test_exclusions() -> String:
 	var r: RefCounted = _rotateur()
 	var p: String = _projet()
 	var res: Dictionary = r.call("snapshot", p, "projet")
-	var stamp: String = String(res.get("stamp", ""))
+	var stamp: String = str(res.get("stamp", ""))
 	var d: DirAccess = DirAccess.open(TMP_DIR + "/backups/projet/" + stamp)
 	if d == null:
 		return "le snapshot devrait exister"
@@ -876,7 +876,7 @@ func test_rotation() -> String:
 	for i: int in range(12):
 		var res: Dictionary = r.call("snapshot", p, "projet")
 		if i == 0:
-			prem = String(res.get("stamp", ""))
+			prem = str(res.get("stamp", ""))
 	var snaps: Array = r.call("list", "projet")
 	if snaps.size() != 10:
 		return "la rotation devrait garder 10 snapshots, obtenu : " + str(snaps.size())
@@ -893,7 +893,7 @@ func test_list_triee() -> String:
 	if snaps.size() != 1:
 		return "un snapshot devrait etre liste"
 	if snaps.size() > 1:
-		if String(snaps[0]) < String(snaps[1]):
+		if str(snaps[0]) < str(snaps[1]):
 			return "le plus recent devrait venir en premier"
 	var vide: Array = r.call("list", "inconnu")
 	if not vide.is_empty():
@@ -906,7 +906,7 @@ func test_restore() -> String:
 	var r: RefCounted = _rotateur()
 	var p: String = _projet()
 	var res: Dictionary = r.call("snapshot", p, "projet")
-	var stamp: String = String(res.get("stamp", ""))
+	var stamp: String = str(res.get("stamp", ""))
 	var dest: String = TMP_DIR + "/restaure"
 	var res2: Dictionary = r.call("restore", "projet", stamp, dest)
 	if not bool(res2.get("ok", false)):
@@ -934,13 +934,13 @@ func test_prune_et_rapport() -> String:
 		return "prune devrait supprimer 3 snapshots, obtenu : " + str(supprimes)
 	if r.call("list", "projet").size() != 2:
 		return "2 snapshots devraient rester"
-	var txt: String = String(r.call("report"))
+	var txt: String = str(r.call("report"))
 	if not txt.contains("projet"):
 		return "le rapport devrait citer le nom de sauvegarde"
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/backup_rotator_test.gd" $BackupRotatorTest
+Write-FileUtf8 "tests/backup_rotator_test.gd" $BackupRotatorTest
 
 # ---------------------------------------------------------------------------
 # 5. verification du monolithe
