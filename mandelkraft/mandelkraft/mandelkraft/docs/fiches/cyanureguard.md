@@ -1,0 +1,10 @@
+kit=13325
+ver=14324
+den=14000
+lot=1333.4
+volet=134
+nomkit=cyanureguardkit
+gdb=cyanureguard
+cls=CYANUREGUARDKIT
+chemin=$CheminGd
+resume=metier cyanureguard : Cyanures de crible : sentinelle a seuils avec reprise mesuree pour la famille cyanure, acteur direct du volet 134.

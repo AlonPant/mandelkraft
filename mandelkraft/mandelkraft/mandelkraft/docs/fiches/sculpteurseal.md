@@ -1,0 +1,10 @@
+kit=14092
+ver=15091
+den=15000
+lot=1410.1
+volet=141
+nomkit=sculpteursealkit
+gdb=sculpteurseal
+cls=SCULPTEURSEALKIT
+chemin=$CheminGd
+resume=metier sculpteurseal : Sculpteurs de vitrail : registre canonique signe pour la famille sculpteur, acteur direct du volet 141.

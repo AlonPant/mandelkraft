@@ -1,0 +1,10 @@
+kit=14095
+ver=15094
+den=15000
+lot=1410.4
+volet=141
+nomkit=sculpteurpickkit
+gdb=sculpteurpick
+cls=SCULPTEURPICKKIT
+chemin=$CheminGd
+resume=metier sculpteurpick : Sculpteurs de vitrail : echantillonneur selectif pondere pour la famille sculpteur, acteur direct du volet 141.

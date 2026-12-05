@@ -1,0 +1,10 @@
+kit=14089
+ver=15088
+den=15000
+lot=1409.8
+volet=141
+nomkit=scarabeeguardkit
+gdb=scarabeeguard
+cls=SCARABEEGUARDKIT
+chemin=$CheminGd
+resume=metier scarabeeguard : Scarabees de vigne : sentinelle a seuils avec reprise mesuree pour la famille scarabee, acteur direct du volet 141.

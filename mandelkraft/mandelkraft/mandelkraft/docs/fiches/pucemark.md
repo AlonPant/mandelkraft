@@ -1,0 +1,10 @@
+kit=13988
+ver=14987
+den=14000
+lot=1399.7
+volet=140
+nomkit=pucemarkkit
+gdb=pucemark
+cls=PUCEMARKKIT
+chemin=$CheminGd
+resume=metier pucemark : Puces de tenon : marqueur et recherche rapide par empreinte pour la famille puce, acteur direct du volet 140.

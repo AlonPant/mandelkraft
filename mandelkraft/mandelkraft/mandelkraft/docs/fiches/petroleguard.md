@@ -1,0 +1,10 @@
+kit=13916
+ver=14915
+den=14000
+lot=1392.5
+volet=140
+nomkit=petroleguardkit
+gdb=petroleguard
+cls=PETROLEGUARDKIT
+chemin=$CheminGd
+resume=metier petroleguard : Petroles de sechoir : sentinelle a seuils avec reprise mesuree pour la famille petrole, acteur direct du volet 140.

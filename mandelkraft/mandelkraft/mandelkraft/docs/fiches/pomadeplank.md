@@ -1,0 +1,10 @@
+kit=13964
+ver=14963
+den=14000
+lot=1397.3
+volet=140
+nomkit=pomadeplankkit
+gdb=pomadeplank
+cls=POMADEPLANKKIT
+chemin=$CheminGd
+resume=metier pomadeplank : Pomades de tamis : cadre de resultats planifies et revus pour la famille pomade, acteur direct du volet 140.

@@ -1,0 +1,10 @@
+kit=13980
+ver=14979
+den=14000
+lot=1398.9
+volet=140
+nomkit=potasseguardkit
+gdb=potasseguard
+cls=POTASSEGUARDKIT
+chemin=$CheminGd
+resume=metier potasseguard : Potasses de tasseau : sentinelle a seuils avec reprise mesuree pour la famille potasse, acteur direct du volet 140.

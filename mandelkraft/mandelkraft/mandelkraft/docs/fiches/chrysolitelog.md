@@ -1,0 +1,10 @@
+kit=13267
+ver=14266
+den=14000
+lot=1327.6
+volet=133
+nomkit=chrysolitelogkit
+gdb=chrysolitelog
+cls=CHRYSOLITELOGKIT
+chemin=$CheminGd
+resume=metier chrysolitelog : Chrysolites de claustra : journal avec rotation et lecture rejouable pour la famille chrysolite, acteur direct du volet 133.

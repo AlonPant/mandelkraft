@@ -1,5 +1,5 @@
 # ============================================================================
-#  _install_mandelkraft.ps1 - SCRIPT DE BASE / INSTALLATEUR UNIVERSEL v2.6
+#  _install_mandelkraft.ps1 - SCRIPT DE BASE / INSTALLATEUR UNIVERSEL v3.0
 #
 #  REMPLACE DEFINITIVEMENT build_mandelkraft_base.ps1 comme point d entree
 #  du projet. La base v6.57 est desormais un SOCLE PUR : elle ne pose plus
@@ -12,6 +12,23 @@
 #    3. il enchaine LUI-MEME TOUS les build_mandelkraft_*.ps1 presents,
 #       par ordre alphabetique, y compris ceux que l ancienne base
 #       ignorait : plus aucun monolithe "hors kit" ignore.
+#
+#  NOUVEAUTES v3.0 :
+#    - -Silencieux : aucune question, aucune pause finale (mode completion
+#      automatique, pour les scripts et l integration continue) ;
+#    - -Reprendre : relit le journal precedent et saute les monolithes
+#      deja marques OK : relance d une installation interrompue sans
+#      refaire ce qui a deja reussi ;
+#    - -VerifierSeul : n installe rien : execute uniquement les controles
+#      finaux (fichiers cardinaux, scenes, socle) sur un dossier projet
+#      existant, avec le meme code de sortie que l installation ;
+#    - rapport JSON : _install_rapport.json ecrit a la fin (comptes,
+#      durees, echecs, environnement) pour l exploitation automatique ;
+#    - manifeste du kit par famille : le preflight compte les monolithes
+#      par prefixe de famille (build_mandelkraft_<famille>_<nomkit>.ps1)
+#      et liste les familles les plus legeres ;
+#    - detection de l environnement : Godot 4.x et ollama cherches dans
+#      le PATH au preflight, avertissement clair si absents (non bloquant).
 #
 #  NOUVEAUTES v2.6 :
 #    - -Simuler : mode simulation, aucune execution : le socle et les
@@ -109,6 +126,7 @@
 #      [-KitDir <dossier des monolithes>] [-ProjetDir <dossier projet>]
 #      [-Exclure "bitkit,crckit,runlenkit,varintkit"] [-InclureRemplaces]
 #      [-ArretPremiereErreur] [-Auto] [-PasserScnegen] [-Simuler]
+#      [-Silencieux] [-Reprendre] [-VerifierSeul] [-RapportJson]
 #
 #  Ordre d usage conseille :
 #    1. powershell -NoProfile -ExecutionPolicy Bypass -File _install_mandelkraft.ps1
@@ -123,7 +141,11 @@ param(
     [switch]$ArretPremiereErreur,
     [switch]$Auto,
     [switch]$PasserScnegen,
-    [switch]$Simuler
+    [switch]$Simuler,
+    [switch]$Silencieux,
+    [switch]$Reprendre,
+    [switch]$VerifierSeul,
+    [switch]$RapportJson
 )
 
 $ErrorActionPreference = "Continue"
@@ -214,9 +236,9 @@ function Invoke-Mono([string]$Chemin) {
 }
 
 Write-Log "======================================================================" "Green"
-Write-Log "   MANDELKRAFT INSTALL v2.6 : SCRIPT DE BASE, TOUS les monolithes" "Green"
+Write-Log "   MANDELKRAFT INSTALL v3.0 : SCRIPT DE BASE, TOUS les monolithes" "Green"
 Write-Log "======================================================================" "Green"
-Write-Log "[INSTALL] v2.6 : kit = $KitDir, cible du socle = $CibleSocle, journal : $CheminLog" "Cyan"
+Write-Log "[INSTALL] v3.0 : kit = $KitDir, cible du socle = $CibleSocle, journal : $CheminLog" "Cyan"
 # v2.4 : le socle base v6.57 installe dans son propre dossier (<dossier du
 # socle>\mandelkraft) et n accepte pas de -ProjetDir ; prevenir si la cible
 # demandee ne correspond pas a ce que le socle produira reellement.
@@ -276,6 +298,47 @@ if (-not $InclureRemplaces) {
     }
 }
 
+# v3.0 : manifeste du kit par famille + detection de l environnement.
+$ManifesteFamilles = New-Object 'System.Collections.Generic.SortedList[string,int]'
+foreach ($m in $Candidats) {
+    $NomSansPrefixe = $m.BaseName
+    if ($NomSansPrefixe.StartsWith("build_mandelkraft_")) { $NomSansPrefixe = $NomSansPrefixe.Substring(18) }
+    $Morceaux = $NomSansPrefixe -split "_"
+    $Famille = $(if ($Morceaux.Count -gt 1) { $Morceaux[0] } else { "(sans famille)" })
+    if ($ManifesteFamilles.ContainsKey($Famille)) {
+        $ManifesteFamilles[$Famille] = $ManifesteFamilles[$Famille] + 1
+    } else {
+        $ManifesteFamilles[$Famille] = 1
+    }
+}
+Write-Log "[INSTALL] manifeste du kit : $($ManifesteFamilles.Count) famille(s)." "Cyan"
+foreach ($cle in $ManifesteFamilles.Keys) {
+    Write-Log "[INSTALL]   famille $cle : $($ManifesteFamilles[$cle]) monolithe(s)."
+}
+$GodotTrouve = $null -ne (Get-Command godot -ErrorAction SilentlyContinue)
+$OllamaTrouve = $null -ne (Get-Command ollama -ErrorAction SilentlyContinue)
+if (-not $GodotTrouve) {
+    Write-Log "[INSTALL] [ATTENTION] godot introuvable dans le PATH : le projet s ouvrira via l editeur Godot 4.7 installe localement." "Yellow"
+}
+if (-not $OllamaTrouve) {
+    Write-Log "[INSTALL] [ATTENTION] ollama introuvable dans le PATH : l IDE le lancera toute seule au premier demarrage." "Yellow"
+}
+
+# v3.0 : -Reprendre relit le journal precedent et marque les OK.
+$DejaReussis = New-Object 'System.Collections.Generic.HashSet[string]'
+if ($Reprendre -and (Test-Path -LiteralPath $CheminLog)) {
+    foreach ($ligne in (Get-Content -LiteralPath $CheminLog -ErrorAction SilentlyContinue)) {
+        if ($ligne -match "\[INSTALL\] OK : (\S+)") {
+            [void]$DejaReussis.Add($Matches[1])
+        }
+    }
+    if ($DejaReussis.Count -gt 0) {
+        Write-Log "[INSTALL] -Reprendre : $($DejaReussis.Count) monolithe(s) deja reussi(s) dans le journal precedent seront sautes." "Cyan"
+    } else {
+        Write-Log "[INSTALL] -Reprendre : aucun monolithe deja reussi dans le journal precedent : installation complete." "Cyan"
+    }
+}
+
 # ---------------------------------------------------------------------------
 # -Simuler (v2.6) : liste ce que ferait l installation, n execute RIEN.
 # ---------------------------------------------------------------------------
@@ -315,13 +378,120 @@ if ($Simuler) {
 }
 
 # ---------------------------------------------------------------------------
+# rapport JSON (v3.0) : _install_rapport.json ecrit systematiquement a cote
+# du journal, quel que soit le chemin de sortie (installation, verification,
+# echec). Les switches -RapportJson / -Silencieux documentent ce comportement.
+# ---------------------------------------------------------------------------
+function Ecrire-RapportJson([int]$Code) {
+    $EchecsJson = @()
+    if ($null -ne $script:Echecs) { $EchecsJson = @($script:Echecs) }
+    $CheminRapport = Join-Path $Racine ($NomScript + "_rapport.json")
+    $Rapport = [ordered]@{
+        version = "3.0"
+        horodatage = (Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+        kit = $KitDir
+        cible = $CibleSocle
+        code = $Code
+        total = $script:Total
+        reussis = $script:Reussis
+        echecs = $EchecsJson
+        sautes = $script:Sautes
+        duree = (Duree $Debut (Get-Date))
+        scripts_gd = $script:NbScriptsProjet
+        scenes_tscn = $script:NbScenesProjet
+        godot_trouve = [bool]$GodotTrouve
+        ollama_trouve = [bool]$OllamaTrouve
+    }
+    [System.IO.File]::WriteAllText($CheminRapport, ($Rapport | ConvertTo-Json) + [Environment]::NewLine)
+    Write-Log "[INSTALL] rapport JSON : $CheminRapport" "Cyan"
+}
+
+# ---------------------------------------------------------------------------
+# controle final (refonte v3.0 en fonction, pour -VerifierSeul) :
+#   1. fichiers cardinaux (v2.2) : project.godot, export_presets.cfg et
+#      mod.json doivent exister dans le dossier projet. Le moindre manque =
+#      alerte rouge et faux (le projet n est pas exploitable) ;
+#   2. scenes (v2.3) : les monolithes scnegen doivent avoir produit une
+#      scene .tscn par script .gd du projet ; host_refcounted.gd absent =
+#      scenes hote muettes. Alertes (rouge/jaune) mais non bloquantes.
+# Renvoie $true si le projet est exploitable, $false sinon. Positionne
+# $script:NbScriptsProjet et $script:NbScenesProjet pour le resume.
+# ---------------------------------------------------------------------------
+function Invoke-ControlesFinaux {
+    $Manquants = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($f in @("project.godot", "export_presets.cfg", "mod.json")) {
+        if (-not (Test-Path -LiteralPath (Join-Path $CibleSocle $f))) { $Manquants.Add($f) }
+    }
+    if ($Manquants.Count -gt 0) {
+        Write-Log "[INSTALL] [ECHEC] fichiers cardinaux absents du dossier projet : $($Manquants -join ', ')." "Red"
+        Write-Log "[INSTALL] le socle ou un monolithe a supprime/deplace la configuration : corrigez avant d utiliser le projet." "Red"
+        return $false
+    }
+    $TousScriptsGd = @(Get-ChildItem -LiteralPath $CibleSocle -Recurse -File -Filter "*.gd" -ErrorAction SilentlyContinue)
+    $script:NbScriptsProjet = $TousScriptsGd.Count
+    $script:NbScenesProjet = 0
+    $DossierScenes = Join-Path $CibleSocle "scenes_generated"
+    if (Test-Path -LiteralPath $DossierScenes) {
+        $script:NbScenesProjet = @(Get-ChildItem -LiteralPath $DossierScenes -Recurse -File -Filter "*.tscn" -ErrorAction SilentlyContinue).Count
+    }
+    $HoteScenesPresent = Test-Path -LiteralPath (Join-Path $CibleSocle "addons\mandelkrafter\scnegen\host_refcounted.gd")
+    if (-not $PasserScnegen) {
+        Write-Log "[INSTALL] scenes : $($script:NbScenesProjet) .tscn dans scenes_generated pour $($script:NbScriptsProjet) .gd dans le projet." "Cyan"
+        if ($script:NbScriptsProjet -gt 0 -and $script:NbScenesProjet -eq 0) {
+            Write-Log "[INSTALL] [ATTENTION] aucune scene generee alors que le projet contient $($script:NbScriptsProjet) script(s) .gd : les monolithes scnegen (lots -1 a -10) sont-ils presents dans le kit ?" "Red"
+        }
+        if ($script:NbScenesProjet -gt 0 -and -not $HoteScenesPresent) {
+            Write-Log "[INSTALL] [ATTENTION] scenes presentes mais addons\mandelkrafter\scnegen\host_refcounted.gd absent : les scenes hote ne s executeront pas." "Red"
+        }
+        # v2.6 : couverture partielle : moins de .tscn que de .gd dans le
+        # projet = des scripts n ont pas leur scene (le scnegen vise une
+        # scene par script). Signale en jaune, non bloquant.
+        if ($script:NbScenesProjet -gt 0 -and $script:NbScriptsProjet -gt 0 -and $script:NbScenesProjet -lt $script:NbScriptsProjet) {
+            Write-Log "[INSTALL] [ATTENTION] couverture partielle des scenes : $($script:NbScenesProjet) .tscn pour $($script:NbScriptsProjet) .gd : certains scripts n ont pas leur scene (monolithes scnegen en echec ou kit incomplet ?)." "Yellow"
+        }
+    }
+    return $true
+}
+
+# ---------------------------------------------------------------------------
+# -VerifierSeul (v3.0) : n installe rien : execute uniquement les controles
+# finaux sur le dossier projet existant, avec le meme code de sortie que
+# l installation. Utile en integration continue apres une installation.
+# ---------------------------------------------------------------------------
+if ($VerifierSeul) {
+    Write-Log "[INSTALL] -VerifierSeul : aucune installation, controles finaux uniquement sur '$CibleSocle'." "Cyan"
+    if (-not (Test-Path -LiteralPath $CibleSocle)) {
+        Write-Log "[INSTALL] [ECHEC] dossier projet absent : $CibleSocle (lancez d abord l installation)." "Red"
+        Ecrire-RapportJson 1
+        Stop-Install 1
+    }
+    $Total = 0
+    $Reussis = 0
+    $Sautes = 0
+    $NbScriptsProjet = 0
+    $NbScenesProjet = 0
+    $Echecs = New-Object 'System.Collections.Generic.List[string]'
+    if (Invoke-ControlesFinaux) {
+        Ecrire-RapportJson 0
+        Stop-Install 0
+    }
+    Ecrire-RapportJson 1
+    Stop-Install 1
+}
+
+
+# ---------------------------------------------------------------------------
 # [0/2] decision de regeneration a neuf (reprise de l ancienne base).
 #       -Auto : mode completion sans question. Sinon : O = supprimer et
 #       regenerer a neuf, ENTREE = mode completion (rien n est ecrase).
 # ---------------------------------------------------------------------------
 if (Test-Path -LiteralPath $CibleSocle) {
-    if ($Auto) {
-        Write-Log "[INSTALL] -Auto : mode completion, aucun fichier existant ne sera ecrase." "Cyan"
+    if ($Auto -or $Silencieux) {
+        if ($Silencieux -and -not $Auto) {
+            Write-Log "[INSTALL] -Silencieux : mode completion automatique, aucun fichier existant ne sera ecrase." "Cyan"
+        } else {
+            Write-Log "[INSTALL] -Auto : mode completion, aucun fichier existant ne sera ecrase." "Cyan"
+        }
     } else {
         Write-Log "[ATTENTION] le dossier projet '$CibleSocle' existe deja." "Yellow"
         Write-Log "O = supprimer le dossier et regenerer a neuf." "Yellow"
@@ -378,6 +548,11 @@ function Invoke-ChaineMonos($Liste) {
     foreach ($m in $Liste) {
         $Suffixe = $m.BaseName
         if ($Suffixe.StartsWith("build_mandelkraft_")) { $Suffixe = $Suffixe.Substring(18) }
+        if ($Reprendre -and $DejaReussis.Contains($m.Name)) {
+            Write-Log "[INSTALL] saute (deja reussi, -Reprendre) : $($m.Name)" "DarkYellow"
+            $script:Sautes++
+            continue
+        }
         if (-not $InclureRemplaces -and $ListeExclusion.Contains($Suffixe.ToLower())) {
             Write-Log "[INSTALL] saute (remplace par une fusion v6.56) : $($m.Name)" "DarkYellow"
             $script:Sautes++
@@ -413,53 +588,24 @@ if ($PasserScnegen) {
     Stop-Install 1
 }
 
-# ---------------------------------------------------------------------------
-# controle final du socle (v2.2) : les trois fichiers cardinaux crees par
-# la base doivent exister dans le dossier projet. Le moindre manque =
-# alerte rouge et exit 1 avant la banniere (le projet n est pas exploitable).
-# ---------------------------------------------------------------------------
-$Manquants = New-Object 'System.Collections.Generic.List[string]'
-foreach ($f in @("project.godot", "export_presets.cfg", "mod.json")) {
-    if (-not (Test-Path -LiteralPath (Join-Path $CibleSocle $f))) { $Manquants.Add($f) }
-}
-if ($Manquants.Count -gt 0) {
-    Write-Log "[INSTALL] [ECHEC] fichiers cardinaux absents du dossier projet : $($Manquants -join ', ')." "Red"
-    Write-Log "[INSTALL] le socle ou un monolithe a supprime/deplace la configuration : corrigez avant d utiliser le projet." "Red"
-    Stop-Install 1
-}
 
 # ---------------------------------------------------------------------------
-# controle final des scenes (v2.3) : les monolithes scnegen doivent avoir
-# produit une scene .tscn par script .gd du projet. Scenes absentes alors
-# que des scripts existent = alerte rouge (le projet fonctionne, les
-# scenes non) ; host_refcounted.gd absent = scenes hote muettes.
+# controles finaux (fichiers cardinaux + scenes) : voir la fonction
+# Invoke-ControlesFinaux ci-dessus (refonte v3.0, partagee avec -VerifierSeul).
 # ---------------------------------------------------------------------------
-$TousScriptsGd = @(Get-ChildItem -LiteralPath $CibleSocle -Recurse -File -Filter "*.gd" -ErrorAction SilentlyContinue)
-$NbScriptsProjet = $TousScriptsGd.Count
-$NbScenesProjet = 0
-$DossierScenes = Join-Path $CibleSocle "scenes_generated"
-if (Test-Path -LiteralPath $DossierScenes) {
-    $NbScenesProjet = @(Get-ChildItem -LiteralPath $DossierScenes -Recurse -File -Filter "*.tscn" -ErrorAction SilentlyContinue).Count
-}
-$HoteScenesPresent = Test-Path -LiteralPath (Join-Path $CibleSocle "addons\mandelkrafter\scnegen\host_refcounted.gd")
-if (-not $PasserScnegen) {
-    Write-Log "[INSTALL] scenes : $NbScenesProjet .tscn dans scenes_generated pour $NbScriptsProjet .gd dans le projet." "Cyan"
-    if ($NbScriptsProjet -gt 0 -and $NbScenesProjet -eq 0) {
-        Write-Log "[INSTALL] [ATTENTION] aucune scene generee alors que le projet contient $NbScriptsProjet script(s) .gd : les monolithes scnegen (lots -1 a -10) sont-ils presents dans le kit ?" "Red"
-    }
-    if ($NbScenesProjet -gt 0 -and -not $HoteScenesPresent) {
-        Write-Log "[INSTALL] [ATTENTION] scenes presentes mais addons\mandelkrafter\scnegen\host_refcounted.gd absent : les scenes hote ne s executeront pas." "Red"
-    }
-    # v2.6 : couverture partielle : moins de .tscn que de .gd dans le
-    # projet = des scripts n ont pas leur scene (le scnegen vise une
-    # scene par script). Signale en jaune, non bloquant.
-    if ($NbScenesProjet -gt 0 -and $NbScriptsProjet -gt 0 -and $NbScenesProjet -lt $NbScriptsProjet) {
-        Write-Log "[INSTALL] [ATTENTION] couverture partielle des scenes : $NbScenesProjet .tscn pour $NbScriptsProjet .gd : certains scripts n ont pas leur scene (monolithes scnegen en echec ou kit incomplet ?)." "Yellow"
-    }
+$Total = $(if ($null -eq $Total) { 0 } else { $Total })
+$Reussis = $(if ($null -eq $Reussis) { 0 } else { $Reussis })
+$Sautes = $(if ($null -eq $Sautes) { 0 } else { $Sautes })
+$NbScriptsProjet = $(if ($null -eq $NbScriptsProjet) { 0 } else { $NbScriptsProjet })
+$NbScenesProjet = $(if ($null -eq $NbScenesProjet) { 0 } else { $NbScenesProjet })
+if (-not (Invoke-ControlesFinaux)) {
+    Ecrire-RapportJson 1
+    Stop-Install 1
 }
 
 Write-Log ""
 Write-Log "======================================================================" "Green"
+Ecrire-RapportJson $(if ($Echecs.Count -gt 0) { 1 } else { 0 })
 Write-Log "   INSTALL TERMINEE : $Reussis reussi(s) / $Total execute(s), $($Echecs.Count) echec(s), $Sautes saute(s)" "Green"
 Write-Log "   duree totale : $(Duree $Debut (Get-Date))" "Green"
 Write-Log "   scenes : $NbScenesProjet .tscn pour $NbScriptsProjet .gd" "Green"
@@ -498,5 +644,5 @@ Write-Log "    le module lie (noeud direct, hote instanciant le script, ou conte
 Write-Log "aucun fichier existant n est ecrase : supprimez le dossier pour tout regenerer." "Yellow"
 Write-Log "tous les monolithes presents ont ete executes (phase 1 standard, phase 2 scenes scnegen) :" "Cyan"
 Write-Log "plus aucun monolithe hors kit ignore." "Cyan"
-if (-not $Auto) { Read-Host "appuyez sur Entree pour quitter..." | Out-Null }
+if (-not $Auto -and -not $Silencieux) { Read-Host "appuyez sur Entree pour quitter..." | Out-Null }
 Stop-Install 0

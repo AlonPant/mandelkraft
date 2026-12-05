@@ -1,0 +1,10 @@
+kit=13035
+ver=14034
+den=14000
+lot=1304.4
+volet=131
+nomkit=infanterieledgerkit
+gdb=infanterieledger
+cls=INFANTERIELEDGERKIT
+chemin=$CheminGd
+resume=metier infanterieledger : Infanteries de potence : etat des evenements horodate pour la famille infanterie, acteur direct du volet 131.

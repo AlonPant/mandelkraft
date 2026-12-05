@@ -1,0 +1,10 @@
+kit=13933
+ver=14932
+den=14000
+lot=1394.2
+volet=140
+nomkit=pistachemarkkit
+gdb=pistachemark
+cls=PISTACHEMARKKIT
+chemin=$CheminGd
+resume=metier pistachemark : Pistaches de socle : marqueur et recherche rapide par empreinte pour la famille pistache, acteur direct du volet 140.

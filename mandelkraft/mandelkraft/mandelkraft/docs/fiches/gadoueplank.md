@@ -1,0 +1,10 @@
+kit=13428
+ver=14427
+den=14000
+lot=1343.7
+volet=135
+nomkit=gadoueplankkit
+gdb=gadoueplank
+cls=GADOUEPLANKKIT
+chemin=$CheminGd
+resume=metier gadoueplank : Gadoues de girouette : cadre de resultats planifies et revus pour la famille gadoue, acteur direct du volet 135.

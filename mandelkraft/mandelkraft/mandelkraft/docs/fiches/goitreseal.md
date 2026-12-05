@@ -1,0 +1,10 @@
+kit=13492
+ver=14491
+den=14000
+lot=1350.1
+volet=135
+nomkit=goitresealkit
+gdb=goitreseal
+cls=GOITRESEALKIT
+chemin=$CheminGd
+resume=metier goitreseal : Goitres de lampe : registre canonique signe pour la famille goitre, acteur direct du volet 135.

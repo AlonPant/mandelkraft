@@ -1,0 +1,10 @@
+kit=14084
+ver=15083
+den=15000
+lot=1409.3
+volet=141
+nomkit=scarabeegatekit
+gdb=scarabeegate
+cls=SCARABEEGATEKIT
+chemin=$CheminGd
+resume=metier scarabeegate : Scarabees de vigne : porte d acces avec erreurs explicites et reprise a la barre pour la famille scarabee, acteur direct du volet 141.

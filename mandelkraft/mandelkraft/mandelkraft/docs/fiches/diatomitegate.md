@@ -1,0 +1,10 @@
+kit=13348
+ver=14347
+den=14000
+lot=1335.7
+volet=134
+nomkit=diatomitegatekit
+gdb=diatomitegate
+cls=DIATOMITEGATEKIT
+chemin=$CheminGd
+resume=metier diatomitegate : Diatomites de cuve : porte d acces avec erreurs explicites et reprise a la barre pour la famille diatomite, acteur direct du volet 134.

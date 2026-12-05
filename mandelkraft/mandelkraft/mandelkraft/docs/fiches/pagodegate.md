@@ -1,0 +1,10 @@
+kit=13866
+ver=14865
+den=14000
+lot=1387.5
+volet=139
+nomkit=pagodegatekit
+gdb=pagodegate
+cls=PAGODEGATEKIT
+chemin=$CheminGd
+resume=metier pagodegate : Pagodes de rasoir : porte d acces avec erreurs explicites et reprise a la barre pour la famille pagode, acteur direct du volet 139.

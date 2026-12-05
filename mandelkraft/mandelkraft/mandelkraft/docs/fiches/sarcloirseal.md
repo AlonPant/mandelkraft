@@ -1,0 +1,10 @@
+kit=14065
+ver=15064
+den=15000
+lot=1407.4
+volet=141
+nomkit=sarcloirsealkit
+gdb=sarcloirseal
+cls=SARCLOIRSEALKIT
+chemin=$CheminGd
+resume=metier sarcloirseal : Sarcloirs de trou : registre canonique signe pour la famille sarcloir, acteur direct du volet 141.

@@ -1,0 +1,10 @@
+kit=13018
+ver=14017
+den=14000
+lot=1302.7
+volet=131
+nomkit=imperialedrillkit
+gdb=imperialedrill
+cls=IMPERIALEDRILLKIT
+chemin=$CheminGd
+resume=metier imperialedrill : Imperiales de platre : exercice complet de bout en bout avec rapport pour la famille imperiale, acteur direct du volet 131.

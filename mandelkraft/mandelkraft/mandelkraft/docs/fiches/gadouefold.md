@@ -1,0 +1,10 @@
+kit=13423
+ver=14422
+den=14000
+lot=1343.2
+volet=135
+nomkit=gadouefoldkit
+gdb=gadouefold
+cls=GADOUEFOLDKIT
+chemin=$CheminGd
+resume=metier gadouefold : Gadoues de girouette : pliage de cas identiques avec consommation pour la famille gadoue, acteur direct du volet 135.

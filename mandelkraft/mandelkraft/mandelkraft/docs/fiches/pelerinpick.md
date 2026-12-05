@@ -1,0 +1,10 @@
+kit=13886
+ver=14885
+den=14000
+lot=1389.5
+volet=139
+nomkit=pelerinpickkit
+gdb=pelerinpick
+cls=PELERINPICKKIT
+chemin=$CheminGd
+resume=metier pelerinpick : Pelerins de salon : echantillonneur selectif pondere pour la famille pelerin, acteur direct du volet 139.

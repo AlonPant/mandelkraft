@@ -1,0 +1,10 @@
+kit=13643
+ver=14642
+den=14000
+lot=1365.2
+volet=137
+nomkit=lichenguardkit
+gdb=lichenguard
+cls=LICHENGUARDKIT
+chemin=$CheminGd
+resume=metier lichenguard : Lichens de moulin : sentinelle a seuils avec reprise mesuree pour la famille lichen, acteur direct du volet 137.

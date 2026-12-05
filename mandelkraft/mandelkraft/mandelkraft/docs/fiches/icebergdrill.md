@@ -1,0 +1,10 @@
+kit=13009
+ver=14008
+den=14000
+lot=1301.8
+volet=131
+nomkit=icebergdrillkit
+gdb=icebergdrill
+cls=ICEBERGDRILLKIT
+chemin=$CheminGd
+resume=metier icebergdrill : Icebergs de piton : exercice complet de bout en bout avec rapport pour la famille iceberg, acteur direct du volet 131.

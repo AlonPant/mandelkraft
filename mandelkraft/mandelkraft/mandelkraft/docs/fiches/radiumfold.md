@@ -1,0 +1,10 @@
+kit=14005
+ver=15004
+den=15000
+lot=1401.4
+volet=141
+nomkit=radiumfoldkit
+gdb=radiumfold
+cls=RADIUMFOLDKIT
+chemin=$CheminGd
+resume=metier radiumfold : Radiums de thym : pliage de cas identiques avec consommation pour la famille radium, acteur direct du volet 141.

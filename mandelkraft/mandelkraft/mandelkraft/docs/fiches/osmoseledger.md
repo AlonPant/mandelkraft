@@ -1,0 +1,10 @@
+kit=13844
+ver=14843
+den=14000
+lot=1385.3
+volet=139
+nomkit=osmoseledgerkit
+gdb=osmoseledger
+cls=OSMOSELEDGERKIT
+chemin=$CheminGd
+resume=metier osmoseledger : Osmoses de presse : etat des evenements horodate pour la famille osmose, acteur direct du volet 139.

@@ -1,0 +1,10 @@
+kit=13092
+ver=14091
+den=14000
+lot=1310.1
+volet=131
+nomkit=lauzesealkit
+gdb=lauzeseal
+cls=LAUZESEALKIT
+chemin=$CheminGd
+resume=metier lauzeseal : Lauzes de tuilerie : registre canonique signe pour la famille lauze, acteur direct du volet 131.

@@ -1,0 +1,10 @@
+kit=13494
+ver=14493
+den=14000
+lot=1350.3
+volet=135
+nomkit=goitrelogkit
+gdb=goitrelog
+cls=GOITRELOGKIT
+chemin=$CheminGd
+resume=metier goitrelog : Goitres de lampe : journal avec rotation et lecture rejouable pour la famille goitre, acteur direct du volet 135.

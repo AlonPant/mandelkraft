@@ -1,0 +1,120 @@
+# addons/mandelkrafter/ai/ui/ui_snapshot.gd - classe UiSnapshot - Kit 167 uisnapshotkit - lot 17 - INTERFACE - v6-63
+# instantanes d interface : capture decrite par panneaux visibles, liste
+# chronologique, description du dernier, plafond, persistance.
+class_name UiSnapshot
+extends RefCounted
+const PLAFOND: int = 32
+var chemin_fichier: String = "user://ia/uisnapshotkit.json"
+var horloge: Callable = Callable()
+var config: Dictionary = {}
+var entrees: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
+func _t_uisnap_take(args: Dictionary) -> Dictionary:
+	var panneaux_txt: String = String(args.get("panneaux", "")).strip_edges()
+	if panneaux_txt == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "panneaux attendus : panneaux=agent,editeur"}
+	var panneaux: Array = []
+	for p: String in panneaux_txt.split(","):
+		var nom: String = p.strip_edges()
+		if nom != "":
+			panneaux.append(nom)
+	if entrees.size() >= PLAFOND:
+		entrees.pop_at(0)
+	entrees.append({"date": _horodatage(), "panneaux": panneaux})
+	_sauver()
+	return {"ok": true, "resultat": "instantane d interface capture : " + ", ".join(panneaux), "error": ""}
+func detail_rapport() -> String:
+	if entrees.is_empty(): return "instantanes d interface : aucun"
+	var dernier: Dictionary = entrees[entrees.size() - 1]
+	return "instantanes : " + str(entrees.size()) + "/" + str(PLAFOND) + ", dernier " + String(dernier["date"])
+func _t_uisnap_last(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": rapport(), "error": ""}
+const ACTIONS: Array = ["uisnap_take", "uisnap_last", "aide", "reset", "version"]
+const METHODS: Dictionary = {"uisnap_take": "_t_uisnap_take", "uisnap_last": "_t_uisnap_last", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+func _t_aide(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": aide(), "error": ""}
+func _t_reset_etat(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": reset_etat(), "error": ""}
+func _t_version(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": version(), "error": ""}
+func version() -> String:
+	return "uisnapshotkit v6-63"
+func aide() -> String:
+	return "outils : " + ", ".join(["uisnap_take", "uisnap_last", "aide", "reset"])
+func reset_etat() -> String:
+	config.clear()
+	entrees.clear()
+	if has_method("_sauver"):
+		_sauver()
+	return "etat reinitialise"
+func run(args: Dictionary) -> Dictionary:
+	var action: String = String(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(String(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	return r
+func rapport() -> String:
+	var lignes: Array = []
+	lignes.append("UiSnapshot v6-63")
+	lignes.append("config : " + str(config))
+	lignes.append("entrees : " + str(entrees.size()) + "/" + str(PLAFOND))
+	lignes.append("stats : " + str(stats))
+	lignes.append(detail_rapport())
+	return "\n".join(lignes)
+func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
+	if chemin_surcharge != "":
+		chemin_fichier = chemin_surcharge
+	if horloge_surchargee.is_valid():
+		horloge = horloge_surchargee
+	_charger()
+func _horodatage() -> String:
+	if horloge.is_valid(): return String(horloge.call())
+	return Time.get_datetime_string_from_system(false, true)
+func _charger() -> void:
+	if chemin_fichier == "":
+		return
+	if not FileAccess.file_exists(chemin_fichier):
+		return
+	var f: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
+	if f == null:
+		return
+	var texte: String = f.get_as_text()
+	f.close()
+	var donnees: Variant = JSON.parse_string(texte)
+	if typeof(donnees) != TYPE_DICTIONARY:
+		return
+	var d: Dictionary = donnees
+	if d.has("config") and typeof(d["config"]) == TYPE_DICTIONARY:
+		config = d["config"]
+	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
+		entrees = d["entrees"]
+func _sauver() -> bool:
+	if chemin_fichier == "": return true
+	var donnees: Dictionary = {"config": config, "entrees": entrees}
+	var texte: String = JSON.stringify(donnees)
+	var dossier: String = chemin_fichier.get_base_dir()
+	if dossier != "" and not DirAccess.dir_exists_absolute(dossier):
+		DirAccess.make_dir_recursive_absolute(dossier)
+	var tmp: String = chemin_fichier + ".tmp"
+	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null: return false
+	f.store_string(texte)
+	f.close()
+	if FileAccess.file_exists(chemin_fichier):
+		DirAccess.remove_absolute(chemin_fichier)
+	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+func self_test() -> String:
+	var plan: Array = [[{"panneaux": "agent,editeur", "action": "uisnap_take"}, false], [{"action": "uisnap_last"}, false]]
+	for p: Array in plan:
+		var a: Dictionary = p[0]
+		var r: Dictionary = run(a)
+		if not bool(r.get("ok", false)) and not bool(p[1]):
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+	var r2: Dictionary = run({"action": "action_inexistante"})
+	if bool(r2.get("ok", true)):
+		return "action inconnue acceptee"
+	return ""

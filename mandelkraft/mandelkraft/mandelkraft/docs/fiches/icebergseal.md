@@ -1,0 +1,10 @@
+kit=13001
+ver=14000
+den=14000
+lot=1301
+volet=131
+nomkit=icebergsealkit
+gdb=icebergseal
+cls=ICEBERGSEALKIT
+chemin=$CheminGd
+resume=metier icebergseal : Icebergs de piton : registre canonique signe pour la famille iceberg, acteur direct du volet 131.

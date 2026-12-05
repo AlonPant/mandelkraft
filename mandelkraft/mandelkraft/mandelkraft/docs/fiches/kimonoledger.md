@@ -1,0 +1,10 @@
+kit=13062
+ver=14061
+den=14000
+lot=1307.1
+volet=131
+nomkit=kimonoledgerkit
+gdb=kimonoledger
+cls=KIMONOLEDGERKIT
+chemin=$CheminGd
+resume=metier kimonoledger : Kimonos de pulpe : etat des evenements horodate pour la famille kimono, acteur direct du volet 131.

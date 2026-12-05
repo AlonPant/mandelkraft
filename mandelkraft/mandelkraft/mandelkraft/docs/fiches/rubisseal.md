@@ -1,0 +1,10 @@
+kit=14038
+ver=15037
+den=15000
+lot=1404.7
+volet=141
+nomkit=rubissealkit
+gdb=rubisseal
+cls=RUBISSEALKIT
+chemin=$CheminGd
+resume=metier rubisseal : Rubis de tourneur : registre canonique signe pour la famille rubis, acteur direct du volet 141.

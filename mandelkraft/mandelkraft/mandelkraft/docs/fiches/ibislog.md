@@ -1,0 +1,10 @@
+kit=13576
+ver=14575
+den=14000
+lot=1358.5
+volet=136
+nomkit=ibislogkit
+gdb=ibislog
+cls=IBISLOGKIT
+chemin=$CheminGd
+resume=metier ibislog : Ibis de marbre : journal avec rotation et lecture rejouable pour la famille ibis, acteur direct du volet 136.

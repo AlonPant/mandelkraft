@@ -1,0 +1,221 @@
+# addons/mandelkrafter/ai/core/feedback_weight.gd - classe FeedbackWeight - Kit 422 feedbackweightkit - lot 43 - IA V5 - v1-2
+# lecons ponderees : poids 0-100, confirmations et infirmations, decroissance temporelle declaree.
+class_name FeedbackWeight
+extends RefCounted
+
+const MARQUEUR: String = "feedbackweightkit-v1-2"
+
+const POIDS_DEFAUT: int = 50
+const POIDS_MIN: int = 0
+const POIDS_MAX: int = 100
+const PAS_DEFAUT: int = 10
+const PLAFOND_LECONS: int = 128
+
+var chemin_fichier: String = "user://ia/feedbackweightkit.json"
+var horloge: Callable = Callable()
+var config: Dictionary = {}
+var entrees: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
+var lecons: Dictionary = {}
+var compteur: int = 0
+
+func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
+	if chemin_surcharge != "":
+		chemin_fichier = chemin_surcharge
+	if horloge_surchargee.is_valid():
+		horloge = horloge_surchargee
+	_charger()
+
+func _horodatage() -> String:
+	if horloge.is_valid():
+		return String(horloge.call())
+	return Time.get_datetime_string_from_system(false, true)
+
+func _t_feedbackweight_update(args: Dictionary) -> Dictionary:
+	## met a jour le poids d une lecon : confirme fait monter, infirme fait descendre.
+	var texte: String = String(args.get("texte", "")).strip_edges()
+	var event: String = String(args.get("event", "")).strip_edges()
+	var pas: int = int(args.get("pas", PAS_DEFAUT))
+	if texte == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "texte manquant"}
+	if event != "confirme" and event != "infirme":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "event inconnu : " + event + " (confirme ou infirme)"}
+	if pas < 1 or pas > 50:
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "pas hors bornes (1 - 50)"}
+	var lid: String = ""
+	var cles: Array = lecons.keys()
+	cles.sort()
+	for c: String in cles:
+		var l: Dictionary = lecons[c] as Dictionary
+		if String(l.get("texte", "")) == texte:
+			lid = c
+			break
+	if lid == "":
+		if lecons.size() >= PLAFOND_LECONS:
+			return {"ok": false, "resultat": "", "error": "plafond lecons atteint"}
+		compteur += 1
+		lid = "l" + str(compteur)
+		lecons[lid] = {"texte": texte, "poids": POIDS_DEFAUT}
+	var l2: Dictionary = lecons[lid] as Dictionary
+	var poids: int = int(l2.get("poids", POIDS_DEFAUT))
+	poids = poids + pas if event == "confirme" else poids - pas
+	poids = clampi(poids, POIDS_MIN, POIDS_MAX)
+	l2["poids"] = poids
+	lecons[lid] = l2
+	_sauver()
+	return {"ok": true, "resultat": "lecon " + lid + " : poids " + str(poids), "error": "", "id": lid, "poids": poids}
+
+func _t_feedbackweight_list(args: Dictionary) -> Dictionary:
+	## lecons triees par poids decroissant.
+	if lecons.is_empty():
+		return {"ok": true, "resultat": "aucune lecon", "error": ""}
+	var liste: Array = []
+	var cles: Array = lecons.keys()
+	cles.sort()
+	for c: String in cles:
+		var l: Dictionary = lecons[c] as Dictionary
+		liste.append({"id": c, "texte": String(l.get("texte", "")), "poids": int(l.get("poids", 0))})
+	liste.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["poids"]) > int(b["poids"]))
+	var lignes: Array = []
+	for e: Dictionary in liste:
+		lignes.append(String(e["id"]) + " (" + str(int(e["poids"])) + ") : " + String(e["texte"]))
+	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
+
+func _t_feedbackweight_decay(args: Dictionary) -> Dictionary:
+	## applique la decroissance temporelle declaree : poids ramenes a un pourcentage donne.
+	var facteur: int = int(args.get("facteur", 90))
+	if facteur < 1 or facteur > 99:
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "facteur hors bornes (1 - 99)"}
+	var cles: Array = lecons.keys()
+	cles.sort()
+	for c: String in cles:
+		var l: Dictionary = lecons[c] as Dictionary
+		l["poids"] = int(l.get("poids", 0)) * facteur / 100
+		lecons[c] = l
+	_sauver()
+	return {"ok": true, "resultat": "decroissance appliquee : poids x " + str(facteur) + " pourcent", "error": ""}
+
+const ACTIONS: Array = ["feedbackweight_update", "feedbackweight_list", "feedbackweight_decay", "feedbackweight_export", "feedbackweight_import", "aide", "reset", "version"]
+const METHODS: Dictionary = {"feedbackweight_update": "_t_feedbackweight_update", "feedbackweight_list": "_t_feedbackweight_list", "feedbackweight_decay": "_t_feedbackweight_decay", "feedbackweight_export": "_t_feedbackweight_export", "feedbackweight_import": "_t_feedbackweight_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+
+func _t_aide(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": aide(), "error": ""}
+func _t_reset_etat(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": reset_etat(), "error": ""}
+func _t_version(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": version(), "error": ""}
+
+func version() -> String:
+	return "feedbackweightkit v1-2"
+func aide() -> String:
+	return "outils : " + ", ".join(ACTIONS)
+func reset_etat() -> String:
+	lecons.clear()
+	compteur = 0
+	_sauver()
+	return "etat reinitialise"
+
+func rapport() -> String:
+	var lignes: Array = []
+	lignes.append("FeedbackWeight v1-2")
+	lignes.append("lecons : " + str(lecons.size()) + "/" + str(PLAFOND_LECONS))
+	lignes.append("stats : " + str(stats))
+	return "\n".join(lignes)
+
+func self_test() -> Dictionary:
+	var echecs: int = 0
+	var notes: PackedStringArray = PackedStringArray()
+var r1: Dictionary = run({"action": "feedbackweight_update", "texte": "toujours tester", "event": "confirme"})
+if not bool(r1.get("ok", false)) or int(r1.get("poids", 0)) != POIDS_DEFAUT + PAS_DEFAUT:
+	echecs += 1
+	notes.append("confirmation attendue")
+var r2: Dictionary = run({"action": "feedbackweight_update", "texte": "x", "event": "peutetre"})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("event inconnu accepte")
+var r3: Dictionary = run({"action": "feedbackweight_list"})
+if not bool(r3.get("ok", false)):
+	echecs += 1
+	notes.append("list en echec")
+	var rex: Dictionary = run({"action": "feedbackweight_export"})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: FeedbackWeight = FeedbackWeight.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+
+func vers_dico() -> Dictionary:
+	return {"marqueur": MARQUEUR, "lecons": lecons, "compteur": compteur, "entrees": entrees}
+
+func charger_dico(d: Dictionary) -> bool:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+		return false
+	if d.has("lecons") and typeof(d["lecons"]) == TYPE_DICTIONARY:
+		lecons = d["lecons"]
+	if d.has("compteur") and typeof(d["compteur"]) == TYPE_INT:
+		compteur = int(d["compteur"])
+	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
+		entrees = d["entrees"]
+	return true
+
+func _t_feedbackweight_export(args: Dictionary) -> Dictionary:
+	## produit un instantane JSON de l etat complet du kit.
+	return {"ok": true, "resultat": JSON.stringify(vers_dico()), "error": "", "instantane": vers_dico()}
+
+func _t_feedbackweight_import(args: Dictionary) -> Dictionary:
+	## restaure un instantane : refuse le json invalide et le marqueur etranger.
+	var texte: String = String(args.get("instantane", ""))
+	if texte == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "instantane manquant"}
+	var donnees: Variant = JSON.parse_string(texte)
+	if typeof(donnees) != TYPE_DICTIONARY:
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "instantane invalide : json attendu"}
+	if not charger_dico(donnees):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "instantane refuse : marqueur etranger ou types invalides"}
+	_sauver()
+	return {"ok": true, "resultat": "instantane importe", "error": ""}
+
+func _charger() -> void:
+	if chemin_fichier == "":
+		return
+	if not FileAccess.file_exists(chemin_fichier):
+		return
+	var f: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
+	if f == null:
+		return
+	var texte: String = f.get_as_text()
+	f.close()
+	var donnees: Variant = JSON.parse_string(texte)
+	if typeof(donnees) != TYPE_DICTIONARY:
+		return
+	var d: Dictionary = donnees
+	charger_dico(d)
+
+func _sauver() -> bool:
+	if chemin_fichier == "":
+		return true
+	var donnees: Dictionary = vers_dico()
+	var texte: String = JSON.stringify(donnees)
+	var dossier: String = chemin_fichier.get_base_dir()
+	if dossier != "" and not DirAccess.dir_exists_absolute(dossier):
+		DirAccess.make_dir_recursive_absolute(dossier)
+	var tmp: String = chemin_fichier + ".tmp"
+	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(texte)
+	f.close()
+	if FileAccess.file_exists(chemin_fichier):
+		DirAccess.remove_absolute(chemin_fichier)
+	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK

@@ -1,0 +1,10 @@
+kit=13907
+ver=14906
+den=14000
+lot=1391.6
+volet=140
+nomkit=petaleguardkit
+gdb=petaleguard
+cls=PETALEGUARDKIT
+chemin=$CheminGd
+resume=metier petaleguard : Petales de sarcophage : sentinelle a seuils avec reprise mesuree pour la famille petale, acteur direct du volet 140.

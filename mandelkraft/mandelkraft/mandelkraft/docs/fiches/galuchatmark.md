@@ -1,0 +1,10 @@
+kit=13451
+ver=14450
+den=14000
+lot=1346
+volet=135
+nomkit=galuchatmarkkit
+gdb=galuchatmark
+cls=GALUCHATMARKKIT
+chemin=$CheminGd
+resume=metier galuchatmark : Galuchats de gramme : marqueur et recherche rapide par empreinte pour la famille galuchat, acteur direct du volet 135.

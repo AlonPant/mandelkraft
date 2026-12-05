@@ -1,0 +1,10 @@
+kit=13434
+ver=14433
+den=14000
+lot=1344.3
+volet=135
+nomkit=gaiacguardkit
+gdb=gaiacguard
+cls=GAIACGUARDKIT
+chemin=$CheminGd
+resume=metier gaiacguard : Gaiacs de glu : sentinelle a seuils avec reprise mesuree pour la famille gaiac, acteur direct du volet 135.

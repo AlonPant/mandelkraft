@@ -1,0 +1,10 @@
+kit=13908
+ver=14907
+den=14000
+lot=1391.7
+volet=140
+nomkit=petaleledgerkit
+gdb=petaleledger
+cls=PETALELEDGERKIT
+chemin=$CheminGd
+resume=metier petaleledger : Petales de sarcophage : etat des evenements horodate pour la famille petale, acteur direct du volet 140.

@@ -1,0 +1,10 @@
+kit=14048
+ver=15047
+den=15000
+lot=1405.7
+volet=141
+nomkit=saccharosegatekit
+gdb=saccharosegate
+cls=SACCHAROSEGATEKIT
+chemin=$CheminGd
+resume=metier saccharosegate : Saccharoses de travertin : porte d acces avec erreurs explicites et reprise a la barre pour la famille saccharose, acteur direct du volet 141.

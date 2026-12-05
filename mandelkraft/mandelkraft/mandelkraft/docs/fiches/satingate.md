@@ -1,0 +1,10 @@
+kit=14075
+ver=15074
+den=15000
+lot=1408.4
+volet=141
+nomkit=satingatekit
+gdb=satingate
+cls=SATINGATEKIT
+chemin=$CheminGd
+resume=metier satingate : Satins de vase : porte d acces avec erreurs explicites et reprise a la barre pour la famille satin, acteur direct du volet 141.

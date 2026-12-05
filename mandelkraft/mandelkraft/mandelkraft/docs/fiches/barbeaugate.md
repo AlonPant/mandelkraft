@@ -1,0 +1,10 @@
+kit=13166
+ver=14165
+den=14000
+lot=1317.5
+volet=132
+nomkit=barbeaugatekit
+gdb=barbeaugate
+cls=BARBEAUGATEKIT
+chemin=$CheminGd
+resume=metier barbeaugate : Barbeaux de braise : porte d acces avec erreurs explicites et reprise a la barre pour la famille barbeau, acteur direct du volet 132.

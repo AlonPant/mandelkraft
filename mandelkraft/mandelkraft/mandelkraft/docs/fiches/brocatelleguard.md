@@ -1,0 +1,10 @@
+kit=13189
+ver=14188
+den=14000
+lot=1319.8
+volet=132
+nomkit=brocatelleguardkit
+gdb=brocatelleguard
+cls=BROCATELLEGUARDKIT
+chemin=$CheminGd
+resume=metier brocatelleguard : Brocatelles de calepin : sentinelle a seuils avec reprise mesuree pour la famille brocatelle, acteur direct du volet 132.

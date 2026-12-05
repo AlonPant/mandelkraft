@@ -1,0 +1,10 @@
+kit=13915
+ver=14914
+den=14000
+lot=1392.4
+volet=140
+nomkit=petrolemarkkit
+gdb=petrolemark
+cls=PETROLEMARKKIT
+chemin=$CheminGd
+resume=metier petrolemark : Petroles de sechoir : marqueur et recherche rapide par empreinte pour la famille petrole, acteur direct du volet 140.

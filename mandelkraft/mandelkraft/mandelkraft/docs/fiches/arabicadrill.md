@@ -1,0 +1,10 @@
+kit=13136
+ver=14135
+den=14000
+lot=1314.5
+volet=132
+nomkit=arabicadrillkit
+gdb=arabicadrill
+cls=ARABICADRILLKIT
+chemin=$CheminGd
+resume=metier arabicadrill : Arabicas de billard : exercice complet de bout en bout avec rapport pour la famille arabica, acteur direct du volet 132.

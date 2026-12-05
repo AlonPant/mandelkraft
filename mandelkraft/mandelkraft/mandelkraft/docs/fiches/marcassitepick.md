@@ -1,0 +1,10 @@
+kit=13704
+ver=14703
+den=14000
+lot=1371.3
+volet=138
+nomkit=marcassitepickkit
+gdb=marcassitepick
+cls=MARCASSITEPICKKIT
+chemin=$CheminGd
+resume=metier marcassitepick : Marcassites de parquet : echantillonneur selectif pondere pour la famille marcassite, acteur direct du volet 138.

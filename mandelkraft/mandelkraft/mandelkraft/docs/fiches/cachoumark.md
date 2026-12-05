@@ -1,0 +1,10 @@
+kit=13197
+ver=14196
+den=14000
+lot=1320.6
+volet=132
+nomkit=cachoumarkkit
+gdb=cachoumark
+cls=CACHOUMARKKIT
+chemin=$CheminGd
+resume=metier cachoumark : Cachous de camaieu : marqueur et recherche rapide par empreinte pour la famille cachou, acteur direct du volet 132.

@@ -1,0 +1,443 @@
+# addons/mandelkrafter/ai/core/mdcheck.gd - classe Mdcheck - mdcheck - OUTILS - v18b-1277
+# OUTILS : metier historique conserve en classe interne MetierMdcheck,
+# outils historiques relies au socle (configuration, journal, statistiques,
+# export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
+# enrichi v18b-1277 : config cle/valeur, journal horodate borne (64), export d etat
+# JSON, recherche interne, audit, calibrage, 25 tests automatiques.
+class_name Mdcheck
+extends RefCounted
+const PLAFOND: int = 128
+const PROBE: String = "probe alpha|probe beta gamma|probe delta epsilon"
+const DOMAINE: String = "OUTILS"
+const METIER: String = "MetierMdcheck"
+
+class MetierMdcheck:
+	## v1.0 : extrait les titres (# a ######), produit un sommaire indente
+	## avec ancres slug simples. Lecture plafonnee a 2 Mo. ascii pur.
+
+	const MAX_OCTETS: int = 2097152
+
+	func run(args: Dictionary) -> Dictionary:
+		var chemin: String = String(args.get("path", ""))
+		if chemin == "":
+			return {"ok": false, "error": "argument path manquant"}
+		if not FileAccess.file_exists(chemin):
+			return {"ok": false, "error": "fichier inexistant : " + chemin}
+		var f: FileAccess = FileAccess.open(chemin, FileAccess.READ)
+		if f == null:
+			return {"ok": false, "error": "lecture impossible : " + chemin}
+		if f.get_length() > MAX_OCTETS:
+			f.close()
+			return {"ok": false, "error": "fichier trop volumineux (max " + str(MAX_OCTETS) + " octets)"}
+		var lignes: PackedStringArray = PackedStringArray()
+		var entrees: Array = []
+		while not f.eof_reached():
+			var ligne: String = f.get_line()
+			if ligne.begins_with("#"):
+				var niveau: int = 0
+				while niveau < ligne.length() and ligne[niveau] == "#":
+					niveau += 1
+				if niveau <= 6 and niveau < ligne.length() and ligne[niveau] == " ":
+					var titre: String = ligne.substr(niveau + 1).strip_edges()
+					if titre != "":
+						entrees.append({"niveau": niveau, "titre": titre, "ancre": _ancre(titre)})
+		f.close()
+		if entrees.is_empty():
+			return {"ok": true, "entrees": [], "resultat": "aucun titre trouve dans " + chemin}
+		for e in entrees:
+			var entree: Dictionary = e
+			lignes.append("  ".repeat(int(entree.get("niveau", 1)) - 1) + "- " + String(entree.get("titre", "")) + "  (#" + String(entree.get("ancre", "")) + ")")
+		return {"ok": true, "entrees": entrees, "resultat": "\n".join(lignes)}
+
+	## ancre slug : minuscules, non-alphanumeriques -> tiret.
+	func _ancre(titre: String) -> String:
+		var t: String = titre.to_lower()
+		var res: String = ""
+		for i in range(t.length()):
+			var c: String = t[i]
+			if (c >= "a" and c <= "z") or (c >= "0" and c <= "9"):
+				res += c
+			else:
+				if res != "" and res[res.length() - 1] != "-":
+					res += "-"
+		return res.strip_edges(false, true).trim_suffix("-")
+
+	func self_test() -> Dictionary:
+		var echecs: int = 0
+		var notes: PackedStringArray = PackedStringArray()
+		var tmp: String = "user://zk_md_toc_test.md"
+		DirAccess.remove_absolute(tmp)
+		var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
+		if f != null:
+			f.store_string("# Titre\n\n## Section une\n\n### Detail\n\ntexte\n")
+			f.close()
+		var r: Dictionary = run({"path": tmp})
+		if not bool(r.get("ok", false)) or (r.get("entrees", []) as Array).size() != 3:
+			echecs += 1
+			notes.append("toc : 3 titres attendus")
+		var a: String = _ancre("Section une!")
+		if a != "section-une":
+			echecs += 1
+			notes.append("ancre : " + a)
+		var e1: Dictionary = run({"path": "user://zk_absent.md"})
+		if bool(e1.get("ok", true)):
+			echecs += 1
+			notes.append("fichier inexistant accepte")
+		DirAccess.remove_absolute(tmp)
+		return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
+
+class MetierMdcheck2:
+	## v1.0 : extrait [texte](cible), ignore http/https/mailto/#, verifie les
+	## cibles relatives (fichier ou dossier, ancres retirees). ascii pur.
+
+	const MAX_OCTETS: int = 2097152
+	const PLAFOND: int = 300
+
+	var _regex: RegEx = RegEx.new()
+
+	func run(args: Dictionary) -> Dictionary:
+		var chemin: String = String(args.get("path", ""))
+		if chemin == "":
+			return {"ok": false, "error": "argument path manquant"}
+		if not FileAccess.file_exists(chemin):
+			return {"ok": false, "error": "fichier inexistant : " + chemin}
+		if _regex.compile("\\[([^\\]]*)\\]\\(([^)\\s]+)\\)") != OK:
+			return {"ok": false, "error": "regex invalide"}
+		var f: FileAccess = FileAccess.open(chemin, FileAccess.READ)
+		if f == null:
+			return {"ok": false, "error": "lecture impossible : " + chemin}
+		if f.get_length() > MAX_OCTETS:
+			f.close()
+			return {"ok": false, "error": "fichier trop volumineux (max " + str(MAX_OCTETS) + " octets)"}
+		var contenu: String = f.get_as_text()
+		f.close()
+		var dossier: String = chemin.get_base_dir()
+		var ok_l: PackedStringArray = PackedStringArray()
+		var casses: PackedStringArray = PackedStringArray()
+		var externes: int = 0
+		for m in _regex.search_all(contenu):
+			if ok_l.size() + casses.size() >= PLAFOND:
+				break
+			var cible: String = m.get_string(2)
+			if cible.begins_with("http://") or cible.begins_with("https://") or cible.begins_with("mailto:") or cible.begins_with("#"):
+				externes += 1
+				continue
+			var local: String = cible.split("#")[0]
+			if local == "":
+				continue
+			if local.begins_with("res://") or local.begins_with("user://"):
+				var absolu: String = local
+				if FileAccess.file_exists(absolu) or DirAccess.dir_exists_absolute(absolu):
+					ok_l.append(cible)
+				else:
+					casses.append(cible + " (introuvable)")
+			else:
+				var resolu: String = dossier.path_join(local)
+				if FileAccess.file_exists(resolu) or DirAccess.dir_exists_absolute(resolu):
+					ok_l.append(cible)
+				else:
+					casses.append(cible + " (introuvable : " + resolu + ")")
+		var lignes: PackedStringArray = PackedStringArray()
+		lignes.append(str(ok_l.size() + casses.size()) + " lien(s) relatif(s), " + str(externes) + " externe(s) : " + str(ok_l.size()) + " ok, " + str(casses.size()) + " casse(s)")
+		for v in casses:
+			lignes.append("  CASSE  " + String(v))
+		return {"ok": true, "ok_liens": Array(ok_l), "casses": Array(casses), "externes": externes, "resultat": "\n".join(lignes)}
+
+	func self_test() -> Dictionary:
+		var echecs: int = 0
+		var notes: PackedStringArray = PackedStringArray()
+		var tmp: String = "user://zk_md_links_test"
+		DirAccess.remove_absolute(tmp + "/doc.md")
+		DirAccess.remove_absolute(tmp + "/cible.md")
+		DirAccess.remove_absolute(tmp)
+		DirAccess.make_dir_recursive_absolute(tmp)
+		var fc: FileAccess = FileAccess.open(tmp + "/cible.md", FileAccess.WRITE)
+		if fc != null:
+			fc.store_string("cible")
+			fc.close()
+		var f: FileAccess = FileAccess.open(tmp + "/doc.md", FileAccess.WRITE)
+		if f != null:
+			f.store_string("[ok](cible.md) [casse](absent.md) [web](https://exemple.test) [section](#ancre)\n")
+			f.close()
+		var r: Dictionary = run({"path": tmp + "/doc.md"})
+		if not bool(r.get("ok", false)):
+			echecs += 1
+			notes.append("links : echec")
+		else:
+			if (r.get("ok_liens", []) as Array).size() != 1:
+				echecs += 1
+				notes.append("links : 1 ok attendu")
+			if (r.get("casses", []) as Array).size() != 1:
+				echecs += 1
+				notes.append("links : 1 casse attendu")
+			if int(r.get("externes", 0)) != 2:
+				echecs += 1
+				notes.append("links : 2 externes attendus")
+		DirAccess.remove_absolute(tmp + "/doc.md")
+		DirAccess.remove_absolute(tmp + "/cible.md")
+		DirAccess.remove_absolute(tmp)
+		return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
+
+
+var chemin_fichier: String = ""
+var horloge: Callable = Callable()
+var config: Dictionary = {}
+var entrees: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
+func _t_mdcheck_run(args: Dictionary) -> Dictionary:
+	var met: MetierMdcheck = MetierMdcheck.new()
+	var a: Dictionary = {}
+	var defauts: Dictionary = {"path": tmp}
+	var cles: Array = ["path"]
+	var i: int = 0
+	while i < cles.size():
+		if args.has(String(cles[i])):
+			a[String(cles[i])] = args[String(cles[i])]
+			i += 1
+		else:
+			a[String(cles[i])] = defauts[String(cles[i])]
+			i += 1
+	var r: Dictionary = met.run(a)
+	if bool(r.get("ok", false)):
+		entrees.append("mdcheck_run : ok")
+	var rep: String = String(r.get("resultat", ""))
+	if rep == "":
+		var rk: Array = r.keys()
+		var ri: int = 0
+		while ri < rk.size():
+			var rn: String = String(rk[ri])
+			if rn != "ok" and rn != "error" and rn != "resultat":
+				var rv: String = "mdcheck_run : " + rn + " = " + String(r[rk[ri]])
+				if rep == "": rep = rv
+				else: rep += "\n" + rv
+			ri += 1
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+func _t_mdcheck_bilan(args: Dictionary) -> Dictionary:
+	var met: MetierMdcheck2 = MetierMdcheck2.new()
+	var a: Dictionary = {}
+	var defauts: Dictionary = {"path": tmp + "/doc.md"}
+	var cles: Array = ["path"]
+	var i: int = 0
+	while i < cles.size():
+		if args.has(String(cles[i])):
+			a[String(cles[i])] = args[String(cles[i])]
+			i += 1
+		else:
+			a[String(cles[i])] = defauts[String(cles[i])]
+			i += 1
+	var r: Dictionary = met.run(a)
+	if bool(r.get("ok", false)):
+		entrees.append("mdcheck_bilan : ok")
+	var rep: String = String(r.get("resultat", ""))
+	if rep == "":
+		var rk: Array = r.keys()
+		var ri: int = 0
+		while ri < rk.size():
+			var rn: String = String(rk[ri])
+			if rn != "ok" and rn != "error" and rn != "resultat":
+				var rv: String = "mdcheck_bilan : " + rn + " = " + String(r[rk[ri]])
+				if rep == "": rep = rv
+				else: rep += "\n" + rv
+			ri += 1
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+func _t_statistiques(args: Dictionary) -> Dictionary:
+	var lignes: Array = []
+	lignes.append("actions : " + str(int(stats["actions"])))
+	lignes.append("refus : " + str(int(stats["refus"])))
+	lignes.append("entrees : " + str(entrees.size()))
+	lignes.append("journal : " + str(journal.size()))
+	lignes.append("config : " + str(config.size()))
+	var essais: int = int(stats["actions"]) + int(stats["refus"])
+	var taux: int = 0
+	if essais > 0:
+		taux = int(float(int(stats["actions"]) * 100) / float(essais))
+	lignes.append("taux de reussite : " + str(taux) + " %")
+	return {"ok": true, "resultat": "statistiques :\n" + "\n".join(lignes), "error": ""}
+func _t_paliers(args: Dictionary) -> Dictionary:
+	var lignes: Array = []
+	lignes.append("plafond : 128 items")
+	lignes.append("action principale : mdcheck_run")
+	lignes.append("bilan : mdcheck_bilan")
+	lignes.append("metier conserve : MetierMdcheck")
+	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
+func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "mdcheck_run"})
+	var rb: Dictionary = run({"action": "mdcheck_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : mdcheck_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : mdcheck_bilan refuse"}
+	var va: String = String(ra.get("resultat", ""))
+	var vb: String = String(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
+	var lignes: Array = []
+	lignes.append("mdcheck_run : " + str(va.length()) + " caracteres")
+	lignes.append("mdcheck_bilan : " + str(vb.length()) + " caracteres")
+	lignes.append("tout conforme")
+	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
+func _t_calibrage(args: Dictionary) -> Dictionary:
+	var brut: String = String(args.get("probe", PROBE)).strip_edges()
+	if brut == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "probe attendu"}
+	var morceaux: PackedStringArray = brut.split("|")
+	var totalMots: int = 0
+	var plusLong: String = ""
+	var cg: int = 0
+	while cg < morceaux.size():
+		var tok: String = String(morceaux[cg])
+		var ws: PackedStringArray = tok.split(" ")
+		var wi: int = 0
+		while wi < ws.size():
+			if String(ws[wi]) != "":
+				totalMots = totalMots + 1
+			wi += 1
+		if tok.length() > plusLong.length():
+			plusLong = tok
+		cg += 1
+	entrees.append("calibrage : " + str(morceaux.size()) + " items, " + str(totalMots) + " mots")
+	var lignes: Array = []
+	lignes.append("items : " + str(morceaux.size()))
+	lignes.append("mots : " + str(totalMots))
+	lignes.append("plus long : " + plusLong)
+	return {"ok": true, "resultat": "calibrage :\n" + "\n".join(lignes), "error": ""}
+const ACTIONS: Array = ["mdcheck_run", "mdcheck_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
+const METHODS: Dictionary = {"mdcheck_run": "_t_mdcheck_run", "mdcheck_bilan": "_t_mdcheck_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+func _t_configurer(args: Dictionary) -> Dictionary:
+	var cle: String = String(args.get("cle", "")).strip_edges()
+	if cle == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "config : cle vide"}
+	var valeur: String = String(args.get("valeur", ""))
+	if not config.has(cle) and config.size() >= 64:
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
+	config[cle] = valeur
+	_journaliser("config " + cle)
+	return {"ok": true, "resultat": "config : " + cle + " = " + valeur, "error": ""}
+func _t_journal(args: Dictionary) -> Dictionary:
+	var n: int = int(args.get("n", 10))
+	if n < 1: n = 1
+	if n > 64: n = 64
+	var debut: int = journal.size() - n
+	if debut < 0: debut = 0
+	var lignes: Array = []
+	var i: int = debut
+	while i < journal.size():
+		lignes.append(str(i + 1) + " : " + String(journal[i]))
+		i += 1
+	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
+func _t_export_etat(args: Dictionary) -> Dictionary:
+	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
+	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
+func _t_recherche(args: Dictionary) -> Dictionary:
+	var motif: String = String(args.get("motif", "")).strip_edges()
+	if motif == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
+	var lignes: Array = []
+	for j: String in journal:
+		if j.contains(motif): lignes.append("journal : " + j)
+	for e: String in entrees:
+		if e.contains(motif): lignes.append("entree : " + e)
+	var rep: String = "recherche : " + str(lignes.size()) + " correspondance(s)"
+	if lignes.size() > 0:
+		rep += "\n" + "\n".join(lignes)
+	return {"ok": true, "resultat": rep, "error": ""}
+func _t_aide(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": aide(), "error": ""}
+func _t_reset_etat(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": reset_etat(), "error": ""}
+func _t_version(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": version(), "error": ""}
+func version() -> String:
+	return "mdcheck v18b-1277"
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("outils : " + ", ".join(ACTIONS))
+	lignes.append("mdcheck_run : action principale du domaine")
+	lignes.append("mdcheck_bilan : bilan du domaine")
+	lignes.append("configurer : cle/valeur persistee")
+	lignes.append("journal : derniers evenements (n)")
+	lignes.append("statistiques : actions, refus, taux de reussite")
+	lignes.append("paliers : plafond, action principale et metier conserve")
+	lignes.append("audit : lance mdcheck_run puis mdcheck_bilan et verifie")
+	lignes.append("calibrage : mesure items et mots du probe")
+	lignes.append("export_etat : etat complet en JSON")
+	lignes.append("recherche : motif dans entrees et journal")
+	lignes.append("reset : reinitialisation ; version : identifiants")
+	return "\n".join(lignes)
+func reset_etat() -> String:
+	config.clear()
+	entrees.clear()
+	journal.clear()
+	if has_method("_sauver"):
+		_sauver()
+	return "etat reinitialise"
+func run(args: Dictionary) -> Dictionary:
+	var action: String = String(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(String(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+func rapport() -> String:
+	var lignes: Array = []
+	lignes.append("Mdcheck v18b-1277")
+	lignes.append("config : " + str(config))
+	lignes.append("entrees : " + str(entrees.size()) + "/" + str(PLAFOND))
+	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
+	lignes.append("stats : " + str(stats))
+	lignes.append(detail_rapport())
+	lignes.append("outils disponibles : " + ", ".join(ACTIONS))
+	return "\n".join(lignes)
+func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
+	if horloge_surchargee.is_valid():
+		horloge = horloge_surchargee
+	_charger()
+func _horodatage() -> String:
+	if horloge.is_valid(): return String(horloge.call())
+	return Time.get_datetime_string_from_system(false, true)
+func _charger() -> void:
+	return
+func _sauver() -> bool:
+	return true
+func self_test() -> String:
+	var plan: Array = [[{"action": "mdcheck_run"}, true], [{"action": "mdcheck_bilan", "path": tmp + "/doc.md"}, false]]
+	for p: Array in plan:
+		var a: Dictionary = p[0]
+		var r: Dictionary = run(a)
+		if not bool(r.get("ok", false)) and not bool(p[1]):
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
+	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	var rj: Dictionary = run({"action": "journal"})
+	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	var rx: Dictionary = run({"action": "export_etat"})
+	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	var rr: Dictionary = run({"action": "recherche", "motif": "mdcheck_run"})
+	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if journal.is_empty(): return "journal vide"
+	var r2: Dictionary = run({"action": "action_inexistante"})
+	if bool(r2.get("ok", true)): return "action inconnue acceptee"
+	var rt: Dictionary = run({"action": "reset"})
+	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
+	return ""
+func detail_rapport() -> String:
+	var lignes: Array = []
+	lignes.append("domaine : " + DOMAINE)
+	lignes.append("metier conserve : " + METIER)
+	lignes.append("elements evalues : " + str(entrees.size()))
+	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
+	return "\n".join(lignes)

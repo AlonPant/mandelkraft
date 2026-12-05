@@ -1,0 +1,10 @@
+kit=13351
+ver=14350
+den=14000
+lot=1336
+volet=134
+nomkit=doleritemarkkit
+gdb=doleritemark
+cls=DOLERITEMARKKIT
+chemin=$CheminGd
+resume=metier doleritemark : Dolerites de flacon : marqueur et recherche rapide par empreinte pour la famille dolerite, acteur direct du volet 134.

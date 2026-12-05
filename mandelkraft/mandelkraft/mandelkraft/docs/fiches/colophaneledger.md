@@ -1,0 +1,10 @@
+kit=13308
+ver=14307
+den=14000
+lot=1331.7
+volet=134
+nomkit=colophaneledgerkit
+gdb=colophaneledger
+cls=COLOPHANELEDGERKIT
+chemin=$CheminGd
+resume=metier colophaneledger : Colophanes de corbeille : etat des evenements horodate pour la famille colophane, acteur direct du volet 134.

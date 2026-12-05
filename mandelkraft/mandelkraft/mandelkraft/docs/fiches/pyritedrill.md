@@ -1,0 +1,10 @@
+kit=14000
+ver=14999
+den=14000
+lot=1400.9
+volet=140
+nomkit=pyritedrillkit
+gdb=pyritedrill
+cls=PYRITEDRILLKIT
+chemin=$CheminGd
+resume=metier pyritedrill : Pyrites de tertre : exercice complet de bout en bout avec rapport pour la famille pyrite, acteur direct du volet 140.

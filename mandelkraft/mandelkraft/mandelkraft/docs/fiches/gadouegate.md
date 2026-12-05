@@ -1,0 +1,10 @@
+kit=13430
+ver=14429
+den=14000
+lot=1343.9
+volet=135
+nomkit=gadouegatekit
+gdb=gadouegate
+cls=GADOUEGATEKIT
+chemin=$CheminGd
+resume=metier gadouegate : Gadoues de girouette : porte d acces avec erreurs explicites et reprise a la barre pour la famille gadoue, acteur direct du volet 135.

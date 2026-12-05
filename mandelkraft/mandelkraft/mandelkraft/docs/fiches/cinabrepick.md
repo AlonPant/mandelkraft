@@ -1,0 +1,10 @@
+kit=13277
+ver=14276
+den=14000
+lot=1328.6
+volet=133
+nomkit=cinabrepickkit
+gdb=cinabrepick
+cls=CINABREPICKKIT
+chemin=$CheminGd
+resume=metier cinabrepick : Cinabres de clavier : echantillonneur selectif pondere pour la famille cinabre, acteur direct du volet 133.

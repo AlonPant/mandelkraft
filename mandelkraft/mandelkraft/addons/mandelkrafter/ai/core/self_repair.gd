@@ -1,0 +1,136 @@
+# addons/mandelkrafter/ai/core/self_repair.gd - classe SelfRepair - Kit 118 selfrepairkit - lot 12 - AUTONOMIE V2 - REPARATION - v6-63
+# auto-reparation : baseline d empreintes de fichiers, detection des
+# corruptions, plan de regeneration fichier vers monolithe, journal
+# plafonne, jamais de suppression.
+class_name SelfRepair
+extends RefCounted
+const PLAFOND: int = 64
+var chemin_fichier: String = "user://ia/selfrepairkit.json"
+var horloge: Callable = Callable()
+var config: Dictionary = {}
+var entrees: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
+var baseline: Dictionary = {}
+var correspondances: Dictionary = {"project.godot": "base", "main.gd": "ui"}
+func declarer_empreinte(fichier: String, empreinte: String) -> void:
+	baseline[fichier] = empreinte
+func _t_selfrepair_scan(args: Dictionary) -> Dictionary:
+	var liste: String = String(args.get("empreintes", "")).strip_edges()
+	if liste == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "empreintes attendues : fichier:hash,fichier2:hash2"}
+	var corrompus: Array = []
+	for paire: String in liste.split(","):
+		var morceaux: PackedStringArray = paire.strip_edges().split(":")
+		if morceaux.size() != 2:
+			stats["refus"] = int(stats["refus"]) + 1
+			return {"ok": false, "resultat": "", "error": "paire mal formee : " + paire}
+		var fichier: String = morceaux[0]
+		if baseline.has(fichier) and String(baseline[fichier]) != morceaux[1]:
+			corrompus.append(fichier)
+		baseline[fichier] = morceaux[1]
+	_sauver()
+	if corrompus.is_empty(): return {"ok": true, "resultat": "aucune corruption detectee", "error": ""}
+	return {"ok": true, "resultat": "corruption detectee : " + ", ".join(corrompus), "error": ""}
+func _t_selfrepair_fix(args: Dictionary) -> Dictionary:
+	var fichier: String = String(args.get("fichier", "")).strip_edges()
+	var monolithe: String = String(args.get("monolithe", "")).strip_edges()
+	if fichier == "" or monolithe == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "args attendus : fichier=<chemin>;monolithe=<nom>"}
+	correspondances[fichier] = monolithe
+	if entrees.size() >= PLAFOND:
+		entrees.pop_at(0)
+	entrees.append({"date": _horodatage(), "fichier": fichier, "monolithe": monolithe})
+	_sauver()
+	return {"ok": true, "resultat": "regeneration planifiee : " + fichier + " depuis " + monolithe, "error": ""}
+func detail_rapport() -> String:
+	return "baseline : " + str(baseline.size()) + " fichier(s) - correspondances : " + str(correspondances.size())
+const ACTIONS: Array = ["selfrepair_scan", "selfrepair_fix", "aide", "reset", "version"]
+const METHODS: Dictionary = {"selfrepair_scan": "_t_selfrepair_scan", "selfrepair_fix": "_t_selfrepair_fix", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+func _t_aide(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": aide(), "error": ""}
+func _t_reset_etat(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": reset_etat(), "error": ""}
+func _t_version(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": version(), "error": ""}
+func version() -> String:
+	return "selfrepairkit v6-63"
+func aide() -> String:
+	return "outils : " + ", ".join(["selfrepair_scan", "selfrepair_fix", "aide", "reset"])
+func reset_etat() -> String:
+	config.clear()
+	entrees.clear()
+	if has_method("_sauver"):
+		_sauver()
+	return "etat reinitialise"
+func run(args: Dictionary) -> Dictionary:
+	var action: String = String(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(String(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	return r
+func rapport() -> String:
+	var lignes: Array = []
+	lignes.append("SelfRepair v6-63")
+	lignes.append("config : " + str(config))
+	lignes.append("entrees : " + str(entrees.size()) + "/" + str(PLAFOND))
+	lignes.append("stats : " + str(stats))
+	lignes.append(detail_rapport())
+	return "\n".join(lignes)
+func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
+	if chemin_surcharge != "":
+		chemin_fichier = chemin_surcharge
+	if horloge_surchargee.is_valid():
+		horloge = horloge_surchargee
+	_charger()
+func _horodatage() -> String:
+	if horloge.is_valid(): return String(horloge.call())
+	return Time.get_datetime_string_from_system(false, true)
+func _charger() -> void:
+	if chemin_fichier == "":
+		return
+	if not FileAccess.file_exists(chemin_fichier):
+		return
+	var f: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
+	if f == null:
+		return
+	var texte: String = f.get_as_text()
+	f.close()
+	var donnees: Variant = JSON.parse_string(texte)
+	if typeof(donnees) != TYPE_DICTIONARY:
+		return
+	var d: Dictionary = donnees
+	if d.has("config") and typeof(d["config"]) == TYPE_DICTIONARY:
+		config = d["config"]
+	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
+		entrees = d["entrees"]
+func _sauver() -> bool:
+	if chemin_fichier == "": return true
+	var donnees: Dictionary = {"config": config, "entrees": entrees}
+	var texte: String = JSON.stringify(donnees)
+	var dossier: String = chemin_fichier.get_base_dir()
+	if dossier != "" and not DirAccess.dir_exists_absolute(dossier):
+		DirAccess.make_dir_recursive_absolute(dossier)
+	var tmp: String = chemin_fichier + ".tmp"
+	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null: return false
+	f.store_string(texte)
+	f.close()
+	if FileAccess.file_exists(chemin_fichier):
+		DirAccess.remove_absolute(chemin_fichier)
+	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+func self_test() -> String:
+	var plan: Array = [[{"empreintes": "a.gd:aaa,b.gd:bbb", "action": "selfrepair_scan"}, false], [{"fichier": "a.gd", "monolithe": "base", "action": "selfrepair_fix"}, false]]
+	for p: Array in plan:
+		var a: Dictionary = p[0]
+		var r: Dictionary = run(a)
+		if not bool(r.get("ok", false)) and not bool(p[1]):
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+	var r2: Dictionary = run({"action": "action_inexistante"})
+	if bool(r2.get("ok", true)):
+		return "action inconnue acceptee"
+	return ""

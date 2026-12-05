@@ -1,0 +1,10 @@
+kit=13117
+ver=14116
+den=14000
+lot=1312.6
+volet=132
+nomkit=anilineledgerkit
+gdb=anilineledger
+cls=ANILINELEDGERKIT
+chemin=$CheminGd
+resume=metier anilineledger : Anilines de banc : etat des evenements horodate pour la famille aniline, acteur direct du volet 132.

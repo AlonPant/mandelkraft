@@ -1,0 +1,10 @@
+kit=13862
+ver=14861
+den=14000
+lot=1387.1
+volet=139
+nomkit=pagodeledgerkit
+gdb=pagodeledger
+cls=PAGODELEDGERKIT
+chemin=$CheminGd
+resume=metier pagodeledger : Pagodes de rasoir : etat des evenements horodate pour la famille pagode, acteur direct du volet 139.

@@ -1,0 +1,10 @@
+kit=13781
+ver=14780
+den=14000
+lot=1379
+volet=138
+nomkit=natrondrillkit
+gdb=natrondrill
+cls=NATRONDRILLKIT
+chemin=$CheminGd
+resume=metier natrondrill : Natrons de plomb : exercice complet de bout en bout avec rapport pour la famille natron, acteur direct du volet 138.

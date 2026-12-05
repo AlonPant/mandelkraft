@@ -1,0 +1,10 @@
+kit=13536
+ver=14535
+den=14000
+lot=1354.5
+volet=136
+nomkit=griffuredrillkit
+gdb=griffuredrill
+cls=GRIFFUREDRILLKIT
+chemin=$CheminGd
+resume=metier griffuredrill : Griffures de liege : exercice complet de bout en bout avec rapport pour la famille griffure, acteur direct du volet 136.

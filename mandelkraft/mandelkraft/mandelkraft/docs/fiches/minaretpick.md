@@ -1,0 +1,10 @@
+kit=13713
+ver=14712
+den=14000
+lot=1372.2
+volet=138
+nomkit=minaretpickkit
+gdb=minaretpick
+cls=MINARETPICKKIT
+chemin=$CheminGd
+resume=metier minaretpick : Minarets de pastille : echantillonneur selectif pondere pour la famille minaret, acteur direct du volet 138.

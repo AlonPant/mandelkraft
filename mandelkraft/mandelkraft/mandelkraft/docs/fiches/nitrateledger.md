@@ -1,0 +1,10 @@
+kit=13808
+ver=14807
+den=14000
+lot=1381.7
+volet=139
+nomkit=nitrateledgerkit
+gdb=nitrateledger
+cls=NITRATELEDGERKIT
+chemin=$CheminGd
+resume=metier nitrateledger : Nitrates de poele : etat des evenements horodate pour la famille nitrate, acteur direct du volet 139.

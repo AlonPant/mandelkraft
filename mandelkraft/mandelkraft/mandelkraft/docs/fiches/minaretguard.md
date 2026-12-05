@@ -1,0 +1,10 @@
+kit=13716
+ver=14715
+den=14000
+lot=1372.5
+volet=138
+nomkit=minaretguardkit
+gdb=minaretguard
+cls=MINARETGUARDKIT
+chemin=$CheminGd
+resume=metier minaretguard : Minarets de pastille : sentinelle a seuils avec reprise mesuree pour la famille minaret, acteur direct du volet 138.

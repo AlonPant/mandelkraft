@@ -1,0 +1,10 @@
+kit=13768
+ver=14767
+den=14000
+lot=1377.7
+volet=138
+nomkit=nacellepickkit
+gdb=nacellepick
+cls=NACELLEPICKKIT
+chemin=$CheminGd
+resume=metier nacellepick : Nacelles de pivert : echantillonneur selectif pondere pour la famille nacelle, acteur direct du volet 138.

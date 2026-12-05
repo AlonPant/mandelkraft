@@ -1,0 +1,10 @@
+kit=13728
+ver=14727
+den=14000
+lot=1373.7
+volet=138
+nomkit=molasseplankkit
+gdb=molasseplank
+cls=MOLASSEPLANKKIT
+chemin=$CheminGd
+resume=metier molasseplank : Molasses de pelote : cadre de resultats planifies et revus pour la famille molasse, acteur direct du volet 138.

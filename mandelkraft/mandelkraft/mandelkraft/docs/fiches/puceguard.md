@@ -1,0 +1,10 @@
+kit=13989
+ver=14988
+den=14000
+lot=1399.8
+volet=140
+nomkit=puceguardkit
+gdb=puceguard
+cls=PUCEGUARDKIT
+chemin=$CheminGd
+resume=metier puceguard : Puces de tenon : sentinelle a seuils avec reprise mesuree pour la famille puce, acteur direct du volet 140.

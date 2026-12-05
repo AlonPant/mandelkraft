@@ -1,0 +1,10 @@
+kit=13566
+ver=14565
+den=14000
+lot=1357.5
+volet=136
+nomkit=hordegatekit
+gdb=hordegate
+cls=HORDEGATEKIT
+chemin=$CheminGd
+resume=metier hordegate : Hordes de maquette : porte d acces avec erreurs explicites et reprise a la barre pour la famille horde, acteur direct du volet 136.

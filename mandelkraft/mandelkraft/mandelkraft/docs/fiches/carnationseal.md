@@ -1,0 +1,10 @@
+kit=13247
+ver=14246
+den=14000
+lot=1325.6
+volet=133
+nomkit=carnationsealkit
+gdb=carnationseal
+cls=CARNATIONSEALKIT
+chemin=$CheminGd
+resume=metier carnationseal : Carnations de cheminee : registre canonique signe pour la famille carnation, acteur direct du volet 133.

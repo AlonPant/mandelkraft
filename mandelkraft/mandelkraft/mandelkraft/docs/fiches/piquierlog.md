@@ -1,0 +1,10 @@
+kit=13921
+ver=14920
+den=14000
+lot=1393
+volet=140
+nomkit=piquierlogkit
+gdb=piquierlog
+cls=PIQUIERLOGKIT
+chemin=$CheminGd
+resume=metier piquierlog : Piquiers de silo : journal avec rotation et lecture rejouable pour la famille piquier, acteur direct du volet 140.

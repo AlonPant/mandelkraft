@@ -1,0 +1,10 @@
+kit=13771
+ver=14770
+den=14000
+lot=1378
+volet=138
+nomkit=nacreledgerkit
+gdb=nacreledger
+cls=NACRELEDGERKIT
+chemin=$CheminGd
+resume=metier nacreledger : Nacres de plateau : etat des evenements horodate pour la famille nacre, acteur direct du volet 138.

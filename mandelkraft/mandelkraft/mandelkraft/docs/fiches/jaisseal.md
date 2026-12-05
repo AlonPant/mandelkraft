@@ -1,0 +1,10 @@
+kit=13601
+ver=14600
+den=14000
+lot=1361
+volet=137
+nomkit=jaissealkit
+gdb=jaisseal
+cls=JAISSEALKIT
+chemin=$CheminGd
+resume=metier jaisseal : Jais de moraine : registre canonique signe pour la famille jais, acteur direct du volet 137.

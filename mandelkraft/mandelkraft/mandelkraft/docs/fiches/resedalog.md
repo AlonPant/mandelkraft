@@ -1,0 +1,10 @@
+kit=14021
+ver=15020
+den=15000
+lot=1403
+volet=141
+nomkit=resedalogkit
+gdb=resedalog
+cls=RESEDALOGKIT
+chemin=$CheminGd
+resume=metier resedalog : Resedas de toile : journal avec rotation et lecture rejouable pour la famille reseda, acteur direct du volet 141.

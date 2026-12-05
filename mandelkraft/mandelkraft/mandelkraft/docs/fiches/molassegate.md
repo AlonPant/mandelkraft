@@ -1,0 +1,10 @@
+kit=13730
+ver=14729
+den=14000
+lot=1373.9
+volet=138
+nomkit=molassegatekit
+gdb=molassegate
+cls=MOLASSEGATEKIT
+chemin=$CheminGd
+resume=metier molassegate : Molasses de pelote : porte d acces avec erreurs explicites et reprise a la barre pour la famille molasse, acteur direct du volet 138.

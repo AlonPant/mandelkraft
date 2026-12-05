@@ -1,0 +1,10 @@
+kit=13101
+ver=14100
+den=14000
+lot=1311
+volet=132
+nomkit=albatresealkit
+gdb=albatreseal
+cls=ALBATRESEALKIT
+chemin=$CheminGd
+resume=metier albatreseal : Albatres de bain : registre canonique signe pour la famille albatre, acteur direct du volet 132.

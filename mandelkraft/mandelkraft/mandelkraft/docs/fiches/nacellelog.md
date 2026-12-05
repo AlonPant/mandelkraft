@@ -1,0 +1,10 @@
+kit=13767
+ver=14766
+den=14000
+lot=1377.6
+volet=138
+nomkit=nacellelogkit
+gdb=nacellelog
+cls=NACELLELOGKIT
+chemin=$CheminGd
+resume=metier nacellelog : Nacelles de pivert : journal avec rotation et lecture rejouable pour la famille nacelle, acteur direct du volet 138.

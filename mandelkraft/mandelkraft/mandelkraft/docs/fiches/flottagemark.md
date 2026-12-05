@@ -1,0 +1,10 @@
+kit=13406
+ver=14405
+den=14000
+lot=1341.5
+volet=135
+nomkit=flottagemarkkit
+gdb=flottagemark
+cls=FLOTTAGEMARKKIT
+chemin=$CheminGd
+resume=metier flottagemark : Flottages de fourreau : marqueur et recherche rapide par empreinte pour la famille flottage, acteur direct du volet 135.

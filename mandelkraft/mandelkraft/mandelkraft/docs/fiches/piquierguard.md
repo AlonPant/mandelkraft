@@ -1,0 +1,10 @@
+kit=13925
+ver=14924
+den=14000
+lot=1393.4
+volet=140
+nomkit=piquierguardkit
+gdb=piquierguard
+cls=PIQUIERGUARDKIT
+chemin=$CheminGd
+resume=metier piquierguard : Piquiers de silo : sentinelle a seuils avec reprise mesuree pour la famille piquier, acteur direct du volet 140.

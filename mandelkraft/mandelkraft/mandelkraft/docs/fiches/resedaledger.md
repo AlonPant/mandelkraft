@@ -1,0 +1,10 @@
+kit=14026
+ver=15025
+den=15000
+lot=1403.5
+volet=141
+nomkit=resedaledgerkit
+gdb=resedaledger
+cls=RESEDALEDGERKIT
+chemin=$CheminGd
+resume=metier resedaledger : Resedas de toile : etat des evenements horodate pour la famille reseda, acteur direct du volet 141.

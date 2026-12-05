@@ -1,0 +1,183 @@
+# addons/mandelkrafter/ai/core/agent_shadow.gd - classe AgentShadow - Kit 480 agentshadowkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# ombre : l agent ombre propose, l agent reel agit ; ecarts comptes, rapport, plafonds.
+class_name AgentShadow
+extends RefCounted
+
+const MARQUEUR: String = "agentshadowkit-v1-2"
+
+const PLAFOND_PROPOSITIONS: int = 64
+const PLAFOND_ECARTS: int = 64
+
+var chemin_fichier: String = "user://ia/agentshadowkit.json"
+var horloge: Callable = Callable()
+var config: Dictionary = {}
+var entrees: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
+var propositions: Dictionary = {}
+var ecarts: Array = []
+
+func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
+	if chemin_surcharge != "":
+		chemin_fichier = chemin_surcharge
+	if horloge_surchargee.is_valid():
+		horloge = horloge_surchargee
+	_charger()
+
+func _horodatage() -> String:
+	if horloge.is_valid():
+		return String(horloge.call())
+	return Time.get_datetime_string_from_system(false, true)
+
+func _t_agentshadow_start(args: Dictionary) -> Dictionary:
+	## enregistre la proposition de l agent ombre pour une etape ; l agent reel agit a cote.
+	var etape: String = String(args.get("etape", ""))
+	var proposition: String = String(args.get("proposition", ""))
+	if etape == "" or proposition == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "etape ou proposition manquante"}
+	if propositions.size() >= PLAFOND_PROPOSITIONS:
+		return {"ok": false, "resultat": "", "error": "plafond de propositions atteint"}
+	propositions[etape] = proposition
+	entrees.append({"etape": etape, "proposition": proposition})
+	_sauver()
+	return {"ok": true, "resultat": "proposition ombre enregistree pour " + etape, "error": ""}
+
+func _t_agentshadow_report(args: Dictionary) -> Dictionary:
+	## compare la proposition ombre a l action reelle d une etape ; compte l ecart.
+	var etape: String = String(args.get("etape", ""))
+	var reel: String = String(args.get("reel", ""))
+	if etape == "" or not propositions.has(etape):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "etape inconnue ou manquante"}
+	var ombre: String = String(propositions[etape])
+	var ecart: bool = ombre != reel
+	if ecart and ecarts.size() < PLAFOND_ECARTS:
+		ecarts.append(etape)
+	var lignes: Array = []
+	lignes.append("etape : " + etape)
+	lignes.append("ombre : " + ombre)
+	lignes.append("reel : " + reel)
+	lignes.append("ecart : " + ("oui" if ecart else "non"))
+	return {"ok": true, "resultat": "\n".join(lignes), "error": "", "ecart": ecart}
+
+const ACTIONS: Array = ["agentshadow_start", "agentshadow_report", "agentshadow_export", "agentshadow_import", "aide", "reset", "version"]
+const METHODS: Dictionary = {"agentshadow_start": "_t_agentshadow_start", "agentshadow_report": "_t_agentshadow_report", "agentshadow_export": "_t_agentshadow_export", "agentshadow_import": "_t_agentshadow_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+
+func _t_aide(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": aide(), "error": ""}
+func _t_reset_etat(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": reset_etat(), "error": ""}
+func _t_version(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": version(), "error": ""}
+
+func version() -> String:
+	return "agentshadowkit v1-2"
+func aide() -> String:
+	return "outils : " + ", ".join(ACTIONS)
+func reset_etat() -> String:
+	propositions.clear()
+	ecarts.clear()
+	_sauver()
+	return "etat reinitialise"
+
+func rapport() -> String:
+	var lignes: Array = []
+	lignes.append("AgentShadow v1-2")
+	lignes.append("propositions : " + str(propositions.size()) + "/" + str(PLAFOND_PROPOSITIONS))
+	lignes.append("ecarts : " + str(ecarts.size()) + "/" + str(PLAFOND_ECARTS))
+	lignes.append("stats : " + str(stats))
+	return "\n".join(lignes)
+
+func self_test() -> Dictionary:
+	var echecs: int = 0
+	var notes: PackedStringArray = PackedStringArray()
+var r1: Dictionary = run({"action": "agentshadow_start", "etape": "e1", "proposition": "creer le fichier"})
+if not bool(r1.get("ok", false)):
+	echecs += 1
+	notes.append("proposition attendue")
+var r2: Dictionary = run({"action": "agentshadow_report", "etape": "e1", "reel": "creer le fichier"})
+if not bool(r2.get("ok", false)) or bool(r2.get("ecart", true)):
+	echecs += 1
+	notes.append("pas d ecart attendu")
+var r3: Dictionary = run({"action": "agentshadow_report", "etape": "inconnue", "reel": "x"})
+if bool(r3.get("ok", true)):
+	echecs += 1
+	notes.append("etape inconnue acceptee")
+	var rex: Dictionary = run({"action": "agentshadow_export"})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: AgentShadow = AgentShadow.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+
+func vers_dico() -> Dictionary:
+	return {"marqueur": MARQUEUR, "propositions": propositions, "ecarts": ecarts, "entrees": entrees}
+
+func charger_dico(d: Dictionary) -> bool:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+		return false
+	if d.has("propositions") and typeof(d["propositions"]) == TYPE_DICTIONARY:
+		propositions = d["propositions"]
+	if d.has("ecarts") and typeof(d["ecarts"]) == TYPE_ARRAY:
+		ecarts = d["ecarts"]
+	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
+		entrees = d["entrees"]
+	return true
+
+func _t_agentshadow_export(args: Dictionary) -> Dictionary:
+	## produit un instantane JSON de l etat complet du kit.
+	return {"ok": true, "resultat": JSON.stringify(vers_dico()), "error": "", "instantane": vers_dico()}
+
+func _t_agentshadow_import(args: Dictionary) -> Dictionary:
+	## restaure un instantane : refuse le json invalide et le marqueur etranger.
+	var texte: String = String(args.get("instantane", ""))
+	if texte == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "instantane manquant"}
+	var donnees: Variant = JSON.parse_string(texte)
+	if typeof(donnees) != TYPE_DICTIONARY:
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "instantane invalide : json attendu"}
+	if not charger_dico(donnees):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "instantane refuse : marqueur etranger ou types invalides"}
+	_sauver()
+	return {"ok": true, "resultat": "instantane importe", "error": ""}
+
+func _charger() -> void:
+	if chemin_fichier == "":
+		return
+	if not FileAccess.file_exists(chemin_fichier):
+		return
+	var f: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
+	if f == null:
+		return
+	var texte: String = f.get_as_text()
+	f.close()
+	var donnees: Variant = JSON.parse_string(texte)
+	if typeof(donnees) != TYPE_DICTIONARY:
+		return
+	var d: Dictionary = donnees
+	charger_dico(d)
+
+func _sauver() -> bool:
+	if chemin_fichier == "":
+		return true
+	var donnees: Dictionary = vers_dico()
+	var texte: String = JSON.stringify(donnees)
+	var dossier: String = chemin_fichier.get_base_dir()
+	if dossier != "" and not DirAccess.dir_exists_absolute(dossier):
+		DirAccess.make_dir_recursive_absolute(dossier)
+	var tmp: String = chemin_fichier + ".tmp"
+	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(texte)
+	f.close()
+	if FileAccess.file_exists(chemin_fichier):
+		DirAccess.remove_absolute(chemin_fichier)
+	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK

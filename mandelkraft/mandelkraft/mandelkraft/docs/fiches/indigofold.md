@@ -1,0 +1,10 @@
+kit=13023
+ver=14022
+den=14000
+lot=1303.2
+volet=131
+nomkit=indigofoldkit
+gdb=indigofold
+cls=INDIGOFOLDKIT
+chemin=$CheminGd
+resume=metier indigofold : Indigos de portail : pliage de cas identiques avec consommation pour la famille indigo, acteur direct du volet 131.

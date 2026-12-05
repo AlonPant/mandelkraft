@@ -1,0 +1,10 @@
+kit=13022
+ver=14021
+den=14000
+lot=1303.1
+volet=131
+nomkit=indigopickkit
+gdb=indigopick
+cls=INDIGOPICKKIT
+chemin=$CheminGd
+resume=metier indigopick : Indigos de portail : echantillonneur selectif pondere pour la famille indigo, acteur direct du volet 131.

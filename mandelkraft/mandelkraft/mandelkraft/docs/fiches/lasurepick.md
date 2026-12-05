@@ -1,0 +1,10 @@
+kit=13631
+ver=14630
+den=14000
+lot=1364
+volet=137
+nomkit=lasurepickkit
+gdb=lasurepick
+cls=LASUREPICKKIT
+chemin=$CheminGd
+resume=metier lasurepick : Lasures de moule : echantillonneur selectif pondere pour la famille lasure, acteur direct du volet 137.

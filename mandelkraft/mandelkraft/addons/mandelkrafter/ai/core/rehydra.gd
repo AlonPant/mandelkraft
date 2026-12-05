@@ -1,0 +1,137 @@
+class_name RehydraKit
+extends RefCounted
+
+# Rehydra : reconstruction des stores depuis le disque.
+# Etapes declarees : nom + chemin de fichier. Chaque etape lit le
+# fichier, parse le JSON, verifie la presence des cles requises.
+# Fichier corrompu : sauvegarde en .bak puis etape en echec
+# (jamais de suppression). Rapport horodate plafonne.
+
+const PLAFOND_ETAPES: int = 32
+const PLAFOND_RAPPORTS: int = 20
+const PLAFOND_CLES_REQUISES: int = 16
+const PLAFOND_TAILLE_FICHIER: int = 10000000
+
+var _horloge: Object
+var _etapes: Dictionary = {}
+var _rapports: Array = []
+
+func _init(horloge: Object = null) -> void:
+	_horloge = horloge
+
+func _horodatage() -> String:
+	if _horloge != null and _horloge.has_method("maintenant"):
+		return str(_horloge.call("maintenant"))
+	return str(Time.get_unix_time_from_system())
+
+func declare_etape(nom: String, chemin: String, cles_requises: Array) -> Dictionary:
+	if nom.length() < 1 or nom.length() > 32:
+		return {"ok": false, "resultat": {}, "error": "nom d etape invalide"}
+	if chemin.length() < 1 or chemin.length() > 256:
+		return {"ok": false, "resultat": {}, "error": "chemin invalide"}
+	if cles_requises.size() > PLAFOND_CLES_REQUISES:
+		return {"ok": false, "resultat": {}, "error": "trop de cles requises"}
+	if _etapes.size() >= PLAFOND_ETAPES and not _etapes.has(nom):
+		return {"ok": false, "resultat": {}, "error": "plafond d etapes atteint"}
+	_etapes[nom] = {"chemin": chemin, "cles": cles_requises}
+	return {"ok": true, "resultat": {"nom": nom, "chemin": chemin}, "error": ""}
+
+func run() -> Dictionary:
+	var rapport: Array = []
+	var faites: int = 0
+	var echecs: int = 0
+	for nom in _etapes.keys():
+		var etape: Dictionary = _etapes[nom] as Dictionary
+		var chemin: String = str(etape.get("chemin", ""))
+		var cles: Array = etape.get("cles", []) as Array
+		var verdict: Dictionary = _rehydrater_etape(chemin, cles)
+		var ok_etape: bool = bool(verdict.get("ok", false))
+		if ok_etape:
+			faites += 1
+		else:
+			echecs += 1
+		rapport.append({"nom": nom, "chemin": chemin, "ok": ok_etape, "motif": str(verdict.get("error", ""))})
+	_rapports.append({"horodatage": _horodatage(), "faites": faites, "echecs": echecs, "rapport": rapport})
+	while _rapports.size() > PLAFOND_RAPPORTS:
+		_rapports.pop_front()
+	return {"ok": echecs == 0, "resultat": {"faites": faites, "echecs": echecs, "rapport": rapport}, "error": ""}
+
+func _rehydrater_etape(chemin: String, cles: Array) -> Dictionary:
+	if not FileAccess.file_exists(chemin):
+		return {"ok": false, "resultat": {}, "error": "fichier absent"}
+	var fichier: FileAccess = FileAccess.open(chemin, FileAccess.READ)
+	if fichier == null:
+		return {"ok": false, "resultat": {}, "error": "fichier illisible"}
+	var texte: String = fichier.get_as_text()
+	fichier.close()
+	if texte.length() > PLAFOND_TAILLE_FICHIER:
+		return {"ok": false, "resultat": {}, "error": "fichier trop grand"}
+	var donnees_v: Variant = JSON.parse_string(texte)
+	if not (donnees_v is Dictionary):
+		_mettre_en_bak(chemin)
+		return {"ok": false, "resultat": {}, "error": "fichier corrompu, sauvegarde .bak"}
+	var donnees: Dictionary = donnees_v as Dictionary
+	for cle in cles:
+		if not donnees.has(str(cle)):
+			_mettre_en_bak(chemin)
+			return {"ok": false, "resultat": {}, "error": "cle requise absente : " + str(cle)}
+	return {"ok": true, "resultat": {"taille": donnees.size()}, "error": ""}
+
+func _mettre_en_bak(chemin: String) -> void:
+	if FileAccess.file_exists(chemin):
+		DirAccess.rename_absolute(chemin, chemin + ".bak")
+
+func status() -> Dictionary:
+	if _rapports.size() == 0:
+		return {"ok": true, "resultat": {"etapes_declarees": _etapes.size(), "dernier_rapport": {}}, "error": ""}
+	var dernier: Dictionary = _rapports[_rapports.size() - 1] as Dictionary
+	return {"ok": true, "resultat": {"etapes_declarees": _etapes.size(), "dernier_rapport": dernier}, "error": ""}
+
+func aide() -> Array:
+	var methodes: Array = ["declare_etape(nom: String, chemin: String, cles_requises: Array) -> Dictionary", "run() -> Dictionary", "status() -> Dictionary", "changelog() -> Array", "meta() -> Dictionary"]
+	return methodes
+
+func changelog() -> Array:
+	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
+
+func meta() -> Dictionary:
+	return {"kit": "rehydrakit", "version": "1.3", "classe": "RehydraKit", "fichiers": ["addons/mandelkrafter/ai/core/rehydra.gd", "tests/rehydra_test.gd"], "methodes": aide(), "changelog": changelog()}
+
+func self_test() -> Dictionary:
+	var resultats: Array = []
+	var d: RehydraKit = RehydraKit.new()
+	var r1: Dictionary = d.declare_etape("prefs", "user://ia/test_rehydra_ok.json", ["valeur"])
+	resultats.append({"nom": "declare_ok", "ok": bool(r1.get("ok", false))})
+	var r2: Dictionary = d.declare_etape("", "chemin", [])
+	resultats.append({"nom": "nom_invalide_refuse", "ok": not bool(r2.get("ok", true))})
+	var r3: Dictionary = d.declare_etape("x", "", [])
+	resultats.append({"nom": "chemin_invalide_refuse", "ok": not bool(r3.get("ok", true))})
+	var ok_store: Dictionary = {"valeur": 42}
+	_ecrire_faitice("user://ia/test_rehydra_ok.json", JSON.stringify(ok_store))
+	_ecrire_faitice("user://ia/test_rehydra_ko.json", "pas du json ]")
+	var d2: RehydraKit = RehydraKit.new()
+	d2.declare_etape("ok", "user://ia/test_rehydra_ok.json", ["valeur"])
+	d2.declare_etape("ko", "user://ia/test_rehydra_ko.json", [])
+	d2.declare_etape("absent", "user://ia/test_rehydra_absent.json", [])
+	var run_v: Dictionary = d2.run()
+	var run_res: Dictionary = run_v.get("resultat", {}) as Dictionary
+	resultats.append({"nom": "run_mixte", "ok": int(run_res.get("faites", 0)) == 1 and int(run_res.get("echecs", 0)) == 2})
+	resultats.append({"nom": "bak_cree", "ok": FileAccess.file_exists("user://ia/test_rehydra_ko.json.bak")})
+	var st: Dictionary = d2.status()
+	var st_res: Dictionary = st.get("resultat", {}) as Dictionary
+	resultats.append({"nom": "status_dernier", "ok": (st_res.get("dernier_rapport", {}) as Dictionary).has("faites")})
+	var d3: RehydraKit = RehydraKit.new()
+	d3.declare_etape("cle_manquante", "user://ia/test_rehydra_ok.json", ["autre"])
+	var run_v3: Dictionary = d3.run()
+	resultats.append({"nom": "cle_requise_absente", "ok": not bool(run_v3.get("ok", true))})
+	var tout_ok: bool = true
+	for r in resultats:
+		if not bool((r as Dictionary).get("ok", false)):
+			tout_ok = false
+	return {"ok": tout_ok, "resultat": {"tests": resultats}, "error": ""}
+
+func _ecrire_faitice(chemin: String, contenu: String) -> void:
+	var fichier: FileAccess = FileAccess.open(chemin, FileAccess.WRITE)
+	if fichier != null:
+		fichier.store_string(contenu)
+		fichier.close()

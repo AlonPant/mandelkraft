@@ -1,0 +1,10 @@
+kit=13700
+ver=14699
+den=14000
+lot=1370.9
+volet=137
+nomkit=manganitedrillkit
+gdb=manganitedrill
+cls=MANGANITEDRILLKIT
+chemin=$CheminGd
+resume=metier manganitedrill : Manganites de paravent : exercice complet de bout en bout avec rapport pour la famille manganite, acteur direct du volet 137.

@@ -1,0 +1,10 @@
+kit=13923
+ver=14922
+den=14000
+lot=1393.2
+volet=140
+nomkit=piquierfoldkit
+gdb=piquierfold
+cls=PIQUIERFOLDKIT
+chemin=$CheminGd
+resume=metier piquierfold : Piquiers de silo : pliage de cas identiques avec consommation pour la famille piquier, acteur direct du volet 140.

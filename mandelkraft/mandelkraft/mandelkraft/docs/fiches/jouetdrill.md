@@ -1,0 +1,10 @@
+kit=13054
+ver=14053
+den=14000
+lot=1306.3
+volet=131
+nomkit=jouetdrillkit
+gdb=jouetdrill
+cls=JOUETDRILLKIT
+chemin=$CheminGd
+resume=metier jouetdrill : Jouets de prisme : exercice complet de bout en bout avec rapport pour la famille jouet, acteur direct du volet 131.

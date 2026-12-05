@@ -1,0 +1,10 @@
+kit=13425
+ver=14424
+den=14000
+lot=1343.4
+volet=135
+nomkit=gadoueguardkit
+gdb=gadoueguard
+cls=GADOUEGUARDKIT
+chemin=$CheminGd
+resume=metier gadoueguard : Gadoues de girouette : sentinelle a seuils avec reprise mesuree pour la famille gadoue, acteur direct du volet 135.

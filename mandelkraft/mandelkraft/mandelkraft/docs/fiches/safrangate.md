@@ -1,0 +1,10 @@
+kit=14057
+ver=15056
+den=15000
+lot=1406.6
+volet=141
+nomkit=safrangatekit
+gdb=safrangate
+cls=SAFRANGATEKIT
+chemin=$CheminGd
+resume=metier safrangate : Safrans de trempe : porte d acces avec erreurs explicites et reprise a la barre pour la famille safran, acteur direct du volet 141.

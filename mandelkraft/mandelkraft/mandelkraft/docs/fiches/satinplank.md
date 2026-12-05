@@ -1,0 +1,10 @@
+kit=14073
+ver=15072
+den=15000
+lot=1408.2
+volet=141
+nomkit=satinplankkit
+gdb=satinplank
+cls=SATINPLANKKIT
+chemin=$CheminGd
+resume=metier satinplank : Satins de vase : cadre de resultats planifies et revus pour la famille satin, acteur direct du volet 141.

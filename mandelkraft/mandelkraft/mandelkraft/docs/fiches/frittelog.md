@@ -1,0 +1,10 @@
+kit=13412
+ver=14411
+den=14000
+lot=1342.1
+volet=135
+nomkit=frittelogkit
+gdb=frittelog
+cls=FRITTELOGKIT
+chemin=$CheminGd
+resume=metier frittelog : Frittes de gamboge : journal avec rotation et lecture rejouable pour la famille fritte, acteur direct du volet 135.
