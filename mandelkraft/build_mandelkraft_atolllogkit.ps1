@@ -1,12 +1,14 @@
 # Mandelkraft - volet 152 - kit 15158/16000 - lot 1516
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier atolllog : Atolls de madrepore : journal avec rotation et lecture rejouable pour la famille atoll, acteur direct du volet 152.
-# CheminGD : ia/atoll/atolllog.gd
+# CheminGD : addons/mandelkrafter/ai/kits/atoll/atolllog.gd
 # TOOLs : atolllog_run, atolllog_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/atoll", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15158`nvolet: 152`nlot: 1516`nnomkit: atolllogkit`ngdb: atolllog`nchemin: ia/atoll/atolllog.gd`nversion: 16157`nden: 16000`nresume: metier atolllog : Atolls de madrepore : journal avec rotation et lecture rejouable pour la famille atoll, acteur direct du volet 152.`noutils: atolllog_run, atolllog_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/atolllog.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/atoll", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15158`nvolet: 152`nlot: 1516`nnomkit: atolllogkit`ngdb: atolllog`nchemin: addons/mandelkrafter/ai/kits/atoll/atolllog.gd`nversion: 16157`nden: 16000`nresume: metier atolllog : Atolls de madrepore : journal avec rotation et lecture rejouable pour la famille atoll, acteur direct du volet 152.`noutils: atolllog_run, atolllog_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/atolllog.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "atolllogkit"
 const NOM_KIT: String = "atolllogkit"
 const MODEL_FILE: String = "ATOLLLOGKIT"
 const VERSION_KIT: String = "16157"
-const CHEMIN_GD: String = "ia/atoll/atolllog.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/atoll/atolllog.gd"
 const OUTIL_T1: String = "atolllog_run"
 const OUTIL_T2: String = "atolllog_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/atoll/atolllog.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/atoll/atolllog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("atolllog_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("atolllog_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/atoll/atolllog.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/atoll/atolllog.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("atolllog_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("atolllog_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15158 : " + ($DefautsMono -join ", "))
 	exit 1

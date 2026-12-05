@@ -1,12 +1,14 @@
 # Mandelkraft - volet 178 - kit 17733/18000 - lot 1774
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cheptelmark : Cheptels de pacage : marqueur et recherche rapide par empreinte pour la famille cheptel, acteur direct du volet 178.
-# CheminGD : ia/cheptel/cheptelmark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cheptel/cheptelmark.gd
 # TOOLs : cheptelmark_run, cheptelmark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cheptel", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17733`nvolet: 178`nlot: 1774`nnomkit: cheptelmarkkit`ngdb: cheptelmark`nchemin: ia/cheptel/cheptelmark.gd`nversion: 18732`nden: 18000`nresume: metier cheptelmark : Cheptels de pacage : marqueur et recherche rapide par empreinte pour la famille cheptel, acteur direct du volet 178.`noutils: cheptelmark_run, cheptelmark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cheptelmark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cheptel", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17733`nvolet: 178`nlot: 1774`nnomkit: cheptelmarkkit`ngdb: cheptelmark`nchemin: addons/mandelkrafter/ai/kits/cheptel/cheptelmark.gd`nversion: 18732`nden: 18000`nresume: metier cheptelmark : Cheptels de pacage : marqueur et recherche rapide par empreinte pour la famille cheptel, acteur direct du volet 178.`noutils: cheptelmark_run, cheptelmark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cheptelmark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cheptelmarkkit"
 const NOM_KIT: String = "cheptelmarkkit"
 const MODEL_FILE: String = "CHEPTELMARKKIT"
 const VERSION_KIT: String = "18732"
-const CHEMIN_GD: String = "ia/cheptel/cheptelmark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cheptel/cheptelmark.gd"
 const OUTIL_T1: String = "cheptelmark_run"
 const OUTIL_T2: String = "cheptelmark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cheptel/cheptelmark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cheptel/cheptelmark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cheptelmark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cheptelmark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cheptel/cheptelmark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cheptel/cheptelmark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cheptelmark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cheptelmark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 17733 : " + ($DefautsMono -join ", "))
 	exit 1

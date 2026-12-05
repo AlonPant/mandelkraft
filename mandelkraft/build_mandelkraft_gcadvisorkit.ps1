@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GcAdvisor = @'
-# ai/core/gc_advisor.gd - classe GcAdvisor - Kit 109 gcadvisorkit - lot 11 - MEMOIRE V2 - GC - v6-63
+# addons/mandelkrafter/ai/core/gc_advisor.gd - classe GcAdvisor - Kit 109 gcadvisorkit - lot 11 - MEMOIRE V2 - GC - v6-63
 # conseiller de collecte : sites d allocation instrumentes, top des
 # sites chauds tries par allocations, recommandation de pooling ou de
 # pre-allocation, rapport horodate plafonne.
@@ -227,6 +227,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/gc_advisor.gd" $GcAdvisor
 Write-FileUtf8 "tests/gcadvisorkit_test.gd" $GcAdvisorTest
 
 $AllScripts = @($GcAdvisor, $GcAdvisorTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[GCADVISORKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[GCADVISORKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[GCADVISORKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[GCADVISORKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[GCADVISORKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[GCADVISORKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[GCADVISORKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[GCADVISORKIT] v6-63 termine : module + test + verification OK - 10 tests"

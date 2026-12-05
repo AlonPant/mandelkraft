@@ -1,12 +1,14 @@
 # Mandelkraft - volet 161 - kit 16024/17000 - lot 1603
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier tilleulmark : Tilleuls de parc : marqueur et recherche rapide par empreinte pour la famille tilleul, acteur direct du volet 161.
-# CheminGD : ia/tilleul/tilleulmark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/tilleul/tilleulmark.gd
 # TOOLs : tilleulmark_run, tilleulmark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/tilleul", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16024`nvolet: 161`nlot: 1603`nnomkit: tilleulmarkkit`ngdb: tilleulmark`nchemin: ia/tilleul/tilleulmark.gd`nversion: 17023`nden: 17000`nresume: metier tilleulmark : Tilleuls de parc : marqueur et recherche rapide par empreinte pour la famille tilleul, acteur direct du volet 161.`noutils: tilleulmark_run, tilleulmark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/tilleulmark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/tilleul", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16024`nvolet: 161`nlot: 1603`nnomkit: tilleulmarkkit`ngdb: tilleulmark`nchemin: addons/mandelkrafter/ai/kits/tilleul/tilleulmark.gd`nversion: 17023`nden: 17000`nresume: metier tilleulmark : Tilleuls de parc : marqueur et recherche rapide par empreinte pour la famille tilleul, acteur direct du volet 161.`noutils: tilleulmark_run, tilleulmark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/tilleulmark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "tilleulmarkkit"
 const NOM_KIT: String = "tilleulmarkkit"
 const MODEL_FILE: String = "TILLEULMARKKIT"
 const VERSION_KIT: String = "17023"
-const CHEMIN_GD: String = "ia/tilleul/tilleulmark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/tilleul/tilleulmark.gd"
 const OUTIL_T1: String = "tilleulmark_run"
 const OUTIL_T2: String = "tilleulmark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/tilleul/tilleulmark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/tilleul/tilleulmark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("tilleulmark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("tilleulmark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/tilleul/tilleulmark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/tilleul/tilleulmark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("tilleulmark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("tilleulmark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16024 : " + ($DefautsMono -join ", "))
 	exit 1

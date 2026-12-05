@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ScrollFixKit = @'
-# ai/core/scrollfixkit.gd - classe ScrollFixKit - scrollfixkit - OUTILS - v18b-2674
+# addons/mandelkrafter/ai/core/scrollfixkit.gd - classe ScrollFixKit - scrollfixkit - OUTILS - v18b-2674
 # OUTILS : metier historique conserve en classe interne MetierScrollFixKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1203,7 +1203,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/scrollfixkit.gd" $ScrollFixKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/scrollfixkit.gd" $ScrollFixKit
 Write-FileUtf8 "tests/scrollfixkit_test.gd" $ScrollFixKitTest
 
 $AllScripts = @($ScrollFixKit, $ScrollFixKitTest); $problemes = 0
@@ -1215,7 +1215,7 @@ if (-not $ScrollFixKit.Contains("func run(") -or -not $ScrollFixKit.Contains("fu
 if (-not $ScrollFixKit.Contains("class MetierScrollFixKit:")) { $problemes++; Write-Host "[SCROLLFIXKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ScrollFixKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[SCROLLFIXKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ScrollFixKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SCROLLFIXKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ScrollFixKit, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCROLLFIXKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ScrollFixKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SCROLLFIXKIT] err meth ($nmeth != 13)" }
 if (-not $ScrollFixKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SCROLLFIXKIT] err plafond" }
 $indm = ([regex]::Matches($ScrollFixKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SCROLLFIXKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ScrollFixKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SCROLLFIXKIT] err indentation test ($indt)" }

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13321"
 $MF = "CYANURELOGKIT"
-$CheminGd = "ia/cyanure/cyanurelog.gd"
-New-Item -ItemType Directory -Force -Path "ia/cyanure", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/cyanure/cyanurelog.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cyanure", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13321`nver=14320`nden=14000`nlot=1333`nvolet=134`nnomkit=cyanurelogkit`ngdb=cyanurelog`ncls=CYANURELOGKIT`nchemin=$CheminGd`nresume=metier cyanurelog : Cyanures de crible : journal avec rotation et lecture rejouable pour la famille cyanure, acteur direct du volet 134.`n"
-Write-FileUtf8Kraft -Chemin "fiches/cyanurelog.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/cyanurelog.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "cyanurelogkit"
 const MF_KIT: String = "CYANURELOGKIT"
 const VER_KIT: String = "14320"
 const GDB_KIT: String = "cyanurelog"
-const CHEMIN_GD: String = "ia/cyanure/cyanurelog.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cyanure/cyanurelog.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("cyanurelog_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("cyanurelog_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/cyanure/cyanurelog.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/cyanure/cyanurelog.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13321/14000 - lot 1333 - volet 134 - cyanurelogkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/cyanure/cyanurelog.gd + fiches/cyanurelog.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/cyanure/cyanurelog.gd + docs/fiches/cyanurelog.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 134 lot 1333, chainage r3 vers le lot suivant.

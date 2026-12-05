@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13746"
 $MF = "MORELPLANKKIT"
-$CheminGd = "ia/morel/morelplank.gd"
-New-Item -ItemType Directory -Force -Path "ia/morel", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/morel/morelplank.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/morel", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13746`nver=14745`nden=14000`nlot=1375.5`nvolet=138`nnomkit=morelplankkit`ngdb=morelplank`ncls=MORELPLANKKIT`nchemin=$CheminGd`nresume=metier morelplank : Morels de pince : cadre de resultats planifies et revus pour la famille morel, acteur direct du volet 138.`n"
-Write-FileUtf8Kraft -Chemin "fiches/morelplank.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/morelplank.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "morelplankkit"
 const MF_KIT: String = "MORELPLANKKIT"
 const VER_KIT: String = "14745"
 const GDB_KIT: String = "morelplank"
-const CHEMIN_GD: String = "ia/morel/morelplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/morel/morelplank.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("morelplank_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("morelplank_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/morel/morelplank.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/morel/morelplank.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13746/14000 - lot 1375.5 - volet 138 - morelplankkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/morel/morelplank.gd + fiches/morelplank.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/morel/morelplank.gd + docs/fiches/morelplank.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 138 lot 1375.5, chainage r3 vers le lot suivant.

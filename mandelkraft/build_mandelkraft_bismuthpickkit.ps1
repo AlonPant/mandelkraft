@@ -1,12 +1,14 @@
 # Mandelkraft - volet 174 - kit 17377/18000 - lot 1738
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bismuthpick : Bismuths de marquage : echantillonneur selectif pondere pour la famille bismuth, acteur direct du volet 174.
-# CheminGD : ia/bismuth/bismuthpick.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bismuth/bismuthpick.gd
 # TOOLs : bismuthpick_run, bismuthpick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bismuth", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17377`nvolet: 174`nlot: 1738`nnomkit: bismuthpickkit`ngdb: bismuthpick`nchemin: ia/bismuth/bismuthpick.gd`nversion: 18376`nden: 18000`nresume: metier bismuthpick : Bismuths de marquage : echantillonneur selectif pondere pour la famille bismuth, acteur direct du volet 174.`noutils: bismuthpick_run, bismuthpick_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bismuthpick.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bismuth", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17377`nvolet: 174`nlot: 1738`nnomkit: bismuthpickkit`ngdb: bismuthpick`nchemin: addons/mandelkrafter/ai/kits/bismuth/bismuthpick.gd`nversion: 18376`nden: 18000`nresume: metier bismuthpick : Bismuths de marquage : echantillonneur selectif pondere pour la famille bismuth, acteur direct du volet 174.`noutils: bismuthpick_run, bismuthpick_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bismuthpick.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bismuthpickkit"
 const NOM_KIT: String = "bismuthpickkit"
 const MODEL_FILE: String = "BISMUTHPICKKIT"
 const VERSION_KIT: String = "18376"
-const CHEMIN_GD: String = "ia/bismuth/bismuthpick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bismuth/bismuthpick.gd"
 const OUTIL_T1: String = "bismuthpick_run"
 const OUTIL_T2: String = "bismuthpick_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bismuth/bismuthpick.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bismuth/bismuthpick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bismuthpick_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bismuthpick_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bismuth/bismuthpick.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bismuth/bismuthpick.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bismuthpick_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bismuthpick_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 17377 : " + ($DefautsMono -join ", "))
 	exit 1

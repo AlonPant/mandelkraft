@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Schema = @'
-# ai/core/schema.gd - classe Schema - Kit 805 schemakit - lot 81 - MEMOIRE - v9-805
+# addons/mandelkrafter/ai/core/schema.gd - classe Schema - Kit 805 schemakit - lot 81 - MEMOIRE - v9-805
 # # schemas mentaux : structures declarees (slots, contraintes, valeurs
 # # par defaut), instanciation, detection de violation, rapport, sans
 # # reseau.

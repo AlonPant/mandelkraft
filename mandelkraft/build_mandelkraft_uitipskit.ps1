@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $UiTips = @'
-# ai/ui/ui_tips.gd - classe UiTips - Kit 168 uitipskit - lot 17 - INTERFACE - v6-63
+# addons/mandelkrafter/ai/ui/ui_tips.gd - classe UiTips - Kit 168 uitipskit - lot 17 - INTERFACE - v6-63
 # astuces d interface : base embarquee d astuces, delai d affichage
 # reglable, astuce suivante cyclique, persistance du delai.
 class_name UiTips
@@ -209,6 +209,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/ui/ui_tips.gd" $UiTips
 Write-FileUtf8 "tests/uitipskit_test.gd" $UiTipsTest
 
 $AllScripts = @($UiTips, $UiTipsTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[UITIPSKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[UITIPSKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[UITIPSKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[UITIPSKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[UITIPSKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[UITIPSKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[UITIPSKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[UITIPSKIT] v6-63 termine : module + test + verification OK - 10 tests"

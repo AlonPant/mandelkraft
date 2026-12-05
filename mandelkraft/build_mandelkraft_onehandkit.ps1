@@ -2,7 +2,7 @@
 # build_mandelkraft_onehandkit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1205 - lot 121. mode une main : portee des actions, zones de pouce, remap propose, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : OneHand (RefCounted, type strict, zero walrus). Fichier genere : ai/core/one_hand.gd
+# Classe GDScript : OneHand (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/one_hand.gd
 # Evolutions v1.7 lues dans la fiche : complement de keybindkit (raccourcis) par l'ergonomie tactile, gestes par touchgesturekit, cartes par touchmapkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "onehandkit"
 $Classe = "OneHand"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/one_hand.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/one_hand.gd"
 $NomFichierGd = "onehandkit.gd"
 $NomFichierTest = "onehandkit_test.gd"
 $RepertoireTst = "tests"
@@ -24,11 +24,9 @@ $NomUp = "ONEHANDKIT"
 
 # --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
 function Get-RacineProjet {
-	$Local = Get-Location
-	$Chemin = Join-Path $Local.Path "project.godot"
-	if (Test-Path $Chemin) { return $Local.Path }
-	if ($env:USERPROFILE) { return (Join-Path $env:USERPROFILE "mandelkrafter") }
-	return $Local.Path
+	$Local = Join-Path $PSScriptRoot "mandelkraft"
+	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
+	return $Local
 }
 
 # --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
@@ -54,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/one_hand.gd - kit onehandkit - v1.7
+_T_# addons/mandelkrafter/ai/core/one_hand.gd - kit onehandkit - v1.7
 _T_# mode une main : portee des actions, zones de pouce, remap propose, rapport
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# OneHand - TOOLs : onehand_set, onehand_report - plafond 256 entrees - longueur max 128
@@ -718,7 +716,8 @@ func _initialize() -> void:
 # --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
 function Convert-GdMarque([string]$brut) {
 	$Nettoye = $brut.Trim("`r", "`n")
-	return $Nettoye.Replace("_T_", "`t")
+	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
+	return $Nettoye.Replace("_T_", "`t") + "`n"
 }
 
 $GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 169 - kit 16854/17000 - lot 1686
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier canevasdrill : Canevas de tapisserie : exercice complet de bout en bout avec rapport pour la famille canevas, acteur direct du volet 169.
-# CheminGD : ia/canevas/canevasdrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/canevas/canevasdrill.gd
 # TOOLs : canevasdrill_run, canevasdrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/canevas", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16854`nvolet: 169`nlot: 1686`nnomkit: canevasdrillkit`ngdb: canevasdrill`nchemin: ia/canevas/canevasdrill.gd`nversion: 17853`nden: 17000`nresume: metier canevasdrill : Canevas de tapisserie : exercice complet de bout en bout avec rapport pour la famille canevas, acteur direct du volet 169.`noutils: canevasdrill_run, canevasdrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/canevasdrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/canevas", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16854`nvolet: 169`nlot: 1686`nnomkit: canevasdrillkit`ngdb: canevasdrill`nchemin: addons/mandelkrafter/ai/kits/canevas/canevasdrill.gd`nversion: 17853`nden: 17000`nresume: metier canevasdrill : Canevas de tapisserie : exercice complet de bout en bout avec rapport pour la famille canevas, acteur direct du volet 169.`noutils: canevasdrill_run, canevasdrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/canevasdrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "canevasdrillkit"
 const NOM_KIT: String = "canevasdrillkit"
 const MODEL_FILE: String = "CANEVASDRILLKIT"
 const VERSION_KIT: String = "17853"
-const CHEMIN_GD: String = "ia/canevas/canevasdrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/canevas/canevasdrill.gd"
 const OUTIL_T1: String = "canevasdrill_run"
 const OUTIL_T2: String = "canevasdrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/canevas/canevasdrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/canevas/canevasdrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("canevasdrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("canevasdrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/canevas/canevasdrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/canevas/canevasdrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("canevasdrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("canevasdrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16854 : " + ($DefautsMono -join ", "))
 	exit 1

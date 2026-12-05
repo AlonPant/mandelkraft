@@ -33,6 +33,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[PERF] Generation du garde-fou de ressources (modes eco / equilibre / performance / auto)..." -ForegroundColor Cyan

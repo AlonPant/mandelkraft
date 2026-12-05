@@ -1,12 +1,14 @@
 # Mandelkraft - volet 160 - kit 15928/16000 - lot 1593
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier serpoletplank : Serpolets de thym : cadre de resultats planifies et revus pour la famille serpolet, acteur direct du volet 160.
-# CheminGD : ia/serpolet/serpoletplank.gd
+# CheminGD : addons/mandelkrafter/ai/kits/serpolet/serpoletplank.gd
 # TOOLs : serpoletplank_run, serpoletplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/serpolet", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15928`nvolet: 160`nlot: 1593`nnomkit: serpoletplankkit`ngdb: serpoletplank`nchemin: ia/serpolet/serpoletplank.gd`nversion: 16927`nden: 16000`nresume: metier serpoletplank : Serpolets de thym : cadre de resultats planifies et revus pour la famille serpolet, acteur direct du volet 160.`noutils: serpoletplank_run, serpoletplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/serpoletplank.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/serpolet", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15928`nvolet: 160`nlot: 1593`nnomkit: serpoletplankkit`ngdb: serpoletplank`nchemin: addons/mandelkrafter/ai/kits/serpolet/serpoletplank.gd`nversion: 16927`nden: 16000`nresume: metier serpoletplank : Serpolets de thym : cadre de resultats planifies et revus pour la famille serpolet, acteur direct du volet 160.`noutils: serpoletplank_run, serpoletplank_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/serpoletplank.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "serpoletplankkit"
 const NOM_KIT: String = "serpoletplankkit"
 const MODEL_FILE: String = "SERPOLETPLANKKIT"
 const VERSION_KIT: String = "16927"
-const CHEMIN_GD: String = "ia/serpolet/serpoletplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/serpolet/serpoletplank.gd"
 const OUTIL_T1: String = "serpoletplank_run"
 const OUTIL_T2: String = "serpoletplank_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/serpolet/serpoletplank.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/serpolet/serpoletplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("serpoletplank_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("serpoletplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/serpolet/serpoletplank.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/serpolet/serpoletplank.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("serpoletplank_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("serpoletplank_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15928 : " + ($DefautsMono -join ", "))
 	exit 1

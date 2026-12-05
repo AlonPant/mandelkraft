@@ -20,7 +20,7 @@
 #        if not bool(uc_res.get("ok", false)):
 #            return "ERROR: " + String(uc_res.get("error", ""))
 #        return "OK: " + String(uc_res.get("resultat", ""))
-#    "humanize": (même pattern avec ai/tools/humanize.gd)
+#    "humanize": (même pattern avec addons/mandelkrafter/ai/tools/humanize.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_unitconvkit-v3-0"
@@ -34,6 +34,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[UNITCONVKIT] installation du module conversions v3.0..." -ForegroundColor Cyan

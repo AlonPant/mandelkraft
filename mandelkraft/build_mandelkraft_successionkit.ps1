@@ -2,7 +2,7 @@
 # build_mandelkraft_successionkit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1292 - lot 130. succession : passation des roles, documents de reprise, tests de reprise, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Succession (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/succession.gd
+# Classe GDScript : Succession (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/succession.gd
 # Evolutions v1.7 lues dans la fiche : complement de successorkit (successeurs) par la procedure, passation par handoverkit, reprise par restoretestkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "successionkit"
 $Classe = "Succession"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/succession.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/succession.gd"
 $NomFichierGd = "successionkit.gd"
 $NomFichierTest = "successionkit_test.gd"
 $RepertoireTst = "tests"
@@ -24,11 +24,9 @@ $NomUp = "SUCCESSIONKIT"
 
 # --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
 function Get-RacineProjet {
-	$Local = Get-Location
-	$Chemin = Join-Path $Local.Path "project.godot"
-	if (Test-Path $Chemin) { return $Local.Path }
-	if ($env:USERPROFILE) { return (Join-Path $env:USERPROFILE "mandelkrafter") }
-	return $Local.Path
+	$Local = Join-Path $PSScriptRoot "mandelkraft"
+	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
+	return $Local
 }
 
 # --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
@@ -54,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/succession.gd - kit successionkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/succession.gd - kit successionkit - v1.7
 _T_# succession : passation des roles, documents de reprise, tests de reprise, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# Succession - TOOLs : succession_plan, succession_test - plafond 64 entrees - longueur max 128
@@ -775,7 +773,8 @@ func _initialize() -> void:
 # --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
 function Convert-GdMarque([string]$brut) {
 	$Nettoye = $brut.Trim("`r", "`n")
-	return $Nettoye.Replace("_T_", "`t")
+	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
+	return $Nettoye.Replace("_T_", "`t") + "`n"
 }
 
 $GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)

@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $QuietZone = @'
-# ai/core/quietzonekit.gd - classe QuietZone - quietzonekit - OUTILS - v18b-2877
+# addons/mandelkrafter/ai/core/quietzonekit.gd - classe QuietZone - quietzonekit - OUTILS - v18b-2877
 # OUTILS : metier historique conserve en classe interne MetierQuietZone,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/quietzonekit.gd" $QuietZone
+Write-FileUtf8 "addons/mandelkrafter/ai/core/quietzonekit.gd" $QuietZone
 Write-FileUtf8 "tests/quietzonekit_test.gd" $QuietZoneTest
 
 $AllScripts = @($QuietZone, $QuietZoneTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $QuietZone.Contains("func run(") -or -not $QuietZone.Contains("func rap
 if (-not $QuietZone.Contains("class MetierQuietZone:")) { $problemes++; Write-Host "[QUIETZONEKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($QuietZone.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[QUIETZONEKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($QuietZoneTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[QUIETZONEKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($QuietZone, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[QUIETZONEKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($QuietZone, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[QUIETZONEKIT] err meth ($nmeth != 13)" }
 if (-not $QuietZone.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[QUIETZONEKIT] err plafond" }
 $indm = ([regex]::Matches($QuietZone, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[QUIETZONEKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($QuietZoneTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[QUIETZONEKIT] err indentation test ($indt)" }

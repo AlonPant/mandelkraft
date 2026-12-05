@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13519"
 $MF = "GOUJONPLANKKIT"
-$CheminGd = "ia/goujon/goujonplank.gd"
-New-Item -ItemType Directory -Force -Path "ia/goujon", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/goujon/goujonplank.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/goujon", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13519`nver=14518`nden=14000`nlot=1352.8`nvolet=136`nnomkit=goujonplankkit`ngdb=goujonplank`ncls=GOUJONPLANKKIT`nchemin=$CheminGd`nresume=metier goujonplank : Goujons de lavis : cadre de resultats planifies et revus pour la famille goujon, acteur direct du volet 136.`n"
-Write-FileUtf8Kraft -Chemin "fiches/goujonplank.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/goujonplank.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "goujonplankkit"
 const MF_KIT: String = "GOUJONPLANKKIT"
 const VER_KIT: String = "14518"
 const GDB_KIT: String = "goujonplank"
-const CHEMIN_GD: String = "ia/goujon/goujonplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/goujon/goujonplank.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("goujonplank_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("goujonplank_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/goujon/goujonplank.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/goujon/goujonplank.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13519/14000 - lot 1352.8 - volet 136 - goujonplankkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/goujon/goujonplank.gd + fiches/goujonplank.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/goujon/goujonplank.gd + docs/fiches/goujonplank.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 136 lot 1352.8, chainage r3 vers le lot suivant.

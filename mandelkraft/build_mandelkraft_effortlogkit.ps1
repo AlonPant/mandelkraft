@@ -9,7 +9,7 @@
 #        tache, total global, entree invalide refusee, plafond
 #        d entrees, top des taches (tri manuel sans lambda).
 # Fichiers generes :
-#   - ai/core/effort_log.gd    (EffortLog, class_name EffortlogKit)
+#   - addons/mandelkrafter/ai/core/effort_log.gd    (EffortLog, class_name EffortlogKit)
 #   - tests/effort_log_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : effortlog_ajoute, effortlog_total
 # Commande : /effortlog
@@ -34,6 +34,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -119,7 +121,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "effortlogkit", "version": "1.3", "classe": "EffortlogKit", "fichiers": ["ai/core/effort_log.gd", "tests/effort_log_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "effortlogkit", "version": "1.3", "classe": "EffortlogKit", "fichiers": ["addons/mandelkrafter/ai/core/effort_log.gd", "tests/effort_log_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -240,12 +242,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/effort_log.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/effort_log.gd" $core
 Write-FileUtf8 "tests/effort_log_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/effort_log.gd", "tests/effort_log_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/effort_log.gd", "tests/effort_log_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

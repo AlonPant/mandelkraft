@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $BootSample = @'
-# tools/analysis/boot_sample.gd - classe BootSample - Kit 1728 bootsamplekit - lot 173 - ANALYSE - v18b-2727
+# addons/mandelkrafter/tools/analysis/boot_sample.gd - classe BootSample - Kit 1728 bootsamplekit - lot 173 - ANALYSE - v18b-2727
 # # fenetre glissante de FENETRE items ; classement par paliers numeriques
 # # ou par marqueurs textuels ; aucun reseau.
 # v18b-2727 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -520,7 +520,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/analysis/boot_sample.gd" $BootSample
+Write-FileUtf8 "addons/mandelkrafter/tools/analysis/boot_sample.gd" $BootSample
 Write-FileUtf8 "tests/bootsamplekit_test.gd" $BootSampleTest
 
 $AllScripts = @($BootSample, $BootSampleTest); $problemes = 0
@@ -530,7 +530,7 @@ if (-not $BootSample.Contains("class_name BootSample")) { $problemes++; Write-Ho
 if (-not $BootSample.Contains("extends RefCounted") -or -not $BootSampleTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[BOOTSAMPLE] err heritage" }
 if (-not $BootSample.Contains("func run(") -or -not $BootSample.Contains("func rapport(") -or -not $BootSample.Contains("func self_test(")) { $problemes++; Write-Host "[BOOTSAMPLE] err squelette" }
 $ntests = ([regex]::Matches($BootSampleTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[BOOTSAMPLE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($BootSample, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[BOOTSAMPLE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($BootSample, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[BOOTSAMPLE] err meth ($nmeth != 13)" }
 if (-not $BootSample.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[BOOTSAMPLE] err plafond" }
 $indm = ([regex]::Matches($BootSample, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[BOOTSAMPLE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($BootSampleTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[BOOTSAMPLE] err indentation test ($indt)" }

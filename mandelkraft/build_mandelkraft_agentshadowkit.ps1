@@ -35,7 +35,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentShadow = @'
-# ai/core/agent_shadow.gd - classe AgentShadow - Kit 480 agentshadowkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_shadow.gd - classe AgentShadow - Kit 480 agentshadowkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # ombre : l agent ombre propose, l agent reel agit ; ecarts comptes, rapport, plafonds.
 class_name AgentShadow
 extends RefCounted
@@ -343,6 +343,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/agent_shadow.gd" $AgentShadow
 Write-FileUtf8 "tests/agentshadowkit_test.gd" $AgentShadowTest
 
 $AllScripts = @($AgentShadow, $AgentShadowTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[AGENTSHADOWKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[AGENTSHADOWKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[AGENTSHADOWKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[AGENTSHADOWKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[AGENTSHADOWKIT] err crochets ($oc / $fc)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[AGENTSHADOWKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[AGENTSHADOWKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[AGENTSHADOWKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[AGENTSHADOWKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[AGENTSHADOWKIT] err crochets ($oc / $fc)" } }
 if ($problemes -gt 0) { Write-Host "[AGENTSHADOWKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[AGENTSHADOWKIT] v1-2 termine : module + test + verification OK - 10 tests"

@@ -563,7 +563,7 @@ if (-not $PackDrill.Contains("class_name PackDrill")) { $problemes++; Write-Host
 if (-not $PackDrill.Contains("extends RefCounted") -or -not $PackDrillTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[PACKDRILL] err heritage" }
 if (-not $PackDrill.Contains("func run(") -or -not $PackDrill.Contains("func rapport(") -or -not $PackDrill.Contains("func self_test(")) { $problemes++; Write-Host "[PACKDRILL] err squelette" }
 $ntests = ([regex]::Matches($PackDrillTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PACKDRILL] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PackDrill, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKDRILL] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PackDrill, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKDRILL] err meth ($nmeth != 13)" }
 if (-not $PackDrill.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PACKDRILL] err plafond" }
 $indm = ([regex]::Matches($PackDrill, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PACKDRILL] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PackDrillTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PACKDRILL] err indentation test ($indt)" }

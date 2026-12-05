@@ -11,9 +11,12 @@ param(
 	[string]$Repertoire = 'mandelkraft'
 )
 $ErrorActionPreference = 'Stop'
+$RacineSocleV6 = $PSScriptRoot
+Set-Location -LiteralPath $RacineSocleV6
+[System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_doclintkit'
 $NomFichierGD = 'doclint.gd'
-$CheminGD = Join-Path $Repertoire 'io/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('doclint.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -54,7 +57,7 @@ if ($Verifie) {
 	exit 0
 }
 $ContenuGD = @'
-class_name DocLint
+class_name DoclintDoc
 extends RefCounted
 signal change(kind: String, cle: String)
 const VERSION: String = "7.0"
@@ -395,9 +398,9 @@ $ContenuGD = $ContenuGD.Replace("`r`n", "`n").Replace("`n", "`r`n")
 $DocMd = $DocMd.Replace("`r`n", "`n").Replace("`n", "`r`n")
 $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
-	[System.IO.File]::WriteAllText($CheminCompletGD, $(if ($ContenuGD.EndsWith("`n")) { $ContenuGD } else { $ContenuGD + "`n" }), $Encodage)
+	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	[System.IO.File]::WriteAllText($CheminDoc, $(if ($DocMd.EndsWith("`n")) { $DocMd } else { $DocMd + "`n" }), $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length

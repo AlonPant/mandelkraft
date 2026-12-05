@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Percentile = @'
-# tools/analysis/percentile.gd - classe Percentile - Kit 1724 percentilekit - lot 173 - ANALYSE - v18b-2723
+# addons/mandelkrafter/tools/analysis/percentile.gd - classe Percentile - Kit 1724 percentilekit - lot 173 - ANALYSE - v18b-2723
 # # statistiques de serie : somme, moyenne entiere, plage, et prolonges
 # # (mediane, variance, quartiles, p90) selon la variante ; aucun reseau.
 # v18b-2723 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -566,7 +566,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/analysis/percentile.gd" $Percentile
+Write-FileUtf8 "addons/mandelkrafter/tools/analysis/percentile.gd" $Percentile
 Write-FileUtf8 "tests/percentilekit_test.gd" $PercentileTest
 
 $AllScripts = @($Percentile, $PercentileTest); $problemes = 0
@@ -576,7 +576,7 @@ if (-not $Percentile.Contains("class_name Percentile")) { $problemes++; Write-Ho
 if (-not $Percentile.Contains("extends RefCounted") -or -not $PercentileTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[PERCENTILE] err heritage" }
 if (-not $Percentile.Contains("func run(") -or -not $Percentile.Contains("func rapport(") -or -not $Percentile.Contains("func self_test(")) { $problemes++; Write-Host "[PERCENTILE] err squelette" }
 $ntests = ([regex]::Matches($PercentileTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PERCENTILE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($Percentile, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PERCENTILE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($Percentile, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PERCENTILE] err meth ($nmeth != 13)" }
 if (-not $Percentile.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PERCENTILE] err plafond" }
 $indm = ([regex]::Matches($Percentile, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PERCENTILE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PercentileTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PERCENTILE] err indentation test ($indt)" }

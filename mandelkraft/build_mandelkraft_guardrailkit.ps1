@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Guardrail = @'
-# ai/core/guardrail.gd - classe Guardrail - Kit 115 guardrailkit - lot 12 - AUTONOMIE V2 - GARDE-FOUS - v6-63
+# addons/mandelkrafter/ai/core/guardrail.gd - classe Guardrail - Kit 115 guardrailkit - lot 12 - AUTONOMIE V2 - GARDE-FOUS - v6-63
 # garde-fous de l autonomie : liste d actions interdites et a valider,
 # verdict par action, journal plafonne des verdicts, aucune decision
 # hors du registre.
@@ -224,6 +224,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/guardrail.gd" $Guardrail
 Write-FileUtf8 "tests/guardrailkit_test.gd" $GuardrailTest
 
 $AllScripts = @($Guardrail, $GuardrailTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[GUARDRAILKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[GUARDRAILKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[GUARDRAILKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[GUARDRAILKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[GUARDRAILKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[GUARDRAILKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[GUARDRAILKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[GUARDRAILKIT] v6-63 termine : module + test + verification OK - 10 tests"

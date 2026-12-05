@@ -10,7 +10,7 @@
 #        rejoue les deltas sur un etat initial pour retrouver
 #        l etat final, et permet un retour en arriere de N pas.
 # Fichiers generes :
-#   - ai/core/delta_log.gd    (DeltaLog, class_name DeltalogKit)
+#   - addons/mandelkrafter/ai/core/delta_log.gd    (DeltaLog, class_name DeltalogKit)
 #   - tests/delta_log_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : deltalog_applique, deltalog_rejoue
 # Commande : /deltalog
@@ -35,6 +35,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -125,7 +127,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "deltalogkit", "version": "1.3", "classe": "DeltalogKit", "fichiers": ["ai/core/delta_log.gd", "tests/delta_log_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "deltalogkit", "version": "1.3", "classe": "DeltalogKit", "fichiers": ["addons/mandelkrafter/ai/core/delta_log.gd", "tests/delta_log_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -252,12 +254,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/delta_log.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/delta_log.gd" $core
 Write-FileUtf8 "tests/delta_log_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/delta_log.gd", "tests/delta_log_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/delta_log.gd", "tests/delta_log_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

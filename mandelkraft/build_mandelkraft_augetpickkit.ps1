@@ -1,12 +1,14 @@
 # Mandelkraft - volet 173 - kit 17250/18000 - lot 1725
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier augetpick : Augets de dosage : echantillonneur selectif pondere pour la famille auget, acteur direct du volet 173.
-# CheminGD : ia/auget/augetpick.gd
+# CheminGD : addons/mandelkrafter/ai/kits/auget/augetpick.gd
 # TOOLs : augetpick_run, augetpick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/auget", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17250`nvolet: 173`nlot: 1725`nnomkit: augetpickkit`ngdb: augetpick`nchemin: ia/auget/augetpick.gd`nversion: 18249`nden: 18000`nresume: metier augetpick : Augets de dosage : echantillonneur selectif pondere pour la famille auget, acteur direct du volet 173.`noutils: augetpick_run, augetpick_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/augetpick.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/auget", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17250`nvolet: 173`nlot: 1725`nnomkit: augetpickkit`ngdb: augetpick`nchemin: addons/mandelkrafter/ai/kits/auget/augetpick.gd`nversion: 18249`nden: 18000`nresume: metier augetpick : Augets de dosage : echantillonneur selectif pondere pour la famille auget, acteur direct du volet 173.`noutils: augetpick_run, augetpick_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/augetpick.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "augetpickkit"
 const NOM_KIT: String = "augetpickkit"
 const MODEL_FILE: String = "AUGETPICKKIT"
 const VERSION_KIT: String = "18249"
-const CHEMIN_GD: String = "ia/auget/augetpick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/auget/augetpick.gd"
 const OUTIL_T1: String = "augetpick_run"
 const OUTIL_T2: String = "augetpick_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/auget/augetpick.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/auget/augetpick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("augetpick_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("augetpick_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/auget/augetpick.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/auget/augetpick.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("augetpick_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("augetpick_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 17250 : " + ($DefautsMono -join ", "))
 	exit 1

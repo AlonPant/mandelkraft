@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $VersionBump = @'
-# ai/tools/version_bump.gd - classe VersionBump - Kit 198 versionbumpkit - lot 20 - FINALISATION - v6-63
+# addons/mandelkrafter/ai/tools/version_bump.gd - classe VersionBump - Kit 198 versionbumpkit - lot 20 - FINALISATION - v6-63
 # increment de version : semver parse et incremente majeur, mineur ou
 # patch, historique des bumps plafonne, persistance.
 class_name VersionBump
@@ -234,6 +234,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/tools/version_bump.gd" $VersionBump
 Write-FileUtf8 "tests/versionbumpkit_test.gd" $VersionBumpTest
 
 $AllScripts = @($VersionBump, $VersionBumpTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[VERSIONBUMPKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[VERSIONBUMPKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[VERSIONBUMPKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[VERSIONBUMPKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[VERSIONBUMPKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[VERSIONBUMPKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[VERSIONBUMPKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[VERSIONBUMPKIT] v6-63 termine : module + test + verification OK - 10 tests"

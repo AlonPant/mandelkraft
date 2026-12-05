@@ -1,12 +1,14 @@
 # Mandelkraft - volet 191 - kit 19024/20000 - lot 1903
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier carrefoursmark : Carrefours de croisement : marqueur et recherche rapide par empreinte pour la famille carrefours, acteur direct du volet 191.
-# CheminGD : ia/carrefours/carrefoursmark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/carrefours/carrefoursmark.gd
 # TOOLs : carrefoursmark_run, carrefoursmark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/carrefours", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 19024`nvolet: 191`nlot: 1903`nnomkit: carrefoursmarkkit`ngdb: carrefoursmark`nchemin: ia/carrefours/carrefoursmark.gd`nversion: 20023`nden: 20000`nresume: metier carrefoursmark : Carrefours de croisement : marqueur et recherche rapide par empreinte pour la famille carrefours, acteur direct du volet 191.`noutils: carrefoursmark_run, carrefoursmark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/carrefoursmark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/carrefours", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 19024`nvolet: 191`nlot: 1903`nnomkit: carrefoursmarkkit`ngdb: carrefoursmark`nchemin: addons/mandelkrafter/ai/kits/carrefours/carrefoursmark.gd`nversion: 20023`nden: 20000`nresume: metier carrefoursmark : Carrefours de croisement : marqueur et recherche rapide par empreinte pour la famille carrefours, acteur direct du volet 191.`noutils: carrefoursmark_run, carrefoursmark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/carrefoursmark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "carrefoursmarkkit"
 const NOM_KIT: String = "carrefoursmarkkit"
 const MODEL_FILE: String = "CARREFOURSMARKKIT"
 const VERSION_KIT: String = "20023"
-const CHEMIN_GD: String = "ia/carrefours/carrefoursmark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/carrefours/carrefoursmark.gd"
 const OUTIL_T1: String = "carrefoursmark_run"
 const OUTIL_T2: String = "carrefoursmark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/carrefours/carrefoursmark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/carrefours/carrefoursmark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("carrefoursmark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("carrefoursmark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/carrefours/carrefoursmark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/carrefours/carrefoursmark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("carrefoursmark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("carrefoursmark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 19024 : " + ($DefautsMono -join ", "))
 	exit 1

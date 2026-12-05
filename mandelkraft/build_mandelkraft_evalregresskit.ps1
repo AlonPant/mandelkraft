@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $EvalRegress = @'
-# ai/tools/eval_regress.gd - classe EvalRegress - Kit 830 evalregresskit - lot 83 - IA - v9-830
+# addons/mandelkrafter/ai/tools/eval_regress.gd - classe EvalRegress - Kit 830 evalregresskit - lot 83 - IA - v9-830
 # # regression d evaluation : rejeu d un paquet sur un modele mis a
 # # jour, differences des scores, seuils d alerte, journal, rapport,
 # # sans reseau.

@@ -6,7 +6,7 @@
 # ============================================================
 # Role : fichiers orphelins ; fichiers presents mais non references par le projet ; detection declaree ; jamais de suppression directe
 # Fichiers generes :
-#   - ai/tools/orphan_file.gd (OrphanFile, class_name OrphanFileKit)
+#   - addons/mandelkrafter/ai/tools/orphan_file.gd (OrphanFile, class_name OrphanFileKit)
 #   - tests/orphanfilekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : orphanfile_scan, orphanfile_report
 # Commande : /orphan
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -310,11 +312,11 @@ func explique() -> Array:
 	lignes.append("fichiers presents mais non references par le projet ; detection declaree ; jamais de suppression directe")
 	lignes.append("enregistre via orphanfile_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /orphan ; fichiers : ai/tools/orphan_file.gd et tests/orphanfilekit_test.gd")
+	lignes.append("commande /orphan ; fichiers : addons/mandelkrafter/ai/tools/orphan_file.gd et tests/orphanfilekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/orphan_file.gd", "tests/orphanfilekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/orphan_file.gd", "tests/orphanfilekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -404,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/orphan_file.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/orphan_file.gd" $core
 Write-FileUtf8 "tests/orphanfilekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/orphan_file.gd", "tests/orphanfilekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/orphan_file.gd", "tests/orphanfilekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

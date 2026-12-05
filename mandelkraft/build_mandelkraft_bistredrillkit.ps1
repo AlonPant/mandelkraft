@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13172"
 $MF = "BISTREDRILLKIT"
-$CheminGd = "ia/bistre/bistredrill.gd"
-New-Item -ItemType Directory -Force -Path "ia/bistre", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/bistre/bistredrill.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bistre", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13172`nver=14171`nden=14000`nlot=1318.1`nvolet=132`nnomkit=bistredrillkit`ngdb=bistredrill`ncls=BISTREDRILLKIT`nchemin=$CheminGd`nresume=metier bistredrill : Bistres de brouette : exercice complet de bout en bout avec rapport pour la famille bistre, acteur direct du volet 132.`n"
-Write-FileUtf8Kraft -Chemin "fiches/bistredrill.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/bistredrill.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "bistredrillkit"
 const MF_KIT: String = "BISTREDRILLKIT"
 const VER_KIT: String = "14171"
 const GDB_KIT: String = "bistredrill"
-const CHEMIN_GD: String = "ia/bistre/bistredrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bistre/bistredrill.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("bistredrill_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("bistredrill_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/bistre/bistredrill.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/bistre/bistredrill.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13172/14000 - lot 1318.1 - volet 132 - bistredrillkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/bistre/bistredrill.gd + fiches/bistredrill.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/bistre/bistredrill.gd + docs/fiches/bistredrill.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 132 lot 1318.1, chainage r3 vers le lot suivant.

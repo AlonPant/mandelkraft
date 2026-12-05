@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 274/300 - lot 28
 # build_mandelkraft_toastkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Toast - fichier : ai/ui/toast.gd
+# Classe : Toast - fichier : addons/mandelkrafter/ai/ui/toast.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -11,9 +11,12 @@ param(
 	[string]$Repertoire = 'mandelkraft'
 )
 $ErrorActionPreference = 'Stop'
+$RacineSocleV6 = $PSScriptRoot
+Set-Location -LiteralPath $RacineSocleV6
+[System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_toastkit'
 $NomFichierGD = 'toast.gd'
-$CheminGD = Join-Path $Repertoire 'ai/ui'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/ui'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('toast.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -352,9 +355,9 @@ $ContenuGD = $ContenuGD.Replace("`r`n", "`n").Replace("`n", "`r`n")
 $DocMd = $DocMd.Replace("`r`n", "`n").Replace("`n", "`r`n")
 $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
-	[System.IO.File]::WriteAllText($CheminCompletGD, $(if ($ContenuGD.EndsWith("`n")) { $ContenuGD } else { $ContenuGD + "`n" }), $Encodage)
+	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	[System.IO.File]::WriteAllText($CheminDoc, $(if ($DocMd.EndsWith("`n")) { $DocMd } else { $DocMd + "`n" }), $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'verification v11.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length

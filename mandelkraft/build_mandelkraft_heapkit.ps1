@@ -14,6 +14,9 @@
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
+$TargetDir = "mandelkraft"
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $BinaryHeap = @'
@@ -264,8 +267,13 @@ func test_rapport() -> String:
 	return ""
 '@
 
-$TargetDir = "mandelkraft"
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/binary_heap.gd" $BinaryHeap
 Write-FileUtf8 "$TargetDir/tests/binary_heap_test.gd" $BinaryHeapTest
 

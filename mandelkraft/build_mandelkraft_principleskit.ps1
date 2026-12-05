@@ -35,7 +35,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Principles = @'
-# ai/core/principles.gd - classe Principles - Kit 496 principleskit - lot 50 - GOUVERNANCE FINALE ET EPILOGUE - v1-2
+# addons/mandelkrafter/ai/core/principles.gd - classe Principles - Kit 496 principleskit - lot 50 - GOUVERNANCE FINALE ET EPILOGUE - v1-2
 # principes : liste verrouillee, verification de conformite d une livraison, rapport.
 class_name Principles
 extends RefCounted
@@ -336,6 +336,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/principles.gd" $Principles
 Write-FileUtf8 "tests/principleskit_test.gd" $PrinciplesTest
 
 $AllScripts = @($Principles, $PrinciplesTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[PRINCIPLESKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[PRINCIPLESKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[PRINCIPLESKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[PRINCIPLESKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[PRINCIPLESKIT] err crochets ($oc / $fc)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[PRINCIPLESKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[PRINCIPLESKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[PRINCIPLESKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[PRINCIPLESKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[PRINCIPLESKIT] err crochets ($oc / $fc)" } }
 if ($problemes -gt 0) { Write-Host "[PRINCIPLESKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[PRINCIPLESKIT] v1-2 termine : module + test + verification OK - 10 tests"

@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $SceneUnload = @'
-# ai/core/scene_unload.gd - classe SceneUnload - Kit 107 sceneunloadkit - lot 11 - MEMOIRE V2 - SCENES - v6-63
+# addons/mandelkrafter/ai/core/scene_unload.gd - classe SceneUnload - Kit 107 sceneunloadkit - lot 11 - MEMOIRE V2 - SCENES - v6-63
 # dechargement des scenes inactives : registre des scenes suivies avec
 # age, liberation des plus anciennes au-dela d un seuil, garde sur les
 # scenes protegees, journal plafonne.
@@ -228,6 +228,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/scene_unload.gd" $SceneUnload
 Write-FileUtf8 "tests/sceneunloadkit_test.gd" $SceneUnloadTest
 
 $AllScripts = @($SceneUnload, $SceneUnloadTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[SCENEUNLOADKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[SCENEUNLOADKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[SCENEUNLOADKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[SCENEUNLOADKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[SCENEUNLOADKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[SCENEUNLOADKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[SCENEUNLOADKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[SCENEUNLOADKIT] v6-63 termine : module + test + verification OK - 10 tests"

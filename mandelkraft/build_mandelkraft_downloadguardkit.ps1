@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DownloadGuard = @'
-# ai/net/download_guard.gd - classe DownloadGuard - Kit 448 downloadguardkit - lot 45 - RESEAU LOCAL V3 - v1-2
+# addons/mandelkrafter/ai/net/download_guard.gd - classe DownloadGuard - Kit 448 downloadguardkit - lot 45 - RESEAU LOCAL V3 - v1-2
 # garde : hotes en liste blanche, taille max par URL, journal des decisions.
 class_name DownloadGuard
 extends RefCounted
@@ -338,6 +338,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/net/download_guard.gd" $DownloadGuard
 Write-FileUtf8 "tests/downloadguardkit_test.gd" $DownloadGuardTest
 
 $AllScripts = @($DownloadGuard, $DownloadGuardTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[DOWNLOADGUARDKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[DOWNLOADGUARDKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[DOWNLOADGUARDKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[DOWNLOADGUARDKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[DOWNLOADGUARDKIT] err crochets ($oc / $fc)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[DOWNLOADGUARDKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[DOWNLOADGUARDKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[DOWNLOADGUARDKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[DOWNLOADGUARDKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[DOWNLOADGUARDKIT] err crochets ($oc / $fc)" } }
 if ($problemes -gt 0) { Write-Host "[DOWNLOADGUARDKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[DOWNLOADGUARDKIT] v1-2 termine : module + test + verification OK - 10 tests"

@@ -17,7 +17,7 @@
 #        if not bool(re_res.get("ok", false)):
 #            return "ERROR: " + String(re_res.get("error", ""))
 #        return "OK: " + String(re_res.get("resultat", ""))
-#    "railfence_decode": (meme pattern avec ai/tools/railfence_decode.gd)
+#    "railfence_decode": (meme pattern avec addons/mandelkrafter/ai/tools/railfence_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_railfencekit-v1-0"
@@ -31,6 +31,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[RAILFENCEKIT] installation du module chemin de fer v1.0..." -ForegroundColor Cyan

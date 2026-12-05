@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13905"
 $MF = "PETALEFOLDKIT"
-$CheminGd = "ia/petale/petalefold.gd"
-New-Item -ItemType Directory -Force -Path "ia/petale", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/petale/petalefold.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/petale", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13905`nver=14904`nden=14000`nlot=1391.4`nvolet=140`nnomkit=petalefoldkit`ngdb=petalefold`ncls=PETALEFOLDKIT`nchemin=$CheminGd`nresume=metier petalefold : Petales de sarcophage : pliage de cas identiques avec consommation pour la famille petale, acteur direct du volet 140.`n"
-Write-FileUtf8Kraft -Chemin "fiches/petalefold.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/petalefold.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "petalefoldkit"
 const MF_KIT: String = "PETALEFOLDKIT"
 const VER_KIT: String = "14904"
 const GDB_KIT: String = "petalefold"
-const CHEMIN_GD: String = "ia/petale/petalefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/petale/petalefold.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("petalefold_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("petalefold_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/petale/petalefold.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/petale/petalefold.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13905/14000 - lot 1391.4 - volet 140 - petalefoldkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/petale/petalefold.gd + fiches/petalefold.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/petale/petalefold.gd + docs/fiches/petalefold.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 140 lot 1391.4, chainage r3 vers le lot suivant.

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13270"
 $MF = "CHRYSOLITEMARKKIT"
-$CheminGd = "ia/chrysolite/chrysolitemark.gd"
-New-Item -ItemType Directory -Force -Path "ia/chrysolite", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/chrysolite/chrysolitemark.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/chrysolite", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13270`nver=14269`nden=14000`nlot=1327.9`nvolet=133`nnomkit=chrysolitemarkkit`ngdb=chrysolitemark`ncls=CHRYSOLITEMARKKIT`nchemin=$CheminGd`nresume=metier chrysolitemark : Chrysolites de claustra : marqueur et recherche rapide par empreinte pour la famille chrysolite, acteur direct du volet 133.`n"
-Write-FileUtf8Kraft -Chemin "fiches/chrysolitemark.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/chrysolitemark.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "chrysolitemarkkit"
 const MF_KIT: String = "CHRYSOLITEMARKKIT"
 const VER_KIT: String = "14269"
 const GDB_KIT: String = "chrysolitemark"
-const CHEMIN_GD: String = "ia/chrysolite/chrysolitemark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/chrysolite/chrysolitemark.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("chrysolitemark_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("chrysolitemark_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/chrysolite/chrysolitemark.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/chrysolite/chrysolitemark.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13270/14000 - lot 1327.9 - volet 133 - chrysolitemarkkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/chrysolite/chrysolitemark.gd + fiches/chrysolitemark.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/chrysolite/chrysolitemark.gd + docs/fiches/chrysolitemark.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 133 lot 1327.9, chainage r3 vers le lot suivant.

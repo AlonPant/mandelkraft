@@ -21,7 +21,7 @@
 #        if not bool(pd_res.get("ok", false)):
 #            return "ERROR: " + String(pd_res.get("error", ""))
 #        return "OK: " + String(pd_res.get("resultat", ""))
-#    "poisson_rand": (meme pattern avec ai/tools/poisson_rand.gd)
+#    "poisson_rand": (meme pattern avec addons/mandelkrafter/ai/tools/poisson_rand.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_poissonkit-v1-0"
@@ -35,6 +35,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[POISSONKIT] installation du module distributions de poisson v1.0..." -ForegroundColor Cyan

@@ -6,7 +6,7 @@
 # ============================================================
 # Role : attribution par encheres simples ; une tache proposee, chaque agent declare un cout estime et une capacite ; choix deterministe declare
 # Fichiers generes :
-#   - ai/core/task_auction.gd (TaskAuction, class_name TaskAuctionKit)
+#   - addons/mandelkrafter/ai/core/task_auction.gd (TaskAuction, class_name TaskAuctionKit)
 #   - tests/taskauctionkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : auction_run, auction_log
 # Commande : /auction
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -304,11 +306,11 @@ func explique() -> Array:
 	lignes.append("une tache proposee, chaque agent declare un cout estime et une capacite ; choix deterministe declare")
 	lignes.append("offre via auction_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /auction ; fichiers : ai/core/task_auction.gd et tests/taskauctionkit_test.gd")
+	lignes.append("commande /auction ; fichiers : addons/mandelkrafter/ai/core/task_auction.gd et tests/taskauctionkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/task_auction.gd", "tests/taskauctionkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/task_auction.gd", "tests/taskauctionkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -398,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/task_auction.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/task_auction.gd" $core
 Write-FileUtf8 "tests/taskauctionkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/task_auction.gd", "tests/taskauctionkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/task_auction.gd", "tests/taskauctionkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

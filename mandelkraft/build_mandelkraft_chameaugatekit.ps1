@@ -1,12 +1,14 @@
 # Mandelkraft - volet 177 - kit 17666/18000 - lot 1767
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier chameaugate : Chameaux de batage : porte d acces avec erreurs explicites et reprise a la barre pour la famille chameau, acteur direct du volet 177.
-# CheminGD : ia/chameau/chameaugate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/chameau/chameaugate.gd
 # TOOLs : chameaugate_run, chameaugate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/chameau", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17666`nvolet: 177`nlot: 1767`nnomkit: chameaugatekit`ngdb: chameaugate`nchemin: ia/chameau/chameaugate.gd`nversion: 18665`nden: 18000`nresume: metier chameaugate : Chameaux de batage : porte d acces avec erreurs explicites et reprise a la barre pour la famille chameau, acteur direct du volet 177.`noutils: chameaugate_run, chameaugate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/chameaugate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/chameau", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17666`nvolet: 177`nlot: 1767`nnomkit: chameaugatekit`ngdb: chameaugate`nchemin: addons/mandelkrafter/ai/kits/chameau/chameaugate.gd`nversion: 18665`nden: 18000`nresume: metier chameaugate : Chameaux de batage : porte d acces avec erreurs explicites et reprise a la barre pour la famille chameau, acteur direct du volet 177.`noutils: chameaugate_run, chameaugate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/chameaugate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "chameaugatekit"
 const NOM_KIT: String = "chameaugatekit"
 const MODEL_FILE: String = "CHAMEAUGATEKIT"
 const VERSION_KIT: String = "18665"
-const CHEMIN_GD: String = "ia/chameau/chameaugate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/chameau/chameaugate.gd"
 const OUTIL_T1: String = "chameaugate_run"
 const OUTIL_T2: String = "chameaugate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/chameau/chameaugate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/chameau/chameaugate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("chameaugate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("chameaugate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/chameau/chameaugate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/chameau/chameaugate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("chameaugate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("chameaugate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 17666 : " + ($DefautsMono -join ", "))
 	exit 1

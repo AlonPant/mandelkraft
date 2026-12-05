@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PlanMock = @'
-# ai/core/planmockkit.gd - classe PlanMock - planmockkit - OUTILS - v18b-2817
+# addons/mandelkrafter/ai/core/planmockkit.gd - classe PlanMock - planmockkit - OUTILS - v18b-2817
 # OUTILS : metier historique conserve en classe interne MetierPlanMock,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/planmockkit.gd" $PlanMock
+Write-FileUtf8 "addons/mandelkrafter/ai/core/planmockkit.gd" $PlanMock
 Write-FileUtf8 "tests/planmockkit_test.gd" $PlanMockTest
 
 $AllScripts = @($PlanMock, $PlanMockTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $PlanMock.Contains("func run(") -or -not $PlanMock.Contains("func rappo
 if (-not $PlanMock.Contains("class MetierPlanMock:")) { $problemes++; Write-Host "[PLANMOCKKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($PlanMock.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[PLANMOCKKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($PlanMockTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PLANMOCKKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PlanMock, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PLANMOCKKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PlanMock, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PLANMOCKKIT] err meth ($nmeth != 13)" }
 if (-not $PlanMock.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PLANMOCKKIT] err plafond" }
 $indm = ([regex]::Matches($PlanMock, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PLANMOCKKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PlanMockTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PLANMOCKKIT] err indentation test ($indt)" }

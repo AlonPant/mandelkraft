@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Lineage = @'
-# ai/tools/lineage.gd - classe Lineage - Kit 493 lineagekit - lot 50 - GOUVERNANCE FINALE ET EPILOGUE - v1-2
+# addons/mandelkrafter/ai/tools/lineage.gd - classe Lineage - Kit 493 lineagekit - lot 50 - GOUVERNANCE FINALE ET EPILOGUE - v1-2
 # lignee : dependances de creation, detection de cycles, ordre de chargement.
 class_name Lineage
 extends RefCounted
@@ -336,6 +336,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/tools/lineage.gd" $Lineage
 Write-FileUtf8 "tests/lineagekit_test.gd" $LineageTest
 
 $AllScripts = @($Lineage, $LineageTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[LINEAGEKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[LINEAGEKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[LINEAGEKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[LINEAGEKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[LINEAGEKIT] err crochets ($oc / $fc)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[LINEAGEKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[LINEAGEKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[LINEAGEKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[LINEAGEKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[LINEAGEKIT] err crochets ($oc / $fc)" } }
 if ($problemes -gt 0) { Write-Host "[LINEAGEKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[LINEAGEKIT] v1-2 termine : module + test + verification OK - 10 tests"

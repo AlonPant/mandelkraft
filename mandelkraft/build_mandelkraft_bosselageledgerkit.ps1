@@ -1,10 +1,14 @@
 # Mandelkraft - volet 59 - kit 5826/6000 - lot 583
 # Fiche : metier bosselageledger : livres trumeau : livres D : bosselagedrills
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : BOSSELAGELEDGERKIT et ext_mark_1 attends, CheminGD ia/livre de suivi de bosselages de fer blanc/bosselageledger.gd sans double ia/
+# Endnote r2 : BOSSELAGELEDGERKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/livre de suivi de bosselages de fer blanc/bosselageledger.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -14,8 +18,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
-$DossierEcriture = Split-Path -Parent $Chemin
-if (-not [string]::IsNullOrEmpty($DossierEcriture) -and -not (Test-Path -LiteralPath $DossierEcriture)) { New-Item -ItemType Directory -Force -Path $DossierEcriture | Out-Null }
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -26,13 +30,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/livre de suivi de bosselages de fer blanc/bosselageledger.gd"
-$NomFiche = "fiches/bosselageledger.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/livre de suivi de bosselages de fer blanc/bosselageledger.gd"
+$NomFiche = "docs/fiches/bosselageledger.md"
 Write-Host "== build bosselageledgerkit (kit 5826/6000, volet 59, lot 583, r2 6825) =="
-New-Item -ItemType Directory -Force -Path "ia/livre de suivi de bosselages de fer blanc", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/livre de suivi de bosselages de fer blanc", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale bosselageledger : metier bosselageledger : livres trumeau : livres D : bosselagedrills
-# Script genere par build_mandelkraft_bosselageledgerkit.ps1 (r2 6825) : ia/livre de suivi de bosselages de fer blanc/bosselageledger.gd
+# Script genere par build_mandelkraft_bosselageledgerkit.ps1 (r2 6825) : addons/mandelkrafter/ai/kits/livre de suivi de bosselages de fer blanc/bosselageledger.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -140,7 +144,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit bosselageledgerkit volet 59 lot 583 ver 6825")
 	lignes.append("resume : metier bosselageledger : livres trumeau : livres D : bosselagedrills")
-	lignes.append("chemin : ia/livre de suivi de bosselages de fer blanc/bosselageledger.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/livre de suivi de bosselages de fer blanc/bosselageledger.gd")
 	lignes.append("commande : /bosselageledger")
 	return String(String.chr(10)).join(lignes)
 
@@ -319,7 +323,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -328,7 +332,7 @@ func self_test() -> Dictionary:
 # note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
 # test bosselageledger_sync : ok attendu, resultat complet
 func test_bosselageledger_sync() -> bool:
-	var out = run({"methode": "bosselageledger_sync", "probe": "probe alpha", "boucle": 4})
+	var out := run({"methode": "bosselageledger_sync", "probe": "probe alpha", "boucle": 4})
 	if not bool(out.get("ok", false)):
 		return false
 	return out.has("resultat")
@@ -425,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit bosselageledgerkit volet 59 lot 583`nresume : metier bosselageledger : livres trumeau : livres D : bosselagedrills`nchemin : ia/livre de suivi de bosselages de fer blanc/bosselageledger.gd`nversion : 6825`n"
+$TxtFiche = "kit bosselageledgerkit volet 59 lot 583`nresume : metier bosselageledger : livres trumeau : livres D : bosselagedrills`nchemin : addons/mandelkrafter/ai/kits/livre de suivi de bosselages de fer blanc/bosselageledger.gd`nversion : 6825`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 5826 r2 6825 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

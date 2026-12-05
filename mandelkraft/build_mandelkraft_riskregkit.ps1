@@ -6,7 +6,7 @@
 # ============================================================
 # Role : registre des risques ; risques declares avec probabilite et impact qualitatifs ; suivi des mitigations
 # Fichiers generes :
-#   - ai/core/risk_reg.gd (RiskReg, class_name RiskRegKit)
+#   - addons/mandelkrafter/ai/core/risk_reg.gd (RiskReg, class_name RiskRegKit)
 #   - tests/riskregkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : riskreg_add, riskreg_review
 # Commande : /riskreg
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -304,11 +306,11 @@ func explique() -> Array:
 	lignes.append("risques declares avec probabilite et impact qualitatifs ; suivi des mitigations")
 	lignes.append("insere via riskreg_add : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /riskreg ; fichiers : ai/core/risk_reg.gd et tests/riskregkit_test.gd")
+	lignes.append("commande /riskreg ; fichiers : addons/mandelkrafter/ai/core/risk_reg.gd et tests/riskregkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/risk_reg.gd", "tests/riskregkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/risk_reg.gd", "tests/riskregkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -398,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/risk_reg.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/risk_reg.gd" $core
 Write-FileUtf8 "tests/riskregkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/risk_reg.gd", "tests/riskregkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/risk_reg.gd", "tests/riskregkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

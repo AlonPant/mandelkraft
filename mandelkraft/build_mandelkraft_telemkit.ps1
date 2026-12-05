@@ -8,7 +8,7 @@
 #  build_mandelkraft_logkit.ps1 doit etre SUPPRIME du dossier de build.
 #  execute par build_mandelkraft_base.ps1. n ecrase jamais un fichier existant.
 #  contenu :
-#   - addons/mandelkrafter/ai/core/telemetry.gd : Telemetry (class_name, RefCounted) :
+#   - addons/mandelkrafter/ai/core/telemetry.gd : TelemTelemetry (class_name, RefCounted) :
 #     * telemetrie de l IDE : tampons circulaires PRE-ALLOUES par metrique
 #       (fenetre 256 echantillons, ecriture O(1), AUCUNE allocation par
 #       enregistrement), compteurs entiers, moyennes par fenetre glissante ;
@@ -34,6 +34,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[TELEMKIT] installation du module telemetrie + metriques v6.33..." -ForegroundColor Cyan
@@ -52,10 +54,10 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
 }
 
 # ---------------------------------------------------------------------------
-# 1. telemetry.gd : tampons circulaires de metriques (class_name Telemetry)
+# 1. telemetry.gd : tampons circulaires de metriques (class_name TelemTelemetry)
 # ---------------------------------------------------------------------------
-$Telemetry = @'
-class_name Telemetry
+$TelemTelemetry = @'
+class_name TelemTelemetry
 extends RefCounted
 
 ## telemetrie de l IDE : tampons circulaires pre-alloues par metrique
@@ -72,13 +74,13 @@ const MAX_COMPTEURS: int = 16
 const FENETRE: int = 256
 const TMP_SUFFIX: String = ".tmp"
 
-static var _shared_inst: Telemetry = null
+static var _shared_inst: TelemTelemetry = null
 
-static func shared() -> Telemetry:
+static func shared() -> TelemTelemetry:
 	## instance unique partagee (motif heavy_runner) : metriques standard
 	## fps et ram_mo declarees a la creation.
 	if _shared_inst == null:
-		_shared_inst = Telemetry.new()
+		_shared_inst = TelemTelemetry.new()
 		_shared_inst.declare("fps")
 		_shared_inst.declare("ram_mo")
 	return _shared_inst
@@ -229,7 +231,7 @@ func metrics() -> PackedStringArray:
 		out.append(String(cle))
 	return out
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/telemetry.gd" $Telemetry
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/telemetry.gd" $TelemTelemetry
 
 # ---------------------------------------------------------------------------
 # 2. tests/telemetry_test.gd : 7 tests headless (instance isolee, dossier
@@ -237,7 +239,7 @@ Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/telemetry.gd" $Telemetry
 # ---------------------------------------------------------------------------
 $TelemetryTest = @'
 extends RefCounted
-## tests de Telemetry : declaration, bouclage du tampon circulaire,
+## tests de TelemTelemetry : declaration, bouclage du tampon circulaire,
 ## compteurs, metrique inconnue, plafond, instantane, vidage atomique.
 
 const TMP: String = "user://tmp_telemetry_test/"
@@ -1544,7 +1546,7 @@ Write-FileUtf8 "$TargetDir/tests/journal_store_test.gd" $JournalStoreTest
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe
 # ---------------------------------------------------------------------------
-$AllScripts = @($Telemetry, $TelemetryTest, $MetricsStore, $MetricsStoreTest, $LogKit, $TestLog, $BatchExec, $BatchExecTest, $LiveLog, $LiveLogTest, $PathGuard, $PathGuardTest, $JournalStore, $JournalStoreTest)
+$AllScripts = @($TelemTelemetry, $TelemetryTest, $MetricsStore, $MetricsStoreTest, $LogKit, $TestLog, $BatchExec, $BatchExecTest, $LiveLog, $LiveLogTest, $PathGuard, $PathGuardTest, $JournalStore, $JournalStoreTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count

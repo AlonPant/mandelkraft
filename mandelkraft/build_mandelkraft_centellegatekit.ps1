@@ -1,12 +1,14 @@
 # Mandelkraft - volet 145 - kit 14448/15000 - lot 1445
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier centellegate : Centelles de poteau : porte d acces avec erreurs explicites et reprise a la barre pour la famille centelle, acteur direct du volet 145.
-# CheminGD : ia/centelle/centellegate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/centelle/centellegate.gd
 # TOOLs : centellegate_run, centellegate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/centelle", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14448`nvolet: 145`nlot: 1445`nnomkit: centellegatekit`ngdb: centellegate`nchemin: ia/centelle/centellegate.gd`nversion: 15447`nden: 15000`nresume: metier centellegate : Centelles de poteau : porte d acces avec erreurs explicites et reprise a la barre pour la famille centelle, acteur direct du volet 145.`noutils: centellegate_run, centellegate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/centellegate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/centelle", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14448`nvolet: 145`nlot: 1445`nnomkit: centellegatekit`ngdb: centellegate`nchemin: addons/mandelkrafter/ai/kits/centelle/centellegate.gd`nversion: 15447`nden: 15000`nresume: metier centellegate : Centelles de poteau : porte d acces avec erreurs explicites et reprise a la barre pour la famille centelle, acteur direct du volet 145.`noutils: centellegate_run, centellegate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/centellegate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "centellegatekit"
 const NOM_KIT: String = "centellegatekit"
 const MODEL_FILE: String = "CENTELLEGATEKIT"
 const VERSION_KIT: String = "15447"
-const CHEMIN_GD: String = "ia/centelle/centellegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/centelle/centellegate.gd"
 const OUTIL_T1: String = "centellegate_run"
 const OUTIL_T2: String = "centellegate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/centelle/centellegate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/centelle/centellegate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("centellegate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("centellegate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/centelle/centellegate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/centelle/centellegate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("centellegate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("centellegate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 14448 : " + ($DefautsMono -join ", "))
 	exit 1

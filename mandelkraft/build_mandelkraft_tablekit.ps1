@@ -1,5 +1,5 @@
 # ============================================================================
-#  v6.53 : correction : json_path.gd has() appelait get(data, chemin) non qualifie,
+#  v6.53 : correction : json_path_table.gd has() appelait get(data, chemin) non qualifie,
 #  resolu par le parseur comme Object.get (1 argument max) -> Parse Error ligne 48
 #  erreur Too many arguments for get() call, ligne 48 : remplacee par l appel explicite get_valeur(data, chemin).
 #  RE-COPIER ce monolithe.
@@ -24,6 +24,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[TABLEKIT] installation du module tableaux texte v6.40..." -ForegroundColor Cyan
@@ -452,12 +454,12 @@ Write-FileUtf8 "$TargetDir/tests/csv_kit_test.gd" $CsvKitTest
 
 
 # --- sections fusionnees depuis build_mandelkraft_jsonpathkit.ps1 (contenu byte-exact, v6.42) ---
-# 1. json_path.gd : lecture pointee de structures JSON (class_name JsonPath)
+# 1. json_path_table.gd : lecture pointee de structures JSON (class_name TableJsonPath)
 # ---------------------------------------------------------------------------
-$JsonPath = @'
-class_name JsonPath
+$TableJsonPath = @'
+class_name TableJsonPath
 extends RefCounted
-## JsonPath : lecture pointee d une structure JSON en memoire. le chemin
+## TableJsonPath : lecture pointee d une structure JSON en memoire. le chemin
 ## "missions.0.nom" descend dans les Dictionary par cle et dans les Array
 ## par index numerique. plafonds stricts (12 segments, 32 caracteres par
 ## segment). parse lit un fichier JSON (absent ou corrompu = echec explique).
@@ -522,15 +524,15 @@ func report(r: Dictionary) -> String:
 		return "json : ERREUR : " + String(r.get("error", ""))
 	return "json : " + JSON.stringify(r.get("valeur"), "  ")
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/json_path.gd" $JsonPath
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/json_path_table.gd" $TableJsonPath
 
 # ---------------------------------------------------------------------------
-# 2. tests/json_path_test.gd : 8 tests headless (fichier temporaire
+# 2. tests/json_path_table_test.gd : 8 tests headless (fichier temporaire
 #    user:// nettoye, aucun reseau).
 # ---------------------------------------------------------------------------
 $JsonPathTest = @'
 extends RefCounted
-## tests de JsonPath : descente simple, index de tableau, combinaison,
+## tests de TableJsonPath : descente simple, index de tableau, combinaison,
 ## erreurs (cle absente, index hors bornes, non numerique), plafonds,
 ## parse de fichier, fichier corrompu, has.
 
@@ -540,7 +542,7 @@ var echantillon: Dictionary = {"projet": {"nom": "mandelkraft", "kits": ["a", "b
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/json_path.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/json_path_table.gd")
 	g.reload()
 	return g.new()
 
@@ -635,12 +637,12 @@ func test_parse_corrompu() -> String:
 	_clean()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/json_path_test.gd" $JsonPathTest
+Write-FileUtf8 "$TargetDir/tests/json_path_table_test.gd" $JsonPathTest
 
 # ---------------------------------------------------------------------------
 # 3. verification du monolithe
 # ---------------------------------------------------------------------------
-$AllScripts = @($TableTool, $TableToolTest, $CsvKit, $CsvKitTest, $JsonPath,$JsonPathTest)
+$AllScripts = @($TableTool, $TableToolTest, $CsvKit, $CsvKitTest, $TableJsonPath,$JsonPathTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count

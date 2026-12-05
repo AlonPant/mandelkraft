@@ -9,7 +9,7 @@
 #        systeme et outils, comparaison de deux versions (lignes
 #        ajoutees / retirees), retour arriere, plafonds.
 # Fichiers generes :
-#   - ai/tools/prompt_vers.gd    (PromptVers, class_name PromptVersKit)
+#   - addons/mandelkrafter/ai/tools/prompt_vers.gd    (PromptVers, class_name PromptVersKit)
 #   - tests/prompt_vers_test.gd  (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : promptvers_save, promptvers_diff
 # Commande : /promptvers
@@ -34,6 +34,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -140,7 +142,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "promptverskit", "version": "1.3", "classe": "PromptVersKit", "fichiers": ["ai/tools/prompt_vers.gd", "tests/prompt_vers_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "promptverskit", "version": "1.3", "classe": "PromptVersKit", "fichiers": ["addons/mandelkrafter/ai/tools/prompt_vers.gd", "tests/prompt_vers_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -257,12 +259,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/prompt_vers.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/prompt_vers.gd" $core
 Write-FileUtf8 "tests/prompt_vers_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/prompt_vers.gd", "tests/prompt_vers_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/prompt_vers.gd", "tests/prompt_vers_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

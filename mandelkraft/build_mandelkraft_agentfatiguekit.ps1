@@ -35,7 +35,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentFatigue = @'
-# ai/core/agent_fatigue.gd - classe AgentFatigue - Kit 473 agentfatiguekit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_fatigue.gd - classe AgentFatigue - Kit 473 agentfatiguekit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # fatigue : tours suivis, erreurs comptees, seuil de pause, reprise, horloge injectable.
 class_name AgentFatigue
 extends RefCounted
@@ -362,6 +362,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/agent_fatigue.gd" $AgentFatigue
 Write-FileUtf8 "tests/agentfatiguekit_test.gd" $AgentFatigueTest
 
 $AllScripts = @($AgentFatigue, $AgentFatigueTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[AGENTFATIGUEKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[AGENTFATIGUEKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[AGENTFATIGUEKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[AGENTFATIGUEKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[AGENTFATIGUEKIT] err crochets ($oc / $fc)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[AGENTFATIGUEKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[AGENTFATIGUEKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[AGENTFATIGUEKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[AGENTFATIGUEKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[AGENTFATIGUEKIT] err crochets ($oc / $fc)" } }
 if ($problemes -gt 0) { Write-Host "[AGENTFATIGUEKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[AGENTFATIGUEKIT] v1-2 termine : module + test + verification OK - 10 tests"

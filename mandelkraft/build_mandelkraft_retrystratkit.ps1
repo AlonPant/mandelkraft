@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $RetryStrat = @'
-# ai/core/retry_strat.gd - classe RetryStrat - Kit 126 retrystratkit - lot 13 - IA V2 - QUALITE - v6-63
+# addons/mandelkrafter/ai/core/retry_strat.gd - classe RetryStrat - Kit 126 retrystratkit - lot 13 - IA V2 - QUALITE - v6-63
 # strategie de relance : classes d erreurs avec delai de base,
 # doublement exponentiel plafonne a 30 s, budget relances par classe,
 # arret propre pour la classe budget, sans reseau.
@@ -176,6 +176,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/retry_strat.gd" $RetryStrat
 Write-FileUtf8 "tests/retrystratkit_test.gd" $RetryStratTest
 
 $AllScripts = @($RetryStrat, $RetryStratTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[RETRYSTRATKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[RETRYSTRATKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[RETRYSTRATKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[RETRYSTRATKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[RETRYSTRATKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[RETRYSTRATKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[RETRYSTRATKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[RETRYSTRATKIT] v6-63 termine : module + test + verification OK - 10 tests"

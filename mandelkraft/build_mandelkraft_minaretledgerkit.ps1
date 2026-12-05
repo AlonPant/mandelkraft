@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13717"
 $MF = "MINARETLEDGERKIT"
-$CheminGd = "ia/minaret/minaretledger.gd"
-New-Item -ItemType Directory -Force -Path "ia/minaret", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/minaret/minaretledger.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/minaret", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13717`nver=14716`nden=14000`nlot=1372.6`nvolet=138`nnomkit=minaretledgerkit`ngdb=minaretledger`ncls=MINARETLEDGERKIT`nchemin=$CheminGd`nresume=metier minaretledger : Minarets de pastille : etat des evenements horodate pour la famille minaret, acteur direct du volet 138.`n"
-Write-FileUtf8Kraft -Chemin "fiches/minaretledger.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/minaretledger.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "minaretledgerkit"
 const MF_KIT: String = "MINARETLEDGERKIT"
 const VER_KIT: String = "14716"
 const GDB_KIT: String = "minaretledger"
-const CHEMIN_GD: String = "ia/minaret/minaretledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/minaret/minaretledger.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("minaretledger_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("minaretledger_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/minaret/minaretledger.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/minaret/minaretledger.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13717/14000 - lot 1372.6 - volet 138 - minaretledgerkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/minaret/minaretledger.gd + fiches/minaretledger.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/minaret/minaretledger.gd + docs/fiches/minaretledger.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 138 lot 1372.6, chainage r3 vers le lot suivant.

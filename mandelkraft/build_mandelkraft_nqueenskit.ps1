@@ -17,7 +17,7 @@
 #        if not bool(nq_res.get("ok", false)):
 #            return "ERROR: " + String(nq_res.get("error", ""))
 #        return "OK: " + String(nq_res.get("resultat", ""))
-#    "nqueens_count": (meme pattern avec ai/tools/nqueens_count.gd)
+#    "nqueens_count": (meme pattern avec addons/mandelkrafter/ai/tools/nqueens_count.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_nqueenskit-v1-0"
@@ -31,6 +31,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[NQUEENSKIT] installation du module n reines v1.0..." -ForegroundColor Cyan

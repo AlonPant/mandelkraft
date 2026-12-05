@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PayloadCompact = @'
-# ai/net/payload_compact.gd - classe PayloadCompact - Kit 444 payloadcompactkit - lot 45 - RESEAU LOCAL V3 - v1-2
+# addons/mandelkrafter/ai/net/payload_compact.gd - classe PayloadCompact - Kit 444 payloadcompactkit - lot 45 - RESEAU LOCAL V3 - v1-2
 # compactage : deduplication des blocs repetes, gain mesure en octets, stats cumulees.
 class_name PayloadCompact
 extends RefCounted
@@ -339,6 +339,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/net/payload_compact.gd" $PayloadCompact
 Write-FileUtf8 "tests/payloadcompactkit_test.gd" $PayloadCompactTest
 
 $AllScripts = @($PayloadCompact, $PayloadCompactTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[PAYLOADCOMPACTKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[PAYLOADCOMPACTKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[PAYLOADCOMPACTKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[PAYLOADCOMPACTKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[PAYLOADCOMPACTKIT] err crochets ($oc / $fc)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[PAYLOADCOMPACTKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[PAYLOADCOMPACTKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[PAYLOADCOMPACTKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[PAYLOADCOMPACTKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[PAYLOADCOMPACTKIT] err crochets ($oc / $fc)" } }
 if ($problemes -gt 0) { Write-Host "[PAYLOADCOMPACTKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[PAYLOADCOMPACTKIT] v1-2 termine : module + test + verification OK - 10 tests"

@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $StickyHead = @'
-# ui/core/sticky_head.gd - classe StickyHead - Kit 1716 stickyheadkit - lot 172 - INTERFACE - v18b-2715
+# addons/mandelkrafter/ui/core/sticky_head.gd - classe StickyHead - Kit 1716 stickyheadkit - lot 172 - INTERFACE - v18b-2715
 # # chaine ordonnee d etapes : items relies dans l ordre, premiere et
 # # derniere etape mises en avant ; aucun reseau.
 # v18b-2715 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -509,7 +509,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/core/sticky_head.gd" $StickyHead
+Write-FileUtf8 "addons/mandelkrafter/ui/core/sticky_head.gd" $StickyHead
 Write-FileUtf8 "tests/stickyheadkit_test.gd" $StickyHeadTest
 
 $AllScripts = @($StickyHead, $StickyHeadTest); $problemes = 0
@@ -519,7 +519,7 @@ if (-not $StickyHead.Contains("class_name StickyHead")) { $problemes++; Write-Ho
 if (-not $StickyHead.Contains("extends RefCounted") -or -not $StickyHeadTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[STICKYHEAD] err heritage" }
 if (-not $StickyHead.Contains("func run(") -or -not $StickyHead.Contains("func rapport(") -or -not $StickyHead.Contains("func self_test(")) { $problemes++; Write-Host "[STICKYHEAD] err squelette" }
 $ntests = ([regex]::Matches($StickyHeadTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[STICKYHEAD] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($StickyHead, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[STICKYHEAD] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($StickyHead, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[STICKYHEAD] err meth ($nmeth != 13)" }
 if (-not $StickyHead.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[STICKYHEAD] err plafond" }
 $indm = ([regex]::Matches($StickyHead, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[STICKYHEAD] err indentation module ($indm)" }
 $indt = ([regex]::Matches($StickyHeadTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[STICKYHEAD] err indentation test ($indt)" }

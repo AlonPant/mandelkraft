@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 262/300 - lot 27
 # build_mandelkraft_workspacekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Workspace - fichier : ai/ui/workspace.gd
+# Classe : Workspace - fichier : addons/mandelkrafter/ai/ui/workspace.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -11,9 +11,12 @@ param(
 	[string]$Repertoire = 'mandelkraft'
 )
 $ErrorActionPreference = 'Stop'
+$RacineSocleV6 = $PSScriptRoot
+Set-Location -LiteralPath $RacineSocleV6
+[System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_workspacekit'
 $NomFichierGD = 'workspace.gd'
-$CheminGD = Join-Path $Repertoire 'ai/ui'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/ui'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('workspace.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -352,9 +355,9 @@ $ContenuGD = $ContenuGD.Replace("`r`n", "`n").Replace("`n", "`r`n")
 $DocMd = $DocMd.Replace("`r`n", "`n").Replace("`n", "`r`n")
 $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
-	[System.IO.File]::WriteAllText($CheminCompletGD, $(if ($ContenuGD.EndsWith("`n")) { $ContenuGD } else { $ContenuGD + "`n" }), $Encodage)
+	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	[System.IO.File]::WriteAllText($CheminDoc, $(if ($DocMd.EndsWith("`n")) { $DocMd } else { $DocMd + "`n" }), $Encodage)
+	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'verification v11.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length

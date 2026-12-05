@@ -1,12 +1,14 @@
 # Mandelkraft - volet 167 - kit 16658/17000 - lot 1666
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier breloquelog : Breloques de chatelaine : journal avec rotation et lecture rejouable pour la famille breloque, acteur direct du volet 167.
-# CheminGD : ia/breloque/breloquelog.gd
+# CheminGD : addons/mandelkrafter/ai/kits/breloque/breloquelog.gd
 # TOOLs : breloquelog_run, breloquelog_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/breloque", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16658`nvolet: 167`nlot: 1666`nnomkit: breloquelogkit`ngdb: breloquelog`nchemin: ia/breloque/breloquelog.gd`nversion: 17657`nden: 17000`nresume: metier breloquelog : Breloques de chatelaine : journal avec rotation et lecture rejouable pour la famille breloque, acteur direct du volet 167.`noutils: breloquelog_run, breloquelog_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/breloquelog.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/breloque", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16658`nvolet: 167`nlot: 1666`nnomkit: breloquelogkit`ngdb: breloquelog`nchemin: addons/mandelkrafter/ai/kits/breloque/breloquelog.gd`nversion: 17657`nden: 17000`nresume: metier breloquelog : Breloques de chatelaine : journal avec rotation et lecture rejouable pour la famille breloque, acteur direct du volet 167.`noutils: breloquelog_run, breloquelog_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/breloquelog.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "breloquelogkit"
 const NOM_KIT: String = "breloquelogkit"
 const MODEL_FILE: String = "BRELOQUELOGKIT"
 const VERSION_KIT: String = "17657"
-const CHEMIN_GD: String = "ia/breloque/breloquelog.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/breloque/breloquelog.gd"
 const OUTIL_T1: String = "breloquelog_run"
 const OUTIL_T2: String = "breloquelog_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/breloque/breloquelog.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/breloque/breloquelog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("breloquelog_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("breloquelog_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/breloque/breloquelog.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/breloque/breloquelog.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("breloquelog_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("breloquelog_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16658 : " + ($DefautsMono -join ", "))
 	exit 1

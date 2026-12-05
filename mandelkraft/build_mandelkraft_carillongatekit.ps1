@@ -1,12 +1,14 @@
 # Mandelkraft - volet 190 - kit 18993/19000 - lot 1900
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier carillongate : Carillons de clocher : porte d acces avec erreurs explicites et reprise a la barre pour la famille carillon, acteur direct du volet 190.
-# CheminGD : ia/carillon/carillongate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/carillon/carillongate.gd
 # TOOLs : carillongate_run, carillongate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/carillon", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18993`nvolet: 190`nlot: 1900`nnomkit: carillongatekit`ngdb: carillongate`nchemin: ia/carillon/carillongate.gd`nversion: 19992`nden: 19000`nresume: metier carillongate : Carillons de clocher : porte d acces avec erreurs explicites et reprise a la barre pour la famille carillon, acteur direct du volet 190.`noutils: carillongate_run, carillongate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/carillongate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/carillon", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18993`nvolet: 190`nlot: 1900`nnomkit: carillongatekit`ngdb: carillongate`nchemin: addons/mandelkrafter/ai/kits/carillon/carillongate.gd`nversion: 19992`nden: 19000`nresume: metier carillongate : Carillons de clocher : porte d acces avec erreurs explicites et reprise a la barre pour la famille carillon, acteur direct du volet 190.`noutils: carillongate_run, carillongate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/carillongate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "carillongatekit"
 const NOM_KIT: String = "carillongatekit"
 const MODEL_FILE: String = "CARILLONGATEKIT"
 const VERSION_KIT: String = "19992"
-const CHEMIN_GD: String = "ia/carillon/carillongate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/carillon/carillongate.gd"
 const OUTIL_T1: String = "carillongate_run"
 const OUTIL_T2: String = "carillongate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/carillon/carillongate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/carillon/carillongate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("carillongate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("carillongate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/carillon/carillongate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/carillon/carillongate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("carillongate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("carillongate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18993 : " + ($DefautsMono -join ", "))
 	exit 1

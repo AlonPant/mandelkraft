@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13941"
 $MF = "PLACAGEFOLDKIT"
-$CheminGd = "ia/placage/placagefold.gd"
-New-Item -ItemType Directory -Force -Path "ia/placage", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/placage/placagefold.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/placage", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13941`nver=14940`nden=14000`nlot=1395`nvolet=140`nnomkit=placagefoldkit`ngdb=placagefold`ncls=PLACAGEFOLDKIT`nchemin=$CheminGd`nresume=metier placagefold : Placages de stuc : pliage de cas identiques avec consommation pour la famille placage, acteur direct du volet 140.`n"
-Write-FileUtf8Kraft -Chemin "fiches/placagefold.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/placagefold.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "placagefoldkit"
 const MF_KIT: String = "PLACAGEFOLDKIT"
 const VER_KIT: String = "14940"
 const GDB_KIT: String = "placagefold"
-const CHEMIN_GD: String = "ia/placage/placagefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/placage/placagefold.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("placagefold_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("placagefold_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/placage/placagefold.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/placage/placagefold.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13941/14000 - lot 1395 - volet 140 - placagefoldkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/placage/placagefold.gd + fiches/placagefold.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/placage/placagefold.gd + docs/fiches/placagefold.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 140 lot 1395, chainage r3 vers le lot suivant.

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13411"
 $MF = "FRITTEGATEKIT"
-$CheminGd = "ia/fritte/frittegate.gd"
-New-Item -ItemType Directory -Force -Path "ia/fritte", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/fritte/frittegate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/fritte", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13411`nver=14410`nden=14000`nlot=1342`nvolet=135`nnomkit=frittegatekit`ngdb=frittegate`ncls=FRITTEGATEKIT`nchemin=$CheminGd`nresume=metier frittegate : Frittes de gamboge : porte d acces avec erreurs explicites et reprise a la barre pour la famille fritte, acteur direct du volet 135.`n"
-Write-FileUtf8Kraft -Chemin "fiches/frittegate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/frittegate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "frittegatekit"
 const MF_KIT: String = "FRITTEGATEKIT"
 const VER_KIT: String = "14410"
 const GDB_KIT: String = "frittegate"
-const CHEMIN_GD: String = "ia/fritte/frittegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/fritte/frittegate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("frittegate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("frittegate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/fritte/frittegate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/fritte/frittegate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13411/14000 - lot 1342 - volet 135 - frittegatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/fritte/frittegate.gd + fiches/frittegate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/fritte/frittegate.gd + docs/fiches/frittegate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 135 lot 1342, chainage r3 vers le lot suivant.

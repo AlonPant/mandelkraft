@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $RowGroup = @'
-# ui/core/row_group.gd - classe RowGroup - Kit 1713 rowgroupkit - lot 172 - INTERFACE - v18b-2712
+# addons/mandelkrafter/ui/core/row_group.gd - classe RowGroup - Kit 1713 rowgroupkit - lot 172 - INTERFACE - v18b-2712
 # # regroupement des items en bacs nommes ou numeriques, sous-totaux et
 # # pointe de charge ; recalcul a chaque appel, aucun reseau.
 # v18b-2712 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -552,7 +552,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/core/row_group.gd" $RowGroup
+Write-FileUtf8 "addons/mandelkrafter/ui/core/row_group.gd" $RowGroup
 Write-FileUtf8 "tests/rowgroupkit_test.gd" $RowGroupTest
 
 $AllScripts = @($RowGroup, $RowGroupTest); $problemes = 0
@@ -562,7 +562,7 @@ if (-not $RowGroup.Contains("class_name RowGroup")) { $problemes++; Write-Host "
 if (-not $RowGroup.Contains("extends RefCounted") -or -not $RowGroupTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[ROWGROUP] err heritage" }
 if (-not $RowGroup.Contains("func run(") -or -not $RowGroup.Contains("func rapport(") -or -not $RowGroup.Contains("func self_test(")) { $problemes++; Write-Host "[ROWGROUP] err squelette" }
 $ntests = ([regex]::Matches($RowGroupTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[ROWGROUP] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($RowGroup, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[ROWGROUP] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($RowGroup, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[ROWGROUP] err meth ($nmeth != 13)" }
 if (-not $RowGroup.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[ROWGROUP] err plafond" }
 $indm = ([regex]::Matches($RowGroup, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[ROWGROUP] err indentation module ($indm)" }
 $indt = ([regex]::Matches($RowGroupTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[ROWGROUP] err indentation test ($indt)" }

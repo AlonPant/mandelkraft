@@ -1,12 +1,14 @@
 # Mandelkraft - volet 189 - kit 18874/19000 - lot 1888
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier camaieuseal : Camaieus de grisaille : registre canonique signe pour la famille camaieu, acteur direct du volet 189.
-# CheminGD : ia/camaieu/camaieuseal.gd
+# CheminGD : addons/mandelkrafter/ai/kits/camaieu/camaieuseal.gd
 # TOOLs : camaieuseal_run, camaieuseal_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/camaieu", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18874`nvolet: 189`nlot: 1888`nnomkit: camaieusealkit`ngdb: camaieuseal`nchemin: ia/camaieu/camaieuseal.gd`nversion: 19873`nden: 19000`nresume: metier camaieuseal : Camaieus de grisaille : registre canonique signe pour la famille camaieu, acteur direct du volet 189.`noutils: camaieuseal_run, camaieuseal_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/camaieuseal.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/camaieu", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18874`nvolet: 189`nlot: 1888`nnomkit: camaieusealkit`ngdb: camaieuseal`nchemin: addons/mandelkrafter/ai/kits/camaieu/camaieuseal.gd`nversion: 19873`nden: 19000`nresume: metier camaieuseal : Camaieus de grisaille : registre canonique signe pour la famille camaieu, acteur direct du volet 189.`noutils: camaieuseal_run, camaieuseal_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/camaieuseal.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "camaieusealkit"
 const NOM_KIT: String = "camaieusealkit"
 const MODEL_FILE: String = "CAMAIEUSEALKIT"
 const VERSION_KIT: String = "19873"
-const CHEMIN_GD: String = "ia/camaieu/camaieuseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/camaieu/camaieuseal.gd"
 const OUTIL_T1: String = "camaieuseal_run"
 const OUTIL_T2: String = "camaieuseal_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/camaieu/camaieuseal.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/camaieu/camaieuseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("camaieuseal_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("camaieuseal_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/camaieu/camaieuseal.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/camaieu/camaieuseal.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("camaieuseal_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("camaieuseal_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18874 : " + ($DefautsMono -join ", "))
 	exit 1

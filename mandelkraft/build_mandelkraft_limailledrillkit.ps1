@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13654"
 $MF = "LIMAILLEDRILLKIT"
-$CheminGd = "ia/limaille/limailledrill.gd"
-New-Item -ItemType Directory -Force -Path "ia/limaille", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/limaille/limailledrill.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/limaille", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13654`nver=14653`nden=14000`nlot=1366.3`nvolet=137`nnomkit=limailledrillkit`ngdb=limailledrill`ncls=LIMAILLEDRILLKIT`nchemin=$CheminGd`nresume=metier limailledrill : Limailles de niche : exercice complet de bout en bout avec rapport pour la famille limaille, acteur direct du volet 137.`n"
-Write-FileUtf8Kraft -Chemin "fiches/limailledrill.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/limailledrill.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "limailledrillkit"
 const MF_KIT: String = "LIMAILLEDRILLKIT"
 const VER_KIT: String = "14653"
 const GDB_KIT: String = "limailledrill"
-const CHEMIN_GD: String = "ia/limaille/limailledrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/limaille/limailledrill.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("limailledrill_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("limailledrill_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/limaille/limailledrill.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/limaille/limailledrill.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13654/14000 - lot 1366.3 - volet 137 - limailledrillkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/limaille/limailledrill.gd + fiches/limailledrill.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/limaille/limailledrill.gd + docs/fiches/limailledrill.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 137 lot 1366.3, chainage r3 vers le lot suivant.

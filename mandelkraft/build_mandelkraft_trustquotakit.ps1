@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $TrustQuota = @'
-# ai/core/trustquotakit.gd - classe TrustQuota - trustquotakit - QUALITE ET SECURITE - v18b-2830
+# addons/mandelkrafter/ai/core/trustquotakit.gd - classe TrustQuota - trustquotakit - QUALITE ET SECURITE - v18b-2830
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierTrustQuota,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/trustquotakit.gd" $TrustQuota
+Write-FileUtf8 "addons/mandelkrafter/ai/core/trustquotakit.gd" $TrustQuota
 Write-FileUtf8 "tests/trustquotakit_test.gd" $TrustQuotaTest
 
 $AllScripts = @($TrustQuota, $TrustQuotaTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $TrustQuota.Contains("func run(") -or -not $TrustQuota.Contains("func r
 if (-not $TrustQuota.Contains("class MetierTrustQuota:")) { $problemes++; Write-Host "[TRUSTQUOTAKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($TrustQuota.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[TRUSTQUOTAKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($TrustQuotaTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[TRUSTQUOTAKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($TrustQuota, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TRUSTQUOTAKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($TrustQuota, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TRUSTQUOTAKIT] err meth ($nmeth != 13)" }
 if (-not $TrustQuota.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[TRUSTQUOTAKIT] err plafond" }
 $indm = ([regex]::Matches($TrustQuota, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[TRUSTQUOTAKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($TrustQuotaTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[TRUSTQUOTAKIT] err indentation test ($indt)" }

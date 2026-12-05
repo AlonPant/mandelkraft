@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PackLedger = @'
-# files/pack/pack_ledger.gd - classe PackLedger - Kit 1769 packledgerkit - lot 177 - FICHIERS - v18b-2768
+# addons/mandelkrafter/files/pack/pack_ledger.gd - classe PackLedger - Kit 1769 packledgerkit - lot 177 - FICHIERS - v18b-2768
 # # decompte des jetons et repartition par marqueurs texte (MARKS) ;
 # # totals et uniques restitues ; aucun reseau.
 # v18b-2768 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -574,7 +574,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "files/pack/pack_ledger.gd" $PackLedger
+Write-FileUtf8 "addons/mandelkrafter/files/pack/pack_ledger.gd" $PackLedger
 Write-FileUtf8 "tests/packledgerkit_test.gd" $PackLedgerTest
 
 $AllScripts = @($PackLedger, $PackLedgerTest); $problemes = 0
@@ -584,7 +584,7 @@ if (-not $PackLedger.Contains("class_name PackLedger")) { $problemes++; Write-Ho
 if (-not $PackLedger.Contains("extends RefCounted") -or -not $PackLedgerTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[PACKLEDGER] err heritage" }
 if (-not $PackLedger.Contains("func run(") -or -not $PackLedger.Contains("func rapport(") -or -not $PackLedger.Contains("func self_test(")) { $problemes++; Write-Host "[PACKLEDGER] err squelette" }
 $ntests = ([regex]::Matches($PackLedgerTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PACKLEDGER] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PackLedger, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKLEDGER] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PackLedger, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKLEDGER] err meth ($nmeth != 13)" }
 if (-not $PackLedger.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PACKLEDGER] err plafond" }
 $indm = ([regex]::Matches($PackLedger, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PACKLEDGER] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PackLedgerTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PACKLEDGER] err indentation test ($indt)" }

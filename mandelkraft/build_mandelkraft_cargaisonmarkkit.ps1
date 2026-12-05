@@ -1,12 +1,14 @@
 # Mandelkraft - volet 190 - kit 18988/19000 - lot 1899
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cargaisonmark : Cargaisons de fret : marqueur et recherche rapide par empreinte pour la famille cargaison, acteur direct du volet 190.
-# CheminGD : ia/cargaison/cargaisonmark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cargaison/cargaisonmark.gd
 # TOOLs : cargaisonmark_run, cargaisonmark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cargaison", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18988`nvolet: 190`nlot: 1899`nnomkit: cargaisonmarkkit`ngdb: cargaisonmark`nchemin: ia/cargaison/cargaisonmark.gd`nversion: 19987`nden: 19000`nresume: metier cargaisonmark : Cargaisons de fret : marqueur et recherche rapide par empreinte pour la famille cargaison, acteur direct du volet 190.`noutils: cargaisonmark_run, cargaisonmark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cargaisonmark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cargaison", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18988`nvolet: 190`nlot: 1899`nnomkit: cargaisonmarkkit`ngdb: cargaisonmark`nchemin: addons/mandelkrafter/ai/kits/cargaison/cargaisonmark.gd`nversion: 19987`nden: 19000`nresume: metier cargaisonmark : Cargaisons de fret : marqueur et recherche rapide par empreinte pour la famille cargaison, acteur direct du volet 190.`noutils: cargaisonmark_run, cargaisonmark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cargaisonmark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cargaisonmarkkit"
 const NOM_KIT: String = "cargaisonmarkkit"
 const MODEL_FILE: String = "CARGAISONMARKKIT"
 const VERSION_KIT: String = "19987"
-const CHEMIN_GD: String = "ia/cargaison/cargaisonmark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cargaison/cargaisonmark.gd"
 const OUTIL_T1: String = "cargaisonmark_run"
 const OUTIL_T2: String = "cargaisonmark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cargaison/cargaisonmark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cargaison/cargaisonmark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cargaisonmark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cargaisonmark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cargaison/cargaisonmark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cargaison/cargaisonmark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cargaisonmark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cargaisonmark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18988 : " + ($DefautsMono -join ", "))
 	exit 1

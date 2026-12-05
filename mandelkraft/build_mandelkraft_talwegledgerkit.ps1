@@ -1,12 +1,14 @@
 # Mandelkraft - volet 160 - kit 15990/16000 - lot 1599
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier talwegledger : Talwegs de torrent : etat des evenements horodate pour la famille talweg, acteur direct du volet 160.
-# CheminGD : ia/talweg/talwegledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/talweg/talwegledger.gd
 # TOOLs : talwegledger_run, talwegledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/talweg", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15990`nvolet: 160`nlot: 1599`nnomkit: talwegledgerkit`ngdb: talwegledger`nchemin: ia/talweg/talwegledger.gd`nversion: 16989`nden: 16000`nresume: metier talwegledger : Talwegs de torrent : etat des evenements horodate pour la famille talweg, acteur direct du volet 160.`noutils: talwegledger_run, talwegledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/talwegledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/talweg", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15990`nvolet: 160`nlot: 1599`nnomkit: talwegledgerkit`ngdb: talwegledger`nchemin: addons/mandelkrafter/ai/kits/talweg/talwegledger.gd`nversion: 16989`nden: 16000`nresume: metier talwegledger : Talwegs de torrent : etat des evenements horodate pour la famille talweg, acteur direct du volet 160.`noutils: talwegledger_run, talwegledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/talwegledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "talwegledgerkit"
 const NOM_KIT: String = "talwegledgerkit"
 const MODEL_FILE: String = "TALWEGLEDGERKIT"
 const VERSION_KIT: String = "16989"
-const CHEMIN_GD: String = "ia/talweg/talwegledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/talweg/talwegledger.gd"
 const OUTIL_T1: String = "talwegledger_run"
 const OUTIL_T2: String = "talwegledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/talweg/talwegledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/talweg/talwegledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("talwegledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("talwegledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/talweg/talwegledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/talweg/talwegledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("talwegledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("talwegledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15990 : " + ($DefautsMono -join ", "))
 	exit 1

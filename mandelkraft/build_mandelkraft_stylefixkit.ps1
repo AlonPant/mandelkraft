@@ -10,7 +10,7 @@
 #        corrections suggerees jamais appliquees sans
 #        validation, rapport plafonne.
 # Fichiers generes :
-#   - ai/tools/style_fix.gd      (StyleFix, class_name StyleFixKit)
+#   - addons/mandelkrafter/ai/tools/style_fix.gd      (StyleFix, class_name StyleFixKit)
 #   - tests/style_fix_test.gd    (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : stylefix_check, stylefix_rules
 # Commande : /stylefix
@@ -35,6 +35,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -112,7 +114,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "stylefixkit", "version": "1.3", "classe": "StyleFixKit", "fichiers": ["ai/tools/style_fix.gd", "tests/style_fix_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "stylefixkit", "version": "1.3", "classe": "StyleFixKit", "fichiers": ["addons/mandelkrafter/ai/tools/style_fix.gd", "tests/style_fix_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -236,12 +238,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/style_fix.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/style_fix.gd" $core
 Write-FileUtf8 "tests/style_fix_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/style_fix.gd", "tests/style_fix_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/style_fix.gd", "tests/style_fix_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

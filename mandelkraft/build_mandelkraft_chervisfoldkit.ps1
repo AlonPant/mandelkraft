@@ -1,12 +1,14 @@
 # Mandelkraft - volet 145 - kit 14478/15000 - lot 1448
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier chervisfold : Chervis de rivage : pliage de cas identiques avec consommation pour la famille chervis, acteur direct du volet 145.
-# CheminGD : ia/chervis/chervisfold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/chervis/chervisfold.gd
 # TOOLs : chervisfold_run, chervisfold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/chervis", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14478`nvolet: 145`nlot: 1448`nnomkit: chervisfoldkit`ngdb: chervisfold`nchemin: ia/chervis/chervisfold.gd`nversion: 15477`nden: 15000`nresume: metier chervisfold : Chervis de rivage : pliage de cas identiques avec consommation pour la famille chervis, acteur direct du volet 145.`noutils: chervisfold_run, chervisfold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/chervisfold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/chervis", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14478`nvolet: 145`nlot: 1448`nnomkit: chervisfoldkit`ngdb: chervisfold`nchemin: addons/mandelkrafter/ai/kits/chervis/chervisfold.gd`nversion: 15477`nden: 15000`nresume: metier chervisfold : Chervis de rivage : pliage de cas identiques avec consommation pour la famille chervis, acteur direct du volet 145.`noutils: chervisfold_run, chervisfold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/chervisfold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "chervisfoldkit"
 const NOM_KIT: String = "chervisfoldkit"
 const MODEL_FILE: String = "CHERVISFOLDKIT"
 const VERSION_KIT: String = "15477"
-const CHEMIN_GD: String = "ia/chervis/chervisfold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/chervis/chervisfold.gd"
 const OUTIL_T1: String = "chervisfold_run"
 const OUTIL_T2: String = "chervisfold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/chervis/chervisfold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/chervis/chervisfold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("chervisfold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("chervisfold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/chervis/chervisfold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/chervis/chervisfold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("chervisfold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("chervisfold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 14478 : " + ($DefautsMono -join ", "))
 	exit 1

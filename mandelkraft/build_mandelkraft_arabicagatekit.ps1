@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13139"
 $MF = "ARABICAGATEKIT"
-$CheminGd = "ia/arabica/arabicagate.gd"
-New-Item -ItemType Directory -Force -Path "ia/arabica", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/arabica/arabicagate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/arabica", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13139`nver=14138`nden=14000`nlot=1314.8`nvolet=132`nnomkit=arabicagatekit`ngdb=arabicagate`ncls=ARABICAGATEKIT`nchemin=$CheminGd`nresume=metier arabicagate : Arabicas de billard : porte d acces avec erreurs explicites et reprise a la barre pour la famille arabica, acteur direct du volet 132.`n"
-Write-FileUtf8Kraft -Chemin "fiches/arabicagate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/arabicagate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "arabicagatekit"
 const MF_KIT: String = "ARABICAGATEKIT"
 const VER_KIT: String = "14138"
 const GDB_KIT: String = "arabicagate"
-const CHEMIN_GD: String = "ia/arabica/arabicagate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/arabica/arabicagate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("arabicagate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("arabicagate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/arabica/arabicagate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/arabica/arabicagate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13139/14000 - lot 1314.8 - volet 132 - arabicagatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/arabica/arabicagate.gd + fiches/arabicagate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/arabica/arabicagate.gd + docs/fiches/arabicagate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 132 lot 1314.8, chainage r3 vers le lot suivant.

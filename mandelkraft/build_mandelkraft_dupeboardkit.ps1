@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DupeBoardKit = @'
-# ai/core/dupeboardkit.gd - classe DupeBoardKit - dupeboardkit - OUTILS - v18b-2623
+# addons/mandelkrafter/ai/core/dupeboardkit.gd - classe DupeBoardKit - dupeboardkit - OUTILS - v18b-2623
 # OUTILS : metier historique conserve en classe interne MetierDupeBoardKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1195,7 +1195,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/dupeboardkit.gd" $DupeBoardKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/dupeboardkit.gd" $DupeBoardKit
 Write-FileUtf8 "tests/dupeboardkit_test.gd" $DupeBoardKitTest
 
 $AllScripts = @($DupeBoardKit, $DupeBoardKitTest); $problemes = 0
@@ -1207,7 +1207,7 @@ if (-not $DupeBoardKit.Contains("func run(") -or -not $DupeBoardKit.Contains("fu
 if (-not $DupeBoardKit.Contains("class MetierDupeBoardKit:")) { $problemes++; Write-Host "[DUPEBOARDKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($DupeBoardKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[DUPEBOARDKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($DupeBoardKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DUPEBOARDKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DupeBoardKit, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DUPEBOARDKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DupeBoardKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DUPEBOARDKIT] err meth ($nmeth != 13)" }
 if (-not $DupeBoardKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DUPEBOARDKIT] err plafond" }
 $indm = ([regex]::Matches($DupeBoardKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DUPEBOARDKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DupeBoardKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DUPEBOARDKIT] err indentation test ($indt)" }

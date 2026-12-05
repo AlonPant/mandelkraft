@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FontTool = @'
-# ai/ui/font_tool.gd - classe FontTool - Kit 192 fontkit - lot 20 - FINALISATION - v6-63
+# addons/mandelkrafter/ai/ui/font_tool.gd - classe FontTool - Kit 192 fontkit - lot 20 - FINALISATION - v6-63
 # reglage des polices d interface : taille minimale bornee, polices
 # declarees par nom et taille, affichage du reglage, repli par defaut,
 # persistance.
@@ -222,6 +222,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/ui/font_tool.gd" $FontTool
 Write-FileUtf8 "tests/fontkit_test.gd" $FontToolTest
 
 $AllScripts = @($FontTool, $FontToolTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[FONTKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[FONTKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[FONTKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[FONTKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[FONTKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[FONTKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[FONTKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[FONTKIT] v6-63 termine : module + test + verification OK - 11 tests"

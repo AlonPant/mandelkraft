@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MoneyPlain = @'
-# tools/fmt/money_plain.gd - classe MoneyPlain - Kit 1785 moneyplainkit - lot 179 - UTILITAIRES - v18b-2784
+# addons/mandelkrafter/tools/fmt/money_plain.gd - classe MoneyPlain - Kit 1785 moneyplainkit - lot 179 - UTILITAIRES - v18b-2784
 # # mise en forme de nombres et unites : echelles K/M, deltas, conversions,
 # # pourcentages, montants, octets, durees, separateurs ; aucun reseau.
 # v18b-2784 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -538,7 +538,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/fmt/money_plain.gd" $MoneyPlain
+Write-FileUtf8 "addons/mandelkrafter/tools/fmt/money_plain.gd" $MoneyPlain
 Write-FileUtf8 "tests/moneyplainkit_test.gd" $MoneyPlainTest
 
 $AllScripts = @($MoneyPlain, $MoneyPlainTest); $problemes = 0
@@ -548,7 +548,7 @@ if (-not $MoneyPlain.Contains("class_name MoneyPlain")) { $problemes++; Write-Ho
 if (-not $MoneyPlain.Contains("extends RefCounted") -or -not $MoneyPlainTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[MONEYPLAIN] err heritage" }
 if (-not $MoneyPlain.Contains("func run(") -or -not $MoneyPlain.Contains("func rapport(") -or -not $MoneyPlain.Contains("func self_test(")) { $problemes++; Write-Host "[MONEYPLAIN] err squelette" }
 $ntests = ([regex]::Matches($MoneyPlainTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[MONEYPLAIN] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($MoneyPlain, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[MONEYPLAIN] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($MoneyPlain, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[MONEYPLAIN] err meth ($nmeth != 13)" }
 if (-not $MoneyPlain.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[MONEYPLAIN] err plafond" }
 $indm = ([regex]::Matches($MoneyPlain, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[MONEYPLAIN] err indentation module ($indm)" }
 $indt = ([regex]::Matches($MoneyPlainTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[MONEYPLAIN] err indentation test ($indt)" }

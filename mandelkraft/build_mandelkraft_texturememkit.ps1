@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $TextureMem = @'
-# ai/core/texture_mem.gd - classe TextureMem - Kit 105 texturememkit - lot 11 - MEMOIRE V2 - VRAM - v6-63
+# addons/mandelkrafter/ai/core/texture_mem.gd - classe TextureMem - Kit 105 texturememkit - lot 11 - MEMOIRE V2 - VRAM - v6-63
 # budget de memoire video des textures (GTX 960 2 Go) : inventaire
 # declare, purge des textures inactives au-dela d un seuil d age, gains
 # estimes avec facteur de compression BC1-BC3, journal plafonne.
@@ -222,6 +222,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/texture_mem.gd" $TextureMem
 Write-FileUtf8 "tests/texturememkit_test.gd" $TextureMemTest
 
 $AllScripts = @($TextureMem, $TextureMemTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[TEXTUREMEMKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[TEXTUREMEMKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[TEXTUREMEMKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[TEXTUREMEMKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[TEXTUREMEMKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[TEXTUREMEMKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[TEXTUREMEMKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[TEXTUREMEMKIT] v6-63 termine : module + test + verification OK - 10 tests"

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13013"
 $MF = "IMPERIALEPICKKIT"
-$CheminGd = "ia/imperiale/imperialepick.gd"
-New-Item -ItemType Directory -Force -Path "ia/imperiale", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/imperiale/imperialepick.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/imperiale", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13013`nver=14012`nden=14000`nlot=1302.2`nvolet=131`nnomkit=imperialepickkit`ngdb=imperialepick`ncls=IMPERIALEPICKKIT`nchemin=$CheminGd`nresume=metier imperialepick : Imperiales de platre : echantillonneur selectif pondere pour la famille imperiale, acteur direct du volet 131.`n"
-Write-FileUtf8Kraft -Chemin "fiches/imperialepick.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/imperialepick.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "imperialepickkit"
 const MF_KIT: String = "IMPERIALEPICKKIT"
 const VER_KIT: String = "14012"
 const GDB_KIT: String = "imperialepick"
-const CHEMIN_GD: String = "ia/imperiale/imperialepick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/imperiale/imperialepick.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("imperialepick_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("imperialepick_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/imperiale/imperialepick.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/imperiale/imperialepick.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13013/14000 - lot 1302.2 - volet 131 - imperialepickkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/imperiale/imperialepick.gd + fiches/imperialepick.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/imperiale/imperialepick.gd + docs/fiches/imperialepick.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 131 lot 1302.2, chainage r3 vers le lot suivant.

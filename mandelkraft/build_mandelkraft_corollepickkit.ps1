@@ -1,12 +1,14 @@
 # Mandelkraft - volet 171 - kit 17086/18000 - lot 1709
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier corollepick : Corolles de nectar : echantillonneur selectif pondere pour la famille corolle, acteur direct du volet 171.
-# CheminGD : ia/corolle/corollepick.gd
+# CheminGD : addons/mandelkrafter/ai/kits/corolle/corollepick.gd
 # TOOLs : corollepick_run, corollepick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/corolle", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17086`nvolet: 171`nlot: 1709`nnomkit: corollepickkit`ngdb: corollepick`nchemin: ia/corolle/corollepick.gd`nversion: 18085`nden: 18000`nresume: metier corollepick : Corolles de nectar : echantillonneur selectif pondere pour la famille corolle, acteur direct du volet 171.`noutils: corollepick_run, corollepick_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/corollepick.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/corolle", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17086`nvolet: 171`nlot: 1709`nnomkit: corollepickkit`ngdb: corollepick`nchemin: addons/mandelkrafter/ai/kits/corolle/corollepick.gd`nversion: 18085`nden: 18000`nresume: metier corollepick : Corolles de nectar : echantillonneur selectif pondere pour la famille corolle, acteur direct du volet 171.`noutils: corollepick_run, corollepick_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/corollepick.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "corollepickkit"
 const NOM_KIT: String = "corollepickkit"
 const MODEL_FILE: String = "COROLLEPICKKIT"
 const VERSION_KIT: String = "18085"
-const CHEMIN_GD: String = "ia/corolle/corollepick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/corolle/corollepick.gd"
 const OUTIL_T1: String = "corollepick_run"
 const OUTIL_T2: String = "corollepick_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/corolle/corollepick.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/corolle/corollepick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("corollepick_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("corollepick_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/corolle/corollepick.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/corolle/corollepick.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("corollepick_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("corollepick_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 17086 : " + ($DefautsMono -join ", "))
 	exit 1

@@ -6,7 +6,7 @@
 # ============================================================
 # Role : fichiers dupliques ; detection par hachage declare ; groupes de doublons ; conservation proposee
 # Fichiers generes :
-#   - ai/tools/file_dedup.gd (FileDedup, class_name FileDedupKit)
+#   - addons/mandelkrafter/ai/tools/file_dedup.gd (FileDedup, class_name FileDedupKit)
 #   - tests/filededupkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : filededup_scan, filededup_report
 # Commande : /filededup
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -304,11 +306,11 @@ func explique() -> Array:
 	lignes.append("detection par hachage declare ; groupes de doublons ; conservation proposee")
 	lignes.append("enregistre via filededup_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /filededup ; fichiers : ai/tools/file_dedup.gd et tests/filededupkit_test.gd")
+	lignes.append("commande /filededup ; fichiers : addons/mandelkrafter/ai/tools/file_dedup.gd et tests/filededupkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/file_dedup.gd", "tests/filededupkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/file_dedup.gd", "tests/filededupkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -398,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/file_dedup.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/file_dedup.gd" $core
 Write-FileUtf8 "tests/filededupkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/file_dedup.gd", "tests/filededupkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/file_dedup.gd", "tests/filededupkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

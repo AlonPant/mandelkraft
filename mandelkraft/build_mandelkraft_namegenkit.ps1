@@ -9,7 +9,7 @@
 #        unicite dans une session (journal des noms deja donnes),
 #        plafond de noms, nom vide refuse, compteur.
 # Fichiers generes :
-#   - ai/core/name_gen.gd    (NameGen, class_name NamegenKit)
+#   - addons/mandelkrafter/ai/core/name_gen.gd    (NameGen, class_name NamegenKit)
 #   - tests/name_gen_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : namegen_suivant, namegen_journal
 # Commande : /namegen
@@ -34,6 +34,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -100,7 +102,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "namegenkit", "version": "1.3", "classe": "NamegenKit", "fichiers": ["ai/core/name_gen.gd", "tests/name_gen_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "namegenkit", "version": "1.3", "classe": "NamegenKit", "fichiers": ["addons/mandelkrafter/ai/core/name_gen.gd", "tests/name_gen_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -212,12 +214,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/name_gen.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/name_gen.gd" $core
 Write-FileUtf8 "tests/name_gen_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/name_gen.gd", "tests/name_gen_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/name_gen.gd", "tests/name_gen_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

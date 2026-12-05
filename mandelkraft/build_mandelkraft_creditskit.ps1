@@ -1,14 +1,4 @@
 
-#========================================
-
-#Mandelkraft - volet 10 - kit 996/1000 - lot 100
-
-#build_mandelkraft_creditskit.ps1 - socle v6.0 - genere, ne pas editer a la main
-
-#Classe : Credits - fichier : ai/core/credits.gd
-
-#========================================
-
 param(
 	[switch]$Forcer,
 	[switch]$Liste,
@@ -16,10 +6,23 @@ param(
 	[switch]$Verifie,
 	[string]$Repertoire = 'mandelkraft'
 )
+# ========================================
+
+# Mandelkraft - volet 10 - kit 996/1000 - lot 100
+
+# build_mandelkraft_creditskit.ps1 - socle v6.0 - genere, ne pas editer a la main
+
+# Classe : Credits - fichier : addons/mandelkrafter/ai/core/credits.gd
+
+# ========================================
+
 $ErrorActionPreference = 'Stop'
+$RacineSocleV6 = $PSScriptRoot
+Set-Location -LiteralPath $RacineSocleV6
+[System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_creditskit'
 $NomFichierGD = 'credits.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('credits.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -124,7 +127,7 @@ const REGISTRE_MILLIER: Array = [
 	{"ref": "1000/1000", "lot": 100, "volet": 10, "niveau": "enrichi", "statut": "verifie", "nom": "transmissionkit"},
 ]
 const REGISTRE_CRITERES: Array = [
-	"critere 01/10 : presence verifiee du module Credits (ai/core/credits.gd) pour le kit 0996/1000",
+	"critere 01/10 : presence verifiee du module Credits (addons/mandelkrafter/ai/core/credits.gd) pour le kit 0996/1000",
 	"critere 02/10 : tests headless passant vert sans reseau",
 	"critere 03/10 : outils credits_show et credits_report declares et dispatches",
 	"critere 04/10 : commande dediee cablable dans cmdkit et ui",
@@ -489,13 +492,13 @@ Persistance : sauve_etat/charge_etat atomiques (FNV-1a), export_etat/import_etat
 
 Tests : self_test (6 points), banc 6 fonctions test_*
 '@
-$ContenuGD = $ContenuGD.Replace("`r`n", "`n").Replace("`n", "`r`n")
-$DocMd = $DocMd.Replace("`r`n", "`n").Replace("`n", "`r`n")
+$ContenuGD = $ContenuGD
+$DocMd = $DocMd
 $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
-  [System.IO.File]::WriteAllText($CheminCompletGD, $(if ($ContenuGD.EndsWith("`n")) { $ContenuGD } else { $ContenuGD + "`n" }), $Encodage)
+  [System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
   $FichiersEcrits = $FichiersEcrits + 1
-  [System.IO.File]::WriteAllText($CheminDoc, $(if ($DocMd.EndsWith("`n")) { $DocMd } else { $DocMd + "`n" }), $Encodage)
+  [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
   $FichiersEcrits = $FichiersEcrits + 1
   if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'verification v11.00 : fichier manquant' }
   $Taille = (Get-Item -LiteralPath $CheminCompletGD).Length

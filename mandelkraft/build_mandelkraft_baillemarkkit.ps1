@@ -1,12 +1,14 @@
 # Mandelkraft - volet 183 - kit 18251/19000 - lot 1826
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier baillemark : Bailles de tonneau : marqueur et recherche rapide par empreinte pour la famille baille, acteur direct du volet 183.
-# CheminGD : ia/aille/baillemark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/aille/baillemark.gd
 # TOOLs : baillemark_run, baillemark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/aille", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18251`nvolet: 183`nlot: 1826`nnomkit: baillemarkkit`ngdb: baillemark`nchemin: ia/aille/baillemark.gd`nversion: 19250`nden: 19000`nresume: metier baillemark : Bailles de tonneau : marqueur et recherche rapide par empreinte pour la famille baille, acteur direct du volet 183.`noutils: baillemark_run, baillemark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/baillemark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/aille", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18251`nvolet: 183`nlot: 1826`nnomkit: baillemarkkit`ngdb: baillemark`nchemin: addons/mandelkrafter/ai/kits/aille/baillemark.gd`nversion: 19250`nden: 19000`nresume: metier baillemark : Bailles de tonneau : marqueur et recherche rapide par empreinte pour la famille baille, acteur direct du volet 183.`noutils: baillemark_run, baillemark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/baillemark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "baillemarkkit"
 const NOM_KIT: String = "baillemarkkit"
 const MODEL_FILE: String = "BAILLEMARKKIT"
 const VERSION_KIT: String = "19250"
-const CHEMIN_GD: String = "ia/aille/baillemark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/aille/baillemark.gd"
 const OUTIL_T1: String = "baillemark_run"
 const OUTIL_T2: String = "baillemark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/aille/baillemark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/aille/baillemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("baillemark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("baillemark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/aille/baillemark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/aille/baillemark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("baillemark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("baillemark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18251 : " + ($DefautsMono -join ", "))
 	exit 1

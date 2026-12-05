@@ -6,7 +6,7 @@
 # ============================================================
 # Role : attentes ; await mal encadres declares ; attentes actives candidates (boucles de sommeil)
 # Fichiers generes :
-#   - ai/tools/await_scan.gd (AwaitScan, class_name AwaitScanKit)
+#   - addons/mandelkrafter/ai/tools/await_scan.gd (AwaitScan, class_name AwaitScanKit)
 #   - tests/awaitscankit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : awaitscan_run, awaitscan_report
 # Commande : /awaitscan
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -310,11 +312,11 @@ func explique() -> Array:
 	lignes.append("await mal encadres declares ; attentes actives candidates (boucles de sommeil)")
 	lignes.append("enregistre via awaitscan_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /awaitscan ; fichiers : ai/tools/await_scan.gd et tests/awaitscankit_test.gd")
+	lignes.append("commande /awaitscan ; fichiers : addons/mandelkrafter/ai/tools/await_scan.gd et tests/awaitscankit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/await_scan.gd", "tests/awaitscankit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/await_scan.gd", "tests/awaitscankit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -404,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/await_scan.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/await_scan.gd" $core
 Write-FileUtf8 "tests/awaitscankit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/await_scan.gd", "tests/awaitscankit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/await_scan.gd", "tests/awaitscankit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

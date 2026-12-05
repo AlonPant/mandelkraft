@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DebrisDebug = @'
-# tools/dev/debris_debug.gd - classe DebrisDebug - Kit 1748 debrisdebugkit - lot 175 - PHYSIQUE - v18b-2747
+# addons/mandelkrafter/tools/dev/debris_debug.gd - classe DebrisDebug - Kit 1748 debrisdebugkit - lot 175 - PHYSIQUE - v18b-2747
 # # tri stable ascendant des items au format cle libelle ; ordre final
 # # restitue tel quel ; aucune donnee externe, aucun reseau.
 # v18b-2747 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -555,7 +555,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/dev/debris_debug.gd" $DebrisDebug
+Write-FileUtf8 "addons/mandelkrafter/tools/dev/debris_debug.gd" $DebrisDebug
 Write-FileUtf8 "tests/debrisdebugkit_test.gd" $DebrisDebugTest
 
 $AllScripts = @($DebrisDebug, $DebrisDebugTest); $problemes = 0
@@ -565,7 +565,7 @@ if (-not $DebrisDebug.Contains("class_name DebrisDebug")) { $problemes++; Write-
 if (-not $DebrisDebug.Contains("extends RefCounted") -or -not $DebrisDebugTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[DEBRISDEBUG] err heritage" }
 if (-not $DebrisDebug.Contains("func run(") -or -not $DebrisDebug.Contains("func rapport(") -or -not $DebrisDebug.Contains("func self_test(")) { $problemes++; Write-Host "[DEBRISDEBUG] err squelette" }
 $ntests = ([regex]::Matches($DebrisDebugTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DEBRISDEBUG] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DebrisDebug, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DEBRISDEBUG] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DebrisDebug, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DEBRISDEBUG] err meth ($nmeth != 13)" }
 if (-not $DebrisDebug.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DEBRISDEBUG] err plafond" }
 $indm = ([regex]::Matches($DebrisDebug, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DEBRISDEBUG] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DebrisDebugTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DEBRISDEBUG] err indentation test ($indt)" }

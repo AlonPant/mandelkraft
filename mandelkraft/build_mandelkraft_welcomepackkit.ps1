@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $WelcomePack = @'
-# gov/parc/welcome_pack.gd - classe WelcomePack - Kit 1796 welcomepackkit - lot 180 - GOUVERNANCE - v18b-2795
+# addons/mandelkrafter/gov/parc/welcome_pack.gd - classe WelcomePack - Kit 1796 welcomepackkit - lot 180 - GOUVERNANCE - v18b-2795
 # # chaine ordonnee d etapes : items relies dans l ordre, premiere et
 # # derniere etape mises en avant ; aucun reseau.
 # v18b-2795 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -509,7 +509,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "gov/parc/welcome_pack.gd" $WelcomePack
+Write-FileUtf8 "addons/mandelkrafter/gov/parc/welcome_pack.gd" $WelcomePack
 Write-FileUtf8 "tests/welcomepackkit_test.gd" $WelcomePackTest
 
 $AllScripts = @($WelcomePack, $WelcomePackTest); $problemes = 0
@@ -519,7 +519,7 @@ if (-not $WelcomePack.Contains("class_name WelcomePack")) { $problemes++; Write-
 if (-not $WelcomePack.Contains("extends RefCounted") -or -not $WelcomePackTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[WELCOMEPACK] err heritage" }
 if (-not $WelcomePack.Contains("func run(") -or -not $WelcomePack.Contains("func rapport(") -or -not $WelcomePack.Contains("func self_test(")) { $problemes++; Write-Host "[WELCOMEPACK] err squelette" }
 $ntests = ([regex]::Matches($WelcomePackTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[WELCOMEPACK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($WelcomePack, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[WELCOMEPACK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($WelcomePack, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[WELCOMEPACK] err meth ($nmeth != 13)" }
 if (-not $WelcomePack.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[WELCOMEPACK] err plafond" }
 $indm = ([regex]::Matches($WelcomePack, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[WELCOMEPACK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($WelcomePackTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[WELCOMEPACK] err indentation test ($indt)" }

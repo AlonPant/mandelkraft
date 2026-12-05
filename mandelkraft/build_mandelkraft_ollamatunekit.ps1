@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $OllamaTune = @'
-# ai/core/ollama_tune.gd - classe OllamaTune - Kit 127 ollamatunekit - lot 13 - IA V2 - QUALITE - v6-63
+# addons/mandelkrafter/ai/core/ollama_tune.gd - classe OllamaTune - Kit 127 ollamatunekit - lot 13 - IA V2 - QUALITE - v6-63
 # reglage fin d ollama par modele : profil num_thread, ctx et keep_alive
 # bornes, affichage du profil ou des defauts moteur, persistance des
 # profils.
@@ -216,6 +216,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/ollama_tune.gd" $OllamaTune
 Write-FileUtf8 "tests/ollamatunekit_test.gd" $OllamaTuneTest
 
 $AllScripts = @($OllamaTune, $OllamaTuneTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[OLLAMATUNEKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[OLLAMATUNEKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[OLLAMATUNEKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[OLLAMATUNEKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[OLLAMATUNEKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[OLLAMATUNEKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[OLLAMATUNEKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[OLLAMATUNEKIT] v6-63 termine : module + test + verification OK - 10 tests"

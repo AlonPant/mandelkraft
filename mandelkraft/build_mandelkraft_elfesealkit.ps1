@@ -1,12 +1,15 @@
 # Mandelkraft - volet 126 - kit 12592/13000 - lot 1260
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
-# CheminGD : ia/elfe/elfeseal.gd
+# CheminGD : addons/mandelkrafter/ai/kits/elfe/elfeseal.gd
 # Metier : metier elfeseal : Elfes de hochet : registre canonique signe pour la famille elfe, acteur direct du volet 126
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "ia"
-New-Item -ItemType Directory -Force -Path "ia/elfe", "tests", "fiches" | Out-Null
-$CheminGd = "ia/elfe/elfeseal.gd"
+$Racine = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/elfe", "tests", "docs/fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/elfe/elfeseal.gd"
 function Write-FileUtf8Kraft {
     param([string]$Chemin, [string]$Contenu)
     if ([string]::IsNullOrEmpty($Contenu)) {
@@ -26,13 +29,13 @@ function Write-FileUtf8Kraft {
 $FicheTxt = "kit=12592`n"
 $FicheTxt = $FicheTxt + "nom=elfesealkit`n"
 $FicheTxt = $FicheTxt + "cls=ELFESEALKIT`n"
-$FicheTxt = $FicheTxt + "chemin=ia/elfe/elfeseal.gd`n"
+$FicheTxt = $FicheTxt + "chemin=addons/mandelkrafter/ai/kits/elfe/elfeseal.gd`n"
 $FicheTxt = $FicheTxt + "volet=126`n"
 $FicheTxt = $FicheTxt + "lot=1260`n"
 $FicheTxt = $FicheTxt + "den=13000`n"
 $FicheTxt = $FicheTxt + "ver=13591`n"
 $FicheTxt = $FicheTxt + "resume=metier elfeseal : Elfes de hochet : registre canonique signe pour la famille elfe, acteur direct du volet 126`n"
-[void](Write-FileUtf8Kraft -Chemin "fiches/elfeseal.md" -Contenu ("fiche elfesealkit`n" + $FicheTxt))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/elfeseal.md" -Contenu ("fiche elfesealkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
 
@@ -44,7 +47,7 @@ const NOM_KIT: String = "elfesealkit"
 const MF_TAG: String = "ELFESEALKIT"
 const VER_TAG: String = "r3 13591"
 const GDB_NOM: String = "elfeseal"
-const CHEMIN_GD: String = "ia/elfe/elfeseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/elfe/elfeseal.gd"
 const PROBE_BOUCLE_ETAT: int = 3
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -396,15 +399,15 @@ func test_extension_19() -> bool:
 # note r3 1 : gabarit reconstruit de facon deterministic (2026-11-27), aucun canvas hydrate de reference
 # note r3 2 : 25 tests egalises (6 base + test_extension_1..19), marqueurs ext_mark_1..19
 # note r3 3 : garde D1 double : fichier vide refuse, fin de ligne relue apres ecriture
-# note r3 4 : CheminGD unique, jamais de double prefixe ia/
+# note r3 4 : CheminGD unique, jamais de double prefixe addons/mandelkrafter/ai/kits/
 # note r3 5 : journal borne 64, etat borne 128, export minimum 4 clefs
 # note r3 6 : paliers A/B/C a 10/20/30, eglilogue 3 etats
 # note r3 7 : run() expose 11 methodes : run report stats paliers calibrage export recherche config journal detail aide
 # note r3 8 : self_test retourne score/total avec 25 verdicts
 # note r3 9 : verificateur ps1 exige 25 tests, test_extension_19, ext_mark_1, KIT_TAG
-# note r3 10 : refus API Godot 3 : OS.get_ticks, instance(, yield(, export var, onready var, pop_front
+# note r3 10 : refus API Godot 3 : motifs historiques interdits
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
-# note r3 12 : fiche md ecrite dans fiches/, verdicts dans fiches/elfeseal_verdicts.txt
+# note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/elfeseal_verdicts.txt
 # note r3 13 : volet 126, lot 1260, kit 12592, den 13000, ver 13591, mf ELFESEALKIT
 # note r3 14 : metier metier elfeseal : Elfes de hochet : registre canonique signe pour la famille elfe, acteur direct du volet 126
 # note r3 15 : zone reservee de calage, ne pas modifier
@@ -483,7 +486,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-if (($GdCode -replace "(?m)^\s*#.*", "") -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -498,10 +501,10 @@ $Verdicts = @()
 $Verdicts += "kit 12592 monolithe elfesealkit : structure r3 verifiee"
 $Verdicts += "25 tests egalises : 6 base + test_extension_1..19"
 $Verdicts += "garde D1 : fichier vide ou sans fin de ligne corrige et relu"
-$Verdicts += "chemin unique : ia/elfe/elfeseal.gd"
+$Verdicts += "chemin unique : addons/mandelkrafter/ai/kits/elfe/elfeseal.gd"
 $Verdicts += "den 13000, ver 13591, volet 126, lot 1260"
-[void](Write-FileUtf8Kraft -Chemin "fiches/elfeseal_verdicts.txt" -Contenu ($Verdicts -join "`n"))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/elfeseal_verdicts.txt" -Contenu ($Verdicts -join "`n"))
 Write-Host "monolithe elfesealkit termine : elfesealkit r3 13591 (kit 12592, lot 1260, volet 126, den 13000)"
 # endnote r3 1 : monolithe autonome, dependance zero, ascii pur
 # endnote r3 2 : empreinte canvas : run/lot_w126.md5
-# endnote r3 3 : gabarit r3 deterministic 2026-11-27, fiches roadmaps reelles
+# endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles

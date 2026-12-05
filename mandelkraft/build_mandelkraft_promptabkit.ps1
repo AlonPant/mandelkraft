@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PromptAB = @'
-# ai/tools/prompt_ab.gd - classe PromptAB - Kit 122 promptabkit - lot 13 - IA V2 - QUALITE - v6-63
+# addons/mandelkrafter/ai/tools/prompt_ab.gd - classe PromptAB - Kit 122 promptabkit - lot 13 - IA V2 - QUALITE - v6-63
 # comparaison A/B de prompts : variantes evaluees avec scores, vainqueur
 # par meilleur score, journal horodate des evaluations plafonne,
 # persistance.
@@ -228,6 +228,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/tools/prompt_ab.gd" $PromptAB
 Write-FileUtf8 "tests/promptabkit_test.gd" $PromptABTest
 
 $AllScripts = @($PromptAB, $PromptABTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[PROMPTABKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[PROMPTABKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[PROMPTABKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[PROMPTABKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[PROMPTABKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[PROMPTABKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[PROMPTABKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[PROMPTABKIT] v6-63 termine : module + test + verification OK - 10 tests"

@@ -6,7 +6,7 @@
 # ============================================================
 # Role : banc de memoire ; mesures declarees (lecture, ecriture, requete) sur stores factices ; resultats horodates ; comparaison
 # Fichiers generes :
-#   - ai/tools/mem_bench.gd (MemBench, class_name MemBenchKit)
+#   - addons/mandelkrafter/ai/tools/mem_bench.gd (MemBench, class_name MemBenchKit)
 #   - tests/membenchkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : membench_run, membench_report
 # Commande : /membench
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -304,11 +306,11 @@ func explique() -> Array:
 	lignes.append("mesures declarees (lecture, ecriture, requete) sur stores factices ; resultats horodates ; comparaison")
 	lignes.append("mesure via membench_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /membench ; fichiers : ai/tools/mem_bench.gd et tests/membenchkit_test.gd")
+	lignes.append("commande /membench ; fichiers : addons/mandelkrafter/ai/tools/mem_bench.gd et tests/membenchkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/mem_bench.gd", "tests/membenchkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/mem_bench.gd", "tests/membenchkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -398,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/mem_bench.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/mem_bench.gd" $core
 Write-FileUtf8 "tests/membenchkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/mem_bench.gd", "tests/membenchkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/mem_bench.gd", "tests/membenchkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 185 - kit 18456/19000 - lot 1846
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier billardseal : Billards de feutre : registre canonique signe pour la famille billard, acteur direct du volet 185.
-# CheminGD : ia/billard/billardseal.gd
+# CheminGD : addons/mandelkrafter/ai/kits/billard/billardseal.gd
 # TOOLs : billardseal_run, billardseal_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/billard", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18456`nvolet: 185`nlot: 1846`nnomkit: billardsealkit`ngdb: billardseal`nchemin: ia/billard/billardseal.gd`nversion: 19455`nden: 19000`nresume: metier billardseal : Billards de feutre : registre canonique signe pour la famille billard, acteur direct du volet 185.`noutils: billardseal_run, billardseal_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/billardseal.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/billard", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18456`nvolet: 185`nlot: 1846`nnomkit: billardsealkit`ngdb: billardseal`nchemin: addons/mandelkrafter/ai/kits/billard/billardseal.gd`nversion: 19455`nden: 19000`nresume: metier billardseal : Billards de feutre : registre canonique signe pour la famille billard, acteur direct du volet 185.`noutils: billardseal_run, billardseal_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/billardseal.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "billardsealkit"
 const NOM_KIT: String = "billardsealkit"
 const MODEL_FILE: String = "BILLARDSEALKIT"
 const VERSION_KIT: String = "19455"
-const CHEMIN_GD: String = "ia/billard/billardseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/billard/billardseal.gd"
 const OUTIL_T1: String = "billardseal_run"
 const OUTIL_T2: String = "billardseal_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/billard/billardseal.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/billard/billardseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("billardseal_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("billardseal_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/billard/billardseal.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/billard/billardseal.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("billardseal_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("billardseal_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18456 : " + ($DefautsMono -join ", "))
 	exit 1

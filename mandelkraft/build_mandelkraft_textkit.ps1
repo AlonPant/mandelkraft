@@ -18,7 +18,7 @@
 #        if not bool(tw_res.get("ok", false)):
 #            return "ERROR: " + String(tw_res.get("error", ""))
 #        return "OK: " + String(tw_res.get("resultat", ""))
-#    "text_ellip": (même pattern avec ai/tools/text_ellip.gd)
+#    "text_ellip": (même pattern avec addons/mandelkrafter/ai/tools/text_ellip.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_textkit-v1-0"
@@ -32,6 +32,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[TEXTKIT] installation du module mise en forme texte v1.0..." -ForegroundColor Cyan

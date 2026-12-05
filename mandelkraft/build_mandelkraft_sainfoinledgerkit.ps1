@@ -1,12 +1,15 @@
 # Mandelkraft - volet 111 - kit 11099/12000 - lot 1110
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
-# CheminGD : ia/sainfoin/sainfoinledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/sainfoin/sainfoinledger.gd
 # Metier : metier sainfoinledger : Sainfoins de cause : etat des evenements horodate pour la famille sainfoin, acteur direct du volet 111
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "ia"
-New-Item -ItemType Directory -Force -Path "ia/sainfoin", "tests", "fiches" | Out-Null
-$CheminGd = "ia/sainfoin/sainfoinledger.gd"
+$Racine = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/sainfoin", "tests", "docs/fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/sainfoin/sainfoinledger.gd"
 function Write-FileUtf8Kraft {
     param([string]$Chemin, [string]$Contenu)
     if ([string]::IsNullOrEmpty($Contenu)) {
@@ -26,13 +29,13 @@ function Write-FileUtf8Kraft {
 $FicheTxt = "kit=11099`n"
 $FicheTxt = $FicheTxt + "nom=sainfoinledgerkit`n"
 $FicheTxt = $FicheTxt + "cls=SAINFOINLEDGERKIT`n"
-$FicheTxt = $FicheTxt + "chemin=ia/sainfoin/sainfoinledger.gd`n"
+$FicheTxt = $FicheTxt + "chemin=addons/mandelkrafter/ai/kits/sainfoin/sainfoinledger.gd`n"
 $FicheTxt = $FicheTxt + "volet=111`n"
 $FicheTxt = $FicheTxt + "lot=1110`n"
 $FicheTxt = $FicheTxt + "den=12000`n"
 $FicheTxt = $FicheTxt + "ver=12098`n"
 $FicheTxt = $FicheTxt + "resume=metier sainfoinledger : Sainfoins de cause : etat des evenements horodate pour la famille sainfoin, acteur direct du volet 111`n"
-[void](Write-FileUtf8Kraft -Chemin "fiches/sainfoinledger.md" -Contenu ("fiche sainfoinledgerkit`n" + $FicheTxt))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/sainfoinledger.md" -Contenu ("fiche sainfoinledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
 
@@ -44,7 +47,7 @@ const NOM_KIT: String = "sainfoinledgerkit"
 const MF_TAG: String = "SAINFOINLEDGERKIT"
 const VER_TAG: String = "r3 12098"
 const GDB_NOM: String = "sainfoinledger"
-const CHEMIN_GD: String = "ia/sainfoin/sainfoinledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/sainfoin/sainfoinledger.gd"
 const PROBE_BOUCLE_ETAT: int = 3
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -396,15 +399,15 @@ func test_extension_19() -> bool:
 # note r3 1 : gabarit reconstruit de facon deterministic (2026-11-27), aucun canvas hydrate de reference
 # note r3 2 : 25 tests egalises (6 base + test_extension_1..19), marqueurs ext_mark_1..19
 # note r3 3 : garde D1 double : fichier vide refuse, fin de ligne relue apres ecriture
-# note r3 4 : CheminGD unique, jamais de double prefixe ia/
+# note r3 4 : CheminGD unique, jamais de double prefixe addons/mandelkrafter/ai/kits/
 # note r3 5 : journal borne 64, etat borne 128, export minimum 4 clefs
 # note r3 6 : paliers A/B/C a 10/20/30, eglilogue 3 etats
 # note r3 7 : run() expose 11 methodes : run report stats paliers calibrage export recherche config journal detail aide
 # note r3 8 : self_test retourne score/total avec 25 verdicts
 # note r3 9 : verificateur ps1 exige 25 tests, test_extension_19, ext_mark_1, KIT_TAG
-# note r3 10 : refus API Godot 3 : OS.get_ticks, instance(, yield(, export var, onready var, pop_front
+# note r3 10 : refus API Godot 3 : motifs historiques interdits
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
-# note r3 12 : fiche md ecrite dans fiches/, verdicts dans fiches/sainfoinledger_verdicts.txt
+# note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/sainfoinledger_verdicts.txt
 # note r3 13 : volet 111, lot 1110, kit 11099, den 12000, ver 12098, mf SAINFOINLEDGERKIT
 # note r3 14 : metier metier sainfoinledger : Sainfoins de cause : etat des evenements horodate pour la famille sainfoin, acteur direct du volet 111
 # note r3 15 : zone reservee de calage, ne pas modifier
@@ -483,7 +486,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-if (($GdCode -replace "(?m)^\s*#.*", "") -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -498,10 +501,10 @@ $Verdicts = @()
 $Verdicts += "kit 11099 monolithe sainfoinledgerkit : structure r3 verifiee"
 $Verdicts += "25 tests egalises : 6 base + test_extension_1..19"
 $Verdicts += "garde D1 : fichier vide ou sans fin de ligne corrige et relu"
-$Verdicts += "chemin unique : ia/sainfoin/sainfoinledger.gd"
+$Verdicts += "chemin unique : addons/mandelkrafter/ai/kits/sainfoin/sainfoinledger.gd"
 $Verdicts += "den 12000, ver 12098, volet 111, lot 1110"
-[void](Write-FileUtf8Kraft -Chemin "fiches/sainfoinledger_verdicts.txt" -Contenu ($Verdicts -join "`n"))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/sainfoinledger_verdicts.txt" -Contenu ($Verdicts -join "`n"))
 Write-Host "monolithe sainfoinledgerkit termine : sainfoinledgerkit r3 12098 (kit 11099, lot 1110, volet 111, den 12000)"
 # endnote r3 1 : monolithe autonome, dependance zero, ascii pur
 # endnote r3 2 : empreinte canvas : run/lot_w111.md5
-# endnote r3 3 : gabarit r3 deterministic 2026-11-27, fiches roadmaps reelles
+# endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles

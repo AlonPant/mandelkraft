@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DebrisPool = @'
-# phys/pool/debris_pool.gd - classe DebrisPool - Kit 1741 debrispoolkit - lot 175 - PHYSIQUE - v18b-2740
+# addons/mandelkrafter/phys/pool/debris_pool.gd - classe DebrisPool - Kit 1741 debrispoolkit - lot 175 - PHYSIQUE - v18b-2740
 # # fenetre glissante de FENETRE items ; classement par paliers numeriques
 # # ou par marqueurs textuels ; aucun reseau.
 # v18b-2740 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -520,7 +520,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "phys/pool/debris_pool.gd" $DebrisPool
+Write-FileUtf8 "addons/mandelkrafter/phys/pool/debris_pool.gd" $DebrisPool
 Write-FileUtf8 "tests/debrispoolkit_test.gd" $DebrisPoolTest
 
 $AllScripts = @($DebrisPool, $DebrisPoolTest); $problemes = 0
@@ -530,7 +530,7 @@ if (-not $DebrisPool.Contains("class_name DebrisPool")) { $problemes++; Write-Ho
 if (-not $DebrisPool.Contains("extends RefCounted") -or -not $DebrisPoolTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[DEBRISPOOL] err heritage" }
 if (-not $DebrisPool.Contains("func run(") -or -not $DebrisPool.Contains("func rapport(") -or -not $DebrisPool.Contains("func self_test(")) { $problemes++; Write-Host "[DEBRISPOOL] err squelette" }
 $ntests = ([regex]::Matches($DebrisPoolTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DEBRISPOOL] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DebrisPool, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DEBRISPOOL] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DebrisPool, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DEBRISPOOL] err meth ($nmeth != 13)" }
 if (-not $DebrisPool.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DEBRISPOOL] err plafond" }
 $indm = ([regex]::Matches($DebrisPool, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DEBRISPOOL] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DebrisPoolTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DEBRISPOOL] err indentation test ($indt)" }

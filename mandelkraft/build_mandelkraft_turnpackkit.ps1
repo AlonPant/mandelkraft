@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $TurnPack = @'
-# ai/core/turn_pack.gd - classe TurnPack - Kit 128 turnpackkit - lot 13 - IA V2 - QUALITE - v6-63
+# addons/mandelkrafter/ai/core/turn_pack.gd - classe TurnPack - Kit 128 turnpackkit - lot 13 - IA V2 - QUALITE - v6-63
 # construction deterministe des packs de tour : sections systeme,
 # contexte, outils et consigne dans un ordre stable, empreinte du pack,
 # comparaison de deux empreintes pour le KV-cache.
@@ -176,6 +176,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/turn_pack.gd" $TurnPack
 Write-FileUtf8 "tests/turnpackkit_test.gd" $TurnPackTest
 
 $AllScripts = @($TurnPack, $TurnPackTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[TURNPACKKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[TURNPACKKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[TURNPACKKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[TURNPACKKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[TURNPACKKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[TURNPACKKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[TURNPACKKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[TURNPACKKIT] v6-63 termine : module + test + verification OK - 10 tests"

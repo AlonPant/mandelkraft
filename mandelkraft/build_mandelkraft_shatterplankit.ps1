@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ShatterPlan = @'
-# phys/pool/shatter_plan.gd - classe ShatterPlan - Kit 1743 shatterplankit - lot 175 - PHYSIQUE - v18b-2742
+# addons/mandelkrafter/phys/pool/shatter_plan.gd - classe ShatterPlan - Kit 1743 shatterplankit - lot 175 - PHYSIQUE - v18b-2742
 # # comparaison binaire : deux jeux separes par # ou couples x-y ; les
 # # ecarts sont classes puis bilan final ; aucun reseau.
 # v18b-2742 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -533,7 +533,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "phys/pool/shatter_plan.gd" $ShatterPlan
+Write-FileUtf8 "addons/mandelkrafter/phys/pool/shatter_plan.gd" $ShatterPlan
 Write-FileUtf8 "tests/shatterplankit_test.gd" $ShatterPlanTest
 
 $AllScripts = @($ShatterPlan, $ShatterPlanTest); $problemes = 0
@@ -543,7 +543,7 @@ if (-not $ShatterPlan.Contains("class_name ShatterPlan")) { $problemes++; Write-
 if (-not $ShatterPlan.Contains("extends RefCounted") -or -not $ShatterPlanTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SHATTERPLAN] err heritage" }
 if (-not $ShatterPlan.Contains("func run(") -or -not $ShatterPlan.Contains("func rapport(") -or -not $ShatterPlan.Contains("func self_test(")) { $problemes++; Write-Host "[SHATTERPLAN] err squelette" }
 $ntests = ([regex]::Matches($ShatterPlanTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SHATTERPLAN] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ShatterPlan, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SHATTERPLAN] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ShatterPlan, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SHATTERPLAN] err meth ($nmeth != 13)" }
 if (-not $ShatterPlan.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SHATTERPLAN] err plafond" }
 $indm = ([regex]::Matches($ShatterPlan, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SHATTERPLAN] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ShatterPlanTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SHATTERPLAN] err indentation test ($indt)" }

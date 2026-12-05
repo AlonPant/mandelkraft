@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DysFont = @'
-# ai/core/dys_font.gd - classe DysFont - Kit 859 dysfontkit - lot 86 - INTERFACE - v9-859
+# addons/mandelkrafter/ai/core/dys_font.gd - classe DysFont - Kit 859 dysfontkit - lot 86 - INTERFACE - v9-859
 # # police adaptee dyslexie : police et espacement declares,
 # # substitution globale, preference persistee, verification de
 # # lisibilite, rapport, tout en local, sans reseau.

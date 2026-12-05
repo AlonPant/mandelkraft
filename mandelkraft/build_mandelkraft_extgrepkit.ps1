@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ExtGrep = @'
-# ai/core/extgrepkit.gd - classe ExtGrep - extgrepkit - OUTILS - v18b-2851
+# addons/mandelkrafter/ai/core/extgrepkit.gd - classe ExtGrep - extgrepkit - OUTILS - v18b-2851
 # OUTILS : metier historique conserve en classe interne MetierExtGrep,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/extgrepkit.gd" $ExtGrep
+Write-FileUtf8 "addons/mandelkrafter/ai/core/extgrepkit.gd" $ExtGrep
 Write-FileUtf8 "tests/extgrepkit_test.gd" $ExtGrepTest
 
 $AllScripts = @($ExtGrep, $ExtGrepTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $ExtGrep.Contains("func run(") -or -not $ExtGrep.Contains("func rapport
 if (-not $ExtGrep.Contains("class MetierExtGrep:")) { $problemes++; Write-Host "[EXTGREPKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ExtGrep.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[EXTGREPKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ExtGrepTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[EXTGREPKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ExtGrep, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[EXTGREPKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ExtGrep, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[EXTGREPKIT] err meth ($nmeth != 13)" }
 if (-not $ExtGrep.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[EXTGREPKIT] err plafond" }
 $indm = ([regex]::Matches($ExtGrep, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[EXTGREPKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ExtGrepTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[EXTGREPKIT] err indentation test ($indt)" }

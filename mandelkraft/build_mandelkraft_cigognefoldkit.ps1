@@ -1,12 +1,14 @@
 # Mandelkraft - volet 178 - kit 17787/18000 - lot 1779
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cigognefold : Cigognes de livraison : pliage de cas identiques avec consommation pour la famille cigogne, acteur direct du volet 178.
-# CheminGD : ia/cigogne/cigognefold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cigogne/cigognefold.gd
 # TOOLs : cigognefold_run, cigognefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cigogne", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17787`nvolet: 178`nlot: 1779`nnomkit: cigognefoldkit`ngdb: cigognefold`nchemin: ia/cigogne/cigognefold.gd`nversion: 18786`nden: 18000`nresume: metier cigognefold : Cigognes de livraison : pliage de cas identiques avec consommation pour la famille cigogne, acteur direct du volet 178.`noutils: cigognefold_run, cigognefold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cigognefold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cigogne", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17787`nvolet: 178`nlot: 1779`nnomkit: cigognefoldkit`ngdb: cigognefold`nchemin: addons/mandelkrafter/ai/kits/cigogne/cigognefold.gd`nversion: 18786`nden: 18000`nresume: metier cigognefold : Cigognes de livraison : pliage de cas identiques avec consommation pour la famille cigogne, acteur direct du volet 178.`noutils: cigognefold_run, cigognefold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cigognefold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cigognefoldkit"
 const NOM_KIT: String = "cigognefoldkit"
 const MODEL_FILE: String = "CIGOGNEFOLDKIT"
 const VERSION_KIT: String = "18786"
-const CHEMIN_GD: String = "ia/cigogne/cigognefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cigogne/cigognefold.gd"
 const OUTIL_T1: String = "cigognefold_run"
 const OUTIL_T2: String = "cigognefold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cigogne/cigognefold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cigogne/cigognefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cigognefold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cigognefold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cigogne/cigognefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cigogne/cigognefold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cigognefold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cigognefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 17787 : " + ($DefautsMono -join ", "))
 	exit 1

@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NormRules = @'
-# ai/core/normruleskit.gd - classe NormRules - normruleskit - OUTILS - v18b-2846
+# addons/mandelkrafter/ai/core/normruleskit.gd - classe NormRules - normruleskit - OUTILS - v18b-2846
 # OUTILS : metier historique conserve en classe interne MetierNormRules,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/normruleskit.gd" $NormRules
+Write-FileUtf8 "addons/mandelkrafter/ai/core/normruleskit.gd" $NormRules
 Write-FileUtf8 "tests/normruleskit_test.gd" $NormRulesTest
 
 $AllScripts = @($NormRules, $NormRulesTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $NormRules.Contains("func run(") -or -not $NormRules.Contains("func rap
 if (-not $NormRules.Contains("class MetierNormRules:")) { $problemes++; Write-Host "[NORMRULESKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($NormRules.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[NORMRULESKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($NormRulesTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[NORMRULESKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($NormRules, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NORMRULESKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($NormRules, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NORMRULESKIT] err meth ($nmeth != 13)" }
 if (-not $NormRules.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[NORMRULESKIT] err plafond" }
 $indm = ([regex]::Matches($NormRules, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[NORMRULESKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($NormRulesTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[NORMRULESKIT] err indentation test ($indt)" }

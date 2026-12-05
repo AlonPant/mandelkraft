@@ -9,7 +9,7 @@
 #        (champs attendus, types, plages), verdict ok/ko avec
 #        motifs, complements de verifierkit par le format.
 # Fichiers generes :
-#   - ai/tools/answer_check.gd   (AnswerCheck, class_name AnswerCheckKit)
+#   - addons/mandelkrafter/ai/tools/answer_check.gd   (AnswerCheck, class_name AnswerCheckKit)
 #   - tests/answer_check_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : answercheck_run, answercheck_set
 # Commande : /answercheck
@@ -34,6 +34,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -124,7 +126,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "answercheckkit", "version": "1.3", "classe": "AnswerCheckKit", "fichiers": ["ai/tools/answer_check.gd", "tests/answer_check_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "answercheckkit", "version": "1.3", "classe": "AnswerCheckKit", "fichiers": ["addons/mandelkrafter/ai/tools/answer_check.gd", "tests/answer_check_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -245,12 +247,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/answer_check.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/answer_check.gd" $core
 Write-FileUtf8 "tests/answer_check_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/answer_check.gd", "tests/answer_check_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/answer_check.gd", "tests/answer_check_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

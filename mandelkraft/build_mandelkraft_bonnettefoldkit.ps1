@@ -1,12 +1,14 @@
 # Mandelkraft - volet 186 - kit 18514/19000 - lot 1852
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bonnettefold : Bonnettes de lentille : pliage de cas identiques avec consommation pour la famille bonnette, acteur direct du volet 186.
-# CheminGD : ia/bonnette/bonnettefold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bonnette/bonnettefold.gd
 # TOOLs : bonnettefold_run, bonnettefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bonnette", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18514`nvolet: 186`nlot: 1852`nnomkit: bonnettefoldkit`ngdb: bonnettefold`nchemin: ia/bonnette/bonnettefold.gd`nversion: 19513`nden: 19000`nresume: metier bonnettefold : Bonnettes de lentille : pliage de cas identiques avec consommation pour la famille bonnette, acteur direct du volet 186.`noutils: bonnettefold_run, bonnettefold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bonnettefold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bonnette", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18514`nvolet: 186`nlot: 1852`nnomkit: bonnettefoldkit`ngdb: bonnettefold`nchemin: addons/mandelkrafter/ai/kits/bonnette/bonnettefold.gd`nversion: 19513`nden: 19000`nresume: metier bonnettefold : Bonnettes de lentille : pliage de cas identiques avec consommation pour la famille bonnette, acteur direct du volet 186.`noutils: bonnettefold_run, bonnettefold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bonnettefold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bonnettefoldkit"
 const NOM_KIT: String = "bonnettefoldkit"
 const MODEL_FILE: String = "BONNETTEFOLDKIT"
 const VERSION_KIT: String = "19513"
-const CHEMIN_GD: String = "ia/bonnette/bonnettefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bonnette/bonnettefold.gd"
 const OUTIL_T1: String = "bonnettefold_run"
 const OUTIL_T2: String = "bonnettefold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bonnette/bonnettefold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bonnette/bonnettefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bonnettefold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bonnettefold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bonnette/bonnettefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bonnette/bonnettefold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bonnettefold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bonnettefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18514 : " + ($DefautsMono -join ", "))
 	exit 1

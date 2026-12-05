@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13075"
 $MF = "LAITONGATEKIT"
-$CheminGd = "ia/laiton/laitongate.gd"
-New-Item -ItemType Directory -Force -Path "ia/laiton", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/laiton/laitongate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/laiton", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13075`nver=14074`nden=14000`nlot=1308.4`nvolet=131`nnomkit=laitongatekit`ngdb=laitongate`ncls=LAITONGATEKIT`nchemin=$CheminGd`nresume=metier laitongate : Laitons de rocade : porte d acces avec erreurs explicites et reprise a la barre pour la famille laiton, acteur direct du volet 131.`n"
-Write-FileUtf8Kraft -Chemin "fiches/laitongate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/laitongate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "laitongatekit"
 const MF_KIT: String = "LAITONGATEKIT"
 const VER_KIT: String = "14074"
 const GDB_KIT: String = "laitongate"
-const CHEMIN_GD: String = "ia/laiton/laitongate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/laiton/laitongate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("laitongate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("laitongate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/laiton/laitongate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/laiton/laitongate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13075/14000 - lot 1308.4 - volet 131 - laitongatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/laiton/laitongate.gd + fiches/laitongate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/laiton/laitongate.gd + docs/fiches/laitongate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 131 lot 1308.4, chainage r3 vers le lot suivant.

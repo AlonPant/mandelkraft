@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PackExtract = @'
-# files/pack/pack_extract.gd - classe PackExtract - Kit 1762 packextractkit - lot 177 - FICHIERS - v18b-2761
+# addons/mandelkrafter/files/pack/pack_extract.gd - classe PackExtract - Kit 1762 packextractkit - lot 177 - FICHIERS - v18b-2761
 # # filtrage d items par marqueurs texte (MARKS) ; conserves versus
 # # grades alternatifs classes par categorie ; aucun reseau.
 # v18b-2761 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -542,7 +542,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "files/pack/pack_extract.gd" $PackExtract
+Write-FileUtf8 "addons/mandelkrafter/files/pack/pack_extract.gd" $PackExtract
 Write-FileUtf8 "tests/packextractkit_test.gd" $PackExtractTest
 
 $AllScripts = @($PackExtract, $PackExtractTest); $problemes = 0
@@ -552,7 +552,7 @@ if (-not $PackExtract.Contains("class_name PackExtract")) { $problemes++; Write-
 if (-not $PackExtract.Contains("extends RefCounted") -or -not $PackExtractTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[PACKEXTRACT] err heritage" }
 if (-not $PackExtract.Contains("func run(") -or -not $PackExtract.Contains("func rapport(") -or -not $PackExtract.Contains("func self_test(")) { $problemes++; Write-Host "[PACKEXTRACT] err squelette" }
 $ntests = ([regex]::Matches($PackExtractTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PACKEXTRACT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PackExtract, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKEXTRACT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PackExtract, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKEXTRACT] err meth ($nmeth != 13)" }
 if (-not $PackExtract.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PACKEXTRACT] err plafond" }
 $indm = ([regex]::Matches($PackExtract, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PACKEXTRACT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PackExtractTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PACKEXTRACT] err indentation test ($indt)" }

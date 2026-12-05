@@ -1,12 +1,14 @@
 # Mandelkraft - volet 172 - kit 17134/18000 - lot 1714
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier amaryllisguard : Amaryllis de garde : sentinelle a seuils avec reprise mesuree pour la famille amaryllis, acteur direct du volet 172.
-# CheminGD : ia/amaryllis/amaryllisguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/amaryllis/amaryllisguard.gd
 # TOOLs : amaryllisguard_run, amaryllisguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/amaryllis", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17134`nvolet: 172`nlot: 1714`nnomkit: amaryllisguardkit`ngdb: amaryllisguard`nchemin: ia/amaryllis/amaryllisguard.gd`nversion: 18133`nden: 18000`nresume: metier amaryllisguard : Amaryllis de garde : sentinelle a seuils avec reprise mesuree pour la famille amaryllis, acteur direct du volet 172.`noutils: amaryllisguard_run, amaryllisguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/amaryllisguard.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/amaryllis", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17134`nvolet: 172`nlot: 1714`nnomkit: amaryllisguardkit`ngdb: amaryllisguard`nchemin: addons/mandelkrafter/ai/kits/amaryllis/amaryllisguard.gd`nversion: 18133`nden: 18000`nresume: metier amaryllisguard : Amaryllis de garde : sentinelle a seuils avec reprise mesuree pour la famille amaryllis, acteur direct du volet 172.`noutils: amaryllisguard_run, amaryllisguard_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/amaryllisguard.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "amaryllisguardkit"
 const NOM_KIT: String = "amaryllisguardkit"
 const MODEL_FILE: String = "AMARYLLISGUARDKIT"
 const VERSION_KIT: String = "18133"
-const CHEMIN_GD: String = "ia/amaryllis/amaryllisguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/amaryllis/amaryllisguard.gd"
 const OUTIL_T1: String = "amaryllisguard_run"
 const OUTIL_T2: String = "amaryllisguard_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/amaryllis/amaryllisguard.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/amaryllis/amaryllisguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("amaryllisguard_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("amaryllisguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/amaryllis/amaryllisguard.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/amaryllis/amaryllisguard.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("amaryllisguard_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("amaryllisguard_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 17134 : " + ($DefautsMono -join ", "))
 	exit 1

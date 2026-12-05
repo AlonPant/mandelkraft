@@ -2,7 +2,7 @@
 # Corrige v4 (2026-11-23) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Metier : VacarmeGrele - metier vacarmegrele : configuration controlee du canal au plafond, calibrage refuse hors bornes, audits v4.1.
 # TOOLs : vacarmegrele_run, vacarmegrele_report. Commande : /vacarmegrele
-# CheminGD : ia/grele/vacarmegrele.gd (le monolithe ecrit ce fichier a l execution)
+# CheminGD : addons/mandelkrafter/ai/kits/grele/vacarmegrele.gd (le monolithe ecrit ce fichier a l execution)
 # Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
@@ -21,7 +21,8 @@ function Write-FileUtf8Kraft {
 }
 
 $racineProjet = Join-Path $PSScriptRoot "mandelkraft"
-$cheminGd = "ia/grele/vacarmegrele.gd"
+if (-not (Test-Path -LiteralPath $racineProjet)) { New-Item -ItemType Directory -Path $racineProjet -Force | Out-Null }
+$cheminGd = "addons/mandelkrafter/ai/kits/grele/vacarmegrele.gd"
 $dossierGd = Split-Path (Join-Path $racineProjet $cheminGd) -Parent
 if (-not (Test-Path $dossierGd)) { New-Item -ItemType Directory -Force -Path $dossierGd | Out-Null }
 
@@ -36,7 +37,7 @@ const VERSION: String = "v18b-4577"
 const KIT_NOM: String = "vacarmegrelekit"
 const KIT_TAG: String = "VACARMEGRELEKIT"
 const METIER_CLS: String = "VacarmeGrele"
-const CHEMIN: String = "ia/grele/vacarmegrele.gd"
+const CHEMIN: String = "addons/mandelkrafter/ai/kits/grele/vacarmegrele.gd"
 const COMMANDE: String = "/vacarmegrele"
 const OUTIL_1: String = "vacarmegrele_run"
 const OUTIL_2: String = "vacarmegrele_report"
@@ -195,7 +196,7 @@ func aide() -> String:
 # Les 12 tests sont strictement egaux d un kit a l autre dans un meme canvas.
 # garde D1 : le .gd doit finir par une fin de ligne, sinon l autoload Godot avale la derniere ligne.
 # pop_front remplace par slice : plus aucune API Godot 3 dans les here-strings.
-# walrus interdit, accents interdits, backslash interdit dans les fiches.
+# walrus interdit, accents interdits, backslash interdit dans les docs/fiches.
 # Les extensions 1 a 6 sont des marqueurs purs, sans effet de bord sur l etat.
 
 func reservation_clef(clef: String, valeur: String) -> String:
@@ -423,7 +424,7 @@ if (-not $reluGd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 abse
 if (-not $reluGd.Contains("const KIT_TAG")) { throw "verificateur : const KIT_TAG absente pour $cheminGd" }
 if (-not $reluGd.Contains("func statistiques")) { throw "verificateur : statistiques absente pour $cheminGd" }
 Write-Host "kit 3578 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalises, garde D1 verifiee."
-# gabarit w31r2 : fiches 10 champs, 12 tests egalises, index contigu pas 432, lot 358.
+# gabarit w31r2 : docs/fiches 10 champs, 12 tests egalises, index contigu pas 432, lot 358.
 # gabarit w31r2 : garde D1 relecture systomatique, statistiques et paliers fournis par le metier.
 # gabarit w31r2 : ascii pur verifie a l audit, tabulations obligatoires, sans magic number nu.
 # gabarit w31r2 : canvas = livrable canonique, frontmatter unique, coordonnees index = lignes canvas.

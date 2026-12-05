@@ -13,7 +13,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Liveops = @'
-# ai/core/liveops.gd - classe Liveops - liveops - OUTILS - v18b-1255
+# addons/mandelkrafter/ai/core/liveops.gd - classe Liveops - liveops - OUTILS - v18b-1255
 # OUTILS : metier historique conserve en classe interne MetierLiveops,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -191,14 +191,14 @@ class MetierLiveops2:
 		var echecs: int = 0
 		var notes: PackedStringArray = PackedStringArray()
 		var faits: Dictionary = {}
-		var exec = func(op: Dictionary) -> String:
+		var exec: Callable = func(op: Dictionary) -> String:
 			if String(op.get("outil", "")) == "boom":
 				return "ERROR: echec simule"
 			faits[String(op.get("args", {}).get("path", "?"))] = true
 			return "OK: fait"
-		var snap = func(path: String) -> Dictionary:
+		var snap: Callable = func(path: String) -> Dictionary:
 			return {"ok": true, "backup": path + ".bak"}
-		var restore = func(path: String, backup: String) -> Dictionary:
+		var restore: Callable = func(path: String, backup: String) -> Dictionary:
 			faits.erase(path)
 			return {"ok": true}
 		var handlers: Dictionary = {"exec": exec, "snapshot": snap, "restore": restore}
@@ -836,7 +836,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/liveops.gd" $Liveops
+Write-FileUtf8 "addons/mandelkrafter/ai/core/liveops.gd" $Liveops
 Write-FileUtf8 "tests/liveops_test.gd" $LiveopsTest
 
 $AllScripts = @($Liveops, $LiveopsTest); $problemes = 0

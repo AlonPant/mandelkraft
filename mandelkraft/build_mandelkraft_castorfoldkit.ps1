@@ -1,12 +1,14 @@
 # Mandelkraft - volet 170 - kit 16914/17000 - lot 1692
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier castorfold : Castors de gourbi : pliage de cas identiques avec consommation pour la famille castor, acteur direct du volet 170.
-# CheminGD : ia/castor/castorfold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/castor/castorfold.gd
 # TOOLs : castorfold_run, castorfold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/castor", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16914`nvolet: 170`nlot: 1692`nnomkit: castorfoldkit`ngdb: castorfold`nchemin: ia/castor/castorfold.gd`nversion: 17913`nden: 17000`nresume: metier castorfold : Castors de gourbi : pliage de cas identiques avec consommation pour la famille castor, acteur direct du volet 170.`noutils: castorfold_run, castorfold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/castorfold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/castor", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16914`nvolet: 170`nlot: 1692`nnomkit: castorfoldkit`ngdb: castorfold`nchemin: addons/mandelkrafter/ai/kits/castor/castorfold.gd`nversion: 17913`nden: 17000`nresume: metier castorfold : Castors de gourbi : pliage de cas identiques avec consommation pour la famille castor, acteur direct du volet 170.`noutils: castorfold_run, castorfold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/castorfold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "castorfoldkit"
 const NOM_KIT: String = "castorfoldkit"
 const MODEL_FILE: String = "CASTORFOLDKIT"
 const VERSION_KIT: String = "17913"
-const CHEMIN_GD: String = "ia/castor/castorfold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/castor/castorfold.gd"
 const OUTIL_T1: String = "castorfold_run"
 const OUTIL_T2: String = "castorfold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/castor/castorfold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/castor/castorfold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("castorfold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("castorfold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/castor/castorfold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/castor/castorfold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("castorfold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("castorfold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16914 : " + ($DefautsMono -join ", "))
 	exit 1

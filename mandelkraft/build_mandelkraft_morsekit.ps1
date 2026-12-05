@@ -18,7 +18,7 @@
 #        if not bool(me_res.get("ok", false)):
 #            return "ERROR: " + String(me_res.get("error", ""))
 #        return "OK: " + String(me_res.get("resultat", ""))
-#    "morse_decode": (même pattern avec ai/tools/morse_decode.gd)
+#    "morse_decode": (même pattern avec addons/mandelkrafter/ai/tools/morse_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_morsekit-v1-0"
@@ -32,6 +32,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[MORSEKIT] installation du module morse v1.0..." -ForegroundColor Cyan

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13293"
 $MF = "COCHENILLEGATEKIT"
-$CheminGd = "ia/cochenille/cochenillegate.gd"
-New-Item -ItemType Directory -Force -Path "ia/cochenille", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/cochenille/cochenillegate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cochenille", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13293`nver=14292`nden=14000`nlot=1330.2`nvolet=133`nnomkit=cochenillegatekit`ngdb=cochenillegate`ncls=COCHENILLEGATEKIT`nchemin=$CheminGd`nresume=metier cochenillegate : Cochenilles de coffre : porte d acces avec erreurs explicites et reprise a la barre pour la famille cochenille, acteur direct du volet 133.`n"
-Write-FileUtf8Kraft -Chemin "fiches/cochenillegate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/cochenillegate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "cochenillegatekit"
 const MF_KIT: String = "COCHENILLEGATEKIT"
 const VER_KIT: String = "14292"
 const GDB_KIT: String = "cochenillegate"
-const CHEMIN_GD: String = "ia/cochenille/cochenillegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cochenille/cochenillegate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("cochenillegate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("cochenillegate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/cochenille/cochenillegate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/cochenille/cochenillegate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13293/14000 - lot 1330.2 - volet 133 - cochenillegatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/cochenille/cochenillegate.gd + fiches/cochenillegate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/cochenille/cochenillegate.gd + docs/fiches/cochenillegate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 133 lot 1330.2, chainage r3 vers le lot suivant.

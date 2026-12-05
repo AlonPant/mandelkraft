@@ -20,7 +20,7 @@
 #        if not bool(ss_res.get("ok", false)):
 #            return "ERROR: " + String(ss_res.get("error", ""))
 #        return "OK: " + String(ss_res.get("resultat", ""))
-#    "syllab_count": (meme pattern avec ai/tools/syllab_count.gd)
+#    "syllab_count": (meme pattern avec addons/mandelkrafter/ai/tools/syllab_count.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_syllabkit-v1-0"
@@ -34,6 +34,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[SYLLABKIT] installation du module syllabes francaises v1.0..." -ForegroundColor Cyan

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13827"
 $MF = "ONDINEDRILLKIT"
-$CheminGd = "ia/ondine/ondinedrill.gd"
-New-Item -ItemType Directory -Force -Path "ia/ondine", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/ondine/ondinedrill.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/ondine", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13827`nver=14826`nden=14000`nlot=1383.6`nvolet=139`nnomkit=ondinedrillkit`ngdb=ondinedrill`ncls=ONDINEDRILLKIT`nchemin=$CheminGd`nresume=metier ondinedrill : Ondines de pointe : exercice complet de bout en bout avec rapport pour la famille ondine, acteur direct du volet 139.`n"
-Write-FileUtf8Kraft -Chemin "fiches/ondinedrill.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/ondinedrill.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "ondinedrillkit"
 const MF_KIT: String = "ONDINEDRILLKIT"
 const VER_KIT: String = "14826"
 const GDB_KIT: String = "ondinedrill"
-const CHEMIN_GD: String = "ia/ondine/ondinedrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/ondine/ondinedrill.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("ondinedrill_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("ondinedrill_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/ondine/ondinedrill.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/ondine/ondinedrill.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13827/14000 - lot 1383.6 - volet 139 - ondinedrillkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/ondine/ondinedrill.gd + fiches/ondinedrill.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/ondine/ondinedrill.gd + docs/fiches/ondinedrill.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 139 lot 1383.6, chainage r3 vers le lot suivant.

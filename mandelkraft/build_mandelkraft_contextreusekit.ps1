@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ContextReuse = @'
-# ai/core/context_reuse.gd - classe ContextReuse - Kit 423 contextreusekit - lot 43 - IA V5 - v1-2
+# addons/mandelkrafter/ai/core/context_reuse.gd - classe ContextReuse - Kit 423 contextreusekit - lot 43 - IA V5 - v1-2
 # gabarits de contexte : sections ordonnees par type de tache, empreinte, compteur d usages.
 class_name ContextReuse
 extends RefCounted
@@ -353,6 +353,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/context_reuse.gd" $ContextReuse
 Write-FileUtf8 "tests/contextreusekit_test.gd" $ContextReuseTest
 
 $AllScripts = @($ContextReuse, $ContextReuseTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[CONTEXTREUSEKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[CONTEXTREUSEKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[CONTEXTREUSEKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[CONTEXTREUSEKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[CONTEXTREUSEKIT] err crochets ($oc / $fc)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[CONTEXTREUSEKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[CONTEXTREUSEKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[CONTEXTREUSEKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[CONTEXTREUSEKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[CONTEXTREUSEKIT] err crochets ($oc / $fc)" } }
 if ($problemes -gt 0) { Write-Host "[CONTEXTREUSEKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[CONTEXTREUSEKIT] v1-2 termine : module + test + verification OK - 10 tests"

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 160 - kit 15915/16000 - lot 1592
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier scillemark : Scilles de charrette : marqueur et recherche rapide par empreinte pour la famille scille, acteur direct du volet 160.
-# CheminGD : ia/scille/scillemark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/scille/scillemark.gd
 # TOOLs : scillemark_run, scillemark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/scille", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15915`nvolet: 160`nlot: 1592`nnomkit: scillemarkkit`ngdb: scillemark`nchemin: ia/scille/scillemark.gd`nversion: 16914`nden: 16000`nresume: metier scillemark : Scilles de charrette : marqueur et recherche rapide par empreinte pour la famille scille, acteur direct du volet 160.`noutils: scillemark_run, scillemark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/scillemark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/scille", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15915`nvolet: 160`nlot: 1592`nnomkit: scillemarkkit`ngdb: scillemark`nchemin: addons/mandelkrafter/ai/kits/scille/scillemark.gd`nversion: 16914`nden: 16000`nresume: metier scillemark : Scilles de charrette : marqueur et recherche rapide par empreinte pour la famille scille, acteur direct du volet 160.`noutils: scillemark_run, scillemark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/scillemark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "scillemarkkit"
 const NOM_KIT: String = "scillemarkkit"
 const MODEL_FILE: String = "SCILLEMARKKIT"
 const VERSION_KIT: String = "16914"
-const CHEMIN_GD: String = "ia/scille/scillemark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/scille/scillemark.gd"
 const OUTIL_T1: String = "scillemark_run"
 const OUTIL_T2: String = "scillemark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/scille/scillemark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/scille/scillemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("scillemark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("scillemark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/scille/scillemark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/scille/scillemark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("scillemark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("scillemark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15915 : " + ($DefautsMono -join ", "))
 	exit 1

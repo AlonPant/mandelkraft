@@ -20,7 +20,7 @@
 #        if not bool(ug_res.get("ok", false)):
 #            return "ERROR: " + String(ug_res.get("error", ""))
 #        return "OK: " + String(ug_res.get("resultat", ""))
-#    "id_codec": (même pattern avec ai/tools/id_codec.gd)
+#    "id_codec": (même pattern avec addons/mandelkrafter/ai/tools/id_codec.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_uuidkit-v3-0"
@@ -34,6 +34,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[UUIDKIT] installation du module identifiants v3.0..." -ForegroundColor Cyan

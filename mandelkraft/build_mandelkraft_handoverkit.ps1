@@ -10,7 +10,7 @@
 #        pieges rencontres), format declare, verification de
 #        completude, export texte, historique plafonne.
 # Fichiers generes :
-#   - ai/tools/handover.gd       (Handover, class_name HandOverKit)
+#   - addons/mandelkrafter/ai/tools/handover.gd       (Handover, class_name HandOverKit)
 #   - tests/handover_test.gd     (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : handover_write, handover_read
 # Commande : /handover
@@ -35,6 +35,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -134,7 +136,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "handoverkit", "version": "1.3", "classe": "HandOverKit", "fichiers": ["ai/tools/handover.gd", "tests/handover_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "handoverkit", "version": "1.3", "classe": "HandOverKit", "fichiers": ["addons/mandelkrafter/ai/tools/handover.gd", "tests/handover_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -275,12 +277,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/handover.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/handover.gd" $core
 Write-FileUtf8 "tests/handover_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/handover.gd", "tests/handover_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/handover.gd", "tests/handover_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

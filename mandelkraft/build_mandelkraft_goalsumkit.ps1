@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GoalSum = @'
-# ai/core/goalsumkit.gd - classe GoalSum - goalsumkit - PILOTAGE - v18b-2893
+# addons/mandelkrafter/ai/core/goalsumkit.gd - classe GoalSum - goalsumkit - PILOTAGE - v18b-2893
 # PILOTAGE : metier historique conserve en classe interne MetierGoalSum,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/goalsumkit.gd" $GoalSum
+Write-FileUtf8 "addons/mandelkrafter/ai/core/goalsumkit.gd" $GoalSum
 Write-FileUtf8 "tests/goalsumkit_test.gd" $GoalSumTest
 
 $AllScripts = @($GoalSum, $GoalSumTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $GoalSum.Contains("func run(") -or -not $GoalSum.Contains("func rapport
 if (-not $GoalSum.Contains("class MetierGoalSum:")) { $problemes++; Write-Host "[GOALSUMKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($GoalSum.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[GOALSUMKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($GoalSumTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[GOALSUMKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($GoalSum, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[GOALSUMKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($GoalSum, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[GOALSUMKIT] err meth ($nmeth != 13)" }
 if (-not $GoalSum.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[GOALSUMKIT] err plafond" }
 $indm = ([regex]::Matches($GoalSum, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[GOALSUMKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($GoalSumTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[GOALSUMKIT] err indentation test ($indt)" }

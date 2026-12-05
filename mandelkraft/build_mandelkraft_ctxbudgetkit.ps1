@@ -6,7 +6,7 @@
 # ============================================================
 # Role : budget de contexte ; repartition declaree entre sections (systeme, historique, sources) ; suivi ; alerte de depassement
 # Fichiers generes :
-#   - ai/core/ctx_budget.gd (CtxBudget, class_name CtxBudgetKit)
+#   - addons/mandelkrafter/ai/core/ctx_budget.gd (CtxBudget, class_name CtxBudgetKit)
 #   - tests/ctxbudgetkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxbudget_set, ctxbudget_status
 # Commande : /ctxbudget
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -304,11 +306,11 @@ func explique() -> Array:
 	lignes.append("repartition declaree entre sections (systeme, historique, sources) ; suivi ; alerte de depassement")
 	lignes.append("repartit via ctxbudget_set : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /ctxbudget ; fichiers : ai/core/ctx_budget.gd et tests/ctxbudgetkit_test.gd")
+	lignes.append("commande /ctxbudget ; fichiers : addons/mandelkrafter/ai/core/ctx_budget.gd et tests/ctxbudgetkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/ctx_budget.gd", "tests/ctxbudgetkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/ctx_budget.gd", "tests/ctxbudgetkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -398,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/ctx_budget.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ctx_budget.gd" $core
 Write-FileUtf8 "tests/ctxbudgetkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/ctx_budget.gd", "tests/ctxbudgetkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/ctx_budget.gd", "tests/ctxbudgetkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $UpdateFeed = @'
-# ai/tools/update_feed.gd - classe UpdateFeed - Kit 141 updatefeedkit - lot 15 - EXPORTS V2 - v6-63
+# addons/mandelkrafter/ai/tools/update_feed.gd - classe UpdateFeed - Kit 141 updatefeedkit - lot 15 - EXPORTS V2 - v6-63
 # fil de mises a jour : publication de versions avec empreinte,
 # historique plafonne, verification qu une empreinte est la plus
 # recente, persistance atomique.
@@ -221,6 +221,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/tools/update_feed.gd" $UpdateFeed
 Write-FileUtf8 "tests/updatefeedkit_test.gd" $UpdateFeedTest
 
 $AllScripts = @($UpdateFeed, $UpdateFeedTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[UPDATEFEEDKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[UPDATEFEEDKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[UPDATEFEEDKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[UPDATEFEEDKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[UPDATEFEEDKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[UPDATEFEEDKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[UPDATEFEEDKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[UPDATEFEEDKIT] v6-63 termine : module + test + verification OK - 10 tests"

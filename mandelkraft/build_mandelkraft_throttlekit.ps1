@@ -6,7 +6,7 @@
 # ============================================================
 # Role : limitation de debit ; debit maximal declare vers chaque service local ; mise en file au-dela ; respect verifie
 # Fichiers generes :
-#   - ai/core/throttle.gd (Throttle, class_name ThrottleKit)
+#   - addons/mandelkrafter/ai/core/throttle.gd (Throttle, class_name ThrottleKit)
 #   - tests/throttlekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : throttle_set, throttle_status
 # Commande : /throttle
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -304,11 +306,11 @@ func explique() -> Array:
 	lignes.append("debit maximal declare vers chaque service local ; mise en file au-dela ; respect verifie")
 	lignes.append("declare via throttle_set : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /throttle ; fichiers : ai/core/throttle.gd et tests/throttlekit_test.gd")
+	lignes.append("commande /throttle ; fichiers : addons/mandelkrafter/ai/core/throttle.gd et tests/throttlekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/throttle.gd", "tests/throttlekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/throttle.gd", "tests/throttlekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -398,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/throttle.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/throttle.gd" $core
 Write-FileUtf8 "tests/throttlekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/throttle.gd", "tests/throttlekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/throttle.gd", "tests/throttlekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 160 - kit 15975/16000 - lot 1598
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier sphinxgate : Sphinx de porte : porte d acces avec erreurs explicites et reprise a la barre pour la famille sphinx, acteur direct du volet 160.
-# CheminGD : ia/sphinx/sphinxgate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/sphinx/sphinxgate.gd
 # TOOLs : sphinxgate_run, sphinxgate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/sphinx", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15975`nvolet: 160`nlot: 1598`nnomkit: sphinxgatekit`ngdb: sphinxgate`nchemin: ia/sphinx/sphinxgate.gd`nversion: 16974`nden: 16000`nresume: metier sphinxgate : Sphinx de porte : porte d acces avec erreurs explicites et reprise a la barre pour la famille sphinx, acteur direct du volet 160.`noutils: sphinxgate_run, sphinxgate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/sphinxgate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/sphinx", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15975`nvolet: 160`nlot: 1598`nnomkit: sphinxgatekit`ngdb: sphinxgate`nchemin: addons/mandelkrafter/ai/kits/sphinx/sphinxgate.gd`nversion: 16974`nden: 16000`nresume: metier sphinxgate : Sphinx de porte : porte d acces avec erreurs explicites et reprise a la barre pour la famille sphinx, acteur direct du volet 160.`noutils: sphinxgate_run, sphinxgate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/sphinxgate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "sphinxgatekit"
 const NOM_KIT: String = "sphinxgatekit"
 const MODEL_FILE: String = "SPHINXGATEKIT"
 const VERSION_KIT: String = "16974"
-const CHEMIN_GD: String = "ia/sphinx/sphinxgate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/sphinx/sphinxgate.gd"
 const OUTIL_T1: String = "sphinxgate_run"
 const OUTIL_T2: String = "sphinxgate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/sphinx/sphinxgate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/sphinx/sphinxgate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("sphinxgate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("sphinxgate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/sphinx/sphinxgate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/sphinx/sphinxgate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("sphinxgate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("sphinxgate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15975 : " + ($DefautsMono -join ", "))
 	exit 1

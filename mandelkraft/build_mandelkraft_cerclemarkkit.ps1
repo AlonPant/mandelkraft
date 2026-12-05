@@ -1,12 +1,14 @@
 # Mandelkraft - volet 170 - kit 16942/17000 - lot 1695
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cerclemark : Cercles de lampe : marqueur et recherche rapide par empreinte pour la famille cercle, acteur direct du volet 170.
-# CheminGD : ia/cercle/cerclemark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cercle/cerclemark.gd
 # TOOLs : cerclemark_run, cerclemark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cercle", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16942`nvolet: 170`nlot: 1695`nnomkit: cerclemarkkit`ngdb: cerclemark`nchemin: ia/cercle/cerclemark.gd`nversion: 17941`nden: 17000`nresume: metier cerclemark : Cercles de lampe : marqueur et recherche rapide par empreinte pour la famille cercle, acteur direct du volet 170.`noutils: cerclemark_run, cerclemark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cerclemark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cercle", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16942`nvolet: 170`nlot: 1695`nnomkit: cerclemarkkit`ngdb: cerclemark`nchemin: addons/mandelkrafter/ai/kits/cercle/cerclemark.gd`nversion: 17941`nden: 17000`nresume: metier cerclemark : Cercles de lampe : marqueur et recherche rapide par empreinte pour la famille cercle, acteur direct du volet 170.`noutils: cerclemark_run, cerclemark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cerclemark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cerclemarkkit"
 const NOM_KIT: String = "cerclemarkkit"
 const MODEL_FILE: String = "CERCLEMARKKIT"
 const VERSION_KIT: String = "17941"
-const CHEMIN_GD: String = "ia/cercle/cerclemark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cercle/cerclemark.gd"
 const OUTIL_T1: String = "cerclemark_run"
 const OUTIL_T2: String = "cerclemark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cercle/cerclemark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cercle/cerclemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cerclemark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cerclemark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cercle/cerclemark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cercle/cerclemark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cerclemark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cerclemark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16942 : " + ($DefautsMono -join ", "))
 	exit 1

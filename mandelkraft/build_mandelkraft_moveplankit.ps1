@@ -35,7 +35,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MovePlan = @'
-# ai/tools/move_plan.gd - classe MovePlan - Kit 459 moveplankit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
+# addons/mandelkrafter/ai/tools/move_plan.gd - classe MovePlan - Kit 459 moveplankit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
 # plan : fichier -> destination valide, simulation puis application etape par etape, journal complet.
 class_name MovePlan
 extends RefCounted
@@ -366,6 +366,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/tools/move_plan.gd" $MovePlan
 Write-FileUtf8 "tests/moveplankit_test.gd" $MovePlanTest
 
 $AllScripts = @($MovePlan, $MovePlanTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[MOVEPLANKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[MOVEPLANKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[MOVEPLANKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[MOVEPLANKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[MOVEPLANKIT] err crochets ($oc / $fc)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[MOVEPLANKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[MOVEPLANKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[MOVEPLANKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[MOVEPLANKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[MOVEPLANKIT] err crochets ($oc / $fc)" } }
 if ($problemes -gt 0) { Write-Host "[MOVEPLANKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[MOVEPLANKIT] v1-2 termine : module + test + verification OK - 10 tests"

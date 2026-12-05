@@ -10,7 +10,7 @@
 #        proche (similarite de mots au-dessus du seuil declare),
 #        eviction FIFO plafonnee, rapport de gains.
 # Fichiers generes :
-#   - ai/core/sem_cache.gd       (SemCache, class_name SemCacheKit)
+#   - addons/mandelkrafter/ai/core/sem_cache.gd       (SemCache, class_name SemCacheKit)
 #   - tests/sem_cache_test.gd    (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : semcache_get, semcache_set
 # Commande : /semcache
@@ -35,6 +35,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -146,7 +148,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "semcachekit", "version": "1.3", "classe": "SemCacheKit", "fichiers": ["ai/core/sem_cache.gd", "tests/sem_cache_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "semcachekit", "version": "1.3", "classe": "SemCacheKit", "fichiers": ["addons/mandelkrafter/ai/core/sem_cache.gd", "tests/sem_cache_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -269,12 +271,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/sem_cache.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/sem_cache.gd" $core
 Write-FileUtf8 "tests/sem_cache_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/sem_cache.gd", "tests/sem_cache_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/sem_cache.gd", "tests/sem_cache_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

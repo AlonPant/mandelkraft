@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13483"
 $MF = "GLOBIGERINESEALKIT"
-$CheminGd = "ia/globigerine/globigerineseal.gd"
-New-Item -ItemType Directory -Force -Path "ia/globigerine", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/globigerine/globigerineseal.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/globigerine", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13483`nver=14482`nden=14000`nlot=1349.2`nvolet=135`nnomkit=globigerinesealkit`ngdb=globigerineseal`ncls=GLOBIGERINESEALKIT`nchemin=$CheminGd`nresume=metier globigerineseal : Globigerines de huche : registre canonique signe pour la famille globigerine, acteur direct du volet 135.`n"
-Write-FileUtf8Kraft -Chemin "fiches/globigerineseal.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/globigerineseal.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "globigerinesealkit"
 const MF_KIT: String = "GLOBIGERINESEALKIT"
 const VER_KIT: String = "14482"
 const GDB_KIT: String = "globigerineseal"
-const CHEMIN_GD: String = "ia/globigerine/globigerineseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/globigerine/globigerineseal.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("globigerineseal_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("globigerineseal_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/globigerine/globigerineseal.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/globigerine/globigerineseal.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13483/14000 - lot 1349.2 - volet 135 - globigerinesealkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/globigerine/globigerineseal.gd + fiches/globigerineseal.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/globigerine/globigerineseal.gd + docs/fiches/globigerineseal.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 135 lot 1349.2, chainage r3 vers le lot suivant.

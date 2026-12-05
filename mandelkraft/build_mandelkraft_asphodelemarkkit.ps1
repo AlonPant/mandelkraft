@@ -1,12 +1,14 @@
 # Mandelkraft - volet 143 - kit 14224/15000 - lot 1423
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier asphodelemark : Asphodeles de tambour : marqueur et recherche rapide par empreinte pour la famille asphodele, acteur direct du volet 143.
-# CheminGD : ia/asphodele/asphodelemark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/asphodele/asphodelemark.gd
 # TOOLs : asphodelemark_run, asphodelemark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/asphodele", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14224`nvolet: 143`nlot: 1423`nnomkit: asphodelemarkkit`ngdb: asphodelemark`nchemin: ia/asphodele/asphodelemark.gd`nversion: 15223`nden: 15000`nresume: metier asphodelemark : Asphodeles de tambour : marqueur et recherche rapide par empreinte pour la famille asphodele, acteur direct du volet 143.`noutils: asphodelemark_run, asphodelemark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/asphodelemark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/asphodele", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14224`nvolet: 143`nlot: 1423`nnomkit: asphodelemarkkit`ngdb: asphodelemark`nchemin: addons/mandelkrafter/ai/kits/asphodele/asphodelemark.gd`nversion: 15223`nden: 15000`nresume: metier asphodelemark : Asphodeles de tambour : marqueur et recherche rapide par empreinte pour la famille asphodele, acteur direct du volet 143.`noutils: asphodelemark_run, asphodelemark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/asphodelemark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "asphodelemarkkit"
 const NOM_KIT: String = "asphodelemarkkit"
 const MODEL_FILE: String = "ASPHODELEMARKKIT"
 const VERSION_KIT: String = "15223"
-const CHEMIN_GD: String = "ia/asphodele/asphodelemark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/asphodele/asphodelemark.gd"
 const OUTIL_T1: String = "asphodelemark_run"
 const OUTIL_T2: String = "asphodelemark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/asphodele/asphodelemark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/asphodele/asphodelemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("asphodelemark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("asphodelemark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/asphodele/asphodelemark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/asphodele/asphodelemark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("asphodelemark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("asphodelemark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 14224 : " + ($DefautsMono -join ", "))
 	exit 1

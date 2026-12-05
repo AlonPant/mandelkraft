@@ -1,12 +1,14 @@
 # Mandelkraft - volet 168 - kit 16713/17000 - lot 1672
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier brugnonpick : Brugnons de terrasse : echantillonneur selectif pondere pour la famille brugnon, acteur direct du volet 168.
-# CheminGD : ia/brugnon/brugnonpick.gd
+# CheminGD : addons/mandelkrafter/ai/kits/brugnon/brugnonpick.gd
 # TOOLs : brugnonpick_run, brugnonpick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/brugnon", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16713`nvolet: 168`nlot: 1672`nnomkit: brugnonpickkit`ngdb: brugnonpick`nchemin: ia/brugnon/brugnonpick.gd`nversion: 17712`nden: 17000`nresume: metier brugnonpick : Brugnons de terrasse : echantillonneur selectif pondere pour la famille brugnon, acteur direct du volet 168.`noutils: brugnonpick_run, brugnonpick_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/brugnonpick.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/brugnon", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16713`nvolet: 168`nlot: 1672`nnomkit: brugnonpickkit`ngdb: brugnonpick`nchemin: addons/mandelkrafter/ai/kits/brugnon/brugnonpick.gd`nversion: 17712`nden: 17000`nresume: metier brugnonpick : Brugnons de terrasse : echantillonneur selectif pondere pour la famille brugnon, acteur direct du volet 168.`noutils: brugnonpick_run, brugnonpick_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/brugnonpick.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "brugnonpickkit"
 const NOM_KIT: String = "brugnonpickkit"
 const MODEL_FILE: String = "BRUGNONPICKKIT"
 const VERSION_KIT: String = "17712"
-const CHEMIN_GD: String = "ia/brugnon/brugnonpick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/brugnon/brugnonpick.gd"
 const OUTIL_T1: String = "brugnonpick_run"
 const OUTIL_T2: String = "brugnonpick_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/brugnon/brugnonpick.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/brugnon/brugnonpick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("brugnonpick_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("brugnonpick_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/brugnon/brugnonpick.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/brugnon/brugnonpick.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("brugnonpick_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("brugnonpick_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16713 : " + ($DefautsMono -join ", "))
 	exit 1

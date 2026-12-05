@@ -20,7 +20,7 @@
 #        if not bool(nf_res.get("ok", false)):
 #            return "ERROR: " + String(nf_res.get("error", ""))
 #        return "OK: " + String(nf_res.get("resultat", ""))
-#    "scale_gen": (même pattern avec ai/tools/scale_gen.gd)
+#    "scale_gen": (même pattern avec addons/mandelkrafter/ai/tools/scale_gen.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_notekit-v1-0"
@@ -34,6 +34,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[NOTEKIT] installation du module theorie musicale v1.0..." -ForegroundColor Cyan

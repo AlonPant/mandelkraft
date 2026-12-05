@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DocuFond = @'
-# ai/core/docu_fond.gd - classe DocuFond - Kit 900 docufondkit - lot 90 - GOUVERNANCE - v9-900
+# addons/mandelkrafter/ai/core/docu_fond.gd - classe DocuFond - Kit 900 docufondkit - lot 90 - GOUVERNANCE - v9-900
 # # document de fond : synthese de reference du projet
 # # Mandelkrafter (architecture, conventions, historique v6 a v9,
 # # volets 1 a 9), sections declarees, export, rapport, tout en

@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $StatusBarKit = @'
-# ai/ui/status_bar_kit.gd - classe StatusBarKit - Kit 162 statusbarkit - lot 17 - INTERFACE - v6-63
+# addons/mandelkrafter/ai/ui/status_bar_kit.gd - classe StatusBarKit - Kit 162 statusbarkit - lot 17 - INTERFACE - v6-63
 # indicateurs de barre d etat : indicateurs nommes avec valeur texte,
 # mise a jour, liste triee, plafond, persistance.
 class_name StatusBarKit
@@ -217,6 +217,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/ui/status_bar_kit.gd" $StatusBarKit
 Write-FileUtf8 "tests/statusbarkit_test.gd" $StatusBarKitTest
 
 $AllScripts = @($StatusBarKit, $StatusBarKitTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[STATUSBARKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[STATUSBARKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[STATUSBARKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[STATUSBARKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[STATUSBARKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[STATUSBARKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[STATUSBARKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[STATUSBARKIT] v6-63 termine : module + test + verification OK - 10 tests"

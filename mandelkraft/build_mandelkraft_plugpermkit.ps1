@@ -2,7 +2,7 @@
 # build_mandelkraft_plugpermkit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1242 - lot 125. permissions de plugins : capacites declarees, consentement, revocation, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugPerm (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_perm.gd
+# Classe GDScript : PlugPerm (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_perm.gd
 # Evolutions v1.7 lues dans la fiche : complement de permrolekit (roles) par les plugins, murs par writewallkit et netwallkit, consentement par consentkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugpermkit"
 $Classe = "PlugPerm"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_perm.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_perm.gd"
 $NomFichierGd = "plugpermkit.gd"
 $NomFichierTest = "plugpermkit_test.gd"
 $RepertoireTst = "tests"
@@ -24,11 +24,9 @@ $NomUp = "PLUGPERMKIT"
 
 # --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
 function Get-RacineProjet {
-	$Local = Get-Location
-	$Chemin = Join-Path $Local.Path "project.godot"
-	if (Test-Path $Chemin) { return $Local.Path }
-	if ($env:USERPROFILE) { return (Join-Path $env:USERPROFILE "mandelkrafter") }
-	return $Local.Path
+	$Local = Join-Path $PSScriptRoot "mandelkraft"
+	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
+	return $Local
 }
 
 # --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
@@ -54,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_perm.gd - kit plugpermkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_perm.gd - kit plugpermkit - v1.7
 _T_# permissions de plugins : capacites declarees, consentement, revocation, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugPerm - TOOLs : plugperm_set, plugperm_report - plafond 256 entrees - longueur max 128
@@ -718,7 +716,8 @@ func _initialize() -> void:
 # --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
 function Convert-GdMarque([string]$brut) {
 	$Nettoye = $brut.Trim("`r", "`n")
-	return $Nettoye.Replace("_T_", "`t")
+	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
+	return $Nettoye.Replace("_T_", "`t") + "`n"
 }
 
 $GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)

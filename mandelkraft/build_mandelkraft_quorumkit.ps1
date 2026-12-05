@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Quorum = @'
-# ai/core/quorum.gd - classe Quorum - Kit 134 quorumkit - lot 14 - IA V2 - MULTI-AGENTS - v6-63
+# addons/mandelkrafter/ai/core/quorum.gd - classe Quorum - Kit 134 quorumkit - lot 14 - IA V2 - MULTI-AGENTS - v6-63
 # quorum de decision : sujets ouverts avec voix requises, votes pour et
 # contre avec auto-ouverture a une voix, decompte et verdict,
 # persistance.
@@ -241,6 +241,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/quorum.gd" $Quorum
 Write-FileUtf8 "tests/quorumkit_test.gd" $QuorumTest
 
 $AllScripts = @($Quorum, $QuorumTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[QUORUMKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[QUORUMKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[QUORUMKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[QUORUMKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[QUORUMKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[QUORUMKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[QUORUMKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[QUORUMKIT] v6-63 termine : module + test + verification OK - 11 tests"

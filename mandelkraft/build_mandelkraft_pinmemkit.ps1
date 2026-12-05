@@ -24,7 +24,7 @@
 #        if not bool(pm_a_res.get("ok", false)):
 #            return "ERROR: " + String(pm_a_res.get("error", ""))
 #        return "OK: " + String(pm_a_res.get("resultat", ""))
-#    "pinmem_list": (meme pattern avec ai/core/pinmem_list.gd)
+#    "pinmem_list": (meme pattern avec addons/mandelkrafter/ai/core/pinmem_list.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft-pinmemkit-v1-0"
@@ -36,6 +36,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[PINMEMKIT] installation du module epingle memoire v1.0..." -ForegroundColor Cyan
@@ -132,7 +134,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "pinmemkit", "version": "1.3", "classe": "PinMemAdd", "fichiers": ["ai/core/pinmem_add.gd", "ai/core/pinmem_list.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "pinmemkit", "version": "1.3", "classe": "PinMemAdd", "fichiers": ["addons/mandelkrafter/ai/core/pinmem_add.gd", "addons/mandelkrafter/ai/core/pinmem_list.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0
@@ -252,7 +254,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "pinmemkit", "version": "1.3", "classe": "PinMemList", "fichiers": ["ai/core/pinmem_add.gd", "ai/core/pinmem_list.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "pinmemkit", "version": "1.3", "classe": "PinMemList", "fichiers": ["addons/mandelkrafter/ai/core/pinmem_add.gd", "addons/mandelkrafter/ai/core/pinmem_list.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0

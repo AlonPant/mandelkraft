@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13722"
 $MF = "MOLASSEPICKKIT"
-$CheminGd = "ia/molasse/molassepick.gd"
-New-Item -ItemType Directory -Force -Path "ia/molasse", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/molasse/molassepick.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/molasse", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13722`nver=14721`nden=14000`nlot=1373.1`nvolet=138`nnomkit=molassepickkit`ngdb=molassepick`ncls=MOLASSEPICKKIT`nchemin=$CheminGd`nresume=metier molassepick : Molasses de pelote : echantillonneur selectif pondere pour la famille molasse, acteur direct du volet 138.`n"
-Write-FileUtf8Kraft -Chemin "fiches/molassepick.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/molassepick.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "molassepickkit"
 const MF_KIT: String = "MOLASSEPICKKIT"
 const VER_KIT: String = "14721"
 const GDB_KIT: String = "molassepick"
-const CHEMIN_GD: String = "ia/molasse/molassepick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/molasse/molassepick.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("molassepick_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("molassepick_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/molasse/molassepick.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/molasse/molassepick.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13722/14000 - lot 1373.1 - volet 138 - molassepickkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/molasse/molassepick.gd + fiches/molassepick.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/molasse/molassepick.gd + docs/fiches/molassepick.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 138 lot 1373.1, chainage r3 vers le lot suivant.

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13950"
 $MF = "PLACAGEPICKKIT"
-$CheminGd = "ia/placage/placagepick.gd"
-New-Item -ItemType Directory -Force -Path "ia/placage", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/placage/placagepick.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/placage", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13950`nver=14949`nden=14000`nlot=1395.9`nvolet=140`nnomkit=placagepickkit`ngdb=placagepick`ncls=PLACAGEPICKKIT`nchemin=$CheminGd`nresume=metier placagepick : Placages de stuc : echantillonneur selectif pondere pour la famille placage, acteur direct du volet 140.`n"
-Write-FileUtf8Kraft -Chemin "fiches/placagepick.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/placagepick.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "placagepickkit"
 const MF_KIT: String = "PLACAGEPICKKIT"
 const VER_KIT: String = "14949"
 const GDB_KIT: String = "placagepick"
-const CHEMIN_GD: String = "ia/placage/placagepick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/placage/placagepick.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("placagepick_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("placagepick_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/placage/placagepick.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/placage/placagepick.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13950/14000 - lot 1395.9 - volet 140 - placagepickkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/placage/placagepick.gd + fiches/placagepick.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/placage/placagepick.gd + docs/fiches/placagepick.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 140 lot 1395.9, chainage r3 vers le lot suivant.

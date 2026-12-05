@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13762"
 $MF = "NACELLELEDGERKIT"
-$CheminGd = "ia/nacelle/nacelleledger.gd"
-New-Item -ItemType Directory -Force -Path "ia/nacelle", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/nacelle/nacelleledger.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/nacelle", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13762`nver=14761`nden=14000`nlot=1377.1`nvolet=138`nnomkit=nacelleledgerkit`ngdb=nacelleledger`ncls=NACELLELEDGERKIT`nchemin=$CheminGd`nresume=metier nacelleledger : Nacelles de pivert : etat des evenements horodate pour la famille nacelle, acteur direct du volet 138.`n"
-Write-FileUtf8Kraft -Chemin "fiches/nacelleledger.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/nacelleledger.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "nacelleledgerkit"
 const MF_KIT: String = "NACELLELEDGERKIT"
 const VER_KIT: String = "14761"
 const GDB_KIT: String = "nacelleledger"
-const CHEMIN_GD: String = "ia/nacelle/nacelleledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/nacelle/nacelleledger.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("nacelleledger_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("nacelleledger_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/nacelle/nacelleledger.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/nacelle/nacelleledger.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13762/14000 - lot 1377.1 - volet 138 - nacelleledgerkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/nacelle/nacelleledger.gd + fiches/nacelleledger.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/nacelle/nacelleledger.gd + docs/fiches/nacelleledger.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 138 lot 1377.1, chainage r3 vers le lot suivant.

@@ -23,7 +23,7 @@
 #        if not bool(fr_s_res.get("ok", false)):
 #            return "ERROR: " + String(fr_s_res.get("error", ""))
 #        return "OK: " + String(fr_s_res.get("resultat", ""))
-#    "freshrank_set": (meme pattern avec ai/core/freshrank_set.gd)
+#    "freshrank_set": (meme pattern avec addons/mandelkrafter/ai/core/freshrank_set.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft-freshrankkit-v1-0"
@@ -35,6 +35,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[FRESHRANKKIT] installation du module fraicheur des souvenirs v1.0..." -ForegroundColor Cyan
@@ -150,7 +152,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "freshrankkit", "version": "1.3", "classe": "FreshRankSet", "fichiers": ["ai/core/freshrank_set.gd", "ai/core/freshrank_scan.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "freshrankkit", "version": "1.3", "classe": "FreshRankSet", "fichiers": ["addons/mandelkrafter/ai/core/freshrank_set.gd", "addons/mandelkrafter/ai/core/freshrank_scan.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0
@@ -298,7 +300,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "freshrankkit", "version": "1.3", "classe": "FreshRankScan", "fichiers": ["ai/core/freshrank_set.gd", "ai/core/freshrank_scan.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "freshrankkit", "version": "1.3", "classe": "FreshRankScan", "fichiers": ["addons/mandelkrafter/ai/core/freshrank_set.gd", "addons/mandelkrafter/ai/core/freshrank_scan.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0

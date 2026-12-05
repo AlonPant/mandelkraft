@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13641"
 $MF = "LICHENFOLDKIT"
-$CheminGd = "ia/lichen/lichenfold.gd"
-New-Item -ItemType Directory -Force -Path "ia/lichen", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/lichen/lichenfold.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/lichen", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13641`nver=14640`nden=14000`nlot=1365`nvolet=137`nnomkit=lichenfoldkit`ngdb=lichenfold`ncls=LICHENFOLDKIT`nchemin=$CheminGd`nresume=metier lichenfold : Lichens de moulin : pliage de cas identiques avec consommation pour la famille lichen, acteur direct du volet 137.`n"
-Write-FileUtf8Kraft -Chemin "fiches/lichenfold.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/lichenfold.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "lichenfoldkit"
 const MF_KIT: String = "LICHENFOLDKIT"
 const VER_KIT: String = "14640"
 const GDB_KIT: String = "lichenfold"
-const CHEMIN_GD: String = "ia/lichen/lichenfold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/lichen/lichenfold.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("lichenfold_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("lichenfold_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/lichen/lichenfold.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/lichen/lichenfold.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13641/14000 - lot 1365 - volet 137 - lichenfoldkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/lichen/lichenfold.gd + fiches/lichenfold.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/lichen/lichenfold.gd + docs/fiches/lichenfold.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 137 lot 1365, chainage r3 vers le lot suivant.

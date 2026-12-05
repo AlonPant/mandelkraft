@@ -6,7 +6,7 @@
 # ============================================================
 # Role : criteres d acceptation ; criteres declares mesurables pour une tache ; verification a la fin ; verdict par critere
 # Fichiers generes :
-#   - ai/core/criteria.gd (Criterion, class_name CriterionKit)
+#   - addons/mandelkrafter/ai/core/criteria.gd (Criterion, class_name CriterionKit)
 #   - tests/criteriakit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : criteria_declare, criteria_check
 # Commande : /criteria
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -304,11 +306,11 @@ func explique() -> Array:
 	lignes.append("criteres declares mesurables pour une tache ; verification a la fin ; verdict par critere")
 	lignes.append("declare via criteria_declare : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /criteria ; fichiers : ai/core/criteria.gd et tests/criteriakit_test.gd")
+	lignes.append("commande /criteria ; fichiers : addons/mandelkrafter/ai/core/criteria.gd et tests/criteriakit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/criteria.gd", "tests/criteriakit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/criteria.gd", "tests/criteriakit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -398,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/criteria.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/criteria.gd" $core
 Write-FileUtf8 "tests/criteriakit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/criteria.gd", "tests/criteriakit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/criteria.gd", "tests/criteriakit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

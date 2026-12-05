@@ -1,12 +1,14 @@
 # Mandelkraft - volet 157 - kit 15609/16000 - lot 1561
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier gymnotedrill : Gymnotes de fouillis : exercice complet de bout en bout avec rapport pour la famille gymnote, acteur direct du volet 157.
-# CheminGD : ia/gymnote/gymnotedrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/gymnote/gymnotedrill.gd
 # TOOLs : gymnotedrill_run, gymnotedrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/gymnote", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15609`nvolet: 157`nlot: 1561`nnomkit: gymnotedrillkit`ngdb: gymnotedrill`nchemin: ia/gymnote/gymnotedrill.gd`nversion: 16608`nden: 16000`nresume: metier gymnotedrill : Gymnotes de fouillis : exercice complet de bout en bout avec rapport pour la famille gymnote, acteur direct du volet 157.`noutils: gymnotedrill_run, gymnotedrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/gymnotedrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/gymnote", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15609`nvolet: 157`nlot: 1561`nnomkit: gymnotedrillkit`ngdb: gymnotedrill`nchemin: addons/mandelkrafter/ai/kits/gymnote/gymnotedrill.gd`nversion: 16608`nden: 16000`nresume: metier gymnotedrill : Gymnotes de fouillis : exercice complet de bout en bout avec rapport pour la famille gymnote, acteur direct du volet 157.`noutils: gymnotedrill_run, gymnotedrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/gymnotedrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "gymnotedrillkit"
 const NOM_KIT: String = "gymnotedrillkit"
 const MODEL_FILE: String = "GYMNOTEDRILLKIT"
 const VERSION_KIT: String = "16608"
-const CHEMIN_GD: String = "ia/gymnote/gymnotedrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/gymnote/gymnotedrill.gd"
 const OUTIL_T1: String = "gymnotedrill_run"
 const OUTIL_T2: String = "gymnotedrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/gymnote/gymnotedrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/gymnote/gymnotedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("gymnotedrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("gymnotedrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/gymnote/gymnotedrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/gymnote/gymnotedrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("gymnotedrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("gymnotedrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15609 : " + ($DefautsMono -join ", "))
 	exit 1

@@ -1,12 +1,14 @@
 # Mandelkraft - volet 185 - kit 18431/19000 - lot 1844
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bidonpick : Bidons de lait : echantillonneur selectif pondere pour la famille bidon, acteur direct du volet 185.
-# CheminGD : ia/bidon/bidonpick.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bidon/bidonpick.gd
 # TOOLs : bidonpick_run, bidonpick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bidon", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18431`nvolet: 185`nlot: 1844`nnomkit: bidonpickkit`ngdb: bidonpick`nchemin: ia/bidon/bidonpick.gd`nversion: 19430`nden: 19000`nresume: metier bidonpick : Bidons de lait : echantillonneur selectif pondere pour la famille bidon, acteur direct du volet 185.`noutils: bidonpick_run, bidonpick_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bidonpick.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bidon", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18431`nvolet: 185`nlot: 1844`nnomkit: bidonpickkit`ngdb: bidonpick`nchemin: addons/mandelkrafter/ai/kits/bidon/bidonpick.gd`nversion: 19430`nden: 19000`nresume: metier bidonpick : Bidons de lait : echantillonneur selectif pondere pour la famille bidon, acteur direct du volet 185.`noutils: bidonpick_run, bidonpick_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bidonpick.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bidonpickkit"
 const NOM_KIT: String = "bidonpickkit"
 const MODEL_FILE: String = "BIDONPICKKIT"
 const VERSION_KIT: String = "19430"
-const CHEMIN_GD: String = "ia/bidon/bidonpick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bidon/bidonpick.gd"
 const OUTIL_T1: String = "bidonpick_run"
 const OUTIL_T2: String = "bidonpick_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bidon/bidonpick.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bidon/bidonpick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bidonpick_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bidonpick_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bidon/bidonpick.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bidon/bidonpick.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bidonpick_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bidonpick_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18431 : " + ($DefautsMono -join ", "))
 	exit 1

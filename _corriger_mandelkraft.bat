@@ -3,7 +3,7 @@ chcp 65001 >nul
 setlocal EnableExtensions
 
 rem ============================================================
-rem _corriger_mandelkraft.bat - lanceur du correctif v1.1
+rem _corriger_mandelkraft.bat - lanceur du correctif v2.0
 rem Prerequis : _corriger_mandelkraft.ps1 a cote de ce fichier,
 rem             monolithes deja extraits par _mandelkraft_extractor.ps1
 rem Usage    : _corriger_mandelkraft.bat [options du .ps1]
@@ -23,7 +23,7 @@ if errorlevel 1 (
 	exit /b 2
 )
 
-rem v1.1 : le dossier courant devient celui du script, pour que le KitDir
+rem v2.0 : le dossier courant devient celui du script, pour que le KitDir
 rem par defaut "mandelkraft" (sortie de l extracteur) soit trouve meme si
 rem le lanceur est appele depuis ailleurs.
 pushd "%~dp0"

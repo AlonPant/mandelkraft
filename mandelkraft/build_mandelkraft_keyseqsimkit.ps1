@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $KeySeqSim = @'
-# ai/core/keyseqsimkit.gd - classe KeySeqSim - keyseqsimkit - OUTILS - v18b-2862
+# addons/mandelkrafter/ai/core/keyseqsimkit.gd - classe KeySeqSim - keyseqsimkit - OUTILS - v18b-2862
 # OUTILS : metier historique conserve en classe interne MetierKeySeqSim,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/keyseqsimkit.gd" $KeySeqSim
+Write-FileUtf8 "addons/mandelkrafter/ai/core/keyseqsimkit.gd" $KeySeqSim
 Write-FileUtf8 "tests/keyseqsimkit_test.gd" $KeySeqSimTest
 
 $AllScripts = @($KeySeqSim, $KeySeqSimTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $KeySeqSim.Contains("func run(") -or -not $KeySeqSim.Contains("func rap
 if (-not $KeySeqSim.Contains("class MetierKeySeqSim:")) { $problemes++; Write-Host "[KEYSEQSIMKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($KeySeqSim.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[KEYSEQSIMKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($KeySeqSimTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[KEYSEQSIMKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($KeySeqSim, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[KEYSEQSIMKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($KeySeqSim, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[KEYSEQSIMKIT] err meth ($nmeth != 13)" }
 if (-not $KeySeqSim.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[KEYSEQSIMKIT] err plafond" }
 $indm = ([regex]::Matches($KeySeqSim, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[KEYSEQSIMKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($KeySeqSimTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[KEYSEQSIMKIT] err indentation test ($indt)" }

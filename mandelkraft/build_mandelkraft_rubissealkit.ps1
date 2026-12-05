@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K14038"
 $MF = "RUBISSEALKIT"
-$CheminGd = "ia/rubis/rubisseal.gd"
-New-Item -ItemType Directory -Force -Path "ia/rubis", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/rubis/rubisseal.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/rubis", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=14038`nver=15037`nden=15000`nlot=1404.7`nvolet=141`nnomkit=rubissealkit`ngdb=rubisseal`ncls=RUBISSEALKIT`nchemin=$CheminGd`nresume=metier rubisseal : Rubis de tourneur : registre canonique signe pour la famille rubis, acteur direct du volet 141.`n"
-Write-FileUtf8Kraft -Chemin "fiches/rubisseal.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/rubisseal.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "rubissealkit"
 const MF_KIT: String = "RUBISSEALKIT"
 const VER_KIT: String = "15037"
 const GDB_KIT: String = "rubisseal"
-const CHEMIN_GD: String = "ia/rubis/rubisseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/rubis/rubisseal.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("rubisseal_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("rubisseal_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/rubis/rubisseal.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/rubis/rubisseal.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 14038/15000 - lot 1404.7 - volet 141 - rubissealkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/rubis/rubisseal.gd + fiches/rubisseal.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/rubis/rubisseal.gd + docs/fiches/rubisseal.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 141 lot 1404.7, chainage r3 vers le lot suivant.

@@ -8,7 +8,7 @@
 #     et concepts), persistance user://ia/helpdoc.json, enrichissement par
 #     les agents : help(action=add, cle, texte). Recherche par mot-cle avec
 #     score simple. Chemin surchargeable pour les tests.
-#   - tests/help_doc_test.gd : 8 tests headless (dossier isole nettoye).
+#   - tests/help_doc_dockit_test.gd : 8 tests headless (dossier isole nettoye).
 #   - patch idempotent project.godot : autoload HelpDoc ajoute apres
 #     EnetHub si absent.
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
@@ -18,6 +18,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[HELPDOCKIT] installation du monolithe aide vivante v6.41..." -ForegroundColor Cyan
@@ -230,7 +232,7 @@ func test_summary() -> String:
 		return "summary : " + s
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/help_doc_test.gd" $HelpDocTest
+Write-FileUtf8 "$TargetDir/tests/help_doc_dockit_test.gd" $HelpDocTest
 
 # patch idempotent project.godot : autoload HelpDoc apres EnetHub
 $ProjPath = "$TargetDir/project.godot"
@@ -259,7 +261,7 @@ if (Test-Path -LiteralPath $ProjPath) {
 #     chemin de noeud -> {fr, en}, persistance user://ia/tooltips.json, langue
 #     fr / en, application recursive a un arbre de scene (tooltip_text des
 #     Control), jamais d infobulle permanente.
-#   - tests/tooltip_doc_test.gd : 8 tests headless (dossier isole nettoye).
+#   - tests/tooltip_doc_dockit_test.gd : 8 tests headless (dossier isole nettoye).
 #   - patch idempotent project.godot : autoload TooltipDoc ajoute apres
 #     HelpDoc si absent.
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
@@ -464,7 +466,7 @@ func test_langue_invalide() -> String:
 		return "langue invalide : refus attendu"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/tooltip_doc_test.gd" $TooltipDocTest
+Write-FileUtf8 "$TargetDir/tests/tooltip_doc_dockit_test.gd" $TooltipDocTest
 
 # patch idempotent project.godot : autoload TooltipDoc apres HelpDoc
 $ProjPath = "$TargetDir/project.godot"

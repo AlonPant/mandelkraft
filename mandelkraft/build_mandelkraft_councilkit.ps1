@@ -2,7 +2,7 @@
 # build_mandelkraft_councilkit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1296 - lot 130. conseil local : decisions collegiales, ordre du jour, proces-verbal, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Council (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/council.gd
+# Classe GDScript : Council (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/council.gd
 # Evolutions v1.7 lues dans la fiche : complement de consensuskit (consensus) par l'instance, debats par debatekit, verbal par decisionlogkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "councilkit"
 $Classe = "Council"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/council.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/council.gd"
 $NomFichierGd = "councilkit.gd"
 $NomFichierTest = "councilkit_test.gd"
 $RepertoireTst = "tests"
@@ -24,11 +24,9 @@ $NomUp = "COUNCILKIT"
 
 # --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
 function Get-RacineProjet {
-	$Local = Get-Location
-	$Chemin = Join-Path $Local.Path "project.godot"
-	if (Test-Path $Chemin) { return $Local.Path }
-	if ($env:USERPROFILE) { return (Join-Path $env:USERPROFILE "mandelkrafter") }
-	return $Local.Path
+	$Local = Join-Path $PSScriptRoot "mandelkraft"
+	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
+	return $Local
 }
 
 # --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
@@ -54,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/council.gd - kit councilkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/council.gd - kit councilkit - v1.7
 _T_# conseil local : decisions collegiales, ordre du jour, proces-verbal, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# Council - TOOLs : council_meet, council_report - plafond 256 entrees - longueur max 128
@@ -733,7 +731,8 @@ func _initialize() -> void:
 # --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
 function Convert-GdMarque([string]$brut) {
 	$Nettoye = $brut.Trim("`r", "`n")
-	return $Nettoye.Replace("_T_", "`t")
+	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
+	return $Nettoye.Replace("_T_", "`t") + "`n"
 }
 
 $GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)

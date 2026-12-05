@@ -1,12 +1,14 @@
 # Mandelkraft - volet 177 - kit 17665/18000 - lot 1767
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier chameauseal : Chameaux de batage : registre canonique signe pour la famille chameau, acteur direct du volet 177.
-# CheminGD : ia/chameau/chameauseal.gd
+# CheminGD : addons/mandelkrafter/ai/kits/chameau/chameauseal.gd
 # TOOLs : chameauseal_run, chameauseal_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/chameau", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17665`nvolet: 177`nlot: 1767`nnomkit: chameausealkit`ngdb: chameauseal`nchemin: ia/chameau/chameauseal.gd`nversion: 18664`nden: 18000`nresume: metier chameauseal : Chameaux de batage : registre canonique signe pour la famille chameau, acteur direct du volet 177.`noutils: chameauseal_run, chameauseal_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/chameauseal.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/chameau", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17665`nvolet: 177`nlot: 1767`nnomkit: chameausealkit`ngdb: chameauseal`nchemin: addons/mandelkrafter/ai/kits/chameau/chameauseal.gd`nversion: 18664`nden: 18000`nresume: metier chameauseal : Chameaux de batage : registre canonique signe pour la famille chameau, acteur direct du volet 177.`noutils: chameauseal_run, chameauseal_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/chameauseal.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "chameausealkit"
 const NOM_KIT: String = "chameausealkit"
 const MODEL_FILE: String = "CHAMEAUSEALKIT"
 const VERSION_KIT: String = "18664"
-const CHEMIN_GD: String = "ia/chameau/chameauseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/chameau/chameauseal.gd"
 const OUTIL_T1: String = "chameauseal_run"
 const OUTIL_T2: String = "chameauseal_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/chameau/chameauseal.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/chameau/chameauseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("chameauseal_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("chameauseal_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/chameau/chameauseal.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/chameau/chameauseal.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("chameauseal_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("chameauseal_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 17665 : " + ($DefautsMono -join ", "))
 	exit 1

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13548"
 $MF = "HELLEBOREGATEKIT"
-$CheminGd = "ia/hellebore/helleboregate.gd"
-New-Item -ItemType Directory -Force -Path "ia/hellebore", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/hellebore/helleboregate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/hellebore", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13548`nver=14547`nden=14000`nlot=1355.7`nvolet=136`nnomkit=helleboregatekit`ngdb=helleboregate`ncls=HELLEBOREGATEKIT`nchemin=$CheminGd`nresume=metier helleboregate : Hellebores de lumiere : porte d acces avec erreurs explicites et reprise a la barre pour la famille hellebore, acteur direct du volet 136.`n"
-Write-FileUtf8Kraft -Chemin "fiches/helleboregate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/helleboregate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "helleboregatekit"
 const MF_KIT: String = "HELLEBOREGATEKIT"
 const VER_KIT: String = "14547"
 const GDB_KIT: String = "helleboregate"
-const CHEMIN_GD: String = "ia/hellebore/helleboregate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/hellebore/helleboregate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("helleboregate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("helleboregate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/hellebore/helleboregate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/hellebore/helleboregate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13548/14000 - lot 1355.7 - volet 136 - helleboregatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/hellebore/helleboregate.gd + fiches/helleboregate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/hellebore/helleboregate.gd + docs/fiches/helleboregate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 136 lot 1355.7, chainage r3 vers le lot suivant.

@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DropOldest = @'
-# tools/orchestration/drop_oldest.gd - classe DropOldest - Kit 1737 dropoldestkit - lot 174 - ORCHESTRATION - v18b-2736
+# addons/mandelkrafter/tools/orchestration/drop_oldest.gd - classe DropOldest - Kit 1737 dropoldestkit - lot 174 - ORCHESTRATION - v18b-2736
 # # regroupement des items en bacs nommes ou numeriques, sous-totaux et
 # # pointe de charge ; recalcul a chaque appel, aucun reseau.
 # v18b-2736 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -552,7 +552,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/orchestration/drop_oldest.gd" $DropOldest
+Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/drop_oldest.gd" $DropOldest
 Write-FileUtf8 "tests/dropoldestkit_test.gd" $DropOldestTest
 
 $AllScripts = @($DropOldest, $DropOldestTest); $problemes = 0
@@ -562,7 +562,7 @@ if (-not $DropOldest.Contains("class_name DropOldest")) { $problemes++; Write-Ho
 if (-not $DropOldest.Contains("extends RefCounted") -or -not $DropOldestTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[DROPOLDEST] err heritage" }
 if (-not $DropOldest.Contains("func run(") -or -not $DropOldest.Contains("func rapport(") -or -not $DropOldest.Contains("func self_test(")) { $problemes++; Write-Host "[DROPOLDEST] err squelette" }
 $ntests = ([regex]::Matches($DropOldestTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DROPOLDEST] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DropOldest, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DROPOLDEST] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DropOldest, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DROPOLDEST] err meth ($nmeth != 13)" }
 if (-not $DropOldest.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DROPOLDEST] err plafond" }
 $indm = ([regex]::Matches($DropOldest, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DROPOLDEST] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DropOldestTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DROPOLDEST] err indentation test ($indt)" }

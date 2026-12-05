@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $LastGate = @'
-# gov/parc/last_gate.gd - classe LastGate - Kit 1797 lastgatekit - lot 180 - GOUVERNANCE - v18b-2796
+# addons/mandelkrafter/gov/parc/last_gate.gd - classe LastGate - Kit 1797 lastgatekit - lot 180 - GOUVERNANCE - v18b-2796
 # # comparaison binaire : deux jeux separes par # ou couples x-y ; les
 # # ecarts sont classes puis bilan final ; aucun reseau.
 # v18b-2796 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -541,7 +541,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "gov/parc/last_gate.gd" $LastGate
+Write-FileUtf8 "addons/mandelkrafter/gov/parc/last_gate.gd" $LastGate
 Write-FileUtf8 "tests/lastgatekit_test.gd" $LastGateTest
 
 $AllScripts = @($LastGate, $LastGateTest); $problemes = 0
@@ -551,7 +551,7 @@ if (-not $LastGate.Contains("class_name LastGate")) { $problemes++; Write-Host "
 if (-not $LastGate.Contains("extends RefCounted") -or -not $LastGateTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[LASTGATE] err heritage" }
 if (-not $LastGate.Contains("func run(") -or -not $LastGate.Contains("func rapport(") -or -not $LastGate.Contains("func self_test(")) { $problemes++; Write-Host "[LASTGATE] err squelette" }
 $ntests = ([regex]::Matches($LastGateTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[LASTGATE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($LastGate, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[LASTGATE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($LastGate, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[LASTGATE] err meth ($nmeth != 13)" }
 if (-not $LastGate.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[LASTGATE] err plafond" }
 $indm = ([regex]::Matches($LastGate, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[LASTGATE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($LastGateTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[LASTGATE] err indentation test ($indt)" }

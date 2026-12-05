@@ -2,7 +2,7 @@
 # build_mandelkraft_templatelibkit.ps1 v1.7 - templates et demarrage de projets
 # Fiche 1273 - lot 128. bibliotheque de gabarits : catalogue local, tags, recherche, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : TemplateLib (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/template_lib.gd
+# Classe GDScript : TemplateLib (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/template_lib.gd
 # Evolutions v1.7 lues dans la fiche : complement de projtemplatekit (voisin, gabarits) par le catalogue, recherche par ftindexkit, tags sur le principe de memtagkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "templatelibkit"
 $Classe = "TemplateLib"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/template_lib.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/template_lib.gd"
 $NomFichierGd = "templatelibkit.gd"
 $NomFichierTest = "templatelibkit_test.gd"
 $RepertoireTst = "tests"
@@ -24,11 +24,9 @@ $NomUp = "TEMPLATELIBKIT"
 
 # --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
 function Get-RacineProjet {
-	$Local = Get-Location
-	$Chemin = Join-Path $Local.Path "project.godot"
-	if (Test-Path $Chemin) { return $Local.Path }
-	if ($env:USERPROFILE) { return (Join-Path $env:USERPROFILE "mandelkrafter") }
-	return $Local.Path
+	$Local = Join-Path $PSScriptRoot "mandelkraft"
+	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
+	return $Local
 }
 
 # --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
@@ -54,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/template_lib.gd - kit templatelibkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/template_lib.gd - kit templatelibkit - v1.7
 _T_# bibliotheque de gabarits : catalogue local, tags, recherche, rapport
 _T_# Volet 13, lot 128 : templates et demarrage de projets
 _T_# TemplateLib - TOOLs : templatelib_add, templatelib_search - plafond 256 entrees - longueur max 128
@@ -765,7 +763,8 @@ func _initialize() -> void:
 # --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
 function Convert-GdMarque([string]$brut) {
 	$Nettoye = $brut.Trim("`r", "`n")
-	return $Nettoye.Replace("_T_", "`t")
+	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
+	return $Nettoye.Replace("_T_", "`t") + "`n"
 }
 
 $GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)

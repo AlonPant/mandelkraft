@@ -2,7 +2,7 @@
 # build_mandelkraft_agentscratchkit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1265 - lot 127. brouillon d'agent : notes de travail, purge automatique, plafonds, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AgentScratch (RefCounted, type strict, zero walrus). Fichier genere : ai/core/agent_scratch.gd
+# Classe GDScript : AgentScratch (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/agent_scratch.gd
 # Evolutions v1.7 lues dans la fiche : complement de scratchpadkit (notes) par le brouillon d'agent, purge par userpurgekit, plafonds par ctxbudgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "agentscratchkit"
 $Classe = "AgentScratch"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/agent_scratch.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/agent_scratch.gd"
 $NomFichierGd = "agentscratchkit.gd"
 $NomFichierTest = "agentscratchkit_test.gd"
 $RepertoireTst = "tests"
@@ -24,11 +24,9 @@ $NomUp = "AGENTSCRATCHKIT"
 
 # --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
 function Get-RacineProjet {
-	$Local = Get-Location
-	$Chemin = Join-Path $Local.Path "project.godot"
-	if (Test-Path $Chemin) { return $Local.Path }
-	if ($env:USERPROFILE) { return (Join-Path $env:USERPROFILE "mandelkrafter") }
-	return $Local.Path
+	$Local = Join-Path $PSScriptRoot "mandelkraft"
+	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
+	return $Local
 }
 
 # --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
@@ -54,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/agent_scratch.gd - kit agentscratchkit - v1.7
+_T_# addons/mandelkrafter/ai/core/agent_scratch.gd - kit agentscratchkit - v1.7
 _T_# brouillon d'agent : notes de travail, purge automatique, plafonds, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# AgentScratch - TOOLs : agentscratch_note, agentscratch_purge - plafond 256 entrees - longueur max 128
@@ -730,7 +728,8 @@ func _initialize() -> void:
 # --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
 function Convert-GdMarque([string]$brut) {
 	$Nettoye = $brut.Trim("`r", "`n")
-	return $Nettoye.Replace("_T_", "`t")
+	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
+	return $Nettoye.Replace("_T_", "`t") + "`n"
 }
 
 $GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)

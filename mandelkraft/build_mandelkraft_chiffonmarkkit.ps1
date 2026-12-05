@@ -1,12 +1,14 @@
 # Mandelkraft - volet 170 - kit 16997/17000 - lot 1700
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier chiffonmark : gouvernance bilan des 17000 : marqueur et recherche rapide par empreinte pour la famille chiffon, acteur direct du volet 170.
-# CheminGD : ia/chiffon/chiffonmark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/chiffon/chiffonmark.gd
 # TOOLs : chiffonmark_run, chiffonmark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/chiffon", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16997`nvolet: 170`nlot: 1700`nnomkit: chiffonmarkkit`ngdb: chiffonmark`nchemin: ia/chiffon/chiffonmark.gd`nversion: 17996`nden: 17000`nresume: metier chiffonmark : gouvernance bilan des 17000 : marqueur et recherche rapide par empreinte pour la famille chiffon, acteur direct du volet 170.`noutils: chiffonmark_run, chiffonmark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/chiffonmark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/chiffon", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16997`nvolet: 170`nlot: 1700`nnomkit: chiffonmarkkit`ngdb: chiffonmark`nchemin: addons/mandelkrafter/ai/kits/chiffon/chiffonmark.gd`nversion: 17996`nden: 17000`nresume: metier chiffonmark : gouvernance bilan des 17000 : marqueur et recherche rapide par empreinte pour la famille chiffon, acteur direct du volet 170.`noutils: chiffonmark_run, chiffonmark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/chiffonmark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "chiffonmarkkit"
 const NOM_KIT: String = "chiffonmarkkit"
 const MODEL_FILE: String = "CHIFFONMARKKIT"
 const VERSION_KIT: String = "17996"
-const CHEMIN_GD: String = "ia/chiffon/chiffonmark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/chiffon/chiffonmark.gd"
 const OUTIL_T1: String = "chiffonmark_run"
 const OUTIL_T2: String = "chiffonmark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/chiffon/chiffonmark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/chiffon/chiffonmark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("chiffonmark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("chiffonmark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/chiffon/chiffonmark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/chiffon/chiffonmark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("chiffonmark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("chiffonmark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16997 : " + ($DefautsMono -join ", "))
 	exit 1

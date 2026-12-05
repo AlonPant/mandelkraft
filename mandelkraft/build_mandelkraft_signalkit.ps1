@@ -17,7 +17,7 @@
 #        if not bool(ss_res.get("ok", false)):
 #            return "ERROR: " + String(ss_res.get("error", ""))
 #        return "OK: " + String(ss_res.get("resultat", ""))
-#    "signal_graph": (même pattern avec ai/tools/signal_graph.gd)
+#    "signal_graph": (même pattern avec addons/mandelkrafter/ai/tools/signal_graph.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_signalkit-v1-0"
@@ -31,6 +31,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[SIGNALKIT] installation du module carte des signaux v1.0..." -ForegroundColor Cyan

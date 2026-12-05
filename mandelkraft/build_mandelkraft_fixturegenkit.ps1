@@ -10,7 +10,7 @@
 #        regeneration identique (meme graine = meme fixture),
 #        catalogue des fixtures produites, plafond de taille.
 # Fichiers generes :
-#   - ai/core/fixture_gen.gd    (FixtureGen, class_name FixturegenKit)
+#   - addons/mandelkrafter/ai/core/fixture_gen.gd    (FixtureGen, class_name FixturegenKit)
 #   - tests/fixture_gen_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : fixturegen_produit, fixturegen_catalogue
 # Commande : /fixturegen
@@ -35,6 +35,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -101,7 +103,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "fixturegenkit", "version": "1.3", "classe": "FixturegenKit", "fichiers": ["ai/core/fixture_gen.gd", "tests/fixture_gen_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "fixturegenkit", "version": "1.3", "classe": "FixturegenKit", "fichiers": ["addons/mandelkrafter/ai/core/fixture_gen.gd", "tests/fixture_gen_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -227,12 +229,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/fixture_gen.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/fixture_gen.gd" $core
 Write-FileUtf8 "tests/fixture_gen_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/fixture_gen.gd", "tests/fixture_gen_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/fixture_gen.gd", "tests/fixture_gen_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

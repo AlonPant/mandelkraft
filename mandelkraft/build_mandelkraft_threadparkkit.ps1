@@ -2,7 +2,7 @@
 # build_mandelkraft_threadparkkit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1287 - lot 129. mise en veille de fils : fils au repos, reveil par evenement, plafonds, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : ThreadPark (RefCounted, type strict, zero walrus). Fichier genere : ai/core/thread_park.gd
+# Classe GDScript : ThreadPark (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/thread_park.gd
 # Evolutions v1.7 lues dans la fiche : complement de idleschedkit (repos) par les fils, evenements par triggerkit, budgets par energymeterkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "threadparkkit"
 $Classe = "ThreadPark"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/thread_park.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/thread_park.gd"
 $NomFichierGd = "threadparkkit.gd"
 $NomFichierTest = "threadparkkit_test.gd"
 $RepertoireTst = "tests"
@@ -24,11 +24,9 @@ $NomUp = "THREADPARKKIT"
 
 # --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
 function Get-RacineProjet {
-	$Local = Get-Location
-	$Chemin = Join-Path $Local.Path "project.godot"
-	if (Test-Path $Chemin) { return $Local.Path }
-	if ($env:USERPROFILE) { return (Join-Path $env:USERPROFILE "mandelkrafter") }
-	return $Local.Path
+	$Local = Join-Path $PSScriptRoot "mandelkraft"
+	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
+	return $Local
 }
 
 # --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
@@ -54,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/thread_park.gd - kit threadparkkit - v1.7
+_T_# addons/mandelkrafter/ai/core/thread_park.gd - kit threadparkkit - v1.7
 _T_# mise en veille de fils : fils au repos, reveil par evenement, plafonds, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# ThreadPark - TOOLs : threadpark_set, threadpark_report - plafond 256 entrees - longueur max 128
@@ -718,7 +716,8 @@ func _initialize() -> void:
 # --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
 function Convert-GdMarque([string]$brut) {
 	$Nettoye = $brut.Trim("`r", "`n")
-	return $Nettoye.Replace("_T_", "`t")
+	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
+	return $Nettoye.Replace("_T_", "`t") + "`n"
 }
 
 $GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)

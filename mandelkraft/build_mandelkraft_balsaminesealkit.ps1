@@ -1,12 +1,14 @@
 # Mandelkraft - volet 164 - kit 16383/17000 - lot 1639
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier balsamineseal : Balsamines de jardinet : registre canonique signe pour la famille balsamine, acteur direct du volet 164.
-# CheminGD : ia/balsamine/balsamineseal.gd
+# CheminGD : addons/mandelkrafter/ai/kits/balsamine/balsamineseal.gd
 # TOOLs : balsamineseal_run, balsamineseal_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/balsamine", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16383`nvolet: 164`nlot: 1639`nnomkit: balsaminesealkit`ngdb: balsamineseal`nchemin: ia/balsamine/balsamineseal.gd`nversion: 17382`nden: 17000`nresume: metier balsamineseal : Balsamines de jardinet : registre canonique signe pour la famille balsamine, acteur direct du volet 164.`noutils: balsamineseal_run, balsamineseal_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/balsamineseal.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/balsamine", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16383`nvolet: 164`nlot: 1639`nnomkit: balsaminesealkit`ngdb: balsamineseal`nchemin: addons/mandelkrafter/ai/kits/balsamine/balsamineseal.gd`nversion: 17382`nden: 17000`nresume: metier balsamineseal : Balsamines de jardinet : registre canonique signe pour la famille balsamine, acteur direct du volet 164.`noutils: balsamineseal_run, balsamineseal_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/balsamineseal.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "balsaminesealkit"
 const NOM_KIT: String = "balsaminesealkit"
 const MODEL_FILE: String = "BALSAMINESEALKIT"
 const VERSION_KIT: String = "17382"
-const CHEMIN_GD: String = "ia/balsamine/balsamineseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/balsamine/balsamineseal.gd"
 const OUTIL_T1: String = "balsamineseal_run"
 const OUTIL_T2: String = "balsamineseal_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/balsamine/balsamineseal.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/balsamine/balsamineseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("balsamineseal_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("balsamineseal_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/balsamine/balsamineseal.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/balsamine/balsamineseal.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("balsamineseal_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("balsamineseal_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16383 : " + ($DefautsMono -join ", "))
 	exit 1

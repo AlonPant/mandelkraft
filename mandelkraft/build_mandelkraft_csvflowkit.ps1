@@ -10,7 +10,7 @@
 #        colonnes, lignes de longueur inegale signalees, plafond
 #        de lignes.
 # Fichiers generes :
-#   - ai/core/csv_flow.gd    (CsvFlow, class_name CsvFlowKit)
+#   - addons/mandelkrafter/ai/core/csv_flow.gd    (CsvFlow, class_name CsvFlowKit)
 #   - tests/csv_flow_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : csvflow_lit, csvflow_ecrit
 # Commande : /csvflow
@@ -35,6 +35,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -154,7 +156,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "csvflowkit", "version": "1.3", "classe": "CsvFlowKit", "fichiers": ["ai/core/csv_flow.gd", "tests/csv_flow_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "csvflowkit", "version": "1.3", "classe": "CsvFlowKit", "fichiers": ["addons/mandelkrafter/ai/core/csv_flow.gd", "tests/csv_flow_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -271,12 +273,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/csv_flow.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/csv_flow.gd" $core
 Write-FileUtf8 "tests/csv_flow_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/csv_flow.gd", "tests/csv_flow_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/csv_flow.gd", "tests/csv_flow_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

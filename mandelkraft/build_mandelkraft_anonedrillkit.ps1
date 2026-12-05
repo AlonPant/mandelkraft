@@ -1,12 +1,14 @@
 # Mandelkraft - volet 163 - kit 16236/17000 - lot 1624
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier anonedrill : Anones de corossol : exercice complet de bout en bout avec rapport pour la famille anone, acteur direct du volet 163.
-# CheminGD : ia/anone/anonedrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/anone/anonedrill.gd
 # TOOLs : anonedrill_run, anonedrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/anone", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16236`nvolet: 163`nlot: 1624`nnomkit: anonedrillkit`ngdb: anonedrill`nchemin: ia/anone/anonedrill.gd`nversion: 17235`nden: 17000`nresume: metier anonedrill : Anones de corossol : exercice complet de bout en bout avec rapport pour la famille anone, acteur direct du volet 163.`noutils: anonedrill_run, anonedrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/anonedrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/anone", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16236`nvolet: 163`nlot: 1624`nnomkit: anonedrillkit`ngdb: anonedrill`nchemin: addons/mandelkrafter/ai/kits/anone/anonedrill.gd`nversion: 17235`nden: 17000`nresume: metier anonedrill : Anones de corossol : exercice complet de bout en bout avec rapport pour la famille anone, acteur direct du volet 163.`noutils: anonedrill_run, anonedrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/anonedrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "anonedrillkit"
 const NOM_KIT: String = "anonedrillkit"
 const MODEL_FILE: String = "ANONEDRILLKIT"
 const VERSION_KIT: String = "17235"
-const CHEMIN_GD: String = "ia/anone/anonedrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/anone/anonedrill.gd"
 const OUTIL_T1: String = "anonedrill_run"
 const OUTIL_T2: String = "anonedrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/anone/anonedrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/anone/anonedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("anonedrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("anonedrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/anone/anonedrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/anone/anonedrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("anonedrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("anonedrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16236 : " + ($DefautsMono -join ", "))
 	exit 1

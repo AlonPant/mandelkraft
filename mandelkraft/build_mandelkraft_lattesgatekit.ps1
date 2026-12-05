@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13084"
 $MF = "LATTESGATEKIT"
-$CheminGd = "ia/lattes/lattesgate.gd"
-New-Item -ItemType Directory -Force -Path "ia/lattes", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/lattes/lattesgate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/lattes", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13084`nver=14083`nden=14000`nlot=1309.3`nvolet=131`nnomkit=lattesgatekit`ngdb=lattesgate`ncls=LATTESGATEKIT`nchemin=$CheminGd`nresume=metier lattesgate : Lattes de verger : porte d acces avec erreurs explicites et reprise a la barre pour la famille lattes, acteur direct du volet 131.`n"
-Write-FileUtf8Kraft -Chemin "fiches/lattesgate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/lattesgate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "lattesgatekit"
 const MF_KIT: String = "LATTESGATEKIT"
 const VER_KIT: String = "14083"
 const GDB_KIT: String = "lattesgate"
-const CHEMIN_GD: String = "ia/lattes/lattesgate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/lattes/lattesgate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("lattesgate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("lattesgate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/lattes/lattesgate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/lattes/lattesgate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13084/14000 - lot 1309.3 - volet 131 - lattesgatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/lattes/lattesgate.gd + fiches/lattesgate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/lattes/lattesgate.gd + docs/fiches/lattesgate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 131 lot 1309.3, chainage r3 vers le lot suivant.

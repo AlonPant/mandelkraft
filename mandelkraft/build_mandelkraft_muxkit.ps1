@@ -1,5 +1,5 @@
 # ============================================================================
-#  v6.52 : correction : TcpMux : identifiant _trames_recus (non declare) remplace par _trames_recues dans stats().
+#  v6.52 : correction : MuxTcpMux : identifiant _trames_recus (non declare) remplace par _trames_recues dans stats().
 #  RE-COPIER ce monolithe.
 # ============================================================================
 
@@ -7,7 +7,7 @@
 #  build_mandelkraft_muxkit-v6-50.ps1 - MONOLITHE MUXKIT v6.50
 #  execute par build_mandelkraft_base.ps1. n ecrase jamais un fichier existant.
 #  contenu (couche moteurs sans allocation, lot 3) :
-#   - addons/mandelkrafter/ai/net/tcp_mux.gd : TcpMux (class_name,
+#   - addons/mandelkrafter/ai/net/tcp_mux.gd : MuxTcpMux (class_name,
 #     RefCounted) : multiplexeur de trames TCP non bloquant : encodage
 #     (canal, seq, charge) en trame binaire compacte (canal 1 octet, seq
 #     2 octets, longueur 2 octets, charge), decodage par alimentation du
@@ -20,10 +20,13 @@
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
+$TargetDir = "mandelkraft"
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$TcpMux = @'
-class_name TcpMux
+$MuxTcpMux = @'
+class_name MuxTcpMux
 extends RefCounted
 
 ## Multiplexeur de trames TCP non bloquant. Une trame = canal (1 octet),
@@ -162,12 +165,12 @@ func rapport() -> String:
 $TcpMuxTest = @'
 extends RefCounted
 
-func _m() -> TcpMux:
-	var m: TcpMux = TcpMux.new()
+func _m() -> MuxTcpMux:
+	var m: MuxTcpMux = MuxTcpMux.new()
 	return m
 
 func test_instantane_aller_retour() -> String:
-	var m: TcpMux = _m()
+	var m: MuxTcpMux = _m()
 	var trame: PackedByteArray = m.encoder(1, 1, "abc".to_utf8_buffer())
 	m.alimente(trame)
 	var snap: Dictionary = m.vers_dico()
@@ -180,10 +183,10 @@ func test_instantane_aller_retour() -> String:
 		return "la trame devrait etre restoree intacte"
 	return ""
 func test_aller_retour() -> String:
-	var m: TcpMux = _m()
+	var m: MuxTcpMux = _m()
 	var charge: PackedByteArray = "salut".to_utf8_buffer()
 	var trame: PackedByteArray = m.encoder(3, 42, charge)
-	if trame.size() != TcpMux.TETE + charge.size():
+	if trame.size() != MuxTcpMux.TETE + charge.size():
 		return "la trame devrait faire tete + charge"
 	m.alimente(trame)
 	var sortis: Array = m.extraire()
@@ -197,7 +200,7 @@ func test_aller_retour() -> String:
 	return ""
 
 func test_deux_trames_enchainees() -> String:
-	var m: TcpMux = _m()
+	var m: MuxTcpMux = _m()
 	var t1: PackedByteArray = m.encoder(0, 1, "a".to_utf8_buffer())
 	var t2: PackedByteArray = m.encoder(1, 2, "bb".to_utf8_buffer())
 	m.alimente(t1)
@@ -208,7 +211,7 @@ func test_deux_trames_enchainees() -> String:
 	return ""
 
 func test_trame_incomplete_poll() -> String:
-	var m: TcpMux = _m()
+	var m: MuxTcpMux = _m()
 	var trame: PackedByteArray = m.encoder(2, 7, "donnees".to_utf8_buffer())
 	m.alimente(trame.slice(0, 4))
 	if not bool(m.trame_incomplete()):
@@ -222,7 +225,7 @@ func test_trame_incomplete_poll() -> String:
 	return ""
 
 func test_charge_vide() -> String:
-	var m: TcpMux = _m()
+	var m: MuxTcpMux = _m()
 	m.alimente(m.encoder(1, 1, PackedByteArray()))
 	var sortis: Array = m.extraire()
 	if sortis.size() != 1:
@@ -232,17 +235,17 @@ func test_charge_vide() -> String:
 	return ""
 
 func test_bornes() -> String:
-	var m: TcpMux = _m()
+	var m: MuxTcpMux = _m()
 	if m.encoder(-1, 0, PackedByteArray()).size() != 0:
 		return "un canal negatif devrait produire une trame vide"
 	if m.encoder(0, 70000, PackedByteArray()).size() != 0:
 		return "une seq hors bornes devrait produire une trame vide"
-	if m.encoder(0, 0, PackedByteArray()).size() != TcpMux.TETE:
+	if m.encoder(0, 0, PackedByteArray()).size() != MuxTcpMux.TETE:
 		return "une trame minimale devrait faire la taille de tete"
 	return ""
 
 func test_octets_par_morceaux() -> String:
-	var m: TcpMux = _m()
+	var m: MuxTcpMux = _m()
 	var trame: PackedByteArray = m.encoder(9, 500, "fragmentee".to_utf8_buffer())
 	m.alimente(trame.slice(0, 2))
 	m.alimente(trame.slice(2, 6))
@@ -257,7 +260,7 @@ func test_octets_par_morceaux() -> String:
 	return ""
 
 func test_stats_et_reset() -> String:
-	var m: TcpMux = _m()
+	var m: MuxTcpMux = _m()
 	m.alimente(m.encoder(1, 1, "x".to_utf8_buffer()))
 	m.extraire()
 	var s: Dictionary = m.stats()
@@ -269,22 +272,27 @@ func test_stats_et_reset() -> String:
 	return ""
 
 func test_rapport() -> String:
-	var m: TcpMux = _m()
+	var m: MuxTcpMux = _m()
 	m.encoder(1, 1, "x".to_utf8_buffer())
 	if String(m.rapport()).find("1 trame(s) emise(s)") < 0:
 		return "le rapport devrait compter les trames emises"
 	return ""
 '@
 
-$TargetDir = "mandelkraft"
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/tcp_mux.gd" $TcpMux
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/tcp_mux.gd" $MuxTcpMux
 Write-FileUtf8 "$TargetDir/tests/tcp_mux_test.gd" $TcpMuxTest
 
 Write-Host "[MUXKIT] Module pret v6.52 (tcp_mux.gd + 9 tests ; TOOL mux_frame, commande /mux, menu 140)." -ForegroundColor Green
 
 # 3. verification du monolithe
-$AllScripts = @($TcpMux, $TcpMuxTest)
+$AllScripts = @($MuxTcpMux, $TcpMuxTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count

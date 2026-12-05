@@ -1,12 +1,14 @@
 # Mandelkraft - volet 184 - kit 18309/19000 - lot 1831
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier barbotindrill : Barbotins de pignon : exercice complet de bout en bout avec rapport pour la famille barbotin, acteur direct du volet 184.
-# CheminGD : ia/barbotin/barbotindrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/barbotin/barbotindrill.gd
 # TOOLs : barbotindrill_run, barbotindrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/barbotin", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18309`nvolet: 184`nlot: 1831`nnomkit: barbotindrillkit`ngdb: barbotindrill`nchemin: ia/barbotin/barbotindrill.gd`nversion: 19308`nden: 19000`nresume: metier barbotindrill : Barbotins de pignon : exercice complet de bout en bout avec rapport pour la famille barbotin, acteur direct du volet 184.`noutils: barbotindrill_run, barbotindrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/barbotindrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/barbotin", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18309`nvolet: 184`nlot: 1831`nnomkit: barbotindrillkit`ngdb: barbotindrill`nchemin: addons/mandelkrafter/ai/kits/barbotin/barbotindrill.gd`nversion: 19308`nden: 19000`nresume: metier barbotindrill : Barbotins de pignon : exercice complet de bout en bout avec rapport pour la famille barbotin, acteur direct du volet 184.`noutils: barbotindrill_run, barbotindrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/barbotindrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "barbotindrillkit"
 const NOM_KIT: String = "barbotindrillkit"
 const MODEL_FILE: String = "BARBOTINDRILLKIT"
 const VERSION_KIT: String = "19308"
-const CHEMIN_GD: String = "ia/barbotin/barbotindrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/barbotin/barbotindrill.gd"
 const OUTIL_T1: String = "barbotindrill_run"
 const OUTIL_T2: String = "barbotindrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/barbotin/barbotindrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/barbotin/barbotindrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("barbotindrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("barbotindrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/barbotin/barbotindrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/barbotin/barbotindrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("barbotindrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("barbotindrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18309 : " + ($DefautsMono -join ", "))
 	exit 1

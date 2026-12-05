@@ -12,7 +12,7 @@ $writer = [System.IO.StreamWriter]::new($outputPath, $false, $utf8NoBOM)
 try {
     # Parcourir tous les fichiers .log du dossier courant (triés par ordre alphabétique)
     # On s'assure d'exclure le fichier de sortie s'il existe déjà
-    $txtFiles = Get-ChildItem -Filter "*.log" | Where-Object { $_.FullName -ne $outputPath } | Sort-Object Name
+    $txtFiles = Get-ChildItem -Filter "*.txt" | Where-Object { $_.FullName -ne $outputPath -and $_.Name -notlike "*index_global*" } | Sort-Object Name
 
     foreach ($file in $txtFiles) {
         $filename = $file.Name

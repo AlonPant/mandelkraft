@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PrioAge = @'
-# tools/orchestration/prio_age.gd - classe PrioAge - Kit 1732 prioagekit - lot 174 - ORCHESTRATION - v18b-2731
+# addons/mandelkrafter/tools/orchestration/prio_age.gd - classe PrioAge - Kit 1732 prioagekit - lot 174 - ORCHESTRATION - v18b-2731
 # # notation des items puis selection de la tete de liste (plafond
 # # CIBLE) ; recalcul pur a chaque appel, aucune donnee externe, aucun reseau.
 # v18b-2731 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -571,7 +571,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/orchestration/prio_age.gd" $PrioAge
+Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/prio_age.gd" $PrioAge
 Write-FileUtf8 "tests/prioagekit_test.gd" $PrioAgeTest
 
 $AllScripts = @($PrioAge, $PrioAgeTest); $problemes = 0
@@ -581,7 +581,7 @@ if (-not $PrioAge.Contains("class_name PrioAge")) { $problemes++; Write-Host "[P
 if (-not $PrioAge.Contains("extends RefCounted") -or -not $PrioAgeTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[PRIOAGE] err heritage" }
 if (-not $PrioAge.Contains("func run(") -or -not $PrioAge.Contains("func rapport(") -or -not $PrioAge.Contains("func self_test(")) { $problemes++; Write-Host "[PRIOAGE] err squelette" }
 $ntests = ([regex]::Matches($PrioAgeTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PRIOAGE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PrioAge, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PRIOAGE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PrioAge, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PRIOAGE] err meth ($nmeth != 13)" }
 if (-not $PrioAge.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PRIOAGE] err plafond" }
 $indm = ([regex]::Matches($PrioAge, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PRIOAGE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PrioAgeTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PRIOAGE] err indentation test ($indt)" }

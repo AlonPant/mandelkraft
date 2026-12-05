@@ -9,7 +9,7 @@
 #        (plages optimiste/pessimiste), comparaison estime vs
 #        reel, facteurs de correction appris, rapport.
 # Fichiers generes :
-#   - ai/core/estim.gd            (Estim, class_name EstimKit)
+#   - addons/mandelkrafter/ai/core/estim.gd            (Estim, class_name EstimKit)
 #   - tests/estim_test.gd         (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : estim_add, estim_report
 # Commande : /estim
@@ -34,6 +34,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -134,7 +136,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "estimkit", "version": "1.3", "classe": "EstimKit", "fichiers": ["ai/core/estim.gd", "tests/estim_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "estimkit", "version": "1.3", "classe": "EstimKit", "fichiers": ["addons/mandelkrafter/ai/core/estim.gd", "tests/estim_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -246,12 +248,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/estim.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/estim.gd" $core
 Write-FileUtf8 "tests/estim_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/estim.gd", "tests/estim_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/estim.gd", "tests/estim_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

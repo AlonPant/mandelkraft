@@ -1,12 +1,14 @@
 # Mandelkraft - volet 183 - kit 18242/19000 - lot 1825
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier avenuemark : Avenues de tilleuls : marqueur et recherche rapide par empreinte pour la famille avenue, acteur direct du volet 183.
-# CheminGD : ia/venue/avenuemark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/venue/avenuemark.gd
 # TOOLs : avenuemark_run, avenuemark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/venue", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18242`nvolet: 183`nlot: 1825`nnomkit: avenuemarkkit`ngdb: avenuemark`nchemin: ia/venue/avenuemark.gd`nversion: 19241`nden: 19000`nresume: metier avenuemark : Avenues de tilleuls : marqueur et recherche rapide par empreinte pour la famille avenue, acteur direct du volet 183.`noutils: avenuemark_run, avenuemark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/avenuemark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/venue", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18242`nvolet: 183`nlot: 1825`nnomkit: avenuemarkkit`ngdb: avenuemark`nchemin: addons/mandelkrafter/ai/kits/venue/avenuemark.gd`nversion: 19241`nden: 19000`nresume: metier avenuemark : Avenues de tilleuls : marqueur et recherche rapide par empreinte pour la famille avenue, acteur direct du volet 183.`noutils: avenuemark_run, avenuemark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/avenuemark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "avenuemarkkit"
 const NOM_KIT: String = "avenuemarkkit"
 const MODEL_FILE: String = "AVENUEMARKKIT"
 const VERSION_KIT: String = "19241"
-const CHEMIN_GD: String = "ia/venue/avenuemark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/venue/avenuemark.gd"
 const OUTIL_T1: String = "avenuemark_run"
 const OUTIL_T2: String = "avenuemark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/venue/avenuemark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/venue/avenuemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("avenuemark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("avenuemark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/venue/avenuemark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/venue/avenuemark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("avenuemark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("avenuemark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18242 : " + ($DefautsMono -join ", "))
 	exit 1

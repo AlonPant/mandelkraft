@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13053"
 $MF = "JOUETLEDGERKIT"
-$CheminGd = "ia/jouet/jouetledger.gd"
-New-Item -ItemType Directory -Force -Path "ia/jouet", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/jouet/jouetledger.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/jouet", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13053`nver=14052`nden=14000`nlot=1306.2`nvolet=131`nnomkit=jouetledgerkit`ngdb=jouetledger`ncls=JOUETLEDGERKIT`nchemin=$CheminGd`nresume=metier jouetledger : Jouets de prisme : etat des evenements horodate pour la famille jouet, acteur direct du volet 131.`n"
-Write-FileUtf8Kraft -Chemin "fiches/jouetledger.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/jouetledger.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "jouetledgerkit"
 const MF_KIT: String = "JOUETLEDGERKIT"
 const VER_KIT: String = "14052"
 const GDB_KIT: String = "jouetledger"
-const CHEMIN_GD: String = "ia/jouet/jouetledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/jouet/jouetledger.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("jouetledger_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("jouetledger_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/jouet/jouetledger.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/jouet/jouetledger.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13053/14000 - lot 1306.2 - volet 131 - jouetledgerkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/jouet/jouetledger.gd + fiches/jouetledger.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/jouet/jouetledger.gd + docs/fiches/jouetledger.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 131 lot 1306.2, chainage r3 vers le lot suivant.

@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $SlowLeak = @'
-# ai/core/slow_leak.gd - classe SlowLeak - Kit 869 slowleakkit - lot 87 - TESTS - v9-869
+# addons/mandelkrafter/ai/core/slow_leak.gd - classe SlowLeak - Kit 869 slowleakkit - lot 87 - TESTS - v9-869
 # # fuites lentes : derive memoire tres lente detectee par
 # # regression sur longues series, seuils, candidats, rapport,
 # # tout en local, sans reseau.

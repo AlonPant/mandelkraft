@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13800"
 $MF = "NICKELDRILLKIT"
-$CheminGd = "ia/nickel/nickeldrill.gd"
-New-Item -ItemType Directory -Force -Path "ia/nickel", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/nickel/nickeldrill.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/nickel", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13800`nver=14799`nden=14000`nlot=1380.9`nvolet=138`nnomkit=nickeldrillkit`ngdb=nickeldrill`ncls=NICKELDRILLKIT`nchemin=$CheminGd`nresume=metier nickeldrill : Nickels de pochette : exercice complet de bout en bout avec rapport pour la famille nickel, acteur direct du volet 138.`n"
-Write-FileUtf8Kraft -Chemin "fiches/nickeldrill.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/nickeldrill.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "nickeldrillkit"
 const MF_KIT: String = "NICKELDRILLKIT"
 const VER_KIT: String = "14799"
 const GDB_KIT: String = "nickeldrill"
-const CHEMIN_GD: String = "ia/nickel/nickeldrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/nickel/nickeldrill.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("nickeldrill_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("nickeldrill_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/nickel/nickeldrill.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/nickel/nickeldrill.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13800/14000 - lot 1380.9 - volet 138 - nickeldrillkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/nickel/nickeldrill.gd + fiches/nickeldrill.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/nickel/nickeldrill.gd + docs/fiches/nickeldrill.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 138 lot 1380.9, chainage r3 vers le lot suivant.

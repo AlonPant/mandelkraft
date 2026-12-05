@@ -15,7 +15,7 @@
 #        if not bool(ue_res.get("ok", false)):
 #            return "ERROR: " + String(ue_res.get("error", ""))
 #        return "OK: " + String(ue_res.get("resultat", ""))
-#    "url_parse": (même pattern avec ai/tools/url_parse.gd)
+#    "url_parse": (même pattern avec addons/mandelkrafter/ai/tools/url_parse.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_urlkit-v1-0"
@@ -29,6 +29,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[URLKIT] installation du module url v1.0..." -ForegroundColor Cyan

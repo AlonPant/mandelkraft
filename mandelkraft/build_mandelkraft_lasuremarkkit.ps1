@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13633"
 $MF = "LASUREMARKKIT"
-$CheminGd = "ia/lasure/lasuremark.gd"
-New-Item -ItemType Directory -Force -Path "ia/lasure", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/lasure/lasuremark.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/lasure", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13633`nver=14632`nden=14000`nlot=1364.2`nvolet=137`nnomkit=lasuremarkkit`ngdb=lasuremark`ncls=LASUREMARKKIT`nchemin=$CheminGd`nresume=metier lasuremark : Lasures de moule : marqueur et recherche rapide par empreinte pour la famille lasure, acteur direct du volet 137.`n"
-Write-FileUtf8Kraft -Chemin "fiches/lasuremark.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/lasuremark.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "lasuremarkkit"
 const MF_KIT: String = "LASUREMARKKIT"
 const VER_KIT: String = "14632"
 const GDB_KIT: String = "lasuremark"
-const CHEMIN_GD: String = "ia/lasure/lasuremark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/lasure/lasuremark.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("lasuremark_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("lasuremark_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/lasure/lasuremark.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/lasure/lasuremark.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13633/14000 - lot 1364.2 - volet 137 - lasuremarkkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/lasure/lasuremark.gd + fiches/lasuremark.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/lasure/lasuremark.gd + docs/fiches/lasuremark.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 137 lot 1364.2, chainage r3 vers le lot suivant.

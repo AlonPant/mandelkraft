@@ -20,7 +20,7 @@
 #        if not bool(ng_res.get("ok", false)):
 #            return "ERROR: " + String(ng_res.get("error", ""))
 #        return "OK: " + String(ng_res.get("resultat", ""))
-#    "ngram_simil": (meme pattern avec ai/tools/ngram_simil.gd)
+#    "ngram_simil": (meme pattern avec addons/mandelkrafter/ai/tools/ngram_simil.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_ngramkit-v1-0"
@@ -34,6 +34,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[NGRAMKIT] installation du module n-grammes v1.0..." -ForegroundColor Cyan

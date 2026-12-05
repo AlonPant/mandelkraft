@@ -1,12 +1,14 @@
 # Mandelkraft - volet 154 - kit 15360/16000 - lot 1536
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cupulefold : Cupules de gland : pliage de cas identiques avec consommation pour la famille cupule, acteur direct du volet 154.
-# CheminGD : ia/cupule/cupulefold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cupule/cupulefold.gd
 # TOOLs : cupulefold_run, cupulefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cupule", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15360`nvolet: 154`nlot: 1536`nnomkit: cupulefoldkit`ngdb: cupulefold`nchemin: ia/cupule/cupulefold.gd`nversion: 16359`nden: 16000`nresume: metier cupulefold : Cupules de gland : pliage de cas identiques avec consommation pour la famille cupule, acteur direct du volet 154.`noutils: cupulefold_run, cupulefold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cupulefold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cupule", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15360`nvolet: 154`nlot: 1536`nnomkit: cupulefoldkit`ngdb: cupulefold`nchemin: addons/mandelkrafter/ai/kits/cupule/cupulefold.gd`nversion: 16359`nden: 16000`nresume: metier cupulefold : Cupules de gland : pliage de cas identiques avec consommation pour la famille cupule, acteur direct du volet 154.`noutils: cupulefold_run, cupulefold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cupulefold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cupulefoldkit"
 const NOM_KIT: String = "cupulefoldkit"
 const MODEL_FILE: String = "CUPULEFOLDKIT"
 const VERSION_KIT: String = "16359"
-const CHEMIN_GD: String = "ia/cupule/cupulefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cupule/cupulefold.gd"
 const OUTIL_T1: String = "cupulefold_run"
 const OUTIL_T2: String = "cupulefold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cupule/cupulefold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cupule/cupulefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cupulefold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cupulefold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cupule/cupulefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cupule/cupulefold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cupulefold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cupulefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15360 : " + ($DefautsMono -join ", "))
 	exit 1

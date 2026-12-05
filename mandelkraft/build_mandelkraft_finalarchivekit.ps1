@@ -1,14 +1,4 @@
 
-#========================================
-
-#Mandelkraft - volet 10 - kit 992/1000 - lot 100
-
-#build_mandelkraft_finalarchivekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-
-#Classe : FinalArchive - fichier : ai/tools/final_archive.gd
-
-#========================================
-
 param(
 	[switch]$Forcer,
 	[switch]$Liste,
@@ -16,10 +6,23 @@ param(
 	[switch]$Verifie,
 	[string]$Repertoire = 'mandelkraft'
 )
+# ========================================
+
+# Mandelkraft - volet 10 - kit 992/1000 - lot 100
+
+# build_mandelkraft_finalarchivekit.ps1 - socle v6.0 - genere, ne pas editer a la main
+
+# Classe : FinalArchive - fichier : addons/mandelkrafter/ai/tools/final_archive.gd
+
+# ========================================
+
 $ErrorActionPreference = 'Stop'
+$RacineSocleV6 = $PSScriptRoot
+Set-Location -LiteralPath $RacineSocleV6
+[System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_finalarchivekit'
 $NomFichierGD = 'final_archive.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('final_archive.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -124,7 +127,7 @@ const REGISTRE_MILLIER: Array = [
 	{"ref": "1000/1000", "lot": 100, "volet": 10, "niveau": "enrichi", "statut": "verifie", "nom": "transmissionkit"},
 ]
 const REGISTRE_CRITERES: Array = [
-	"critere 01/10 : presence verifiee du module FinalArchive (ai/tools/final_archive.gd) pour le kit 0992/1000",
+	"critere 01/10 : presence verifiee du module FinalArchive (addons/mandelkrafter/ai/tools/final_archive.gd) pour le kit 0992/1000",
 	"critere 02/10 : tests headless passant vert sans reseau",
 	"critere 03/10 : outils finalarchive_build et finalarchive_index declares et dispatches",
 	"critere 04/10 : commande dediee cablable dans cmdkit et ui",
@@ -489,13 +492,13 @@ Persistance : sauve_etat/charge_etat atomiques (FNV-1a), export_etat/import_etat
 
 Tests : self_test (6 points), banc 6 fonctions test_*
 '@
-$ContenuGD = $ContenuGD.Replace("`r`n", "`n").Replace("`n", "`r`n")
-$DocMd = $DocMd.Replace("`r`n", "`n").Replace("`n", "`r`n")
+$ContenuGD = $ContenuGD
+$DocMd = $DocMd
 $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
-  [System.IO.File]::WriteAllText($CheminCompletGD, $(if ($ContenuGD.EndsWith("`n")) { $ContenuGD } else { $ContenuGD + "`n" }), $Encodage)
+  [System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
   $FichiersEcrits = $FichiersEcrits + 1
-  [System.IO.File]::WriteAllText($CheminDoc, $(if ($DocMd.EndsWith("`n")) { $DocMd } else { $DocMd + "`n" }), $Encodage)
+  [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
   $FichiersEcrits = $FichiersEcrits + 1
   if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'verification v11.00 : fichier manquant' }
   $Taille = (Get-Item -LiteralPath $CheminCompletGD).Length

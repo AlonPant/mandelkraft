@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13780"
 $MF = "NACREGUARDKIT"
-$CheminGd = "ia/nacre/nacreguard.gd"
-New-Item -ItemType Directory -Force -Path "ia/nacre", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/nacre/nacreguard.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/nacre", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13780`nver=14779`nden=14000`nlot=1378.9`nvolet=138`nnomkit=nacreguardkit`ngdb=nacreguard`ncls=NACREGUARDKIT`nchemin=$CheminGd`nresume=metier nacreguard : Nacres de plateau : sentinelle a seuils avec reprise mesuree pour la famille nacre, acteur direct du volet 138.`n"
-Write-FileUtf8Kraft -Chemin "fiches/nacreguard.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/nacreguard.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "nacreguardkit"
 const MF_KIT: String = "NACREGUARDKIT"
 const VER_KIT: String = "14779"
 const GDB_KIT: String = "nacreguard"
-const CHEMIN_GD: String = "ia/nacre/nacreguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/nacre/nacreguard.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("nacreguard_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("nacreguard_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/nacre/nacreguard.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/nacre/nacreguard.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13780/14000 - lot 1378.9 - volet 138 - nacreguardkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/nacre/nacreguard.gd + fiches/nacreguard.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/nacre/nacreguard.gd + docs/fiches/nacreguard.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 138 lot 1378.9, chainage r3 vers le lot suivant.

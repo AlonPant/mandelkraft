@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DiffRepairKit = @'
-# ai/core/diffrepairkit.gd - classe DiffRepairKit - diffrepairkit - IA ET AGENTS - v18b-2628
+# addons/mandelkrafter/ai/core/diffrepairkit.gd - classe DiffRepairKit - diffrepairkit - IA ET AGENTS - v18b-2628
 # IA ET AGENTS : metier historique conserve en classe interne MetierDiffRepairKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1234,7 +1234,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/diffrepairkit.gd" $DiffRepairKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/diffrepairkit.gd" $DiffRepairKit
 Write-FileUtf8 "tests/diffrepairkit_test.gd" $DiffRepairKitTest
 
 $AllScripts = @($DiffRepairKit, $DiffRepairKitTest); $problemes = 0
@@ -1246,7 +1246,7 @@ if (-not $DiffRepairKit.Contains("func run(") -or -not $DiffRepairKit.Contains("
 if (-not $DiffRepairKit.Contains("class MetierDiffRepairKit:")) { $problemes++; Write-Host "[DIFFREPAIRKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($DiffRepairKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[DIFFREPAIRKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($DiffRepairKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DIFFREPAIRKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DiffRepairKit, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DIFFREPAIRKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DiffRepairKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DIFFREPAIRKIT] err meth ($nmeth != 13)" }
 if (-not $DiffRepairKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DIFFREPAIRKIT] err plafond" }
 $indm = ([regex]::Matches($DiffRepairKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DIFFREPAIRKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DiffRepairKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DIFFREPAIRKIT] err indentation test ($indt)" }

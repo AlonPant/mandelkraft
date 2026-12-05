@@ -1,12 +1,14 @@
 # Mandelkraft - volet 174 - kit 17335/18000 - lot 1734
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier beauceledger : Beauces de reserve : etat des evenements horodate pour la famille beauce, acteur direct du volet 174.
-# CheminGD : ia/beauce/beauceledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/beauce/beauceledger.gd
 # TOOLs : beauceledger_run, beauceledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/beauce", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17335`nvolet: 174`nlot: 1734`nnomkit: beauceledgerkit`ngdb: beauceledger`nchemin: ia/beauce/beauceledger.gd`nversion: 18334`nden: 18000`nresume: metier beauceledger : Beauces de reserve : etat des evenements horodate pour la famille beauce, acteur direct du volet 174.`noutils: beauceledger_run, beauceledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/beauceledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/beauce", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17335`nvolet: 174`nlot: 1734`nnomkit: beauceledgerkit`ngdb: beauceledger`nchemin: addons/mandelkrafter/ai/kits/beauce/beauceledger.gd`nversion: 18334`nden: 18000`nresume: metier beauceledger : Beauces de reserve : etat des evenements horodate pour la famille beauce, acteur direct du volet 174.`noutils: beauceledger_run, beauceledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/beauceledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "beauceledgerkit"
 const NOM_KIT: String = "beauceledgerkit"
 const MODEL_FILE: String = "BEAUCELEDGERKIT"
 const VERSION_KIT: String = "18334"
-const CHEMIN_GD: String = "ia/beauce/beauceledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/beauce/beauceledger.gd"
 const OUTIL_T1: String = "beauceledger_run"
 const OUTIL_T2: String = "beauceledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/beauce/beauceledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/beauce/beauceledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("beauceledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("beauceledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/beauce/beauceledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/beauce/beauceledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("beauceledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("beauceledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 17335 : " + ($DefautsMono -join ", "))
 	exit 1

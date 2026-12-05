@@ -6,7 +6,7 @@
 # ============================================================
 # Role : champs de bits declares ; drapeaux nommes dans un entier ; lecture, ecriture, verification ; description declaree
 # Fichiers generes :
-#   - ai/tools/bit_field.gd (BitField, class_name BitFieldKit)
+#   - addons/mandelkrafter/ai/tools/bit_field.gd (BitField, class_name BitFieldKit)
 #   - tests/bitfieldkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : bitfield_get, bitfield_set
 # Commande : /bitfield
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -299,11 +301,11 @@ func explique() -> Array:
 	lignes.append("drapeaux nommes dans un entier ; lecture, ecriture, verification ; description declaree")
 	lignes.append("pose via bitfield_get : effectue l action principale du kit sur ses arguments")
 	lignes.append("traite la demande declaree puis restitue le resultat du kit")
-	lignes.append("commande /bitfield ; fichiers : ai/tools/bit_field.gd et tests/bitfieldkit_test.gd")
+	lignes.append("commande /bitfield ; fichiers : addons/mandelkrafter/ai/tools/bit_field.gd et tests/bitfieldkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/bit_field.gd", "tests/bitfieldkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/bit_field.gd", "tests/bitfieldkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -393,12 +395,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/bit_field.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/bit_field.gd" $core
 Write-FileUtf8 "tests/bitfieldkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/bit_field.gd", "tests/bitfieldkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/bit_field.gd", "tests/bitfieldkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

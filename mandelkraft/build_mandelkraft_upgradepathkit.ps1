@@ -11,7 +11,7 @@
 #        intermediaire manquante, version inconnue refusee,
 #        plafond de versions.
 # Fichiers generes :
-#   - ai/core/upgrade_path.gd    (UpgradePath, class_name UpgradepathKit)
+#   - addons/mandelkrafter/ai/core/upgrade_path.gd    (UpgradePath, class_name UpgradepathKit)
 #   - tests/upgrade_path_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : upgradepath_version, upgradepath_chemin
 # Commande : /upgradepath
@@ -36,6 +36,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -122,7 +124,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "upgradepathkit", "version": "1.3", "classe": "UpgradepathKit", "fichiers": ["ai/core/upgrade_path.gd", "tests/upgrade_path_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "upgradepathkit", "version": "1.3", "classe": "UpgradepathKit", "fichiers": ["addons/mandelkrafter/ai/core/upgrade_path.gd", "tests/upgrade_path_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -233,12 +235,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/upgrade_path.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/upgrade_path.gd" $core
 Write-FileUtf8 "tests/upgrade_path_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/upgrade_path.gd", "tests/upgrade_path_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/upgrade_path.gd", "tests/upgrade_path_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

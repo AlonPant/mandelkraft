@@ -1,12 +1,14 @@
 # Mandelkraft - volet 166 - kit 16535/17000 - lot 1654
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bourbonledger : Bourbons de cave : etat des evenements horodate pour la famille bourbon, acteur direct du volet 166.
-# CheminGD : ia/bourbon/bourbonledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bourbon/bourbonledger.gd
 # TOOLs : bourbonledger_run, bourbonledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bourbon", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16535`nvolet: 166`nlot: 1654`nnomkit: bourbonledgerkit`ngdb: bourbonledger`nchemin: ia/bourbon/bourbonledger.gd`nversion: 17534`nden: 17000`nresume: metier bourbonledger : Bourbons de cave : etat des evenements horodate pour la famille bourbon, acteur direct du volet 166.`noutils: bourbonledger_run, bourbonledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bourbonledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bourbon", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16535`nvolet: 166`nlot: 1654`nnomkit: bourbonledgerkit`ngdb: bourbonledger`nchemin: addons/mandelkrafter/ai/kits/bourbon/bourbonledger.gd`nversion: 17534`nden: 17000`nresume: metier bourbonledger : Bourbons de cave : etat des evenements horodate pour la famille bourbon, acteur direct du volet 166.`noutils: bourbonledger_run, bourbonledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bourbonledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bourbonledgerkit"
 const NOM_KIT: String = "bourbonledgerkit"
 const MODEL_FILE: String = "BOURBONLEDGERKIT"
 const VERSION_KIT: String = "17534"
-const CHEMIN_GD: String = "ia/bourbon/bourbonledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bourbon/bourbonledger.gd"
 const OUTIL_T1: String = "bourbonledger_run"
 const OUTIL_T2: String = "bourbonledger_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bourbon/bourbonledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bourbon/bourbonledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bourbonledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bourbonledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bourbon/bourbonledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bourbon/bourbonledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bourbonledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bourbonledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16535 : " + ($DefautsMono -join ", "))
 	exit 1

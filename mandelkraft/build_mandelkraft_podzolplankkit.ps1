@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13955"
 $MF = "PODZOLPLANKKIT"
-$CheminGd = "ia/podzol/podzolplank.gd"
-New-Item -ItemType Directory -Force -Path "ia/podzol", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/podzol/podzolplank.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/podzol", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13955`nver=14954`nden=14000`nlot=1396.4`nvolet=140`nnomkit=podzolplankkit`ngdb=podzolplank`ncls=PODZOLPLANKKIT`nchemin=$CheminGd`nresume=metier podzolplank : Podzols de tablier : cadre de resultats planifies et revus pour la famille podzol, acteur direct du volet 140.`n"
-Write-FileUtf8Kraft -Chemin "fiches/podzolplank.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/podzolplank.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "podzolplankkit"
 const MF_KIT: String = "PODZOLPLANKKIT"
 const VER_KIT: String = "14954"
 const GDB_KIT: String = "podzolplank"
-const CHEMIN_GD: String = "ia/podzol/podzolplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/podzol/podzolplank.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("podzolplank_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("podzolplank_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/podzol/podzolplank.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/podzol/podzolplank.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13955/14000 - lot 1396.4 - volet 140 - podzolplankkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/podzol/podzolplank.gd + fiches/podzolplank.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/podzol/podzolplank.gd + docs/fiches/podzolplank.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 140 lot 1396.4, chainage r3 vers le lot suivant.

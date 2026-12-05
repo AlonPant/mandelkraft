@@ -1,12 +1,15 @@
 # Mandelkraft - volet 91 - kit 9066/10000 - lot 907
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
-# CheminGD : ia/cocotte/cocottegate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cocotte/cocottegate.gd
 # Metier : metier cocottegate : Cocottes de papier : porte d acces avec erreurs explicites et reprise a la barre pour la famille cocotte, acteur direct du volet 91
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "ia"
-New-Item -ItemType Directory -Force -Path "ia/cocotte", "tests", "fiches" | Out-Null
-$CheminGd = "ia/cocotte/cocottegate.gd"
+$Racine = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cocotte", "tests", "docs/fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/cocotte/cocottegate.gd"
 function Write-FileUtf8Kraft {
     param([string]$Chemin, [string]$Contenu)
     if ([string]::IsNullOrEmpty($Contenu)) {
@@ -26,13 +29,13 @@ function Write-FileUtf8Kraft {
 $FicheTxt = "kit=9066`n"
 $FicheTxt = $FicheTxt + "nom=cocottegatekit`n"
 $FicheTxt = $FicheTxt + "cls=COCOTTEGATEKIT`n"
-$FicheTxt = $FicheTxt + "chemin=ia/cocotte/cocottegate.gd`n"
+$FicheTxt = $FicheTxt + "chemin=addons/mandelkrafter/ai/kits/cocotte/cocottegate.gd`n"
 $FicheTxt = $FicheTxt + "volet=91`n"
 $FicheTxt = $FicheTxt + "lot=907`n"
 $FicheTxt = $FicheTxt + "den=10000`n"
 $FicheTxt = $FicheTxt + "ver=10065`n"
 $FicheTxt = $FicheTxt + "resume=metier cocottegate : Cocottes de papier : porte d acces avec erreurs explicites et reprise a la barre pour la famille cocotte, acteur direct du volet 91`n"
-[void](Write-FileUtf8Kraft -Chemin "fiches/cocottegate.md" -Contenu ("fiche cocottegatekit`n" + $FicheTxt))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/cocottegate.md" -Contenu ("fiche cocottegatekit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
 
@@ -44,7 +47,7 @@ const NOM_KIT: String = "cocottegatekit"
 const MF_TAG: String = "COCOTTEGATEKIT"
 const VER_TAG: String = "r3 10065"
 const GDB_NOM: String = "cocottegate"
-const CHEMIN_GD: String = "ia/cocotte/cocottegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cocotte/cocottegate.gd"
 const PROBE_BOUCLE_ETAT: int = 3
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -396,15 +399,15 @@ func test_extension_19() -> bool:
 # note r3 1 : gabarit reconstruit de facon deterministic (2026-11-27), aucun canvas hydrate de reference
 # note r3 2 : 25 tests egalises (6 base + test_extension_1..19), marqueurs ext_mark_1..19
 # note r3 3 : garde D1 double : fichier vide refuse, fin de ligne relue apres ecriture
-# note r3 4 : CheminGD unique, jamais de double prefixe ia/
+# note r3 4 : CheminGD unique, jamais de double prefixe addons/mandelkrafter/ai/kits/
 # note r3 5 : journal borne 64, etat borne 128, export minimum 4 clefs
 # note r3 6 : paliers A/B/C a 10/20/30, eglilogue 3 etats
 # note r3 7 : run() expose 11 methodes : run report stats paliers calibrage export recherche config journal detail aide
 # note r3 8 : self_test retourne score/total avec 25 verdicts
 # note r3 9 : verificateur ps1 exige 25 tests, test_extension_19, ext_mark_1, KIT_TAG
-# note r3 10 : refus API Godot 3 : OS.get_ticks, instance(, yield(, export var, onready var, pop_front
+# note r3 10 : refus API Godot 3 : motifs historiques interdits
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
-# note r3 12 : fiche md ecrite dans fiches/, verdicts dans fiches/cocottegate_verdicts.txt
+# note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/cocottegate_verdicts.txt
 # note r3 13 : volet 91, lot 907, kit 9066, den 10000, ver 10065, mf COCOTTEGATEKIT
 # note r3 14 : metier metier cocottegate : Cocottes de papier : porte d acces avec erreurs explicites et reprise a la barre pour la famille cocotte, acteur direct du volet 91
 # note r3 15 : zone reservee de calage, ne pas modifier
@@ -483,7 +486,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-if (($GdCode -replace "(?m)^\s*#.*", "") -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -498,10 +501,10 @@ $Verdicts = @()
 $Verdicts += "kit 9066 monolithe cocottegatekit : structure r3 verifiee"
 $Verdicts += "25 tests egalises : 6 base + test_extension_1..19"
 $Verdicts += "garde D1 : fichier vide ou sans fin de ligne corrige et relu"
-$Verdicts += "chemin unique : ia/cocotte/cocottegate.gd"
+$Verdicts += "chemin unique : addons/mandelkrafter/ai/kits/cocotte/cocottegate.gd"
 $Verdicts += "den 10000, ver 10065, volet 91, lot 907"
-[void](Write-FileUtf8Kraft -Chemin "fiches/cocottegate_verdicts.txt" -Contenu ($Verdicts -join "`n"))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/cocottegate_verdicts.txt" -Contenu ($Verdicts -join "`n"))
 Write-Host "monolithe cocottegatekit termine : cocottegatekit r3 10065 (kit 9066, lot 907, volet 91, den 10000)"
 # endnote r3 1 : monolithe autonome, dependance zero, ascii pur
 # endnote r3 2 : empreinte canvas : run/lot_w91.md5
-# endnote r3 3 : gabarit r3 deterministic 2026-11-27, fiches roadmaps reelles
+# endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles

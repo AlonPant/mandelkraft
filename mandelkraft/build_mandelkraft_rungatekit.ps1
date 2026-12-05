@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $RunGate = @'
-# tools/orchestration/run_gate.gd - classe RunGate - Kit 1738 rungatekit - lot 174 - ORCHESTRATION - v18b-2737
+# addons/mandelkrafter/tools/orchestration/run_gate.gd - classe RunGate - Kit 1738 rungatekit - lot 174 - ORCHESTRATION - v18b-2737
 # # filtrage d items par marqueurs texte (MARKS) ; conserves versus
 # # grades alternatifs classes par categorie ; aucun reseau.
 # v18b-2737 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -542,7 +542,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/orchestration/run_gate.gd" $RunGate
+Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/run_gate.gd" $RunGate
 Write-FileUtf8 "tests/rungatekit_test.gd" $RunGateTest
 
 $AllScripts = @($RunGate, $RunGateTest); $problemes = 0
@@ -552,7 +552,7 @@ if (-not $RunGate.Contains("class_name RunGate")) { $problemes++; Write-Host "[R
 if (-not $RunGate.Contains("extends RefCounted") -or -not $RunGateTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[RUNGATE] err heritage" }
 if (-not $RunGate.Contains("func run(") -or -not $RunGate.Contains("func rapport(") -or -not $RunGate.Contains("func self_test(")) { $problemes++; Write-Host "[RUNGATE] err squelette" }
 $ntests = ([regex]::Matches($RunGateTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[RUNGATE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($RunGate, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RUNGATE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($RunGate, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RUNGATE] err meth ($nmeth != 13)" }
 if (-not $RunGate.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[RUNGATE] err plafond" }
 $indm = ([regex]::Matches($RunGate, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[RUNGATE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($RunGateTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[RUNGATE] err indentation test ($indt)" }

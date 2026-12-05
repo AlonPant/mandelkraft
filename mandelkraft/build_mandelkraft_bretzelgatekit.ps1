@@ -1,12 +1,14 @@
 # Mandelkraft - volet 187 - kit 18648/19000 - lot 1865
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bretzelgate : Bretzels de boulange : porte d acces avec erreurs explicites et reprise a la barre pour la famille bretzel, acteur direct du volet 187.
-# CheminGD : ia/bretzel/bretzelgate.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bretzel/bretzelgate.gd
 # TOOLs : bretzelgate_run, bretzelgate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bretzel", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18648`nvolet: 187`nlot: 1865`nnomkit: bretzelgatekit`ngdb: bretzelgate`nchemin: ia/bretzel/bretzelgate.gd`nversion: 19647`nden: 19000`nresume: metier bretzelgate : Bretzels de boulange : porte d acces avec erreurs explicites et reprise a la barre pour la famille bretzel, acteur direct du volet 187.`noutils: bretzelgate_run, bretzelgate_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bretzelgate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bretzel", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18648`nvolet: 187`nlot: 1865`nnomkit: bretzelgatekit`ngdb: bretzelgate`nchemin: addons/mandelkrafter/ai/kits/bretzel/bretzelgate.gd`nversion: 19647`nden: 19000`nresume: metier bretzelgate : Bretzels de boulange : porte d acces avec erreurs explicites et reprise a la barre pour la famille bretzel, acteur direct du volet 187.`noutils: bretzelgate_run, bretzelgate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bretzelgate.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bretzelgatekit"
 const NOM_KIT: String = "bretzelgatekit"
 const MODEL_FILE: String = "BRETZELGATEKIT"
 const VERSION_KIT: String = "19647"
-const CHEMIN_GD: String = "ia/bretzel/bretzelgate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bretzel/bretzelgate.gd"
 const OUTIL_T1: String = "bretzelgate_run"
 const OUTIL_T2: String = "bretzelgate_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bretzel/bretzelgate.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bretzel/bretzelgate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bretzelgate_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bretzelgate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bretzel/bretzelgate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bretzel/bretzelgate.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bretzelgate_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bretzelgate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18648 : " + ($DefautsMono -join ", "))
 	exit 1

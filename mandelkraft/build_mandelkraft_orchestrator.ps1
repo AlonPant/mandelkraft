@@ -342,8 +342,17 @@ Write-Host "[ORCH] fin de la surveillance ($WatchMinutes min). godot et le pont 
 Write-OrchLog "fin de la surveillance ($WatchMinutes min)"
 '@
 
-$TargetDir = "mandelkraft"
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+Set-Location -LiteralPath $PSScriptRoot
+[System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
+
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$Normalise = $Path -replace '\\', '/'
+	$FullPath = $(if ([System.IO.Path]::IsPathRooted($Normalise)) { $Normalise } else { Join-Path (Get-Location).Path $Normalise })
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
 Write-FileUtf8 "$PSScriptRoot/Mandelkraft_Environment.ps1" $EnvScript
 Write-FileUtf8 "$PSScriptRoot/Mandelkraft_GodotBridge.ps1" $BridgeScript
 Write-FileUtf8 "$PSScriptRoot/Mandelkraft_Orchestrator.ps1" $OrchestratorScript

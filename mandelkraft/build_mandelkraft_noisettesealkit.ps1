@@ -1,12 +1,14 @@
 # Mandelkraft - volet 150 - kit 14965/15000 - lot 1497
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier noisetteseal : Noisettes de kefir : registre canonique signe pour la famille noisette, acteur direct du volet 150.
-# CheminGD : ia/noisette/noisetteseal.gd
+# CheminGD : addons/mandelkrafter/ai/kits/noisette/noisetteseal.gd
 # TOOLs : noisetteseal_run, noisetteseal_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/noisette", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14965`nvolet: 150`nlot: 1497`nnomkit: noisettesealkit`ngdb: noisetteseal`nchemin: ia/noisette/noisetteseal.gd`nversion: 15964`nden: 15000`nresume: metier noisetteseal : Noisettes de kefir : registre canonique signe pour la famille noisette, acteur direct du volet 150.`noutils: noisetteseal_run, noisetteseal_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/noisetteseal.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/noisette", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14965`nvolet: 150`nlot: 1497`nnomkit: noisettesealkit`ngdb: noisetteseal`nchemin: addons/mandelkrafter/ai/kits/noisette/noisetteseal.gd`nversion: 15964`nden: 15000`nresume: metier noisetteseal : Noisettes de kefir : registre canonique signe pour la famille noisette, acteur direct du volet 150.`noutils: noisetteseal_run, noisetteseal_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/noisetteseal.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "noisettesealkit"
 const NOM_KIT: String = "noisettesealkit"
 const MODEL_FILE: String = "NOISETTESEALKIT"
 const VERSION_KIT: String = "15964"
-const CHEMIN_GD: String = "ia/noisette/noisetteseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/noisette/noisetteseal.gd"
 const OUTIL_T1: String = "noisetteseal_run"
 const OUTIL_T2: String = "noisetteseal_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/noisette/noisetteseal.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/noisette/noisetteseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("noisetteseal_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("noisetteseal_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/noisette/noisetteseal.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/noisette/noisetteseal.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("noisetteseal_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("noisetteseal_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 14965 : " + ($DefautsMono -join ", "))
 	exit 1

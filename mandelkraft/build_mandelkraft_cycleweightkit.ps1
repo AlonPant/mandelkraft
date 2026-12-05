@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CycleWeight = @'
-# tools/orchestration/cycle_weight.gd - classe CycleWeight - Kit 1734 cycleweightkit - lot 174 - ORCHESTRATION - v18b-2733
+# addons/mandelkrafter/tools/orchestration/cycle_weight.gd - classe CycleWeight - Kit 1734 cycleweightkit - lot 174 - ORCHESTRATION - v18b-2733
 # # notation des items puis selection de la tete de liste (plafond
 # # CIBLE) ; recalcul pur a chaque appel, aucune donnee externe, aucun reseau.
 # v18b-2733 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -571,7 +571,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/orchestration/cycle_weight.gd" $CycleWeight
+Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/cycle_weight.gd" $CycleWeight
 Write-FileUtf8 "tests/cycleweightkit_test.gd" $CycleWeightTest
 
 $AllScripts = @($CycleWeight, $CycleWeightTest); $problemes = 0
@@ -581,7 +581,7 @@ if (-not $CycleWeight.Contains("class_name CycleWeight")) { $problemes++; Write-
 if (-not $CycleWeight.Contains("extends RefCounted") -or -not $CycleWeightTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[CYCLEWEIGHT] err heritage" }
 if (-not $CycleWeight.Contains("func run(") -or -not $CycleWeight.Contains("func rapport(") -or -not $CycleWeight.Contains("func self_test(")) { $problemes++; Write-Host "[CYCLEWEIGHT] err squelette" }
 $ntests = ([regex]::Matches($CycleWeightTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CYCLEWEIGHT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($CycleWeight, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CYCLEWEIGHT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($CycleWeight, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CYCLEWEIGHT] err meth ($nmeth != 13)" }
 if (-not $CycleWeight.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CYCLEWEIGHT] err plafond" }
 $indm = ([regex]::Matches($CycleWeight, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CYCLEWEIGHT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($CycleWeightTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CYCLEWEIGHT] err indentation test ($indt)" }

@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $HoverDelayKit = @'
-# ai/core/hoverdelaykit.gd - classe HoverDelayKit - hoverdelaykit - OUTILS - v18b-2675
+# addons/mandelkrafter/ai/core/hoverdelaykit.gd - classe HoverDelayKit - hoverdelaykit - OUTILS - v18b-2675
 # OUTILS : metier historique conserve en classe interne MetierHoverDelayKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1203,7 +1203,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/hoverdelaykit.gd" $HoverDelayKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/hoverdelaykit.gd" $HoverDelayKit
 Write-FileUtf8 "tests/hoverdelaykit_test.gd" $HoverDelayKitTest
 
 $AllScripts = @($HoverDelayKit, $HoverDelayKitTest); $problemes = 0
@@ -1215,7 +1215,7 @@ if (-not $HoverDelayKit.Contains("func run(") -or -not $HoverDelayKit.Contains("
 if (-not $HoverDelayKit.Contains("class MetierHoverDelayKit:")) { $problemes++; Write-Host "[HOVERDELAYKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($HoverDelayKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[HOVERDELAYKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($HoverDelayKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[HOVERDELAYKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($HoverDelayKit, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[HOVERDELAYKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($HoverDelayKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[HOVERDELAYKIT] err meth ($nmeth != 13)" }
 if (-not $HoverDelayKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[HOVERDELAYKIT] err plafond" }
 $indm = ([regex]::Matches($HoverDelayKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[HOVERDELAYKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($HoverDelayKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[HOVERDELAYKIT] err indentation test ($indt)" }

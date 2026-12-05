@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $TickReplanKit = @'
-# ai/core/tickreplankit.gd - classe TickReplanKit - tickreplankit - OUTILS - v18b-2637
+# addons/mandelkrafter/ai/core/tickreplankit.gd - classe TickReplanKit - tickreplankit - OUTILS - v18b-2637
 # OUTILS : metier historique conserve en classe interne MetierTickReplanKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1248,7 +1248,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/tickreplankit.gd" $TickReplanKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/tickreplankit.gd" $TickReplanKit
 Write-FileUtf8 "tests/tickreplankit_test.gd" $TickReplanKitTest
 
 $AllScripts = @($TickReplanKit, $TickReplanKitTest); $problemes = 0
@@ -1260,7 +1260,7 @@ if (-not $TickReplanKit.Contains("func run(") -or -not $TickReplanKit.Contains("
 if (-not $TickReplanKit.Contains("class MetierTickReplanKit:")) { $problemes++; Write-Host "[TICKREPLANKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($TickReplanKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[TICKREPLANKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($TickReplanKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[TICKREPLANKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($TickReplanKit, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TICKREPLANKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($TickReplanKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TICKREPLANKIT] err meth ($nmeth != 13)" }
 if (-not $TickReplanKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[TICKREPLANKIT] err plafond" }
 $indm = ([regex]::Matches($TickReplanKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[TICKREPLANKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($TickReplanKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[TICKREPLANKIT] err indentation test ($indt)" }

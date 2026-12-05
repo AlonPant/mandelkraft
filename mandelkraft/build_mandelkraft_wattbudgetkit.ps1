@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $WattBudget = @'
-# ai/core/watt_budget.gd - classe WattBudget - Kit 877 wattbudgetkit - lot 88 - ORCHESTRATION - v9-877
+# addons/mandelkrafter/ai/core/watt_budget.gd - classe WattBudget - Kit 877 wattbudgetkit - lot 88 - ORCHESTRATION - v9-877
 # # budget de puissance : plafond de puissance declare, file d
 # # attente des taches gourmandes, respect verifie, rapport, tout
 # # en local, sans reseau.

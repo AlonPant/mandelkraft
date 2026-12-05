@@ -1,12 +1,14 @@
 # Mandelkraft - volet 166 - kit 16520/17000 - lot 1652
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bouchonseal : Bouchons de lie : registre canonique signe pour la famille bouchon, acteur direct du volet 166.
-# CheminGD : ia/bouchon/bouchonseal.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bouchon/bouchonseal.gd
 # TOOLs : bouchonseal_run, bouchonseal_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bouchon", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16520`nvolet: 166`nlot: 1652`nnomkit: bouchonsealkit`ngdb: bouchonseal`nchemin: ia/bouchon/bouchonseal.gd`nversion: 17519`nden: 17000`nresume: metier bouchonseal : Bouchons de lie : registre canonique signe pour la famille bouchon, acteur direct du volet 166.`noutils: bouchonseal_run, bouchonseal_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bouchonseal.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bouchon", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16520`nvolet: 166`nlot: 1652`nnomkit: bouchonsealkit`ngdb: bouchonseal`nchemin: addons/mandelkrafter/ai/kits/bouchon/bouchonseal.gd`nversion: 17519`nden: 17000`nresume: metier bouchonseal : Bouchons de lie : registre canonique signe pour la famille bouchon, acteur direct du volet 166.`noutils: bouchonseal_run, bouchonseal_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bouchonseal.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "bouchonsealkit"
 const NOM_KIT: String = "bouchonsealkit"
 const MODEL_FILE: String = "BOUCHONSEALKIT"
 const VERSION_KIT: String = "17519"
-const CHEMIN_GD: String = "ia/bouchon/bouchonseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bouchon/bouchonseal.gd"
 const OUTIL_T1: String = "bouchonseal_run"
 const OUTIL_T2: String = "bouchonseal_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bouchon/bouchonseal.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bouchon/bouchonseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bouchonseal_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bouchonseal_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bouchon/bouchonseal.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bouchon/bouchonseal.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bouchonseal_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bouchonseal_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16520 : " + ($DefautsMono -join ", "))
 	exit 1

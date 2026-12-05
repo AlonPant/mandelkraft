@@ -6,7 +6,7 @@
 # ============================================================
 # Role : alignement de colonnes ; colonnes declarees (separateur, largeur, alignement) ; rendu plafonne ; verification
 # Fichiers generes :
-#   - ai/tools/align_text.gd (AlignText, class_name AlignTextKit)
+#   - addons/mandelkrafter/ai/tools/align_text.gd (AlignText, class_name AlignTextKit)
 #   - tests/aligntextkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : aligntext_render, aligntext_check
 # Commande : /aligntext
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -311,11 +313,11 @@ func explique() -> Array:
 	lignes.append("colonnes declarees (separateur, largeur, alignement) ; rendu plafonne ; verification")
 	lignes.append("aligne via aligntext_render : effectue l action principale du kit sur ses arguments")
 	lignes.append("traite la demande declaree puis restitue le resultat du kit")
-	lignes.append("commande /aligntext ; fichiers : ai/tools/align_text.gd et tests/aligntextkit_test.gd")
+	lignes.append("commande /aligntext ; fichiers : addons/mandelkrafter/ai/tools/align_text.gd et tests/aligntextkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/align_text.gd", "tests/aligntextkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/align_text.gd", "tests/aligntextkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -405,12 +407,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/align_text.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/align_text.gd" $core
 Write-FileUtf8 "tests/aligntextkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/align_text.gd", "tests/aligntextkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/align_text.gd", "tests/aligntextkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

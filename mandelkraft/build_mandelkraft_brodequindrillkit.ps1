@@ -1,12 +1,14 @@
 # Mandelkraft - volet 167 - kit 16700/17000 - lot 1670
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier brodequindrill : gouvernance bilan des 16700 : exercice complet de bout en bout avec rapport pour la famille brodequin, acteur direct du volet 167.
-# CheminGD : ia/brodequin/brodequindrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/brodequin/brodequindrill.gd
 # TOOLs : brodequindrill_run, brodequindrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/brodequin", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16700`nvolet: 167`nlot: 1670`nnomkit: brodequindrillkit`ngdb: brodequindrill`nchemin: ia/brodequin/brodequindrill.gd`nversion: 17699`nden: 17000`nresume: metier brodequindrill : gouvernance bilan des 16700 : exercice complet de bout en bout avec rapport pour la famille brodequin, acteur direct du volet 167.`noutils: brodequindrill_run, brodequindrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/brodequindrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/brodequin", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16700`nvolet: 167`nlot: 1670`nnomkit: brodequindrillkit`ngdb: brodequindrill`nchemin: addons/mandelkrafter/ai/kits/brodequin/brodequindrill.gd`nversion: 17699`nden: 17000`nresume: metier brodequindrill : gouvernance bilan des 16700 : exercice complet de bout en bout avec rapport pour la famille brodequin, acteur direct du volet 167.`noutils: brodequindrill_run, brodequindrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/brodequindrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "brodequindrillkit"
 const NOM_KIT: String = "brodequindrillkit"
 const MODEL_FILE: String = "BRODEQUINDRILLKIT"
 const VERSION_KIT: String = "17699"
-const CHEMIN_GD: String = "ia/brodequin/brodequindrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/brodequin/brodequindrill.gd"
 const OUTIL_T1: String = "brodequindrill_run"
 const OUTIL_T2: String = "brodequindrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/brodequin/brodequindrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/brodequin/brodequindrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("brodequindrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("brodequindrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/brodequin/brodequindrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/brodequin/brodequindrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("brodequindrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("brodequindrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16700 : " + ($DefautsMono -join ", "))
 	exit 1

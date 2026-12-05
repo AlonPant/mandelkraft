@@ -1,5 +1,5 @@
 # ============================================================================
-#  _install_mandelkraft.ps1 - SCRIPT DE BASE / INSTALLATEUR UNIVERSEL v2.5
+#  _install_mandelkraft.ps1 - SCRIPT DE BASE / INSTALLATEUR UNIVERSEL v2.4
 #
 #  REMPLACE DEFINITIVEMENT build_mandelkraft_base.ps1 comme point d entree
 #  du projet. La base v6.57 est desormais un SOCLE PUR : elle ne pose plus
@@ -12,14 +12,6 @@
 #    3. il enchaine LUI-MEME TOUS les build_mandelkraft_*.ps1 presents,
 #       par ordre alphabetique, y compris ceux que l ancienne base
 #       ignorait : plus aucun monolithe "hors kit" ignore.
-#
-#  NOUVEAUTES v2.5 :
-#    - KitDir par defaut aligne sur l extracteur v2.9 : si aucun
-#      build_mandelkraft_base.ps1 n existe a cote du script mais qu un
-#      socle existe dans le dossier mandelkraft produit par l extracteur,
-#      le kit est cherche dans ce dossier (avant : base introuvable des
-#      le demarrage des que les monolithes etaient extraits dans
-#      mandelkraft). -KitDir garde la priorite ;
 #
 #  NOUVEAUTES v2.4 :
 #    - executable PowerShell absent des deux cotes (powershell ET pwsh) :
@@ -110,17 +102,7 @@ param(
 $ErrorActionPreference = "Continue"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Racine = $(if ($PSScriptRoot) { $PSScriptRoot } else { "." })
-if ($KitDir -eq "") {
-    $KitDir = $Racine
-    # v2.5 : kit absent a cote du script mais present dans le dossier
-    # mandelkraft produit par l extracteur : utiliser ce dossier
-    if (-not (Test-Path -LiteralPath (Join-Path $Racine "build_mandelkraft_base.ps1"))) {
-        $KitExtrait = Join-Path $Racine "mandelkraft"
-        if (Test-Path -LiteralPath (Join-Path $KitExtrait "build_mandelkraft_base.ps1")) {
-            $KitDir = $KitExtrait
-        }
-    }
-}
+if ($KitDir -eq "") { $KitDir = $Racine }
 # v2.2 : -ProjetDir est desormais effectif (ignore en v2.1) : cible du
 # socle = dossier projet explicite, sinon <KitDir>\mandelkraft
 $CibleSocle = $(if ($ProjetDir -ne "") { $ProjetDir } else { Join-Path $KitDir "mandelkraft" })
@@ -184,7 +166,7 @@ function Invoke-Mono([string]$Chemin) {
     try {
         $p = Start-Process -FilePath $PsExe `
             -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $Chemin) `
-            -Wait -PassThru -NoNewWindow -RedirectStandardInput $Vide
+            -WorkingDirectory $Racine -Wait -PassThru -NoNewWindow -RedirectStandardInput $Vide
         return $p.ExitCode
     } catch {
         Write-Log "[INSTALL] lancement impossible ($($_.Exception.Message)) : $Chemin" "Red"
@@ -193,9 +175,9 @@ function Invoke-Mono([string]$Chemin) {
 }
 
 Write-Log "======================================================================" "Green"
-Write-Log "   MANDELKRAFT INSTALL v2.5 : SCRIPT DE BASE, TOUS les monolithes" "Green"
+Write-Log "   MANDELKRAFT INSTALL v2.4 : SCRIPT DE BASE, TOUS les monolithes" "Green"
 Write-Log "======================================================================" "Green"
-Write-Log "[INSTALL] v2.5 : kit = $KitDir, cible du socle = $CibleSocle, journal : $CheminLog" "Cyan"
+Write-Log "[INSTALL] v2.4 : kit = $KitDir, cible du socle = $CibleSocle, journal : $CheminLog" "Cyan"
 # v2.4 : le socle base v6.57 installe dans son propre dossier (<dossier du
 # socle>\mandelkraft) et n accepte pas de -ProjetDir ; prevenir si la cible
 # demandee ne correspond pas a ce que le socle produira reellement.
@@ -267,7 +249,7 @@ Write-Log "[INSTALL] socle OK."
 # kit suspectement incomplet, alerte binpack (remplacements fusion v6.56).
 # ---------------------------------------------------------------------------
 $Monos = @(Get-ChildItem -LiteralPath $KitDir -File -Filter "build_mandelkraft_*.ps1" -ErrorAction SilentlyContinue | Sort-Object Name)
-$Candidats = @($Monos | Where-Object { $_.Name -ine "build_mandelkraft_base.ps1" })
+$Candidats = @($Monos | Where-Object { $_.Name -ine "build_mandelkraft_base.ps1" -and $_.Name -notlike "* - Copie.ps1" })
 # v2.3 : les monolithes de scenes scnegen (lots -1 a -10) sont chaines en
 # phase 2, apres tous les autres, car ils lisent les .gd que les autres
 # monolithes installent pour generer les .tscn correspondants.
@@ -347,7 +329,7 @@ if ($PasserScnegen) {
 # alerte rouge et exit 1 avant la banniere (le projet n est pas exploitable).
 # ---------------------------------------------------------------------------
 $Manquants = New-Object 'System.Collections.Generic.List[string]'
-foreach ($f in @("project.godot", "export_presets.cfg", "mod.json")) {
+foreach ($f in @("project.godot", "export_presets.cfg", "mod.json", "addons/mandelkrafter/ai/core/ai_debogger.gd", "servers/agent/ai_memory_store.gd", "servers/ollama/ollama_client.gd", "servers/llm/saga_client.gd", "servers/tts/tts_service.gd", "servers/export/export_manager.gd", "servers/agent/ai_agent_manager.gd", "servers/agent/mission_control.gd")) {
     if (-not (Test-Path -LiteralPath (Join-Path $CibleSocle $f))) { $Manquants.Add($f) }
 }
 if ($Manquants.Count -gt 0) {

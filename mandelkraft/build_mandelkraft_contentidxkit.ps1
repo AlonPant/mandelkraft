@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ContentIdx = @'
-# ai/core/contentidxkit.gd - classe ContentIdx - contentidxkit - DONNEES - v18b-2850
+# addons/mandelkrafter/ai/core/contentidxkit.gd - classe ContentIdx - contentidxkit - DONNEES - v18b-2850
 # DONNEES : metier historique conserve en classe interne MetierContentIdx,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/contentidxkit.gd" $ContentIdx
+Write-FileUtf8 "addons/mandelkrafter/ai/core/contentidxkit.gd" $ContentIdx
 Write-FileUtf8 "tests/contentidxkit_test.gd" $ContentIdxTest
 
 $AllScripts = @($ContentIdx, $ContentIdxTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $ContentIdx.Contains("func run(") -or -not $ContentIdx.Contains("func r
 if (-not $ContentIdx.Contains("class MetierContentIdx:")) { $problemes++; Write-Host "[CONTENTIDXKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ContentIdx.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[CONTENTIDXKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ContentIdxTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CONTENTIDXKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ContentIdx, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CONTENTIDXKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ContentIdx, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CONTENTIDXKIT] err meth ($nmeth != 13)" }
 if (-not $ContentIdx.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CONTENTIDXKIT] err plafond" }
 $indm = ([regex]::Matches($ContentIdx, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CONTENTIDXKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ContentIdxTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CONTENTIDXKIT] err indentation test ($indt)" }

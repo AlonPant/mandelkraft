@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CalWindow = @'
-# ai/core/calwindowkit.gd - classe CalWindow - calwindowkit - INTERFACE - v18b-2870
+# addons/mandelkrafter/ai/core/calwindowkit.gd - classe CalWindow - calwindowkit - INTERFACE - v18b-2870
 # INTERFACE : metier historique conserve en classe interne MetierCalWindow,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/calwindowkit.gd" $CalWindow
+Write-FileUtf8 "addons/mandelkrafter/ai/core/calwindowkit.gd" $CalWindow
 Write-FileUtf8 "tests/calwindowkit_test.gd" $CalWindowTest
 
 $AllScripts = @($CalWindow, $CalWindowTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $CalWindow.Contains("func run(") -or -not $CalWindow.Contains("func rap
 if (-not $CalWindow.Contains("class MetierCalWindow:")) { $problemes++; Write-Host "[CALWINDOWKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($CalWindow.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[CALWINDOWKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($CalWindowTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CALWINDOWKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($CalWindow, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CALWINDOWKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($CalWindow, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CALWINDOWKIT] err meth ($nmeth != 13)" }
 if (-not $CalWindow.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CALWINDOWKIT] err plafond" }
 $indm = ([regex]::Matches($CalWindow, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CALWINDOWKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($CalWindowTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CALWINDOWKIT] err indentation test ($indt)" }

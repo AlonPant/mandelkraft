@@ -1,12 +1,14 @@
 # Mandelkraft - volet 181 - kit 18096/19000 - lot 1810
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier crampefold : Crampes de maintien : pliage de cas identiques avec consommation pour la famille crampe, acteur direct du volet 181.
-# CheminGD : ia/crampe/crampefold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/crampe/crampefold.gd
 # TOOLs : crampefold_run, crampefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/crampe", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18096`nvolet: 181`nlot: 1810`nnomkit: crampefoldkit`ngdb: crampefold`nchemin: ia/crampe/crampefold.gd`nversion: 19095`nden: 19000`nresume: metier crampefold : Crampes de maintien : pliage de cas identiques avec consommation pour la famille crampe, acteur direct du volet 181.`noutils: crampefold_run, crampefold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/crampefold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/crampe", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18096`nvolet: 181`nlot: 1810`nnomkit: crampefoldkit`ngdb: crampefold`nchemin: addons/mandelkrafter/ai/kits/crampe/crampefold.gd`nversion: 19095`nden: 19000`nresume: metier crampefold : Crampes de maintien : pliage de cas identiques avec consommation pour la famille crampe, acteur direct du volet 181.`noutils: crampefold_run, crampefold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/crampefold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "crampefoldkit"
 const NOM_KIT: String = "crampefoldkit"
 const MODEL_FILE: String = "CRAMPEFOLDKIT"
 const VERSION_KIT: String = "19095"
-const CHEMIN_GD: String = "ia/crampe/crampefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/crampe/crampefold.gd"
 const OUTIL_T1: String = "crampefold_run"
 const OUTIL_T2: String = "crampefold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/crampe/crampefold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/crampe/crampefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("crampefold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("crampefold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/crampe/crampefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/crampe/crampefold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("crampefold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("crampefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18096 : " + ($DefautsMono -join ", "))
 	exit 1

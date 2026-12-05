@@ -16,7 +16,7 @@
 #        if not bool(sg_res.get("ok", false)):
 #            return "ERROR: " + String(sg_res.get("error", ""))
 #        return "OK: " + String(sg_res.get("resultat", ""))
-#    "sfx_preset": (même pattern avec ai/tools/sfx_preset.gd)
+#    "sfx_preset": (même pattern avec addons/mandelkrafter/ai/tools/sfx_preset.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_sfxkit-v1-0"
@@ -30,6 +30,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[SFXKIT] installation du module sfx proceduraux v1.0..." -ForegroundColor Cyan

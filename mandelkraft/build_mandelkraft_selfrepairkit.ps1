@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $SelfRepair = @'
-# ai/core/self_repair.gd - classe SelfRepair - Kit 118 selfrepairkit - lot 12 - AUTONOMIE V2 - REPARATION - v6-63
+# addons/mandelkrafter/ai/core/self_repair.gd - classe SelfRepair - Kit 118 selfrepairkit - lot 12 - AUTONOMIE V2 - REPARATION - v6-63
 # auto-reparation : baseline d empreintes de fichiers, detection des
 # corruptions, plan de regeneration fichier vers monolithe, journal
 # plafonne, jamais de suppression.
@@ -232,6 +232,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/self_repair.gd" $SelfRepair
 Write-FileUtf8 "tests/selfrepairkit_test.gd" $SelfRepairTest
 
 $AllScripts = @($SelfRepair, $SelfRepairTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[SELFREPAIRKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[SELFREPAIRKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[SELFREPAIRKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[SELFREPAIRKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[SELFREPAIRKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[SELFREPAIRKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[SELFREPAIRKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[SELFREPAIRKIT] v6-63 termine : module + test + verification OK - 10 tests"

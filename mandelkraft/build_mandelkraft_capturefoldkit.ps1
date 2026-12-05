@@ -1,12 +1,14 @@
 # Mandelkraft - volet 190 - kit 18932/19000 - lot 1894
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier capturefold : Captures de prise : pliage de cas identiques avec consommation pour la famille capture, acteur direct du volet 190.
-# CheminGD : ia/capture/capturefold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/capture/capturefold.gd
 # TOOLs : capturefold_run, capturefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/capture", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18932`nvolet: 190`nlot: 1894`nnomkit: capturefoldkit`ngdb: capturefold`nchemin: ia/capture/capturefold.gd`nversion: 19931`nden: 19000`nresume: metier capturefold : Captures de prise : pliage de cas identiques avec consommation pour la famille capture, acteur direct du volet 190.`noutils: capturefold_run, capturefold_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/capturefold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/capture", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18932`nvolet: 190`nlot: 1894`nnomkit: capturefoldkit`ngdb: capturefold`nchemin: addons/mandelkrafter/ai/kits/capture/capturefold.gd`nversion: 19931`nden: 19000`nresume: metier capturefold : Captures de prise : pliage de cas identiques avec consommation pour la famille capture, acteur direct du volet 190.`noutils: capturefold_run, capturefold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/capturefold.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "capturefoldkit"
 const NOM_KIT: String = "capturefoldkit"
 const MODEL_FILE: String = "CAPTUREFOLDKIT"
 const VERSION_KIT: String = "19931"
-const CHEMIN_GD: String = "ia/capture/capturefold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/capture/capturefold.gd"
 const OUTIL_T1: String = "capturefold_run"
 const OUTIL_T2: String = "capturefold_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/capture/capturefold.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/capture/capturefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("capturefold_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("capturefold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/capture/capturefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/capture/capturefold.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("capturefold_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("capturefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18932 : " + ($DefautsMono -join ", "))
 	exit 1

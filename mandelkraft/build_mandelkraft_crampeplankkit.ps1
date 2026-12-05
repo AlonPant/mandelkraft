@@ -1,12 +1,14 @@
 # Mandelkraft - volet 181 - kit 18091/19000 - lot 1810
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier crampeplank : Crampes de maintien : cadre de resultats planifies et revus pour la famille crampe, acteur direct du volet 181.
-# CheminGD : ia/crampe/crampeplank.gd
+# CheminGD : addons/mandelkrafter/ai/kits/crampe/crampeplank.gd
 # TOOLs : crampeplank_run, crampeplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/crampe", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18091`nvolet: 181`nlot: 1810`nnomkit: crampeplankkit`ngdb: crampeplank`nchemin: ia/crampe/crampeplank.gd`nversion: 19090`nden: 19000`nresume: metier crampeplank : Crampes de maintien : cadre de resultats planifies et revus pour la famille crampe, acteur direct du volet 181.`noutils: crampeplank_run, crampeplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/crampeplank.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/crampe", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18091`nvolet: 181`nlot: 1810`nnomkit: crampeplankkit`ngdb: crampeplank`nchemin: addons/mandelkrafter/ai/kits/crampe/crampeplank.gd`nversion: 19090`nden: 19000`nresume: metier crampeplank : Crampes de maintien : cadre de resultats planifies et revus pour la famille crampe, acteur direct du volet 181.`noutils: crampeplank_run, crampeplank_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/crampeplank.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "crampeplankkit"
 const NOM_KIT: String = "crampeplankkit"
 const MODEL_FILE: String = "CRAMPEPLANKKIT"
 const VERSION_KIT: String = "19090"
-const CHEMIN_GD: String = "ia/crampe/crampeplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/crampe/crampeplank.gd"
 const OUTIL_T1: String = "crampeplank_run"
 const OUTIL_T2: String = "crampeplank_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/crampe/crampeplank.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/crampe/crampeplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("crampeplank_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("crampeplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/crampe/crampeplank.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/crampe/crampeplank.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("crampeplank_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("crampeplank_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18091 : " + ($DefautsMono -join ", "))
 	exit 1

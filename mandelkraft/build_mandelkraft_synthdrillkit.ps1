@@ -566,7 +566,7 @@ if (-not $SynthDrill.Contains("class_name SynthDrill")) { $problemes++; Write-Ho
 if (-not $SynthDrill.Contains("extends RefCounted") -or -not $SynthDrillTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SYNTHDRILL] err heritage" }
 if (-not $SynthDrill.Contains("func run(") -or -not $SynthDrill.Contains("func rapport(") -or -not $SynthDrill.Contains("func self_test(")) { $problemes++; Write-Host "[SYNTHDRILL] err squelette" }
 $ntests = ([regex]::Matches($SynthDrillTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SYNTHDRILL] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SynthDrill, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SYNTHDRILL] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SynthDrill, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SYNTHDRILL] err meth ($nmeth != 13)" }
 if (-not $SynthDrill.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SYNTHDRILL] err plafond" }
 $indm = ([regex]::Matches($SynthDrill, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SYNTHDRILL] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SynthDrillTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SYNTHDRILL] err indentation test ($indt)" }

@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $LazyPack = @'
-# ai/core/lazy_pack.gd - classe LazyPack - Kit 402 lazypackkit - lot 41 - MEMOIRE V5 - RESSOURCES PARTIELLES - v1-2
+# addons/mandelkrafter/ai/core/lazy_pack.gd - classe LazyPack - Kit 402 lazypackkit - lot 41 - MEMOIRE V5 - RESSOURCES PARTIELLES - v1-2
 # ressources chargees partiellement : lecture des en-tetes et metadonnees
 # sans contenu, chargement differe a la demande, registre des ressources
 # partielles, plafonds.
@@ -403,6 +403,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/lazy_pack.gd" $LazyPack
 Write-FileUtf8 "tests/lazypackkit_test.gd" $LazyPackTest
 
 $AllScripts = @($LazyPack, $LazyPackTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[LAZYPACKKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[LAZYPACKKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[LAZYPACKKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[LAZYPACKKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[LAZYPACKKIT] err crochets ($oc / $fc)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[LAZYPACKKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[LAZYPACKKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[LAZYPACKKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[LAZYPACKKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[LAZYPACKKIT] err crochets ($oc / $fc)" } }
 if ($problemes -gt 0) { Write-Host "[LAZYPACKKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[LAZYPACKKIT] v1-2 termine : module + test + verification OK - 10 tests"

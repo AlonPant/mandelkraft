@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $IRPlaybook = @'
-# ai/core/ir_playbook.gd - classe IRPlaybook - Kit 840 irplaybookkit - lot 84 - SECURITE - v9-840
+# addons/mandelkrafter/ai/core/ir_playbook.gd - classe IRPlaybook - Kit 840 irplaybookkit - lot 84 - SECURITE - v9-840
 # # playbooks de reponse : procedes declares par type d incident,
 # # etapes ordonnees, execution suivie, resultats, rapport, tout
 # # en local, sans reseau.

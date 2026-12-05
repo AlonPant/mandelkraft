@@ -16,7 +16,7 @@
 #        if not bool(hs_res.get("ok", false)):
 #            return "ERROR: " + String(hs_res.get("error", ""))
 #        return "OK: " + String(hs_res.get("resultat", ""))
-#    "hanoi_render": (meme pattern avec ai/tools/hanoi_render.gd)
+#    "hanoi_render": (meme pattern avec addons/mandelkrafter/ai/tools/hanoi_render.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_hanoikit-v1-0"
@@ -30,6 +30,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[HANOIKIT] installation du module tours de hanoi v1.0..." -ForegroundColor Cyan

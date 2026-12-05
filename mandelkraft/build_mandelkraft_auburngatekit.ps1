@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13148"
 $MF = "AUBURNGATEKIT"
-$CheminGd = "ia/auburn/auburngate.gd"
-New-Item -ItemType Directory -Force -Path "ia/auburn", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/auburn/auburngate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/auburn", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13148`nver=14147`nden=14000`nlot=1315.7`nvolet=132`nnomkit=auburngatekit`ngdb=auburngate`ncls=AUBURNGATEKIT`nchemin=$CheminGd`nresume=metier auburngate : Auburns de billot : porte d acces avec erreurs explicites et reprise a la barre pour la famille auburn, acteur direct du volet 132.`n"
-Write-FileUtf8Kraft -Chemin "fiches/auburngate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/auburngate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "auburngatekit"
 const MF_KIT: String = "AUBURNGATEKIT"
 const VER_KIT: String = "14147"
 const GDB_KIT: String = "auburngate"
-const CHEMIN_GD: String = "ia/auburn/auburngate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/auburn/auburngate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("auburngate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("auburngate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/auburn/auburngate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/auburn/auburngate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13148/14000 - lot 1315.7 - volet 132 - auburngatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/auburn/auburngate.gd + fiches/auburngate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/auburn/auburngate.gd + docs/fiches/auburngate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 132 lot 1315.7, chainage r3 vers le lot suivant.

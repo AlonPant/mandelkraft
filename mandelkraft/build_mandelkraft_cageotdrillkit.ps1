@@ -1,12 +1,14 @@
 # Mandelkraft - volet 169 - kit 16818/17000 - lot 1682
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cageotdrill : Cageots de primeurs : exercice complet de bout en bout avec rapport pour la famille cageot, acteur direct du volet 169.
-# CheminGD : ia/cageot/cageotdrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cageot/cageotdrill.gd
 # TOOLs : cageotdrill_run, cageotdrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cageot", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16818`nvolet: 169`nlot: 1682`nnomkit: cageotdrillkit`ngdb: cageotdrill`nchemin: ia/cageot/cageotdrill.gd`nversion: 17817`nden: 17000`nresume: metier cageotdrill : Cageots de primeurs : exercice complet de bout en bout avec rapport pour la famille cageot, acteur direct du volet 169.`noutils: cageotdrill_run, cageotdrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cageotdrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cageot", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16818`nvolet: 169`nlot: 1682`nnomkit: cageotdrillkit`ngdb: cageotdrill`nchemin: addons/mandelkrafter/ai/kits/cageot/cageotdrill.gd`nversion: 17817`nden: 17000`nresume: metier cageotdrill : Cageots de primeurs : exercice complet de bout en bout avec rapport pour la famille cageot, acteur direct du volet 169.`noutils: cageotdrill_run, cageotdrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cageotdrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "cageotdrillkit"
 const NOM_KIT: String = "cageotdrillkit"
 const MODEL_FILE: String = "CAGEOTDRILLKIT"
 const VERSION_KIT: String = "17817"
-const CHEMIN_GD: String = "ia/cageot/cageotdrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cageot/cageotdrill.gd"
 const OUTIL_T1: String = "cageotdrill_run"
 const OUTIL_T2: String = "cageotdrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cageot/cageotdrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cageot/cageotdrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cageotdrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cageotdrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cageot/cageotdrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cageot/cageotdrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cageotdrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cageotdrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16818 : " + ($DefautsMono -join ", "))
 	exit 1

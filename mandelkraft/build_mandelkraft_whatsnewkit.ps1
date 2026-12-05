@@ -18,7 +18,7 @@
 #        if not bool(wn_res.get("ok", false)):
 #            return "ERROR: " + String(wn_res.get("error", ""))
 #        return "OK: " + String(wn_res.get("resultat", ""))
-#    "release_note": (même pattern avec ai/tools/release_note.gd)
+#    "release_note": (même pattern avec addons/mandelkrafter/ai/tools/release_note.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_whatsnewkit-v1-1"
@@ -32,6 +32,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[WHATSNEWKIT] installation du module nouveautes v1.0..." -ForegroundColor Cyan

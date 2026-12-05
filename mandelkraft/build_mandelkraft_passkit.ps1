@@ -19,7 +19,7 @@
 #        if not bool(pg_res.get("ok", false)):
 #            return "ERROR: " + String(pg_res.get("error", ""))
 #        return "OK: " + String(pg_res.get("resultat", ""))
-#    "pass_audit": (même pattern avec ai/tools/secret_audit.gd)
+#    "pass_audit": (même pattern avec addons/mandelkrafter/ai/tools/secret_audit.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_passkit-v3-0"
@@ -33,6 +33,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[PASSKIT] installation du module mots de passe v3.0..." -ForegroundColor Cyan

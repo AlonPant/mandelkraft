@@ -6,7 +6,7 @@
 # ============================================================
 # Role : carte des signaux ; emetteurs et receveurs declares ; signaux sans receveur ; receveurs sans emetteur
 # Fichiers generes :
-#   - ai/tools/signal_map.gd (SignalMap, class_name SignalMapKit)
+#   - addons/mandelkrafter/ai/tools/signal_map.gd (SignalMap, class_name SignalMapKit)
 #   - tests/signalmapkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : signalmap_build, signalmap_show
 # Commande : /signalmap
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -310,11 +312,11 @@ func explique() -> Array:
 	lignes.append("emetteurs et receveurs declares ; signaux sans receveur ; receveurs sans emetteur")
 	lignes.append("enregistre via signalmap_build : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /signalmap ; fichiers : ai/tools/signal_map.gd et tests/signalmapkit_test.gd")
+	lignes.append("commande /signalmap ; fichiers : addons/mandelkrafter/ai/tools/signal_map.gd et tests/signalmapkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/signal_map.gd", "tests/signalmapkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/signal_map.gd", "tests/signalmapkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -404,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/signal_map.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/signal_map.gd" $core
 Write-FileUtf8 "tests/signalmapkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/signal_map.gd", "tests/signalmapkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/signal_map.gd", "tests/signalmapkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

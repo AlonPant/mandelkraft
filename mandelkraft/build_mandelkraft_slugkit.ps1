@@ -19,7 +19,7 @@
 #        if not bool(sl_res.get("ok", false)):
 #            return "ERROR: " + String(sl_res.get("error", ""))
 #        return "OK: " + String(sl_res.get("resultat", ""))
-#    "safe_name": (même pattern avec ai/tools/safe_name.gd)
+#    "safe_name": (même pattern avec addons/mandelkrafter/ai/tools/safe_name.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_slugkit-v3-0"
@@ -33,6 +33,8 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 Write-Host "[SLUGKIT] installation du module slugs v3.0..." -ForegroundColor Cyan

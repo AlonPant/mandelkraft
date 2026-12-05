@@ -13,7 +13,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ModelUnload = @'
-# ai/core/modelunloadkit.gd - classe ModelUnload - modelunloadkit - IA ET AGENTS - v18b-1299
+# addons/mandelkrafter/ai/core/modelunloadkit.gd - classe ModelUnload - modelunloadkit - IA ET AGENTS - v18b-1299
 # IA ET AGENTS : metier historique conserve en classe interne MetierModelUnload,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -620,7 +620,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/modelunloadkit.gd" $ModelUnload
+Write-FileUtf8 "addons/mandelkrafter/ai/core/modelunloadkit.gd" $ModelUnload
 Write-FileUtf8 "tests/modelunloadkit_test.gd" $ModelUnloadTest
 
 $AllScripts = @($ModelUnload, $ModelUnloadTest); $problemes = 0

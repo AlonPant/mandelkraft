@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13688"
 $MF = "LYCOPODEMARKKIT"
-$CheminGd = "ia/lycopode/lycopodemark.gd"
-New-Item -ItemType Directory -Force -Path "ia/lycopode", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/lycopode/lycopodemark.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/lycopode", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13688`nver=14687`nden=14000`nlot=1369.7`nvolet=137`nnomkit=lycopodemarkkit`ngdb=lycopodemark`ncls=LYCOPODEMARKKIT`nchemin=$CheminGd`nresume=metier lycopodemark : Lycopodes de papier : marqueur et recherche rapide par empreinte pour la famille lycopode, acteur direct du volet 137.`n"
-Write-FileUtf8Kraft -Chemin "fiches/lycopodemark.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/lycopodemark.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "lycopodemarkkit"
 const MF_KIT: String = "LYCOPODEMARKKIT"
 const VER_KIT: String = "14687"
 const GDB_KIT: String = "lycopodemark"
-const CHEMIN_GD: String = "ia/lycopode/lycopodemark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/lycopode/lycopodemark.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("lycopodemark_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("lycopodemark_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/lycopode/lycopodemark.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/lycopode/lycopodemark.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13688/14000 - lot 1369.7 - volet 137 - lycopodemarkkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/lycopode/lycopodemark.gd + fiches/lycopodemark.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/lycopode/lycopodemark.gd + docs/fiches/lycopodemark.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 137 lot 1369.7, chainage r3 vers le lot suivant.

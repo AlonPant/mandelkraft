@@ -1,12 +1,14 @@
 # Mandelkraft - volet 190 - kit 18945/19000 - lot 1895
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier caquedrill : Caques de hareng : exercice complet de bout en bout avec rapport pour la famille caque, acteur direct du volet 190.
-# CheminGD : ia/caque/caquedrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/caque/caquedrill.gd
 # TOOLs : caquedrill_run, caquedrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/caque", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18945`nvolet: 190`nlot: 1895`nnomkit: caquedrillkit`ngdb: caquedrill`nchemin: ia/caque/caquedrill.gd`nversion: 19944`nden: 19000`nresume: metier caquedrill : Caques de hareng : exercice complet de bout en bout avec rapport pour la famille caque, acteur direct du volet 190.`noutils: caquedrill_run, caquedrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/caquedrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/caque", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18945`nvolet: 190`nlot: 1895`nnomkit: caquedrillkit`ngdb: caquedrill`nchemin: addons/mandelkrafter/ai/kits/caque/caquedrill.gd`nversion: 19944`nden: 19000`nresume: metier caquedrill : Caques de hareng : exercice complet de bout en bout avec rapport pour la famille caque, acteur direct du volet 190.`noutils: caquedrill_run, caquedrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/caquedrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "caquedrillkit"
 const NOM_KIT: String = "caquedrillkit"
 const MODEL_FILE: String = "CAQUEDRILLKIT"
 const VERSION_KIT: String = "19944"
-const CHEMIN_GD: String = "ia/caque/caquedrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/caque/caquedrill.gd"
 const OUTIL_T1: String = "caquedrill_run"
 const OUTIL_T2: String = "caquedrill_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/caque/caquedrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/caque/caquedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("caquedrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("caquedrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/caque/caquedrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/caque/caquedrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("caquedrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("caquedrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18945 : " + ($DefautsMono -join ", "))
 	exit 1

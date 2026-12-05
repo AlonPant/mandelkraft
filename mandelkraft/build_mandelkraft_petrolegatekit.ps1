@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13911"
 $MF = "PETROLEGATEKIT"
-$CheminGd = "ia/petrole/petrolegate.gd"
-New-Item -ItemType Directory -Force -Path "ia/petrole", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/petrole/petrolegate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/petrole", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13911`nver=14910`nden=14000`nlot=1392`nvolet=140`nnomkit=petrolegatekit`ngdb=petrolegate`ncls=PETROLEGATEKIT`nchemin=$CheminGd`nresume=metier petrolegate : Petroles de sechoir : porte d acces avec erreurs explicites et reprise a la barre pour la famille petrole, acteur direct du volet 140.`n"
-Write-FileUtf8Kraft -Chemin "fiches/petrolegate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/petrolegate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "petrolegatekit"
 const MF_KIT: String = "PETROLEGATEKIT"
 const VER_KIT: String = "14910"
 const GDB_KIT: String = "petrolegate"
-const CHEMIN_GD: String = "ia/petrole/petrolegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/petrole/petrolegate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("petrolegate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("petrolegate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/petrole/petrolegate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/petrole/petrolegate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13911/14000 - lot 1392 - volet 140 - petrolegatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/petrole/petrolegate.gd + fiches/petrolegate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/petrole/petrolegate.gd + docs/fiches/petrolegate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 140 lot 1392, chainage r3 vers le lot suivant.

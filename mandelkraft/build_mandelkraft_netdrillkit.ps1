@@ -6,7 +6,7 @@
 # ============================================================
 # Role : exercices de panne ; simulation declaree d un service hors-ligne (sans toucher au reel) ; comportement verifie
 # Fichiers generes :
-#   - ai/tools/net_drill.gd (NetDrill, class_name NetDrillKit)
+#   - addons/mandelkrafter/ai/tools/net_drill.gd (NetDrill, class_name NetDrillKit)
 #   - tests/netdrillkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : netdrill_run, netdrill_report
 # Commande : /netdrill
@@ -32,6 +32,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -304,11 +306,11 @@ func explique() -> Array:
 	lignes.append("simulation declaree d un service hors-ligne (sans toucher au reel) ; comportement verifie")
 	lignes.append("declare via netdrill_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /netdrill ; fichiers : ai/tools/net_drill.gd et tests/netdrillkit_test.gd")
+	lignes.append("commande /netdrill ; fichiers : addons/mandelkrafter/ai/tools/net_drill.gd et tests/netdrillkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/net_drill.gd", "tests/netdrillkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/net_drill.gd", "tests/netdrillkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -398,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/net_drill.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/net_drill.gd" $core
 Write-FileUtf8 "tests/netdrillkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/net_drill.gd", "tests/netdrillkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/net_drill.gd", "tests/netdrillkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -5,6 +5,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -24,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13553"
 $MF = "HENNELEDGERKIT"
-$CheminGd = "ia/henne/henneledger.gd"
-New-Item -ItemType Directory -Force -Path "ia/henne", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/henne/henneledger.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/henne", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13553`nver=14552`nden=14000`nlot=1356.2`nvolet=136`nnomkit=henneledgerkit`ngdb=henneledger`ncls=HENNELEDGERKIT`nchemin=$CheminGd`nresume=metier henneledger : Hennes de manteau : etat des evenements horodate pour la famille henne, acteur direct du volet 136.`n"
-Write-FileUtf8Kraft -Chemin "fiches/henneledger.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/henneledger.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -40,7 +42,7 @@ const NOM_KIT: String = "henneledgerkit"
 const MF_KIT: String = "HENNELEDGERKIT"
 const VER_KIT: String = "14552"
 const GDB_KIT: String = "henneledger"
-const CHEMIN_GD: String = "ia/henne/henneledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/henne/henneledger.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -485,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("henneledger_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("henneledger_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/henne/henneledger.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/henne/henneledger.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -501,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13553/14000 - lot 1356.2 - volet 136 - henneledgerkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/henne/henneledger.gd + fiches/henneledger.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/henne/henneledger.gd + docs/fiches/henneledger.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 136 lot 1356.2, chainage r3 vers le lot suivant.

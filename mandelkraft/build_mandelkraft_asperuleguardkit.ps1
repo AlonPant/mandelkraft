@@ -1,12 +1,14 @@
 # Mandelkraft - volet 152 - kit 15143/16000 - lot 1515
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier asperuleguard : Asperules de claire : sentinelle a seuils avec reprise mesuree pour la famille asperule, acteur direct du volet 152.
-# CheminGD : ia/asperule/asperuleguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/asperule/asperuleguard.gd
 # TOOLs : asperuleguard_run, asperuleguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/asperule", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15143`nvolet: 152`nlot: 1515`nnomkit: asperuleguardkit`ngdb: asperuleguard`nchemin: ia/asperule/asperuleguard.gd`nversion: 16142`nden: 16000`nresume: metier asperuleguard : Asperules de claire : sentinelle a seuils avec reprise mesuree pour la famille asperule, acteur direct du volet 152.`noutils: asperuleguard_run, asperuleguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/asperuleguard.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/asperule", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15143`nvolet: 152`nlot: 1515`nnomkit: asperuleguardkit`ngdb: asperuleguard`nchemin: addons/mandelkrafter/ai/kits/asperule/asperuleguard.gd`nversion: 16142`nden: 16000`nresume: metier asperuleguard : Asperules de claire : sentinelle a seuils avec reprise mesuree pour la famille asperule, acteur direct du volet 152.`noutils: asperuleguard_run, asperuleguard_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/asperuleguard.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "asperuleguardkit"
 const NOM_KIT: String = "asperuleguardkit"
 const MODEL_FILE: String = "ASPERULEGUARDKIT"
 const VERSION_KIT: String = "16142"
-const CHEMIN_GD: String = "ia/asperule/asperuleguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/asperule/asperuleguard.gd"
 const OUTIL_T1: String = "asperuleguard_run"
 const OUTIL_T2: String = "asperuleguard_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/asperule/asperuleguard.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/asperule/asperuleguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("asperuleguard_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("asperuleguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/asperule/asperuleguard.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/asperule/asperuleguard.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("asperuleguard_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("asperuleguard_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15143 : " + ($DefautsMono -join ", "))
 	exit 1

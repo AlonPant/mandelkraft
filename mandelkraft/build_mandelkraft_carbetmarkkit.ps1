@@ -1,12 +1,14 @@
 # Mandelkraft - volet 153 - kit 15233/16000 - lot 1524
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier carbetmark : Carbets de plage : marqueur et recherche rapide par empreinte pour la famille carbet, acteur direct du volet 153.
-# CheminGD : ia/carbet/carbetmark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/carbet/carbetmark.gd
 # TOOLs : carbetmark_run, carbetmark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/carbet", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15233`nvolet: 153`nlot: 1524`nnomkit: carbetmarkkit`ngdb: carbetmark`nchemin: ia/carbet/carbetmark.gd`nversion: 16232`nden: 16000`nresume: metier carbetmark : Carbets de plage : marqueur et recherche rapide par empreinte pour la famille carbet, acteur direct du volet 153.`noutils: carbetmark_run, carbetmark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/carbetmark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/carbet", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15233`nvolet: 153`nlot: 1524`nnomkit: carbetmarkkit`ngdb: carbetmark`nchemin: addons/mandelkrafter/ai/kits/carbet/carbetmark.gd`nversion: 16232`nden: 16000`nresume: metier carbetmark : Carbets de plage : marqueur et recherche rapide par empreinte pour la famille carbet, acteur direct du volet 153.`noutils: carbetmark_run, carbetmark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/carbetmark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "carbetmarkkit"
 const NOM_KIT: String = "carbetmarkkit"
 const MODEL_FILE: String = "CARBETMARKKIT"
 const VERSION_KIT: String = "16232"
-const CHEMIN_GD: String = "ia/carbet/carbetmark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/carbet/carbetmark.gd"
 const OUTIL_T1: String = "carbetmark_run"
 const OUTIL_T2: String = "carbetmark_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/carbet/carbetmark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/carbet/carbetmark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("carbetmark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("carbetmark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/carbet/carbetmark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/carbet/carbetmark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("carbetmark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("carbetmark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15233 : " + ($DefautsMono -join ", "))
 	exit 1

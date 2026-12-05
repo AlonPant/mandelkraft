@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentExplain = @'
-# ai/core/agent_explain.gd - classe AgentExplain - Kit 478 agentexplainkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_explain.gd - classe AgentExplain - Kit 478 agentexplainkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # pourquoi : decision, outil, fichier ; format court, plafond de longueur, historique.
 class_name AgentExplain
 extends RefCounted
@@ -324,6 +324,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/agent_explain.gd" $AgentExplain
 Write-FileUtf8 "tests/agentexplainkit_test.gd" $AgentExplainTest
 
 $AllScripts = @($AgentExplain, $AgentExplainTest); $problemes = 0
-foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[AGENTEXPLAINKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[AGENTEXPLAINKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[AGENTEXPLAINKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[AGENTEXPLAINKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[AGENTEXPLAINKIT] err crochets ($oc / $fc)" } }
+foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[AGENTEXPLAINKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[AGENTEXPLAINKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[AGENTEXPLAINKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[AGENTEXPLAINKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[AGENTEXPLAINKIT] err crochets ($oc / $fc)" } }
 if ($problemes -gt 0) { Write-Host "[AGENTEXPLAINKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[AGENTEXPLAINKIT] v1-2 termine : module + test + verification OK - 10 tests"

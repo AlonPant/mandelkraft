@@ -2,7 +2,7 @@
 # build_mandelkraft_eventcorrelkit.ps1 v1.7 - observabilite locale - tableaux de bord
 # Fiche 1256 - lot 126. correlation d'evenements : fenetres, motifs, causes probables, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : EventCorrel (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/event_correl.gd
+# Classe GDScript : EventCorrel (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/event_correl.gd
 # Evolutions v1.7 lues dans la fiche : complement de evlogkit (journal) par la correlation, fenetres par aggwindowkit, causes par incidentkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "eventcorrelkit"
 $Classe = "EventCorrel"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/event_correl.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/event_correl.gd"
 $NomFichierGd = "eventcorrelkit.gd"
 $NomFichierTest = "eventcorrelkit_test.gd"
 $RepertoireTst = "tests"
@@ -24,11 +24,9 @@ $NomUp = "EVENTCORRELKIT"
 
 # --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
 function Get-RacineProjet {
-	$Local = Get-Location
-	$Chemin = Join-Path $Local.Path "project.godot"
-	if (Test-Path $Chemin) { return $Local.Path }
-	if ($env:USERPROFILE) { return (Join-Path $env:USERPROFILE "mandelkrafter") }
-	return $Local.Path
+	$Local = Join-Path $PSScriptRoot "mandelkraft"
+	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
+	return $Local
 }
 
 # --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
@@ -54,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/event_correl.gd - kit eventcorrelkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/event_correl.gd - kit eventcorrelkit - v1.7
 _T_# correlation d'evenements : fenetres, motifs, causes probables, rapport
 _T_# Volet 13, lot 126 : observabilite locale - tableaux de bord
 _T_# EventCorrel - TOOLs : eventcorrel_run, eventcorrel_report - plafond 128 entrees - longueur max 128
@@ -770,7 +768,8 @@ func _initialize() -> void:
 # --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
 function Convert-GdMarque([string]$brut) {
 	$Nettoye = $brut.Trim("`r", "`n")
-	return $Nettoye.Replace("_T_", "`t")
+	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
+	return $Nettoye.Replace("_T_", "`t") + "`n"
 }
 
 $GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)

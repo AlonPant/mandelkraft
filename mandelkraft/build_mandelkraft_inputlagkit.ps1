@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $InputLag = @'
-# ai/core/input_lag.gd - classe InputLag - Kit 885 inputlagkit - lot 89 - RUNTIME - v9-885
+# addons/mandelkrafter/ai/core/input_lag.gd - classe InputLag - Kit 885 inputlagkit - lot 89 - RUNTIME - v9-885
 # # mesure de latence d entree : delais declares entre saisie et
 # # effet, percentiles, historique plafonne, rapport, tout en
 # # local, sans reseau.

@@ -10,7 +10,7 @@
 #        ecriture inverse, cle dupliquee refusee, cles et valeurs
 #        epurees, plafond de sections.
 # Fichiers generes :
-#   - ai/core/flat_file.gd    (FlatFile, class_name FlatfileKit)
+#   - addons/mandelkrafter/ai/core/flat_file.gd    (FlatFile, class_name FlatfileKit)
 #   - tests/flat_file_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : flatfile_lit, flatfile_ecrit
 # Commande : /flatfile
@@ -35,6 +35,8 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
 
 function Write-FileUtf8 {
@@ -129,7 +131,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "flatfilekit", "version": "1.3", "classe": "FlatfileKit", "fichiers": ["ai/core/flat_file.gd", "tests/flat_file_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "flatfilekit", "version": "1.3", "classe": "FlatfileKit", "fichiers": ["addons/mandelkrafter/ai/core/flat_file.gd", "tests/flat_file_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -243,12 +245,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/flat_file.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/flat_file.gd" $core
 Write-FileUtf8 "tests/flat_file_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/flat_file.gd", "tests/flat_file_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/flat_file.gd", "tests/flat_file_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

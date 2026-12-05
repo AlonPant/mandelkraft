@@ -1,10 +1,14 @@
 # Mandelkraft - volet 55 - kit 5468/6000 - lot 547
 # Fiche : metier colimaconpick : cueillettes wagonnet : cueillettes D : colimaconfolds
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : COLIMACONPICKKIT et ext_mark_1 attends, CheminGD ia/cueillette de colimasons de cote du modele/colimaconpick.gd sans double ia/
+# Endnote r2 : COLIMACONPICKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/cueillette de colimasons de cote du modele/colimaconpick.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -14,8 +18,8 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
-$DossierEcriture = Split-Path -Parent $Chemin
-if (-not [string]::IsNullOrEmpty($DossierEcriture) -and -not (Test-Path -LiteralPath $DossierEcriture)) { New-Item -ItemType Directory -Force -Path $DossierEcriture | Out-Null }
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
 [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
@@ -26,13 +30,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/cueillette de colimasons de cote du modele/colimaconpick.gd"
-$NomFiche = "fiches/colimaconpick.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/cueillette de colimasons de cote du modele/colimaconpick.gd"
+$NomFiche = "docs/fiches/colimaconpick.md"
 Write-Host "== build colimaconpickkit (kit 5468/6000, volet 55, lot 547, r2 6467) =="
-New-Item -ItemType Directory -Force -Path "ia/cueillette de colimasons de cote du modele", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cueillette de colimasons de cote du modele", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale colimaconpick : metier colimaconpick : cueillettes wagonnet : cueillettes D : colimaconfolds
-# Script genere par build_mandelkraft_colimaconpickkit.ps1 (r2 6467) : ia/cueillette de colimasons de cote du modele/colimaconpick.gd
+# Script genere par build_mandelkraft_colimaconpickkit.ps1 (r2 6467) : addons/mandelkrafter/ai/kits/cueillette de colimasons de cote du modele/colimaconpick.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -140,7 +144,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit colimaconpickkit volet 55 lot 547 ver 6467")
 	lignes.append("resume : metier colimaconpick : cueillettes wagonnet : cueillettes D : colimaconfolds")
-	lignes.append("chemin : ia/cueillette de colimasons de cote du modele/colimaconpick.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/cueillette de colimasons de cote du modele/colimaconpick.gd")
 	lignes.append("commande : /colimaconpick")
 	return String(String.chr(10)).join(lignes)
 
@@ -319,7 +323,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -328,7 +332,7 @@ func self_test() -> Dictionary:
 # note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
 # test colimaconpick_set : ok attendu, resultat complet
 func test_colimaconpick_set() -> bool:
-	var out = run({"methode": "colimaconpick_set", "probe": "probe alpha", "boucle": 4})
+	var out := run({"methode": "colimaconpick_set", "probe": "probe alpha", "boucle": 4})
 	if not bool(out.get("ok", false)):
 		return false
 	return out.has("resultat")
@@ -425,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit colimaconpickkit volet 55 lot 547`nresume : metier colimaconpick : cueillettes wagonnet : cueillettes D : colimaconfolds`nchemin : ia/cueillette de colimasons de cote du modele/colimaconpick.gd`nversion : 6467`n"
+$TxtFiche = "kit colimaconpickkit volet 55 lot 547`nresume : metier colimaconpick : cueillettes wagonnet : cueillettes D : colimaconfolds`nchemin : addons/mandelkrafter/ai/kits/cueillette de colimasons de cote du modele/colimaconpick.gd`nversion : 6467`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 5468 r2 6467 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

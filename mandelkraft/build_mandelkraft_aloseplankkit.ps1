@@ -1,12 +1,14 @@
 # Mandelkraft - volet 162 - kit 16164/17000 - lot 1617
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier aloseplank : Aloses de madrague : cadre de resultats planifies et revus pour la famille alose, acteur direct du volet 162.
-# CheminGD : ia/alose/aloseplank.gd
+# CheminGD : addons/mandelkrafter/ai/kits/alose/aloseplank.gd
 # TOOLs : aloseplank_run, aloseplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/alose", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16164`nvolet: 162`nlot: 1617`nnomkit: aloseplankkit`ngdb: aloseplank`nchemin: ia/alose/aloseplank.gd`nversion: 17163`nden: 17000`nresume: metier aloseplank : Aloses de madrague : cadre de resultats planifies et revus pour la famille alose, acteur direct du volet 162.`noutils: aloseplank_run, aloseplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/aloseplank.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/alose", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16164`nvolet: 162`nlot: 1617`nnomkit: aloseplankkit`ngdb: aloseplank`nchemin: addons/mandelkrafter/ai/kits/alose/aloseplank.gd`nversion: 17163`nden: 17000`nresume: metier aloseplank : Aloses de madrague : cadre de resultats planifies et revus pour la famille alose, acteur direct du volet 162.`noutils: aloseplank_run, aloseplank_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/aloseplank.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "aloseplankkit"
 const NOM_KIT: String = "aloseplankkit"
 const MODEL_FILE: String = "ALOSEPLANKKIT"
 const VERSION_KIT: String = "17163"
-const CHEMIN_GD: String = "ia/alose/aloseplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/alose/aloseplank.gd"
 const OUTIL_T1: String = "aloseplank_run"
 const OUTIL_T2: String = "aloseplank_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/alose/aloseplank.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/alose/aloseplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("aloseplank_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("aloseplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/alose/aloseplank.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/alose/aloseplank.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("aloseplank_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("aloseplank_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16164 : " + ($DefautsMono -join ", "))
 	exit 1

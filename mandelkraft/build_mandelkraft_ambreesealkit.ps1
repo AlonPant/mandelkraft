@@ -1,12 +1,14 @@
 # Mandelkraft - volet 142 - kit 14156/15000 - lot 1416
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier ambreeseal : Ambrees de cahier : registre canonique signe pour la famille ambree, acteur direct du volet 142.
-# CheminGD : ia/ambree/ambreeseal.gd
+# CheminGD : addons/mandelkrafter/ai/kits/ambree/ambreeseal.gd
 # TOOLs : ambreeseal_run, ambreeseal_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/ambree", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 14156`nvolet: 142`nlot: 1416`nnomkit: ambreesealkit`ngdb: ambreeseal`nchemin: ia/ambree/ambreeseal.gd`nversion: 15155`nden: 15000`nresume: metier ambreeseal : Ambrees de cahier : registre canonique signe pour la famille ambree, acteur direct du volet 142.`noutils: ambreeseal_run, ambreeseal_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/ambreeseal.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/ambree", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 14156`nvolet: 142`nlot: 1416`nnomkit: ambreesealkit`ngdb: ambreeseal`nchemin: addons/mandelkrafter/ai/kits/ambree/ambreeseal.gd`nversion: 15155`nden: 15000`nresume: metier ambreeseal : Ambrees de cahier : registre canonique signe pour la famille ambree, acteur direct du volet 142.`noutils: ambreeseal_run, ambreeseal_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/ambreeseal.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "ambreesealkit"
 const NOM_KIT: String = "ambreesealkit"
 const MODEL_FILE: String = "AMBREESEALKIT"
 const VERSION_KIT: String = "15155"
-const CHEMIN_GD: String = "ia/ambree/ambreeseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/ambree/ambreeseal.gd"
 const OUTIL_T1: String = "ambreeseal_run"
 const OUTIL_T2: String = "ambreeseal_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/ambree/ambreeseal.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/ambree/ambreeseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("ambreeseal_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("ambreeseal_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/ambree/ambreeseal.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/ambree/ambreeseal.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("ambreeseal_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("ambreeseal_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 14156 : " + ($DefautsMono -join ", "))
 	exit 1

@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ThermalBudget = @'
-# ai/core/thermal_budget.gd - classe ThermalBudget - Kit 874 thermalbudgetkit - lot 88 - ORCHESTRATION - v9-874
+# addons/mandelkrafter/ai/core/thermal_budget.gd - classe ThermalBudget - Kit 874 thermalbudgetkit - lot 88 - ORCHESTRATION - v9-874
 # # budget thermique : plafond de chaleur declare, ralentissement
 # # progressif des taches, journal, rapport, tout en local, sans
 # # reseau.

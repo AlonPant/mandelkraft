@@ -1,12 +1,14 @@
 # Mandelkraft - volet 181 - kit 18037/19000 - lot 1804
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier courbetteplank : Courbettes de salut : cadre de resultats planifies et revus pour la famille courbette, acteur direct du volet 181.
-# CheminGD : ia/courbette/courbetteplank.gd
+# CheminGD : addons/mandelkrafter/ai/kits/courbette/courbetteplank.gd
 # TOOLs : courbetteplank_run, courbetteplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -20,9 +22,9 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/courbette", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18037`nvolet: 181`nlot: 1804`nnomkit: courbetteplankkit`ngdb: courbetteplank`nchemin: ia/courbette/courbetteplank.gd`nversion: 19036`nden: 19000`nresume: metier courbetteplank : Courbettes de salut : cadre de resultats planifies et revus pour la famille courbette, acteur direct du volet 181.`noutils: courbetteplank_run, courbetteplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/courbetteplank.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/courbette", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18037`nvolet: 181`nlot: 1804`nnomkit: courbetteplankkit`ngdb: courbetteplank`nchemin: addons/mandelkrafter/ai/kits/courbette/courbetteplank.gd`nversion: 19036`nden: 19000`nresume: metier courbetteplank : Courbettes de salut : cadre de resultats planifies et revus pour la famille courbette, acteur direct du volet 181.`noutils: courbetteplank_run, courbetteplank_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/courbetteplank.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -35,7 +37,7 @@ const KIT_TAG: String = "courbetteplankkit"
 const NOM_KIT: String = "courbetteplankkit"
 const MODEL_FILE: String = "COURBETTEPLANKKIT"
 const VERSION_KIT: String = "19036"
-const CHEMIN_GD: String = "ia/courbette/courbetteplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/courbette/courbetteplank.gd"
 const OUTIL_T1: String = "courbetteplank_run"
 const OUTIL_T2: String = "courbetteplank_report"
 const MAX_JOURNAL: int = 64
@@ -457,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/courbette/courbetteplank.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/courbette/courbetteplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -472,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("courbetteplank_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("courbetteplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/courbette/courbetteplank.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/courbette/courbetteplank.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("courbetteplank_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("courbetteplank_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -484,10 +486,10 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return @($Defauts)
+	return ,$Defauts
 }
 
-$DefautsMono = @(Verifier-MonoKraft $Relu)
+$DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18037 : " + ($DefautsMono -join ", "))
 	exit 1
