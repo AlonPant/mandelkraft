@@ -43,6 +43,12 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 if ($KitDir -eq "") { $KitDir = $PSScriptRoot }
+$KitDirResolu = Resolve-Path -LiteralPath $KitDir -ErrorAction SilentlyContinue
+if ($null -eq $KitDirResolu) {
+    Write-Host "[VALIDATION] dossier kit introuvable : '$KitDir'" -ForegroundColor Red
+    exit 2
+}
+$KitDir = $KitDirResolu.ProviderPath
 $CibleSocle = Join-Path $KitDir "mandelkraft"
 $Rapport = Join-Path $KitDir "_mandelkraft_validation_rapport.txt"
 $Lignes = New-Object System.Collections.Generic.List[string]

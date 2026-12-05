@@ -1,10 +1,13 @@
-# _renamer_mandelkraft.ps1  (v3)
+# _renamer_mandelkraft.ps1  (v4)
+# v4 : les compactes projet_mandelkraft.txt et projet_mandelkraft_part_*.txt
+#      sont reconnus en plus des lots projet_mandelkraft_lot_*.txt ; l index
+#      global projet_mandelkraft_index_global.txt reste ignore.
 # ============================================================================
 # Passe les monolithes de  build_<nom>.ps1  a  build_mandelkraft_<nom>.ps1
 #
 #   1. INVENTAIRE : releve les anciens noms a trois endroits
 #        - les fichiers build_*.ps1 du disque
-#        - les marqueurs de blocs des lots projet_mandelkraft_lot_*.txt
+#        - les marqueurs de blocs des compactes projet_mandelkraft*.txt
 #        - les references build_xxx.ps1 citees dans les textes (-NoRefs pour couper)
 #   2. CONTENU    : corrige ces noms dans les build_*.ps1 et dans les lots
 #                   (les lots sont traites meme s'il n'y a aucun .ps1)
@@ -48,7 +51,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$ScriptVersion = "v3"
+$ScriptVersion = "v4"
 $prefixNew = "build_mandelkraft_"
 $stamp     = Get-Date -Format "yyyyMMdd_HHmmss"
 $utf8Bom   = New-Object System.Text.UTF8Encoding($true)
@@ -513,14 +516,14 @@ $rxMarkBare = New-Object System.Text.RegularExpressions.Regex -ArgumentList @('\
 $buildFiles = @(Get-FileList $Path '^build_.+\.ps1$')
 $lotFiles   = @()
 if (-not $NoLots) {
-    $lotFiles = @(Get-FileList $Path '^projet_mandelkraft_lot_.+\.txt$')
+    $lotFiles = @(Get-FileList $Path '^projet_mandelkraft(_part_[0-9]+|_lot_.+)?\.txt$')
     if ($LotsDir -ine $Path) {
-        $lotFiles = @($lotFiles) + @(Get-FileList $LotsDir '^projet_mandelkraft_lot_.+\.txt$')
+        $lotFiles = @($lotFiles) + @(Get-FileList $LotsDir '^projet_mandelkraft(_part_[0-9]+|_lot_.+)?\.txt$')
     }
     $lotFiles = @($lotFiles | Sort-Object FullName -Unique)
 }
 
-Say ("Trouves : {0} fichier(s) build_*.ps1 | {1} lot(s) projet_mandelkraft_lot_*.txt" -f $buildFiles.Count, $lotFiles.Count)
+Say ("Trouves : {0} fichier(s) build_*.ps1 | {1} compacte(s) projet_mandelkraft*.txt" -f $buildFiles.Count, $lotFiles.Count)
 if (($buildFiles.Count -eq 0) -and ($lotFiles.Count -gt 0)) {
     Say "Aucun build_*.ps1 : seuls les lots seront traites." "Cyan"
 }
