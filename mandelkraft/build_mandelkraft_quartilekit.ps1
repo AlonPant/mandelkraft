@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Quartile = @'
 # tools/analysis/quartile.gd - classe Quartile - Kit 1723 quartilekit - lot 173 - ANALYSE - v18b-2722
@@ -566,7 +566,7 @@ if (-not $Quartile.Contains("class_name Quartile")) { $problemes++; Write-Host "
 if (-not $Quartile.Contains("extends RefCounted") -or -not $QuartileTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[QUARTILE] err heritage" }
 if (-not $Quartile.Contains("func run(") -or -not $Quartile.Contains("func rapport(") -or -not $Quartile.Contains("func self_test(")) { $problemes++; Write-Host "[QUARTILE] err squelette" }
 $ntests = ([regex]::Matches($QuartileTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[QUARTILE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($Quartile, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[QUARTILE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($Quartile, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[QUARTILE] err meth ($nmeth != 13)" }
 if (-not $Quartile.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[QUARTILE] err plafond" }
 $indm = ([regex]::Matches($Quartile, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[QUARTILE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($QuartileTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[QUARTILE] err indentation test ($indt)" }

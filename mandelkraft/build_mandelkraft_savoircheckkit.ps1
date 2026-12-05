@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $SavoirCheck = @'
 # gov/parc/savoir_check.gd - classe SavoirCheck - Kit 1795 savoircheckkit - lot 180 - GOUVERNANCE - v18b-2794
@@ -552,7 +552,7 @@ if (-not $SavoirCheck.Contains("class_name SavoirCheck")) { $problemes++; Write-
 if (-not $SavoirCheck.Contains("extends RefCounted") -or -not $SavoirCheckTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SAVOIRCHECK] err heritage" }
 if (-not $SavoirCheck.Contains("func run(") -or -not $SavoirCheck.Contains("func rapport(") -or -not $SavoirCheck.Contains("func self_test(")) { $problemes++; Write-Host "[SAVOIRCHECK] err squelette" }
 $ntests = ([regex]::Matches($SavoirCheckTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SAVOIRCHECK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SavoirCheck, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SAVOIRCHECK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SavoirCheck, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SAVOIRCHECK] err meth ($nmeth != 13)" }
 if (-not $SavoirCheck.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SAVOIRCHECK] err plafond" }
 $indm = ([regex]::Matches($SavoirCheck, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SAVOIRCHECK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SavoirCheckTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SAVOIRCHECK] err indentation test ($indt)" }

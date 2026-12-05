@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $WordGap = @'
 # ui/access/word_gap.gd - classe WordGap - Kit 1775 wordgapkit - lot 178 - ACCESSIBILITE - v18b-2774
@@ -563,7 +563,7 @@ if (-not $WordGap.Contains("class_name WordGap")) { $problemes++; Write-Host "[W
 if (-not $WordGap.Contains("extends RefCounted") -or -not $WordGapTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[WORDGAP] err heritage" }
 if (-not $WordGap.Contains("func run(") -or -not $WordGap.Contains("func rapport(") -or -not $WordGap.Contains("func self_test(")) { $problemes++; Write-Host "[WORDGAP] err squelette" }
 $ntests = ([regex]::Matches($WordGapTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[WORDGAP] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($WordGap, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[WORDGAP] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($WordGap, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[WORDGAP] err meth ($nmeth != 13)" }
 if (-not $WordGap.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[WORDGAP] err plafond" }
 $indm = ([regex]::Matches($WordGap, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[WORDGAP] err indentation module ($indm)" }
 $indt = ([regex]::Matches($WordGapTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[WORDGAP] err indentation test ($indt)" }

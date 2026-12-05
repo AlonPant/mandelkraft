@@ -19,6 +19,8 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[HELPDOCKIT] installation du monolithe aide vivante v6.41..." -ForegroundColor Cyan
 
@@ -31,7 +33,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -242,7 +244,7 @@ if (Test-Path -LiteralPath $ProjPath) {
         } else {
             $Proj = $Proj -replace "(MissionControl=\*res://[^\r\n]+)", "`$1`r`nHelpDoc=*res://addons/mandelkrafter/ai/core/help_doc.gd"
         }
-        [System.IO.File]::WriteAllText($ProjPath, $Proj, $Utf8NoBom)
+        $__DirE = Split-Path -Parent $ProjPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Proj -and -not $Proj.EndsWith("`n")) { $Proj = $Proj + "`n" }; [System.IO.File]::WriteAllText($ProjPath, $Proj, $Utf8NoBom)
         Write-Host "autoload HelpDoc ajoute a project.godot" -ForegroundColor Green
     } else {
         Write-Host "autoload HelpDoc deja declare" -ForegroundColor DarkGray
@@ -268,6 +270,8 @@ if (Test-Path -LiteralPath $ProjPath) {
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[TOOLTIPKIT] installation du monolithe infobulles v6.41..." -ForegroundColor Cyan
 
@@ -280,7 +284,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -476,7 +480,7 @@ if (Test-Path -LiteralPath $ProjPath) {
         } else {
             $Proj = $Proj -replace "(MissionControl=\*res://[^\r\n]+)", "`$1`r`nTooltipDoc=*res://addons/mandelkrafter/ai/core/tooltip_doc.gd"
         }
-        [System.IO.File]::WriteAllText($ProjPath, $Proj, $Utf8NoBom)
+        $__DirE = Split-Path -Parent $ProjPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Proj -and -not $Proj.EndsWith("`n")) { $Proj = $Proj + "`n" }; [System.IO.File]::WriteAllText($ProjPath, $Proj, $Utf8NoBom)
         Write-Host "autoload TooltipDoc ajoute a project.godot" -ForegroundColor Green
     } else {
         Write-Host "autoload TooltipDoc deja declare" -ForegroundColor DarkGray

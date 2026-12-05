@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CorrCheck = @'
 # tools/analysis/corr_check.gd - classe CorrCheck - Kit 1725 corrcheckkit - lot 173 - ANALYSE - v18b-2724
@@ -551,7 +551,7 @@ if (-not $CorrCheck.Contains("class_name CorrCheck")) { $problemes++; Write-Host
 if (-not $CorrCheck.Contains("extends RefCounted") -or -not $CorrCheckTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[CORRCHECK] err heritage" }
 if (-not $CorrCheck.Contains("func run(") -or -not $CorrCheck.Contains("func rapport(") -or -not $CorrCheck.Contains("func self_test(")) { $problemes++; Write-Host "[CORRCHECK] err squelette" }
 $ntests = ([regex]::Matches($CorrCheckTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CORRCHECK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($CorrCheck, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CORRCHECK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($CorrCheck, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CORRCHECK] err meth ($nmeth != 13)" }
 if (-not $CorrCheck.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CORRCHECK] err plafond" }
 $indm = ([regex]::Matches($CorrCheck, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CORRCHECK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($CorrCheckTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CORRCHECK] err indentation test ($indt)" }

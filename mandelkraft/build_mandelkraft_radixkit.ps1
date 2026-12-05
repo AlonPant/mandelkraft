@@ -15,6 +15,11 @@
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
+$TargetDir = "mandelkraft"
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path -Parent $full; if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 $RadixTool = @'
 class_name RadixTool
 extends RefCounted

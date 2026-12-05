@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Telemetry = @'
 # net/monitor/telemetry.gd - classe Telemetry - Kit 1751 telemetrykit - lot 176 - RESEAU - v18b-2750
@@ -584,7 +584,7 @@ if (-not $Telemetry.Contains("class_name Telemetry")) { $problemes++; Write-Host
 if (-not $Telemetry.Contains("extends RefCounted") -or -not $TelemetryTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[TELEMETRY] err heritage" }
 if (-not $Telemetry.Contains("func run(") -or -not $Telemetry.Contains("func rapport(") -or -not $Telemetry.Contains("func self_test(")) { $problemes++; Write-Host "[TELEMETRY] err squelette" }
 $ntests = ([regex]::Matches($TelemetryTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[TELEMETRY] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($Telemetry, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TELEMETRY] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($Telemetry, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TELEMETRY] err meth ($nmeth != 13)" }
 if (-not $Telemetry.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[TELEMETRY] err plafond" }
 $indm = ([regex]::Matches($Telemetry, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[TELEMETRY] err indentation module ($indm)" }
 $indt = ([regex]::Matches($TelemetryTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[TELEMETRY] err indentation test ($indt)" }

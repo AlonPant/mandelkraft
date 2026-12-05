@@ -4,7 +4,10 @@
 # Endnote r2 : USOIRGATEKIT et ext_mark_1 attends, CheminGD ia/portillon de renfort pour usoirs de village/usoirgate.gd sans double ia/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.Environment]::CurrentDirectory = $Racine
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -14,7 +17,7 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
-[System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
+$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
 throw

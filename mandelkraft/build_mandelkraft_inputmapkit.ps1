@@ -33,6 +33,8 @@ param([switch]$Forcer)
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -47,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[INPUTMAPKIT] ecrit : $RelPath"
 }

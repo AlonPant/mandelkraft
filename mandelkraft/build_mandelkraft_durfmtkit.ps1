@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DurFmt = @'
 # tools/fmt/dur_fmt.gd - classe DurFmt - Kit 1787 durfmtkit - lot 179 - UTILITAIRES - v18b-2786
@@ -552,7 +552,7 @@ if (-not $DurFmt.Contains("class_name DurFmt")) { $problemes++; Write-Host "[DUR
 if (-not $DurFmt.Contains("extends RefCounted") -or -not $DurFmtTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[DURFMT] err heritage" }
 if (-not $DurFmt.Contains("func run(") -or -not $DurFmt.Contains("func rapport(") -or -not $DurFmt.Contains("func self_test(")) { $problemes++; Write-Host "[DURFMT] err squelette" }
 $ntests = ([regex]::Matches($DurFmtTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DURFMT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DurFmt, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DURFMT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DurFmt, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DURFMT] err meth ($nmeth != 13)" }
 if (-not $DurFmt.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DURFMT] err plafond" }
 $indm = ([regex]::Matches($DurFmt, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DURFMT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DurFmtTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DURFMT] err indentation test ($indt)" }

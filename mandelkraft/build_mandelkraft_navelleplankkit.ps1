@@ -5,7 +5,10 @@
 # TOOLs : navelleplank_run, navelleplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = $PSScriptRoot
+$Racine = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
@@ -15,7 +18,7 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
@@ -488,7 +491,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 14937 : " + ($DefautsMono -join ", "))
 	exit 1
 }

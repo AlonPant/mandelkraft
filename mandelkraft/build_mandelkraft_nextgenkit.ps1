@@ -1,14 +1,4 @@
 
-========================================
-
-Mandelkraft - volet 10 - kit 998/1000 - lot 100
-
-build_mandelkraft_nextgenkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-
-Classe : NextGen - fichier : ai/core/next_gen.gd
-
-========================================
-
 param(
 	[switch]$Forcer,
 	[switch]$Liste,
@@ -16,7 +6,20 @@ param(
 	[switch]$Verifie,
 	[string]$Repertoire = 'mandelkraft'
 )
+#========================================
+
+#Mandelkraft - volet 10 - kit 998/1000 - lot 100
+
+#build_mandelkraft_nextgenkit.ps1 - socle v6.0 - genere, ne pas editer a la main
+
+#Classe : NextGen - fichier : ai/core/next_gen.gd
+
+#========================================
+
 $ErrorActionPreference = 'Stop'
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
 $NomMono = 'build_mandelkraft_nextgenkit'
 $NomFichierGD = 'next_gen.gd'
 $CheminGD = Join-Path $Repertoire 'ai/core'
@@ -489,13 +492,13 @@ Persistance : sauve_etat/charge_etat atomiques (FNV-1a), export_etat/import_etat
 
 Tests : self_test (6 points), banc 6 fonctions test_*
 '@
-$ContenuGD = $ContenuGD.Replace("rn", "n").Replace("n", "rn")
-$DocMd = $DocMd.Replace("rn", "n").Replace("n", "rn")
+$ContenuGD = $ContenuGD.Replace("`r`n", "`n").Replace("`n", "`r`n")
+$DocMd = $DocMd.Replace("`r`n", "`n").Replace("`n", "`r`n")
 $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
-  [System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD, $Encodage)
+  $__DirE = Split-Path -Parent $CheminCompletGD; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($ContenuGD -and -not $ContenuGD.EndsWith("`n")) { $ContenuGD = $ContenuGD + "`n" }; [System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD, $Encodage)
   $FichiersEcrits = $FichiersEcrits + 1
-  [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+  $__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
   $FichiersEcrits = $FichiersEcrits + 1
   if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'verification v11.00 : fichier manquant' }
   $Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -515,10 +518,10 @@ try {
   ('hash gd : ' + $HashGD.Substring(0, 16))
   ('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
   )
-  [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+  $__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
-  Write-Log ('erreur : ' + $.Exception.Message)
-  Write-Host ('[NEXTGENKIT] erreur : ' + $.Exception.Message) -ForegroundColor Red
+  Write-Log ('erreur : ' + $_.Exception.Message)
+  Write-Host ('[NEXTGENKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
   exit 1
 }
 $Chrono.Stop()

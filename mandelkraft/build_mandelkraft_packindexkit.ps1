@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PackIndex = @'
 # files/pack/pack_index.gd - classe PackIndex - Kit 1766 packindexkit - lot 177 - FICHIERS - v18b-2765
@@ -562,7 +562,7 @@ if (-not $PackIndex.Contains("class_name PackIndex")) { $problemes++; Write-Host
 if (-not $PackIndex.Contains("extends RefCounted") -or -not $PackIndexTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[PACKINDEX] err heritage" }
 if (-not $PackIndex.Contains("func run(") -or -not $PackIndex.Contains("func rapport(") -or -not $PackIndex.Contains("func self_test(")) { $problemes++; Write-Host "[PACKINDEX] err squelette" }
 $ntests = ([regex]::Matches($PackIndexTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PACKINDEX] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PackIndex, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKINDEX] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PackIndex, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKINDEX] err meth ($nmeth != 13)" }
 if (-not $PackIndex.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PACKINDEX] err plafond" }
 $indm = ([regex]::Matches($PackIndex, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PACKINDEX] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PackIndexTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PACKINDEX] err indentation test ($indt)" }

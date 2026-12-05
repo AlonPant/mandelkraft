@@ -60,6 +60,8 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[HELPKIT] Generation de l aide vivante, des infobulles et de la localisation..." -ForegroundColor Cyan
 
@@ -72,7 +74,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -392,7 +394,7 @@ if (Test-Path -LiteralPath $ProjectPath) {
         Write-Host "autoload TooltipDoc ajoute (13e, ancre HelpDoc)." -ForegroundColor Green
     }
     if ($Changed) {
-        [System.IO.File]::WriteAllText($ProjectPath, $Cfg, $Utf8NoBom)
+        $__DirE = Split-Path -Parent $ProjectPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Cfg -and -not $Cfg.EndsWith("`n")) { $Cfg = $Cfg + "`n" }; [System.IO.File]::WriteAllText($ProjectPath, $Cfg, $Utf8NoBom)
     } else {
         Write-Host "autoloads HelpDoc/TooltipDoc deja presents ou ancre absente, project.godot conserve." -ForegroundColor DarkGray
     }
@@ -777,6 +779,8 @@ Write-FileUtf8 "$TargetDir\tests\test_tour_guide.gd" $TestTour
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[POINTERKIT] installation du monolithe visite guidee v6.42..." -ForegroundColor Cyan
 
@@ -789,7 +793,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 

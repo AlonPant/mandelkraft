@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $SweepPhys = @'
 # phys/pool/sweep_phys.gd - classe SweepPhys - Kit 1747 sweepphyskit - lot 175 - PHYSIQUE - v18b-2746
@@ -539,7 +539,7 @@ if (-not $SweepPhys.Contains("class_name SweepPhys")) { $problemes++; Write-Host
 if (-not $SweepPhys.Contains("extends RefCounted") -or -not $SweepPhysTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SWEEPPHYS] err heritage" }
 if (-not $SweepPhys.Contains("func run(") -or -not $SweepPhys.Contains("func rapport(") -or -not $SweepPhys.Contains("func self_test(")) { $problemes++; Write-Host "[SWEEPPHYS] err squelette" }
 $ntests = ([regex]::Matches($SweepPhysTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SWEEPPHYS] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SweepPhys, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SWEEPPHYS] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SweepPhys, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SWEEPPHYS] err meth ($nmeth != 13)" }
 if (-not $SweepPhys.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SWEEPPHYS] err plafond" }
 $indm = ([regex]::Matches($SweepPhys, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SWEEPPHYS] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SweepPhysTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SWEEPPHYS] err indentation test ($indt)" }

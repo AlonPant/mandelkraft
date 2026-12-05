@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PermScan = @'
 # ai/core/permscankit.gd - classe PermScan - permscankit - OUTILS - v18b-2838
@@ -569,7 +569,7 @@ if (-not $PermScan.Contains("func run(") -or -not $PermScan.Contains("func rappo
 if (-not $PermScan.Contains("class MetierPermScan:")) { $problemes++; Write-Host "[PERMSCANKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($PermScan.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[PERMSCANKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($PermScanTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PERMSCANKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PermScan, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PERMSCANKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PermScan, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PERMSCANKIT] err meth ($nmeth != 13)" }
 if (-not $PermScan.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PERMSCANKIT] err plafond" }
 $indm = ([regex]::Matches($PermScan, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PERMSCANKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PermScanTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PERMSCANKIT] err indentation test ($indt)" }

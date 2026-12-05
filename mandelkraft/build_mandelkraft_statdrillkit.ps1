@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $StatDrill = @'
 # tests/tools/stat_drill.gd - classe StatDrill - Kit 1730 statdrillkit - lot 173 - ANALYSE - v18b-2729
@@ -566,7 +566,7 @@ if (-not $StatDrill.Contains("class_name StatDrill")) { $problemes++; Write-Host
 if (-not $StatDrill.Contains("extends RefCounted") -or -not $StatDrillTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[STATDRILL] err heritage" }
 if (-not $StatDrill.Contains("func run(") -or -not $StatDrill.Contains("func rapport(") -or -not $StatDrill.Contains("func self_test(")) { $problemes++; Write-Host "[STATDRILL] err squelette" }
 $ntests = ([regex]::Matches($StatDrillTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[STATDRILL] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($StatDrill, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[STATDRILL] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($StatDrill, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[STATDRILL] err meth ($nmeth != 13)" }
 if (-not $StatDrill.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[STATDRILL] err plafond" }
 $indm = ([regex]::Matches($StatDrill, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[STATDRILL] err indentation module ($indm)" }
 $indt = ([regex]::Matches($StatDrillTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[STATDRILL] err indentation test ($indt)" }

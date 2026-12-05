@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $A11yLab = @'
 # tools/dev/a11y_lab.gd - classe A11yLab - Kit 1780 a11ylabkit - lot 178 - ACCESSIBILITE - v18b-2779
@@ -562,7 +562,7 @@ if (-not $A11yLab.Contains("class_name A11yLab")) { $problemes++; Write-Host "[A
 if (-not $A11yLab.Contains("extends RefCounted") -or -not $A11yLabTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[A11YLAB] err heritage" }
 if (-not $A11yLab.Contains("func run(") -or -not $A11yLab.Contains("func rapport(") -or -not $A11yLab.Contains("func self_test(")) { $problemes++; Write-Host "[A11YLAB] err squelette" }
 $ntests = ([regex]::Matches($A11yLabTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[A11YLAB] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($A11yLab, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[A11YLAB] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($A11yLab, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[A11YLAB] err meth ($nmeth != 13)" }
 if (-not $A11yLab.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[A11YLAB] err plafond" }
 $indm = ([regex]::Matches($A11yLab, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[A11YLAB] err indentation module ($indm)" }
 $indt = ([regex]::Matches($A11yLabTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[A11YLAB] err indentation test ($indt)" }

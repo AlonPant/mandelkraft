@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MergeConfKit = @'
 # ai/core/mergeconfkit.gd - classe MergeConfKit - mergeconfkit - DONNEES - v18b-2622
@@ -1260,7 +1260,7 @@ if (-not $MergeConfKit.Contains("func run(") -or -not $MergeConfKit.Contains("fu
 if (-not $MergeConfKit.Contains("class MetierMergeConfKit:")) { $problemes++; Write-Host "[MERGECONFKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($MergeConfKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[MERGECONFKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($MergeConfKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[MERGECONFKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($MergeConfKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[MERGECONFKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($MergeConfKit, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[MERGECONFKIT] err meth ($nmeth != 13)" }
 if (-not $MergeConfKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[MERGECONFKIT] err plafond" }
 $indm = ([regex]::Matches($MergeConfKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[MERGECONFKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($MergeConfKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[MERGECONFKIT] err indentation test ($indt)" }

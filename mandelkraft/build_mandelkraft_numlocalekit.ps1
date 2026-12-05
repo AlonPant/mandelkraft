@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NumLocale = @'
 # tools/fmt/num_locale.gd - classe NumLocale - Kit 1788 numlocalekit - lot 179 - UTILITAIRES - v18b-2787
@@ -548,7 +548,7 @@ if (-not $NumLocale.Contains("class_name NumLocale")) { $problemes++; Write-Host
 if (-not $NumLocale.Contains("extends RefCounted") -or -not $NumLocaleTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[NUMLOCALE] err heritage" }
 if (-not $NumLocale.Contains("func run(") -or -not $NumLocale.Contains("func rapport(") -or -not $NumLocale.Contains("func self_test(")) { $problemes++; Write-Host "[NUMLOCALE] err squelette" }
 $ntests = ([regex]::Matches($NumLocaleTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[NUMLOCALE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($NumLocale, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NUMLOCALE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($NumLocale, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NUMLOCALE] err meth ($nmeth != 13)" }
 if (-not $NumLocale.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[NUMLOCALE] err plafond" }
 $indm = ([regex]::Matches($NumLocale, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[NUMLOCALE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($NumLocaleTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[NUMLOCALE] err indentation test ($indt)" }

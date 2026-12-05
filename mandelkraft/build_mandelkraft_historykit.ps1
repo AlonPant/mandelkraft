@@ -34,6 +34,8 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[HISTORYKIT] installation du module historiques v6.39..." -ForegroundColor Cyan
 
@@ -46,7 +48,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -607,7 +609,7 @@ Write-FileUtf8 "$TargetDir\tests\cmd_history_test.gd" $CmdHistoryTest
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe (HistoryStore + CmdHistory + RecentFiles)
 # ---------------------------------------------------------------------------
-$AllScripts = @($HistoryStore, $HistoryStoreTest, $CmdHistory, $CmdHistoryTest, $RecentFiles, $RecentFilesTest)
+$AllScripts = @($HistoryStore, $HistoryStoreTest, $CmdHistory, $CmdHistoryTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count

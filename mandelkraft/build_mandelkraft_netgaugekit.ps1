@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NetGauge = @'
 # net/monitor/net_gauge.gd - classe NetGauge - Kit 1752 netgaugekit - lot 176 - RESEAU - v18b-2751
@@ -551,7 +551,7 @@ if (-not $NetGauge.Contains("class_name NetGauge")) { $problemes++; Write-Host "
 if (-not $NetGauge.Contains("extends RefCounted") -or -not $NetGaugeTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[NETGAUGE] err heritage" }
 if (-not $NetGauge.Contains("func run(") -or -not $NetGauge.Contains("func rapport(") -or -not $NetGauge.Contains("func self_test(")) { $problemes++; Write-Host "[NETGAUGE] err squelette" }
 $ntests = ([regex]::Matches($NetGaugeTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[NETGAUGE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($NetGauge, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NETGAUGE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($NetGauge, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NETGAUGE] err meth ($nmeth != 13)" }
 if (-not $NetGauge.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[NETGAUGE] err plafond" }
 $indm = ([regex]::Matches($NetGauge, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[NETGAUGE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($NetGaugeTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[NETGAUGE] err indentation test ($indt)" }

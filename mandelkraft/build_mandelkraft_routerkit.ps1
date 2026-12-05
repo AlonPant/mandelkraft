@@ -63,6 +63,8 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[ROUTERKIT] installation du module routeur + replis + quotas v6.37..." -ForegroundColor Cyan
 
@@ -75,7 +77,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -1153,7 +1155,7 @@ func _on_models_done(_result: int, code: int, _headers: PackedStringArray, body:
 '@
 $OllamaClientPath = "$TargetDir\servers\ollama\ollama_client.gd"
 if ((Test-Path -LiteralPath $OllamaClientPath) -and -not ([System.IO.File]::ReadAllText($OllamaClientPath).Contains("deja lance par le projet"))) {
-    [System.IO.File]::WriteAllText($OllamaClientPath, $OllamaClient, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $OllamaClientPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($OllamaClient -and -not $OllamaClient.EndsWith("`n")) { $OllamaClient = $OllamaClient + "`n" }; [System.IO.File]::WriteAllText($OllamaClientPath, $OllamaClient, $Utf8NoBom)
     Write-Host "obsolete, mise a jour v6.4.2 : $OllamaClientPath" -ForegroundColor Yellow
 } else {
     Write-FileUtf8 $OllamaClientPath $OllamaClient
@@ -1647,7 +1649,7 @@ if (Test-Path -LiteralPath $ProjectPath) {
     if ($Cfg -match 'SagaClient="\*res://servers/llm/saga_client\.gd"') {
         $NewTarget = 'SagaClient="*res://servers/llm/saga_stream.gd"'
         $Cfg = $Cfg -replace 'SagaClient="\*res://servers/llm/saga_client\.gd"', $NewTarget
-        [System.IO.File]::WriteAllText($ProjectPath, $Cfg, $Utf8NoBom)
+        $__DirE = Split-Path -Parent $ProjectPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Cfg -and -not $Cfg.EndsWith("`n")) { $Cfg = $Cfg + "`n" }; [System.IO.File]::WriteAllText($ProjectPath, $Cfg, $Utf8NoBom)
         Write-Host "autoload SagaClient bascule sur le flux sse (saga_stream.gd)." -ForegroundColor Green
     } else {
         Write-Host "autoload SagaClient deja a jour ou absent, project.godot conserve." -ForegroundColor DarkGray

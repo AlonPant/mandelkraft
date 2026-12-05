@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FuzzyKeyKit = @'
 # ai/core/fuzzykeykit.gd - classe FuzzyKeyKit - fuzzykeykit - OUTILS - v18b-2624
@@ -1295,7 +1295,7 @@ if (-not $FuzzyKeyKit.Contains("func run(") -or -not $FuzzyKeyKit.Contains("func
 if (-not $FuzzyKeyKit.Contains("class MetierFuzzyKeyKit:")) { $problemes++; Write-Host "[FUZZYKEYKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($FuzzyKeyKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[FUZZYKEYKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($FuzzyKeyKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[FUZZYKEYKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($FuzzyKeyKit, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[FUZZYKEYKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($FuzzyKeyKit, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[FUZZYKEYKIT] err meth ($nmeth != 13)" }
 if (-not $FuzzyKeyKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[FUZZYKEYKIT] err plafond" }
 $indm = ([regex]::Matches($FuzzyKeyKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[FUZZYKEYKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($FuzzyKeyKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[FUZZYKEYKIT] err indentation test ($indt)" }

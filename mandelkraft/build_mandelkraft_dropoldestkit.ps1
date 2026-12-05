@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DropOldest = @'
 # tools/orchestration/drop_oldest.gd - classe DropOldest - Kit 1737 dropoldestkit - lot 174 - ORCHESTRATION - v18b-2736
@@ -562,7 +562,7 @@ if (-not $DropOldest.Contains("class_name DropOldest")) { $problemes++; Write-Ho
 if (-not $DropOldest.Contains("extends RefCounted") -or -not $DropOldestTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[DROPOLDEST] err heritage" }
 if (-not $DropOldest.Contains("func run(") -or -not $DropOldest.Contains("func rapport(") -or -not $DropOldest.Contains("func self_test(")) { $problemes++; Write-Host "[DROPOLDEST] err squelette" }
 $ntests = ([regex]::Matches($DropOldestTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[DROPOLDEST] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($DropOldest, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DROPOLDEST] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($DropOldest, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[DROPOLDEST] err meth ($nmeth != 13)" }
 if (-not $DropOldest.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[DROPOLDEST] err plafond" }
 $indm = ([regex]::Matches($DropOldest, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[DROPOLDEST] err indentation module ($indm)" }
 $indt = ([regex]::Matches($DropOldestTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[DROPOLDEST] err indentation test ($indt)" }

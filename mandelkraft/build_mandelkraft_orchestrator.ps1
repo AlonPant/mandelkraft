@@ -21,15 +21,18 @@
 #  des chaines simples ; aucun walrus ; aucun acces reseau sortant.
 # ============================================================================
 
-$EnvScript = @'
 param(
     [string]$ProjectDir = "",
     [string]$GodotPath = "",
     [switch]$DownloadGodot,
     [string]$GodotDownloadUrl = ""
 )
+$EnvScript = @'
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 Write-Host "======================================================================"

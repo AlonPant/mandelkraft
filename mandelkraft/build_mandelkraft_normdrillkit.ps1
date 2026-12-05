@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NormDrill = @'
 # ai/core/normdrillkit.gd - classe NormDrill - normdrillkit - OUTILS - v18b-2849
@@ -569,7 +569,7 @@ if (-not $NormDrill.Contains("func run(") -or -not $NormDrill.Contains("func rap
 if (-not $NormDrill.Contains("class MetierNormDrill:")) { $problemes++; Write-Host "[NORMDRILLKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($NormDrill.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[NORMDRILLKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($NormDrillTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[NORMDRILLKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($NormDrill, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NORMDRILLKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($NormDrill, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NORMDRILLKIT] err meth ($nmeth != 13)" }
 if (-not $NormDrill.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[NORMDRILLKIT] err plafond" }
 $indm = ([regex]::Matches($NormDrill, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[NORMDRILLKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($NormDrillTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[NORMDRILLKIT] err indentation test ($indt)" }

@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ImpactSpawn = @'
 # phys/pool/impact_spawn.gd - classe ImpactSpawn - Kit 1745 impactspawnkit - lot 175 - PHYSIQUE - v18b-2744
@@ -584,7 +584,7 @@ if (-not $ImpactSpawn.Contains("class_name ImpactSpawn")) { $problemes++; Write-
 if (-not $ImpactSpawn.Contains("extends RefCounted") -or -not $ImpactSpawnTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[IMPACTSPAWN] err heritage" }
 if (-not $ImpactSpawn.Contains("func run(") -or -not $ImpactSpawn.Contains("func rapport(") -or -not $ImpactSpawn.Contains("func self_test(")) { $problemes++; Write-Host "[IMPACTSPAWN] err squelette" }
 $ntests = ([regex]::Matches($ImpactSpawnTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[IMPACTSPAWN] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ImpactSpawn, "\"_t_[a-z0-9_]+\"")).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[IMPACTSPAWN] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ImpactSpawn, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[IMPACTSPAWN] err meth ($nmeth != 13)" }
 if (-not $ImpactSpawn.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[IMPACTSPAWN] err plafond" }
 $indm = ([regex]::Matches($ImpactSpawn, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[IMPACTSPAWN] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ImpactSpawnTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[IMPACTSPAWN] err indentation test ($indt)" }
