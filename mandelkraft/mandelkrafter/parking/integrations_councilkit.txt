@@ -1,7 +1,0 @@
-[COUNCILKIT - integration v1.7 (fiche 1296, lot 130)]
-agentcorekit : dispatcher Nom == 'COUNCILKIT' avec garde ResourceLoader.exists('ai/tools/council.gd')
-TOOL council_meet -> _h_append (mode add, plafond 256)
-TOOL council_report -> _h_report
-cmdkit COMMANDS : /councilkit
-i18n fr/en : 2 cles 'COUNCILKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

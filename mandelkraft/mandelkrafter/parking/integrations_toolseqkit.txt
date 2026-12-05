@@ -1,7 +1,0 @@
-[TOOLSEQKIT - integration v1.7 (fiche 1266, lot 127)]
-agentcorekit : dispatcher Nom == 'TOOLSEQKIT' avec garde ResourceLoader.exists('ai/core/tool_seq.gd')
-TOOL toolseq_set -> _h_set (mode add, plafond 256)
-TOOL toolseq_run -> _h_run
-cmdkit COMMANDS : /toolseqkit
-i18n fr/en : 2 cles 'TOOLSEQKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

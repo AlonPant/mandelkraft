@@ -1,7 +1,0 @@
-[LOCAFMTKIT - integration v1.7 (fiche 1219, lot 122)]
-agentcorekit : dispatcher Nom == 'LOCAFMTKIT' avec garde ResourceLoader.exists('ai/tools/loca_fmt.gd')
-TOOL locafmt_set -> _h_set (mode add, plafond 256)
-TOOL locafmt_report -> _h_report
-cmdkit COMMANDS : /locafmtkit
-i18n fr/en : 2 cles 'LOCAFMTKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

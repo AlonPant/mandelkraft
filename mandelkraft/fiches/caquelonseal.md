@@ -1,4 +1,0 @@
-kit caquelonsealkit volet 71 lot 703
-resume : metier caquelonseal : sceaux ombrelle : sceaux D  : caquelongates. sceau pluriel sur caquelons de fondue
-chemin : ia/vue/caquelonseal.gd
-version : 8028

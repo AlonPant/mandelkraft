@@ -1,7 +1,0 @@
-[BIOMEDRAWKIT - integration v1.7 (fiche 1228, lot 123)]
-agentcorekit : dispatcher Nom == 'BIOMEDRAWKIT' avec garde ResourceLoader.exists('ai/tools/biome_draw.gd')
-TOOL biomedraw_set -> _h_set (mode add, plafond 256)
-TOOL biomedraw_report -> _h_report
-cmdkit COMMANDS : /biomedrawkit
-i18n fr/en : 2 cles 'BIOMEDRAWKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

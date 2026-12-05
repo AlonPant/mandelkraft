@@ -1,4 +1,0 @@
-kit trivantmarkkit volet 79 lot 783
-resume : metier trivantmark : Trivants d eclat : marqueur et recherche rapide par empreinte pour la famille trivant, acteur direct du volet 79
-chemin : ia/trivant/trivantmark.gd
-version : 8823

@@ -1,7 +1,0 @@
-[AGENTPAUSEKIT - integration v1.7 (fiche 1267, lot 127)]
-agentcorekit : dispatcher Nom == 'AGENTPAUSEKIT' avec garde ResourceLoader.exists('ai/core/agent_pause.gd')
-TOOL agentpause_set -> _h_set (mode add, plafond 256)
-TOOL agentpause_resume -> _h_apply
-cmdkit COMMANDS : /agentpausekit
-i18n fr/en : 2 cles 'AGENTPAUSEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

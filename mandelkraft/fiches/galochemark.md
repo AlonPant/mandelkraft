@@ -1,4 +1,0 @@
-kit galochemarkkit volet 58 lot 574
-resume : metier galochemark : balises pastel : balises D : galocheguards. balise pluriel sur galoches de trois clous
-chemin : ia/vue/galochemark.gd
-version : 6732

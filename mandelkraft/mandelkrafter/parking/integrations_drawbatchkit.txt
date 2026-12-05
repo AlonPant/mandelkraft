@@ -1,7 +1,0 @@
-[DRAWBATCHKIT - integration v1.7 (fiche 1285, lot 129)]
-agentcorekit : dispatcher Nom == 'DRAWBATCHKIT' avec garde ResourceLoader.exists('ai/tools/draw_batch.gd')
-TOOL drawbatch_plan -> _h_plan (mode read, plafond 64)
-TOOL drawbatch_report -> _h_report
-cmdkit COMMANDS : /drawbatchkit
-i18n fr/en : 2 cles 'DRAWBATCHKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

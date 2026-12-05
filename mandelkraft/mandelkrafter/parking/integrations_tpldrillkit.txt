@@ -1,7 +1,0 @@
-[TPLDRILLKIT - integration v1.7 (fiche 1280, lot 128)]
-agentcorekit : dispatcher Nom == 'TPLDRILLKIT' avec garde ResourceLoader.exists('ai/tools/tpl_drill.gd')
-TOOL tpldrill_run -> _h_run (mode read, plafond 128)
-TOOL tpldrill_report -> _h_report
-cmdkit COMMANDS : /tpldrillkit
-i18n fr/en : 2 cles 'TPLDRILLKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

@@ -1,4 +1,0 @@
-kit chenetgatekit volet 56 lot 552
-resume : metier chenetgate : portillons gabarit : portillons D : chenetlogs
-chemin : ia/portillon de renfort pour chenets de cheminee/chenetgate.gd
-version : 6510

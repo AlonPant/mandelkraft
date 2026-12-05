@@ -1,7 +1,0 @@
-[TRUSTCENTERKIT - integration v1.7 (fiche 1298, lot 130)]
-agentcorekit : dispatcher Nom == 'TRUSTCENTERKIT' avec garde ResourceLoader.exists('ai/tools/trust_center.gd')
-TOOL trustcenter_set -> _h_set (mode add, plafond 256)
-TOOL trustcenter_report -> _h_report
-cmdkit COMMANDS : /trustcenterkit
-i18n fr/en : 2 cles 'TRUSTCENTERKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

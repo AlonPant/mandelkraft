@@ -1,7 +1,0 @@
-[NARRATORKIT - integration v1.7 (fiche 1202, lot 121)]
-agentcorekit : dispatcher Nom == 'NARRATORKIT' avec garde ResourceLoader.exists('ai/tools/narrator.gd')
-TOOL narrator_say -> _h_append (mode add, plafond 256)
-TOOL narrator_report -> _h_report
-cmdkit COMMANDS : /narratorkit
-i18n fr/en : 2 cles 'NARRATORKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

@@ -1,7 +1,0 @@
-[APEXKIT - integration v1.7 (fiche 1299, lot 130)]
-agentcorekit : dispatcher Nom == 'APEXKIT' avec garde ResourceLoader.exists('ai/tools/apex.gd')
-TOOL apex_report -> _h_report (mode read, plafond 128)
-TOOL apex_export -> _h_export
-cmdkit COMMANDS : /apexkit
-i18n fr/en : 2 cles 'APEXKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

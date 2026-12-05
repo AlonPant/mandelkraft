@@ -1,7 +1,0 @@
-[TPLVERSIONKIT - integration v1.7 (fiche 1279, lot 128)]
-agentcorekit : dispatcher Nom == 'TPLVERSIONKIT' avec garde ResourceLoader.exists('ai/tools/tpl_version.gd')
-TOOL tplversion_set -> _h_set (mode add, plafond 256)
-TOOL tplversion_migrate -> _h_apply
-cmdkit COMMANDS : /tplversionkit
-i18n fr/en : 2 cles 'TPLVERSIONKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

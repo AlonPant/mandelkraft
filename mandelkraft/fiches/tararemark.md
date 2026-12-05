@@ -1,4 +1,0 @@
-kit tararemarkkit volet 57 lot 565
-resume : metier tararemark : balises ombrelle : balises D : tarareguards. balise pluriel sur tarares de battage
-chemin : ia/vue/tararemark.gd
-version : 6641

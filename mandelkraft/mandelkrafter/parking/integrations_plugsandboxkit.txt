@@ -1,7 +1,0 @@
-[PLUGSANDBOXKIT - integration v1.7 (fiche 1247, lot 125)]
-agentcorekit : dispatcher Nom == 'PLUGSANDBOXKIT' avec garde ResourceLoader.exists('ai/tools/plug_sandbox.gd')
-TOOL plugsandbox_set -> _h_set (mode add, plafond 256)
-TOOL plugsandbox_report -> _h_report
-cmdkit COMMANDS : /plugsandboxkit
-i18n fr/en : 2 cles 'PLUGSANDBOXKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

@@ -1,7 +1,0 @@
-[RTLGUARDKIT - integration v1.7 (fiche 1213, lot 122)]
-agentcorekit : dispatcher Nom == 'RTLGUARDKIT' avec garde ResourceLoader.exists('ai/tools/rtl_guard.gd')
-TOOL rtlguard_audit -> _h_check (mode read, plafond 96)
-TOOL rtlguard_set -> _h_set
-cmdkit COMMANDS : /rtlguardkit
-i18n fr/en : 2 cles 'RTLGUARDKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

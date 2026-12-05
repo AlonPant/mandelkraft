@@ -1,7 +1,0 @@
-[GRAVITYWELLKIT - integration v1.7 (fiche 1232, lot 124)]
-agentcorekit : dispatcher Nom == 'GRAVITYWELLKIT' avec garde ResourceLoader.exists('ai/core/gravity_well.gd')
-TOOL gravitywell_set -> _h_set (mode add, plafond 256)
-TOOL gravitywell_report -> _h_report
-cmdkit COMMANDS : /gravitywellkit
-i18n fr/en : 2 cles 'GRAVITYWELLKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

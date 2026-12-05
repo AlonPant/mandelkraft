@@ -1,7 +1,0 @@
-[ORBITSTABKIT - integration v1.7 (fiche 1233, lot 124)]
-agentcorekit : dispatcher Nom == 'ORBITSTABKIT' avec garde ResourceLoader.exists('ai/core/orbit_stab.gd')
-TOOL orbitstab_run -> _h_run (mode read, plafond 128)
-TOOL orbitstab_report -> _h_report
-cmdkit COMMANDS : /orbitstabkit
-i18n fr/en : 2 cles 'ORBITSTABKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

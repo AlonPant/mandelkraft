@@ -1,7 +1,0 @@
-[INITWIZARDKIT - integration v1.7 (fiche 1275, lot 128)]
-agentcorekit : dispatcher Nom == 'INITWIZARDKIT' avec garde ResourceLoader.exists('ai/tools/init_wizard.gd')
-TOOL initwizard_run -> _h_run (mode read, plafond 128)
-TOOL initwizard_report -> _h_report
-cmdkit COMMANDS : /initwizardkit
-i18n fr/en : 2 cles 'INITWIZARDKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

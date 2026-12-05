@@ -1,7 +1,0 @@
-[LEVELDRILLKIT - integration v1.7 (fiche 1230, lot 123)]
-agentcorekit : dispatcher Nom == 'LEVELDRILLKIT' avec garde ResourceLoader.exists('ai/tools/level_drill.gd')
-TOOL leveldrill_run -> _h_run (mode read, plafond 128)
-TOOL leveldrill_report -> _h_report
-cmdkit COMMANDS : /leveldrillkit
-i18n fr/en : 2 cles 'LEVELDRILLKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

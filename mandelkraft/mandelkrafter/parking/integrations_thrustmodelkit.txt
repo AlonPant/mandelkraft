@@ -1,7 +1,0 @@
-[THRUSTMODELKIT - integration v1.7 (fiche 1235, lot 124)]
-agentcorekit : dispatcher Nom == 'THRUSTMODELKIT' avec garde ResourceLoader.exists('ai/core/thrust_model.gd')
-TOOL thrustmodel_set -> _h_set (mode add, plafond 256)
-TOOL thrustmodel_report -> _h_report
-cmdkit COMMANDS : /thrustmodelkit
-i18n fr/en : 2 cles 'THRUSTMODELKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

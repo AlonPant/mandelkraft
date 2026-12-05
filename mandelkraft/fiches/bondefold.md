@@ -1,4 +1,0 @@
-kit bondefoldkit volet 62 lot 612
-resume : metier bondefold : pliants trumeau : pliants D  : bondemarks. pliant pluriel sur bondes de futaille en tache de fond
-chemin : ia/pliant pluriel sur bondes de futaille en tache de fond/bondefold.gd
-version : 7113

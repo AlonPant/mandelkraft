@@ -1,7 +1,0 @@
-[LOCQAUDITKIT - integration v1.7 (fiche 1217, lot 122)]
-agentcorekit : dispatcher Nom == 'LOCQAUDITKIT' avec garde ResourceLoader.exists('ai/tools/locq_audit.gd')
-TOOL locqaudit_run -> _h_run (mode read, plafond 128)
-TOOL locqaudit_report -> _h_report
-cmdkit COMMANDS : /locqauditkit
-i18n fr/en : 2 cles 'LOCQAUDITKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

@@ -1,4 +1,0 @@
-kit chicanettesealkit volet 58 lot 580
-resume : metier chicanetteseal : sceaux wagonnet : sceaux D : chicanettegates. sceau pluriel sur chicanettes de cuisine
-chemin : ia/vue/chicanetteseal.gd
-version : 6791

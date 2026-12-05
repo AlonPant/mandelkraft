@@ -1,4 +1,0 @@
-kit shepherdmarkkit volet 34 lot 334
-resume : metier shepherdmark : balises halliard : balises D : shepherdguards. balise pluriel sur bergerie de controles
-chemin : ia/vue/shepherdmark.gd
-version : 4332

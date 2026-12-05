@@ -1,7 +1,0 @@
-[NAVMESHKIT - integration v1.7 (fiche 1226, lot 123)]
-agentcorekit : dispatcher Nom == 'NAVMESHKIT' avec garde ResourceLoader.exists('ai/tools/navmesh.gd')
-TOOL navmesh_build -> _h_build (mode add, plafond 96)
-TOOL navmesh_report -> _h_report
-cmdkit COMMANDS : /navmeshkit
-i18n fr/en : 2 cles 'NAVMESHKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
-annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite
