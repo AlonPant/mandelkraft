@@ -36166,7 +36166,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25109 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -36676,7 +36676,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25105 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -37186,7 +37186,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25102 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -37696,7 +37696,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25107 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -38206,7 +38206,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25108 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -38716,7 +38716,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25103 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -39226,7 +39226,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25106 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -39736,7 +39736,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25104 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -40246,7 +40246,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25110 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -40756,7 +40756,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25101 : " + ($DefautsMono -join ", "))
 	exit 1
 }
