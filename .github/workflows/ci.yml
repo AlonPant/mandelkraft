@@ -1,0 +1,27 @@
+name: Validation corpus
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: validation-corpus-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  coherence:
+    name: Coherence parts / index / monolithes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Valider la cohérence du corpus
+        run: python3 ci/valider_corpus.py --racine .
