@@ -137,6 +137,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_comptes_ia.ps
 powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_comptes_ia.ps1 enregistrer-usage -Nom copilot1
 ```
 
+## Profils memoire
+
+`outils/gestion_memoire.ps1` permet a mandelkraft de laisser de la place aux autres activites sur les machines d'ancienne generation (faible RAM/VRAM) : des profils limitent ce que le projet et son serveur Ollama gardent en memoire.
+
+- Knobs reels, verifies dans le code : `MK_NUM_PARALLEL` et `MK_KEEP_ALIVE` sont lus par `servers/ollama/ollama_client.gd` ; `OLLAMA_MAX_LOADED_MODELS` et `OLLAMA_MAX_QUEUE` sont herites par `ollama serve` lance par le projet ; `--audio-driver Dummy` economise la RAM audio ; la priorite BelowNormal rend la main aux autres applications.
+- Profils par defaut : `minimal` (<= 6 Go RAM, modele decharge immediatement, audio muet, priorite inferieure), `eco` (8 Go, profil de `start_ollama.bat`), `standard` (16 Go), `large` (32 Go et plus).
+- `recommander` suggere un profil selon la RAM totale ; `appliquer -Profil <nom>` rend le profil actif et genere `demarrer_mandelkraft.ps1` a la racine ; `ajouter-profil` cree autant de profils personnalises que l'on veut (registre `outils/profils_memoire.json`, hors depot).
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_memoire.ps1 recommander
+powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_memoire.ps1 appliquer -Profil minimal
+powershell -NoProfile -ExecutionPolicy Bypass -File demarrer_mandelkraft.ps1 -CheminGodot "C:\Godot\Godot_v4.7.2-stable_win64.exe"
+```
+
 ## Parts et monolithes
 
 Les parts `projet_mandelkraft_part_1.txt` a `part_111.txt` sont la fusion compactee des monolithes du dossier `mandelkraft/` (format `[START/nom.ps1]` ... `[nom.ps1/END]`, limite 3.8 Mo par partie, aucun bloc coupe). L'index `projet_mandelkraft_index_global.txt` liste les 20410 monolithes `build_mandelkraft_*.ps1` avec leur partie, leurs plages de lignes et leur taille.
