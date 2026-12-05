@@ -136,11 +136,11 @@ class MetierDiffEngine:
 			for k in range(debut, stop):
 				var dk2: Dictionary = ops[k]
 				if dk2["op"] == OP_MEME:
-					lignes.append(" " + str(dk2["texte"]))
+					lignes.append(" " + String(dk2["texte"]))
 				elif dk2["op"] == OP_SUPP:
-					lignes.append("-" + str(dk2["texte"]))
+					lignes.append("-" + String(dk2["texte"]))
 				else:
-					lignes.append("+" + str(dk2["texte"]))
+					lignes.append("+" + String(dk2["texte"]))
 			i = stop
 		return "\n".join(lignes)
 
@@ -151,7 +151,7 @@ class MetierDiffEngine:
 		var cur: Dictionary = {}
 		var dans_hunk: bool = false
 		for brut in patch_texte.split("\n"):
-			var l: String = str(brut)
+			var l: String = String(brut)
 			if l.begins_with("---") or l.begins_with("+++"):
 				continue
 			if l.begins_with("@@"):
@@ -202,14 +202,14 @@ class MetierDiffEngine:
 			for l in hd["lignes"]:
 				var ld: Dictionary = l
 				if ld["op"] == OP_MEME or ld["op"] == OP_SUPP:
-					if idx < 0 or idx >= lignes.size() or lignes[idx] != str(ld["texte"]):
-						err = "contexte different ligne " + str(idx + 1) + " : attendu [" + str(ld["texte"]).substr(0, 40) + "]"
+					if idx < 0 or idx >= lignes.size() or lignes[idx] != String(ld["texte"]):
+						err = "contexte different ligne " + str(idx + 1) + " : attendu [" + String(ld["texte"]).substr(0, 40) + "]"
 						break
 					if ld["op"] == OP_MEME:
 						nouvelles.append(lignes[idx])
 					idx += 1
 				else:
-					nouvelles.append(str(ld["texte"]))
+					nouvelles.append(String(ld["texte"]))
 			if err != "":
 				return {"ok": false, "texte": a_texte, "erreur": err}
 			if idx < 0:
@@ -306,12 +306,11 @@ class MetierDiffEngine:
 			propre = propre.substr(1)
 		var parties: PackedStringArray = propre.split(",")
 		var n: int = 1
-		if str(parties[0]).is_valid_int():
-			n = int(str(parties[0]))
+		if String(parties[0]).is_valid_int():
+			n = int(String(parties[0]))
 		return maxi(1, n)
 
 class MetierDiffEngine2:
-	extends Control
 	## DiffView : vue cote a cote coloree des differences entre deux fichiers.
 	## ouverte par la commande /diffview <ancien> <nouveau> de l interface.
 	## construite sur DiffEngine (monolithe diff) ; sans DiffEngine, un
@@ -389,16 +388,16 @@ class MetierDiffEngine2:
 		var i: int = 0
 		while i < ops.size():
 			var op: Dictionary = ops[i]
-			if str(op["op"]) == "meme":
-				rows.append({"kind": "same", "left": str(op["texte"]), "right": str(op["texte"]), "lno": int(op["ia"]) + 1, "rno": int(op["ib"]) + 1})
+			if String(op["op"]) == "meme":
+				rows.append({"kind": "same", "left": String(op["texte"]), "right": String(op["texte"]), "lno": int(op["ia"]) + 1, "rno": int(op["ib"]) + 1})
 				common += 1
 				i += 1
 			else:
 				var supps: Array = []
 				var ajouts: Array = []
-				while i < ops.size() and str(ops[i]["op"]) != "meme":
+				while i < ops.size() and String(ops[i]["op"]) != "meme":
 					var cur: Dictionary = ops[i]
-					if str(cur["op"]) == "supp":
+					if String(cur["op"]) == "supp":
 						supps.append(cur)
 						removed += 1
 					else:
@@ -416,8 +415,8 @@ class MetierDiffEngine2:
 						kind = "del"
 					rows.append({
 						"kind": kind,
-						"left": str(sitem.get("texte", "")),
-						"right": str(aitem.get("texte", "")),
+						"left": String(sitem.get("texte", "")),
+						"right": String(aitem.get("texte", "")),
 						"lno": int(sitem.get("ia", -1)) + 1,
 						"rno": int(aitem.get("ib", -1)) + 1
 					})
@@ -473,7 +472,7 @@ class MetierDiffEngine2:
 
 	func _append_row(row: Dictionary) -> void:
 		## rend une ligne dans les deux colonnes avec sa couleur.
-		var kind: String = str(row["kind"])
+		var kind: String = String(row["kind"])
 		var col_l: Color = COL_MEME
 		var col_r: Color = COL_MEME
 		if kind == "mod":
@@ -483,8 +482,8 @@ class MetierDiffEngine2:
 			col_l = COL_DEL
 		elif kind == "add":
 			col_r = COL_ADD
-		_render_line(left, int(row["lno"]), str(row["left"]), col_l)
-		_render_line(right, int(row["rno"]), str(row["right"]), col_r)
+		_render_line(left, int(row["lno"]), String(row["left"]), col_l)
+		_render_line(right, int(row["rno"]), String(row["right"]), col_r)
 
 	func _render_line(rt: RichTextLabel, no: int, texte: String, color: Color) -> void:
 		## une ligne : numero attenue puis texte colore ; ligne vide si le
@@ -540,7 +539,7 @@ class MetierDiffEngine3:
 				elif _is_tracked(nom):
 					var empreinte: String = FileAccess.get_sha256(chemin)
 					if empreinte != "":
-						out[str(chemin.trim_prefix(base))] = empreinte
+						out[String(chemin.trim_prefix(base))] = empreinte
 			nom = d.get_next()
 		d.list_dir_end()
 
@@ -557,7 +556,7 @@ class MetierDiffEngine3:
 		for cle in nouveau.keys():
 			if not ancien.has(cle):
 				added.append(cle)
-			elif str(ancien[cle]) != str(nouveau[cle]):
+			elif String(ancien[cle]) != String(nouveau[cle]):
 				changed.append(cle)
 		for cle in ancien.keys():
 			if not nouveau.has(cle):
@@ -635,7 +634,7 @@ class MetierDiffEngine3:
 		## d abord au-dela du plafond.
 		var tags: Array = list_deltas()
 		while tags.size() > MAX_DELTAS:
-			remove_delta(str(tags[0]))
+			remove_delta(String(tags[0]))
 			tags.pop_front()
 
 	func _ensure_dir() -> void:
@@ -659,7 +658,7 @@ class MetierDiffEngine4:
 		var courant: Dictionary = {}
 		var lignes: PackedStringArray = diff_text.split("\n")
 		for l in lignes:
-			var line: String = str(l)
+			var line: String = String(l)
 			if line.begins_with("+++ "):
 				if not courant.is_empty():
 					(out["par_fichier"] as Array).append(courant)
@@ -697,7 +696,7 @@ class MetierDiffEngine4:
 
 	func summarize(r: Dictionary) -> String:
 		if not bool(r.get("ok", false)):
-			return "stats impossibles : " + str(r.get("error", ""))
+			return "stats impossibles : " + String(r.get("error", ""))
 		return str(int(r.get("fichiers", 0))) + " fichier(s), +" + str(int(r.get("ajouts", 0))) + " / -" + str(int(r.get("suppressions", 0)))
 
 class MetierDiffEngine5:
@@ -717,7 +716,7 @@ class MetierDiffEngine5:
 		var frag: Array = []
 		var courant: Dictionary = {}
 		for l in diff_text.split("\n"):
-			var line: String = str(l)
+			var line: String = String(l)
 			if line.begins_with("@@"):
 				if not courant.is_empty():
 					(frag as Array).append(courant)
@@ -725,7 +724,7 @@ class MetierDiffEngine5:
 				if morceaux.size() < 3:
 					out["error"] = "fragment @@ illisible : " + line
 					return out
-				var cible: String = str(morceaux[2]).substr(1)
+				var cible: String = String(morceaux[2]).substr(1)
 				var depart: int = int(cible.split(",")[0]) - 1
 				courant = {"depart": depart, "body": []}
 			elif courant.is_empty():
@@ -763,8 +762,8 @@ class MetierDiffEngine5:
 				return out
 			for e in (hd.get("body", []) as Array):
 				var et: Array = e
-				var genre: String = str(et[0])
-				var texte: String = str(et[1])
+				var genre: String = String(et[0])
+				var texte: String = String(et[1])
 				if genre == "+":
 					resultat.append(texte)
 					ajouts += 1
@@ -788,7 +787,7 @@ class MetierDiffEngine5:
 
 	func summarize(r: Dictionary) -> String:
 		if not bool(r.get("ok", false)):
-			return "application impossible : " + str(r.get("error", ""))
+			return "application impossible : " + String(r.get("error", ""))
 		return "diff applique : " + str(int(r.get("ajouts", 0))) + " ajout(s)"
 
 
@@ -804,46 +803,46 @@ func _t_diffengine_run(args: Dictionary) -> Dictionary:
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[str(cles[i])] = args[str(cles[i])]
+		a[String(cles[i])] = args[String(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("diffengine_run : ok")
-	var rep: String = str(r.get("resultat", ""))
+	var rep: String = String(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = str(rk[ri])
+			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "diffengine_run : " + rn + " = " + str(r[rk[ri]])
+				var rv: String = "diffengine_run : " + rn + " = " + String(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_diffengine_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierDiffEngine2 = MetierDiffEngine2.new()
 	var a: Dictionary = {}
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[str(cles[i])] = args[str(cles[i])]
+		a[String(cles[i])] = args[String(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("diffengine_bilan : ok")
-	var rep: String = str(r.get("resultat", ""))
+	var rep: String = String(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = str(rk[ri])
+			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "diffengine_bilan : " + rn + " = " + str(r[rk[ri]])
+				var rv: String = "diffengine_bilan : " + rn + " = " + String(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -871,8 +870,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : diffengine_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : diffengine_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
+	var va: String = String(ra.get("resultat", ""))
+	var vb: String = String(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -881,7 +880,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = str(args.get("probe", PROBE)).strip_edges()
+	var brut: String = String(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -890,11 +889,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = str(morceaux[cg])
+		var tok: String = String(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if str(ws[wi]) != "":
+			if String(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -909,11 +908,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["diffengine_run", "diffengine_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"diffengine_run": "_t_diffengine_run", "diffengine_bilan": "_t_diffengine_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = str(args.get("cle", "")).strip_edges()
+	var cle: String = String(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = str(args.get("valeur", ""))
+	var valeur: String = String(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -929,14 +928,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + str(journal[i]))
+		lignes.append(str(i + 1) + " : " + String(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = str(args.get("motif", "")).strip_edges()
+	var motif: String = String(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -980,12 +979,12 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -1011,7 +1010,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -1023,15 +1022,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "diffengine_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

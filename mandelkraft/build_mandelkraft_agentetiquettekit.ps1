@@ -61,13 +61,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_agentetiquette_set(args: Dictionary) -> Dictionary:
 	## definit une regle : longueur_max ou langue.
-	var cle: String = str(args.get("regle", ""))
-	var valeur: String = str(args.get("valeur", ""))
+	var cle: String = String(args.get("regle", ""))
+	var valeur: String = String(args.get("valeur", ""))
 	if cle != "longueur_max" and cle != "langue":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "regle inconnue (longueur_max ou langue)"}
@@ -81,11 +81,11 @@ func _t_agentetiquette_set(args: Dictionary) -> Dictionary:
 			return {"ok": false, "resultat": "", "error": "langue vide"}
 		regles["langue"] = valeur
 	_sauver()
-	return {"ok": true, "resultat": "regle " + cle + " = " + str(regles[cle]), "error": ""}
+	return {"ok": true, "resultat": "regle " + cle + " = " + String(regles[cle]), "error": ""}
 
 func _t_agentetiquette_check(args: Dictionary) -> Dictionary:
 	## verifie un message : longueur et langue declarees.
-	var message: String = str(args.get("message", ""))
+	var message: String = String(args.get("message", ""))
 	if message == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "message manquant"}
@@ -93,9 +93,9 @@ func _t_agentetiquette_check(args: Dictionary) -> Dictionary:
 	var violations: Array = []
 	if message.length() > max:
 		violations.append("longueur " + str(message.length()) + " > " + str(max))
-	var langue: String = str(regles.get("langue", "fr"))
-	if args.has("langue") and str(args["langue"]) != langue:
-		violations.append("langue " + str(args["langue"]) + " != " + langue)
+	var langue: String = String(regles.get("langue", "fr"))
+	if args.has("langue") and String(args["langue"]) != langue:
+		violations.append("langue " + String(args["langue"]) + " != " + langue)
 	dernier_rapport = "message : " + str(message.length()) + " caracteres, violations : " + str(violations.size())
 	return {"ok": true, "resultat": dernier_rapport, "error": "", "violations": violations}
 
@@ -126,34 +126,22 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "agentetiquette_check", "message": "bonjour"})
-	if not bool(r1.get("ok", false)) or int(r1.get("violations", []).size()) != 0:
-		echecs += 1
-		notes.append("message conforme attendu")
-	var r2: Dictionary = run({"action": "agentetiquette_set", "regle": "longueur_max", "valeur": "10"})
-	var r4: Dictionary = run({"action": "agentetiquette_check", "message": "message beaucoup trop long pour la regle"})
-	if not bool(r4.get("ok", false)) or int(r4.get("violations", []).size()) != 1:
-		echecs += 1
-		notes.append("violation de longueur attendue")
-	var r3: Dictionary = run({"action": "agentetiquette_set", "regle": "inconnue", "valeur": "x"})
-	if bool(r3.get("ok", true)):
-		echecs += 1
-		notes.append("regle inconnue acceptee")
+var r1: Dictionary = run({"action": "agentetiquette_check", "message": "bonjour"})
+if not bool(r1.get("ok", false)) or int(r1.get("violations", []).size()) != 0:
+	echecs += 1
+	notes.append("message conforme attendu")
+var r2: Dictionary = run({"action": "agentetiquette_set", "regle": "longueur_max", "valeur": "10"})
+var r4: Dictionary = run({"action": "agentetiquette_check", "message": "message beaucoup trop long pour la regle"})
+if not bool(r4.get("ok", false)) or int(r4.get("violations", []).size()) != 1:
+	echecs += 1
+	notes.append("violation de longueur attendue")
+var r3: Dictionary = run({"action": "agentetiquette_set", "regle": "inconnue", "valeur": "x"})
+if bool(r3.get("ok", true)):
+	echecs += 1
+	notes.append("regle inconnue acceptee")
 	var rex: Dictionary = run({"action": "agentetiquette_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -169,7 +157,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "regles": regles, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("regles") and typeof(d["regles"]) == TYPE_DICTIONARY:
 		regles = d["regles"]
@@ -183,7 +171,7 @@ func _t_agentetiquette_export(args: Dictionary) -> Dictionary:
 
 func _t_agentetiquette_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

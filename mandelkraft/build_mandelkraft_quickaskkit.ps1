@@ -37,8 +37,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_quickask_ask(args: Dictionary) -> Dictionary:
-	var question: String = str(args.get("question", "")).strip_edges()
-	var choix: String = str(args.get("choix", "")).strip_edges()
+	var question: String = String(args.get("question", "")).strip_edges()
+	var choix: String = String(args.get("choix", "")).strip_edges()
 	if question == "" or question.length() > 120:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "question requise (120 car max)"}
@@ -52,9 +52,9 @@ func _t_quickask_ask(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "2 a 4 choix requis"}
 	if entrees.size() >= PLAFOND:
 		entrees.pop_at(0)
-	entrees.append({"date": _horodatage(), "question": question, "choix": options.size(), "defaut": str(options[0]), "statut": "en attente"})
+	entrees.append({"date": _horodatage(), "question": question, "choix": options.size(), "defaut": String(options[0]), "statut": "en attente"})
 	_sauver()
-	return {"ok": true, "resultat": question + char(10) + "choix : " + ", ".join(options) + char(10) + "defaut : " + str(options[0]), "error": ""}
+	return {"ok": true, "resultat": question + char(10) + "choix : " + ", ".join(options) + char(10) + "defaut : " + String(options[0]), "error": ""}
 
 func version() -> String:
 	return "quickaskkit v6-66"
@@ -106,7 +106,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -143,7 +143,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -179,7 +179,6 @@ func _sauver() -> void:
 func _init() -> void:
 	_charger()
 '@
-$QuickAskTest = @'
 # test quickaskkit - banc v6-66
 extends RefCounted
 
@@ -188,43 +187,43 @@ var k2: QuickAsk = QuickAsk.new()
 func test_quickask_ask() -> String:
 	var r: Dictionary = k2.run("quickask_ask", {"question": "Continuer", "choix": "oui,non"})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec quickask_ask"))
+		return String(r.get("error", "echec quickask_ask"))
 	return ""
 
 func test_quickask_list() -> String:
 	var r: Dictionary = k2.run("quickask_list", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec quickask_list"))
+		return String(r.get("error", "echec quickask_list"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec capacites"))
-	if not str(r.get("resultat", "")).contains("plafond"):
+		return String(r.get("error", "echec capacites"))
+	if not String(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not str(r.get("resultat", "")).contains("refus"):
+	if not String(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not str(r.get("resultat", "")).contains("taux"):
+	if not String(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec version"))
+		return String(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec aide"))
+		return String(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec reset"))
+		return String(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -279,6 +278,8 @@ func test_formats() -> String:
 	return ""
 
 func _wipe() -> void:
+	DirAccess.remove_absolute(k2.chemin_fichier)
+
 	DirAccess.remove_absolute(k2.chemin_fichier)
 '@
 

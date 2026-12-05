@@ -37,9 +37,9 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_walmini_append(args: Dictionary) -> Dictionary:
-	var operation: String = str(args.get("operation", "")).strip_edges()
-	var cle: String = str(args.get("cle", "")).strip_edges()
-	var valeur: String = str(args.get("valeur", "")).strip_edges()
+	var operation: String = String(args.get("operation", "")).strip_edges()
+	var cle: String = String(args.get("cle", "")).strip_edges()
+	var valeur: String = String(args.get("valeur", "")).strip_edges()
 	if operation != "set" or cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "operation set et cle requis"}
@@ -55,7 +55,7 @@ func _t_walmini_replay(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "journal vide : rien a rejouer"}
 	var etat: Dictionary = config.get("etat", {})
 	for e: Dictionary in entrees:
-		etat[str(e.get("cle", ""))] = str(e.get("valeur", ""))
+		etat[String(e.get("cle", ""))] = String(e.get("valeur", ""))
 	config["etat"] = etat
 	var n: int = entrees.size()
 	_sauver()
@@ -111,7 +111,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -148,7 +148,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -184,7 +184,6 @@ func _sauver() -> void:
 func _init() -> void:
 	_charger()
 '@
-$WalMiniTest = @'
 # test walminikit - banc v6-66
 extends RefCounted
 
@@ -193,7 +192,7 @@ var k2: WalMini = WalMini.new()
 func test_walmini_append() -> String:
 	var r: Dictionary = k2.run("walmini_append", {"operation": "set", "cle": "a", "valeur": "1"})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec walmini_append"))
+		return String(r.get("error", "echec walmini_append"))
 	return ""
 
 func test_walmini_replay() -> String:
@@ -202,37 +201,37 @@ func test_walmini_replay() -> String:
 		return "setup walmini_append;operation=set;cle=a;valeur=1 en echec"
 	var r: Dictionary = k2.run("walmini_replay", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec walmini_replay"))
+		return String(r.get("error", "echec walmini_replay"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec capacites"))
-	if not str(r.get("resultat", "")).contains("plafond"):
+		return String(r.get("error", "echec capacites"))
+	if not String(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not str(r.get("resultat", "")).contains("refus"):
+	if not String(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not str(r.get("resultat", "")).contains("taux"):
+	if not String(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec version"))
+		return String(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec aide"))
+		return String(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec reset"))
+		return String(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -287,6 +286,8 @@ func test_formats() -> String:
 	return ""
 
 func _wipe() -> void:
+	DirAccess.remove_absolute(k2.chemin_fichier)
+
 	DirAccess.remove_absolute(k2.chemin_fichier)
 '@
 

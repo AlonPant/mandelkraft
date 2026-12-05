@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_uidcheck_scan(args: Dictionary) -> Dictionary:
@@ -66,7 +66,7 @@ func _t_uidcheck_scan(args: Dictionary) -> Dictionary:
 	var invalides: Array = []
 	var nb: int = 0
 	for f: String in fichiers:
-		var u: String = str(fichiers[f])
+		var u: String = String(fichiers[f])
 		if nb >= PLAFOND_UIDS:
 			break
 		nb += 1
@@ -74,13 +74,13 @@ func _t_uidcheck_scan(args: Dictionary) -> Dictionary:
 			invalides.append(f + " : " + u)
 			continue
 		if vus.has(u):
-			doublons.append(u + " (" + str(vus[u]) + " et " + f + ")")
+			doublons.append(u + " (" + String(vus[u]) + " et " + f + ")")
 		else:
 			vus[u] = f
 	var orphelins: Array = []
 	for r: String in references:
-		if not vus.has(str(r)):
-			orphelins.append(str(r))
+		if not vus.has(String(r)):
+			orphelins.append(String(r))
 	var lignes: Array = []
 	lignes.append("uids : " + str(nb) + "/" + str(PLAFOND_UIDS))
 	lignes.append("doublons : " + str(doublons.size()))
@@ -119,33 +119,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "uidcheck_scan", "fichiers": {"a.tscn": "uid://abc"}, "references": ["uid://abc"]})
-	if not bool(r1.get("ok", false)) or int(r1.get("doublons", []).size()) != 0 or int(r1.get("orphelins", []).size()) != 0:
-		echecs += 1
-		notes.append("etat sain attendu")
-	var r2: Dictionary = run({"action": "uidcheck_scan", "fichiers": {"a.tscn": "uid://abc", "b.tscn": "uid://abc"}})
-	if not bool(r2.get("ok", false)) or int(r2.get("doublons", []).size()) != 1:
-		echecs += 1
-		notes.append("doublon attendu")
-	var r3: Dictionary = run({"action": "uidcheck_scan", "fichiers": {"a.tscn": "abc"}})
-	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("invalides : 1"):
-		echecs += 1
-		notes.append("uid invalide attendu")
+var r1: Dictionary = run({"action": "uidcheck_scan", "fichiers": {"a.tscn": "uid://abc"}, "references": ["uid://abc"]})
+if not bool(r1.get("ok", false)) or int(r1.get("doublons", []).size()) != 0 or int(r1.get("orphelins", []).size()) != 0:
+	echecs += 1
+	notes.append("etat sain attendu")
+var r2: Dictionary = run({"action": "uidcheck_scan", "fichiers": {"a.tscn": "uid://abc", "b.tscn": "uid://abc"}})
+if not bool(r2.get("ok", false)) or int(r2.get("doublons", []).size()) != 1:
+	echecs += 1
+	notes.append("doublon attendu")
+var r3: Dictionary = run({"action": "uidcheck_scan", "fichiers": {"a.tscn": "abc"}})
+if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("invalides : 1"):
+	echecs += 1
+	notes.append("uid invalide attendu")
 	var rex: Dictionary = run({"action": "uidcheck_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -161,7 +149,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -173,7 +161,7 @@ func _t_uidcheck_export(args: Dictionary) -> Dictionary:
 
 func _t_uidcheck_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

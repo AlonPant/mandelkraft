@@ -52,12 +52,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_endpointhealth_status(args: Dictionary) -> Dictionary:
 	## statut d un endpoint : taux de succes et latence moyenne sur l historique.
-	var endpoint: String = str(args.get("endpoint", "")).strip_edges()
+	var endpoint: String = String(args.get("endpoint", "")).strip_edges()
 	if endpoint == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "endpoint manquant"}
@@ -65,7 +65,7 @@ func _t_endpointhealth_status(args: Dictionary) -> Dictionary:
 	var total: int = 0
 	var somme: int = 0
 	for e: Dictionary in historique:
-		if str(e.get("endpoint", "")) == endpoint:
+		if String(e.get("endpoint", "")) == endpoint:
 			total += 1
 			somme += int(e.get("latence", 0))
 			if bool(e.get("ok", false)):
@@ -91,7 +91,7 @@ func _t_endpointhealth_report(args: Dictionary) -> Dictionary:
 	## rapport : statut de chaque endpoint connu.
 	var endpoints: Dictionary = {}
 	for e: Dictionary in historique:
-		endpoints[str(e.get("endpoint", ""))] = true
+		endpoints[String(e.get("endpoint", ""))] = true
 	if endpoints.is_empty():
 		return {"ok": true, "resultat": "aucun endpoint sonde", "error": ""}
 	var lignes: Array = []
@@ -99,7 +99,7 @@ func _t_endpointhealth_report(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var s: Dictionary = _t_endpointhealth_status({"endpoint": c})
-		lignes.append(str(s.get("resultat", "")))
+		lignes.append(String(s.get("resultat", "")))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 const ACTIONS: Array = ["endpointhealth_status", "endpointhealth_report", "endpointhealth_export", "endpointhealth_import", "aide", "reset", "version"]
@@ -128,35 +128,23 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	sonder("http://localhost:11434", true, 20)
-	sonder("http://localhost:11434", true, 30)
-	var r1: Dictionary = run({"action": "endpointhealth_status", "endpoint": "http://localhost:11434"})
-	if not bool(r1.get("ok", false)) or not bool(r1.get("sain", false)):
-		echecs += 1
-		notes.append("endpoint sain attendu")
-	var r2: Dictionary = run({"action": "endpointhealth_status", "endpoint": ""})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("endpoint vide accepte")
-	var r3: Dictionary = run({"action": "endpointhealth_status", "endpoint": "autre"})
-	if bool(r3.get("sain", true)):
-		echecs += 1
-		notes.append("endpoint inconnu sain")
+sonder("http://localhost:11434", true, 20)
+sonder("http://localhost:11434", true, 30)
+var r1: Dictionary = run({"action": "endpointhealth_status", "endpoint": "http://localhost:11434"})
+if not bool(r1.get("ok", false)) or not bool(r1.get("sain", false)):
+	echecs += 1
+	notes.append("endpoint sain attendu")
+var r2: Dictionary = run({"action": "endpointhealth_status", "endpoint": ""})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("endpoint vide accepte")
+var r3: Dictionary = run({"action": "endpointhealth_status", "endpoint": "autre"})
+if bool(r3.get("sain", true)):
+	echecs += 1
+	notes.append("endpoint inconnu sain")
 	var rex: Dictionary = run({"action": "endpointhealth_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -172,7 +160,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "historique": historique, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("historique") and typeof(d["historique"]) == TYPE_ARRAY:
 		historique = d["historique"]
@@ -186,7 +174,7 @@ func _t_endpointhealth_export(args: Dictionary) -> Dictionary:
 
 func _t_endpointhealth_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

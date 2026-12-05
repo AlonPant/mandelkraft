@@ -52,7 +52,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _dist(a: int, b: int) -> int:
@@ -63,7 +63,7 @@ func _dist(a: int, b: int) -> int:
 
 func _t_cbvis_check(args: Dictionary) -> Dictionary:
 	## evalue une palette (liste de hex sans diese) pour une vision declaree.
-	var vision: String = str(args.get("vision", ""))
+	var vision: String = String(args.get("vision", ""))
 	var couleurs: Array = args.get("couleurs", [])
 	if not VISIONS.has(vision):
 		stats["refus"] = int(stats["refus"]) + 1
@@ -74,8 +74,8 @@ func _t_cbvis_check(args: Dictionary) -> Dictionary:
 	var distances: Array = []
 	var min_dist: int = 999
 	for i: int in range(couleurs.size() - 1):
-		var c1: String = str(couleurs[i])
-		var c2: String = str(couleurs[i + 1])
+		var c1: String = String(couleurs[i])
+		var c2: String = String(couleurs[i + 1])
 		if c1.length() != 6 or c2.length() != 6:
 			return {"ok": false, "resultat": "", "error": "couleur hex invalide (rrvvbb)"}
 		var d: int = _dist(c1.hex_to_int() % 256, c2.hex_to_int() % 256) + _dist((c1.hex_to_int() / 256) % 256, (c2.hex_to_int() / 256) % 256)
@@ -117,33 +117,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "cbvis_check", "vision": "protanopie", "couleurs": ["ff0000", "00ff00"]})
-	if not bool(r1.get("ok", false)):
-		echecs += 1
-		notes.append("evaluation attendue")
-	var r2: Dictionary = run({"action": "cbvis_check", "vision": "inconnue", "couleurs": ["ff0000", "00ff00"]})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("vision inconnue acceptee")
-	var r3: Dictionary = run({"action": "cbvis_check", "vision": "tritanopie", "couleurs": ["ff0000"]})
-	if bool(r3.get("ok", true)):
-		echecs += 1
-		notes.append("palette trop courte acceptee")
+var r1: Dictionary = run({"action": "cbvis_check", "vision": "protanopie", "couleurs": ["ff0000", "00ff00"]})
+if not bool(r1.get("ok", false)):
+	echecs += 1
+	notes.append("evaluation attendue")
+var r2: Dictionary = run({"action": "cbvis_check", "vision": "inconnue", "couleurs": ["ff0000", "00ff00"]})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("vision inconnue acceptee")
+var r3: Dictionary = run({"action": "cbvis_check", "vision": "tritanopie", "couleurs": ["ff0000"]})
+if bool(r3.get("ok", true)):
+	echecs += 1
+	notes.append("palette trop courte acceptee")
 	var rex: Dictionary = run({"action": "cbvis_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -159,7 +147,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "palettes": palettes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("palettes") and typeof(d["palettes"]) == TYPE_ARRAY:
 		palettes = d["palettes"]
@@ -173,7 +161,7 @@ func _t_cbvis_export(args: Dictionary) -> Dictionary:
 
 func _t_cbvis_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

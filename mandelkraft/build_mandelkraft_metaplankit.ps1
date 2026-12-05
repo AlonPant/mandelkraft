@@ -38,8 +38,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_metaplan_choose(args: Dictionary) -> Dictionary:
-	var mission: String = str(args.get("mission", "")).strip_edges()
-	var methode: String = str(args.get("methode", "incrementale")).strip_edges()
+	var mission: String = String(args.get("mission", "")).strip_edges()
+	var methode: String = String(args.get("methode", "incrementale")).strip_edges()
 	if mission == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "mission requise"}
@@ -51,7 +51,7 @@ func _t_metaplan_choose(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "methode globale : " + methode + " pour " + mission, "error": ""}
 
 func _t_metaplan_review(args: Dictionary) -> Dictionary:
-	var verdict: String = str(args.get("verdict", "ok")).strip_edges()
+	var verdict: String = String(args.get("verdict", "ok")).strip_edges()
 	if not config.has("plan"):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "aucun plan actif : lancer metaplan_choose d abord"}
@@ -60,15 +60,15 @@ func _t_metaplan_review(args: Dictionary) -> Dictionary:
 		config.erase("plan")
 		if entrees.size() >= PLAFOND:
 			entrees.pop_at(0)
-		entrees.append({"date": _horodatage(), "revision": str(plan.get("methode", "?")), "verdict": "methode changee"})
+		entrees.append({"date": _horodatage(), "revision": String(plan.get("methode", "?")), "verdict": "methode changee"})
 		_sauver()
 		return {"ok": true, "resultat": "methode revisee : choisir une nouvelle methode globale", "error": ""}
-	return {"ok": true, "resultat": "plan confirme : " + str(config["plan"].get("methode", "?")), "error": ""}
+	return {"ok": true, "resultat": "plan confirme : " + String(config["plan"].get("methode", "?")), "error": ""}
 
 func detail_rapport() -> String:
 	if config.has("plan"):
 		var plan: Dictionary = config["plan"]
-		return "plan actif : " + str(plan.get("mission", "?")) + " (" + str(plan.get("methode", "?")) + ")"
+		return "plan actif : " + String(plan.get("mission", "?")) + " (" + String(plan.get("methode", "?")) + ")"
 	return "aucun plan actif"
 
 func version() -> String:
@@ -96,6 +96,7 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
+
 func aide() -> String:
 	return "outils : " + ", ".join(["metaplan_choose", "metaplan_review", "aide", "reset"])
 
@@ -120,7 +121,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -146,6 +147,9 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "MetaPlan v6-66 lot 32 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
+func detail_rapport() -> String:
+	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
+
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -154,7 +158,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

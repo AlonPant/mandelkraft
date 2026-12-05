@@ -51,12 +51,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolperf_record(args: Dictionary) -> Dictionary:
 	## enregistre la duree d un appel de TOOL.
-	var tool: String = str(args.get("tool", "")).strip_edges()
+	var tool: String = String(args.get("tool", "")).strip_edges()
 	var duree: int = int(args.get("duree", -1))
 	if tool == "" or duree < 0:
 		stats["refus"] = int(stats["refus"]) + 1
@@ -74,7 +74,7 @@ func _t_toolperf_report(args: Dictionary) -> Dictionary:
 	var sommes: Dictionary = {}
 	var comptes: Dictionary = {}
 	for m: Dictionary in mesures:
-		var t: String = str(m.get("tool", ""))
+		var t: String = String(m.get("tool", ""))
 		sommes[t] = int(sommes.get(t, 0)) + int(m.get("duree", 0))
 		comptes[t] = int(comptes.get(t, 0)) + 1
 	var liste: Array = []
@@ -85,7 +85,7 @@ func _t_toolperf_report(args: Dictionary) -> Dictionary:
 	liste.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["moyenne"]) > float(b["moyenne"]))
 	var lignes: Array = []
 	for e: Dictionary in liste:
-		lignes.append(str(e["tool"]) + " : " + str(snappedf(float(e["moyenne"]), 0.1)) + " ms (" + str(int(e["appels"])) + " appel(s))")
+		lignes.append(String(e["tool"]) + " : " + str(snappedf(float(e["moyenne"]), 0.1)) + " ms (" + str(int(e["appels"])) + " appel(s))")
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 const ACTIONS: Array = ["toolperf_record", "toolperf_report", "toolperf_export", "toolperf_import", "aide", "reset", "version"]
@@ -114,33 +114,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "toolperf_record", "tool": "patch", "duree": 120})
-	if not bool(r1.get("ok", false)):
-		echecs += 1
-		notes.append("record en echec")
-	var r2: Dictionary = run({"action": "toolperf_record", "tool": "x", "duree": -1})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("duree negative acceptee")
-	var r3: Dictionary = run({"action": "toolperf_report"})
-	if not bool(r3.get("ok", false)):
-		echecs += 1
-		notes.append("report en echec")
+var r1: Dictionary = run({"action": "toolperf_record", "tool": "patch", "duree": 120})
+if not bool(r1.get("ok", false)):
+	echecs += 1
+	notes.append("record en echec")
+var r2: Dictionary = run({"action": "toolperf_record", "tool": "x", "duree": -1})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("duree negative acceptee")
+var r3: Dictionary = run({"action": "toolperf_report"})
+if not bool(r3.get("ok", false)):
+	echecs += 1
+	notes.append("report en echec")
 	var rex: Dictionary = run({"action": "toolperf_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -156,7 +144,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "mesures": mesures, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("mesures") and typeof(d["mesures"]) == TYPE_ARRAY:
 		mesures = d["mesures"]
@@ -170,7 +158,7 @@ func _t_toolperf_export(args: Dictionary) -> Dictionary:
 
 func _t_toolperf_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

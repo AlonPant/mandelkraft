@@ -24,8 +24,8 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var variantes: Dictionary = {}
 func _t_promptab_run(args: Dictionary) -> Dictionary:
-	var liste: String = str(args.get("variantes", "")).strip_edges()
-	var scores_txt: String = str(args.get("scores", "")).strip_edges()
+	var liste: String = String(args.get("variantes", "")).strip_edges()
+	var scores_txt: String = String(args.get("scores", "")).strip_edges()
 	if liste == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "args attendus : variantes=A,B;scores=70,80"}
@@ -55,7 +55,7 @@ func _t_promptab_result(args: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	return "variantes : " + str(variantes.size())
 const ACTIONS: Array = ["promptab_run", "promptab_result", "aide", "reset", "version"]
-const METHODS: Dictionary = {"promptab_run": "_t_promptab_run", "promptab_result": "_t_promptab_result", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+const METHODS: Dictionary = {"promptab_run": "_t_promptab_run", "promptab_result": "_t_promptab_result", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -73,11 +73,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -96,7 +96,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -137,7 +137,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
@@ -156,28 +156,28 @@ func test_promptab_run() -> String:
 	_wipe()
 	var k: PromptAB = PromptAB.new("user://t_promptabkit/promptab_run.json")
 	var r: Dictionary = k.run({"variantes": "A,B", "scores": "70,80", "action": "promptab_run"})
-	if not bool(r.get("ok", false)): return "promptab_run : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "promptab_run : " + String(r.get("error", ""))
 	return ""
 func test_promptab_result() -> String:
 	_wipe()
 	var k: PromptAB = PromptAB.new("user://t_promptabkit/promptab_result.json")
 	var r: Dictionary = k.run({"action": "promptab_result"})
-	if not bool(r.get("ok", false)): return "promptab_result : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "promptab_result : " + String(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: PromptAB = PromptAB.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: PromptAB = PromptAB.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: PromptAB = PromptAB.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -217,7 +217,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_promptabkit/persist.json"
 	var k1: PromptAB = PromptAB.new(chemin)
 	var r: Dictionary = k1.run({"variantes": "A,B", "scores": "70,80", "action": "promptab_run"})
-	if not bool(r.get("ok", false)): return "persistence : promptab_run en echec : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : promptab_run en echec : " + String(r.get("error", ""))
 	var k2: PromptAB = PromptAB.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

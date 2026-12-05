@@ -23,17 +23,17 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 const REGLES: Dictionary = {"highlighter": "string_color et comment_color n existent pas sur CodeHighlighter : utiliser add_color_region", "walrus": "inference walrus interdite : typer la variable explicitement", "autoload": "un autoload ne porte jamais un class_name du meme nom"}
 func _t_quickfix_suggest(args: Dictionary) -> Dictionary:
-	var erreur: String = str(args.get("erreur", "")).strip_edges().to_lower()
+	var erreur: String = String(args.get("erreur", "")).strip_edges().to_lower()
 	if erreur == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "erreur attendue : erreur=<message>"}
 	for cle: String in REGLES.keys():
-		if erreur.contains(str(cle)) or erreur.contains("property"):
-			if str(cle) == "highlighter" or erreur.contains(str(cle)):
-				return {"ok": true, "resultat": "remede : " + str(REGLES[cle]), "error": ""}
+		if erreur.contains(String(cle)) or erreur.contains("property"):
+			if String(cle) == "highlighter" or erreur.contains(String(cle)):
+				return {"ok": true, "resultat": "remede : " + String(REGLES[cle]), "error": ""}
 	return {"ok": true, "resultat": "aucune regle connue pour cette erreur", "error": ""}
 func _t_quickfix_apply(args: Dictionary) -> Dictionary:
-	var regle: String = str(args.get("regle", "")).strip_edges().to_lower()
+	var regle: String = String(args.get("regle", "")).strip_edges().to_lower()
 	if regle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "regle attendue : regle=<nom>"}
@@ -42,11 +42,11 @@ func _t_quickfix_apply(args: Dictionary) -> Dictionary:
 		entrees.pop_at(0)
 	entrees.append({"date": _horodatage(), "regle": regle})
 	_sauver()
-	return {"ok": true, "resultat": "correctif applique : " + str(REGLES[regle]), "error": ""}
+	return {"ok": true, "resultat": "correctif applique : " + String(REGLES[regle]), "error": ""}
 func detail_rapport() -> String:
 	return "correctifs appliques : " + str(entrees.size()) + ", regles embarquees : " + str(REGLES.size())
 const ACTIONS: Array = ["quickfix_suggest", "quickfix_apply", "aide", "reset", "version"]
-const METHODS: Dictionary = {"quickfix_suggest": "_t_quickfix_suggest", "quickfix_apply": "_t_quickfix_apply", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+const METHODS: Dictionary = {"quickfix_suggest": "_t_quickfix_suggest", "quickfix_apply": "_t_quickfix_apply", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -64,11 +64,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -87,7 +87,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -128,7 +128,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
@@ -147,29 +147,29 @@ func test_quickfix_suggest() -> String:
 	_wipe()
 	var k: QuickFix = QuickFix.new("user://t_quickfixkit/quickfix_suggest.json")
 	var r: Dictionary = k.run({"erreur": "Invalid assignment of property", "action": "quickfix_suggest"})
-	if not bool(r.get("ok", false)): return "quickfix_suggest : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "quickfix_suggest : " + String(r.get("error", ""))
 	return ""
 func test_quickfix_apply() -> String:
 	_wipe()
 	var k: QuickFix = QuickFix.new("user://t_quickfixkit/quickfix_apply.json")
 	k.run({"erreur": "Invalid assignment of property"})
 	var r: Dictionary = k.run({"regle": "highlighter", "action": "quickfix_apply"})
-	if not bool(r.get("ok", false)): return "quickfix_apply : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "quickfix_apply : " + String(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: QuickFix = QuickFix.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: QuickFix = QuickFix.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: QuickFix = QuickFix.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -209,7 +209,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_quickfixkit/persist.json"
 	var k1: QuickFix = QuickFix.new(chemin)
 	var r: Dictionary = k1.run({"regle": "highlighter", "action": "quickfix_apply"})
-	if not bool(r.get("ok", false)): return "persistence : quickfix_apply en echec : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : quickfix_apply en echec : " + String(r.get("error", ""))
 	var k2: QuickFix = QuickFix.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

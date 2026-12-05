@@ -25,14 +25,14 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var principes: Array = ["qualite", "securite", "style"]
-var version_charte: int = 1
+var version: int = 1
 var verdicts: Dictionary = {}
 var journal: Array = []
 func _t_charte_show(args: Dictionary) -> Dictionary:
-	entrees.append("show@v" + str(version_charte))
-	return {"ok": true, "resultat": "charte v" + str(version_charte) + " : " + ", ".join(principes), "error": ""}
+	entrees.append("show@v" + str(version))
+	return {"ok": true, "resultat": "charte v" + str(version) + " : " + ", ".join(principes), "error": ""}
 func _t_charte_check(args: Dictionary) -> Dictionary:
-	var principe: String = str(args.get("principe", "")).strip_edges()
+	var principe: String = String(args.get("principe", "")).strip_edges()
 	if not principes.has(principe):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "principe inconnu : " + principe}
@@ -44,8 +44,8 @@ func _t_charte_check(args: Dictionary) -> Dictionary:
 	entrees.append("check@" + principe)
 	return {"ok": true, "resultat": "conformite : " + principe + " = " + verdict, "error": ""}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = str(args.get("cle", "")).strip_edges()
-	var valeur: String = str(args.get("valeur", "")).strip_edges()
+	var cle: String = String(args.get("cle", "")).strip_edges()
+	var valeur: String = String(args.get("valeur", "")).strip_edges()
 	if cle == "" or valeur == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle et valeur requises"}
@@ -62,7 +62,7 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < total:
-		lignes.append(str(journal[i]).split(" ", true, 1)[1])
+		lignes.append(String(journal[i]).split(" ", true, 1)[1])
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(total) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
@@ -72,24 +72,24 @@ func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "chemin": chemin, "config": config, "stats": stats, "entrees": entrees.size(), "journal": journal.size()}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = str(args.get("motif", "")).strip_edges().to_lower()
+	var motif: String = String(args.get("motif", "")).strip_edges().to_lower()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "motif requis"}
 	var trouves: Array = []
 	for e: String in entrees:
-		if str(e).to_lower().contains(motif):
-			trouves.append("entree : " + str(e))
+		if String(e).to_lower().contains(motif):
+			trouves.append("entree : " + String(e))
 	for j: String in journal:
-		if str(j).to_lower().contains(motif):
-			trouves.append("evenement : " + str(j).split(" ", true, 1)[1])
+		if String(j).to_lower().contains(motif):
+			trouves.append("evenement : " + String(j).split(" ", true, 1)[1])
 	var suite: String = ""
 	if trouves.size() > 0:
 		suite = "\n" + "\n".join(trouves)
 	return {"ok": true, "resultat": "recherche " + motif + " : " + str(trouves.size()) + " correspondance(s)" + suite, "error": ""}
 func detail_rapport() -> String:
 	var lignes: Array = []
-	lignes.append("charte v" + str(version_charte) + ", principes : " + str(principes.size()) + ", verdicts : " + str(verdicts.size()))
+	lignes.append("charte v" + str(version) + ", principes : " + str(principes.size()) + ", verdicts : " + str(verdicts.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
 const ACTIONS: Array = ["charte_show", "charte_check", "configurer", "journal", "export_etat", "recherche", "aide", "reset", "version"]
@@ -109,18 +109,18 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	principes.clear()
-	version_charte = 0
+	version.clear()
 	verdicts.clear()
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -146,27 +146,27 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"action": "charte_show"}, false], [{"principe": "qualite", "conforme": true, "action": "charte_check"}, false]]
+	var plan: Array = [[{, "action": "charte_show"}, false], [{"principe": "qualite", "conforme": true, "action": "charte_check"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "charte_show"})
-	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

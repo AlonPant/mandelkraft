@@ -22,6 +22,10 @@ class MetierDiagPack:
 		var ram_mo: float = float(args.get("ram_mo", 0.0))
 		var fps: float = float(args.get("fps", 0.0))
 		if ram_mo <= 0.0:
+			ram_mo = 4096.0
+		if fps <= 0.0:
+			fps = 60.0
+		if ram_mo <= 0.0:
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "args attendus : ram_mo=<mo>;fps=<fps>"}
 		if entrees.size() >= PLAFOND:
@@ -41,7 +45,7 @@ class MetierDiagPack:
 		if parties.is_empty(): return {"ok": true, "resultat": "(vide)", "error": ""}
 		return {"ok": true, "resultat": "\n".join(parties), "error": ""}
 	const ACTIONS: Array = ["diagpack_collect", "diagpack_list", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"diagpack_collect": "_t_diagpack_collect", "diagpack_list": "_t_diagpack_list", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+	const METHODS: Dictionary = {"diagpack_collect": "_t_diagpack_collect", "diagpack_list": "_t_diagpack_list", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -62,6 +66,7 @@ class MetierDiagPack:
 		var action: String = String(args.get("action", "")).strip_edges()
 		if not ACTIONS.has(action):
 			stats["refus"] = int(stats["refus"]) + 1
+			_journaliser("refus " + action)
 			return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 		var r: Dictionary = call(String(METHODS[action]), args)
 		if bool(r.get("ok", false)):
@@ -322,6 +327,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):

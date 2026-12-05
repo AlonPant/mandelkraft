@@ -33,7 +33,7 @@ func sites_chauds() -> Array:
 	var top: Array = []
 	var i: int = 0
 	while i < paires.size() and i < 10:
-		top.append(str(paires[i][1]) + " : " + str(int(paires[i][0])))
+		top.append(String(paires[i][1]) + " : " + str(int(paires[i][0])))
 		i += 1
 	return top
 func _par_allocations_decroissantes(a: Array, b: Array) -> bool:
@@ -54,7 +54,7 @@ func _t_gcadvisor_reset(args: Dictionary) -> Dictionary:
 	_sauver()
 	return {"ok": true, "resultat": str(n) + " entree(s) purgee(s)", "error": ""}
 const ACTIONS: Array = ["gcadvisor_report", "gcadvisor_reset", "aide", "reset", "version"]
-const METHODS: Dictionary = {"gcadvisor_report": "_t_gcadvisor_report", "gcadvisor_reset": "_t_gcadvisor_reset", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+const METHODS: Dictionary = {"gcadvisor_report": "_t_gcadvisor_report", "gcadvisor_reset": "_t_gcadvisor_reset", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -72,11 +72,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -95,7 +95,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -136,7 +136,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
@@ -155,28 +155,28 @@ func test_gcadvisor_report() -> String:
 	_wipe()
 	var k: GcAdvisor = GcAdvisor.new("user://t_gcadvisorkit/gcadvisor_report.json")
 	var r: Dictionary = k.run({"action": "gcadvisor_report"})
-	if not bool(r.get("ok", false)): return "gcadvisor_report : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "gcadvisor_report : " + String(r.get("error", ""))
 	return ""
 func test_gcadvisor_reset() -> String:
 	_wipe()
 	var k: GcAdvisor = GcAdvisor.new("user://t_gcadvisorkit/gcadvisor_reset.json")
 	var r: Dictionary = k.run({"action": "gcadvisor_reset"})
-	if not bool(r.get("ok", false)): return "gcadvisor_reset : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "gcadvisor_reset : " + String(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: GcAdvisor = GcAdvisor.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: GcAdvisor = GcAdvisor.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: GcAdvisor = GcAdvisor.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -216,7 +216,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_gcadvisorkit/persist.json"
 	var k1: GcAdvisor = GcAdvisor.new(chemin)
 	var r: Dictionary = k1.run({"action": "gcadvisor_report"})
-	if not bool(r.get("ok", false)): return "persistence : gcadvisor_report en echec : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : gcadvisor_report en echec : " + String(r.get("error", ""))
 	var k2: GcAdvisor = GcAdvisor.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

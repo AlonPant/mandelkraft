@@ -13,8 +13,8 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_mutant_gen(args: Dictionary) -> Dictionary:
-	var fonction: String = str(args.get("fonction", "")).strip_edges()
-	var type: String = str(args.get("type", "")).strip_edges().to_lower()
+	var fonction: String = String(args.get("fonction", "")).strip_edges()
+	var type: String = String(args.get("type", "")).strip_edges().to_lower()
 	if fonction == "" or (type != "plus_en_moins" and type != "condition_inversee"):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "args attendus : fonction=<nom>;type=plus_en_moins|condition_inversee"}
@@ -29,7 +29,7 @@ func _t_mutant_gen(args: Dictionary) -> Dictionary:
 	_sauver()
 	return {"ok": true, "resultat": "mutation generee : " + mutation, "error": ""}
 func _t_mutant_run(args: Dictionary) -> Dictionary:
-	var fonction: String = str(args.get("fonction", "")).strip_edges()
+	var fonction: String = String(args.get("fonction", "")).strip_edges()
 	if fonction == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "args attendus : fonction=<nom>;test_echoue=1|0"}
@@ -67,11 +67,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -90,7 +90,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -131,7 +131,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
 	return ""
@@ -148,36 +148,36 @@ func test_mutant_gen() -> String:
 	_wipe()
 	var k: MutantKit = MutantKit.new("user://t_mutantkit/t.json")
 	var r: Dictionary = k.run({"fonction": "calc", "type": "plus_en_moins", "action": "mutant_gen"})
-	if not bool(r.get("ok", false)): return "mutant_gen : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "mutant_gen : " + String(r.get("error", ""))
 	return ""
 func test_mutant_run() -> String:
 	_wipe()
 	var k: MutantKit = MutantKit.new("user://t_mutantkit/t.json")
 	k.run({"fonction": "calc", "type": "plus_en_moins"})
 	var r: Dictionary = k.run({"fonction": "calc", "test_echoue": "1", "action": "mutant_run"})
-	if not bool(r.get("ok", false)): return "mutant_run : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "mutant_run : " + String(r.get("error", ""))
 	return ""
 func test_capacites() -> String:
 	var k: MutantKit = MutantKit.new()
 	var r: Dictionary = k.run({"action": "capacites"})
-	if not bool(r.get("ok", false)): return "capacites : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("plafond"): return "err plafond"
-	if not str(r.get("resultat", "")).contains("refus"): return "err refus"
+	if not bool(r.get("ok", false)): return "capacites : " + String(r.get("error", ""))
+	if not String(r.get("resultat", "")).contains("plafond"): return "err plafond"
+	if not String(r.get("resultat", "")).contains("refus"): return "err refus"
 	return ""
 func test_version() -> String:
 	var k: MutantKit = MutantKit.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: MutantKit = MutantKit.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: MutantKit = MutantKit.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -217,7 +217,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_mutantkit/t.json"
 	var k1: MutantKit = MutantKit.new(chemin)
 	var r: Dictionary = k1.run({"fonction": "calc", "type": "plus_en_moins", "action": "mutant_gen"})
-	if not bool(r.get("ok", false)): return "persistence : mutant_gen en echec : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : mutant_gen en echec : " + String(r.get("error", ""))
 	var k2: MutantKit = MutantKit.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

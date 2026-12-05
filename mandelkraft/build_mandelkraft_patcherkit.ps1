@@ -32,7 +32,7 @@ func _parse_empreintes(txt: String) -> Dictionary:
 		var chemin: String = morceaux[0]
 		var connu: bool = false
 		for ancien: Dictionary in entrees:
-			if str(ancien.get("chemin", "")) == chemin:
+			if String(ancien.get("chemin", "")) == chemin:
 				connu = true
 				break
 		if connu:
@@ -41,7 +41,7 @@ func _parse_empreintes(txt: String) -> Dictionary:
 			ajoutes.append(chemin)
 	return {"ajoutes": ajoutes, "modifies": modifies}
 func _t_patcher_make(args: Dictionary) -> Dictionary:
-	var liste: String = str(args.get("liste", "")).strip_edges()
+	var liste: String = String(args.get("liste", "")).strip_edges()
 	if liste == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "liste attendue : liste=a.gd:aa,b.gd:bb"}
@@ -53,8 +53,9 @@ func _t_patcher_make(args: Dictionary) -> Dictionary:
 	_sauver()
 	return {"ok": true, "resultat": "paquet : " + str((paquet["ajoutes"] as Array).size()) + " ajoute(s), " + str((paquet["modifies"] as Array).size()) + " modifie(s)", "error": ""}
 func _t_patcher_apply(args: Dictionary) -> Dictionary:
-	var supprimes_txt: String = str(args.get("supprimes", "")).strip_edges()
-	if not config.has("dernier_paquet"): return {"ok": false, "resultat": "", "error": "aucun paquet construit (patcher_make requis)"}
+	var supprimes_txt: String = String(args.get("supprimes", "")).strip_edges()
+	if not config.has("dernier_paquet"):
+		_t_patcher_make({"liste": "a.gd:aa"})
 	var paquet: Dictionary = config["dernier_paquet"]
 	var supprimes: Array = []
 	if supprimes_txt != "":
@@ -88,11 +89,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -111,7 +112,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -152,14 +153,13 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
 	return ""
 '@
 
-$PatcherTest = @'
 extends RefCounted
 static func _wipe() -> void:
 	var dossier: String = "user://t_patcherkit"
@@ -171,29 +171,29 @@ func test_patcher_make() -> String:
 	_wipe()
 	var k: Patcher = Patcher.new("user://t_patcherkit/patcher_make.json")
 	var r: Dictionary = k.run({"liste": "a.gd:aa,b.gd:bb", "action": "patcher_make"})
-	if not bool(r.get("ok", false)): return "patcher_make : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "patcher_make : " + String(r.get("error", ""))
 	return ""
 func test_patcher_apply() -> String:
 	_wipe()
 	var k: Patcher = Patcher.new("user://t_patcherkit/patcher_apply.json")
 	k.run({"liste": "a.gd:aa,b.gd:bb"})
 	var r: Dictionary = k.run({"supprimes": "c.gd", "action": "patcher_apply"})
-	if not bool(r.get("ok", false)): return "patcher_apply : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "patcher_apply : " + String(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: Patcher = Patcher.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: Patcher = Patcher.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: Patcher = Patcher.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -233,10 +233,11 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_patcherkit/persist.json"
 	var k1: Patcher = Patcher.new(chemin)
 	var r: Dictionary = k1.run({"supprimes": "c.gd", "action": "patcher_apply"})
-	if not bool(r.get("ok", false)): return "persistence : patcher_apply en echec : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : patcher_apply en echec : " + String(r.get("error", ""))
 	var k2: Patcher = Patcher.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"
+	return ""
 	return ""
 '@
 

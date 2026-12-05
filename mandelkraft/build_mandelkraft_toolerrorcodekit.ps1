@@ -51,16 +51,16 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolerrorcode_add(args: Dictionary) -> Dictionary:
 	## declare un code d erreur : cle = TOOL + code, avec message fr/en et remede.
-	var tool: String = str(args.get("tool", "")).strip_edges()
-	var code: String = str(args.get("code", "")).strip_edges()
-	var message_fr: String = str(args.get("message_fr", "")).strip_edges()
-	var message_en: String = str(args.get("message_en", "")).strip_edges()
-	var remede: String = str(args.get("remede", "")).strip_edges()
+	var tool: String = String(args.get("tool", "")).strip_edges()
+	var code: String = String(args.get("code", "")).strip_edges()
+	var message_fr: String = String(args.get("message_fr", "")).strip_edges()
+	var message_en: String = String(args.get("message_en", "")).strip_edges()
+	var remede: String = String(args.get("remede", "")).strip_edges()
 	if tool == "" or code == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tool et code requis"}
@@ -72,8 +72,8 @@ func _t_toolerrorcode_add(args: Dictionary) -> Dictionary:
 
 func _t_toolerrorcode_lookup(args: Dictionary) -> Dictionary:
 	## cherche un code declare pour un TOOL.
-	var tool: String = str(args.get("tool", "")).strip_edges()
-	var code: String = str(args.get("code", "")).strip_edges()
+	var tool: String = String(args.get("tool", "")).strip_edges()
+	var code: String = String(args.get("code", "")).strip_edges()
 	if tool == "" or code == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tool et code requis"}
@@ -83,9 +83,9 @@ func _t_toolerrorcode_lookup(args: Dictionary) -> Dictionary:
 	var e: Dictionary = codes[cle]
 	var lignes: Array = []
 	lignes.append(cle)
-	lignes.append("fr : " + str(e.get("message_fr", "")))
-	lignes.append("en : " + str(e.get("message_en", "")))
-	lignes.append("remede : " + str(e.get("remede", "")))
+	lignes.append("fr : " + String(e.get("message_fr", "")))
+	lignes.append("en : " + String(e.get("message_en", "")))
+	lignes.append("remede : " + String(e.get("remede", "")))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 const ACTIONS: Array = ["toolerrorcode_add", "toolerrorcode_lookup", "toolerrorcode_export", "toolerrorcode_import", "aide", "reset", "version"]
@@ -114,33 +114,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "toolerrorcode_add", "tool": "patch", "code": "E1", "message_fr": "fichier absent", "message_en": "file missing", "remede": "verifier le chemin"})
-	if not bool(r1.get("ok", false)):
-		echecs += 1
-		notes.append("add en echec")
-	var r2: Dictionary = run({"action": "toolerrorcode_lookup", "tool": "patch", "code": "E1"})
-	if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("file missing"):
-		echecs += 1
-		notes.append("lookup attendu")
-	var r3: Dictionary = run({"action": "toolerrorcode_lookup", "tool": "patch", "code": "E9"})
-	if bool(r3.get("ok", true)):
-		echecs += 1
-		notes.append("code inconnu accepte")
+var r1: Dictionary = run({"action": "toolerrorcode_add", "tool": "patch", "code": "E1", "message_fr": "fichier absent", "message_en": "file missing", "remede": "verifier le chemin"})
+if not bool(r1.get("ok", false)):
+	echecs += 1
+	notes.append("add en echec")
+var r2: Dictionary = run({"action": "toolerrorcode_lookup", "tool": "patch", "code": "E1"})
+if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).contains("file missing"):
+	echecs += 1
+	notes.append("lookup attendu")
+var r3: Dictionary = run({"action": "toolerrorcode_lookup", "tool": "patch", "code": "E9"})
+if bool(r3.get("ok", true)):
+	echecs += 1
+	notes.append("code inconnu accepte")
 	var rex: Dictionary = run({"action": "toolerrorcode_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -156,7 +144,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "codes": codes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("codes") and typeof(d["codes"]) == TYPE_DICTIONARY:
 		codes = d["codes"]
@@ -170,7 +158,7 @@ func _t_toolerrorcode_export(args: Dictionary) -> Dictionary:
 
 func _t_toolerrorcode_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

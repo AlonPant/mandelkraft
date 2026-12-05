@@ -37,7 +37,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_blobstore_put(args: Dictionary) -> Dictionary:
-	var texte: String = str(args.get("texte", ""))
+	var texte: String = String(args.get("texte", ""))
 	if texte.strip_edges() == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte requis"}
@@ -60,7 +60,7 @@ func _t_blobstore_put(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "blob stocke (" + empreinte + ")", "error": ""}
 
 func _t_blobstore_get(args: Dictionary) -> Dictionary:
-	var texte: String = str(args.get("texte", "")).strip_edges()
+	var texte: String = String(args.get("texte", "")).strip_edges()
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte requis (empreinte recalculee)"}
@@ -69,7 +69,7 @@ func _t_blobstore_get(args: Dictionary) -> Dictionary:
 	if not blobs.has(empreinte):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "blob absent : " + empreinte}
-	return {"ok": true, "resultat": "contenu (" + empreinte + ") : " + str(blobs[empreinte]), "error": ""}
+	return {"ok": true, "resultat": "contenu (" + empreinte + ") : " + String(blobs[empreinte]), "error": ""}
 
 func _t_blobstore_gc(args: Dictionary) -> Dictionary:
 	var blobs: Dictionary = config.get("blobs", {})
@@ -135,7 +135,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -172,7 +172,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -208,7 +208,6 @@ func _sauver() -> void:
 func _init() -> void:
 	_charger()
 '@
-$BlobStoreTest = @'
 # test blobstorekit - banc v6-66
 extends RefCounted
 
@@ -217,7 +216,7 @@ var k2: BlobStore = BlobStore.new()
 func test_blobstore_put() -> String:
 	var r: Dictionary = k2.run("blobstore_put", {"texte": "bonjour"})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec blobstore_put"))
+		return String(r.get("error", "echec blobstore_put"))
 	return ""
 
 func test_blobstore_get() -> String:
@@ -226,43 +225,43 @@ func test_blobstore_get() -> String:
 		return "setup blobstore_put;texte=bonjour en echec"
 	var r: Dictionary = k2.run("blobstore_get", {"texte": "bonjour"})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec blobstore_get"))
+		return String(r.get("error", "echec blobstore_get"))
 	return ""
 
 func test_blobstore_gc() -> String:
 	var r: Dictionary = k2.run("blobstore_gc", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec blobstore_gc"))
+		return String(r.get("error", "echec blobstore_gc"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec capacites"))
-	if not str(r.get("resultat", "")).contains("plafond"):
+		return String(r.get("error", "echec capacites"))
+	if not String(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not str(r.get("resultat", "")).contains("refus"):
+	if not String(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not str(r.get("resultat", "")).contains("taux"):
+	if not String(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec version"))
+		return String(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec aide"))
+		return String(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec reset"))
+		return String(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -317,6 +316,8 @@ func test_formats() -> String:
 	return ""
 
 func _wipe() -> void:
+	DirAccess.remove_absolute(k2.chemin_fichier)
+
 	DirAccess.remove_absolute(k2.chemin_fichier)
 '@
 

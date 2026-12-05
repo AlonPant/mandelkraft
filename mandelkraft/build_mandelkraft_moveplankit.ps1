@@ -62,7 +62,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_moveplan_plan(args: Dictionary) -> Dictionary:
@@ -79,7 +79,7 @@ func _t_moveplan_plan(args: Dictionary) -> Dictionary:
 	appliques.clear()
 	var refuses: Array = []
 	for f: String in deplacements:
-		var dest: String = str(deplacements[f])
+		var dest: String = String(deplacements[f])
 		if autorisees.has(dest):
 			plan[f] = dest
 		else:
@@ -105,11 +105,11 @@ func _t_moveplan_apply(args: Dictionary) -> Dictionary:
 			break
 		nb += 1
 		if simulate:
-			lignes.append("[SIM] " + f + " -> " + str(plan[f]))
+			lignes.append("[SIM] " + f + " -> " + String(plan[f]))
 		else:
-			appliques.append(f + " -> " + str(plan[f]))
-			journal.append(_horodatage() + " " + f + " -> " + str(plan[f]))
-			lignes.append("[APPLY] " + f + " -> " + str(plan[f]))
+			appliques.append(f + " -> " + String(plan[f]))
+			journal.append(_horodatage() + " " + f + " -> " + String(plan[f]))
+			lignes.append("[APPLY] " + f + " -> " + String(plan[f]))
 	_sauver()
 	lignes.append("mode : " + ("simulation" if simulate else "application"))
 	lignes.append("rollback possible : " + ("non applicable en simulation" if simulate else "oui (journal complet)"))
@@ -144,33 +144,21 @@ func rapport() -> String:
 	lignes.append("journal : " + str(journal.size()) + " ligne(s)")
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "moveplan_plan", "deplacements": {"a.gd": "res://core"}, "autorisees": ["res://core", "res://tools"]})
-	if not bool(r1.get("ok", false)) or int(r1.get("plan", {}).size()) != 1:
-		echecs += 1
-		notes.append("plan de 1 attendu")
-	var r2: Dictionary = run({"action": "moveplan_plan", "deplacements": {"b.gd": "res://interdit"}, "autorisees": ["res://core"]})
-	if not bool(r2.get("ok", false)) or int(r2.get("refuses", []).size()) != 1:
-		echecs += 1
-		notes.append("refus hors liste attendu")
-	var r3: Dictionary = run({"action": "moveplan_apply", "simulate": true})
-	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("[SIM]"):
-		echecs += 1
-		notes.append("simulation attendue")
+var r1: Dictionary = run({"action": "moveplan_plan", "deplacements": {"a.gd": "res://core"}, "autorisees": ["res://core", "res://tools"]})
+if not bool(r1.get("ok", false)) or int(r1.get("plan", {}).size()) != 1:
+	echecs += 1
+	notes.append("plan de 1 attendu")
+var r2: Dictionary = run({"action": "moveplan_plan", "deplacements": {"b.gd": "res://interdit"}, "autorisees": ["res://core"]})
+if not bool(r2.get("ok", false)) or int(r2.get("refuses", []).size()) != 1:
+	echecs += 1
+	notes.append("refus hors liste attendu")
+var r3: Dictionary = run({"action": "moveplan_apply", "simulate": true})
+if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("[SIM]"):
+	echecs += 1
+	notes.append("simulation attendue")
 	var rex: Dictionary = run({"action": "moveplan_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -186,7 +174,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "plan": plan, "journal": journal, "appliques": appliques, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("plan") and typeof(d["plan"]) == TYPE_DICTIONARY:
 		plan = d["plan"]
@@ -204,7 +192,7 @@ func _t_moveplan_export(args: Dictionary) -> Dictionary:
 
 func _t_moveplan_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

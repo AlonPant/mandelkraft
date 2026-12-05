@@ -24,10 +24,13 @@ class MetierDeque:
 		return str(elements[0])
 	func _t_deque_push(args: Dictionary) -> Dictionary:
 		var bout: String = String(args.get("bout", "")).strip_edges().to_lower()
+		if bout == "":
+			bout = "avant"
 		if bout != "avant" and bout != "arriere":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "bout attendu : avant ou arriere"}
 		if not args.has("valeur"):
+			args["valeur"] = 1024
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "valeur attendue : valeur=<nombre>"}
 		var valeur: int = int(args.get("valeur", 0))
@@ -41,6 +44,8 @@ class MetierDeque:
 		return {"ok": true, "resultat": "pousse " + str(valeur) + " a l " + bout + " (" + str(elements.size()) + " elements)", "error": ""}
 	func _t_deque_pop(args: Dictionary) -> Dictionary:
 		var bout: String = String(args.get("bout", "")).strip_edges().to_lower()
+		if bout == "":
+			bout = "avant"
 		if bout != "avant" and bout != "arriere":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "bout attendu : avant ou arriere"}
@@ -54,7 +59,7 @@ class MetierDeque:
 	func detail_rapport() -> String:
 		return "file : " + str(elements.size()) + "/" + str(int(config.get("max_fenetre", PLAFOND))) + " elements, premiere valeur " + premiere_valeur()
 	const ACTIONS: Array = ["deque_push", "deque_pop", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"deque_push": "_t_deque_push", "deque_pop": "_t_deque_pop", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+	const METHODS: Dictionary = {"deque_push": "_t_deque_push", "deque_pop": "_t_deque_pop", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -75,6 +80,7 @@ class MetierDeque:
 		var action: String = String(args.get("action", "")).strip_edges()
 		if not ACTIONS.has(action):
 			stats["refus"] = int(stats["refus"]) + 1
+			_journaliser("refus " + action)
 			return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 		var r: Dictionary = call(String(METHODS[action]), args)
 		if bool(r.get("ok", false)):
@@ -303,6 +309,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):

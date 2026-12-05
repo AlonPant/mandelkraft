@@ -54,10 +54,10 @@ class MetierBatchrename:
 		var extension: String = nom.get_extension()
 		var noyau: String = nom.get_basename() if extension != "" else nom
 		var res: String = noyau
-		var remplacer_de: String = str(regles.get("remplacer_de", ""))
+		var remplacer_de: String = String(regles.get("remplacer_de", ""))
 		if remplacer_de != "":
-			res = res.replace(remplacer_de, str(regles.get("remplacer_vers", "")))
-		res = str(regles.get("prefixe", "")) + res + str(regles.get("suffixe", ""))
+			res = res.replace(remplacer_de, String(regles.get("remplacer_vers", "")))
+		res = String(regles.get("prefixe", "")) + res + String(regles.get("suffixe", ""))
 		if bool(regles.get("numeroter", false)):
 			var pad: int = maxi(2, str(PLAFOND).length() - 1)
 			res = res + "_" + str(index + 1).pad_zeros(pad)
@@ -83,8 +83,8 @@ class MetierBatchrename:
 		return []
 
 	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "plan"))
-		var dossier: String = str(args.get("dossier", ""))
+		var action: String = String(args.get("action", "plan"))
+		var dossier: String = String(args.get("dossier", ""))
 		if action != "annuler" and dossier == "":
 			return {"ok": false, "error": "argument dossier manquant"}
 		match action:
@@ -101,7 +101,7 @@ class MetierBatchrename:
 				var plan: Array = []
 				var conflits: Array = []
 				for i in range(noms.size()):
-					var ancien: String = str(noms[i])
+					var ancien: String = String(noms[i])
 					var nouveau: String = _nouveau_nom(ancien, i, regles)
 					if nouveau == ancien:
 						continue
@@ -113,7 +113,7 @@ class MetierBatchrename:
 				var lignes: PackedStringArray = PackedStringArray()
 				for p_v in plan:
 					var pd: Dictionary = p_v
-					lignes.append(str(pd["ancien"]) + " -> " + str(pd["nouveau"]))
+					lignes.append(String(pd["ancien"]) + " -> " + String(pd["nouveau"]))
 				if action == "plan":
 					var entete: String = str(plan.size()) + " renommage(s) prevu(s)"
 					if not conflits.is_empty():
@@ -124,10 +124,10 @@ class MetierBatchrename:
 				var operations: Array = []
 				for p_v in plan:
 					var pd: Dictionary = p_v
-					var err: int = DirAccess.rename_absolute(dossier.path_join(str(pd["ancien"])), dossier.path_join(str(pd["nouveau"])))
+					var err: int = DirAccess.rename_absolute(dossier.path_join(String(pd["ancien"])), dossier.path_join(String(pd["nouveau"])))
 					if err != OK:
-						return {"ok": false, "error": "echec du renommage : " + str(pd["ancien"]) + " (code " + str(err) + ") - operation interrompue"}
-					operations.append({"dossier": dossier, "ancien": str(pd["ancien"]), "nouveau": str(pd["nouveau"])})
+						return {"ok": false, "error": "echec du renommage : " + String(pd["ancien"]) + " (code " + str(err) + ") - operation interrompue"}
+					operations.append({"dossier": dossier, "ancien": String(pd["ancien"]), "nouveau": String(pd["nouveau"])})
 				_ecrire_journal(operations)
 				return {"ok": true, "operations": operations.size(), "resultat": str(operations.size()) + " fichier(s) renomme(s)\n" + "\n".join(lignes)}
 			"annuler":
@@ -137,12 +137,12 @@ class MetierBatchrename:
 				var echecs: int = 0
 				for o_v in operations:
 					var od: Dictionary = o_v
-					var err: int = DirAccess.rename_absolute(str(od["dossier"]).path_join(str(od["nouveau"])), str(od["dossier"]).path_join(str(od["ancien"])))
+					var err: int = DirAccess.rename_absolute(String(od["dossier"]).path_join(String(od["nouveau"])), String(od["dossier"]).path_join(String(od["ancien"])))
 					if err != OK:
 						echecs += 1
 				DirAccess.remove_absolute(JOURNAL)
 				if echecs > 0:
-					return {"ok": false, "error": "annulation partielle : " + str(echecs) + " echec(s)"}
+					return {"ok": false, "error": "annulation partielle : " + str(echs) + " echec(s)"}
 				return {"ok": true, "resultat": str(operations.size()) + " fichier(s) restaure(s)"}
 			_:
 				return {"ok": false, "error": "action inconnue : " + action + " (plan, appliquer, annuler)"}
@@ -207,14 +207,14 @@ class MetierBatchrename2:
 			sep = morceaux
 		var mots: PackedStringArray = PackedStringArray()
 		for s_v in sep:
-			var s_t: String = str(s_v).strip_edges().to_lower()
+			var s_t: String = String(s_v).strip_edges().to_lower()
 			if s_t != "":
 				mots.append(s_t)
 		return mots
 
 	func run(args: Dictionary) -> Dictionary:
-		var nom: String = str(args.get("nom", args.get("texte", "")))
-		var cible: String = str(args.get("vers", "snake"))
+		var nom: String = String(args.get("nom", args.get("texte", "")))
+		var cible: String = String(args.get("vers", "snake"))
 		if nom == "":
 			return {"ok": false, "error": "argument nom manquant"}
 		var mots: PackedStringArray = _mots(nom)
@@ -228,11 +228,11 @@ class MetierBatchrename2:
 				res = "-".join(mots)
 			"camel":
 				for i in range(mots.size()):
-					var m: String = str(mots[i])
+					var m: String = String(mots[i])
 					res += m if i == 0 else m.substr(0, 1).to_upper() + m.substr(1)
 			"pascal":
 				for m_v in mots:
-					var mp: String = str(m_v)
+					var mp: String = String(m_v)
 					res += mp.substr(0, 1).to_upper() + mp.substr(1)
 			_:
 				return {"ok": false, "error": "cible inconnue : " + cible + " (snake, kebab, camel, pascal)"}
@@ -242,19 +242,19 @@ class MetierBatchrename2:
 		var echecs: int = 0
 		var notes: PackedStringArray = PackedStringArray()
 		var t1: Dictionary = run({"nom": "MonFichierFinal", "vers": "snake"})
-		if str(t1.get("nom", "")) != "mon_fichier_final":
+		if String(t1.get("nom", "")) != "mon_fichier_final":
 			echecs += 1
 			notes.append("camel -> snake incorrect")
 		var t2: Dictionary = run({"nom": "mon_fichier_final", "vers": "kebab"})
-		if str(t2.get("nom", "")) != "mon-fichier-final":
+		if String(t2.get("nom", "")) != "mon-fichier-final":
 			echecs += 1
 			notes.append("snake -> kebab incorrect")
 		var t3: Dictionary = run({"nom": "mon-fichier-final", "vers": "pascal"})
-		if str(t3.get("nom", "")) != "MonFichierFinal":
+		if String(t3.get("nom", "")) != "MonFichierFinal":
 			echecs += 1
 			notes.append("kebab -> pascal incorrect")
 		var t4: Dictionary = run({"nom": "MonFichierFinal", "vers": "camel"})
-		if str(t4.get("nom", "")) != "monFichierFinal":
+		if String(t4.get("nom", "")) != "monFichierFinal":
 			echecs += 1
 			notes.append("camel : conservation incorrecte")
 		var e1: Dictionary = run({"nom": "x", "vers": "inconnu"})
@@ -270,7 +270,6 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
-var rep: String = "res://addons/mandelkrafter/ai/core"
 func _t_batchrename_run(args: Dictionary) -> Dictionary:
 	var met: MetierBatchrename = MetierBatchrename.new()
 	var a: Dictionary = {}
@@ -278,27 +277,27 @@ func _t_batchrename_run(args: Dictionary) -> Dictionary:
 	var cles: Array = ["dossier", "remplacer_de", "remplacer_vers"]
 	var i: int = 0
 	while i < cles.size():
-		if args.has(str(cles[i])):
-			a[str(cles[i])] = args[str(cles[i])]
+		if args.has(String(cles[i])):
+			a[String(cles[i])] = args[String(cles[i])]
 			i += 1
 		else:
-			a[str(cles[i])] = defauts[str(cles[i])]
+			a[String(cles[i])] = defauts[String(cles[i])]
 			i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("batchrename_run : ok")
-	var rep: String = str(r.get("resultat", ""))
+	var rep: String = String(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = str(rk[ri])
+			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "batchrename_run : " + rn + " = " + str(r[rk[ri]])
+				var rv: String = "batchrename_run : " + rn + " = " + String(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_batchrename_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierBatchrename2 = MetierBatchrename2.new()
 	var a: Dictionary = {}
@@ -306,27 +305,27 @@ func _t_batchrename_bilan(args: Dictionary) -> Dictionary:
 	var cles: Array = ["nom", "vers"]
 	var i: int = 0
 	while i < cles.size():
-		if args.has(str(cles[i])):
-			a[str(cles[i])] = args[str(cles[i])]
+		if args.has(String(cles[i])):
+			a[String(cles[i])] = args[String(cles[i])]
 			i += 1
 		else:
-			a[str(cles[i])] = defauts[str(cles[i])]
+			a[String(cles[i])] = defauts[String(cles[i])]
 			i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("batchrename_bilan : ok")
-	var rep: String = str(r.get("resultat", ""))
+	var rep: String = String(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = str(rk[ri])
+			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "batchrename_bilan : " + rn + " = " + str(r[rk[ri]])
+				var rv: String = "batchrename_bilan : " + rn + " = " + String(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -354,8 +353,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : batchrename_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : batchrename_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
+	var va: String = String(ra.get("resultat", ""))
+	var vb: String = String(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -364,7 +363,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = str(args.get("probe", PROBE)).strip_edges()
+	var brut: String = String(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -373,11 +372,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = str(morceaux[cg])
+		var tok: String = String(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if str(ws[wi]) != "":
+			if String(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -392,11 +391,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["batchrename_run", "batchrename_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"batchrename_run": "_t_batchrename_run", "batchrename_bilan": "_t_batchrename_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = str(args.get("cle", "")).strip_edges()
+	var cle: String = String(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = str(args.get("valeur", ""))
+	var valeur: String = String(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -412,14 +411,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + str(journal[i]))
+		lignes.append(str(i + 1) + " : " + String(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = str(args.get("motif", "")).strip_edges()
+	var motif: String = String(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -463,12 +462,12 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -494,7 +493,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -506,15 +505,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "batchrename_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

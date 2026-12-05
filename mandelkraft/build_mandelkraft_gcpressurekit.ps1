@@ -57,11 +57,11 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_gcpressure_record(args: Dictionary) -> Dictionary:
-	var site: String = str(args.get("site", "")).strip_edges()
+	var site: String = String(args.get("site", "")).strip_edges()
 	var duree_ms: int = int(args.get("duree_ms", 0))
 	if site == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -74,7 +74,7 @@ func _t_gcpressure_record(args: Dictionary) -> Dictionary:
 	mesures.append({"site": site, "duree_ms": duree_ms, "horodatage": _horodatage()})
 	sites[site] = int(sites.get(site, 0)) + 1
 	if sites.size() > PLAFOND_SITES:
-		var plus_ancien: String = str(sites.keys()[0])
+		var plus_ancien: String = String(sites.keys()[0])
 		sites.erase(plus_ancien)
 	_journaliser("record", site)
 	_sauver()
@@ -92,7 +92,7 @@ func _t_gcpressure_report(args: Dictionary) -> Dictionary:
 	sites_tries.sort_custom(func(a: String, b: String) -> bool: return int(sites[a]) > int(sites[b]))
 	var top: Array = []
 	for i: int in range(mini(3, sites_tries.size())):
-		top.append(str(sites_tries[i]) + " (" + str(int(sites[sites_tries[i]])) + ")")
+		top.append(String(sites_tries[i]) + " (" + str(int(sites[sites_tries[i]])) + ")")
 	var recommandations: Array = []
 	if total >= int(config.get("frequence_alerte", FREQUENCE_ALERTE)):
 		recommandations.append("frequence elevee : reduire les allocations dans les sites chauds")
@@ -140,7 +140,7 @@ func _t_gcpressure_export(args: Dictionary) -> Dictionary:
 
 func _t_gcpressure_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -158,7 +158,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "mesures": mesures, "sites": sites, "config": config, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("mesures") and typeof(d["mesures"]) == TYPE_ARRAY:
 		mesures = d["mesures"]
@@ -192,12 +192,12 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus", action)
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r

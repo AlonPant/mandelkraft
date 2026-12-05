@@ -56,13 +56,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_promptevolve_propose(args: Dictionary) -> Dictionary:
 	## cree un prompt candidat : prompt de base + mutation declaree (reformulation ou reorder).
-	var prompt: String = str(args.get("prompt", "")).strip_edges()
-	var mutation: String = str(args.get("mutation", "")).strip_edges()
+	var prompt: String = String(args.get("prompt", "")).strip_edges()
+	var mutation: String = String(args.get("mutation", "")).strip_edges()
 	if prompt != "":
 		prompt_base = prompt
 	if prompt_base == "":
@@ -88,7 +88,7 @@ func _t_promptevolve_propose(args: Dictionary) -> Dictionary:
 
 func _t_promptevolve_test(args: Dictionary) -> Dictionary:
 	## enregistre les scores mesures : gagnant seulement si gain et validation humaine.
-	var cid: String = str(args.get("id", "")).strip_edges()
+	var cid: String = String(args.get("id", "")).strip_edges()
 	var score_base: int = int(args.get("score_base", 0))
 	var score_variante: int = int(args.get("score_variante", 0))
 	var valide: bool = bool(args.get("valide", false))
@@ -106,21 +106,21 @@ func _t_promptevolve_test(args: Dictionary) -> Dictionary:
 		historique.pop_front()
 	historique.append({"id": cid, "gagnant": gagnant, "horodatage": _horodatage()})
 	_sauver()
-	var texte: String = "candidat " + cid + " : " + str(c["etat"]) + " (base " + str(score_base) + ", variante " + str(score_variante) + ")"
-	return {"ok": true, "resultat": texte, "error": "", "etat": str(c["etat"])}
+	var texte: String = "candidat " + cid + " : " + String(c["etat"]) + " (base " + str(score_base) + ", variante " + str(score_variante) + ")"
+	return {"ok": true, "resultat": texte, "error": "", "etat": String(c["etat"])}
 
 func _t_promptevolve_adopt(args: Dictionary) -> Dictionary:
 	## adopte un candidat gagnant : le prompt de base est remplace.
-	var cid: String = str(args.get("id", "")).strip_edges()
+	var cid: String = String(args.get("id", "")).strip_edges()
 	if cid == "" or not candidats.has(cid):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "id inconnu : " + cid}
 	var c: Dictionary = candidats[cid] as Dictionary
-	if str(c.get("etat", "")) != "gagnant":
+	if String(c.get("etat", "")) != "gagnant":
 		return {"ok": false, "resultat": "", "error": "adoption refusee : candidat " + cid + " n est pas gagnant"}
 	c["etat"] = "adopte"
 	candidats[cid] = c
-	prompt_base = str(c.get("texte", ""))
+	prompt_base = String(c.get("texte", ""))
 	_sauver()
 	return {"ok": true, "resultat": "candidat " + cid + " adopte", "error": ""}
 
@@ -154,33 +154,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "promptevolve_propose", "prompt": "a\nb", "mutation": "reformulation"})
-	if not bool(r1.get("ok", false)):
-		echecs += 1
-		notes.append("propose en echec")
-	var r2: Dictionary = run({"action": "promptevolve_propose", "mutation": "inconnue"})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("mutation inconnue acceptee")
-	var r3: Dictionary = run({"action": "promptevolve_test", "id": "c1", "score_base": 1, "score_variante": 2, "valide": true})
-	if not bool(r3.get("ok", false)) or str(r3.get("etat", "")) != "gagnant":
-		echecs += 1
-		notes.append("gagnant attendu")
+var r1: Dictionary = run({"action": "promptevolve_propose", "prompt": "a\nb", "mutation": "reformulation"})
+if not bool(r1.get("ok", false)):
+	echecs += 1
+	notes.append("propose en echec")
+var r2: Dictionary = run({"action": "promptevolve_propose", "mutation": "inconnue"})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("mutation inconnue acceptee")
+var r3: Dictionary = run({"action": "promptevolve_test", "id": "c1", "score_base": 1, "score_variante": 2, "valide": true})
+if not bool(r3.get("ok", false)) or String(r3.get("etat", "")) != "gagnant":
+	echecs += 1
+	notes.append("gagnant attendu")
 	var rex: Dictionary = run({"action": "promptevolve_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -196,7 +184,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "mutations": mutations, "candidats": candidats, "historique": historique, "compteur": compteur, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("mutations") and typeof(d["mutations"]) == TYPE_DICTIONARY:
 		mutations = d["mutations"]
@@ -216,7 +204,7 @@ func _t_promptevolve_export(args: Dictionary) -> Dictionary:
 
 func _t_promptevolve_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

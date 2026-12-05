@@ -38,14 +38,14 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_disaster_plan(args: Dictionary) -> Dictionary:
-	var scenario: String = str(args.get("scenario", "")).strip_edges()
+	var scenario: String = String(args.get("scenario", "")).strip_edges()
 	if scenario == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "scenario requis (" + ", ".join(SCENARIOS.keys()) + ")"}
 	if not SCENARIOS.has(scenario):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "scenario inconnu : " + scenario}
-	var procedure: String = str(SCENARIOS[scenario])
+	var procedure: String = String(SCENARIOS[scenario])
 	var lignes: Array = []
 	var n: int = 1
 	for p: String in procedure.split(" 2. "):
@@ -60,7 +60,7 @@ func _t_disaster_plan(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "plan " + scenario + " :" + char(10) + char(10).join(lignes), "error": ""}
 
 func _t_disaster_drill(args: Dictionary) -> Dictionary:
-	var scenario: String = str(args.get("scenario", "")).strip_edges()
+	var scenario: String = String(args.get("scenario", "")).strip_edges()
 	if not SCENARIOS.has(scenario):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "scenario inconnu : " + scenario}
@@ -98,6 +98,7 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
+
 func aide() -> String:
 	return "outils : " + ", ".join(["disaster_plan", "disaster_drill", "aide", "reset"])
 
@@ -122,7 +123,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -148,6 +149,9 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "DisasterKit v6-66 lot 40 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
+func detail_rapport() -> String:
+	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
+
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -156,7 +160,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

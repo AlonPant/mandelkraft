@@ -69,7 +69,6 @@ const CLASSE: String = "BitFieldKit"
 const VERSION: String = "1.5"
 const PLAFOND_ENTREES: int = 40
 const PLAFOND_CHAMP: int = 120
-const PLAFOND_BITS: int = 120
 const CHEMIN: String = "user://mandelkraft/bitfieldkit.json"
 
 var _entrees: Array = []
@@ -332,6 +331,7 @@ func self_test() -> Dictionary:
 
 $test = @'
 
+
 extends SceneTree
 
 # Harnais headless pour BitField (8 tests). Sans class_name. Sans reseau.
@@ -396,7 +396,6 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/bit_field.gd" $core
 Write-FileUtf8 "tests/bitfieldkit_test.gd" $test

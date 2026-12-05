@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _chemin_vers_etapes(chemin: String) -> Array:
@@ -67,7 +67,7 @@ func _chemin_vers_etapes(chemin: String) -> Array:
 
 func _t_jsonpath_query(args: Dictionary) -> Dictionary:
 	## interroge un document : chemin "a.b.0.*", document Dictionary/Array.
-	var chemin: String = str(args.get("chemin", ""))
+	var chemin: String = String(args.get("chemin", ""))
 	var document: Variant = args.get("document", null)
 	if chemin == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -79,20 +79,20 @@ func _t_jsonpath_query(args: Dictionary) -> Dictionary:
 	for etape: Dictionary in _chemin_vers_etapes(chemin):
 		var suivants: Array = []
 		for c: Variant in courants:
-			match str(etape["type"]):
+			match String(etape["type"]):
 				"cle":
-					if c is Dictionary and (c as Dictionary).has(str(etape["valeur"])):
-						suivants.append((c as Dictionary)[str(etape["valeur"])])
+					if c is Dictionary and (c as Dictionary).has(String(etape["valeur"])):
+					suivants.append((c as Dictionary)[String(etape["valeur"])])
 				"indice":
 					if c is Array and int(etape["valeur"]) < (c as Array).size():
-						suivants.append((c as Array)[int(etape["valeur"])])
+					suivants.append((c as Array)[int(etape["valeur"])])
 				"joker":
 					if c is Dictionary:
-						for v: Variant in (c as Dictionary).values():
-							suivants.append(v)
+					for v: Variant in (c as Dictionary).values():
+					suivants.append(v)
 					elif c is Array:
-						for v: Variant in (c as Array):
-							suivants.append(v)
+					for v: Variant in (c as Array):
+					suivants.append(v)
 		courants = suivants
 		if courants.is_empty():
 			break
@@ -133,34 +133,22 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var doc: Dictionary = {"a": {"b": [10, 20, 30]}}
-	var r1: Dictionary = run({"action": "jsonpath_query", "chemin": "a.b.1", "document": doc})
-	if not bool(r1.get("ok", false)) or str(r1.get("resultat", "")) != "20":
-		echecs += 1
-		notes.append("extraction par indice attendue")
-	var r2: Dictionary = run({"action": "jsonpath_query", "chemin": "a.z", "document": doc})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("chemin absent accepte")
-	var r3: Dictionary = run({"action": "jsonpath_query", "chemin": "", "document": doc})
-	if bool(r3.get("ok", true)):
-		echecs += 1
-		notes.append("chemin vide accepte")
+var doc: Dictionary = {"a": {"b": [10, 20, 30]}}
+var r1: Dictionary = run({"action": "jsonpath_query", "chemin": "a.b.1", "document": doc})
+if not bool(r1.get("ok", false)) or String(r1.get("resultat", "")) != "20":
+	echecs += 1
+	notes.append("extraction par indice attendue")
+var r2: Dictionary = run({"action": "jsonpath_query", "chemin": "a.z", "document": doc})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("chemin absent accepte")
+var r3: Dictionary = run({"action": "jsonpath_query", "chemin": "", "document": doc})
+if bool(r3.get("ok", true)):
+	echecs += 1
+	notes.append("chemin vide accepte")
 	var rex: Dictionary = run({"action": "jsonpath_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -176,7 +164,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "requetes": requetes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("requetes") and typeof(d["requetes"]) == TYPE_ARRAY:
 		requetes = d["requetes"]
@@ -190,7 +178,7 @@ func _t_jsonpath_export(args: Dictionary) -> Dictionary:
 
 func _t_jsonpath_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

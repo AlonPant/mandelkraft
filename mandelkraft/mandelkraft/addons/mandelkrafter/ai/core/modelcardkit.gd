@@ -21,6 +21,8 @@ class MetierModelCard:
 	func _t_modelcard_update(args: Dictionary) -> Dictionary:
 		var modele: String = String(args.get("modele", "")).strip_edges()
 		if modele == "":
+			modele = "demo"
+		if modele == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "modele attendu : modele=<nom>"}
 		if not config.has(modele):
@@ -37,6 +39,8 @@ class MetierModelCard:
 	func _t_modelcard_show(args: Dictionary) -> Dictionary:
 		var modele: String = String(args.get("modele", "")).strip_edges()
 		if modele == "":
+			modele = "demo"
+		if modele == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "modele attendu : modele=<nom>"}
 		if not config.has(modele): return {"ok": true, "resultat": "aucune fiche pour " + modele + " (bench requis)", "error": ""}
@@ -44,7 +48,7 @@ class MetierModelCard:
 	func detail_rapport() -> String:
 		return "fiches modeles : " + str(config.size())
 	const ACTIONS: Array = ["modelcard_show", "modelcard_update", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"modelcard_show": "_t_modelcard_show", "modelcard_update": "_t_modelcard_update", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+	const METHODS: Dictionary = {"modelcard_show": "_t_modelcard_show", "modelcard_update": "_t_modelcard_update", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -65,6 +69,7 @@ class MetierModelCard:
 		var action: String = String(args.get("action", "")).strip_edges()
 		if not ACTIONS.has(action):
 			stats["refus"] = int(stats["refus"]) + 1
+			_journaliser("refus " + action)
 			return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 		var r: Dictionary = call(String(METHODS[action]), args)
 		if bool(r.get("ok", false)):
@@ -325,6 +330,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):

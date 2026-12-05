@@ -166,7 +166,7 @@ func assemble(parts: Dictionary, total: int, expected_hash: String) -> Dictionar
 		if not parts.has(i):
 			out["error"] = "fragment manquant : " + str(i)
 			return out
-		var raw: PackedByteArray = Marshalls.base64_to_raw(str(parts[i]))
+		var raw: PackedByteArray = Marshalls.base64_to_raw(String(parts[i]))
 		if raw.is_empty():
 			out["error"] = "fragment illisible : " + str(i)
 			return out
@@ -182,7 +182,7 @@ func assemble(parts: Dictionary, total: int, expected_hash: String) -> Dictionar
 func write_assembled(path: String, parts: Dictionary, total: int, expected_hash: String) -> Dictionary:
 	var a: Dictionary = assemble(parts, total, expected_hash)
 	if not bool(a.get("ok", false)):
-		return {"ok": false, "error": str(a.get("error", "")), "size": 0}
+		return {"ok": false, "error": String(a.get("error", "")), "size": 0}
 	var bytes: PackedByteArray = a.get("bytes", PackedByteArray())
 	var parent: String = path.get_base_dir()
 	if parent != "" and not DirAccess.dir_exists_absolute(parent):
@@ -459,7 +459,7 @@ func rpc_login(jeton: String) -> void:
 		## v6.28 : comptes actives -> le jeton seul ne suffit plus.
 		rpc_id(sender, "rpc_login_ko", "comptes actives : login par compte obligatoire")
 		return
-	if token == "" or str(jeton) != token:
+	if token == "" or String(jeton) != token:
 		rpc_id(sender, "rpc_login_ko", "jeton refuse")
 		return
 	_auth[sender] = true
@@ -481,7 +481,7 @@ func rpc_login_account(nom: String, motdepasse: String) -> void:
 		return
 	var ok: bool = false
 	if comptes.has_method("verify"):
-		ok = bool(comptes.call("verify", str(nom), str(motdepasse)))
+		ok = bool(comptes.call("verify", String(nom), String(motdepasse)))
 	if not ok:
 		rpc_id(sender, "rpc_login_ko", "compte inconnu ou mot de passe refuse")
 		return
@@ -499,7 +499,7 @@ func rpc_login_ok() -> void:
 
 @rpc("authority", "reliable")
 func rpc_login_ko(motif: String) -> void:
-	erreur_net.emit("authentification refusee : " + str(motif))
+	erreur_net.emit("authentification refusee : " + String(motif))
 
 @rpc("any_peer", "reliable")
 func rpc_file_request(chemin: String) -> void:
@@ -509,14 +509,14 @@ func rpc_file_request(chemin: String) -> void:
 	if not bool(_auth.get(sender, false)):
 		rpc_id(sender, "rpc_erreur", "fichier refuse : authentification requise")
 		return
-	var c: String = str(chemin).strip_edges()
+	var c: String = String(chemin).strip_edges()
 	# confinement serveur : lecture res:// seule, proteges exclus.
 	var guard_path: String = "res://addons/mandelkrafter/ai/tools/path_guard.gd"
 	if ResourceLoader.exists(guard_path):
 		var guard: RefCounted = load(guard_path).new()
 		var g_res: Dictionary = guard.call("check_write", c, PackedStringArray(["res://"]), [".godot/", "project.godot"])
 		if not bool(g_res.get("ok", false)):
-			rpc_id(sender, "rpc_erreur", "fichier refuse : " + str(g_res.get("error", "")))
+			rpc_id(sender, "rpc_erreur", "fichier refuse : " + String(g_res.get("error", "")))
 			return
 	elif c.contains("..") or c.begins_with("user://") or c.contains(".godot/") or c.contains("project.godot"):
 		rpc_id(sender, "rpc_erreur", "fichier refuse : hors du projet")
@@ -527,11 +527,11 @@ func rpc_file_request(chemin: String) -> void:
 	var chunker: RefCounted = load("res://addons/mandelkrafter/ai/net/net_chunker.gd").new()
 	var enc: Dictionary = chunker.call("encode_file", c, 16384)
 	if not bool(enc.get("ok", false)):
-		rpc_id(sender, "rpc_erreur", "lecture impossible : " + str(enc.get("error", "")))
+		rpc_id(sender, "rpc_erreur", "lecture impossible : " + String(enc.get("error", "")))
 		return
 	var chunks: PackedStringArray = enc.get("chunks", PackedStringArray())
 	var total: int = int(enc.get("total", 0))
-	var empreinte: String = str(enc.get("hash", ""))
+	var empreinte: String = String(enc.get("hash", ""))
 	var i: int = 0
 	while i < total:
 		rpc_id(sender, "rpc_file_part", c, i, total, chunks[i], empreinte)
@@ -541,22 +541,22 @@ func rpc_file_request(chemin: String) -> void:
 func rpc_file_part(chemin: String, index: int, total: int, bloc: String, empreinte: String) -> void:
 	if mode != "client":
 		return
-	var c: String = str(chemin)
+	var c: String = String(chemin)
 	if not _parts.has(c):
 		_parts[c] = {}
-		_meta[c] = {"total": int(total), "hash": str(empreinte)}
-	(_parts[c] as Dictionary)[int(index)] = str(bloc)
+		_meta[c] = {"total": int(total), "hash": String(empreinte)}
+	(_parts[c] as Dictionary)[int(index)] = String(bloc)
 	var meta: Dictionary = _meta[c]
 	if (_parts[c] as Dictionary).size() < int(meta["total"]):
 		return
 	var chunker: RefCounted = load("res://addons/mandelkrafter/ai/net/net_chunker.gd").new()
 	var nom: String = c.get_file()
 	var dest: String = INBOX + nom
-	var w: Dictionary = chunker.call("write_assembled", dest, _parts[c], int(meta["total"]), str(meta["hash"]))
+	var w: Dictionary = chunker.call("write_assembled", dest, _parts[c], int(meta["total"]), String(meta["hash"]))
 	_parts.erase(c)
 	_meta.erase(c)
 	if not bool(w.get("ok", false)):
-		erreur_net.emit("reassemblage refuse : " + str(w.get("error", "")))
+		erreur_net.emit("reassemblage refuse : " + String(w.get("error", "")))
 		return
 	fichier_recu.emit(c, dest)
 
@@ -571,9 +571,9 @@ func rpc_job_submit(tag: String, chemin_script: String, methode: String, argumen
 	if not bool(_auth.get(sender, false)):
 		rpc_id(sender, "rpc_erreur", "tache refusee : authentification requise")
 		return
-	var t: String = str(tag).strip_edges()
-	var c: String = str(chemin_script).strip_edges()
-	var m: String = str(methode).strip_edges()
+	var t: String = String(tag).strip_edges()
+	var c: String = String(chemin_script).strip_edges()
+	var m: String = String(methode).strip_edges()
 	if t == "" or c == "" or m == "" or c.contains("..") or not c.begins_with("res://"):
 		rpc_id(sender, "rpc_erreur", "tache refusee : parametres invalides")
 		return
@@ -593,15 +593,15 @@ func rpc_job_submit(tag: String, chemin_script: String, methode: String, argumen
 		return
 	if _jobs == null:
 		_jobs = load("res://addons/mandelkrafter/ai/net/remote_jobs.gd").new()
-	var sub: Dictionary = _jobs.call("submit", "net_" + t, callable.bind(str(argument)), sender)
+	var sub: Dictionary = _jobs.call("submit", "net_" + t, callable.bind(String(argument)), sender)
 	if not bool(sub.get("ok", false)):
-		rpc_id(sender, "rpc_erreur", "tache refusee : " + str(sub.get("error", "")))
+		rpc_id(sender, "rpc_erreur", "tache refusee : " + String(sub.get("error", "")))
 
 @rpc("authority", "reliable")
 func rpc_job_result(tag: String, ok: bool, charge: String) -> void:
 	## cote client : resultat d une tache distante (charge = JSON pour les
 	## dictionnaires et tableaux, str() sinon ; tag prefixe "net_").
-	job_resultat.emit(str(tag), bool(ok), str(charge))
+	job_resultat.emit(String(tag), bool(ok), String(charge))
 
 @rpc("any_peer", "reliable")
 func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
@@ -634,7 +634,7 @@ func rpc_tool_result(tag: String, ok: bool, charge: String) -> void:
 
 @rpc("authority", "reliable")
 func rpc_erreur(message: String) -> void:
-	erreur_net.emit(str(message))
+	erreur_net.emit(String(message))
 
 @rpc("any_peer", "reliable")
 func rpc_ping(estampille: int) -> void:
@@ -680,7 +680,7 @@ func _process(_delta: float) -> void:
 	var results: Array = _jobs.call("take_results")
 	for r in results:
 		var d: Dictionary = r as Dictionary
-		var tag: String = str(d.get("tag", ""))
+		var tag: String = String(d.get("tag", ""))
 		var ok: bool = bool(d.get("ok", false))
 		var charge: String = ""
 		if ok:
@@ -690,7 +690,7 @@ func _process(_delta: float) -> void:
 			else:
 				charge = str(res)
 		else:
-			charge = str(d.get("error", ""))
+			charge = String(d.get("error", ""))
 		var dest: int = int(d.get("dest", 0))
 		if dest > 0:
 			rpc_id(dest, "rpc_job_result", tag, ok, charge)
@@ -805,13 +805,13 @@ func test_aller_retour() -> String:
 	var src: String = _write_source(50000)
 	var enc: Dictionary = m.call("encode_file", src, 16384)
 	if not bool(enc.get("ok", false)):
-		return "encodage attendu ok : " + str(enc.get("error", ""))
+		return "encodage attendu ok : " + String(enc.get("error", ""))
 	if int(enc.get("total", 0)) != 4:
 		return "4 blocs attendus pour 50000 octets, obtenu : " + str(int(enc.get("total", 0)))
 	var parts: Dictionary = {0: enc["chunks"][0], 1: enc["chunks"][1], 2: enc["chunks"][2], 3: enc["chunks"][3]}
-	var w: Dictionary = m.call("write_assembled", TMP + "inbox.txt", parts, 4, str(enc.get("hash", "")))
+	var w: Dictionary = m.call("write_assembled", TMP + "inbox.txt", parts, 4, String(enc.get("hash", "")))
 	if not bool(w.get("ok", false)):
-		return "reassemblage attendu ok : " + str(w.get("error", ""))
+		return "reassemblage attendu ok : " + String(w.get("error", ""))
 	if int(w.get("size", 0)) != 50000:
 		return "taille reassemblee inattendue : " + str(int(w.get("size", 0)))
 	return ""
@@ -826,7 +826,7 @@ func test_corruption() -> String:
 	var a: Dictionary = m.call("assemble", parts, 2, "empreinte_fausse")
 	if bool(a.get("ok", true)):
 		return "une empreinte fausse devrait etre refusee"
-	if not str(a.get("error", "")).contains("empreinte"):
+	if not String(a.get("error", "")).contains("empreinte"):
 		return "l erreur devrait mentionner l empreinte"
 	return ""
 
@@ -838,7 +838,7 @@ func test_fragment_manquant() -> String:
 	var a: Dictionary = m.call("assemble", parts, 3, "")
 	if bool(a.get("ok", true)):
 		return "un fragment manquant devrait etre refuse"
-	if not str(a.get("error", "")).contains("manquant"):
+	if not String(a.get("error", "")).contains("manquant"):
 		return "l erreur devrait mentionner le fragment manquant"
 	return ""
 
@@ -853,7 +853,7 @@ func test_serveur_enet() -> String:
 	if not bool(r1.get("ok", false)):
 		n.call("stop")
 		n.queue_free()
-		return "creation du serveur attendue ok : " + str(r1.get("error", ""))
+		return "creation du serveur attendue ok : " + String(r1.get("error", ""))
 	var r2: Dictionary = n.call("start_server", "autre", 8092)
 	if bool(r2.get("ok", true)):
 		n.call("stop")
@@ -1014,7 +1014,7 @@ func client_login(utilisateur: String, mot_de_passe: String) -> void:
 	if not est_serveur:
 		return
 	var id: int = multiplayer.get_remote_sender_id()
-	if comptes.get(utilisateur, "") == mot_de_passe and not str(mot_de_passe).is_empty():
+	if comptes.get(utilisateur, "") == mot_de_passe and not String(mot_de_passe).is_empty():
 		rpc_id(id, "server_login_ok", true)
 		peer_authentifie.emit(id)
 	else:
@@ -1207,10 +1207,13 @@ func decoupe(texte: String, taille_bloc: int) -> Array:
 		var debut: int = i * taille_bloc
 		var fin: int = mini(debut + taille_bloc, octets.size())
 		var morceau: PackedByteArray = octets.slice(debut, fin)
+		var donnees: String = ""
+		if not morceau.is_empty():
+			donnees = Marshalls.raw_to_base64(morceau)
 		blocs.append({
 			"index": i,
 			"total": total,
-			"donnees": Marshalls.raw_to_base64(morceau),
+			"donnees": donnees,
 			"empreinte": empreinte
 		})
 	return blocs
@@ -1227,15 +1230,17 @@ func reassemble(blocs: Array) -> Dictionary:
 		var i: int = int(d.get("index", -1))
 		if i < 0 or i >= total or par_index.has(i):
 			return {"ok": false, "erreur": "index invalide ou double"}
-		par_index[i] = str(d.get("donnees", ""))
+		par_index[i] = String(d.get("donnees", ""))
 	var octets: PackedByteArray = PackedByteArray()
 	for i in range(total):
-		var morceau: PackedByteArray = Marshalls.base64_to_raw(str(par_index[i]))
-		if morceau.is_empty() and not str(par_index[i]).is_empty():
+		var morceau: PackedByteArray = PackedByteArray()
+		if not String(par_index[i]).is_empty():
+			morceau = Marshalls.base64_to_raw(String(par_index[i]))
+		if morceau.is_empty() and not String(par_index[i]).is_empty():
 			return {"ok": false, "erreur": "bloc " + str(i) + " illisible"}
 		octets.append_array(morceau)
 	var texte: String = octets.get_string_from_utf8()
-	var empreinte: String = str(blocs[0].get("empreinte", ""))
+	var empreinte: String = String(blocs[0].get("empreinte", ""))
 	if not empreinte.is_empty() and texte.sha256_text() != empreinte:
 		return {"ok": false, "erreur": "empreinte SHA-256 differente"}
 	return {"ok": true, "texte": texte, "blocs": total}
@@ -1243,102 +1248,8 @@ func reassemble(blocs: Array) -> Dictionary:
 func report(r: Dictionary) -> String:
 	if bool(r.get("ok", false)):
 		return "chunk : " + str(int(r.get("blocs", 0))) + " bloc(s) reassembles"
-	return "chunk : echec - " + str(r.get("erreur", "?"))
+	return "chunk : echec - " + String(r.get("erreur", "?"))
 '@
-Write-FileUtf8 "addons/mandelkrafter/ai/tools/chunk_tool.gd" $ChunkTool
-
-$ChunkToolTest = @'
-extends RefCounted
-
-## tests headless du module chunkkit (ChunkTool). pur calcul.
-
-func _tool() -> Node:
-	return load("res://addons/mandelkrafter/ai/tools/chunk_tool.gd").new()
-
-func test_aller_retour() -> String:
-	var t: Node = _tool()
-	var txt: String = "bonjour le monde " .repeat(100)
-	var blocs: Array = t.call("decoupe", txt, 256)
-	var r: Dictionary = t.call("reassemble", blocs)
-	if not bool(r.get("ok", false)):
-		return "aller-retour : echec " + str(r.get("erreur", ""))
-	if str(r.get("texte", "")) != txt:
-		return "aller-retour : texte different"
-	return ""
-
-func test_un_seul_bloc() -> String:
-	var t: Node = _tool()
-	var blocs: Array = t.call("decoupe", "petit", 49152)
-	if blocs.size() != 1:
-		return "un seul bloc attendu"
-	if int(blocs[0].get("total", 0)) != 1:
-		return "total attendu : 1"
-	return ""
-
-func test_vide() -> String:
-	var t: Node = _tool()
-	var blocs: Array = t.call("decoupe", "", 49152)
-	if blocs.size() != 1:
-		return "chaine vide : 1 bloc attendu"
-	var r: Dictionary = t.call("reassemble", blocs)
-	if not bool(r.get("ok", false)):
-		return "chaine vide : reassemblage attendu"
-	return ""
-
-func test_plusieurs_blocs() -> String:
-	var t: Node = _tool()
-	var blocs: Array = t.call("decoupe", "x".repeat(1000), 256)
-	if blocs.size() != 4:
-		return "4 blocs attendus, obtenu " + str(blocs.size())
-	var indices: Array = []
-	for b in blocs:
-		indices.append(int(b.get("index", -1)))
-	if indices != [0, 1, 2, 3]:
-		return "indices 0..3 attendus"
-	return ""
-
-func test_bloc_manquant() -> String:
-	var t: Node = _tool()
-	var blocs: Array = t.call("decoupe", "x".repeat(1000), 256)
-	blocs.pop_back()
-	var r: Dictionary = t.call("reassemble", blocs)
-	if bool(r.get("ok", true)):
-		return "bloc manquant : echec attendu"
-	return ""
-
-func test_index_double() -> String:
-	var t: Node = _tool()
-	var blocs: Array = t.call("decoupe", "x".repeat(1000), 256)
-	blocs.append(blocs[0])
-	var r: Dictionary = t.call("reassemble", blocs)
-	if bool(r.get("ok", true)):
-		return "index double : echec attendu"
-	return ""
-
-func test_integrite() -> String:
-	var t: Node = _tool()
-	var blocs: Array = t.call("decoupe", "integrite", 49152)
-	blocs[0]["donnees"] = Marshalls.raw_to_base64("corrompu".to_utf8_buffer())
-	var r: Dictionary = t.call("reassemble", blocs)
-	if bool(r.get("ok", true)):
-		return "corruption : echec attendu (SHA-256)"
-	return ""
-
-func test_bornes_taille() -> String:
-	var t: Node = _tool()
-	var b1: Array = t.call("decoupe", "y".repeat(1000), 1)
-	if b1.size() != 4:
-		return "taille 1 : borne basse 256 attendue (4 blocs)"
-	var b2: Array = t.call("decoupe", "y".repeat(300000), 999999)
-	if b2.size() != 2:
-		return "taille haute : borne 262144 attendue (2 blocs)"
-	return ""
-'@
-Write-FileUtf8 "tests/chunk_tool_test.gd" $ChunkToolTest
-
-# 3. net_heartbeat.gd : ping / pong et detection de rupture (class_name NetHeartbeat)
-# ---------------------------------------------------------------------------
-$NetHeartbeat = @'
 class_name NetHeartbeat
 extends RefCounted
 
@@ -1439,8 +1350,8 @@ func dead_peers() -> Array:
 	## identifiants des pairs muets depuis plus de timeout_ms.
 	var morts: Array = []
 	for id in _peers.keys():
-		if not is_alive(str(id)):
-			morts.append(str(id))
+		if not is_alive(String(id)):
+			morts.append(String(id))
 	morts.sort()
 	return morts
 
@@ -1455,7 +1366,7 @@ func stats() -> Dictionary:
 	## {pairs, vivants, morts, timeout_ms}.
 	var vivants: int = 0
 	for id in _peers.keys():
-		if is_alive(str(id)):
+		if is_alive(String(id)):
 			vivants += 1
 	return {"pairs": _peers.size(), "vivants": vivants, "morts": _peers.size() - vivants, "timeout_ms": timeout_ms}
 
@@ -1468,13 +1379,13 @@ func _mark(id: String, champ: String) -> Dictionary:
 	p[champ] = _now()
 	out["ok"] = true
 	return out
+		return out
+	var p: Dictionary = _peers[id]
+	p[champ] = _now()
+	out["ok"] = true
+	return out
 '@
 Write-FileUtf8 "addons/mandelkrafter/ai/net/net_heartbeat.gd" $NetHeartbeat
-
-# ---------------------------------------------------------------------------
-# 4. tests/net_heartbeat_test.gd : 8 tests headless (horloge injectee).
-# ---------------------------------------------------------------------------
-$NetHeartbeatTest = @'
 extends RefCounted
 ## tests du NetHeartbeat : vivance, rupture par horloge injectee, purge,
 ## plafond, doublon, pair inconnu, borne du delai, pairs independants.
@@ -1495,7 +1406,7 @@ func test_enregistrement() -> String:
 	var h: RefCounted = _hb()
 	var r: Dictionary = h.call("register_peer", "client_a")
 	if not bool(r.get("ok", false)):
-		return "enregistrement attendu ok : " + str(r.get("error", ""))
+		return "enregistrement attendu ok : " + String(r.get("error", ""))
 	if int(h.call("peer_count")) != 1:
 		return "un pair attendu"
 	return ""
@@ -1541,7 +1452,7 @@ func test_purge_dead() -> String:
 	_t += 20000
 	h.call("mark_pong", "vivant")
 	var morts: Array = h.call("purge_dead")
-	if morts.size() != 1 or str(morts[0]) != "mort":
+	if morts.size() != 1 or String(morts[0]) != "mort":
 		return "purge attendue du seul pair mort, obtenu : " + str(morts)
 	if int(h.call("peer_count")) != 1:
 		return "un seul pair devrait rester"
@@ -1590,12 +1501,12 @@ func test_borne_delai_et_independance() -> String:
 	if not bool(h.call("is_alive", "b")):
 		return "le pair b (pong il y a 3 s) devrait etre vivant"
 	return ""
+	if bool(h.call("is_alive", "a")):
+		return "le pair a (6 s sans signal, delai 5 s) devrait etre mort"
+	if not bool(h.call("is_alive", "b")):
+		return "le pair b (pong il y a 3 s) devrait etre vivant"
+	return ""
 '@
-Write-FileUtf8 "tests/net_heartbeat_test.gd" $NetHeartbeatTest
-# ---------------------------------------------------------------------------
-# 5. remote_jobs.gd : courtier de taches lourdes (class_name RemoteJobs)
-# ---------------------------------------------------------------------------
-$RemoteJobs = @'
 class_name RemoteJobs
 extends RefCounted
 
@@ -1648,7 +1559,7 @@ func poll() -> int:
 			hr.call("poll")
 			var results: Dictionary = hr.call("results")
 			for cle in results.keys():
-				var tag: String = str(cle)
+				var tag: String = String(cle)
 				if not tag.begins_with("remote_"):
 					continue
 				tag = tag.trim_prefix("remote_")
@@ -1658,7 +1569,7 @@ func poll() -> int:
 				_pending.erase(tag)
 				var r: Variant = results[cle]
 				if typeof(r) == TYPE_DICTIONARY and (r as Dictionary).has("error"):
-					_done.append({"tag": tag, "ok": false, "error": str((r as Dictionary).get("error", "")), "dest": dest})
+					_done.append({"tag": tag, "ok": false, "error": String((r as Dictionary).get("error", "")), "dest": dest})
 				else:
 					_done.append({"tag": tag, "ok": true, "resultat": r, "dest": dest})
 	return _done.size()
@@ -1682,13 +1593,13 @@ func done_count() -> int:
 func has_tag(tag: String) -> bool:
 	## vrai si la tache est encore en attente.
 	return _pending.has(tag.strip_edges())
+	return _done.size()
+
+func has_tag(tag: String) -> bool:
+	## vrai si la tache est encore en attente.
+	return _pending.has(tag.strip_edges())
 '@
 Write-FileUtf8 "addons/mandelkrafter/ai/net/remote_jobs.gd" $RemoteJobs
-
-# ---------------------------------------------------------------------------
-# 6. test_remote_jobs.gd : 7 tests headless
-# ---------------------------------------------------------------------------
-$TestRemote = @'
 extends RefCounted
 
 ## tests du RemoteJobs : soumission synchrone (repli force), tag vide,
@@ -1710,14 +1621,14 @@ func test_submit_sync() -> String:
 	var k: RefCounted = _make_kit()
 	var r: Dictionary = k.call("submit", "tache-a", Callable(self, "_fabrique_chaine"))
 	if not bool(r.get("ok", false)):
-		return "la soumission valide devrait aboutir : " + str(r.get("error", ""))
-	if str(r.get("mode", "")) != "sync":
+		return "la soumission valide devrait aboutir : " + String(r.get("error", ""))
+	if String(r.get("mode", "")) != "sync":
 		return "sans pool (repli force), le mode devrait etre sync"
 	if int(k.call("done_count")) != 1:
 		return "un resultat devrait etre pret"
 	var resultats: Array = k.call("take_results")
 	var e: Dictionary = resultats[0]
-	if str(e.get("tag", "")) != "tache-a" or str(e.get("resultat", "")) != "valeur":
+	if String(e.get("tag", "")) != "tache-a" or String(e.get("resultat", "")) != "valeur":
 		return "le resultat devrait porter le tag et la valeur"
 	return ""
 
@@ -1726,7 +1637,7 @@ func test_tag_vide() -> String:
 	var r: Dictionary = k.call("submit", "  ", Callable(self, "_fabrique_chaine"))
 	if bool(r.get("ok", true)):
 		return "un tag vide devrait etre refuse"
-	if not str(r.get("error", "")).contains("tag"):
+	if not String(r.get("error", "")).contains("tag"):
 		return "l erreur devrait nommer le tag"
 	return ""
 
@@ -1735,7 +1646,7 @@ func test_callable_invalide() -> String:
 	var r: Dictionary = k.call("submit", "tache-b", Callable())
 	if bool(r.get("ok", true)):
 		return "un callable invalide devrait etre refuse"
-	if not str(r.get("error", "")).contains("callable"):
+	if not String(r.get("error", "")).contains("callable"):
 		return "l erreur devrait nommer le callable"
 	return ""
 
@@ -1758,7 +1669,7 @@ func test_plusieurs() -> String:
 	var resultats: Array = k.call("take_results")
 	if resultats.size() != 3:
 		return "3 taches devraient rendre 3 resultats"
-	if str(resultats[0].get("tag", "")) != "un" or str(resultats[2].get("tag", "")) != "trois":
+	if String(resultats[0].get("tag", "")) != "un" or String(resultats[2].get("tag", "")) != "trois":
 		return "l ordre des resultats devrait etre conserve"
 	return ""
 
@@ -1774,6 +1685,11 @@ func test_resultat_dictionnaire() -> String:
 func test_dest() -> String:
 	var k: RefCounted = _make_kit()
 	k.call("submit", "tache-d", Callable(self, "_fabrique_chaine"), 7)
+	var resultats: Array = k.call("take_results")
+	var e: Dictionary = resultats[0]
+	if int(e.get("dest", 0)) != 7:
+		return "le destinataire devrait etre transporte dans le resultat"
+	return ""
 	var resultats: Array = k.call("take_results")
 	var e: Dictionary = resultats[0]
 	if int(e.get("dest", 0)) != 7:

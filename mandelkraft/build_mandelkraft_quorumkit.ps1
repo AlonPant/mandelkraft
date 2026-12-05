@@ -23,7 +23,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_quorum_open(args: Dictionary) -> Dictionary:
-	var sujet: String = str(args.get("sujet", "")).strip_edges()
+	var sujet: String = String(args.get("sujet", "")).strip_edges()
 	if sujet == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "sujet attendu : sujet=<nom>"}
@@ -32,8 +32,8 @@ func _t_quorum_open(args: Dictionary) -> Dictionary:
 	_sauver()
 	return {"ok": true, "resultat": "quorum ouvert : " + sujet + " (" + str(requis) + " voix requises)", "error": ""}
 func _t_quorum_vote(args: Dictionary) -> Dictionary:
-	var sujet: String = str(args.get("sujet", "")).strip_edges()
-	var agent: String = str(args.get("agent", "")).strip_edges()
+	var sujet: String = String(args.get("sujet", "")).strip_edges()
+	var agent: String = String(args.get("agent", "")).strip_edges()
 	if sujet == "" or agent == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "args attendus : sujet=<nom>;agent=<nom>;pour=1|0"}
@@ -47,7 +47,7 @@ func _t_quorum_vote(args: Dictionary) -> Dictionary:
 	_sauver()
 	return {"ok": true, "resultat": "vote enregistre : " + agent, "error": ""}
 func _t_quorum_result(args: Dictionary) -> Dictionary:
-	var sujet: String = str(args.get("sujet", "")).strip_edges()
+	var sujet: String = String(args.get("sujet", "")).strip_edges()
 	if sujet == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "sujet attendu : sujet=<nom>"}
@@ -60,7 +60,7 @@ func _t_quorum_result(args: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	return "quorums : " + str(config.size())
 const ACTIONS: Array = ["quorum_open", "quorum_vote", "quorum_result", "aide", "reset", "version"]
-const METHODS: Dictionary = {"quorum_open": "_t_quorum_open", "quorum_vote": "_t_quorum_vote", "quorum_result": "_t_quorum_result", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+const METHODS: Dictionary = {"quorum_open": "_t_quorum_open", "quorum_vote": "_t_quorum_vote", "quorum_result": "_t_quorum_result", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -78,11 +78,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -101,7 +101,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -142,7 +142,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
@@ -161,36 +161,36 @@ func test_quorum_open() -> String:
 	_wipe()
 	var k: Quorum = Quorum.new("user://t_quorumkit/quorum_open.json")
 	var r: Dictionary = k.run({"sujet": "patch", "requis": "2", "action": "quorum_open"})
-	if not bool(r.get("ok", false)): return "quorum_open : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "quorum_open : " + String(r.get("error", ""))
 	return ""
 func test_quorum_vote() -> String:
 	_wipe()
 	var k: Quorum = Quorum.new("user://t_quorumkit/quorum_vote.json")
 	k.run({"sujet": "patch", "requis": "2"})
 	var r: Dictionary = k.run({"sujet": "patch", "agent": "a", "pour": "1", "action": "quorum_vote"})
-	if not bool(r.get("ok", false)): return "quorum_vote : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "quorum_vote : " + String(r.get("error", ""))
 	return ""
 func test_quorum_result() -> String:
 	_wipe()
 	var k: Quorum = Quorum.new("user://t_quorumkit/quorum_result.json")
 	k.run({"sujet": "patch", "requis": "2"})
 	var r: Dictionary = k.run({"sujet": "patch", "action": "quorum_result"})
-	if not bool(r.get("ok", false)): return "quorum_result : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "quorum_result : " + String(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: Quorum = Quorum.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: Quorum = Quorum.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: Quorum = Quorum.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -230,7 +230,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_quorumkit/persist.json"
 	var k1: Quorum = Quorum.new(chemin)
 	var r: Dictionary = k1.run({"sujet": "patch", "agent": "a", "pour": "1", "action": "quorum_vote"})
-	if not bool(r.get("ok", false)): return "persistence : quorum_vote en echec : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : quorum_vote en echec : " + String(r.get("error", ""))
 	var k2: Quorum = Quorum.new(chemin)
 	if not (bool(k2.config.has("patch"))):
 		return "persistence : etat perdu apres rechargement"

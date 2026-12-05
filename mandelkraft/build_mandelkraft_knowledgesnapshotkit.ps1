@@ -61,12 +61,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_knowledgesnapshot_make(args: Dictionary) -> Dictionary:
 	## fige un instantane : nom, savoirs (liste de chaines) ; empreinte du contenu.
-	var nom: String = str(args.get("nom", ""))
+	var nom: String = String(args.get("nom", ""))
 	var savoirs: Array = args.get("savoirs", [])
 	if nom == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -77,7 +77,7 @@ func _t_knowledgesnapshot_make(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "plafond d instantanes atteint"}
 	var copie: Array = []
 	for s: String in savoirs:
-		copie.append(str(s))
+		copie.append(String(s))
 	var empreinte: String = str(copie).md5_text().substr(0, 8)
 	instantanes[nom] = {"savoirs": copie, "empreinte": empreinte, "date": _horodatage()}
 	_sauver()
@@ -85,8 +85,8 @@ func _t_knowledgesnapshot_make(args: Dictionary) -> Dictionary:
 
 func _t_knowledgesnapshot_diff(args: Dictionary) -> Dictionary:
 	## compare deux instantanes : ajouts et retraits.
-	var a: String = str(args.get("avant", ""))
-	var b: String = str(args.get("apres", ""))
+	var a: String = String(args.get("avant", ""))
+	var b: String = String(args.get("apres", ""))
 	if not instantanes.has(a) or not instantanes.has(b):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane inconnu"}
@@ -132,33 +132,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "knowledgesnapshot_make", "nom": "s1", "savoirs": ["a", "b"]})
-	if not bool(r1.get("ok", false)) or str(r1.get("empreinte", "")) == "":
-		echecs += 1
-		notes.append("instantane attendu")
-	var r2: Dictionary = run({"action": "knowledgesnapshot_make", "nom": "", "savoirs": []})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("nom vide accepte")
-	var r3: Dictionary = run({"action": "knowledgesnapshot_diff", "avant": "s1", "apres": "zz"})
-	if bool(r3.get("ok", true)):
-		echecs += 1
-		notes.append("instantane inconnu accepte")
+var r1: Dictionary = run({"action": "knowledgesnapshot_make", "nom": "s1", "savoirs": ["a", "b"]})
+if not bool(r1.get("ok", false)) or String(r1.get("empreinte", "")) == "":
+	echecs += 1
+	notes.append("instantane attendu")
+var r2: Dictionary = run({"action": "knowledgesnapshot_make", "nom": "", "savoirs": []})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("nom vide accepte")
+var r3: Dictionary = run({"action": "knowledgesnapshot_diff", "avant": "s1", "apres": "zz"})
+if bool(r3.get("ok", true)):
+	echecs += 1
+	notes.append("instantane inconnu accepte")
 	var rex: Dictionary = run({"action": "knowledgesnapshot_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -174,7 +162,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "instantanes": instantanes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("instantanes") and typeof(d["instantanes"]) == TYPE_DICTIONARY:
 		instantanes = d["instantanes"]
@@ -188,7 +176,7 @@ func _t_knowledgesnapshot_export(args: Dictionary) -> Dictionary:
 
 func _t_knowledgesnapshot_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

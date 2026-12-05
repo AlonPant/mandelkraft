@@ -37,7 +37,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_ongoing_define(args: Dictionary) -> Dictionary:
-	var tache: String = str(args.get("tache", "")).strip_edges()
+	var tache: String = String(args.get("tache", "")).strip_edges()
 	if tache == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tache recurrente requise"}
@@ -49,7 +49,7 @@ func _t_ongoing_define(args: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	if config.has("regime"):
 		var r: Dictionary = config["regime"]
-		return "regime actif : " + str(r.get("tache", "?")) + " tous les " + str(int(r.get("frequence_jours", 7))) + " jour(s)"
+		return "regime actif : " + String(r.get("tache", "?")) + " tous les " + str(int(r.get("frequence_jours", 7))) + " jour(s)"
 	return "regime de croisiere non defini"
 
 func version() -> String:
@@ -77,6 +77,7 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
+
 func aide() -> String:
 	return "outils : " + ", ".join(["ongoing_define", "ongoing_stats", "aide", "reset"])
 
@@ -101,7 +102,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -127,6 +128,9 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "OngoingKit v6-66 lot 40 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
+func detail_rapport() -> String:
+	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
+
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -135,7 +139,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

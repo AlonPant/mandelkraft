@@ -43,7 +43,7 @@ func _t_uilog_read(args: Dictionary) -> Dictionary:
 	_sauver()
 	var lignes: Array = []
 	for e: Dictionary in entrees:
-		lignes.append(str(e.get("date", "?")) + " " + str(e.get("evenement", "?")))
+		lignes.append(String(e.get("date", "?")) + " " + String(e.get("evenement", "?")))
 	return {"ok": true, "resultat": "journal (" + str(entrees.size()) + " entree(s)) :" + char(10) + char(10).join(lignes), "error": ""}
 
 func _t_uilog_export(args: Dictionary) -> Dictionary:
@@ -51,7 +51,7 @@ func _t_uilog_export(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": "(aucune interaction a exporter)", "error": ""}
 	var lignes: Array = []
 	for e: Dictionary in entrees:
-		lignes.append(str(e.get("date", "?")) + " " + str(e.get("evenement", "?")))
+		lignes.append(String(e.get("date", "?")) + " " + String(e.get("evenement", "?")))
 	return {"ok": true, "resultat": "journal exporte :" + char(10) + char(10).join(lignes), "error": ""}
 
 func version() -> String:
@@ -104,7 +104,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -141,7 +141,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -177,7 +177,6 @@ func _sauver() -> void:
 func _init() -> void:
 	_charger()
 '@
-$UiLogTest = @'
 # test uilogkit - banc v6-66
 extends RefCounted
 
@@ -186,43 +185,43 @@ var k2: UiLog = UiLog.new()
 func test_uilog_read() -> String:
 	var r: Dictionary = k2.run("uilog_read", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec uilog_read"))
+		return String(r.get("error", "echec uilog_read"))
 	return ""
 
 func test_uilog_export() -> String:
 	var r: Dictionary = k2.run("uilog_export", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec uilog_export"))
+		return String(r.get("error", "echec uilog_export"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec capacites"))
-	if not str(r.get("resultat", "")).contains("plafond"):
+		return String(r.get("error", "echec capacites"))
+	if not String(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not str(r.get("resultat", "")).contains("refus"):
+	if not String(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not str(r.get("resultat", "")).contains("taux"):
+	if not String(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec version"))
+		return String(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec aide"))
+		return String(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec reset"))
+		return String(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -277,6 +276,8 @@ func test_formats() -> String:
 	return ""
 
 func _wipe() -> void:
+	DirAccess.remove_absolute(k2.chemin_fichier)
+
 	DirAccess.remove_absolute(k2.chemin_fichier)
 '@
 

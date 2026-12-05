@@ -38,8 +38,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_tinytask_run(args: Dictionary) -> Dictionary:
-	var texte: String = str(args.get("texte", "")).strip_edges()
-	var tache: String = str(args.get("tache", "verdict")).strip_edges()
+	var texte: String = String(args.get("texte", "")).strip_edges()
+	var tache: String = String(args.get("tache", "verdict")).strip_edges()
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte requis"}
@@ -65,10 +65,10 @@ func _t_tinytask_run(args: Dictionary) -> Dictionary:
 		entrees.pop_at(0)
 	entrees.append({"date": _horodatage(), "tache": tache, "sortie": resultat.substr(0, 80)})
 	_sauver()
-	return {"ok": true, "resultat": resultat + " (micro-modele, repli : " + str(config.get("repli", "modele plus grand")) + ")", "error": ""}
+	return {"ok": true, "resultat": resultat + " (micro-modele, repli : " + String(config.get("repli", "modele plus grand")) + ")", "error": ""}
 
 func _t_tinytask_set(args: Dictionary) -> Dictionary:
-	var modele: String = str(args.get("modele", "")).strip_edges()
+	var modele: String = String(args.get("modele", "")).strip_edges()
 	if modele == "" or modele.length() > 40:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "modele de repli requis (40 car max)"}
@@ -126,7 +126,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -163,7 +163,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -199,7 +199,6 @@ func _sauver() -> void:
 func _init() -> void:
 	_charger()
 '@
-$TinyTaskTest = @'
 # test tinytaskkit - banc v6-66
 extends RefCounted
 
@@ -208,43 +207,43 @@ var k2: TinyTask = TinyTask.new()
 func test_tinytask_run() -> String:
 	var r: Dictionary = k2.run("tinytask_run", {"texte": "ce fichier est bon", "tache": "verdict"})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec tinytask_run"))
+		return String(r.get("error", "echec tinytask_run"))
 	return ""
 
 func test_tinytask_set() -> String:
 	var r: Dictionary = k2.run("tinytask_set", {"modele": "qwen2.5-coder:1.5b"})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec tinytask_set"))
+		return String(r.get("error", "echec tinytask_set"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec capacites"))
-	if not str(r.get("resultat", "")).contains("plafond"):
+		return String(r.get("error", "echec capacites"))
+	if not String(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not str(r.get("resultat", "")).contains("refus"):
+	if not String(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not str(r.get("resultat", "")).contains("taux"):
+	if not String(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec version"))
+		return String(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec aide"))
+		return String(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec reset"))
+		return String(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -299,6 +298,8 @@ func test_formats() -> String:
 	return ""
 
 func _wipe() -> void:
+	DirAccess.remove_absolute(k2.chemin_fichier)
+
 	DirAccess.remove_absolute(k2.chemin_fichier)
 '@
 

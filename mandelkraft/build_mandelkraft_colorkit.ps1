@@ -13,13 +13,13 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Color = @'
-# addons/mandelkrafter/ai/core/colorkit.gd - classe ColorKit - colorkit - INTERFACE - v18b-1096
+# addons/mandelkrafter/ai/core/colorkit.gd - classe Color - colorkit - INTERFACE - v18b-1096
 # INTERFACE : metier historique conserve en classe interne MetierColor,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
 # enrichi v18b-1096 : config cle/valeur, journal horodate borne (64), export d etat
 # JSON, recherche interne, audit, calibrage, 25 tests automatiques.
-class_name ColorKit
+class_name Color
 extends RefCounted
 const PLAFOND: int = 128
 const PROBE: String = "probe alpha|probe beta gamma|probe delta epsilon"
@@ -103,9 +103,9 @@ class MetierColor:
 		return [_canal(p, q, hn + 1.0 / 3.0), _canal(p, q, hn), _canal(p, q, hn - 1.0 / 3.0)]
 
 	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "contraste"))
-		var c1: String = str(args.get("couleur1", args.get("a", "")))
-		var c2: String = str(args.get("couleur2", args.get("b", "#ffffff")))
+		var action: String = String(args.get("action", "contraste"))
+		var c1: String = String(args.get("couleur1", args.get("a", "")))
+		var c2: String = String(args.get("couleur2", args.get("b", "#ffffff")))
 		match action:
 			"contraste":
 				var p1: Array = _parse_hex(c1)
@@ -176,7 +176,7 @@ class MetierColor:
 				var h_base: float = float(hsl_c[0])
 				var s_base: float = clampf(float(hsl_c[1]), 30.0, 90.0)
 				var l_base: float = clampf(float(hsl_c[2]), 30.0, 70.0)
-				var mode_pal: String = str(args.get("mode", "analogique"))
+				var mode_pal: String = String(args.get("mode", "analogique"))
 				var cols_p: PackedStringArray = PackedStringArray()
 				for i in range(n_pal):
 					var h_i: float = h_base
@@ -201,12 +201,12 @@ class MetierColor:
 			echecs += 1
 			notes.append("luminance blanc != 1")
 		var m1: Dictionary = run({"action": "melange", "couleur1": "#000000", "couleur2": "#ffffff", "t": 0.5})
-		if str(m1.get("couleur", "")) != "808080":
+		if String(m1.get("couleur", "")) != "808080":
 			echecs += 1
 			notes.append("melange 50/50 != 808080")
 		var h1: Dictionary = run({"action": "hsl", "couleur1": "#ff0000"})
 		var r1: Dictionary = run({"action": "hex", "h": float(h1.get("h", -1.0)), "s": float(h1.get("s", -1.0)), "l": float(h1.get("l", -1.0))})
-		if str(r1.get("couleur", "")) != "ff0000":
+		if String(r1.get("couleur", "")) != "ff0000":
 			echecs += 1
 			notes.append("aller-retour hex/hsl incorrect")
 		var e1: Dictionary = run({"action": "rgb", "couleur1": "#zzzzzz"})
@@ -304,10 +304,10 @@ class MetierColor2:
 		return [_canal(p, q, hn + 1.0 / 3.0), _canal(p, q, hn), _canal(p, q, hn - 1.0 / 3.0)]
 
 	func run(args: Dictionary) -> Dictionary:
-		var base: Array = _parse_hex(str(args.get("couleur", args.get("couleur1", "#336699"))))
+		var base: Array = _parse_hex(String(args.get("couleur", args.get("couleur1", "#336699"))))
 		if base.is_empty():
 			return {"ok": false, "error": "couleur hex invalide (format #rrggbb)"}
-		var mode_txt: String = str(args.get("mode", "sombre")).to_lower()
+		var mode_txt: String = String(args.get("mode", "sombre")).to_lower()
 		var clair: bool = mode_txt.begins_with("clair") or mode_txt.begins_with("light")
 		var hsl: Array = _rgb_vers_hsl(base)
 		var h: float = float(hsl[0])
@@ -345,8 +345,8 @@ class MetierColor2:
 			"texte_sur_primaire": _hex_de(texte_primaire),
 			"accent": _hex_de(accent)
 		}
-		var ratio_tf: float = _ratio(_parse_hex(str(couleurs["texte"])), _parse_hex(str(couleurs["fond"])))
-		var ratio_tp: float = _ratio(_parse_hex(str(couleurs["texte_sur_primaire"])), primaire)
+		var ratio_tf: float = _ratio(_parse_hex(String(couleurs["texte"])), _parse_hex(String(couleurs["fond"])))
+		var ratio_tp: float = _ratio(_parse_hex(String(couleurs["texte_sur_primaire"])), primaire)
 		var txt: String = "theme " + ("clair" if clair else "sombre") + " 9 couleurs, contraste texte/fond %.2f : 1" % ratio_tf
 		return {"ok": true, "mode": ("clair" if clair else "sombre"), "couleurs": couleurs, "contrastes": {"texte_fond": snappedf(ratio_tf, 0.01), "texte_primaire": snappedf(ratio_tp, 0.01)}, "resultat": txt}
 
@@ -361,13 +361,13 @@ class MetierColor2:
 		if not bool(clair.get("ok", false)) or (clair.get("couleurs", {}) as Dictionary).size() != 9:
 			echecs += 1
 			notes.append("clair : theme incomplet")
-		var lf: float = _luminance(_parse_hex(str((sombre.get("couleurs", {}) as Dictionary).get("fond", "#000000"))))
-		var lt: float = _luminance(_parse_hex(str((sombre.get("couleurs", {}) as Dictionary).get("texte", "#ffffff"))))
+		var lf: float = _luminance(_parse_hex(String((sombre.get("couleurs", {}) as Dictionary).get("fond", "#000000"))))
+		var lt: float = _luminance(_parse_hex(String((sombre.get("couleurs", {}) as Dictionary).get("texte", "#ffffff"))))
 		if lf >= lt:
 			echecs += 1
 			notes.append("sombre : fond plus clair que le texte")
-		lf = _luminance(_parse_hex(str((clair.get("couleurs", {}) as Dictionary).get("fond", "#ffffff"))))
-		lt = _luminance(_parse_hex(str((clair.get("couleurs", {}) as Dictionary).get("texte", "#000000"))))
+		lf = _luminance(_parse_hex(String((clair.get("couleurs", {}) as Dictionary).get("fond", "#ffffff"))))
+		lt = _luminance(_parse_hex(String((clair.get("couleurs", {}) as Dictionary).get("texte", "#000000"))))
 		if lf <= lt:
 			echecs += 1
 			notes.append("clair : fond plus sombre que le texte")
@@ -375,7 +375,7 @@ class MetierColor2:
 		if float(ct.get("texte_fond", 0.0)) < 4.5:
 			echecs += 1
 			notes.append("sombre : contraste texte/fond < 4.5")
-		var tp: String = str((sombre.get("couleurs", {}) as Dictionary).get("texte_sur_primaire", ""))
+		var tp: String = String((sombre.get("couleurs", {}) as Dictionary).get("texte_sur_primaire", ""))
 		if tp != "000000" and tp != "ffffff":
 			echecs += 1
 			notes.append("texte_sur_primaire : ni noir ni blanc")
@@ -399,27 +399,27 @@ func _t_color_run(args: Dictionary) -> Dictionary:
 	var cles: Array = ["couleur1", "couleur2"]
 	var i: int = 0
 	while i < cles.size():
-		if args.has(str(cles[i])):
-			a[str(cles[i])] = args[str(cles[i])]
+		if args.has(String(cles[i])):
+			a[String(cles[i])] = args[String(cles[i])]
 			i += 1
 		else:
-			a[str(cles[i])] = defauts[str(cles[i])]
+			a[String(cles[i])] = defauts[String(cles[i])]
 			i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("color_run : ok")
-	var rep: String = str(r.get("resultat", ""))
+	var rep: String = String(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = str(rk[ri])
+			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "color_run : " + rn + " = " + str(r[rk[ri]])
+				var rv: String = "color_run : " + rn + " = " + String(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_color_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierColor2 = MetierColor2.new()
 	var a: Dictionary = {}
@@ -427,27 +427,27 @@ func _t_color_bilan(args: Dictionary) -> Dictionary:
 	var cles: Array = ["couleur", "mode"]
 	var i: int = 0
 	while i < cles.size():
-		if args.has(str(cles[i])):
-			a[str(cles[i])] = args[str(cles[i])]
+		if args.has(String(cles[i])):
+			a[String(cles[i])] = args[String(cles[i])]
 			i += 1
 		else:
-			a[str(cles[i])] = defauts[str(cles[i])]
+			a[String(cles[i])] = defauts[String(cles[i])]
 			i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("color_bilan : ok")
-	var rep: String = str(r.get("resultat", ""))
+	var rep: String = String(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = str(rk[ri])
+			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "color_bilan : " + rn + " = " + str(r[rk[ri]])
+				var rv: String = "color_bilan : " + rn + " = " + String(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -475,8 +475,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : color_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : color_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
+	var va: String = String(ra.get("resultat", ""))
+	var vb: String = String(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -485,7 +485,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = str(args.get("probe", PROBE)).strip_edges()
+	var brut: String = String(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -494,11 +494,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = str(morceaux[cg])
+		var tok: String = String(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if str(ws[wi]) != "":
+			if String(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -513,11 +513,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["color_run", "color_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"color_run": "_t_color_run", "color_bilan": "_t_color_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = str(args.get("cle", "")).strip_edges()
+	var cle: String = String(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = str(args.get("valeur", ""))
+	var valeur: String = String(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -533,14 +533,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + str(journal[i]))
+		lignes.append(str(i + 1) + " : " + String(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = str(args.get("motif", "")).strip_edges()
+	var motif: String = String(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -584,12 +584,12 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -615,7 +615,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -627,15 +627,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "color_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

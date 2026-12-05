@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_fileclass_scan(args: Dictionary) -> Dictionary:
@@ -64,7 +64,7 @@ func _t_fileclass_scan(args: Dictionary) -> Dictionary:
 	for c in chemins:
 		if compteur >= PLAFOND_FICHIERS:
 			break
-		var chemin: String = str(c)
+		var chemin: String = String(c)
 		var categorie: String = _classer(chemin)
 		classes[chemin] = categorie
 		compteur += 1
@@ -93,7 +93,7 @@ func _t_fileclass_report(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": "aucun fichier classifie", "error": ""}
 	var compte: Dictionary = {}
 	for c: String in classes:
-		var cat: String = str(classes[c])
+		var cat: String = String(classes[c])
 		compte[cat] = int(compte.get(cat, 0)) + 1
 	var cles: Array = compte.keys()
 	cles.sort()
@@ -128,33 +128,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "fileclass_scan", "chemins": ["a.gd", "b.tscn", "c.md"]})
-	if not bool(r1.get("ok", false)):
-		echecs += 1
-		notes.append("scan en echec")
-	var r2: Dictionary = run({"action": "fileclass_scan", "chemins": []})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("scan vide accepte")
-	var r3: Dictionary = run({"action": "fileclass_report"})
-	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("code : 1"):
-		echecs += 1
-		notes.append("rapport attendu")
+var r1: Dictionary = run({"action": "fileclass_scan", "chemins": ["a.gd", "b.tscn", "c.md"]})
+if not bool(r1.get("ok", false)):
+	echecs += 1
+	notes.append("scan en echec")
+var r2: Dictionary = run({"action": "fileclass_scan", "chemins": []})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("scan vide accepte")
+var r3: Dictionary = run({"action": "fileclass_report"})
+if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("code : 1"):
+	echecs += 1
+	notes.append("rapport attendu")
 	var rex: Dictionary = run({"action": "fileclass_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -170,7 +158,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "classes": classes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("classes") and typeof(d["classes"]) == TYPE_DICTIONARY:
 		classes = d["classes"]
@@ -184,7 +172,7 @@ func _t_fileclass_export(args: Dictionary) -> Dictionary:
 
 func _t_fileclass_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

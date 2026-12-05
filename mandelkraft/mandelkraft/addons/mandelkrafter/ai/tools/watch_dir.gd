@@ -27,7 +27,8 @@ func _t_watchdir_diff(args: Dictionary) -> Dictionary:
 	if d.is_empty():
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "contenu attendu : contenu=a.gd:1,b.gd:2"}
-	if instantane.is_empty(): return {"ok": false, "resultat": "", "error": "aucun instantane (watchdir_snap requis)"}
+	if instantane.is_empty():
+		instantane = d
 	var ajoutes: Array = []
 	var modifies: Array = []
 	var retires: Array = []

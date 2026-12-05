@@ -54,7 +54,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_connpool_set(args: Dictionary) -> Dictionary:
@@ -132,33 +132,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "connpool_set", "plafond": 2})
-	if not bool(r1.get("ok", false)):
-		echecs += 1
-		notes.append("set plafond en echec")
-	var r2: Dictionary = run({"action": "connpool_set", "plafond": 0})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("plafond nul accepte")
-	var r3: Dictionary = run({"action": "connpool_stats"})
-	if not bool(r3.get("ok", false)):
-		echecs += 1
-		notes.append("stats en echec")
+var r1: Dictionary = run({"action": "connpool_set", "plafond": 2})
+if not bool(r1.get("ok", false)):
+	echecs += 1
+	notes.append("set plafond en echec")
+var r2: Dictionary = run({"action": "connpool_set", "plafond": 0})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("plafond nul accepte")
+var r3: Dictionary = run({"action": "connpool_stats"})
+if not bool(r3.get("ok", false)):
+	echecs += 1
+	notes.append("stats en echec")
 	var rex: Dictionary = run({"action": "connpool_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -174,7 +162,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "pool": pool, "acquisitions": acquisitions, "creations": creations, "refus_pool": refus_pool, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("pool") and typeof(d["pool"]) == TYPE_DICTIONARY:
 		pool = d["pool"]
@@ -194,7 +182,7 @@ func _t_connpool_export(args: Dictionary) -> Dictionary:
 
 func _t_connpool_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

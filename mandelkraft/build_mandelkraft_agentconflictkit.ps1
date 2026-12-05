@@ -61,18 +61,18 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_agentconflict_check(args: Dictionary) -> Dictionary:
 	## declare un verrou : agent, fichier, priorite ; signale le conflit si le fichier est deja verrouille.
-	var agent: String = str(args.get("agent", ""))
-	var fichier: String = str(args.get("fichier", ""))
+	var agent: String = String(args.get("agent", ""))
+	var fichier: String = String(args.get("fichier", ""))
 	if agent == "" or fichier == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "agent ou fichier manquant"}
 	var priorite: int = int(args.get("priorite", 1))
-	var conflit: bool = verrous.has(fichier) and str(verrous[fichier].get("agent", "")) != agent
+	var conflit: bool = verrous.has(fichier) and String(verrous[fichier].get("agent", "")) != agent
 	verrous[fichier] = {"agent": agent, "priorite": priorite, "ordre": entrees.size()}
 	entrees.append({"agent": agent, "fichier": fichier, "priorite": priorite})
 	_sauver()
@@ -83,13 +83,13 @@ func _t_agentconflict_check(args: Dictionary) -> Dictionary:
 
 func _t_agentconflict_resolve(args: Dictionary) -> Dictionary:
 	## arbitre un fichier : gagnant = priorite la plus haute, puis premier arrive.
-	var fichier: String = str(args.get("fichier", ""))
+	var fichier: String = String(args.get("fichier", ""))
 	if fichier == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "fichier manquant"}
 	var candidats: Array = []
 	for e: Dictionary in entrees:
-		if str(e.get("fichier", "")) == fichier:
+		if String(e.get("fichier", "")) == fichier:
 			candidats.append(e)
 	if candidats.is_empty():
 		return {"ok": false, "resultat": "", "error": "aucun verrou sur ce fichier"}
@@ -101,10 +101,10 @@ func _t_agentconflict_resolve(args: Dictionary) -> Dictionary:
 		for c: Dictionary in candidats:
 			if int(c.get("priorite", 0)) == int(gagnant.get("priorite", 0)) and entrees.find(c) < entrees.find(gagnant):
 				gagnant = c
-	journal.append(_horodatage() + " arbitrage " + fichier + " -> " + str(gagnant.get("agent", "")))
+	journal.append(_horodatage() + " arbitrage " + fichier + " -> " + String(gagnant.get("agent", "")))
 	verrous.erase(fichier)
 	_sauver()
-	return {"ok": true, "resultat": "gagnant : " + str(gagnant.get("agent", "")) + " sur " + fichier, "error": "", "gagnant": gagnant}
+	return {"ok": true, "resultat": "gagnant : " + String(gagnant.get("agent", "")) + " sur " + fichier, "error": "", "gagnant": gagnant}
 
 const ACTIONS: Array = ["agentconflict_check", "agentconflict_resolve", "agentconflict_export", "agentconflict_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"agentconflict_check": "_t_agentconflict_check", "agentconflict_resolve": "_t_agentconflict_resolve", "agentconflict_export": "_t_agentconflict_export", "agentconflict_import": "_t_agentconflict_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
@@ -134,33 +134,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "agentconflict_check", "agent": "a", "fichier": "f.gd", "priorite": 1})
-	if not bool(r1.get("ok", false)) or bool(r1.get("conflit", true)):
-		echecs += 1
-		notes.append("premier verrou sans conflit attendu")
-	var r2: Dictionary = run({"action": "agentconflict_check", "agent": "b", "fichier": "f.gd", "priorite": 2})
-	if not bool(r2.get("ok", false)) or not bool(r2.get("conflit", false)):
-		echecs += 1
-		notes.append("conflit attendu")
-	var r3: Dictionary = run({"action": "agentconflict_check", "agent": "", "fichier": ""})
-	if bool(r3.get("ok", true)):
-		echecs += 1
-		notes.append("agent vide accepte")
+var r1: Dictionary = run({"action": "agentconflict_check", "agent": "a", "fichier": "f.gd", "priorite": 1})
+if not bool(r1.get("ok", false)) or bool(r1.get("conflit", true)):
+	echecs += 1
+	notes.append("premier verrou sans conflit attendu")
+var r2: Dictionary = run({"action": "agentconflict_check", "agent": "b", "fichier": "f.gd", "priorite": 2})
+if not bool(r2.get("ok", false)) or not bool(r2.get("conflit", false)):
+	echecs += 1
+	notes.append("conflit attendu")
+var r3: Dictionary = run({"action": "agentconflict_check", "agent": "", "fichier": ""})
+if bool(r3.get("ok", true)):
+	echecs += 1
+	notes.append("agent vide accepte")
 	var rex: Dictionary = run({"action": "agentconflict_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -176,7 +164,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "verrous": verrous, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("verrous") and typeof(d["verrous"]) == TYPE_DICTIONARY:
 		verrous = d["verrous"]
@@ -192,7 +180,7 @@ func _t_agentconflict_export(args: Dictionary) -> Dictionary:
 
 func _t_agentconflict_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

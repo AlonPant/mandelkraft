@@ -58,16 +58,16 @@ func chemin_de(racine: Node, cible: Node) -> String:
 	var morceaux: Array = []
 	var courant: Node = cible
 	while courant != null and courant != racine:
-		morceaux.push_front(str(courant.get("name")))
+		morceaux.push_front(String(courant.get("name")))
 		courant = courant.get_parent()
 	if courant != racine:
 		return ""
-	morceaux.push_front(str(racine.get("name")))
+	morceaux.push_front(String(racine.get("name")))
 	var chemin: String = ""
 	for i: int in range(morceaux.size()):
 		if i > 0:
 			chemin = chemin + "/"
-		chemin = chemin + str(morceaux[i])
+		chemin = chemin + String(morceaux[i])
 	return chemin
 
 func profondeur_de(racine: Node, cible: Node) -> int:
@@ -88,7 +88,7 @@ func inspect_node(noeud: Node) -> Dictionary:
 	if noeud == null:
 		return {}
 	var info: Dictionary = {}
-	info["nom"] = str(noeud.get("name"))
+	info["nom"] = String(noeud.get("name"))
 	info["classe"] = noeud.get_class()
 	info["enfants"] = noeud.get_child_count()
 	info["script"] = noeud.get_script() != null
@@ -144,7 +144,7 @@ func cherche(racine: Node, fragment: String, classe: String) -> Array:
 func _cherche_rec(noeud: Node, fragment: String, classe: String, trouves: Array) -> void:
 	if trouves.size() >= 100:
 		return
-	var nom_ok: bool = fragment == "" or str(noeud.get("name")).to_lower().contains(fragment.to_lower())
+	var nom_ok: bool = fragment == "" or String(noeud.get("name")).to_lower().contains(fragment.to_lower())
 	var classe_ok: bool = classe == "" or noeud.get_class() == classe
 	if nom_ok and classe_ok:
 		trouves.append(noeud)
@@ -162,14 +162,14 @@ func _dupliques_rec(noeud: Node, chemin: String, res: Array) -> void:
 	var noms: Dictionary = {}
 	for i: int in range(noeud.get_child_count()):
 		var enfant: Node = noeud.get_child(i)
-		var nom: String = str(enfant.get("name"))
+		var nom: String = String(enfant.get("name"))
 		if noms.has(nom):
 			if int(noms[nom]) == 1:
 				res.append(chemin + "/" + nom)
 			noms[nom] = int(noms[nom]) + 1
 		else:
 			noms[nom] = 1
-		var ici: String = str(noeud.get("name")) if chemin == "" else chemin + "/" + str(noeud.get("name"))
+		var ici: String = String(noeud.get("name")) if chemin == "" else chemin + "/" + String(noeud.get("name"))
 		_dupliques_rec(enfant, ici, res)
 
 func scripts_attaches(racine: Node) -> Array:
@@ -180,7 +180,7 @@ func scripts_attaches(racine: Node) -> Array:
 	return res
 
 func _scripts_rec(noeud: Node, chemin: String, res: Array) -> void:
-	var ici: String = str(noeud.get("name")) if chemin == "" else chemin + "/" + str(noeud.get("name"))
+	var ici: String = String(noeud.get("name")) if chemin == "" else chemin + "/" + String(noeud.get("name"))
 	if noeud.get_script() != null:
 		res.append(ici)
 	for i: int in range(noeud.get_child_count()):
@@ -194,7 +194,7 @@ func enfants_nombreux(racine: Node, seuil: int) -> Array:
 	return res
 
 func _enfants_rec(noeud: Node, chemin: String, seuil: int, res: Array) -> void:
-	var ici: String = str(noeud.get("name")) if chemin == "" else chemin + "/" + str(noeud.get("name"))
+	var ici: String = String(noeud.get("name")) if chemin == "" else chemin + "/" + String(noeud.get("name"))
 	if noeud.get_child_count() > seuil:
 		res.append({"chemin": ici, "enfants": noeud.get_child_count()})
 	for i: int in range(noeud.get_child_count()):
@@ -209,7 +209,7 @@ func resume(racine: Node) -> String:
 	var meilleur: int = -1
 	var cles: Array = classes.keys()
 	for i: int in range(cles.size()):
-		var cle: String = str(cles[i])
+		var cle: String = String(cles[i])
 		if int(classes[cle]) > meilleur:
 			meilleur = int(classes[cle])
 			top = cle
@@ -227,7 +227,7 @@ func export_report(racine: Node) -> String:
 	var cles: Array = classes.keys()
 	cles.sort()
 	for i: int in range(cles.size()):
-		var cle: String = str(cles[i])
+		var cle: String = String(cles[i])
 		lignes.append("  " + cle + " : " + str(int(classes[cle])))
 	return "\n".join(PackedStringArray(lignes))
 
@@ -264,10 +264,10 @@ func test_inspect_node2d() -> String:
 	var racine: Node = _arbre()
 	var insp: SceneInspector = SceneInspector.new()
 	var info: Dictionary = insp.inspect_node(racine.get_child(0))
-	if str(info["classe"]) != "Node2D":
+	if String(info["classe"]) != "Node2D":
 		return "classe attendue Node2D"
 	var props: Dictionary = info["proprietes"]
-	if not str(props["position"]).contains("3"):
+	if not String(props["position"]).contains("3"):
 		return "position Node2D non extraite"
 	racine.free()
 	return ""
@@ -328,7 +328,7 @@ func test_noms_dupliques() -> String:
 	var res: Array = insp.noms_dupliques(racine)
 	if res.size() != 1:
 		return "un nom duplique attendu, obtenus " + str(res.size())
-	if not str(res[0]).contains("Twin"):
+	if not String(res[0]).contains("Twin"):
 		return "duplique attendu Twin"
 	racine.free()
 	return ""
@@ -356,7 +356,7 @@ func test_scripts_attaches() -> String:
 		return ""
 	if res.size() != 1:
 		return "un script attache attendu, obtenus " + str(res.size())
-	if not str(res[0]).contains("Equipe"):
+	if not String(res[0]).contains("Equipe"):
 		return "script attache attendu sur Equipe"
 	enfant.free()
 	racine.free()

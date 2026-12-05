@@ -38,7 +38,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_uiflow_goto(args: Dictionary) -> Dictionary:
-	var ecran: String = str(args.get("ecran", "")).strip_edges()
+	var ecran: String = String(args.get("ecran", "")).strip_edges()
 	if not ECRANS.has(ecran):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "ecran inconnu : " + ecran + " (ecrans : " + ", ".join(ECRANS) + ")"}
@@ -55,7 +55,7 @@ func _t_uiflow_back(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "pas d ecran precedent dans l historique"}
 	entrees.pop_at(entrees.size() - 1)
 	var precedent: Dictionary = entrees[entrees.size() - 1]
-	var ecran: String = str(precedent.get("ecran", ""))
+	var ecran: String = String(precedent.get("ecran", ""))
 	config["courant"] = ecran
 	_sauver()
 	return {"ok": true, "resultat": "retour a l ecran : " + ecran, "error": ""}
@@ -110,7 +110,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -147,7 +147,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -183,7 +183,6 @@ func _sauver() -> void:
 func _init() -> void:
 	_charger()
 '@
-$UiFlowTest = @'
 # test uiflowkit - banc v6-66
 extends RefCounted
 
@@ -192,49 +191,49 @@ var k2: UiFlow = UiFlow.new()
 func test_uiflow_goto() -> String:
 	var r: Dictionary = k2.run("uiflow_goto", {"ecran": "editeur"})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec uiflow_goto"))
+		return String(r.get("error", "echec uiflow_goto"))
 	return ""
 
 func test_uiflow_back() -> String:
 	var setup: Dictionary = k2.run("uiflow_goto;ecran=editeur", {})
 	if not bool(setup.get("ok", false)):
 		return "setup uiflow_goto;ecran=editeur en echec"
-	var setup2: Dictionary = k2.run("uiflow_goto;ecran=apercu", {})
+	var setup: Dictionary = k2.run("uiflow_goto;ecran=apercu", {})
 	if not bool(setup.get("ok", false)):
 		return "setup uiflow_goto;ecran=apercu en echec"
 	var r: Dictionary = k2.run("uiflow_back", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec uiflow_back"))
+		return String(r.get("error", "echec uiflow_back"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec capacites"))
-	if not str(r.get("resultat", "")).contains("plafond"):
+		return String(r.get("error", "echec capacites"))
+	if not String(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not str(r.get("resultat", "")).contains("refus"):
+	if not String(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not str(r.get("resultat", "")).contains("taux"):
+	if not String(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec version"))
+		return String(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec aide"))
+		return String(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec reset"))
+		return String(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -289,6 +288,8 @@ func test_formats() -> String:
 	return ""
 
 func _wipe() -> void:
+	DirAccess.remove_absolute(k2.chemin_fichier)
+
 	DirAccess.remove_absolute(k2.chemin_fichier)
 '@
 

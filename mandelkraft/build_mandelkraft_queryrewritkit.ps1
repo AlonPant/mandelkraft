@@ -52,13 +52,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_queryrewrit_rewrite(args: Dictionary) -> Dictionary:
 	## reecrit une requete selon une reformulation declaree et compte l adoption.
-	var requete: String = str(args.get("requete", "")).strip_edges()
-	var type: String = str(args.get("type", "")).strip_edges()
+	var requete: String = String(args.get("requete", "")).strip_edges()
+	var type: String = String(args.get("type", "")).strip_edges()
 	var adopte: bool = bool(args.get("adopte", false))
 	if requete == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -134,33 +134,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "queryrewrit_rewrite", "requete": "bug rendu", "type": "expansion"})
-	if not bool(r1.get("ok", false)) or not str(r1.get("reecrite", "")).contains("details"):
-		echecs += 1
-		notes.append("expansion attendue")
-	var r2: Dictionary = run({"action": "queryrewrit_rewrite", "requete": "x", "type": "magie"})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("type inconnu accepte")
-	var r3: Dictionary = run({"action": "queryrewrit_stats"})
-	if not bool(r3.get("ok", false)):
-		echecs += 1
-		notes.append("stats en echec")
+var r1: Dictionary = run({"action": "queryrewrit_rewrite", "requete": "bug rendu", "type": "expansion"})
+if not bool(r1.get("ok", false)) or not String(r1.get("reecrite", "")).contains("details"):
+	echecs += 1
+	notes.append("expansion attendue")
+var r2: Dictionary = run({"action": "queryrewrit_rewrite", "requete": "x", "type": "magie"})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("type inconnu accepte")
+var r3: Dictionary = run({"action": "queryrewrit_stats"})
+if not bool(r3.get("ok", false)):
+	echecs += 1
+	notes.append("stats en echec")
 	var rex: Dictionary = run({"action": "queryrewrit_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -176,7 +164,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "reformulations": reformulations, "stats_adoption": stats_adoption, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("reformulations") and typeof(d["reformulations"]) == TYPE_DICTIONARY:
 		reformulations = d["reformulations"]
@@ -192,7 +180,7 @@ func _t_queryrewrit_export(args: Dictionary) -> Dictionary:
 
 func _t_queryrewrit_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

@@ -56,13 +56,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_feedbackweight_update(args: Dictionary) -> Dictionary:
 	## met a jour le poids d une lecon : confirme fait monter, infirme fait descendre.
-	var texte: String = str(args.get("texte", "")).strip_edges()
-	var event: String = str(args.get("event", "")).strip_edges()
+	var texte: String = String(args.get("texte", "")).strip_edges()
+	var event: String = String(args.get("event", "")).strip_edges()
 	var pas: int = int(args.get("pas", PAS_DEFAUT))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -78,7 +78,7 @@ func _t_feedbackweight_update(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var l: Dictionary = lecons[c] as Dictionary
-		if str(l.get("texte", "")) == texte:
+		if String(l.get("texte", "")) == texte:
 			lid = c
 			break
 	if lid == "":
@@ -105,11 +105,11 @@ func _t_feedbackweight_list(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var l: Dictionary = lecons[c] as Dictionary
-		liste.append({"id": c, "texte": str(l.get("texte", "")), "poids": int(l.get("poids", 0))})
+		liste.append({"id": c, "texte": String(l.get("texte", "")), "poids": int(l.get("poids", 0))})
 	liste.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["poids"]) > int(b["poids"]))
 	var lignes: Array = []
 	for e: Dictionary in liste:
-		lignes.append(str(e["id"]) + " (" + str(int(e["poids"])) + ") : " + str(e["texte"]))
+		lignes.append(String(e["id"]) + " (" + str(int(e["poids"])) + ") : " + String(e["texte"]))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 func _t_feedbackweight_decay(args: Dictionary) -> Dictionary:
@@ -154,33 +154,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "feedbackweight_update", "texte": "toujours tester", "event": "confirme"})
-	if not bool(r1.get("ok", false)) or int(r1.get("poids", 0)) != POIDS_DEFAUT + PAS_DEFAUT:
-		echecs += 1
-		notes.append("confirmation attendue")
-	var r2: Dictionary = run({"action": "feedbackweight_update", "texte": "x", "event": "peutetre"})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("event inconnu accepte")
-	var r3: Dictionary = run({"action": "feedbackweight_list"})
-	if not bool(r3.get("ok", false)):
-		echecs += 1
-		notes.append("list en echec")
+var r1: Dictionary = run({"action": "feedbackweight_update", "texte": "toujours tester", "event": "confirme"})
+if not bool(r1.get("ok", false)) or int(r1.get("poids", 0)) != POIDS_DEFAUT + PAS_DEFAUT:
+	echecs += 1
+	notes.append("confirmation attendue")
+var r2: Dictionary = run({"action": "feedbackweight_update", "texte": "x", "event": "peutetre"})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("event inconnu accepte")
+var r3: Dictionary = run({"action": "feedbackweight_list"})
+if not bool(r3.get("ok", false)):
+	echecs += 1
+	notes.append("list en echec")
 	var rex: Dictionary = run({"action": "feedbackweight_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -196,7 +184,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "lecons": lecons, "compteur": compteur, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("lecons") and typeof(d["lecons"]) == TYPE_DICTIONARY:
 		lecons = d["lecons"]
@@ -212,7 +200,7 @@ func _t_feedbackweight_export(args: Dictionary) -> Dictionary:
 
 func _t_feedbackweight_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

@@ -23,8 +23,8 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_updatefeed_publish(args: Dictionary) -> Dictionary:
-	var version: String = str(args.get("version", "")).strip_edges()
-	var empreinte: String = str(args.get("empreinte", "")).strip_edges()
+	var version: String = String(args.get("version", "")).strip_edges()
+	var empreinte: String = String(args.get("empreinte", "")).strip_edges()
 	if version == "" or empreinte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "args attendus : version=<semver>;empreinte=<sha>"}
@@ -35,18 +35,18 @@ func _t_updatefeed_publish(args: Dictionary) -> Dictionary:
 	_sauver()
 	return {"ok": true, "resultat": "version " + version + " publiee (" + empreinte + ")", "error": ""}
 func _t_updatefeed_check(args: Dictionary) -> Dictionary:
-	var empreinte: String = str(args.get("empreinte", "")).strip_edges()
+	var empreinte: String = String(args.get("empreinte", "")).strip_edges()
 	if empreinte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "empreinte attendue : empreinte=<sha>"}
 	if not config.has("derniere"): return {"ok": true, "resultat": "aucune version publiee", "error": ""}
 	var derniere: Dictionary = config["derniere"]
-	if str(derniere["empreinte"]) == empreinte: return {"ok": true, "resultat": "a jour (" + str(derniere["version"]) + ")", "error": ""}
-	return {"ok": true, "resultat": "mise a jour disponible : " + str(derniere["version"]), "error": ""}
+	if String(derniere["empreinte"]) == empreinte: return {"ok": true, "resultat": "a jour (" + String(derniere["version"]) + ")", "error": ""}
+	return {"ok": true, "resultat": "mise a jour disponible : " + String(derniere["version"]), "error": ""}
 func detail_rapport() -> String:
 	return "publications : " + str(entrees.size()) + "/" + str(PLAFOND)
 const ACTIONS: Array = ["updatefeed_publish", "updatefeed_check", "aide", "reset", "version"]
-const METHODS: Dictionary = {"updatefeed_publish": "_t_updatefeed_publish", "updatefeed_check": "_t_updatefeed_check", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+const METHODS: Dictionary = {"updatefeed_publish": "_t_updatefeed_publish", "updatefeed_check": "_t_updatefeed_check", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -64,11 +64,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -87,7 +87,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -129,7 +129,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
@@ -148,29 +148,29 @@ func test_updatefeed_publish() -> String:
 	_wipe()
 	var k: UpdateFeed = UpdateFeed.new("user://t_updatefeedkit/updatefeed_publish.json")
 	var r: Dictionary = k.run({"version": "1.0.1", "empreinte": "abc", "action": "updatefeed_publish"})
-	if not bool(r.get("ok", false)): return "updatefeed_publish : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "updatefeed_publish : " + String(r.get("error", ""))
 	return ""
 func test_updatefeed_check() -> String:
 	_wipe()
 	var k: UpdateFeed = UpdateFeed.new("user://t_updatefeedkit/updatefeed_check.json")
 	k.run({"version": "1.0.1", "empreinte": "abc"})
 	var r: Dictionary = k.run({"empreinte": "abc", "action": "updatefeed_check"})
-	if not bool(r.get("ok", false)): return "updatefeed_check : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "updatefeed_check : " + String(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: UpdateFeed = UpdateFeed.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: UpdateFeed = UpdateFeed.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: UpdateFeed = UpdateFeed.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -210,7 +210,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_updatefeedkit/persist.json"
 	var k1: UpdateFeed = UpdateFeed.new(chemin)
 	var r: Dictionary = k1.run({"version": "1.0.1", "empreinte": "abc", "action": "updatefeed_publish"})
-	if not bool(r.get("ok", false)): return "persistence : updatefeed_publish en echec : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : updatefeed_publish en echec : " + String(r.get("error", ""))
 	var k2: UpdateFeed = UpdateFeed.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

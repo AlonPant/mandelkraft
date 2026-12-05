@@ -37,7 +37,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_pageguard_register(args: Dictionary) -> Dictionary:
-	var nom: String = str(args.get("nom", "")).strip_edges()
+	var nom: String = String(args.get("nom", "")).strip_edges()
 	if nom == "" or nom.length() > 40:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "nom requis (40 car max)"}
@@ -45,7 +45,7 @@ func _t_pageguard_register(args: Dictionary) -> Dictionary:
 	var registre: Dictionary = config.get("registre", {})
 	if registre.size() >= PLAFOND and not registre.has(nom):
 		var anciens: Array = registre.keys()
-		registre.erase(str(anciens[0]))
+		registre.erase(String(anciens[0]))
 	registre[nom] = {"priorite": priorite, "evictions": 0}
 	config["registre"] = registre
 	_sauver()
@@ -86,6 +86,7 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
+
 func aide() -> String:
 	return "outils : " + ", ".join(["pageguard_register", "pageguard_status", "aide", "reset"])
 
@@ -110,7 +111,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -136,6 +137,9 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "PageGuard v6-66 lot 31 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
+func detail_rapport() -> String:
+	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
+
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -144,7 +148,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

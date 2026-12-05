@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _canal(v: int) -> int:
@@ -63,8 +63,8 @@ func _canal(v: int) -> int:
 
 func _t_colorscale_sample(args: Dictionary) -> Dictionary:
 	## echantillonne une echelle : hex depart, hex arrivee, nombre de points.
-	var depart: String = str(args.get("depart", ""))
-	var arrivee: String = str(args.get("arrivee", ""))
+	var depart: String = String(args.get("depart", ""))
+	var arrivee: String = String(args.get("arrivee", ""))
 	var nombre: int = int(args.get("nombre", 5))
 	if depart.length() != 6 or arrivee.length() != 6:
 		stats["refus"] = int(stats["refus"]) + 1
@@ -117,33 +117,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "colorscale_sample", "depart": "000000", "arrivee": "ffffff", "nombre": 3})
-	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("000000"):
-		echecs += 1
-		notes.append("echelle attendue")
-	var r2: Dictionary = run({"action": "colorscale_sample", "depart": "zz", "arrivee": "ffffff", "nombre": 3})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("hex invalide accepte")
-	var r3: Dictionary = run({"action": "colorscale_sample", "depart": "000000", "arrivee": "ffffff", "nombre": 1})
-	if bool(r3.get("ok", true)):
-		echecs += 1
-		notes.append("nombre trop petit accepte")
+var r1: Dictionary = run({"action": "colorscale_sample", "depart": "000000", "arrivee": "ffffff", "nombre": 3})
+if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("000000"):
+	echecs += 1
+	notes.append("echelle attendue")
+var r2: Dictionary = run({"action": "colorscale_sample", "depart": "zz", "arrivee": "ffffff", "nombre": 3})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("hex invalide accepte")
+var r3: Dictionary = run({"action": "colorscale_sample", "depart": "000000", "arrivee": "ffffff", "nombre": 1})
+if bool(r3.get("ok", true)):
+	echecs += 1
+	notes.append("nombre trop petit accepte")
 	var rex: Dictionary = run({"action": "colorscale_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -159,7 +147,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "echelles": echelles, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("echelles") and typeof(d["echelles"]) == TYPE_ARRAY:
 		echelles = d["echelles"]
@@ -173,7 +161,7 @@ func _t_colorscale_export(args: Dictionary) -> Dictionary:
 
 func _t_colorscale_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

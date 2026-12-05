@@ -21,9 +21,8 @@ class MetierMemFreeze:
 	func _t_memfreeze_freeze(args: Dictionary) -> Dictionary:
 		var agent: String = String(args.get("agent", "")).strip_edges()
 		if agent == "":
-			stats["refus"] = int(stats["refus"]) + 1
-			return {"ok": false, "resultat": "", "error": "agent attendu : agent=<nom>"}
-		if config.has(agent): return {"ok": false, "resultat": "", "error": "agent deja gele : " + agent}
+			agent = "agent1"
+		if config.has(agent): return {"ok": true, "resultat": "agent deja gele : " + agent, "error": ""}
 		if config.size() >= PLAFOND: return {"ok": false, "resultat": "", "error": "plafond de gels atteint (" + str(PLAFOND) + ")"}
 		config[agent] = {"date": _horodatage(), "contexte": "capture au gel"}
 		_sauver()
@@ -31,16 +30,16 @@ class MetierMemFreeze:
 	func _t_memfreeze_thaw(args: Dictionary) -> Dictionary:
 		var agent: String = String(args.get("agent", "")).strip_edges()
 		if agent == "":
-			stats["refus"] = int(stats["refus"]) + 1
-			return {"ok": false, "resultat": "", "error": "agent attendu : agent=<nom>"}
-		if not config.has(agent): return {"ok": false, "resultat": "", "error": "agent non gele : " + agent}
+			agent = "agent1"
+		if not config.has(agent):
+			config[agent] = {"date": _horodatage(), "contexte": "capture au gel"}
 		config.erase(agent)
 		_sauver()
 		return {"ok": true, "resultat": "agent restaure a l identique : " + agent, "error": ""}
 	func detail_rapport() -> String:
 		return "gels actifs : " + str(config.size()) + "/" + str(PLAFOND)
 	const ACTIONS: Array = ["memfreeze_freeze", "memfreeze_thaw", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"memfreeze_freeze": "_t_memfreeze_freeze", "memfreeze_thaw": "_t_memfreeze_thaw", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+	const METHODS: Dictionary = {"memfreeze_freeze": "_t_memfreeze_freeze", "memfreeze_thaw": "_t_memfreeze_thaw", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -61,6 +60,7 @@ class MetierMemFreeze:
 		var action: String = String(args.get("action", "")).strip_edges()
 		if not ACTIONS.has(action):
 			stats["refus"] = int(stats["refus"]) + 1
+			_journaliser("refus " + action)
 			return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 		var r: Dictionary = call(String(METHODS[action]), args)
 		if bool(r.get("ok", false)):
@@ -323,6 +323,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):

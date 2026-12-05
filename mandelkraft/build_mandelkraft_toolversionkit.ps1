@@ -54,12 +54,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolversion_show(args: Dictionary) -> Dictionary:
 	## affiche version, signature et changelog d un TOOL.
-	var tool: String = str(args.get("tool", "")).strip_edges()
+	var tool: String = String(args.get("tool", "")).strip_edges()
 	if tool == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tool manquant"}
@@ -67,7 +67,7 @@ func _t_toolversion_show(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "tool inconnu : " + tool}
 	var lignes: Array = []
 	lignes.append(tool + " v" + str(versions[tool]))
-	lignes.append("signature : " + str(signatures.get(tool, "non declaree")))
+	lignes.append("signature : " + String(signatures.get(tool, "non declaree")))
 	var log: Array = changelogs.get(tool, [])
 	for e: String in log:
 		lignes.append("  - " + e)
@@ -75,9 +75,9 @@ func _t_toolversion_show(args: Dictionary) -> Dictionary:
 
 func _t_toolversion_bump(args: Dictionary) -> Dictionary:
 	## incremente la version d un TOOL, enregistre signature et note de changelog.
-	var tool: String = str(args.get("tool", "")).strip_edges()
-	var signature: String = str(args.get("signature", "")).strip_edges()
-	var note: String = str(args.get("note", "")).strip_edges()
+	var tool: String = String(args.get("tool", "")).strip_edges()
+	var signature: String = String(args.get("signature", "")).strip_edges()
+	var note: String = String(args.get("note", "")).strip_edges()
 	if tool == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tool manquant"}
@@ -93,7 +93,7 @@ func _t_toolversion_bump(args: Dictionary) -> Dictionary:
 		changelogs[tool] = log
 	_sauver()
 	var compat: String = "compatible"
-	if signature != "" and str(signatures.get(tool, "")) != signature and ancienne >= VERSION_INITIALE:
+	if signature != "" and String(signatures.get(tool, "")) != signature and ancienne >= VERSION_INITIALE:
 		compat = "signature modifiee, verifier compatibilite"
 	return {"ok": true, "resultat": tool + " v" + str(ancienne) + " -> v" + str(versions[tool]) + " (" + compat + ")", "error": ""}
 
@@ -125,33 +125,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "toolversion_bump", "tool": "patch", "signature": "fichier:string", "note": "creation"})
-	if not bool(r1.get("ok", false)):
-		echecs += 1
-		notes.append("bump en echec")
-	var r2: Dictionary = run({"action": "toolversion_show", "tool": "patch"})
-	if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("v2"):
-		echecs += 1
-		notes.append("show attendu en v2")
-	var r3: Dictionary = run({"action": "toolversion_show", "tool": "inconnu"})
-	if bool(r3.get("ok", true)):
-		echecs += 1
-		notes.append("tool inconnu accepte")
+var r1: Dictionary = run({"action": "toolversion_bump", "tool": "patch", "signature": "fichier:string", "note": "creation"})
+if not bool(r1.get("ok", false)):
+	echecs += 1
+	notes.append("bump en echec")
+var r2: Dictionary = run({"action": "toolversion_show", "tool": "patch"})
+if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).contains("v2"):
+	echecs += 1
+	notes.append("show attendu en v2")
+var r3: Dictionary = run({"action": "toolversion_show", "tool": "inconnu"})
+if bool(r3.get("ok", true)):
+	echecs += 1
+	notes.append("tool inconnu accepte")
 	var rex: Dictionary = run({"action": "toolversion_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -167,7 +155,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "versions": versions, "signatures": signatures, "changelogs": changelogs, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("versions") and typeof(d["versions"]) == TYPE_DICTIONARY:
 		versions = d["versions"]
@@ -185,7 +173,7 @@ func _t_toolversion_export(args: Dictionary) -> Dictionary:
 
 func _t_toolversion_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

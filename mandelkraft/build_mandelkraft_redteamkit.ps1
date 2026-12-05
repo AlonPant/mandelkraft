@@ -54,7 +54,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _journaliser(operation: String, nom: String) -> void:
@@ -64,8 +64,8 @@ func _journaliser(operation: String, nom: String) -> void:
 
 func _t_redteam_declare(args: Dictionary) -> Dictionary:
 	## declare un scenario d equipe rouge : nom, description, protection en place.
-	var nom: String = str(args.get("nom", "")).strip_edges()
-	var description: String = str(args.get("description", "")).strip_edges()
+	var nom: String = String(args.get("nom", "")).strip_edges()
+	var description: String = String(args.get("description", "")).strip_edges()
 	var protection: bool = bool(args.get("protection", false))
 	if nom == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -83,7 +83,7 @@ func _t_redteam_declare(args: Dictionary) -> Dictionary:
 
 func _t_redteam_run(args: Dictionary) -> Dictionary:
 	## execute un scenario declare : verdict simule, jamais de dommage reel.
-	var nom: String = str(args.get("nom", "")).strip_edges()
+	var nom: String = String(args.get("nom", "")).strip_edges()
 	if nom == "" or not scenarios.has(nom):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "scenario inconnu : " + nom}
@@ -102,7 +102,7 @@ func _t_redteam_report(args: Dictionary) -> Dictionary:
 	lignes.append("scenarios : " + str(scenarios.size()) + "/" + str(PLAFOND_SCENARIOS))
 	lignes.append("faiblesses detectees : " + str(faiblesses.size()))
 	for fa: Dictionary in faiblesses:
-		lignes.append("faille : " + str(fa.get("nom", "")) + " - " + str(fa.get("horodatage", "")))
+		lignes.append("faille : " + String(fa.get("nom", "")) + " - " + String(fa.get("horodatage", "")))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": "", "faiblesses": faiblesses.size()}
 
 const ACTIONS: Array = ["redteam_declare", "redteam_run", "redteam_report", "redteam_export", "redteam_import", "aide", "reset", "version"]
@@ -133,34 +133,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus", action)
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "redteam_declare", "nom": "st_scenario", "protection": true})
-	if not bool(r1.get("ok", false)):
-		echecs += 1
-		notes.append("declare en echec")
-	var r2: Dictionary = run({"action": "redteam_run", "nom": "st_scenario"})
-	if not bool(r2.get("ok", false)) or str(r2.get("verdict", "")) != "bloque":
-		echecs += 1
-		notes.append("verdict bloque attendu")
-	var r3: Dictionary = run({"action": "redteam_run", "nom": "inconnu"})
-	if bool(r3.get("ok", true)):
-		echecs += 1
-		notes.append("scenario inconnu accepte")
+var r1: Dictionary = run({"action": "redteam_declare", "nom": "st_scenario", "protection": true})
+if not bool(r1.get("ok", false)):
+	echecs += 1
+	notes.append("declare en echec")
+var r2: Dictionary = run({"action": "redteam_run", "nom": "st_scenario"})
+if not bool(r2.get("ok", false)) or String(r2.get("verdict", "")) != "bloque":
+	echecs += 1
+	notes.append("verdict bloque attendu")
+var r3: Dictionary = run({"action": "redteam_run", "nom": "inconnu"})
+if bool(r3.get("ok", true)):
+	echecs += 1
+	notes.append("scenario inconnu accepte")
 	var rex: Dictionary = run({"action": "redteam_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -176,7 +163,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "scenarios": scenarios, "faiblesses": faiblesses, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("scenarios") and typeof(d["scenarios"]) == TYPE_DICTIONARY:
 		scenarios = d["scenarios"]
@@ -192,7 +179,7 @@ func _t_redteam_export(args: Dictionary) -> Dictionary:
 
 func _t_redteam_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

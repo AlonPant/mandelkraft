@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_caseconflict_scan(args: Dictionary) -> Dictionary:
@@ -62,7 +62,7 @@ func _t_caseconflict_scan(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "chemins manquants"}
 	var groupes: Dictionary = {}
 	for c in chemins:
-		var chemin: String = str(c)
+		var chemin: String = String(c)
 		var dossier: String = chemin.get_base_dir()
 		var base: String = chemin.get_file().to_lower()
 		var cle: String = dossier + "/" + base
@@ -75,14 +75,14 @@ func _t_caseconflict_scan(args: Dictionary) -> Dictionary:
 		var g: Array = groupes[cle]
 		if g.size() > 1:
 			conflits.append({"cle": cle, "fichiers": g})
-	conflits.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a["cle"]) < str(b["cle"]))
+	conflits.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a["cle"]) < String(b["cle"]))
 	var lignes: Array = []
 	lignes.append("conflits : " + str(conflits.size()))
 	for conflit: Dictionary in conflits:
 		if lignes.size() >= PLAFOND_RAPPORT:
 			lignes.append("rapport tronque")
 			break
-		lignes.append(str(conflit["cle"]) + " : " + ", ".join(conflit["fichiers"]) + " (resolution proposee, jamais automatique)")
+		lignes.append(String(conflit["cle"]) + " : " + ", ".join(conflit["fichiers"]) + " (resolution proposee, jamais automatique)")
 	dernier_rapport = "\n".join(lignes)
 	return {"ok": true, "resultat": dernier_rapport, "error": "", "conflits": conflits}
 
@@ -111,33 +111,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "caseconflict_scan", "chemins": ["src/A.txt", "src/a.txt", "src/B.txt"]})
-	if not bool(r1.get("ok", false)) or int(r1.get("conflits", []).size()) != 1:
-		echecs += 1
-		notes.append("1 conflit attendu")
-	var r2: Dictionary = run({"action": "caseconflict_scan", "chemins": []})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("scan vide accepte")
-	var r3: Dictionary = run({"action": "caseconflict_scan", "chemins": ["x/y.gd"]})
-	if not bool(r3.get("ok", false)) or not int(r3.get("conflits", []).size()) == 0:
-		echecs += 1
-		notes.append("aucun conflit attendu")
+var r1: Dictionary = run({"action": "caseconflict_scan", "chemins": ["src/A.txt", "src/a.txt", "src/B.txt"]})
+if not bool(r1.get("ok", false)) or int(r1.get("conflits", []).size()) != 1:
+	echecs += 1
+	notes.append("1 conflit attendu")
+var r2: Dictionary = run({"action": "caseconflict_scan", "chemins": []})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("scan vide accepte")
+var r3: Dictionary = run({"action": "caseconflict_scan", "chemins": ["x/y.gd"]})
+if not bool(r3.get("ok", false)) or not int(r3.get("conflits", []).size()) == 0:
+	echecs += 1
+	notes.append("aucun conflit attendu")
 	var rex: Dictionary = run({"action": "caseconflict_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -153,7 +141,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -165,7 +153,7 @@ func _t_caseconflict_export(args: Dictionary) -> Dictionary:
 
 func _t_caseconflict_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

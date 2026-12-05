@@ -38,12 +38,12 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_strat_pick(args: Dictionary) -> Dictionary:
-	var probleme: String = str(args.get("probleme", "")).strip_edges()
+	var probleme: String = String(args.get("probleme", "")).strip_edges()
 	if probleme == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probleme requis"}
 	var index: int = absi(probleme.hash()) % STRATEGIES.size()
-	var choix: String = str(STRATEGIES[index])
+	var choix: String = String(STRATEGIES[index])
 	var scores: Dictionary = config.get("scores", {})
 	scores[choix] = int(scores.get(choix, 0)) + 1
 	config["scores"] = scores
@@ -56,7 +56,7 @@ func detail_rapport() -> String:
 	var parties: Array = []
 	for s: String in STRATEGIES:
 		parties.append(s + " : " + str(int(scores.get(s, 0))))
-	return "derniere : " + str(config.get("derniere", "aucune")) + " - scores : " + ", ".join(parties)
+	return "derniere : " + String(config.get("derniere", "aucune")) + " - scores : " + ", ".join(parties)
 
 func version() -> String:
 	return "stratkit v6-66"
@@ -83,6 +83,7 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
+
 func aide() -> String:
 	return "outils : " + ", ".join(["strat_pick", "aide", "reset"])
 
@@ -105,7 +106,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -131,6 +132,9 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "StratKit v6-66 lot 32 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
+func detail_rapport() -> String:
+	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
+
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -139,7 +143,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:

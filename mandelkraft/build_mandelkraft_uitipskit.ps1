@@ -25,7 +25,7 @@ const BASE: Array = ["Tab complete les commandes", "/perf regle le mode de resso
 var indice: int = 0
 func _t_uitips_next(args: Dictionary) -> Dictionary:
 	if BASE.is_empty(): return {"ok": true, "resultat": "(aucune astuce)", "error": ""}
-	var astuce: String = str(BASE[indice % BASE.size()])
+	var astuce: String = String(BASE[indice % BASE.size()])
 	indice += 1
 	return {"ok": true, "resultat": "astuce : " + astuce + " (delai " + str(int(config.get("delai_s", 10))) + " s)", "error": ""}
 func _t_uitips_set(args: Dictionary) -> Dictionary:
@@ -36,7 +36,7 @@ func _t_uitips_set(args: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	return "astuces embarquees : " + str(BASE.size()) + ", delai " + str(int(config.get("delai_s", 10))) + " s"
 const ACTIONS: Array = ["uitips_next", "uitips_set", "aide", "reset", "version"]
-const METHODS: Dictionary = {"uitips_next": "_t_uitips_next", "uitips_set": "_t_uitips_set", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+const METHODS: Dictionary = {"uitips_next": "_t_uitips_next", "uitips_set": "_t_uitips_set", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -54,11 +54,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -77,7 +77,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -118,7 +118,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
@@ -137,28 +137,28 @@ func test_uitips_next() -> String:
 	_wipe()
 	var k: UiTips = UiTips.new("user://t_uitipskit/uitips_next.json")
 	var r: Dictionary = k.run({"action": "uitips_next"})
-	if not bool(r.get("ok", false)): return "uitips_next : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "uitips_next : " + String(r.get("error", ""))
 	return ""
 func test_uitips_set() -> String:
 	_wipe()
 	var k: UiTips = UiTips.new("user://t_uitipskit/uitips_set.json")
 	var r: Dictionary = k.run({"delai_s": "8", "action": "uitips_set"})
-	if not bool(r.get("ok", false)): return "uitips_set : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "uitips_set : " + String(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: UiTips = UiTips.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: UiTips = UiTips.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: UiTips = UiTips.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -198,7 +198,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_uitipskit/persist.json"
 	var k1: UiTips = UiTips.new(chemin)
 	var r: Dictionary = k1.run({"delai_s": "8", "action": "uitips_set"})
-	if not bool(r.get("ok", false)): return "persistence : uitips_set en echec : " + str(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : uitips_set en echec : " + String(r.get("error", ""))
 	var k2: UiTips = UiTips.new(chemin)
 	if not (int(k2.config["delai_s"]) == 8):
 		return "persistence : etat perdu apres rechargement"

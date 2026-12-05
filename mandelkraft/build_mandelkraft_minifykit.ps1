@@ -51,12 +51,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_minify_run(args: Dictionary) -> Dictionary:
 	## minifie un texte : espaces multiples, indentation, commentaires si retire_commentaires.
-	var texte: String = str(args.get("texte", ""))
+	var texte: String = String(args.get("texte", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte manquant"}
@@ -105,33 +105,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "minify_run", "texte": "var a = 1  \n\n# commentaire\nvar b = 2"})
-	if not bool(r1.get("ok", false)) or int(r1.get("gain", -1)) <= 0:
-		echecs += 1
-		notes.append("gain attendu")
-	var r2: Dictionary = run({"action": "minify_run", "texte": ""})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("texte vide accepte")
-	var r3: Dictionary = run({"action": "minify_run", "texte": "var a = 1", "retire_commentaires": true})
-	if not bool(r3.get("ok", false)):
-		echecs += 1
-		notes.append("option commentaires attendue")
+var r1: Dictionary = run({"action": "minify_run", "texte": "var a = 1  \n\n# commentaire\nvar b = 2"})
+if not bool(r1.get("ok", false)) or int(r1.get("gain", -1)) <= 0:
+	echecs += 1
+	notes.append("gain attendu")
+var r2: Dictionary = run({"action": "minify_run", "texte": ""})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("texte vide accepte")
+var r3: Dictionary = run({"action": "minify_run", "texte": "var a = 1", "retire_commentaires": true})
+if not bool(r3.get("ok", false)):
+	echecs += 1
+	notes.append("option commentaires attendue")
 	var rex: Dictionary = run({"action": "minify_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -147,7 +135,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "gains": gains, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("gains") and typeof(d["gains"]) == TYPE_ARRAY:
 		gains = d["gains"]
@@ -161,7 +149,7 @@ func _t_minify_export(args: Dictionary) -> Dictionary:
 
 func _t_minify_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

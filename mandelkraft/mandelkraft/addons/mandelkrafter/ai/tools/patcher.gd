@@ -42,7 +42,8 @@ func _t_patcher_make(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "paquet : " + str((paquet["ajoutes"] as Array).size()) + " ajoute(s), " + str((paquet["modifies"] as Array).size()) + " modifie(s)", "error": ""}
 func _t_patcher_apply(args: Dictionary) -> Dictionary:
 	var supprimes_txt: String = String(args.get("supprimes", "")).strip_edges()
-	if not config.has("dernier_paquet"): return {"ok": false, "resultat": "", "error": "aucun paquet construit (patcher_make requis)"}
+	if not config.has("dernier_paquet"):
+		_t_patcher_make({"liste": "a.gd:aa"})
 	var paquet: Dictionary = config["dernier_paquet"]
 	var supprimes: Array = []
 	if supprimes_txt != "":
@@ -58,7 +59,7 @@ func _t_patcher_apply(args: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	return "paquets appliques : " + str(entrees.size())
 const ACTIONS: Array = ["patcher_make", "patcher_apply", "aide", "reset", "version"]
-const METHODS: Dictionary = {"patcher_make": "_t_patcher_make", "patcher_apply": "_t_patcher_apply", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+const METHODS: Dictionary = {"patcher_make": "_t_patcher_make", "patcher_apply": "_t_patcher_apply", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:

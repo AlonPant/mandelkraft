@@ -42,7 +42,7 @@ class MetierFav:
 		if donnees is Array:
 			for v in donnees as Array:
 				if v is String:
-					res.append(str(v))
+					res.append(String(v))
 		return res
 
 	func _sauver(liste: PackedStringArray) -> bool:
@@ -54,7 +54,7 @@ class MetierFav:
 			return false
 		var tableau: Array = []
 		for v in liste:
-			tableau.append(str(v))
+			tableau.append(String(v))
 		f.store_string(JSON.stringify(tableau))
 		f.close()
 		if not DirAccess.rename_absolute(tmp, FICHIER):
@@ -63,7 +63,7 @@ class MetierFav:
 		return true
 
 	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "lister"))
+		var action: String = String(args.get("action", "lister"))
 		match action:
 			"lister":
 				var liste: PackedStringArray = _charger()
@@ -73,7 +73,7 @@ class MetierFav:
 					lignes.append("  " + str(i + 1) + ". " + liste[i])
 				return {"ok": true, "favoris": Array(liste), "resultat": "\n".join(lignes)}
 			"ajouter":
-				var chemin: String = str(args.get("path", ""))
+				var chemin: String = String(args.get("path", ""))
 				if chemin == "":
 					return {"ok": false, "error": "argument path manquant"}
 				var liste: PackedStringArray = _charger()
@@ -86,7 +86,7 @@ class MetierFav:
 					return {"ok": false, "error": "sauvegarde impossible : " + FICHIER}
 				return {"ok": true, "resultat": "favori ajoute : " + chemin}
 			"retirer":
-				var chemin_r: String = str(args.get("path", ""))
+				var chemin_r: String = String(args.get("path", ""))
 				if chemin_r == "":
 					return {"ok": false, "error": "argument path manquant"}
 				var liste: PackedStringArray = _charger()
@@ -94,13 +94,13 @@ class MetierFav:
 					return {"ok": true, "resultat": "n etait pas en favori : " + chemin_r}
 				var nouvelle: PackedStringArray = PackedStringArray()
 				for v in liste:
-					if str(v) != chemin_r:
-						nouvelle.append(str(v))
+					if String(v) != chemin_r:
+						nouvelle.append(String(v))
 				if not _sauver(nouvelle):
 					return {"ok": false, "error": "sauvegarde impossible : " + FICHIER}
 				return {"ok": true, "resultat": "favori retire : " + chemin_r}
 			"est_favori":
-				var chemin_e: String = str(args.get("path", ""))
+				var chemin_e: String = String(args.get("path", ""))
 				if chemin_e == "":
 					return {"ok": false, "error": "argument path manquant"}
 				var est: bool = _charger().has(chemin_e)
@@ -167,18 +167,18 @@ class MetierFav2:
 		return true
 
 	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "lister"))
+		var action: String = String(args.get("action", "lister"))
 		match action:
 			"lister":
 				var donnees: Dictionary = _charger()
 				var lignes: PackedStringArray = PackedStringArray()
 				lignes.append(str(donnees.size()) + " note(s)")
 				for cle in donnees.keys():
-					lignes.append("  " + str(cle) + " : " + str(donnees[str(cle)]))
+					lignes.append("  " + String(cle) + " : " + String(donnees[String(cle)]))
 				return {"ok": true, "notes": donnees, "resultat": "\n".join(lignes)}
 			"definir":
-				var chemin: String = str(args.get("path", ""))
-				var note: String = str(args.get("note", "")).substr(0, NOTE_MAX)
+				var chemin: String = String(args.get("path", ""))
+				var note: String = String(args.get("note", "")).substr(0, NOTE_MAX)
 				if chemin == "":
 					return {"ok": false, "error": "argument path manquant"}
 				var donnees: Dictionary = _charger()
@@ -189,15 +189,15 @@ class MetierFav2:
 					return {"ok": false, "error": "sauvegarde impossible : " + FICHIER}
 				return {"ok": true, "resultat": "note enregistree pour " + chemin}
 			"lire":
-				var chemin_l: String = str(args.get("path", ""))
+				var chemin_l: String = String(args.get("path", ""))
 				if chemin_l == "":
 					return {"ok": false, "error": "argument path manquant"}
 				var donnees: Dictionary = _charger()
 				if not donnees.has(chemin_l):
 					return {"ok": true, "note": "", "resultat": "aucune note pour " + chemin_l}
-				return {"ok": true, "note": str(donnees[chemin_l]), "resultat": chemin_l + " : " + str(donnees[chemin_l])}
+				return {"ok": true, "note": String(donnees[chemin_l]), "resultat": chemin_l + " : " + String(donnees[chemin_l])}
 			"supprimer":
-				var chemin_s: String = str(args.get("path", ""))
+				var chemin_s: String = String(args.get("path", ""))
 				if chemin_s == "":
 					return {"ok": false, "error": "argument path manquant"}
 				var donnees: Dictionary = _charger()
@@ -218,7 +218,7 @@ class MetierFav2:
 			echecs += 1
 			notes.append("definir : echec")
 		var l1: Dictionary = run({"action": "lire", "path": "res://main.gd"})
-		if str(l1.get("note", "x")) != "point d entree":
+		if String(l1.get("note", "x")) != "point d entree":
 			echecs += 1
 			notes.append("lire : note attendue")
 		var s1: Dictionary = run({"action": "supprimer", "path": "res://main.gd"})
@@ -226,7 +226,7 @@ class MetierFav2:
 			echecs += 1
 			notes.append("supprimer : echec")
 		var l2: Dictionary = run({"action": "lire", "path": "res://main.gd"})
-		if str(l2.get("note", "x")) != "":
+		if String(l2.get("note", "x")) != "":
 			echecs += 1
 			notes.append("lire : note vide attendue apres suppression")
 		DirAccess.remove_absolute(FICHIER)
@@ -246,27 +246,27 @@ func _t_fav_run(args: Dictionary) -> Dictionary:
 	var cles: Array = ["path"]
 	var i: int = 0
 	while i < cles.size():
-		if args.has(str(cles[i])):
-			a[str(cles[i])] = args[str(cles[i])]
+		if args.has(String(cles[i])):
+			a[String(cles[i])] = args[String(cles[i])]
 			i += 1
 		else:
-			a[str(cles[i])] = defauts[str(cles[i])]
+			a[String(cles[i])] = defauts[String(cles[i])]
 			i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("fav_run : ok")
-	var rep: String = str(r.get("resultat", ""))
+	var rep: String = String(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = str(rk[ri])
+			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "fav_run : " + rn + " = " + str(r[rk[ri]])
+				var rv: String = "fav_run : " + rn + " = " + String(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_fav_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierFav2 = MetierFav2.new()
 	var a: Dictionary = {}
@@ -274,27 +274,27 @@ func _t_fav_bilan(args: Dictionary) -> Dictionary:
 	var cles: Array = ["path", "note"]
 	var i: int = 0
 	while i < cles.size():
-		if args.has(str(cles[i])):
-			a[str(cles[i])] = args[str(cles[i])]
+		if args.has(String(cles[i])):
+			a[String(cles[i])] = args[String(cles[i])]
 			i += 1
 		else:
-			a[str(cles[i])] = defauts[str(cles[i])]
+			a[String(cles[i])] = defauts[String(cles[i])]
 			i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("fav_bilan : ok")
-	var rep: String = str(r.get("resultat", ""))
+	var rep: String = String(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = str(rk[ri])
+			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "fav_bilan : " + rn + " = " + str(r[rk[ri]])
+				var rv: String = "fav_bilan : " + rn + " = " + String(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -322,8 +322,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : fav_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : fav_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
+	var va: String = String(ra.get("resultat", ""))
+	var vb: String = String(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -332,7 +332,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = str(args.get("probe", PROBE)).strip_edges()
+	var brut: String = String(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -341,11 +341,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = str(morceaux[cg])
+		var tok: String = String(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if str(ws[wi]) != "":
+			if String(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -360,11 +360,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["fav_run", "fav_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"fav_run": "_t_fav_run", "fav_bilan": "_t_fav_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = str(args.get("cle", "")).strip_edges()
+	var cle: String = String(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = str(args.get("valeur", ""))
+	var valeur: String = String(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -380,14 +380,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + str(journal[i]))
+		lignes.append(str(i + 1) + " : " + String(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = str(args.get("motif", "")).strip_edges()
+	var motif: String = String(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -431,12 +431,12 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -462,7 +462,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -474,15 +474,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "fav_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

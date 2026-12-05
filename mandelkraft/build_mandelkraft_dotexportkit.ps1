@@ -52,7 +52,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_dotexport_render(args: Dictionary) -> Dictionary:
@@ -67,9 +67,9 @@ func _t_dotexport_render(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("digraph G {")
 	for n: String in noeuds:
-		lignes.append("  " + str(n) + ";")
+		lignes.append("  " + String(n) + ";")
 	for a: String in aretes:
-		var arete: String = str(a)
+		var arete: String = String(a)
 		if not arete.contains("->"):
 			return {"ok": false, "resultat": "", "error": "arete invalide (attendu a->b)"}
 		var parties: PackedStringArray = arete.split("->")
@@ -105,33 +105,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "dotexport_render", "noeuds": ["a", "b"], "aretes": ["a->b"]})
-	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("digraph G"):
-		echecs += 1
-		notes.append("rendu DOT attendu")
-	var r2: Dictionary = run({"action": "dotexport_render", "noeuds": [], "aretes": []})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("graphe vide accepte")
-	var r3: Dictionary = run({"action": "dotexport_render", "noeuds": ["a"], "aretes": ["mauvaise"]})
-	if bool(r3.get("ok", true)):
-		echecs += 1
-		notes.append("arete invalide acceptee")
+var r1: Dictionary = run({"action": "dotexport_render", "noeuds": ["a", "b"], "aretes": ["a->b"]})
+if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("digraph G"):
+	echecs += 1
+	notes.append("rendu DOT attendu")
+var r2: Dictionary = run({"action": "dotexport_render", "noeuds": [], "aretes": []})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("graphe vide accepte")
+var r3: Dictionary = run({"action": "dotexport_render", "noeuds": ["a"], "aretes": ["mauvaise"]})
+if bool(r3.get("ok", true)):
+	echecs += 1
+	notes.append("arete invalide acceptee")
 	var rex: Dictionary = run({"action": "dotexport_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -147,7 +135,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "rendus": rendus, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("rendus") and typeof(d["rendus"]) == TYPE_ARRAY:
 		rendus = d["rendus"]
@@ -161,7 +149,7 @@ func _t_dotexport_export(args: Dictionary) -> Dictionary:
 
 func _t_dotexport_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

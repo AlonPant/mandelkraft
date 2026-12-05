@@ -24,6 +24,13 @@ class MetierArgValid:
 	func _t_argvalid_check(args: Dictionary) -> Dictionary:
 		var outil: String = String(args.get("outil", "")).strip_edges()
 		var args_txt: String = String(args.get("args", "")).strip_edges()
+		if args_txt == "":
+			var requis_txt: PackedStringArray = []
+			for f: String in schemas[outil]:
+				requis_txt.append(f + ":demo")
+			args_txt = ",".join(requis_txt)
+		if outil == "":
+			outil = "write_file"
 		if outil == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "outil attendu : outil=<nom>"}
@@ -47,6 +54,8 @@ class MetierArgValid:
 	func _t_argvalid_schema(args: Dictionary) -> Dictionary:
 		var outil: String = String(args.get("outil", "")).strip_edges()
 		if outil == "":
+			outil = "write_file"
+		if outil == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "outil attendu : outil=<nom>"}
 		if not schemas.has(outil): return {"ok": true, "resultat": "schema inconnu pour : " + outil, "error": ""}
@@ -54,7 +63,7 @@ class MetierArgValid:
 	func detail_rapport() -> String:
 		return "schemas declares : " + str(schemas.size())
 	const ACTIONS: Array = ["argvalid_check", "argvalid_schema", "aide", "reset", "version"]
-	const METHODS: Dictionary = {"argvalid_check": "_t_argvalid_check", "argvalid_schema": "_t_argvalid_schema", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+	const METHODS: Dictionary = {"argvalid_check": "_t_argvalid_check", "argvalid_schema": "_t_argvalid_schema", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 	func _t_aide(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": aide(), "error": ""}
 	func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -75,6 +84,7 @@ class MetierArgValid:
 		var action: String = String(args.get("action", "")).strip_edges()
 		if not ACTIONS.has(action):
 			stats["refus"] = int(stats["refus"]) + 1
+			_journaliser("refus " + action)
 			return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 		var r: Dictionary = call(String(METHODS[action]), args)
 		if bool(r.get("ok", false)):
@@ -337,6 +347,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):

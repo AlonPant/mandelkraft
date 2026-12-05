@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_sceneparity_check(args: Dictionary) -> Dictionary:
@@ -115,33 +115,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "sceneparity_check", "scenes": {"main.tscn": {"noeuds": ["Root", "Root/UI"], "references": ["Root/UI"], "connexions": ["Root:UI:pressed"]}}})
-	if not bool(r1.get("ok", false)) or int(r1.get("alertes", []).size()) != 0:
-		echecs += 1
-		notes.append("scene coherente attendue")
-	var r2: Dictionary = run({"action": "sceneparity_check", "scenes": {"a.tscn": {"noeuds": ["Root"], "references": ["Root/Fantome"], "connexions": []}}})
-	if not bool(r2.get("ok", false)) or int(r2.get("alertes", []).size()) != 1:
-		echecs += 1
-		notes.append("noeud absent attendu")
-	var r3: Dictionary = run({"action": "sceneparity_check", "scenes": {}})
-	if bool(r3.get("ok", true)):
-		echecs += 1
-		notes.append("check vide accepte")
+var r1: Dictionary = run({"action": "sceneparity_check", "scenes": {"main.tscn": {"noeuds": ["Root", "Root/UI"], "references": ["Root/UI"], "connexions": ["Root:UI:pressed"]}}})
+if not bool(r1.get("ok", false)) or int(r1.get("alertes", []).size()) != 0:
+	echecs += 1
+	notes.append("scene coherente attendue")
+var r2: Dictionary = run({"action": "sceneparity_check", "scenes": {"a.tscn": {"noeuds": ["Root"], "references": ["Root/Fantome"], "connexions": []}}})
+if not bool(r2.get("ok", false)) or int(r2.get("alertes", []).size()) != 1:
+	echecs += 1
+	notes.append("noeud absent attendu")
+var r3: Dictionary = run({"action": "sceneparity_check", "scenes": {}})
+if bool(r3.get("ok", true)):
+	echecs += 1
+	notes.append("check vide accepte")
 	var rex: Dictionary = run({"action": "sceneparity_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -157,7 +145,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -169,7 +157,7 @@ func _t_sceneparity_export(args: Dictionary) -> Dictionary:
 
 func _t_sceneparity_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}

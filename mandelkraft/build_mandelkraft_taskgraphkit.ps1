@@ -125,7 +125,7 @@ func self_test() -> Dictionary:
 	resultats.append({"nom": "tache_sans_dep", "ok": bool(k.ajoute("base", []).get("ok", false))})
 	k.ajoute("milieu", ["base"])
 	k.ajoute("fin", ["milieu"])
-	var o: Array = k.ordre().get("resultat", {}).get("ordre", []) as Array
+	var o: Dictionary = k.ordre().get("resultat", {}).get("ordre", []) as Array
 	resultats.append({"nom": "ordre_dependances", "ok": o.find("base") < o.find("milieu") and o.find("milieu") < o.find("fin")})
 	resultats.append({"nom": "ordre_complet", "ok": o.size() == 3})
 	resultats.append({"nom": "tache_inconnue", "ok": not bool(k.ajoute("x", ["fantome"]).get("ok", true))})

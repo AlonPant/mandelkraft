@@ -52,15 +52,15 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return str(horloge.call())
+		return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_offlinefirst_audit(args: Dictionary) -> Dictionary:
 	## declare le chemin hors ligne d une fonctionnalite, ou audite la couverture si aucune declaration.
-	var nom: String = str(args.get("fonctionnalite", "")).strip_edges()
+	var nom: String = String(args.get("fonctionnalite", "")).strip_edges()
 	if nom == "":
 		return _audit_couverture()
-	var chemin: String = str(args.get("chemin", "")).strip_edges()
+	var chemin: String = String(args.get("chemin", "")).strip_edges()
 	if not CHEMINS_VALIDES.has(chemin):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "chemin invalide (valides : " + ", ".join(CHEMINS_VALIDES) + ")"}
@@ -77,7 +77,7 @@ func _audit_couverture() -> Dictionary:
 	var degrade: int = 0
 	var refuse: int = 0
 	for n: String in fonctionnalites:
-		var c: String = str(fonctionnalites[n])
+		var c: String = String(fonctionnalites[n])
 		if c == "local":
 			local += 1
 		elif c == "degrade":
@@ -118,33 +118,21 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "offlinefirst_audit", "fonctionnalite": "chat", "chemin": "local"})
-	if not bool(r1.get("ok", false)):
-		echecs += 1
-		notes.append("declaration en echec")
-	var r2: Dictionary = run({"action": "offlinefirst_audit", "fonctionnalite": "surf", "chemin": "magie"})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("chemin invalide accepte")
-	var r3: Dictionary = run({"action": "offlinefirst_audit"})
-	if not bool(r3.get("ok", false)) or not r3.has("couverture"):
-		echecs += 1
-		notes.append("audit attendu")
+var r1: Dictionary = run({"action": "offlinefirst_audit", "fonctionnalite": "chat", "chemin": "local"})
+if not bool(r1.get("ok", false)):
+	echecs += 1
+	notes.append("declaration en echec")
+var r2: Dictionary = run({"action": "offlinefirst_audit", "fonctionnalite": "surf", "chemin": "magie"})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("chemin invalide accepte")
+var r3: Dictionary = run({"action": "offlinefirst_audit"})
+if not bool(r3.get("ok", false)) or not r3.has("couverture"):
+	echecs += 1
+	notes.append("audit attendu")
 	var rex: Dictionary = run({"action": "offlinefirst_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -160,7 +148,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "fonctionnalites": fonctionnalites, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("fonctionnalites") and typeof(d["fonctionnalites"]) == TYPE_DICTIONARY:
 		fonctionnalites = d["fonctionnalites"]
@@ -174,7 +162,7 @@ func _t_offlinefirst_export(args: Dictionary) -> Dictionary:
 
 func _t_offlinefirst_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
+	var texte: String = String(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
