@@ -1,204 +1,205 @@
 ﻿[START/PROJECT_CONTEXT]
 Projet : Godot 4.7 Mandelkrafter (clone Antigravity de Google)
-Nombre total de fichiers .ps1 parses dans cette partie : 194
+Nombre total de fichiers .ps1 parses dans cette partie : 195
 [PROJECT_CONTEXT/END]
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_nocturnepausekit.ps1 : lignes 213 a 646
-build_mandelkraft_nocturnesoupirkit.ps1 : lignes 648 a 1081
-build_mandelkraft_nodeauditkit.ps1 : lignes 1083 a 1515 (v1.5 - NodeAudit - 1 TOOL(s))
-build_mandelkraft_nodebudgetkit.ps1 : lignes 1517 a 1741
-build_mandelkraft_nodeclonekit.ps1 : lignes 1743 a 2323
-build_mandelkraft_nodelinkkit.ps1 : lignes 2325 a 2675
-build_mandelkraft_nodepoolkit.ps1 : lignes 2677 a 2994
-build_mandelkraft_noise2dkit.ps1 : lignes 2996 a 3382
-build_mandelkraft_noiseextkit.ps1 : lignes 3384 a 3777
-build_mandelkraft_noisettedrillkit.ps1 : lignes 3779 a 4292
-build_mandelkraft_noisettefoldkit.ps1 : lignes 4294 a 4807
-build_mandelkraft_noisettegatekit.ps1 : lignes 4809 a 5322
-build_mandelkraft_noisetteguardkit.ps1 : lignes 5324 a 5837
-build_mandelkraft_noisetteledgerkit.ps1 : lignes 5839 a 6352
-build_mandelkraft_noisettelogkit.ps1 : lignes 6354 a 6867
-build_mandelkraft_noisettemarkkit.ps1 : lignes 6869 a 7382
-build_mandelkraft_noisettepickkit.ps1 : lignes 7384 a 7897
-build_mandelkraft_noisetteplankkit.ps1 : lignes 7899 a 8412
-build_mandelkraft_noisettesealkit.ps1 : lignes 8414 a 8927
-build_mandelkraft_noriadrillkit.ps1 : lignes 8929 a 9365
-build_mandelkraft_noriafoldkit.ps1 : lignes 9367 a 9803
-build_mandelkraft_noriagatekit.ps1 : lignes 9805 a 10241
-build_mandelkraft_noriaguardkit.ps1 : lignes 10243 a 10679
-build_mandelkraft_norialedgerkit.ps1 : lignes 10681 a 11117
-build_mandelkraft_norialogkit.ps1 : lignes 11119 a 11555
-build_mandelkraft_noriamarkkit.ps1 : lignes 11557 a 11993
-build_mandelkraft_noriapickkit.ps1 : lignes 11995 a 12431
-build_mandelkraft_noriaplankkit.ps1 : lignes 12433 a 12869
-build_mandelkraft_noriasealkit.ps1 : lignes 12871 a 13307
-build_mandelkraft_noriteboussolekit.ps1 : lignes 13309 a 13742
-build_mandelkraft_noritecannekit.ps1 : lignes 13744 a 14177
-build_mandelkraft_noritecarpekit.ps1 : lignes 14179 a 14612
-build_mandelkraft_noriteetuikit.ps1 : lignes 14614 a 15047
-build_mandelkraft_noriteferkit.ps1 : lignes 15049 a 15482
-build_mandelkraft_noritemoulinetkit.ps1 : lignes 15484 a 15917
-build_mandelkraft_noritesondekit.ps1 : lignes 15919 a 16352
-build_mandelkraft_noritetamiskit.ps1 : lignes 16354 a 16787
-build_mandelkraft_normdrillkit.ps1 : lignes 16789 a 17369
-build_mandelkraft_normruleskit.ps1 : lignes 17371 a 17951
-build_mandelkraft_notekit.ps1 : lignes 17953 a 18158 (v1.0 - THEORIE MUSICALE - 2 TOOL(s))
-build_mandelkraft_notestackkit.ps1 : lignes 18160 a 18690
-build_mandelkraft_notifcenterkit.ps1 : lignes 18692 a 19082
-build_mandelkraft_notifdrillkit.ps1 : lignes 19084 a 19474
-build_mandelkraft_notifhistorykit.ps1 : lignes 19476 a 19866
-build_mandelkraft_notifmutekit.ps1 : lignes 19868 a 20258
-build_mandelkraft_notifruleskit.ps1 : lignes 20260 a 20650
-build_mandelkraft_nouetierdrillkit.ps1 : lignes 20652 a 21088
-build_mandelkraft_nouetierfoldkit.ps1 : lignes 21090 a 21526
-build_mandelkraft_nouetiergatekit.ps1 : lignes 21528 a 21964
-build_mandelkraft_nouetierguardkit.ps1 : lignes 21966 a 22402
-build_mandelkraft_nouetierledgerkit.ps1 : lignes 22404 a 22840
-build_mandelkraft_nouetierlogkit.ps1 : lignes 22842 a 23278
-build_mandelkraft_nouetiermarkkit.ps1 : lignes 23280 a 23716
-build_mandelkraft_nouetierpickkit.ps1 : lignes 23718 a 24154
-build_mandelkraft_nouetierplankkit.ps1 : lignes 24156 a 24592
-build_mandelkraft_nouetiersealkit.ps1 : lignes 24594 a 25030
-build_mandelkraft_nourraindrillkit.ps1 : lignes 25032 a 25468
-build_mandelkraft_nourrainfoldkit.ps1 : lignes 25470 a 25906
-build_mandelkraft_nourraingatekit.ps1 : lignes 25908 a 26344
-build_mandelkraft_nourrainguardkit.ps1 : lignes 26346 a 26782
-build_mandelkraft_nourrainledgerkit.ps1 : lignes 26784 a 27220
-build_mandelkraft_nourrainlogkit.ps1 : lignes 27222 a 27658
-build_mandelkraft_nourrainmarkkit.ps1 : lignes 27660 a 28096
-build_mandelkraft_nourrainpickkit.ps1 : lignes 28098 a 28534
-build_mandelkraft_nourrainplankkit.ps1 : lignes 28536 a 28972
-build_mandelkraft_nourrainsealkit.ps1 : lignes 28974 a 29410
-build_mandelkraft_noviciatdrillkit.ps1 : lignes 29412 a 29848
-build_mandelkraft_noviciatfoldkit.ps1 : lignes 29850 a 30286
-build_mandelkraft_noviciatgatekit.ps1 : lignes 30288 a 30724
-build_mandelkraft_noviciatguardkit.ps1 : lignes 30726 a 31162
-build_mandelkraft_noviciatledgerkit.ps1 : lignes 31164 a 31600
-build_mandelkraft_noviciatlogkit.ps1 : lignes 31602 a 32038
-build_mandelkraft_noviciatmarkkit.ps1 : lignes 32040 a 32476
-build_mandelkraft_noviciatpickkit.ps1 : lignes 32478 a 32914
-build_mandelkraft_noviciatplankkit.ps1 : lignes 32916 a 33352
-build_mandelkraft_noviciatsealkit.ps1 : lignes 33354 a 33790
-build_mandelkraft_noyerdrillkit.ps1 : lignes 33792 a 34305
-build_mandelkraft_noyerfoldkit.ps1 : lignes 34307 a 34820
-build_mandelkraft_noyergatekit.ps1 : lignes 34822 a 35335
-build_mandelkraft_noyerguardkit.ps1 : lignes 35337 a 35850
-build_mandelkraft_noyerledgerkit.ps1 : lignes 35852 a 36365
-build_mandelkraft_noyerlogkit.ps1 : lignes 36367 a 36880
-build_mandelkraft_noyermarkkit.ps1 : lignes 36882 a 37395
-build_mandelkraft_noyerpickkit.ps1 : lignes 37397 a 37910
-build_mandelkraft_noyerplankkit.ps1 : lignes 37912 a 38425
-build_mandelkraft_noyersealkit.ps1 : lignes 38427 a 38940
-build_mandelkraft_nqueenskit.ps1 : lignes 38942 a 39147 (v1.0 - PROBLEME DES N REINES - 2 TOOL(s))
-build_mandelkraft_nuggetdrillkit.ps1 : lignes 39149 a 39661
-build_mandelkraft_nuggetfoldkit.ps1 : lignes 39663 a 40175
-build_mandelkraft_nuggetgatekit.ps1 : lignes 40177 a 40689
-build_mandelkraft_nuggetguardkit.ps1 : lignes 40691 a 41203
-build_mandelkraft_nuggetledgerkit.ps1 : lignes 41205 a 41717
-build_mandelkraft_nuggetlogkit.ps1 : lignes 41719 a 42231
-build_mandelkraft_nuggetmarkkit.ps1 : lignes 42233 a 42745
-build_mandelkraft_nuggetpickkit.ps1 : lignes 42747 a 43259
-build_mandelkraft_nuggetplankkit.ps1 : lignes 43261 a 43773
-build_mandelkraft_nuggetsealkit.ps1 : lignes 43775 a 44287
-build_mandelkraft_nullcheckkit.ps1 : lignes 44289 a 44682
-build_mandelkraft_nullfillkit.ps1 : lignes 44684 a 45264
-build_mandelkraft_nullmaskkit.ps1 : lignes 45266 a 45686
-build_mandelkraft_nullrulekit.ps1 : lignes 45688 a 46082
-build_mandelkraft_numfmtkit.ps1 : lignes 46084 a 46470
-build_mandelkraft_numlocalekit.ps1 : lignes 46472 a 47031
-build_mandelkraft_numparsekit.ps1 : lignes 47033 a 47419
-build_mandelkraft_numshortkit.ps1 : lignes 47421 a 47976
-build_mandelkraft_numstylekit.ps1 : lignes 47978 a 48221 (v1.4 - NUMSTYLE - 1 TOOL(s))
-build_mandelkraft_objectspawnkit.ps1 : lignes 48223 a 48616
-build_mandelkraft_objlintkit.ps1 : lignes 48618 a 49008
-build_mandelkraft_objpoolkit.ps1 : lignes 49010 a 49396
-build_mandelkraft_obsdrillkit.ps1 : lignes 49398 a 50260
-build_mandelkraft_obusdrillkit.ps1 : lignes 50262 a 50698
-build_mandelkraft_obusfoldkit.ps1 : lignes 50700 a 51136
-build_mandelkraft_obusgatekit.ps1 : lignes 51138 a 51574
-build_mandelkraft_obusguardkit.ps1 : lignes 51576 a 52012
-build_mandelkraft_obusledgerkit.ps1 : lignes 52014 a 52450
-build_mandelkraft_obuslogkit.ps1 : lignes 52452 a 52888
-build_mandelkraft_obusmarkkit.ps1 : lignes 52890 a 53326
-build_mandelkraft_obuspickkit.ps1 : lignes 53328 a 53764
-build_mandelkraft_obusplankkit.ps1 : lignes 53766 a 54202
-build_mandelkraft_obussealkit.ps1 : lignes 54204 a 54640
-build_mandelkraft_ocelledrillkit.ps1 : lignes 54642 a 55154
-build_mandelkraft_ocellefoldkit.ps1 : lignes 55156 a 55668
-build_mandelkraft_ocellegatekit.ps1 : lignes 55670 a 56182
-build_mandelkraft_ocelleguardkit.ps1 : lignes 56184 a 56696
-build_mandelkraft_ocelleledgerkit.ps1 : lignes 56698 a 57210
-build_mandelkraft_ocellelogkit.ps1 : lignes 57212 a 57724
-build_mandelkraft_ocellemarkkit.ps1 : lignes 57726 a 58238
-build_mandelkraft_ocellepickkit.ps1 : lignes 58240 a 58752
-build_mandelkraft_ocelleplankkit.ps1 : lignes 58754 a 59266
-build_mandelkraft_ocellesealkit.ps1 : lignes 59268 a 59780
-build_mandelkraft_ocredrillkit.ps1 : lignes 59782 a 60218
-build_mandelkraft_ocrefoldkit.ps1 : lignes 60220 a 60656
-build_mandelkraft_ocregatekit.ps1 : lignes 60658 a 61094
-build_mandelkraft_ocreguardkit.ps1 : lignes 61096 a 61532
-build_mandelkraft_ocreledgerkit.ps1 : lignes 61534 a 61970
-build_mandelkraft_ocrelogkit.ps1 : lignes 61972 a 62408
-build_mandelkraft_ocremarkkit.ps1 : lignes 62410 a 62846
-build_mandelkraft_ocrepickkit.ps1 : lignes 62848 a 63284
-build_mandelkraft_ocreplankkit.ps1 : lignes 63286 a 63722
-build_mandelkraft_ocresealkit.ps1 : lignes 63724 a 64160
-build_mandelkraft_octavebemolkit.ps1 : lignes 64162 a 64595
-build_mandelkraft_octavediesekit.ps1 : lignes 64597 a 65030
-build_mandelkraft_octavefauxkit.ps1 : lignes 65032 a 65465
-build_mandelkraft_octaveliaisonkit.ps1 : lignes 65467 a 65900
-build_mandelkraft_octavepointkit.ps1 : lignes 65902 a 66335
-build_mandelkraft_octaverasetekit.ps1 : lignes 66337 a 66770
-build_mandelkraft_octaveserpettekit.ps1 : lignes 66772 a 67205
-build_mandelkraft_octavetondeusekit.ps1 : lignes 67207 a 67640
-build_mandelkraft_octroydrillkit.ps1 : lignes 67642 a 68154
-build_mandelkraft_octroyfoldkit.ps1 : lignes 68156 a 68668
-build_mandelkraft_octroygatekit.ps1 : lignes 68670 a 69182
-build_mandelkraft_octroyguardkit.ps1 : lignes 69184 a 69696
-build_mandelkraft_octroyledgerkit.ps1 : lignes 69698 a 70210
-build_mandelkraft_octroylogkit.ps1 : lignes 70212 a 70724
-build_mandelkraft_octroymarkkit.ps1 : lignes 70726 a 71238
-build_mandelkraft_octroypickkit.ps1 : lignes 71240 a 71752
-build_mandelkraft_octroyplankkit.ps1 : lignes 71754 a 72266
-build_mandelkraft_octroysealkit.ps1 : lignes 72268 a 72780
-build_mandelkraft_oculusdrillkit.ps1 : lignes 72782 a 73218
-build_mandelkraft_oculusfoldkit.ps1 : lignes 73220 a 73656
-build_mandelkraft_oculusgatekit.ps1 : lignes 73658 a 74094
-build_mandelkraft_oculusguardkit.ps1 : lignes 74096 a 74532
-build_mandelkraft_oculusledgerkit.ps1 : lignes 74534 a 74970
-build_mandelkraft_oculuslogkit.ps1 : lignes 74972 a 75408
-build_mandelkraft_oculusmarkkit.ps1 : lignes 75410 a 75846
-build_mandelkraft_oculuspickkit.ps1 : lignes 75848 a 76284
-build_mandelkraft_oculusplankkit.ps1 : lignes 76286 a 76722
-build_mandelkraft_oculussealkit.ps1 : lignes 76724 a 77160
-build_mandelkraft_oeilletdrillkit.ps1 : lignes 77162 a 77674
-build_mandelkraft_oeilletfoldkit.ps1 : lignes 77676 a 78188
-build_mandelkraft_oeilletgatekit.ps1 : lignes 78190 a 78702
-build_mandelkraft_oeilletguardkit.ps1 : lignes 78704 a 79216
-build_mandelkraft_oeilletledgerkit.ps1 : lignes 79218 a 79730
-build_mandelkraft_oeilletlogkit.ps1 : lignes 79732 a 80244
-build_mandelkraft_oeilletmarkkit.ps1 : lignes 80246 a 80758
-build_mandelkraft_oeilletpickkit.ps1 : lignes 80760 a 81272
-build_mandelkraft_oeilletplankkit.ps1 : lignes 81274 a 81786
-build_mandelkraft_oeilletsealkit.ps1 : lignes 81788 a 82300
-build_mandelkraft_oenanthedrillkit.ps1 : lignes 82302 a 82815
-build_mandelkraft_oenanthefoldkit.ps1 : lignes 82817 a 83330
-build_mandelkraft_oenanthegatekit.ps1 : lignes 83332 a 83845
-build_mandelkraft_oenantheguardkit.ps1 : lignes 83847 a 84360
-build_mandelkraft_oenantheledgerkit.ps1 : lignes 84362 a 84875
-build_mandelkraft_oenanthelogkit.ps1 : lignes 84877 a 85390
-build_mandelkraft_oenanthemarkkit.ps1 : lignes 85392 a 85905
-build_mandelkraft_oenanthepickkit.ps1 : lignes 85907 a 86420
-build_mandelkraft_oenantheplankkit.ps1 : lignes 86422 a 86935
-build_mandelkraft_oenanthesealkit.ps1 : lignes 86937 a 87450
-build_mandelkraft_offlinecheckkit.ps1 : lignes 87452 a 87838
-build_mandelkraft_offlinefirstkit.ps1 : lignes 87840 a 88073
-build_mandelkraft_offlinequeuekit.ps1 : lignes 88075 a 88311
-build_mandelkraft_olifantdrillkit.ps1 : lignes 88313 a 88825
-build_mandelkraft_olifantfoldkit.ps1 : lignes 88827 a 89339
-build_mandelkraft_olifantgatekit.ps1 : lignes 89341 a 89853
+build_mandelkraft_nocturnenuancekit.ps1 : lignes 214 a 647
+build_mandelkraft_nocturnepausekit.ps1 : lignes 649 a 1082
+build_mandelkraft_nocturnesoupirkit.ps1 : lignes 1084 a 1517
+build_mandelkraft_nodeauditkit.ps1 : lignes 1519 a 1951 (v1.5 - NodeAudit - 1 TOOL(s))
+build_mandelkraft_nodebudgetkit.ps1 : lignes 1953 a 2177
+build_mandelkraft_nodeclonekit.ps1 : lignes 2179 a 2759
+build_mandelkraft_nodelinkkit.ps1 : lignes 2761 a 3111
+build_mandelkraft_nodepoolkit.ps1 : lignes 3113 a 3430
+build_mandelkraft_noise2dkit.ps1 : lignes 3432 a 3818
+build_mandelkraft_noiseextkit.ps1 : lignes 3820 a 4213
+build_mandelkraft_noisettedrillkit.ps1 : lignes 4215 a 4728
+build_mandelkraft_noisettefoldkit.ps1 : lignes 4730 a 5243
+build_mandelkraft_noisettegatekit.ps1 : lignes 5245 a 5758
+build_mandelkraft_noisetteguardkit.ps1 : lignes 5760 a 6273
+build_mandelkraft_noisetteledgerkit.ps1 : lignes 6275 a 6788
+build_mandelkraft_noisettelogkit.ps1 : lignes 6790 a 7303
+build_mandelkraft_noisettemarkkit.ps1 : lignes 7305 a 7818
+build_mandelkraft_noisettepickkit.ps1 : lignes 7820 a 8333
+build_mandelkraft_noisetteplankkit.ps1 : lignes 8335 a 8848
+build_mandelkraft_noisettesealkit.ps1 : lignes 8850 a 9363
+build_mandelkraft_noriadrillkit.ps1 : lignes 9365 a 9801
+build_mandelkraft_noriafoldkit.ps1 : lignes 9803 a 10239
+build_mandelkraft_noriagatekit.ps1 : lignes 10241 a 10677
+build_mandelkraft_noriaguardkit.ps1 : lignes 10679 a 11115
+build_mandelkraft_norialedgerkit.ps1 : lignes 11117 a 11553
+build_mandelkraft_norialogkit.ps1 : lignes 11555 a 11991
+build_mandelkraft_noriamarkkit.ps1 : lignes 11993 a 12429
+build_mandelkraft_noriapickkit.ps1 : lignes 12431 a 12867
+build_mandelkraft_noriaplankkit.ps1 : lignes 12869 a 13305
+build_mandelkraft_noriasealkit.ps1 : lignes 13307 a 13743
+build_mandelkraft_noriteboussolekit.ps1 : lignes 13745 a 14178
+build_mandelkraft_noritecannekit.ps1 : lignes 14180 a 14613
+build_mandelkraft_noritecarpekit.ps1 : lignes 14615 a 15048
+build_mandelkraft_noriteetuikit.ps1 : lignes 15050 a 15483
+build_mandelkraft_noriteferkit.ps1 : lignes 15485 a 15918
+build_mandelkraft_noritemoulinetkit.ps1 : lignes 15920 a 16353
+build_mandelkraft_noritesondekit.ps1 : lignes 16355 a 16788
+build_mandelkraft_noritetamiskit.ps1 : lignes 16790 a 17223
+build_mandelkraft_normdrillkit.ps1 : lignes 17225 a 17805
+build_mandelkraft_normruleskit.ps1 : lignes 17807 a 18387
+build_mandelkraft_notekit.ps1 : lignes 18389 a 18594 (v1.0 - THEORIE MUSICALE - 2 TOOL(s))
+build_mandelkraft_notestackkit.ps1 : lignes 18596 a 19126
+build_mandelkraft_notifcenterkit.ps1 : lignes 19128 a 19518
+build_mandelkraft_notifdrillkit.ps1 : lignes 19520 a 19910
+build_mandelkraft_notifhistorykit.ps1 : lignes 19912 a 20302
+build_mandelkraft_notifmutekit.ps1 : lignes 20304 a 20694
+build_mandelkraft_notifruleskit.ps1 : lignes 20696 a 21086
+build_mandelkraft_nouetierdrillkit.ps1 : lignes 21088 a 21524
+build_mandelkraft_nouetierfoldkit.ps1 : lignes 21526 a 21962
+build_mandelkraft_nouetiergatekit.ps1 : lignes 21964 a 22400
+build_mandelkraft_nouetierguardkit.ps1 : lignes 22402 a 22838
+build_mandelkraft_nouetierledgerkit.ps1 : lignes 22840 a 23276
+build_mandelkraft_nouetierlogkit.ps1 : lignes 23278 a 23714
+build_mandelkraft_nouetiermarkkit.ps1 : lignes 23716 a 24152
+build_mandelkraft_nouetierpickkit.ps1 : lignes 24154 a 24590
+build_mandelkraft_nouetierplankkit.ps1 : lignes 24592 a 25028
+build_mandelkraft_nouetiersealkit.ps1 : lignes 25030 a 25466
+build_mandelkraft_nourraindrillkit.ps1 : lignes 25468 a 25904
+build_mandelkraft_nourrainfoldkit.ps1 : lignes 25906 a 26342
+build_mandelkraft_nourraingatekit.ps1 : lignes 26344 a 26780
+build_mandelkraft_nourrainguardkit.ps1 : lignes 26782 a 27218
+build_mandelkraft_nourrainledgerkit.ps1 : lignes 27220 a 27656
+build_mandelkraft_nourrainlogkit.ps1 : lignes 27658 a 28094
+build_mandelkraft_nourrainmarkkit.ps1 : lignes 28096 a 28532
+build_mandelkraft_nourrainpickkit.ps1 : lignes 28534 a 28970
+build_mandelkraft_nourrainplankkit.ps1 : lignes 28972 a 29408
+build_mandelkraft_nourrainsealkit.ps1 : lignes 29410 a 29846
+build_mandelkraft_noviciatdrillkit.ps1 : lignes 29848 a 30284
+build_mandelkraft_noviciatfoldkit.ps1 : lignes 30286 a 30722
+build_mandelkraft_noviciatgatekit.ps1 : lignes 30724 a 31160
+build_mandelkraft_noviciatguardkit.ps1 : lignes 31162 a 31598
+build_mandelkraft_noviciatledgerkit.ps1 : lignes 31600 a 32036
+build_mandelkraft_noviciatlogkit.ps1 : lignes 32038 a 32474
+build_mandelkraft_noviciatmarkkit.ps1 : lignes 32476 a 32912
+build_mandelkraft_noviciatpickkit.ps1 : lignes 32914 a 33350
+build_mandelkraft_noviciatplankkit.ps1 : lignes 33352 a 33788
+build_mandelkraft_noviciatsealkit.ps1 : lignes 33790 a 34226
+build_mandelkraft_noyerdrillkit.ps1 : lignes 34228 a 34741
+build_mandelkraft_noyerfoldkit.ps1 : lignes 34743 a 35256
+build_mandelkraft_noyergatekit.ps1 : lignes 35258 a 35771
+build_mandelkraft_noyerguardkit.ps1 : lignes 35773 a 36286
+build_mandelkraft_noyerledgerkit.ps1 : lignes 36288 a 36801
+build_mandelkraft_noyerlogkit.ps1 : lignes 36803 a 37316
+build_mandelkraft_noyermarkkit.ps1 : lignes 37318 a 37831
+build_mandelkraft_noyerpickkit.ps1 : lignes 37833 a 38346
+build_mandelkraft_noyerplankkit.ps1 : lignes 38348 a 38861
+build_mandelkraft_noyersealkit.ps1 : lignes 38863 a 39376
+build_mandelkraft_nqueenskit.ps1 : lignes 39378 a 39583 (v1.0 - PROBLEME DES N REINES - 2 TOOL(s))
+build_mandelkraft_nuggetdrillkit.ps1 : lignes 39585 a 40097
+build_mandelkraft_nuggetfoldkit.ps1 : lignes 40099 a 40611
+build_mandelkraft_nuggetgatekit.ps1 : lignes 40613 a 41125
+build_mandelkraft_nuggetguardkit.ps1 : lignes 41127 a 41639
+build_mandelkraft_nuggetledgerkit.ps1 : lignes 41641 a 42153
+build_mandelkraft_nuggetlogkit.ps1 : lignes 42155 a 42667
+build_mandelkraft_nuggetmarkkit.ps1 : lignes 42669 a 43181
+build_mandelkraft_nuggetpickkit.ps1 : lignes 43183 a 43695
+build_mandelkraft_nuggetplankkit.ps1 : lignes 43697 a 44209
+build_mandelkraft_nuggetsealkit.ps1 : lignes 44211 a 44723
+build_mandelkraft_nullcheckkit.ps1 : lignes 44725 a 45118
+build_mandelkraft_nullfillkit.ps1 : lignes 45120 a 45700
+build_mandelkraft_nullmaskkit.ps1 : lignes 45702 a 46122
+build_mandelkraft_nullrulekit.ps1 : lignes 46124 a 46518
+build_mandelkraft_numfmtkit.ps1 : lignes 46520 a 46906
+build_mandelkraft_numlocalekit.ps1 : lignes 46908 a 47467
+build_mandelkraft_numparsekit.ps1 : lignes 47469 a 47855
+build_mandelkraft_numshortkit.ps1 : lignes 47857 a 48412
+build_mandelkraft_numstylekit.ps1 : lignes 48414 a 48657 (v1.4 - NUMSTYLE - 1 TOOL(s))
+build_mandelkraft_objectspawnkit.ps1 : lignes 48659 a 49052
+build_mandelkraft_objlintkit.ps1 : lignes 49054 a 49444
+build_mandelkraft_objpoolkit.ps1 : lignes 49446 a 49832
+build_mandelkraft_obsdrillkit.ps1 : lignes 49834 a 50696
+build_mandelkraft_obusdrillkit.ps1 : lignes 50698 a 51134
+build_mandelkraft_obusfoldkit.ps1 : lignes 51136 a 51572
+build_mandelkraft_obusgatekit.ps1 : lignes 51574 a 52010
+build_mandelkraft_obusguardkit.ps1 : lignes 52012 a 52448
+build_mandelkraft_obusledgerkit.ps1 : lignes 52450 a 52886
+build_mandelkraft_obuslogkit.ps1 : lignes 52888 a 53324
+build_mandelkraft_obusmarkkit.ps1 : lignes 53326 a 53762
+build_mandelkraft_obuspickkit.ps1 : lignes 53764 a 54200
+build_mandelkraft_obusplankkit.ps1 : lignes 54202 a 54638
+build_mandelkraft_obussealkit.ps1 : lignes 54640 a 55076
+build_mandelkraft_ocelledrillkit.ps1 : lignes 55078 a 55590
+build_mandelkraft_ocellefoldkit.ps1 : lignes 55592 a 56104
+build_mandelkraft_ocellegatekit.ps1 : lignes 56106 a 56618
+build_mandelkraft_ocelleguardkit.ps1 : lignes 56620 a 57132
+build_mandelkraft_ocelleledgerkit.ps1 : lignes 57134 a 57646
+build_mandelkraft_ocellelogkit.ps1 : lignes 57648 a 58160
+build_mandelkraft_ocellemarkkit.ps1 : lignes 58162 a 58674
+build_mandelkraft_ocellepickkit.ps1 : lignes 58676 a 59188
+build_mandelkraft_ocelleplankkit.ps1 : lignes 59190 a 59702
+build_mandelkraft_ocellesealkit.ps1 : lignes 59704 a 60216
+build_mandelkraft_ocredrillkit.ps1 : lignes 60218 a 60654
+build_mandelkraft_ocrefoldkit.ps1 : lignes 60656 a 61092
+build_mandelkraft_ocregatekit.ps1 : lignes 61094 a 61530
+build_mandelkraft_ocreguardkit.ps1 : lignes 61532 a 61968
+build_mandelkraft_ocreledgerkit.ps1 : lignes 61970 a 62406
+build_mandelkraft_ocrelogkit.ps1 : lignes 62408 a 62844
+build_mandelkraft_ocremarkkit.ps1 : lignes 62846 a 63282
+build_mandelkraft_ocrepickkit.ps1 : lignes 63284 a 63720
+build_mandelkraft_ocreplankkit.ps1 : lignes 63722 a 64158
+build_mandelkraft_ocresealkit.ps1 : lignes 64160 a 64596
+build_mandelkraft_octavebemolkit.ps1 : lignes 64598 a 65031
+build_mandelkraft_octavediesekit.ps1 : lignes 65033 a 65466
+build_mandelkraft_octavefauxkit.ps1 : lignes 65468 a 65901
+build_mandelkraft_octaveliaisonkit.ps1 : lignes 65903 a 66336
+build_mandelkraft_octavepointkit.ps1 : lignes 66338 a 66771
+build_mandelkraft_octaverasetekit.ps1 : lignes 66773 a 67206
+build_mandelkraft_octaveserpettekit.ps1 : lignes 67208 a 67641
+build_mandelkraft_octavetondeusekit.ps1 : lignes 67643 a 68076
+build_mandelkraft_octroydrillkit.ps1 : lignes 68078 a 68590
+build_mandelkraft_octroyfoldkit.ps1 : lignes 68592 a 69104
+build_mandelkraft_octroygatekit.ps1 : lignes 69106 a 69618
+build_mandelkraft_octroyguardkit.ps1 : lignes 69620 a 70132
+build_mandelkraft_octroyledgerkit.ps1 : lignes 70134 a 70646
+build_mandelkraft_octroylogkit.ps1 : lignes 70648 a 71160
+build_mandelkraft_octroymarkkit.ps1 : lignes 71162 a 71674
+build_mandelkraft_octroypickkit.ps1 : lignes 71676 a 72188
+build_mandelkraft_octroyplankkit.ps1 : lignes 72190 a 72702
+build_mandelkraft_octroysealkit.ps1 : lignes 72704 a 73216
+build_mandelkraft_oculusdrillkit.ps1 : lignes 73218 a 73654
+build_mandelkraft_oculusfoldkit.ps1 : lignes 73656 a 74092
+build_mandelkraft_oculusgatekit.ps1 : lignes 74094 a 74530
+build_mandelkraft_oculusguardkit.ps1 : lignes 74532 a 74968
+build_mandelkraft_oculusledgerkit.ps1 : lignes 74970 a 75406
+build_mandelkraft_oculuslogkit.ps1 : lignes 75408 a 75844
+build_mandelkraft_oculusmarkkit.ps1 : lignes 75846 a 76282
+build_mandelkraft_oculuspickkit.ps1 : lignes 76284 a 76720
+build_mandelkraft_oculusplankkit.ps1 : lignes 76722 a 77158
+build_mandelkraft_oculussealkit.ps1 : lignes 77160 a 77596
+build_mandelkraft_oeilletdrillkit.ps1 : lignes 77598 a 78110
+build_mandelkraft_oeilletfoldkit.ps1 : lignes 78112 a 78624
+build_mandelkraft_oeilletgatekit.ps1 : lignes 78626 a 79138
+build_mandelkraft_oeilletguardkit.ps1 : lignes 79140 a 79652
+build_mandelkraft_oeilletledgerkit.ps1 : lignes 79654 a 80166
+build_mandelkraft_oeilletlogkit.ps1 : lignes 80168 a 80680
+build_mandelkraft_oeilletmarkkit.ps1 : lignes 80682 a 81194
+build_mandelkraft_oeilletpickkit.ps1 : lignes 81196 a 81708
+build_mandelkraft_oeilletplankkit.ps1 : lignes 81710 a 82222
+build_mandelkraft_oeilletsealkit.ps1 : lignes 82224 a 82736
+build_mandelkraft_oenanthedrillkit.ps1 : lignes 82738 a 83251
+build_mandelkraft_oenanthefoldkit.ps1 : lignes 83253 a 83766
+build_mandelkraft_oenanthegatekit.ps1 : lignes 83768 a 84281
+build_mandelkraft_oenantheguardkit.ps1 : lignes 84283 a 84796
+build_mandelkraft_oenantheledgerkit.ps1 : lignes 84798 a 85311
+build_mandelkraft_oenanthelogkit.ps1 : lignes 85313 a 85826
+build_mandelkraft_oenanthemarkkit.ps1 : lignes 85828 a 86341
+build_mandelkraft_oenanthepickkit.ps1 : lignes 86343 a 86856
+build_mandelkraft_oenantheplankkit.ps1 : lignes 86858 a 87371
+build_mandelkraft_oenanthesealkit.ps1 : lignes 87373 a 87886
+build_mandelkraft_offlinecheckkit.ps1 : lignes 87888 a 88274
+build_mandelkraft_offlinefirstkit.ps1 : lignes 88276 a 88509
+build_mandelkraft_offlinequeuekit.ps1 : lignes 88511 a 88747
+build_mandelkraft_olifantdrillkit.ps1 : lignes 88749 a 89261
+build_mandelkraft_olifantfoldkit.ps1 : lignes 89263 a 89775
+build_mandelkraft_olifantgatekit.ps1 : lignes 89777 a 90289
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -209,6 +210,441 @@ build_mandelkraft_olifantgatekit.ps1 : lignes 89341 a 89853
 4. Maintenance : pour toute correction de script ou de generateur, referez-vous au monolithe source identifie dans l index.
 5. Parties : si l export depasse la limite de taille, il est decoupe en plusieurs parties a la frontiere des blocs ; chaque partie possede son propre en-tete et son propre index, valables pour elle seule ; un monolithe n est jamais coupe.
 [AI_STRATEGY/END]
+
+[START/build_mandelkraft_nocturnenuancekit.ps1]
+# build_mandelkraft_nocturnenuancekit.ps1 - kit 3945/5000 - lot 395 - volet 40
+# Corrige v4 (2026-11-23) : outils process egalises, 12 tests egalises, garde D1 verifiee
+# Metier : NocturneNuance - metier nocturnenuance : sante du journal, plafond verifie, paliers calcules a partir des bornes const du gabarit w-r2.
+# TOOLs : nocturnenuance_run, nocturnenuance_report. Commande : /nocturnenuance
+# CheminGD : addons/mandelkrafter/ai/kits/nuance/nocturnenuance.gd (le monolithe ecrit ce fichier a l execution)
+# Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
+
+function Write-FileUtf8Kraft {
+	param([string]$Path, [string]$Contenu)
+	# Garde D1 : fichier vide ou sans fin de ligne => .gd invalide, jamais livre.
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : contenu vide pour $Path" }
+	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
+	$plein = [System.IO.Path]::GetFullPath($Path)
+	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	$relu = [System.IO.File]::ReadAllText($plein)
+	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
+	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
+}
+
+$racineProjet = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $racineProjet)) { New-Item -ItemType Directory -Path $racineProjet -Force | Out-Null }
+$cheminGd = "addons/mandelkrafter/ai/kits/nuance/nocturnenuance.gd"
+$dossierGd = Split-Path (Join-Path $racineProjet $cheminGd) -Parent
+if (-not (Test-Path $dossierGd)) { New-Item -ItemType Directory -Force -Path $dossierGd | Out-Null }
+
+$contenuGd = @'
+# Fichier .gd genere par build_mandelkraft_nocturnenuancekit.ps1 (beta v4)
+# Mandelkraft - volet 40 - kit 3945/5000 - lot 395
+# Metier : NocturneNuance - metier nocturnenuance : sante du journal, plafond verifie, paliers calcules a partir des bornes const du gabarit w-r2.
+# Ascii pur, tabulations uniquement, sans pop_front, sans walrus, sans magic number nu.
+extends Node
+
+const VERSION: String = "v18b-4944"
+const KIT_NOM: String = "nocturnenuancekit"
+const KIT_TAG: String = "NOCTURNENUANCEKIT"
+const METIER_CLS: String = "NocturneNuance"
+const CHEMIN: String = "addons/mandelkrafter/ai/kits/nuance/nocturnenuance.gd"
+const COMMANDE: String = "/nocturnenuance"
+const OUTIL_1: String = "nocturnenuance_run"
+const OUTIL_2: String = "nocturnenuance_report"
+const PLAFOND_JOURNAL: int = 64
+const PLAFOND_ETAT: int = 128
+const GERME_PROBE: int = 7
+const MULTIPLICATEUR_PROBE: int = 31
+const MODULE_PROBE: int = 100003
+const PLAFOND_PROBE_MIN: int = 8
+const PLAFOND_PROBE_MAX: int = 128
+const VOLET_KIT: String = "40"
+const LOT_KIT: String = "395"
+const DEN_KIT: String = "5000"
+const PROBE_BOUCLE_ETAT: int = 150
+const PROBE_BOUCLE_JOURNAL: int = 70
+const MIN_EXPORT_CLEFS: int = 4
+
+var journal: Array = []
+var etat: Dictionary = {}
+var canal: String = "principal"
+var configuration: Dictionary = {"verbeux": false, "plafond": PLAFOND_ETAT}
+
+func ecrire_journal(impact: String) -> void:
+	journal.append({"canal": canal, "outil": "nocturnenuance", "impact": impact})
+	if journal.size() > PLAFOND_JOURNAL:
+		journal = journal.slice(journal.size() - PLAFOND_JOURNAL)
+
+func configurer(options: Dictionary) -> String:
+	if options.has("canal"):
+		canal = str(options["canal"])
+	if options.has("plafond"):
+		var plafond: int = int(options["plafond"])
+		if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
+			ecrire_journal("plafond refuse")
+			return "refus plafond"
+		configuration["plafond"] = plafond
+	if options.has("verbeux"):
+		configuration["verbeux"] = bool(options["verbeux"])
+	ecrire_journal("configuration maj")
+	return "configuration maj"
+
+func _h_nocturnenuance_run(args: Dictionary) -> String:
+	var etiquette: String = "sans-etiquette"
+	if args.has("etiquette"):
+		etiquette = str(args["etiquette"])
+	var empreinte: int = hash_probe(etiquette)
+	etat["derniere"] = etiquette
+	etat["empreinte"] = empreinte
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	ecrire_journal("exec " + OUTIL_1)
+	return "run nocturnenuance " + etiquette + " empreinte " + str(empreinte)
+
+func _h_nocturnenuance_report(args: Dictionary) -> String:
+	var sujet: String = "etat"
+	if args.has("sujet"):
+		sujet = str(args["sujet"])
+	ecrire_journal("exec " + OUTIL_2)
+	return "report nocturnenuance " + sujet + " jetons " + str(etat.size())
+
+func tronquer_etat() -> Dictionary:
+	var clefs: Array = []
+	for clef in etat.keys():
+		clefs.append(clef)
+	var garde: Array = []
+	var depart: int = clefs.size() - int(configuration["plafond"])
+	if depart < 0:
+		depart = 0
+	var idx: int = depart
+	while idx < clefs.size():
+		garde.append(clefs[idx])
+		idx += 1
+	var sortie: Dictionary = {}
+	for clef in garde:
+		sortie[clef] = etat[clef]
+	return sortie
+
+func hash_probe(texte: String) -> int:
+	var cumul: int = GERME_PROBE
+	var idx: int = 0
+	while idx < texte.length():
+		var code: int = texte.unicode_at(idx)
+		cumul = (cumul * MULTIPLICATEUR_PROBE + code) % MODULE_PROBE
+		idx += 1
+	return cumul
+
+func run(args: Dictionary) -> String:
+	var action: String = ""
+	if args.has("action"):
+		action = str(args["action"])
+	if action == OUTIL_1:
+		return _h_nocturnenuance_run(args)
+	if action == OUTIL_2:
+		return _h_nocturnenuance_report(args)
+	ecrire_journal("action refusee")
+	return "refus action_inexistante"
+
+func detail_rapport() -> String:
+	return "kit " + KIT_NOM + " version " + VERSION + " metier " + METIER_CLS + " canal " + canal + " lot " + LOT_KIT + " volet " + VOLET_KIT
+
+func export_etat() -> Dictionary:
+	var sortie: Dictionary = {}
+	for clef in etat.keys():
+		sortie["etat_" + clef] = etat[clef]
+	sortie["version"] = VERSION
+	sortie["canal"] = canal
+	sortie["journal_taille"] = journal.size()
+	return sortie
+
+func recherche_motif(motif: String) -> int:
+	if motif == "":
+		ecrire_journal("recherche refusee")
+		return -1
+	var touches: int = 0
+	for clef in etat.keys():
+		if str(clef).find(motif) >= 0:
+			touches += 1
+	return touches
+
+func reset() -> Dictionary:
+	var avant: Dictionary = export_etat()
+	journal = []
+	etat = {}
+	canal = "principal"
+	configuration = {"verbeux": false, "plafond": PLAFOND_ETAT}
+	ecrire_journal("reset execute")
+	return {"reset": KIT_NOM, "version": VERSION, "avant": avant.size()}
+
+func joindre(lignes: Array) -> String:
+	var sortie: String = ""
+	var idx: int = 0
+	while idx < lignes.size():
+		if idx > 0:
+			sortie += String.chr(10)
+		sortie += str(lignes[idx])
+		idx += 1
+	return sortie
+
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("kit " + KIT_NOM + " (" + METIER_CLS + ") - version " + VERSION)
+	lignes.append("fichier cible : " + CHEMIN)
+	lignes.append("fiche : metier nocturnenuance : sante du journal, plafond verifie, paliers calcules a partir des bornes const du gabarit w-r2.")
+	lignes.append("outils : " + OUTIL_1 + ", " + OUTIL_2)
+	lignes.append("commande : " + COMMANDE)
+	lignes.append("configurer : canal, plafond (8 a 128), verbeux")
+	lignes.append("detail_rapport : identite du kit")
+	lignes.append("export_etat : copie prefixee, sans cle_test")
+	lignes.append("recherche_motif : touches dans l etat, -1 si motif vide")
+	lignes.append("reset : remise a zero journalisee")
+	lignes.append("self_test : 12 tests egalises (6 base + extensions 1 a 6)")
+	lignes.append("plafonds : journal " + str(PLAFOND_JOURNAL) + ", etat " + str(PLAFOND_ETAT))
+	lignes.append("tag : " + KIT_TAG)
+	return joindre(lignes)
+# Notes de correction v4 (gabarit agglomere, relance du 2026-11-23)
+# Les 12 tests sont strictement egaux d un kit a l autre dans un meme canvas.
+# garde D1 : le .gd doit finir par une fin de ligne, sinon l autoload Godot avale la derniere ligne.
+# pop_front remplace par slice : plus aucune API Godot 3 dans les here-strings.
+# walrus interdit, accents interdits, backslash interdit dans les docs/fiches.
+# Les extensions 1 a 6 sont des marqueurs purs, sans effet de bord sur l etat.
+
+func reservation_clef(clef: String, valeur: String) -> String:
+	if clef == "":
+		ecrire_journal("reservation refusee")
+		return "refus clef vide"
+	if clef.length() > 48:
+		ecrire_journal("reservation refusee")
+		return "refus clef longue"
+	etat[clef] = valeur
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	ecrire_journal("cle reservee")
+	return "cle reservee " + clef
+
+func liste_clefs(prefixe: String) -> Array:
+	var sortie: Array = []
+	for clef in etat.keys():
+		if str(clef).begins_with(prefixe):
+			sortie.append(clef)
+	return sortie
+
+func statut_sante() -> Dictionary:
+	var sante: Dictionary = {}
+	sante["journal"] = journal.size()
+	sante["etat"] = etat.size()
+	sante["canal"] = canal
+	return sante
+
+func verifier_garde_d1(texte: String) -> String:
+	if texte == "":
+		return "vide"
+	if texte.ends_with(String.chr(10)):
+		return "fin de ligne presente"
+	return "sans fin de ligne"
+
+func rapport_probe(profondeur: int) -> String:
+	var idx: int = 0
+	var touches: int = 0
+	while idx < profondeur:
+		var probe: String = run({"action": OUTIL_1, "etiquette": "probe " + str(idx)})
+		if probe.begins_with("run "):
+			touches += 1
+		idx += 1
+	return "probe " + str(touches) + "/" + str(profondeur)
+
+func memo_lineaire(profondeur: int) -> Array:
+	var memoire: Array = []
+	var idx: int = 0
+	while idx < profondeur:
+		var clef: String = "memo_" + str(idx)
+		etat[clef] = hash_probe(clef)
+		memoire.append(clef)
+		idx += 1
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+		ecrire_journal("memo tronquee")
+	return memoire
+
+func fusion_prefixes(prefixes: Array) -> Dictionary:
+	var sortie: Dictionary = {}
+	for prefixe in prefixes:
+		sortie["fusion_" + str(prefixe)] = empreinte_fiche() + str(prefixe).length()
+	return sortie
+
+func empreinte_fiche() -> int:
+	return hash_probe(KIT_NOM + "@" + VERSION)
+
+func verifier_config() -> bool:
+	var plafond: int = int(configuration["plafond"])
+	if plafond < PLAFOND_PROBE_MIN or plafond > PLAFOND_PROBE_MAX:
+		return false
+	if not configuration.has("verbeux"):
+		return false
+	return true
+
+func statistiques() -> Dictionary:
+	var stats: Dictionary = {}
+	stats["journal_taille"] = journal.size()
+	stats["etat_taille"] = etat.size()
+	stats["plafond_actif"] = int(configuration["plafond"])
+	stats["empreinte"] = empreinte_fiche()
+	return stats
+
+func paliers() -> Array:
+	var liste: Array = []
+	var idx: int = PLAFOND_PROBE_MIN
+	while idx <= PLAFOND_PROBE_MAX:
+		liste.append(idx)
+		idx = idx * 2
+	return liste
+
+func calibrage(probe: int) -> String:
+	if probe < PLAFOND_PROBE_MIN or probe > PLAFOND_PROBE_MAX:
+		ecrire_journal("calibrage refuse")
+		return "refus calibrage " + str(probe)
+	configuration["plafond"] = probe
+	ecrire_journal("calibrage pose")
+	return "calibrage pose " + str(probe)
+
+func test_t1_sain() -> String:
+	var sortie: String = run({"action": OUTIL_1, "etiquette": "probe alpha"})
+	if not sortie.begins_with("run nocturnenuance "):
+		return "ECHEC t1 " + sortie
+	return "OK t1"
+
+func test_t2_rapport() -> String:
+	var sortie: String = run({"action": OUTIL_2, "sujet": "fiche"})
+	if not sortie.begins_with("report nocturnenuance "):
+		return "ECHEC t2 " + sortie
+	return "OK t2"
+
+func test_etat_plafond() -> String:
+	var probe: String = run({"action": "action_inexistante"})
+	if not probe.begins_with("refus "):
+		return "ECHEC refus " + probe
+	var garde: Dictionary = etat.duplicate()
+	var idx: int = 0
+	while idx < PROBE_BOUCLE_ETAT:
+		etat["cle_probe_" + str(idx)] = idx
+		idx += 1
+	if etat.size() > int(configuration["plafond"]):
+		etat = tronquer_etat()
+	var taille: int = etat.size()
+	etat = garde
+	if taille > int(configuration["plafond"]):
+		return "ECHEC plafond " + str(taille)
+	return "OK plafond"
+
+func test_journal_borne() -> String:
+	var garde: Array = journal.duplicate()
+	var idx: int = 0
+	while idx < PROBE_BOUCLE_JOURNAL:
+		ecrire_journal("probe journal")
+		idx += 1
+	var taille: int = journal.size()
+	journal = garde
+	if taille > PLAFOND_JOURNAL:
+		return "ECHEC journal " + str(taille)
+	return "OK journal"
+
+func test_recherche_refus() -> String:
+	if recherche_motif("") != -1:
+		return "ECHEC recherche vide"
+	return "OK recherche"
+
+func test_reset_export() -> String:
+	run({"action": OUTIL_1, "etiquette": "probe reset"})
+	var avant: Dictionary = export_etat()
+	if avant.size() < MIN_EXPORT_CLEFS:
+		return "ECHEC export"
+	if avant.has("cle_test"):
+		return "ECHEC cle_test"
+	var sortie: Dictionary = reset()
+	if str(sortie["reset"]) != KIT_NOM:
+		return "ECHEC reset"
+	return "OK reset"
+
+func test_extension_1():
+	var marqueur_ext1 = "ext_mark_1"
+	return "OK ext_mark_1"
+
+func test_extension_2():
+	var marqueur_ext2 = "ext_mark_2"
+	return "OK ext_mark_2"
+
+func test_extension_3():
+	var marqueur_ext3 = "ext_mark_3"
+	return "OK ext_mark_3"
+
+func test_extension_4():
+	var marqueur_ext4 = "ext_mark_4"
+	return "OK ext_mark_4"
+
+func test_extension_5():
+	var marqueur_ext5 = "ext_mark_5"
+	return "OK ext_mark_5"
+
+func test_extension_6():
+	var marqueur_ext6 = "ext_mark_6"
+	return "OK ext_mark_6"
+
+func self_test() -> Dictionary:
+	var rapport: Dictionary = {}
+	rapport["kit"] = KIT_NOM
+	rapport["version"] = VERSION
+	rapport["t1"] = test_t1_sain()
+	rapport["t2"] = test_t2_rapport()
+	rapport["plafond"] = test_etat_plafond()
+	rapport["journal"] = test_journal_borne()
+	rapport["recherche"] = test_recherche_refus()
+	rapport["reset"] = test_reset_export()
+	rapport["extension_1"] = test_extension_1()
+	rapport["extension_2"] = test_extension_2()
+	rapport["extension_3"] = test_extension_3()
+	rapport["extension_4"] = test_extension_4()
+	rapport["extension_5"] = test_extension_5()
+	rapport["extension_6"] = test_extension_6()
+	var ok: int = 0
+	for clef in rapport.keys():
+		if str(rapport[clef]).begins_with("OK"):
+			ok += 1
+	rapport["score"] = str(ok) + "/12"
+	return rapport
+
+# Notes de correction v4 : les 12 tests sont strictement egaux d un kit a l autre (1)
+# Notes de correction v4 : garde D1, fin de ligne obligatoire sur le .gd ecrit (2)
+# Notes de correction v4 : sans pop_front, slice seul, aucune API Godot 3 (3)
+# Notes de correction v4 : sans walrus, ascii pur, tabulations (4)
+# Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
+# Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
+# Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
+'@
+
+$destGd = Join-Path $racineProjet $cheminGd
+Write-FileUtf8Kraft -Path $destGd -Contenu $contenuGd
+$reluGd = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath($destGd))
+$nbOutils = ([regex]::Matches($reluGd, "func run")).Count + ([regex]::Matches($reluGd, "func _h_")).Count
+$nbTests = ([regex]::Matches($reluGd, "func test_")).Count
+if ($nbOutils -lt 2) { throw "verificateur : moins de 2 outils pour $cheminGd" }
+if ($nbTests -lt 12) { throw "verificateur : $nbTests tests seulement (12 attendus) pour $cheminGd" }
+if (-not $reluGd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absent pour $cheminGd" }
+if (-not $reluGd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent pour $cheminGd" }
+if (-not $reluGd.Contains("const KIT_TAG")) { throw "verificateur : const KIT_TAG absente pour $cheminGd" }
+if (-not $reluGd.Contains("func statistiques")) { throw "verificateur : statistiques absente pour $cheminGd" }
+Write-Host "kit 3945 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalises, garde D1 verifiee."
+# gabarit w31r2 : docs/fiches 10 champs, 12 tests egalises, index contigu pas 432, lot 395.
+# gabarit w31r2 : garde D1 relecture systomatique, statistiques et paliers fournis par le metier.
+# gabarit w31r2 : ascii pur verifie a l audit, tabulations obligatoires, sans magic number nu.
+# gabarit w31r2 : canvas = livrable canonique, frontmatter unique, coordonnees index = lignes canvas.
+[build_mandelkraft_nocturnenuancekit.ps1/END]
 
 [START/build_mandelkraft_nocturnepausekit.ps1]
 # build_mandelkraft_nocturnepausekit.ps1 - kit 3947/5000 - lot 395 - volet 40

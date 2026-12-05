@@ -19,14 +19,14 @@ func test_submit_sync() -> String:
 	var k: RefCounted = _make_kit()
 	var r: Dictionary = k.call("submit", "tache-a", Callable(self, "_fabrique_chaine"))
 	if not bool(r.get("ok", false)):
-		return "la soumission valide devrait aboutir : " + String(r.get("error", ""))
-	if String(r.get("mode", "")) != "sync":
+		return "la soumission valide devrait aboutir : " + str(r.get("error", ""))
+	if str(r.get("mode", "")) != "sync":
 		return "sans pool (repli force), le mode devrait etre sync"
 	if int(k.call("done_count")) != 1:
 		return "un resultat devrait etre pret"
 	var resultats: Array = k.call("take_results")
 	var e: Dictionary = resultats[0]
-	if String(e.get("tag", "")) != "tache-a" or String(e.get("resultat", "")) != "valeur":
+	if str(e.get("tag", "")) != "tache-a" or str(e.get("resultat", "")) != "valeur":
 		return "le resultat devrait porter le tag et la valeur"
 	return ""
 
@@ -35,7 +35,7 @@ func test_tag_vide() -> String:
 	var r: Dictionary = k.call("submit", "  ", Callable(self, "_fabrique_chaine"))
 	if bool(r.get("ok", true)):
 		return "un tag vide devrait etre refuse"
-	if not String(r.get("error", "")).contains("tag"):
+	if not str(r.get("error", "")).contains("tag"):
 		return "l erreur devrait nommer le tag"
 	return ""
 
@@ -44,7 +44,7 @@ func test_callable_invalide() -> String:
 	var r: Dictionary = k.call("submit", "tache-b", Callable())
 	if bool(r.get("ok", true)):
 		return "un callable invalide devrait etre refuse"
-	if not String(r.get("error", "")).contains("callable"):
+	if not str(r.get("error", "")).contains("callable"):
 		return "l erreur devrait nommer le callable"
 	return ""
 
@@ -67,7 +67,7 @@ func test_plusieurs() -> String:
 	var resultats: Array = k.call("take_results")
 	if resultats.size() != 3:
 		return "3 taches devraient rendre 3 resultats"
-	if String(resultats[0].get("tag", "")) != "un" or String(resultats[2].get("tag", "")) != "trois":
+	if str(resultats[0].get("tag", "")) != "un" or str(resultats[2].get("tag", "")) != "trois":
 		return "l ordre des resultats devrait etre conserve"
 	return ""
 

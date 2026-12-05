@@ -38,11 +38,11 @@ func executer(peer: int, tag: String, outil: String, args: Dictionary) -> Dictio
 	if int(peer) <= 0:
 		out["error"] = "pair invalide"
 		return out
-	var t: String = String(tag).strip_edges()
+	var t: String = str(tag).strip_edges()
 	if t == "" or t.length() > MAX_TAG:
 		out["error"] = "tag invalide"
 		return out
-	var o: String = String(outil).strip_edges()
+	var o: String = str(outil).strip_edges()
 	if o == "" or o.length() > MAX_OUTIL:
 		out["error"] = "nom d outil invalide"
 		return out
@@ -61,7 +61,7 @@ func executer(peer: int, tag: String, outil: String, args: Dictionary) -> Dictio
 	if charge.length() > MAX_CHARGE:
 		charge = charge.substr(0, MAX_CHARGE)
 	if typeof(res) == TYPE_DICTIONARY and not bool(res.get("ok", true)):
-		out["error"] = String(res.get("error", "outil en echec"))
+		out["error"] = str(res.get("error", "outil en echec"))
 		out["charge"] = charge
 		return out
 	out["ok"] = true

@@ -244,7 +244,7 @@ func rpc_login(jeton: String) -> void:
 		## v6.28 : comptes actives -> le jeton seul ne suffit plus.
 		rpc_id(sender, "rpc_login_ko", "comptes actives : login par compte obligatoire")
 		return
-	if token == "" or String(jeton) != token:
+	if token == "" or str(jeton) != token:
 		rpc_id(sender, "rpc_login_ko", "jeton refuse")
 		return
 	_auth[sender] = true
@@ -266,7 +266,7 @@ func rpc_login_account(nom: String, motdepasse: String) -> void:
 		return
 	var ok: bool = false
 	if comptes.has_method("verify"):
-		ok = bool(comptes.call("verify", String(nom), String(motdepasse)))
+		ok = bool(comptes.call("verify", str(nom), str(motdepasse)))
 	if not ok:
 		rpc_id(sender, "rpc_login_ko", "compte inconnu ou mot de passe refuse")
 		return
@@ -284,7 +284,7 @@ func rpc_login_ok() -> void:
 
 @rpc("authority", "reliable")
 func rpc_login_ko(motif: String) -> void:
-	erreur_net.emit("authentification refusee : " + String(motif))
+	erreur_net.emit("authentification refusee : " + str(motif))
 
 @rpc("any_peer", "reliable")
 func rpc_file_request(chemin: String) -> void:
@@ -294,14 +294,14 @@ func rpc_file_request(chemin: String) -> void:
 	if not bool(_auth.get(sender, false)):
 		rpc_id(sender, "rpc_erreur", "fichier refuse : authentification requise")
 		return
-	var c: String = String(chemin).strip_edges()
+	var c: String = str(chemin).strip_edges()
 	# confinement serveur : lecture res:// seule, proteges exclus.
 	var guard_path: String = "res://addons/mandelkrafter/ai/tools/path_guard.gd"
 	if ResourceLoader.exists(guard_path):
 		var guard: RefCounted = load(guard_path).new()
 		var g_res: Dictionary = guard.call("check_write", c, PackedStringArray(["res://"]), [".godot/", "project.godot"])
 		if not bool(g_res.get("ok", false)):
-			rpc_id(sender, "rpc_erreur", "fichier refuse : " + String(g_res.get("error", "")))
+			rpc_id(sender, "rpc_erreur", "fichier refuse : " + str(g_res.get("error", "")))
 			return
 	elif c.contains("..") or c.begins_with("user://") or c.contains(".godot/") or c.contains("project.godot"):
 		rpc_id(sender, "rpc_erreur", "fichier refuse : hors du projet")
@@ -312,11 +312,11 @@ func rpc_file_request(chemin: String) -> void:
 	var chunker: RefCounted = load("res://addons/mandelkrafter/ai/net/net_chunker.gd").new()
 	var enc: Dictionary = chunker.call("encode_file", c, 16384)
 	if not bool(enc.get("ok", false)):
-		rpc_id(sender, "rpc_erreur", "lecture impossible : " + String(enc.get("error", "")))
+		rpc_id(sender, "rpc_erreur", "lecture impossible : " + str(enc.get("error", "")))
 		return
 	var chunks: PackedStringArray = enc.get("chunks", PackedStringArray())
 	var total: int = int(enc.get("total", 0))
-	var empreinte: String = String(enc.get("hash", ""))
+	var empreinte: String = str(enc.get("hash", ""))
 	var i: int = 0
 	while i < total:
 		rpc_id(sender, "rpc_file_part", c, i, total, chunks[i], empreinte)
@@ -326,22 +326,22 @@ func rpc_file_request(chemin: String) -> void:
 func rpc_file_part(chemin: String, index: int, total: int, bloc: String, empreinte: String) -> void:
 	if mode != "client":
 		return
-	var c: String = String(chemin)
+	var c: String = str(chemin)
 	if not _parts.has(c):
 		_parts[c] = {}
-		_meta[c] = {"total": int(total), "hash": String(empreinte)}
-	(_parts[c] as Dictionary)[int(index)] = String(bloc)
+		_meta[c] = {"total": int(total), "hash": str(empreinte)}
+	(_parts[c] as Dictionary)[int(index)] = str(bloc)
 	var meta: Dictionary = _meta[c]
 	if (_parts[c] as Dictionary).size() < int(meta["total"]):
 		return
 	var chunker: RefCounted = load("res://addons/mandelkrafter/ai/net/net_chunker.gd").new()
 	var nom: String = c.get_file()
 	var dest: String = INBOX + nom
-	var w: Dictionary = chunker.call("write_assembled", dest, _parts[c], int(meta["total"]), String(meta["hash"]))
+	var w: Dictionary = chunker.call("write_assembled", dest, _parts[c], int(meta["total"]), str(meta["hash"]))
 	_parts.erase(c)
 	_meta.erase(c)
 	if not bool(w.get("ok", false)):
-		erreur_net.emit("reassemblage refuse : " + String(w.get("error", "")))
+		erreur_net.emit("reassemblage refuse : " + str(w.get("error", "")))
 		return
 	fichier_recu.emit(c, dest)
 
@@ -356,9 +356,9 @@ func rpc_job_submit(tag: String, chemin_script: String, methode: String, argumen
 	if not bool(_auth.get(sender, false)):
 		rpc_id(sender, "rpc_erreur", "tache refusee : authentification requise")
 		return
-	var t: String = String(tag).strip_edges()
-	var c: String = String(chemin_script).strip_edges()
-	var m: String = String(methode).strip_edges()
+	var t: String = str(tag).strip_edges()
+	var c: String = str(chemin_script).strip_edges()
+	var m: String = str(methode).strip_edges()
 	if t == "" or c == "" or m == "" or c.contains("..") or not c.begins_with("res://"):
 		rpc_id(sender, "rpc_erreur", "tache refusee : parametres invalides")
 		return
@@ -378,15 +378,15 @@ func rpc_job_submit(tag: String, chemin_script: String, methode: String, argumen
 		return
 	if _jobs == null:
 		_jobs = load("res://addons/mandelkrafter/ai/net/remote_jobs.gd").new()
-	var sub: Dictionary = _jobs.call("submit", "net_" + t, callable.bind(String(argument)), sender)
+	var sub: Dictionary = _jobs.call("submit", "net_" + t, callable.bind(str(argument)), sender)
 	if not bool(sub.get("ok", false)):
-		rpc_id(sender, "rpc_erreur", "tache refusee : " + String(sub.get("error", "")))
+		rpc_id(sender, "rpc_erreur", "tache refusee : " + str(sub.get("error", "")))
 
 @rpc("authority", "reliable")
 func rpc_job_result(tag: String, ok: bool, charge: String) -> void:
 	## cote client : resultat d une tache distante (charge = JSON pour les
 	## dictionnaires et tableaux, str() sinon ; tag prefixe "net_").
-	job_resultat.emit(String(tag), bool(ok), String(charge))
+	job_resultat.emit(str(tag), bool(ok), str(charge))
 
 @rpc("any_peer", "reliable")
 func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
@@ -406,21 +406,20 @@ func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
 	_outils.set("autorises", outils_autorises)
 	if dispatch_outils.is_valid():
 		_outils.set("dispatch", dispatch_outils)
-	var res: Dictionary = _outils.call("executer", sender, String(tag), String(outil), args)
-	rpc_id(sender, "rpc_tool_result", String(tag), bool(res.get("ok", false)), String(res.get("charge", "")))
-	if not bool(res.get("ok", false)) and String(res.get("error", "")) != "":
-		rpc_id(sender, "rpc_erreur", "outil refuse : " + String(res.get("error", "")))
+	var res: Dictionary = _outils.call("executer", sender, str(tag), str(outil), args)
+	rpc_id(sender, "rpc_tool_result", str(tag), bool(res.get("ok", false)), str(res.get("charge", "")))
+	if not bool(res.get("ok", false)) and str(res.get("error", "")) != "":
+		rpc_id(sender, "rpc_erreur", "outil refuse : " + str(res.get("error", "")))
 
 @rpc("authority", "reliable")
 func rpc_tool_result(tag: String, ok: bool, charge: String) -> void:
 	## cote client : resultat d un TOOL execute par le serveur (charge =
 	## JSON pour les dictionnaires et tableaux, str() sinon).
-	outil_resultat.emit(String(tag), bool(ok), String(charge))
+	outil_resultat.emit(str(tag), bool(ok), str(charge))
 
 @rpc("authority", "reliable")
 func rpc_erreur(message: String) -> void:
-	erreur_net.emit(String(message))
-	erreur_net.emit(String(message))
+	erreur_net.emit(str(message))
 
 @rpc("any_peer", "reliable")
 func rpc_ping(estampille: int) -> void:
@@ -466,7 +465,7 @@ func _process(_delta: float) -> void:
 	var results: Array = _jobs.call("take_results")
 	for r in results:
 		var d: Dictionary = r as Dictionary
-		var tag: String = String(d.get("tag", ""))
+		var tag: String = str(d.get("tag", ""))
 		var ok: bool = bool(d.get("ok", false))
 		var charge: String = ""
 		if ok:
@@ -476,7 +475,7 @@ func _process(_delta: float) -> void:
 			else:
 				charge = str(res)
 		else:
-			charge = String(d.get("error", ""))
+			charge = str(d.get("error", ""))
 		var dest: int = int(d.get("dest", 0))
 		if dest > 0:
 			rpc_id(dest, "rpc_job_result", tag, ok, charge)
