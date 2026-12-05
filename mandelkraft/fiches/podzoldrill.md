@@ -1,0 +1,10 @@
+kit=13954
+ver=14953
+den=14000
+lot=1396.3
+volet=140
+nomkit=podzoldrillkit
+gdb=podzoldrill
+cls=PODZOLDRILLKIT
+chemin=ia/podzol/podzoldrill.gd
+resume=metier podzoldrill : Podzols de tablier : exercice complet de bout en bout avec rapport pour la famille podzol, acteur direct du volet 140.

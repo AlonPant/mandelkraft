@@ -1,0 +1,10 @@
+kit=13089
+ver=14088
+den=14000
+lot=1309.8
+volet=131
+nomkit=lattesguardkit
+gdb=lattesguard
+cls=LATTESGUARDKIT
+chemin=ia/lattes/lattesguard.gd
+resume=metier lattesguard : Lattes de verger : sentinelle a seuils avec reprise mesuree pour la famille lattes, acteur direct du volet 131.

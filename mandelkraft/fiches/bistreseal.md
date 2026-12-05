@@ -1,0 +1,10 @@
+kit=13174
+ver=14173
+den=14000
+lot=1318.3
+volet=132
+nomkit=bistresealkit
+gdb=bistreseal
+cls=BISTRESEALKIT
+chemin=ia/bistre/bistreseal.gd
+resume=metier bistreseal : Bistres de brouette : registre canonique signe pour la famille bistre, acteur direct du volet 132.

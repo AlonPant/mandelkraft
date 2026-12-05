@@ -1,0 +1,10 @@
+kit=13588
+ver=14587
+den=14000
+lot=1359.7
+volet=136
+nomkit=ioduremarkkit
+gdb=ioduremark
+cls=IODUREMARKKIT
+chemin=ia/iodure/ioduremark.gd
+resume=metier ioduremark : Iodures de moire : marqueur et recherche rapide par empreinte pour la famille iodure, acteur direct du volet 136.

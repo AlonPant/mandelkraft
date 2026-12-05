@@ -1,0 +1,10 @@
+kit=13523
+ver=14522
+den=14000
+lot=1353.2
+volet=136
+nomkit=grenatfoldkit
+gdb=grenatfold
+cls=GRENATFOLDKIT
+chemin=ia/grenat/grenatfold.gd
+resume=metier grenatfold : Grenats de lavoir : pliage de cas identiques avec consommation pour la famille grenat, acteur direct du volet 136.

@@ -1,0 +1,10 @@
+kit=13094
+ver=14093
+den=14000
+lot=1310.3
+volet=131
+nomkit=lauzelogkit
+gdb=lauzelog
+cls=LAUZELOGKIT
+chemin=ia/lauze/lauzelog.gd
+resume=metier lauzelog : Lauzes de tuilerie : journal avec rotation et lecture rejouable pour la famille lauze, acteur direct du volet 131.

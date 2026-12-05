@@ -1,0 +1,10 @@
+kit=13104
+ver=14103
+den=14000
+lot=1311.3
+volet=132
+nomkit=albatrepickkit
+gdb=albatrepick
+cls=ALBATREPICKKIT
+chemin=ia/albatre/albatrepick.gd
+resume=metier albatrepick : Albatres de bain : echantillonneur selectif pondere pour la famille albatre, acteur direct du volet 132.

@@ -1,0 +1,10 @@
+kit=13223
+ver=14222
+den=14000
+lot=1323.2
+volet=133
+nomkit=cantalfoldkit
+gdb=cantalfold
+cls=CANTALFOLDKIT
+chemin=ia/cantal/cantalfold.gd
+resume=metier cantalfold : Cantals de charpente : pliage de cas identiques avec consommation pour la famille cantal, acteur direct du volet 133.

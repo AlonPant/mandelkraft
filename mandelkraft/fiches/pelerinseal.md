@@ -1,0 +1,10 @@
+kit=13883
+ver=14882
+den=14000
+lot=1389.2
+volet=139
+nomkit=pelerinsealkit
+gdb=pelerinseal
+cls=PELERINSEALKIT
+chemin=ia/pelerin/pelerinseal.gd
+resume=metier pelerinseal : Pelerins de salon : registre canonique signe pour la famille pelerin, acteur direct du volet 139.

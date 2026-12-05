@@ -1,0 +1,10 @@
+kit=13379
+ver=14378
+den=14000
+lot=1338.8
+volet=134
+nomkit=ecaillemarkkit
+gdb=ecaillemark
+cls=ECAILLEMARKKIT
+chemin=ia/ecaille/ecaillemark.gd
+resume=metier ecaillemark : Ecailles de four : marqueur et recherche rapide par empreinte pour la famille ecaille, acteur direct du volet 134.

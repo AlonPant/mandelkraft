@@ -1,0 +1,10 @@
+kit=13285
+ver=14284
+den=14000
+lot=1329.4
+volet=133
+nomkit=cobaltlogkit
+gdb=cobaltlog
+cls=COBALTLOGKIT
+chemin=ia/cobalt/cobaltlog.gd
+resume=metier cobaltlog : Cobalts de clos : journal avec rotation et lecture rejouable pour la famille cobalt, acteur direct du volet 133.

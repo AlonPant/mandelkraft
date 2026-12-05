@@ -1,0 +1,10 @@
+kit=13944
+ver=14943
+den=14000
+lot=1395.3
+volet=140
+nomkit=placageledgerkit
+gdb=placageledger
+cls=PLACAGELEDGERKIT
+chemin=ia/placage/placageledger.gd
+resume=metier placageledger : Placages de stuc : etat des evenements horodate pour la famille placage, acteur direct du volet 140.

@@ -1,0 +1,10 @@
+kit=13374
+ver=14373
+den=14000
+lot=1338.3
+volet=134
+nomkit=ecaillesealkit
+gdb=ecailleseal
+cls=ECAILLESEALKIT
+chemin=ia/ecaille/ecailleseal.gd
+resume=metier ecailleseal : Ecailles de four : registre canonique signe pour la famille ecaille, acteur direct du volet 134.

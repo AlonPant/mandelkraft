@@ -1,0 +1,7 @@
+[TEMPLATELIBKIT - integration v1.7 (fiche 1273, lot 128)]
+agentcorekit : dispatcher Nom == 'TEMPLATELIBKIT' avec garde ResourceLoader.exists('ai/tools/template_lib.gd')
+TOOL templatelib_add -> _h_append (mode add, plafond 256)
+TOOL templatelib_search -> _h_scan
+cmdkit COMMANDS : /templatelibkit
+i18n fr/en : 2 cles 'TEMPLATELIBKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

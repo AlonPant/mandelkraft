@@ -1,0 +1,10 @@
+kit=13995
+ver=14994
+den=14000
+lot=1400.4
+volet=140
+nomkit=pyritepickkit
+gdb=pyritepick
+cls=PYRITEPICKKIT
+chemin=ia/pyrite/pyritepick.gd
+resume=metier pyritepick : Pyrites de tertre : echantillonneur selectif pondere pour la famille pyrite, acteur direct du volet 140.

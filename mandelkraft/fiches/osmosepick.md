@@ -1,0 +1,10 @@
+kit=13850
+ver=14849
+den=14000
+lot=1385.9
+volet=139
+nomkit=osmosepickkit
+gdb=osmosepick
+cls=OSMOSEPICKKIT
+chemin=ia/osmose/osmosepick.gd
+resume=metier osmosepick : Osmoses de presse : echantillonneur selectif pondere pour la famille osmose, acteur direct du volet 139.

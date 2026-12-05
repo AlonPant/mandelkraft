@@ -1,0 +1,10 @@
+kit=13487
+ver=14486
+den=14000
+lot=1349.6
+volet=135
+nomkit=globigerinefoldkit
+gdb=globigerinefold
+cls=GLOBIGERINEFOLDKIT
+chemin=ia/globigerine/globigerinefold.gd
+resume=metier globigerinefold : Globigerines de huche : pliage de cas identiques avec consommation pour la famille globigerine, acteur direct du volet 135.

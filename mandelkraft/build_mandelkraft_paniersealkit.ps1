@@ -328,7 +328,7 @@ func self_test() -> Dictionary:
 # note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
 # test panierseal_run : ok attendu, resultat complet
 func test_panierseal_run() -> bool:
-	var out := run({"methode": "panierseal_run", "probe": "probe alpha", "boucle": 4})
+	var out = run({"methode": "panierseal_run", "probe": "probe alpha", "boucle": 4})
 	if not bool(out.get("ok", false)):
 		return false
 	return out.has("resultat")

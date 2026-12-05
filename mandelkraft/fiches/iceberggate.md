@@ -1,0 +1,10 @@
+kit=13002
+ver=14001
+den=14000
+lot=1301.1
+volet=131
+nomkit=iceberggatekit
+gdb=iceberggate
+cls=ICEBERGGATEKIT
+chemin=ia/iceberg/iceberggate.gd
+resume=metier iceberggate : Icebergs de piton : porte d acces avec erreurs explicites et reprise a la barre pour la famille iceberg, acteur direct du volet 131.

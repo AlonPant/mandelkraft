@@ -1,0 +1,10 @@
+kit=14052
+ver=15051
+den=15000
+lot=1406.1
+volet=141
+nomkit=safranguardkit
+gdb=safranguard
+cls=SAFRANGUARDKIT
+chemin=ia/safran/safranguard.gd
+resume=metier safranguard : Safrans de trempe : sentinelle a seuils avec reprise mesuree pour la famille safran, acteur direct du volet 141.

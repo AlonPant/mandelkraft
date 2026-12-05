@@ -1,0 +1,10 @@
+kit=13553
+ver=14552
+den=14000
+lot=1356.2
+volet=136
+nomkit=henneledgerkit
+gdb=henneledger
+cls=HENNELEDGERKIT
+chemin=ia/henne/henneledger.gd
+resume=metier henneledger : Hennes de manteau : etat des evenements horodate pour la famille henne, acteur direct du volet 136.

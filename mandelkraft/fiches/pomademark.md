@@ -1,0 +1,10 @@
+kit=13970
+ver=14969
+den=14000
+lot=1397.9
+volet=140
+nomkit=pomademarkkit
+gdb=pomademark
+cls=POMADEMARKKIT
+chemin=ia/pomade/pomademark.gd
+resume=metier pomademark : Pomades de tamis : marqueur et recherche rapide par empreinte pour la famille pomade, acteur direct du volet 140.

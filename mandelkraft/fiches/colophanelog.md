@@ -1,0 +1,10 @@
+kit=13303
+ver=14302
+den=14000
+lot=1331.2
+volet=134
+nomkit=colophanelogkit
+gdb=colophanelog
+cls=COLOPHANELOGKIT
+chemin=ia/colophane/colophanelog.gd
+resume=metier colophanelog : Colophanes de corbeille : journal avec rotation et lecture rejouable pour la famille colophane, acteur direct du volet 134.

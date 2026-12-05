@@ -1,0 +1,10 @@
+kit=13504
+ver=14503
+den=14000
+lot=1351.3
+volet=136
+nomkit=goudronpickkit
+gdb=goudronpick
+cls=GOUDRONPICKKIT
+chemin=ia/goudron/goudronpick.gd
+resume=metier goudronpick : Goudrons de laque : echantillonneur selectif pondere pour la famille goudron, acteur direct du volet 136.

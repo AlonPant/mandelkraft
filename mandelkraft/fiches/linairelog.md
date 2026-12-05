@@ -1,0 +1,10 @@
+kit=13667
+ver=14666
+den=14000
+lot=1367.6
+volet=137
+nomkit=linairelogkit
+gdb=linairelog
+cls=LINAIRELOGKIT
+chemin=ia/linaire/linairelog.gd
+resume=metier linairelog : Linaires de niveau : journal avec rotation et lecture rejouable pour la famille linaire, acteur direct du volet 137.

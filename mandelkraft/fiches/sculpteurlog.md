@@ -1,0 +1,10 @@
+kit=14094
+ver=15093
+den=15000
+lot=1410.3
+volet=141
+nomkit=sculpteurlogkit
+gdb=sculpteurlog
+cls=SCULPTEURLOGKIT
+chemin=ia/sculpteur/sculpteurlog.gd
+resume=metier sculpteurlog : Sculpteurs de vitrail : journal avec rotation et lecture rejouable pour la famille sculpteur, acteur direct du volet 141.

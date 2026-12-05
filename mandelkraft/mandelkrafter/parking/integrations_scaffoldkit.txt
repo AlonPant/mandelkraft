@@ -1,0 +1,7 @@
+[SCAFFOLDKIT - integration v1.7 (fiche 1274, lot 128)]
+agentcorekit : dispatcher Nom == 'SCAFFOLDKIT' avec garde ResourceLoader.exists('ai/tools/scaffold.gd')
+TOOL scaffold_new -> _h_build (mode add, plafond 96)
+TOOL scaffold_check -> _h_check
+cmdkit COMMANDS : /scaffoldkit
+i18n fr/en : 2 cles 'SCAFFOLDKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

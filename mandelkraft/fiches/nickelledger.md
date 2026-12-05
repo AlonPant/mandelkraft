@@ -1,0 +1,10 @@
+kit=13799
+ver=14798
+den=14000
+lot=1380.8
+volet=138
+nomkit=nickelledgerkit
+gdb=nickelledger
+cls=NICKELLEDGERKIT
+chemin=ia/nickel/nickelledger.gd
+resume=metier nickelledger : Nickels de pochette : etat des evenements horodate pour la famille nickel, acteur direct du volet 138.

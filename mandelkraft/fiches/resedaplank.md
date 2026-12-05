@@ -1,0 +1,10 @@
+kit=14028
+ver=15027
+den=15000
+lot=1403.7
+volet=141
+nomkit=resedaplankkit
+gdb=resedaplank
+cls=RESEDAPLANKKIT
+chemin=ia/reseda/resedaplank.gd
+resume=metier resedaplank : Resedas de toile : cadre de resultats planifies et revus pour la famille reseda, acteur direct du volet 141.

@@ -1,0 +1,10 @@
+kit=13072
+ver=14071
+den=14000
+lot=1308.1
+volet=131
+nomkit=laitondrillkit
+gdb=laitondrill
+cls=LAITONDRILLKIT
+chemin=ia/laiton/laitondrill.gd
+resume=metier laitondrill : Laitons de rocade : exercice complet de bout en bout avec rapport pour la famille laiton, acteur direct du volet 131.

@@ -1,0 +1,10 @@
+kit=14001
+ver=15000
+den=15000
+lot=1401
+volet=141
+nomkit=radiumsealkit
+gdb=radiumseal
+cls=RADIUMSEALKIT
+chemin=ia/radium/radiumseal.gd
+resume=metier radiumseal : Radiums de thym : registre canonique signe pour la famille radium, acteur direct du volet 141.

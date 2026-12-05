@@ -1,0 +1,10 @@
+kit=13464
+ver=14463
+den=14000
+lot=1347.3
+volet=135
+nomkit=gaudrioleplankkit
+gdb=gaudrioleplank
+cls=GAUDRIOLEPLANKKIT
+chemin=ia/gaudriole/gaudrioleplank.gd
+resume=metier gaudrioleplank : Gaudrioles de greffe : cadre de resultats planifies et revus pour la famille gaudriole, acteur direct du volet 135.

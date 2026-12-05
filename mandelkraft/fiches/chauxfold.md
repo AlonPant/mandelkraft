@@ -1,0 +1,10 @@
+kit=13260
+ver=14259
+den=14000
+lot=1326.9
+volet=133
+nomkit=chauxfoldkit
+gdb=chauxfold
+cls=CHAUXFOLDKIT
+chemin=ia/chaux/chauxfold.gd
+resume=metier chauxfold : Chaux de ciseau : pliage de cas identiques avec consommation pour la famille chaux, acteur direct du volet 133.

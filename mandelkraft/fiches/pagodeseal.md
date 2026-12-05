@@ -1,0 +1,10 @@
+kit=13865
+ver=14864
+den=14000
+lot=1387.4
+volet=139
+nomkit=pagodesealkit
+gdb=pagodeseal
+cls=PAGODESEALKIT
+chemin=ia/pagode/pagodeseal.gd
+resume=metier pagodeseal : Pagodes de rasoir : registre canonique signe pour la famille pagode, acteur direct du volet 139.

@@ -1,0 +1,10 @@
+kit=13600
+ver=14599
+den=14000
+lot=1360.9
+volet=136
+nomkit=iridiumdrillkit
+gdb=iridiumdrill
+cls=IRIDIUMDRILLKIT
+chemin=ia/iridium/iridiumdrill.gd
+resume=metier iridiumdrill : Iridiums de molette : exercice complet de bout en bout avec rapport pour la famille iridium, acteur direct du volet 136.

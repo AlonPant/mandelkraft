@@ -1,0 +1,10 @@
+kit=13253
+ver=14252
+den=14000
+lot=1326.2
+volet=133
+nomkit=chauxledgerkit
+gdb=chauxledger
+cls=CHAUXLEDGERKIT
+chemin=ia/chaux/chauxledger.gd
+resume=metier chauxledger : Chaux de ciseau : etat des evenements horodate pour la famille chaux, acteur direct du volet 133.

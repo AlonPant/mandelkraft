@@ -1,0 +1,10 @@
+kit=13335
+ver=14334
+den=14000
+lot=1334.4
+volet=134
+nomkit=diabaseledgerkit
+gdb=diabaseledger
+cls=DIABASELEDGERKIT
+chemin=ia/diabase/diabaseledger.gd
+resume=metier diabaseledger : Diabases de cuir : etat des evenements horodate pour la famille diabase, acteur direct du volet 134.

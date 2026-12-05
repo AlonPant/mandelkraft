@@ -1,0 +1,10 @@
+kit=13063
+ver=14062
+den=14000
+lot=1307.2
+volet=131
+nomkit=kimonodrillkit
+gdb=kimonodrill
+cls=KIMONODRILLKIT
+chemin=ia/kimono/kimonodrill.gd
+resume=metier kimonodrill : Kimonos de pulpe : exercice complet de bout en bout avec rapport pour la famille kimono, acteur direct du volet 131.

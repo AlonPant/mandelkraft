@@ -1,0 +1,10 @@
+kit=13486
+ver=14485
+den=14000
+lot=1349.5
+volet=135
+nomkit=globigerinepickkit
+gdb=globigerinepick
+cls=GLOBIGERINEPICKKIT
+chemin=ia/globigerine/globigerinepick.gd
+resume=metier globigerinepick : Globigerines de huche : echantillonneur selectif pondere pour la famille globigerine, acteur direct du volet 135.

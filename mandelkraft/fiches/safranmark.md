@@ -1,0 +1,10 @@
+kit=14051
+ver=15050
+den=15000
+lot=1406
+volet=141
+nomkit=safranmarkkit
+gdb=safranmark
+cls=SAFRANMARKKIT
+chemin=ia/safran/safranmark.gd
+resume=metier safranmark : Safrans de trempe : marqueur et recherche rapide par empreinte pour la famille safran, acteur direct du volet 141.

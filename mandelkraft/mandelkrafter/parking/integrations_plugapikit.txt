@@ -1,0 +1,7 @@
+[PLUGAPIKIT - integration v1.7 (fiche 1243, lot 125)]
+agentcorekit : dispatcher Nom == 'PLUGAPIKIT' avec garde ResourceLoader.exists('ai/tools/plug_api.gd')
+TOOL plugapi_desc -> _h_list (mode read, plafond 512)
+TOOL plugapi_check -> _h_check
+cmdkit COMMANDS : /plugapikit
+i18n fr/en : 2 cles 'PLUGAPIKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

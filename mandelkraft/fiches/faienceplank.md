@@ -1,0 +1,10 @@
+kit=13382
+ver=14381
+den=14000
+lot=1339.1
+volet=134
+nomkit=faienceplankkit
+gdb=faienceplank
+cls=FAIENCEPLANKKIT
+chemin=ia/faience/faienceplank.gd
+resume=metier faienceplank : Faiences de fourche : cadre de resultats planifies et revus pour la famille faience, acteur direct du volet 134.

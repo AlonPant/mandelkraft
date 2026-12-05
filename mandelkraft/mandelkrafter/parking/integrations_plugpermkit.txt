@@ -1,0 +1,7 @@
+[PLUGPERMKIT - integration v1.7 (fiche 1242, lot 125)]
+agentcorekit : dispatcher Nom == 'PLUGPERMKIT' avec garde ResourceLoader.exists('ai/tools/plug_perm.gd')
+TOOL plugperm_set -> _h_set (mode add, plafond 256)
+TOOL plugperm_report -> _h_report
+cmdkit COMMANDS : /plugpermkit
+i18n fr/en : 2 cles 'PLUGPERMKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

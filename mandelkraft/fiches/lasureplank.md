@@ -1,0 +1,10 @@
+kit=13637
+ver=14636
+den=14000
+lot=1364.6
+volet=137
+nomkit=lasureplankkit
+gdb=lasureplank
+cls=LASUREPLANKKIT
+chemin=ia/lasure/lasureplank.gd
+resume=metier lasureplank : Lasures de moule : cadre de resultats planifies et revus pour la famille lasure, acteur direct du volet 137.

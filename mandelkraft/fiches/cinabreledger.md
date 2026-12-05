@@ -1,0 +1,10 @@
+kit=13271
+ver=14270
+den=14000
+lot=1328
+volet=133
+nomkit=cinabreledgerkit
+gdb=cinabreledger
+cls=CINABRELEDGERKIT
+chemin=ia/cinabre/cinabreledger.gd
+resume=metier cinabreledger : Cinabres de clavier : etat des evenements horodate pour la famille cinabre, acteur direct du volet 133.

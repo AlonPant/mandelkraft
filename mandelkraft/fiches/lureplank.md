@@ -1,0 +1,4 @@
+kit lureplankkit volet 35 lot 342
+resume : metier lureplank : planches cloudberry : planches D : lureseals. plan pluriel sur leurres de peche en tache de fond
+chemin : ia/plan pluriel sur leurres de peche en tache de fond/lureplank.gd
+version : 4418

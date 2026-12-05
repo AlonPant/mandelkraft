@@ -1,0 +1,10 @@
+kit=13194
+ver=14193
+den=14000
+lot=1320.3
+volet=132
+nomkit=cachoulogkit
+gdb=cachoulog
+cls=CACHOULOGKIT
+chemin=ia/cachou/cachoulog.gd
+resume=metier cachoulog : Cachous de camaieu : journal avec rotation et lecture rejouable pour la famille cachou, acteur direct du volet 132.

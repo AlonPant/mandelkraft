@@ -1,0 +1,10 @@
+kit=13727
+ver=14726
+den=14000
+lot=1373.6
+volet=138
+nomkit=molassedrillkit
+gdb=molassedrill
+cls=MOLASSEDRILLKIT
+chemin=ia/molasse/molassedrill.gd
+resume=metier molassedrill : Molasses de pelote : exercice complet de bout en bout avec rapport pour la famille molasse, acteur direct du volet 138.

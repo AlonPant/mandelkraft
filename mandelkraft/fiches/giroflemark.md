@@ -1,0 +1,10 @@
+kit=13479
+ver=14478
+den=14000
+lot=1348.8
+volet=135
+nomkit=giroflemarkkit
+gdb=giroflemark
+cls=GIROFLEMARKKIT
+chemin=ia/girofle/giroflemark.gd
+resume=metier giroflemark : Girofles de grenaille : marqueur et recherche rapide par empreinte pour la famille girofle, acteur direct du volet 135.

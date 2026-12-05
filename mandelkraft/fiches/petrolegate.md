@@ -1,0 +1,10 @@
+kit=13911
+ver=14910
+den=14000
+lot=1392
+volet=140
+nomkit=petrolegatekit
+gdb=petrolegate
+cls=PETROLEGATEKIT
+chemin=ia/petrole/petrolegate.gd
+resume=metier petrolegate : Petroles de sechoir : porte d acces avec erreurs explicites et reprise a la barre pour la famille petrole, acteur direct du volet 140.

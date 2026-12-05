@@ -1,0 +1,10 @@
+kit=14072
+ver=15071
+den=15000
+lot=1408.1
+volet=141
+nomkit=satindrillkit
+gdb=satindrill
+cls=SATINDRILLKIT
+chemin=ia/satin/satindrill.gd
+resume=metier satindrill : Satins de vase : exercice complet de bout en bout avec rapport pour la famille satin, acteur direct du volet 141.

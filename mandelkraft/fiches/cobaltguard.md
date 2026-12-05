@@ -1,0 +1,10 @@
+kit=13289
+ver=14288
+den=14000
+lot=1329.8
+volet=133
+nomkit=cobaltguardkit
+gdb=cobaltguard
+cls=COBALTGUARDKIT
+chemin=ia/cobalt/cobaltguard.gd
+resume=metier cobaltguard : Cobalts de clos : sentinelle a seuils avec reprise mesuree pour la famille cobalt, acteur direct du volet 133.

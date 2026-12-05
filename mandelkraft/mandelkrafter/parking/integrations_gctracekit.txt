@@ -1,0 +1,7 @@
+[GCTRACEKIT - integration v1.7 (fiche 1284, lot 129)]
+agentcorekit : dispatcher Nom == 'GCTRACEKIT' avec garde ResourceLoader.exists('ai/tools/gc_trace.gd')
+TOOL gctrace_start -> _h_set (mode add, plafond 256)
+TOOL gctrace_report -> _h_report
+cmdkit COMMANDS : /gctracekit
+i18n fr/en : 2 cles 'GCTRACEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

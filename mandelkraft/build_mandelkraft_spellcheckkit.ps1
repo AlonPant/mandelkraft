@@ -191,6 +191,6 @@ func test_determinisme() -> String:
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/spell_check_ui.gd" $SpellCheckUi
 Write-FileUtf8 "tests/spellcheckkit_test.gd" $SpellCheckUiTest
 $AllScripts = @($SpellCheckUi, $SpellCheckUiTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "err walrus" }; $o = ([regex]::Matches($s, '\{')).Count; $f = ([regex]::Matches($s, '\}')).Count; if ($o -ne $f) { $problemes++; Write-Host "err accolades" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "err walrus" }; $o = ([regex]::Matches($s, '\{')).Count; $f = ([regex]::Matches($s, '\}')).Count; if ($o -ne $f) { $problemes++; Write-Host "err accolades" } }
 if ($problemes -gt 0) { Write-Host "v6-65 : $problemes problemes"; exit 1 }
 Write-Host "[SPELLCHECKKIT] v6-65 termine : verification OK - 10 tests"

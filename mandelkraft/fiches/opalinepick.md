@@ -1,0 +1,10 @@
+kit=13831
+ver=14830
+den=14000
+lot=1384
+volet=139
+nomkit=opalinepickkit
+gdb=opalinepick
+cls=OPALINEPICKKIT
+chemin=ia/opaline/opalinepick.gd
+resume=metier opalinepick : Opalines de pourpre : echantillonneur selectif pondere pour la famille opaline, acteur direct du volet 139.

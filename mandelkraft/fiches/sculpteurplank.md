@@ -1,0 +1,10 @@
+kit=14091
+ver=15090
+den=15000
+lot=1410
+volet=141
+nomkit=sculpteurplankkit
+gdb=sculpteurplank
+cls=SCULPTEURPLANKKIT
+chemin=ia/sculpteur/sculpteurplank.gd
+resume=metier sculpteurplank : Sculpteurs de vitrail : cadre de resultats planifies et revus pour la famille sculpteur, acteur direct du volet 141.

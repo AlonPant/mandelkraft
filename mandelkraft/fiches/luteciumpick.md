@@ -1,0 +1,10 @@
+kit=13677
+ver=14676
+den=14000
+lot=1368.6
+volet=137
+nomkit=luteciumpickkit
+gdb=luteciumpick
+cls=LUTECIUMPICKKIT
+chemin=ia/lutecium/luteciumpick.gd
+resume=metier luteciumpick : Luteciums de panier : echantillonneur selectif pondere pour la famille lutecium, acteur direct du volet 137.

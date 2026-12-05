@@ -1,0 +1,10 @@
+kit=13772
+ver=14771
+den=14000
+lot=1378.1
+volet=138
+nomkit=nacredrillkit
+gdb=nacredrill
+cls=NACREDRILLKIT
+chemin=ia/nacre/nacredrill.gd
+resume=metier nacredrill : Nacres de plateau : exercice complet de bout en bout avec rapport pour la famille nacre, acteur direct du volet 138.

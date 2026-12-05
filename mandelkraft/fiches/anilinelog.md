@@ -1,0 +1,10 @@
+kit=13112
+ver=14111
+den=14000
+lot=1312.1
+volet=132
+nomkit=anilinelogkit
+gdb=anilinelog
+cls=ANILINELOGKIT
+chemin=ia/aniline/anilinelog.gd
+resume=metier anilinelog : Anilines de banc : journal avec rotation et lecture rejouable pour la famille aniline, acteur direct du volet 132.

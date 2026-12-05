@@ -1,0 +1,10 @@
+kit=13791
+ver=14790
+den=14000
+lot=1380
+volet=138
+nomkit=nickelplankkit
+gdb=nickelplank
+cls=NICKELPLANKKIT
+chemin=ia/nickel/nickelplank.gd
+resume=metier nickelplank : Nickels de pochette : cadre de resultats planifies et revus pour la famille nickel, acteur direct du volet 138.

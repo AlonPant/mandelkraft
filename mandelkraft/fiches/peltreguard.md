@@ -1,0 +1,10 @@
+kit=13898
+ver=14897
+den=14000
+lot=1390.7
+volet=139
+nomkit=peltreguardkit
+gdb=peltreguard
+cls=PELTREGUARDKIT
+chemin=ia/peltre/peltreguard.gd
+resume=metier peltreguard : Peltres de sapin : sentinelle a seuils avec reprise mesuree pour la famille peltre, acteur direct du volet 139.

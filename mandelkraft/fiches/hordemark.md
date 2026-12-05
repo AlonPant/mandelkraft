@@ -1,0 +1,10 @@
+kit=13570
+ver=14569
+den=14000
+lot=1357.9
+volet=136
+nomkit=hordemarkkit
+gdb=hordemark
+cls=HORDEMARKKIT
+chemin=ia/horde/hordemark.gd
+resume=metier hordemark : Hordes de maquette : marqueur et recherche rapide par empreinte pour la famille horde, acteur direct du volet 136.

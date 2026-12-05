@@ -1,0 +1,10 @@
+kit=13036
+ver=14035
+den=14000
+lot=1304.5
+volet=131
+nomkit=infanteriedrillkit
+gdb=infanteriedrill
+cls=INFANTERIEDRILLKIT
+chemin=ia/infanterie/infanteriedrill.gd
+resume=metier infanteriedrill : Infanteries de potence : exercice complet de bout en bout avec rapport pour la famille infanterie, acteur direct du volet 131.

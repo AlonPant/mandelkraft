@@ -1,0 +1,10 @@
+kit=13497
+ver=14496
+den=14000
+lot=1350.6
+volet=135
+nomkit=goitremarkkit
+gdb=goitremark
+cls=GOITREMARKKIT
+chemin=ia/goitre/goitremark.gd
+resume=metier goitremark : Goitres de lampe : marqueur et recherche rapide par empreinte pour la famille goitre, acteur direct du volet 135.

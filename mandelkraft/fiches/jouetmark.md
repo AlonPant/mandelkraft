@@ -1,0 +1,10 @@
+kit=13051
+ver=14050
+den=14000
+lot=1306
+volet=131
+nomkit=jouetmarkkit
+gdb=jouetmark
+cls=JOUETMARKKIT
+chemin=ia/jouet/jouetmark.gd
+resume=metier jouetmark : Jouets de prisme : marqueur et recherche rapide par empreinte pour la famille jouet, acteur direct du volet 131.

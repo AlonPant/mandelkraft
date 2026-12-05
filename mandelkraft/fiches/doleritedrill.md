@@ -1,0 +1,10 @@
+kit=13354
+ver=14353
+den=14000
+lot=1336.3
+volet=134
+nomkit=doleritedrillkit
+gdb=doleritedrill
+cls=DOLERITEDRILLKIT
+chemin=ia/dolerite/doleritedrill.gd
+resume=metier doleritedrill : Dolerites de flacon : exercice complet de bout en bout avec rapport pour la famille dolerite, acteur direct du volet 134.

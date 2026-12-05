@@ -1,0 +1,10 @@
+kit=13031
+ver=14030
+den=14000
+lot=1304
+volet=131
+nomkit=infanteriepickkit
+gdb=infanteriepick
+cls=INFANTERIEPICKKIT
+chemin=ia/infanterie/infanteriepick.gd
+resume=metier infanteriepick : Infanteries de potence : echantillonneur selectif pondere pour la famille infanterie, acteur direct du volet 131.

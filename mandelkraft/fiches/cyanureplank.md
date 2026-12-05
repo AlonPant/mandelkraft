@@ -1,0 +1,10 @@
+kit=13328
+ver=14327
+den=14000
+lot=1333.7
+volet=134
+nomkit=cyanureplankkit
+gdb=cyanureplank
+cls=CYANUREPLANKKIT
+chemin=ia/cyanure/cyanureplank.gd
+resume=metier cyanureplank : Cyanures de crible : cadre de resultats planifies et revus pour la famille cyanure, acteur direct du volet 134.

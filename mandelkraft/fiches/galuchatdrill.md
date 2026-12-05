@@ -1,0 +1,10 @@
+kit=13454
+ver=14453
+den=14000
+lot=1346.3
+volet=135
+nomkit=galuchatdrillkit
+gdb=galuchatdrill
+cls=GALUCHATDRILLKIT
+chemin=ia/galuchat/galuchatdrill.gd
+resume=metier galuchatdrill : Galuchats de gramme : exercice complet de bout en bout avec rapport pour la famille galuchat, acteur direct du volet 135.

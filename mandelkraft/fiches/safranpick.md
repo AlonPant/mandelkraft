@@ -1,0 +1,10 @@
+kit=14059
+ver=15058
+den=15000
+lot=1406.8
+volet=141
+nomkit=safranpickkit
+gdb=safranpick
+cls=SAFRANPICKKIT
+chemin=ia/safran/safranpick.gd
+resume=metier safranpick : Safrans de trempe : echantillonneur selectif pondere pour la famille safran, acteur direct du volet 141.

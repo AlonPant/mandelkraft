@@ -1,0 +1,10 @@
+kit=13377
+ver=14376
+den=14000
+lot=1338.6
+volet=134
+nomkit=ecaillepickkit
+gdb=ecaillepick
+cls=ECAILLEPICKKIT
+chemin=ia/ecaille/ecaillepick.gd
+resume=metier ecaillepick : Ecailles de four : echantillonneur selectif pondere pour la famille ecaille, acteur direct du volet 134.

@@ -164,6 +164,6 @@ func test_determinisme() -> String:
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/gd_ext.gd" $GdExt
 Write-FileUtf8 "tests/gdextkit_test.gd" $GdExtTest
 $AllScripts = @($GdExt, $GdExtTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "err walrus" }; $o = ([regex]::Matches($s, '\{')).Count; $f = ([regex]::Matches($s, '\}')).Count; if ($o -ne $f) { $problemes++; Write-Host "err accolades" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "err walrus" }; $o = ([regex]::Matches($s, '\{')).Count; $f = ([regex]::Matches($s, '\}')).Count; if ($o -ne $f) { $problemes++; Write-Host "err accolades" } }
 if ($problemes -gt 0) { Write-Host "v6-65 : $problemes problemes"; exit 1 }
 Write-Host "[GDEXTKIT] v6-65 termine : verification OK - 10 tests"

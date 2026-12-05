@@ -1,0 +1,10 @@
+kit=13777
+ver=14776
+den=14000
+lot=1378.6
+volet=138
+nomkit=nacrepickkit
+gdb=nacrepick
+cls=NACREPICKKIT
+chemin=ia/nacre/nacrepick.gd
+resume=metier nacrepick : Nacres de plateau : echantillonneur selectif pondere pour la famille nacre, acteur direct du volet 138.

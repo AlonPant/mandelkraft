@@ -1,0 +1,10 @@
+kit=13531
+ver=14530
+den=14000
+lot=1354
+volet=136
+nomkit=griffurepickkit
+gdb=griffurepick
+cls=GRIFFUREPICKKIT
+chemin=ia/griffure/griffurepick.gd
+resume=metier griffurepick : Griffures de liege : echantillonneur selectif pondere pour la famille griffure, acteur direct du volet 136.

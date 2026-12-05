@@ -21,13 +21,13 @@
 #  des chaines simples ; aucun walrus ; aucun acces reseau sortant.
 # ============================================================================
 
-$EnvScript = @'
 param(
     [string]$ProjectDir = "",
     [string]$GodotPath = "",
     [switch]$DownloadGodot,
     [string]$GodotDownloadUrl = ""
 )
+$EnvScript = @'
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8

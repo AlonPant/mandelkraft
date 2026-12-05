@@ -1,0 +1,10 @@
+kit=13539
+ver=14538
+den=14000
+lot=1354.8
+volet=136
+nomkit=griffuregatekit
+gdb=griffuregate
+cls=GRIFFUREGATEKIT
+chemin=ia/griffure/griffuregate.gd
+resume=metier griffuregate : Griffures de liege : porte d acces avec erreurs explicites et reprise a la barre pour la famille griffure, acteur direct du volet 136.

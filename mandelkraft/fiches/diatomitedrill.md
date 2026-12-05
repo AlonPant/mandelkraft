@@ -1,0 +1,10 @@
+kit=13345
+ver=14344
+den=14000
+lot=1335.4
+volet=134
+nomkit=diatomitedrillkit
+gdb=diatomitedrill
+cls=DIATOMITEDRILLKIT
+chemin=ia/diatomite/diatomitedrill.gd
+resume=metier diatomitedrill : Diatomites de cuve : exercice complet de bout en bout avec rapport pour la famille diatomite, acteur direct du volet 134.

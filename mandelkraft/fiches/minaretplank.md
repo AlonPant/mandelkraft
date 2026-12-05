@@ -1,0 +1,10 @@
+kit=13719
+ver=14718
+den=14000
+lot=1372.8
+volet=138
+nomkit=minaretplankkit
+gdb=minaretplank
+cls=MINARETPLANKKIT
+chemin=ia/minaret/minaretplank.gd
+resume=metier minaretplank : Minarets de pastille : cadre de resultats planifies et revus pour la famille minaret, acteur direct du volet 138.

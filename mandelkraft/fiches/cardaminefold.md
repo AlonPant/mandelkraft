@@ -1,0 +1,10 @@
+kit=13232
+ver=14231
+den=14000
+lot=1324.1
+volet=133
+nomkit=cardaminefoldkit
+gdb=cardaminefold
+cls=CARDAMINEFOLDKIT
+chemin=ia/cardamine/cardaminefold.gd
+resume=metier cardaminefold : Cardamines de chaudron : pliage de cas identiques avec consommation pour la famille cardamine, acteur direct du volet 133.

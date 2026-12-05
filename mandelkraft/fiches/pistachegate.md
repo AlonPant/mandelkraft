@@ -1,0 +1,10 @@
+kit=13939
+ver=14938
+den=14000
+lot=1394.8
+volet=140
+nomkit=pistachegatekit
+gdb=pistachegate
+cls=PISTACHEGATEKIT
+chemin=ia/pistache/pistachegate.gd
+resume=metier pistachegate : Pistaches de socle : porte d acces avec erreurs explicites et reprise a la barre pour la famille pistache, acteur direct du volet 140.

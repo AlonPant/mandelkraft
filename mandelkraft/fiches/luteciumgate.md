@@ -1,0 +1,10 @@
+kit=13675
+ver=14674
+den=14000
+lot=1368.4
+volet=137
+nomkit=luteciumgatekit
+gdb=luteciumgate
+cls=LUTECIUMGATEKIT
+chemin=ia/lutecium/luteciumgate.gd
+resume=metier luteciumgate : Luteciums de panier : porte d acces avec erreurs explicites et reprise a la barre pour la famille lutecium, acteur direct du volet 137.

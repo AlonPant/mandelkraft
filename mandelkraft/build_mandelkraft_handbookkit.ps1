@@ -219,6 +219,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/tools/handbook.gd" $Handbook
 Write-FileUtf8 "tests/handbookkit_test.gd" $HandbookTest
 
 $AllScripts = @($Handbook, $HandbookTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[HANDBOOKKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[HANDBOOKKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[HANDBOOKKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[HANDBOOKKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[HANDBOOKKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[HANDBOOKKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[HANDBOOKKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[HANDBOOKKIT] v6-63 termine : module + test + verification OK - 10 tests"

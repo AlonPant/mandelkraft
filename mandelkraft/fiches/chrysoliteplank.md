@@ -1,0 +1,10 @@
+kit=13264
+ver=14263
+den=14000
+lot=1327.3
+volet=133
+nomkit=chrysoliteplankkit
+gdb=chrysoliteplank
+cls=CHRYSOLITEPLANKKIT
+chemin=ia/chrysolite/chrysoliteplank.gd
+resume=metier chrysoliteplank : Chrysolites de claustra : cadre de resultats planifies et revus pour la famille chrysolite, acteur direct du volet 133.

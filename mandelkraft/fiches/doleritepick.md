@@ -1,0 +1,10 @@
+kit=13359
+ver=14358
+den=14000
+lot=1336.8
+volet=134
+nomkit=doleritepickkit
+gdb=doleritepick
+cls=DOLERITEPICKKIT
+chemin=ia/dolerite/doleritepick.gd
+resume=metier doleritepick : Dolerites de flacon : echantillonneur selectif pondere pour la famille dolerite, acteur direct du volet 134.

@@ -1,0 +1,10 @@
+kit=13822
+ver=14821
+den=14000
+lot=1383.1
+volet=139
+nomkit=ondinepickkit
+gdb=ondinepick
+cls=ONDINEPICKKIT
+chemin=ia/ondine/ondinepick.gd
+resume=metier ondinepick : Ondines de pointe : echantillonneur selectif pondere pour la famille ondine, acteur direct du volet 139.

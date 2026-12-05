@@ -1,0 +1,10 @@
+kit=13458
+ver=14457
+den=14000
+lot=1346.7
+volet=135
+nomkit=galuchatlogkit
+gdb=galuchatlog
+cls=GALUCHATLOGKIT
+chemin=ia/galuchat/galuchatlog.gd
+resume=metier galuchatlog : Galuchats de gramme : journal avec rotation et lecture rejouable pour la famille galuchat, acteur direct du volet 135.

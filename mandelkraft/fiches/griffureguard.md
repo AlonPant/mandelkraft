@@ -1,0 +1,10 @@
+kit=13534
+ver=14533
+den=14000
+lot=1354.3
+volet=136
+nomkit=griffureguardkit
+gdb=griffureguard
+cls=GRIFFUREGUARDKIT
+chemin=ia/griffure/griffureguard.gd
+resume=metier griffureguard : Griffures de liege : sentinelle a seuils avec reprise mesuree pour la famille griffure, acteur direct du volet 136.

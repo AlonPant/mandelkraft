@@ -1,0 +1,10 @@
+kit=13122
+ver=14121
+den=14000
+lot=1313.1
+volet=132
+nomkit=anthracitepickkit
+gdb=anthracitepick
+cls=ANTHRACITEPICKKIT
+chemin=ia/anthracite/anthracitepick.gd
+resume=metier anthracitepick : Anthracites de batteur : echantillonneur selectif pondere pour la famille anthracite, acteur direct du volet 132.

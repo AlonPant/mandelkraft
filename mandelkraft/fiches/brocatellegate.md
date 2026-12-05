@@ -1,0 +1,10 @@
+kit=13184
+ver=14183
+den=14000
+lot=1319.3
+volet=132
+nomkit=brocatellegatekit
+gdb=brocatellegate
+cls=BROCATELLEGATEKIT
+chemin=ia/brocatelle/brocatellegate.gd
+resume=metier brocatellegate : Brocatelles de calepin : porte d acces avec erreurs explicites et reprise a la barre pour la famille brocatelle, acteur direct du volet 132.

@@ -1,0 +1,10 @@
+kit=13527
+ver=14526
+den=14000
+lot=1353.6
+volet=136
+nomkit=grenatdrillkit
+gdb=grenatdrill
+cls=GRENATDRILLKIT
+chemin=ia/grenat/grenatdrill.gd
+resume=metier grenatdrill : Grenats de lavoir : exercice complet de bout en bout avec rapport pour la famille grenat, acteur direct du volet 136.

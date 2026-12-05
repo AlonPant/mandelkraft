@@ -1,0 +1,10 @@
+kit=13068
+ver=14067
+den=14000
+lot=1307.7
+volet=131
+nomkit=kimonopickkit
+gdb=kimonopick
+cls=KIMONOPICKKIT
+chemin=ia/kimono/kimonopick.gd
+resume=metier kimonopick : Kimonos de pulpe : echantillonneur selectif pondere pour la famille kimono, acteur direct du volet 131.

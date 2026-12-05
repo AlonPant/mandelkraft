@@ -1,0 +1,10 @@
+kit=13555
+ver=14554
+den=14000
+lot=1356.4
+volet=136
+nomkit=henneplankkit
+gdb=henneplank
+cls=HENNEPLANKKIT
+chemin=ia/henne/henneplank.gd
+resume=metier henneplank : Hennes de manteau : cadre de resultats planifies et revus pour la famille henne, acteur direct du volet 136.

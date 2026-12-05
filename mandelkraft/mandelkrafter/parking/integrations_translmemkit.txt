@@ -1,0 +1,7 @@
+[TRANSLMEMKIT - integration v1.7 (fiche 1215, lot 122)]
+agentcorekit : dispatcher Nom == 'TRANSLMEMKIT' avec garde ResourceLoader.exists('ai/tools/transl_mem.gd')
+TOOL translmem_add -> _h_append (mode add, plafond 256)
+TOOL translmem_lookup -> _h_pick
+cmdkit COMMANDS : /translmemkit
+i18n fr/en : 2 cles 'TRANSLMEMKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

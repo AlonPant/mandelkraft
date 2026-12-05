@@ -1,0 +1,10 @@
+kit=13432
+ver=14431
+den=14000
+lot=1344.1
+volet=135
+nomkit=gaiacfoldkit
+gdb=gaiacfold
+cls=GAIACFOLDKIT
+chemin=ia/gaiac/gaiacfold.gd
+resume=metier gaiacfold : Gaiacs de glu : pliage de cas identiques avec consommation pour la famille gaiac, acteur direct du volet 135.

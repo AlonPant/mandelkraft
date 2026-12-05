@@ -1,0 +1,10 @@
+kit=13042
+ver=14041
+den=14000
+lot=1305.1
+volet=131
+nomkit=ingletonmarkkit
+gdb=ingletonmark
+cls=INGLETONMARKKIT
+chemin=ia/ingleton/ingletonmark.gd
+resume=metier ingletonmark : Ingletons de pralin : marqueur et recherche rapide par empreinte pour la famille ingleton, acteur direct du volet 131.

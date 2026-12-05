@@ -1,0 +1,10 @@
+kit=13992
+ver=14991
+den=14000
+lot=1400.1
+volet=140
+nomkit=pyritesealkit
+gdb=pyriteseal
+cls=PYRITESEALKIT
+chemin=ia/pyrite/pyriteseal.gd
+resume=metier pyriteseal : Pyrites de tertre : registre canonique signe pour la famille pyrite, acteur direct du volet 140.

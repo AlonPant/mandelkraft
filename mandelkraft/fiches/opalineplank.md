@@ -1,0 +1,10 @@
+kit=13837
+ver=14836
+den=14000
+lot=1384.6
+volet=139
+nomkit=opalineplankkit
+gdb=opalineplank
+cls=OPALINEPLANKKIT
+chemin=ia/opaline/opalineplank.gd
+resume=metier opalineplank : Opalines de pourpre : cadre de resultats planifies et revus pour la famille opaline, acteur direct du volet 139.

@@ -1,0 +1,10 @@
+kit=13452
+ver=14451
+den=14000
+lot=1346.1
+volet=135
+nomkit=galuchatguardkit
+gdb=galuchatguard
+cls=GALUCHATGUARDKIT
+chemin=ia/galuchat/galuchatguard.gd
+resume=metier galuchatguard : Galuchats de gramme : sentinelle a seuils avec reprise mesuree pour la famille galuchat, acteur direct du volet 135.

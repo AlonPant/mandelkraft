@@ -1,0 +1,7 @@
+[PROPPLACERKIT - integration v1.7 (fiche 1223, lot 123)]
+agentcorekit : dispatcher Nom == 'PROPPLACERKIT' avec garde ResourceLoader.exists('ai/tools/prop_placer.gd')
+TOOL propplacer_place -> _h_append (mode add, plafond 256)
+TOOL propplacer_report -> _h_report
+cmdkit COMMANDS : /propplacerkit
+i18n fr/en : 2 cles 'PROPPLACERKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

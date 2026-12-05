@@ -1,0 +1,10 @@
+kit=13305
+ver=14304
+den=14000
+lot=1331.4
+volet=134
+nomkit=colophanefoldkit
+gdb=colophanefold
+cls=COLOPHANEFOLDKIT
+chemin=ia/colophane/colophanefold.gd
+resume=metier colophanefold : Colophanes de corbeille : pliage de cas identiques avec consommation pour la famille colophane, acteur direct du volet 134.

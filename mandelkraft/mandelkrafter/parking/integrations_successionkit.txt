@@ -1,0 +1,7 @@
+[SUCCESSIONKIT - integration v1.7 (fiche 1292, lot 130)]
+agentcorekit : dispatcher Nom == 'SUCCESSIONKIT' avec garde ResourceLoader.exists('ai/tools/succession.gd')
+TOOL succession_plan -> _h_plan (mode read, plafond 64)
+TOOL succession_test -> _h_check
+cmdkit COMMANDS : /successionkit
+i18n fr/en : 2 cles 'SUCCESSIONKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

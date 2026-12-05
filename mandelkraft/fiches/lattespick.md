@@ -1,0 +1,10 @@
+kit=13086
+ver=14085
+den=14000
+lot=1309.5
+volet=131
+nomkit=lattespickkit
+gdb=lattespick
+cls=LATTESPICKKIT
+chemin=ia/lattes/lattespick.gd
+resume=metier lattespick : Lattes de verger : echantillonneur selectif pondere pour la famille lattes, acteur direct du volet 131.

@@ -1,0 +1,7 @@
+[BACKTRACKKIT - integration v1.7 (fiche 1264, lot 127)]
+agentcorekit : dispatcher Nom == 'BACKTRACKKIT' avec garde ResourceLoader.exists('ai/core/backtrack.gd')
+TOOL backtrack_mark -> _h_set (mode add, plafond 256)
+TOOL backtrack_restore -> _h_pick
+cmdkit COMMANDS : /backtrackkit
+i18n fr/en : 2 cles 'BACKTRACKKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

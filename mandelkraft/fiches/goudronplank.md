@@ -1,0 +1,10 @@
+kit=13510
+ver=14509
+den=14000
+lot=1351.9
+volet=136
+nomkit=goudronplankkit
+gdb=goudronplank
+cls=GOUDRONPLANKKIT
+chemin=ia/goudron/goudronplank.gd
+resume=metier goudronplank : Goudrons de laque : cadre de resultats planifies et revus pour la famille goudron, acteur direct du volet 136.

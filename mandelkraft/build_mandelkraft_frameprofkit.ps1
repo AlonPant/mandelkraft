@@ -219,6 +219,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/tools/frame_prof.gd" $FrameProf
 Write-FileUtf8 "tests/frameprofkit_test.gd" $FrameProfTest
 
 $AllScripts = @($FrameProf, $FrameProfTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[FRAMEPROFKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[FRAMEPROFKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[FRAMEPROFKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[FRAMEPROFKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[FRAMEPROFKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[FRAMEPROFKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[FRAMEPROFKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[FRAMEPROFKIT] v6-63 termine : module + test + verification OK - 10 tests"

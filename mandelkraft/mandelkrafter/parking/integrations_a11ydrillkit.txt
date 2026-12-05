@@ -1,0 +1,7 @@
+[A11YDRILLKIT - integration v1.7 (fiche 1210, lot 121)]
+agentcorekit : dispatcher Nom == 'A11YDRILLKIT' avec garde ResourceLoader.exists('ai/tools/a11y_drill.gd')
+TOOL a11ydrill_run -> _h_run (mode read, plafond 128)
+TOOL a11ydrill_report -> _h_report
+cmdkit COMMANDS : /a11ydrillkit
+i18n fr/en : 2 cles 'A11YDRILLKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

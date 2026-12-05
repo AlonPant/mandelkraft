@@ -1,0 +1,10 @@
+kit=13447
+ver=14446
+den=14000
+lot=1345.6
+volet=135
+nomkit=galbanumsealkit
+gdb=galbanumseal
+cls=GALBANUMSEALKIT
+chemin=ia/galbanum/galbanumseal.gd
+resume=metier galbanumseal : Galbanums de gouache : registre canonique signe pour la famille galbanum, acteur direct du volet 135.

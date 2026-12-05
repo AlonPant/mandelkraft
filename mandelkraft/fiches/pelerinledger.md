@@ -1,0 +1,10 @@
+kit=13890
+ver=14889
+den=14000
+lot=1389.9
+volet=139
+nomkit=pelerinledgerkit
+gdb=pelerinledger
+cls=PELERINLEDGERKIT
+chemin=ia/pelerin/pelerinledger.gd
+resume=metier pelerinledger : Pelerins de salon : etat des evenements horodate pour la famille pelerin, acteur direct du volet 139.

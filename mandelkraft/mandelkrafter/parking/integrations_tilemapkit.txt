@@ -1,0 +1,7 @@
+[TILEMAPKIT - integration v1.7 (fiche 1221, lot 123)]
+agentcorekit : dispatcher Nom == 'TILEMAPKIT' avec garde ResourceLoader.exists('ai/tools/tilemap.gd')
+TOOL tilemap_set -> _h_set (mode add, plafond 256)
+TOOL tilemap_report -> _h_report
+cmdkit COMMANDS : /tilemapkit
+i18n fr/en : 2 cles 'TILEMAPKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

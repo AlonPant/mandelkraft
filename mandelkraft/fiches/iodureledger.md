@@ -1,0 +1,10 @@
+kit=13590
+ver=14589
+den=14000
+lot=1359.9
+volet=136
+nomkit=iodureledgerkit
+gdb=iodureledger
+cls=IODURELEDGERKIT
+chemin=ia/iodure/iodureledger.gd
+resume=metier iodureledger : Iodures de moire : etat des evenements horodate pour la famille iodure, acteur direct du volet 136.

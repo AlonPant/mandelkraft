@@ -1,0 +1,10 @@
+kit=13763
+ver=14762
+den=14000
+lot=1377.2
+volet=138
+nomkit=nacelledrillkit
+gdb=nacelledrill
+cls=NACELLEDRILLKIT
+chemin=ia/nacelle/nacelledrill.gd
+resume=metier nacelledrill : Nacelles de pivert : exercice complet de bout en bout avec rapport pour la famille nacelle, acteur direct du volet 138.

@@ -52,6 +52,39 @@
 #           l initialiser : $TargetDir = "mandelkraft" et la fonction
 #           standard sont injectes avant le premier appel, et les
 #           backslashes des chemins sont normalises en slashes ;
+#        12) chemin de dossier corrompu (description collee dans le
+#            litteral, cas bilanflotkit : New-Item refuse un chemin avec
+#            " : ") : litteral retabli en nom de dossier simple ;
+#        13) verificateurs naifs qui comptent les accolades/parentheses/
+#            crochets DANS les litteraux de chaine du .gd (ex. "digraph G {")
+#            et refusent la livraison a tort : les chaines double-quotees
+#            sont retirees du contenu avant comptage (dotexportkit,
+#            regexbuilderkit) ;
+#        14) param( de script place APRES des statements (Set-StrictMode,
+#            $ErrorActionPreference) : le binding des switches ne se fait
+#            pas et la lecture sous StrictMode plante ($Forcer non defini,
+#            40 monolithes) : le bloc param( de script (profondeur
+#            d accolades 0) est deplace en tete, avant tout statement ;
+#        15) variables de fusion perdues (recentkit -> historykit,
+#            promptkit) : $AllScripts liste des here-strings jamais
+#            definis ($RecentFiles, $ContextCompactor...) ecrits par un
+#            autre monolithe (sessionkit, vaultkit) : la liste de
+#            verification est alignee sur ce que le monolithe installe ;
+#        16) syntaxe walrus GDScript interdite par les regles projet
+#            (var x := ...) qui declenche le propre verificateur walrus
+#            des monolithes qui la verifient (liveops, famille v1-2) :
+#            operateur retabli en = (inference identique en GDScript 4,
+#            3363 lignes de la famille v7.0 comprise) ;
+#        18) fonction Write-FileUtf8 definie APRES son premier appel
+#            (vaultkit : appel ligne 155, definition ligne 518) : bloc
+#            fonction deplace avant la premiere ligne d appel ;
+#        19) $Utf8NoBom utilise AVANT son assignation (vaultkit : usage
+#            ligne 164, assignation ligne 525) : assignation standard
+#            (UTF8 sans BOM) injectee avant la premiere ligne d usage ;
+#        17) $TargetDir utilise AVANT son assignation (vaultkit : usage
+#            ligne 154, assignation ligne 513, StrictMode = plantage) :
+#            assignation injectee avant la premiere ligne d usage si
+#            l assignation n existe pas ou vient apres ;
 #        11) chemins $TargetDir\a\b en antislashs (Test-Path les accepte
 #            mais les appels .NET [System.IO.File]::ReadAllText echouent
 #            avec fichier introuvable) : backslashes des chemins $TargetDir
@@ -471,6 +504,82 @@ for ($i = 0; $i -lt $Entrees.Count; $i++) {
                     }
                 }
             }
+            # v2.9 regle 14 : param( de script place apres des statements :
+            # deplace en tete (avant le premier statement non commentaire)
+            $Prof = 0
+            $IdxParam = -1
+            for ($j = 0; $j -lt $Tampon.Count; $j++) {
+                if ($Tampon[$j] -match '^param\(' -and $Prof -eq 0) { $IdxParam = $j; break }
+                $Prof += ([regex]::Matches($Tampon[$j], '\{')).Count - ([regex]::Matches($Tampon[$j], '\}')).Count
+            }
+            if ($IdxParam -ge 0) {
+                $PremierCode = -1
+                for ($j = 0; $j -lt $Tampon.Count; $j++) {
+                    if ($Tampon[$j].Trim() -ne '' -and -not $Tampon[$j].TrimStart().StartsWith('#')) { $PremierCode = $j; break }
+                }
+                if ($PremierCode -ge 0 -and $PremierCode -lt $IdxParam) {
+                    $FinParam = $IdxParam
+                    $Par = 0
+                    for ($j = $IdxParam; $j -lt $Tampon.Count; $j++) {
+                        $Par += ([regex]::Matches($Tampon[$j], '\(')).Count - ([regex]::Matches($Tampon[$j], '\)')).Count
+                        if ($Par -le 0) { $FinParam = $j; break }
+                    }
+                    if ($FinParam -ge $IdxParam) {
+                        $NbBloc = $FinParam - $IdxParam + 1
+                        $BlocParam = $Tampon.GetRange($IdxParam, $NbBloc)
+                        $Tampon.RemoveRange($IdxParam, $NbBloc)
+                        $Tampon.InsertRange($PremierCode, $BlocParam)
+                        $Reparations += $NbBloc
+                    }
+                }
+            }
+            # v2.9 regle 17 : $TargetDir utilise avant son assignation
+            $PremierUsage = -1
+            $PremiereAssign = -1
+            for ($j = 0; $j -lt $Tampon.Count; $j++) {
+                if ($Tampon[$j].TrimStart().StartsWith('#')) { continue }
+                if ($Tampon[$j].Contains('$TargetDir') -and $PremierUsage -lt 0) { $PremierUsage = $j }
+                if ($Tampon[$j] -match '^\s*\$TargetDir\s*=' -and $PremiereAssign -lt 0) { $PremiereAssign = $j; break }
+            }
+            if ($PremierUsage -ge 0 -and ($PremiereAssign -lt 0 -or $PremiereAssign -gt $PremierUsage)) {
+                $Tampon.Insert($PremierUsage, '$TargetDir = "mandelkraft"')
+                $Reparations++
+            }
+            # v2.9 regle 18 : Write-FileUtf8 appelee avant sa definition
+            $PremierAppel = -1
+            $PremiereDef = -1
+            for ($j = 0; $j -lt $Tampon.Count; $j++) {
+                if ($Tampon[$j].TrimStart().StartsWith('#')) { continue }
+                if ($PremiereDef -lt 0 -and $Tampon[$j] -match 'function\s+Write-FileUtf8\b') { $PremiereDef = $j; break }
+                if ($PremierAppel -lt 0 -and $Tampon[$j].Contains('Write-FileUtf8')) { $PremierAppel = $j }
+            }
+            if ($PremierAppel -ge 0 -and $PremiereDef -gt $PremierAppel) {
+                $Acc = 0
+                $FinDef = $PremiereDef
+                for ($j = $PremiereDef; $j -lt $Tampon.Count; $j++) {
+                    $Acc += ([regex]::Matches($Tampon[$j], '\{')).Count - ([regex]::Matches($Tampon[$j], '\}')).Count
+                    if ($Acc -le 0) { $FinDef = $j; break }
+                }
+                if ($FinDef -gt $PremiereDef) {
+                    $NbDef = $FinDef - $PremiereDef + 1
+                    $BlocDef = $Tampon.GetRange($PremiereDef, $NbDef)
+                    $Tampon.RemoveRange($PremiereDef, $NbDef)
+                    $Tampon.InsertRange($PremierAppel, $BlocDef)
+                    $Reparations += $NbDef
+                }
+            }
+            # v2.9 regle 19 : $Utf8NoBom utilisee avant son assignation
+            $PremierUsageBom = -1
+            $PremiereAssignBom = -1
+            for ($j = 0; $j -lt $Tampon.Count; $j++) {
+                if ($Tampon[$j].TrimStart().StartsWith('#')) { continue }
+                if ($Tampon[$j].Contains('$Utf8NoBom') -and $PremierUsageBom -lt 0) { $PremierUsageBom = $j }
+                if ($Tampon[$j] -match '^\s*\$Utf8NoBom\s*=' -and $PremiereAssignBom -lt 0) { $PremiereAssignBom = $j; break }
+            }
+            if ($PremierUsageBom -ge 0 -and ($PremiereAssignBom -lt 0 -or $PremiereAssignBom -gt $PremierUsageBom)) {
+                $Tampon.Insert($PremierUsageBom, '$Utf8NoBom = New-Object System.Text.UTF8Encoding $false')
+                $Reparations++
+            }
             $ContenuBloc = [string]::Join("`n", $Tampon)
             $Hachage = [System.BitConverter]::ToString($Sha256.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($ContenuBloc)))
             if (-not $HachagesVus.Add($Hachage)) {
@@ -522,6 +631,23 @@ for ($i = 0; $i -lt $Entrees.Count; $i++) {
         # v2.9 regle 11 : chemins $TargetDir en antislashs normalises
         if ($L -match '\$TargetDir\\') {
             $L2 = [regex]::Replace($L, '\$TargetDir(?:\\[A-Za-z0-9_.]+)+', { param($M) $M.Value.Replace('\', '/') })
+            if ($L2 -cne $L) { $Reparations++; $L = $L2 }
+        }
+        # v2.9 regle 12 : chemin de dossier corrompu (bilanflotkit)
+        $L2 = $L.Replace(('$CheminGD = Join-Path $Repertoire ' + $Apostrophe + 'flot des 2900 kit : reconstruction de la liste de livres depuis les registres' + $Apostrophe), ('$CheminGD = Join-Path $Repertoire ' + $Apostrophe + 'flot des 2900 kits' + $Apostrophe))
+        if ($L2 -cne $L) { $Reparations++; $L = $L2 }
+        # v2.9 regle 13 : verificateurs naifs = retirer les chaines
+        # double-quotees du .gd avant comptage des paires
+        $L2 = $L.Replace('foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray())', 'foreach ($s in $AllScripts) { $s = [regex]::Replace($s, ''"[^"\r\n]*"'', ''''); foreach ($c in $s.ToCharArray())')
+        if ($L2 -cne $L) { $Reparations++; $L = $L2 }
+        # v2.9 regle 15 : variables de fusion perdues (historykit, promptkit)
+        $L2 = $L.Replace('$AllScripts = @($HistoryStore, $HistoryStoreTest, $CmdHistory, $CmdHistoryTest, $RecentFiles, $RecentFilesTest)', '$AllScripts = @($HistoryStore, $HistoryStoreTest, $CmdHistory, $CmdHistoryTest)')
+        if ($L2 -cne $L) { $Reparations++; $L = $L2 }
+        $L2 = $L.Replace('$AllScripts = @($PromptLibrary, $PromptLibraryTest, $ContextCompactor, $ContextCompactorTest)', '$AllScripts = @($PromptLibrary, $PromptLibraryTest)')
+        if ($L2 -cne $L) { $Reparations++; $L = $L2 }
+        # v2.9 regle 16 : lambdas GDScript en syntaxe walrus interdite
+        if ($L.TrimStart().StartsWith('var ') -and $L.Contains(':=')) {
+            $L2 = $L.Replace(':=', '=')
             if ($L2 -cne $L) { $Reparations++; $L = $L2 }
         }
         # v2.9 regle 9 : creation du dossier parent avant ecriture

@@ -1,0 +1,7 @@
+[SUBGOALKIT - integration v1.7 (fiche 1262, lot 127)]
+agentcorekit : dispatcher Nom == 'SUBGOALKIT' avec garde ResourceLoader.exists('ai/core/sub_goal.gd')
+TOOL subgoal_split -> _h_plan (mode read, plafond 64)
+TOOL subgoal_report -> _h_report
+cmdkit COMMANDS : /subgoalkit
+i18n fr/en : 2 cles 'SUBGOALKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

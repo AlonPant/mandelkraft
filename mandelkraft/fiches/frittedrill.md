@@ -1,0 +1,10 @@
+kit=13418
+ver=14417
+den=14000
+lot=1342.7
+volet=135
+nomkit=frittedrillkit
+gdb=frittedrill
+cls=FRITTEDRILLKIT
+chemin=ia/fritte/frittedrill.gd
+resume=metier frittedrill : Frittes de gamboge : exercice complet de bout en bout avec rapport pour la famille fritte, acteur direct du volet 135.

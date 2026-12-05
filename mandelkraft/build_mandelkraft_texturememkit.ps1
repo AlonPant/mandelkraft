@@ -222,6 +222,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/texture_mem.gd" $TextureMem
 Write-FileUtf8 "tests/texturememkit_test.gd" $TextureMemTest
 
 $AllScripts = @($TextureMem, $TextureMemTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[TEXTUREMEMKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[TEXTUREMEMKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[TEXTUREMEMKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[TEXTUREMEMKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[TEXTUREMEMKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[TEXTUREMEMKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[TEXTUREMEMKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[TEXTUREMEMKIT] v6-63 termine : module + test + verification OK - 10 tests"

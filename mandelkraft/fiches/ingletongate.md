@@ -1,0 +1,10 @@
+kit=13048
+ver=14047
+den=14000
+lot=1305.7
+volet=131
+nomkit=ingletongatekit
+gdb=ingletongate
+cls=INGLETONGATEKIT
+chemin=ia/ingleton/ingletongate.gd
+resume=metier ingletongate : Ingletons de pralin : porte d acces avec erreurs explicites et reprise a la barre pour la famille ingleton, acteur direct du volet 131.

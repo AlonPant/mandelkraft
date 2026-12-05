@@ -1,0 +1,10 @@
+kit=13499
+ver=14498
+den=14000
+lot=1350.8
+volet=135
+nomkit=goitreledgerkit
+gdb=goitreledger
+cls=GOITRELEDGERKIT
+chemin=ia/goitre/goitreledger.gd
+resume=metier goitreledger : Goitres de lampe : etat des evenements horodate pour la famille goitre, acteur direct du volet 135.

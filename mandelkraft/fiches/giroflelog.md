@@ -1,0 +1,10 @@
+kit=13476
+ver=14475
+den=14000
+lot=1348.5
+volet=135
+nomkit=giroflelogkit
+gdb=giroflelog
+cls=GIROFLELOGKIT
+chemin=ia/girofle/giroflelog.gd
+resume=metier giroflelog : Girofles de grenaille : journal avec rotation et lecture rejouable pour la famille girofle, acteur direct du volet 135.

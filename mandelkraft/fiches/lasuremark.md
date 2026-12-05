@@ -1,0 +1,10 @@
+kit=13633
+ver=14632
+den=14000
+lot=1364.2
+volet=137
+nomkit=lasuremarkkit
+gdb=lasuremark
+cls=LASUREMARKKIT
+chemin=ia/lasure/lasuremark.gd
+resume=metier lasuremark : Lasures de moule : marqueur et recherche rapide par empreinte pour la famille lasure, acteur direct du volet 137.

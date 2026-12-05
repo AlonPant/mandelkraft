@@ -1,0 +1,10 @@
+kit=13803
+ver=14802
+den=14000
+lot=1381.2
+volet=139
+nomkit=nitratelogkit
+gdb=nitratelog
+cls=NITRATELOGKIT
+chemin=ia/nitrate/nitratelog.gd
+resume=metier nitratelog : Nitrates de poele : journal avec rotation et lecture rejouable pour la famille nitrate, acteur direct du volet 139.

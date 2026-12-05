@@ -1,0 +1,10 @@
+kit=13296
+ver=14295
+den=14000
+lot=1330.5
+volet=133
+nomkit=cochenillefoldkit
+gdb=cochenillefold
+cls=COCHENILLEFOLDKIT
+chemin=ia/cochenille/cochenillefold.gd
+resume=metier cochenillefold : Cochenilles de coffre : pliage de cas identiques avec consommation pour la famille cochenille, acteur direct du volet 133.

@@ -1,0 +1,10 @@
+kit=13474
+ver=14473
+den=14000
+lot=1348.3
+volet=135
+nomkit=giroflesealkit
+gdb=girofleseal
+cls=GIROFLESEALKIT
+chemin=ia/girofle/girofleseal.gd
+resume=metier girofleseal : Girofles de grenaille : registre canonique signe pour la famille girofle, acteur direct du volet 135.

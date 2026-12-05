@@ -235,6 +235,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/tools/session_replay.gd" $SessionReplay
 Write-FileUtf8 "tests/sessionreplaykit_test.gd" $SessionReplayTest
 
 $AllScripts = @($SessionReplay, $SessionReplayTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[SESSIONREPLAYKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[SESSIONREPLAYKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[SESSIONREPLAYKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[SESSIONREPLAYKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[SESSIONREPLAYKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[SESSIONREPLAYKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[SESSIONREPLAYKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[SESSIONREPLAYKIT] v6-63 termine : module + test + verification OK - 11 tests"

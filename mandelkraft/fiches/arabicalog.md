@@ -1,0 +1,10 @@
+kit=13140
+ver=14139
+den=14000
+lot=1314.9
+volet=132
+nomkit=arabicalogkit
+gdb=arabicalog
+cls=ARABICALOGKIT
+chemin=ia/arabica/arabicalog.gd
+resume=metier arabicalog : Arabicas de billard : journal avec rotation et lecture rejouable pour la famille arabica, acteur direct du volet 132.

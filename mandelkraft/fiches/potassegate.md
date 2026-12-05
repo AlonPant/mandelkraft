@@ -1,0 +1,10 @@
+kit=13975
+ver=14974
+den=14000
+lot=1398.4
+volet=140
+nomkit=potassegatekit
+gdb=potassegate
+cls=POTASSEGATEKIT
+chemin=ia/potasse/potassegate.gd
+resume=metier potassegate : Potasses de tasseau : porte d acces avec erreurs explicites et reprise a la barre pour la famille potasse, acteur direct du volet 140.

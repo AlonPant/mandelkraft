@@ -1,0 +1,10 @@
+kit=14043
+ver=15042
+den=15000
+lot=1405.2
+volet=141
+nomkit=saccharoseguardkit
+gdb=saccharoseguard
+cls=SACCHAROSEGUARDKIT
+chemin=ia/saccharose/saccharoseguard.gd
+resume=metier saccharoseguard : Saccharoses de travertin : sentinelle a seuils avec reprise mesuree pour la famille saccharose, acteur direct du volet 141.

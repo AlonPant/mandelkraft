@@ -1,0 +1,10 @@
+kit=13165
+ver=14164
+den=14000
+lot=1317.4
+volet=132
+nomkit=barbeausealkit
+gdb=barbeauseal
+cls=BARBEAUSEALKIT
+chemin=ia/barbeau/barbeauseal.gd
+resume=metier barbeauseal : Barbeaux de braise : registre canonique signe pour la famille barbeau, acteur direct du volet 132.

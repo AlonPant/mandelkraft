@@ -1,0 +1,10 @@
+kit=13693
+ver=14692
+den=14000
+lot=1370.2
+volet=137
+nomkit=manganitegatekit
+gdb=manganitegate
+cls=MANGANITEGATEKIT
+chemin=ia/manganite/manganitegate.gd
+resume=metier manganitegate : Manganites de paravent : porte d acces avec erreurs explicites et reprise a la barre pour la famille manganite, acteur direct du volet 137.

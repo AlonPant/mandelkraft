@@ -1,0 +1,10 @@
+kit=13685
+ver=14684
+den=14000
+lot=1369.4
+volet=137
+nomkit=lycopodelogkit
+gdb=lycopodelog
+cls=LYCOPODELOGKIT
+chemin=ia/lycopode/lycopodelog.gd
+resume=metier lycopodelog : Lycopodes de papier : journal avec rotation et lecture rejouable pour la famille lycopode, acteur direct du volet 137.

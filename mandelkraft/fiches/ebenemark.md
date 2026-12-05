@@ -1,0 +1,10 @@
+kit=13370
+ver=14369
+den=14000
+lot=1337.9
+volet=134
+nomkit=ebenemarkkit
+gdb=ebenemark
+cls=EBENEMARKKIT
+chemin=ia/ebene/ebenemark.gd
+resume=metier ebenemark : Ebenes de flambeau : marqueur et recherche rapide par empreinte pour la famille ebene, acteur direct du volet 134.

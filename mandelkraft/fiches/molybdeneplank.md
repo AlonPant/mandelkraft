@@ -1,0 +1,10 @@
+kit=13737
+ver=14736
+den=14000
+lot=1374.6
+volet=138
+nomkit=molybdeneplankkit
+gdb=molybdeneplank
+cls=MOLYBDENEPLANKKIT
+chemin=ia/molybdene/molybdeneplank.gd
+resume=metier molybdeneplank : Molybdenes de perche : cadre de resultats planifies et revus pour la famille molybdene, acteur direct du volet 138.

@@ -1,0 +1,10 @@
+kit=13836
+ver=14835
+den=14000
+lot=1384.5
+volet=139
+nomkit=opalinedrillkit
+gdb=opalinedrill
+cls=OPALINEDRILLKIT
+chemin=ia/opaline/opalinedrill.gd
+resume=metier opalinedrill : Opalines de pourpre : exercice complet de bout en bout avec rapport pour la famille opaline, acteur direct du volet 139.

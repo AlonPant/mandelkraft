@@ -1,0 +1,10 @@
+kit=13542
+ver=14541
+den=14000
+lot=1355.1
+volet=136
+nomkit=helleboremarkkit
+gdb=helleboremark
+cls=HELLEBOREMARKKIT
+chemin=ia/hellebore/helleboremark.gd
+resume=metier helleboremark : Hellebores de lumiere : marqueur et recherche rapide par empreinte pour la famille hellebore, acteur direct du volet 136.

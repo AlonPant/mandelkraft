@@ -1,0 +1,7 @@
+[LONGEVITEKIT - integration v1.7 (fiche 1300, lot 130)]
+agentcorekit : dispatcher Nom == 'LONGEVITEKIT' avec garde ResourceLoader.exists('ai/tools/longevite.gd')
+TOOL longevite_plan -> _h_plan (mode read, plafond 64)
+TOOL longevite_report -> _h_report
+cmdkit COMMANDS : /longevitekit
+i18n fr/en : 2 cles 'LONGEVITEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

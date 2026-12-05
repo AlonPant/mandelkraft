@@ -220,6 +220,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/tools/quick_fix.gd" $QuickFix
 Write-FileUtf8 "tests/quickfixkit_test.gd" $QuickFixTest
 
 $AllScripts = @($QuickFix, $QuickFixTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[QUICKFIXKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[QUICKFIXKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[QUICKFIXKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[QUICKFIXKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[QUICKFIXKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[QUICKFIXKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[QUICKFIXKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[QUICKFIXKIT] v6-63 termine : module + test + verification OK - 10 tests"

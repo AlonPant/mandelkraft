@@ -151,6 +151,20 @@ func remove(nom: String) -> Dictionary:
 	out["ok"] = true
 	return out
 '@
+$TargetDir = "mandelkraft"
+function Write-FileUtf8([string]$Path, [string]$Content) {
+    if (Test-Path -LiteralPath $Path) {
+        Write-Host "deja present, conserve : $Path" -ForegroundColor DarkGray
+        return
+    }
+    $Parent = Split-Path -Parent $Path
+    if (-not (Test-Path -LiteralPath $Parent)) {
+        New-Item -ItemType Directory -Path $Parent -Force | Out-Null
+    }
+$Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    Write-Host "installe : $Path" -ForegroundColor Green
+}
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/snip_vault.gd" $SnipVault
 
 # ---------------------------------------------------------------------------
@@ -514,18 +528,6 @@ $TargetDir = "mandelkraft"
 
 Write-Host "[CONTEXTKIT] installation du monolithe anti-derive v6.42..." -ForegroundColor Cyan
 
-function Write-FileUtf8([string]$Path, [string]$Content) {
-    if (Test-Path -LiteralPath $Path) {
-        Write-Host "deja present, conserve : $Path" -ForegroundColor DarkGray
-        return
-    }
-    $Parent = Split-Path -Parent $Path
-    if (-not (Test-Path -LiteralPath $Parent)) {
-        New-Item -ItemType Directory -Path $Parent -Force | Out-Null
-    }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
-    Write-Host "installe : $Path" -ForegroundColor Green
-}
 
 $ContextCompactor = @'
 class_name ContextCompactor

@@ -1,0 +1,10 @@
+kit=13806
+ver=14805
+den=14000
+lot=1381.5
+volet=139
+nomkit=nitratemarkkit
+gdb=nitratemark
+cls=NITRATEMARKKIT
+chemin=ia/nitrate/nitratemark.gd
+resume=metier nitratemark : Nitrates de poele : marqueur et recherche rapide par empreinte pour la famille nitrate, acteur direct du volet 139.

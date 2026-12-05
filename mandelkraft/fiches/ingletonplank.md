@@ -1,0 +1,10 @@
+kit=13046
+ver=14045
+den=14000
+lot=1305.5
+volet=131
+nomkit=ingletonplankkit
+gdb=ingletonplank
+cls=INGLETONPLANKKIT
+chemin=ia/ingleton/ingletonplank.gd
+resume=metier ingletonplank : Ingletons de pralin : cadre de resultats planifies et revus pour la famille ingleton, acteur direct du volet 131.

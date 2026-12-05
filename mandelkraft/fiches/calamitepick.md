@@ -1,0 +1,10 @@
+kit=13213
+ver=14212
+den=14000
+lot=1322.2
+volet=133
+nomkit=calamitepickkit
+gdb=calamitepick
+cls=CALAMITEPICKKIT
+chemin=ia/calamite/calamitepick.gd
+resume=metier calamitepick : Calamites de chariot : echantillonneur selectif pondere pour la famille calamite, acteur direct du volet 133.

@@ -1,0 +1,10 @@
+kit=13757
+ver=14756
+den=14000
+lot=1376.6
+volet=138
+nomkit=mosaiquegatekit
+gdb=mosaiquegate
+cls=MOSAIQUEGATEKIT
+chemin=ia/mosaique/mosaiquegate.gd
+resume=metier mosaiquegate : Mosaiques de pinceau : porte d acces avec erreurs explicites et reprise a la barre pour la famille mosaique, acteur direct du volet 138.

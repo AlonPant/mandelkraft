@@ -1,0 +1,7 @@
+[PLUGDRILLKIT - integration v1.7 (fiche 1250, lot 125)]
+agentcorekit : dispatcher Nom == 'PLUGDRILLKIT' avec garde ResourceLoader.exists('ai/tools/plug_drill.gd')
+TOOL plugdrill_run -> _h_run (mode read, plafond 128)
+TOOL plugdrill_report -> _h_report
+cmdkit COMMANDS : /plugdrillkit
+i18n fr/en : 2 cles 'PLUGDRILLKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

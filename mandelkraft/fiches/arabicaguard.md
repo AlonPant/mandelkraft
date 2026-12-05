@@ -1,0 +1,10 @@
+kit=13134
+ver=14133
+den=14000
+lot=1314.3
+volet=132
+nomkit=arabicaguardkit
+gdb=arabicaguard
+cls=ARABICAGUARDKIT
+chemin=ia/arabica/arabicaguard.gd
+resume=metier arabicaguard : Arabicas de billard : sentinelle a seuils avec reprise mesuree pour la famille arabica, acteur direct du volet 132.

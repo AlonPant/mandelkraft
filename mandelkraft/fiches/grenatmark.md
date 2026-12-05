@@ -1,0 +1,10 @@
+kit=13524
+ver=14523
+den=14000
+lot=1353.3
+volet=136
+nomkit=grenatmarkkit
+gdb=grenatmark
+cls=GRENATMARKKIT
+chemin=ia/grenat/grenatmark.gd
+resume=metier grenatmark : Grenats de lavoir : marqueur et recherche rapide par empreinte pour la famille grenat, acteur direct du volet 136.

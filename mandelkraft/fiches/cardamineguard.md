@@ -1,0 +1,10 @@
+kit=13234
+ver=14233
+den=14000
+lot=1324.3
+volet=133
+nomkit=cardamineguardkit
+gdb=cardamineguard
+cls=CARDAMINEGUARDKIT
+chemin=ia/cardamine/cardamineguard.gd
+resume=metier cardamineguard : Cardamines de chaudron : sentinelle a seuils avec reprise mesuree pour la famille cardamine, acteur direct du volet 133.

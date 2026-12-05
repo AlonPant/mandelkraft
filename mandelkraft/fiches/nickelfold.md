@@ -1,0 +1,10 @@
+kit=13796
+ver=14795
+den=14000
+lot=1380.5
+volet=138
+nomkit=nickelfoldkit
+gdb=nickelfold
+cls=NICKELFOLDKIT
+chemin=ia/nickel/nickelfold.gd
+resume=metier nickelfold : Nickels de pochette : pliage de cas identiques avec consommation pour la famille nickel, acteur direct du volet 138.

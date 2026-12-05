@@ -1,0 +1,10 @@
+kit=13901
+ver=14900
+den=14000
+lot=1391
+volet=140
+nomkit=petalesealkit
+gdb=petaleseal
+cls=PETALESEALKIT
+chemin=ia/petale/petaleseal.gd
+resume=metier petaleseal : Petales de sarcophage : registre canonique signe pour la famille petale, acteur direct du volet 140.

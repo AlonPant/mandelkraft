@@ -1,0 +1,10 @@
+kit=13200
+ver=14199
+den=14000
+lot=1320.9
+volet=132
+nomkit=cachoudrillkit
+gdb=cachoudrill
+cls=CACHOUDRILLKIT
+chemin=ia/cachou/cachoudrill.gd
+resume=metier cachoudrill : Cachous de camaieu : exercice complet de bout en bout avec rapport pour la famille cachou, acteur direct du volet 132.

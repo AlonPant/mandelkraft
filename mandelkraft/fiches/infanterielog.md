@@ -1,0 +1,10 @@
+kit=13040
+ver=14039
+den=14000
+lot=1304.9
+volet=131
+nomkit=infanterielogkit
+gdb=infanterielog
+cls=INFANTERIELOGKIT
+chemin=ia/infanterie/infanterielog.gd
+resume=metier infanterielog : Infanteries de potence : journal avec rotation et lecture rejouable pour la famille infanterie, acteur direct du volet 131.

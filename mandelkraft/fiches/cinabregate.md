@@ -1,0 +1,10 @@
+kit=13275
+ver=14274
+den=14000
+lot=1328.4
+volet=133
+nomkit=cinabregatekit
+gdb=cinabregate
+cls=CINABREGATEKIT
+chemin=ia/cinabre/cinabregate.gd
+resume=metier cinabregate : Cinabres de clavier : porte d acces avec erreurs explicites et reprise a la barre pour la famille cinabre, acteur direct du volet 133.

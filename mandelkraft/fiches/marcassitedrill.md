@@ -1,0 +1,10 @@
+kit=13709
+ver=14708
+den=14000
+lot=1371.8
+volet=138
+nomkit=marcassitedrillkit
+gdb=marcassitedrill
+cls=MARCASSITEDRILLKIT
+chemin=ia/marcassite/marcassitedrill.gd
+resume=metier marcassitedrill : Marcassites de parquet : exercice complet de bout en bout avec rapport pour la famille marcassite, acteur direct du volet 138.

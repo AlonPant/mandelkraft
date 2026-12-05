@@ -1,0 +1,10 @@
+kit=13075
+ver=14074
+den=14000
+lot=1308.4
+volet=131
+nomkit=laitongatekit
+gdb=laitongate
+cls=LAITONGATEKIT
+chemin=ia/laiton/laitongate.gd
+resume=metier laitongate : Laitons de rocade : porte d acces avec erreurs explicites et reprise a la barre pour la famille laiton, acteur direct du volet 131.

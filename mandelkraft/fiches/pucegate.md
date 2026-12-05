@@ -1,0 +1,10 @@
+kit=13984
+ver=14983
+den=14000
+lot=1399.3
+volet=140
+nomkit=pucegatekit
+gdb=pucegate
+cls=PUCEGATEKIT
+chemin=ia/puce/pucegate.gd
+resume=metier pucegate : Puces de tenon : porte d acces avec erreurs explicites et reprise a la barre pour la famille puce, acteur direct du volet 140.

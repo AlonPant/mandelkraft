@@ -1,0 +1,10 @@
+kit=13935
+ver=14934
+den=14000
+lot=1394.4
+volet=140
+nomkit=pistacheledgerkit
+gdb=pistacheledger
+cls=PISTACHELEDGERKIT
+chemin=ia/pistache/pistacheledger.gd
+resume=metier pistacheledger : Pistaches de socle : etat des evenements horodate pour la famille pistache, acteur direct du volet 140.

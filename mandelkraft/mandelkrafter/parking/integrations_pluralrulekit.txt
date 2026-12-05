@@ -1,0 +1,7 @@
+[PLURALRULEKIT - integration v1.7 (fiche 1211, lot 122)]
+agentcorekit : dispatcher Nom == 'PLURALRULEKIT' avec garde ResourceLoader.exists('ai/tools/plural_rule.gd')
+TOOL pluralrule_set -> _h_set (mode add, plafond 256)
+TOOL pluralrule_test -> _h_check
+cmdkit COMMANDS : /pluralrulekit
+i18n fr/en : 2 cles 'PLURALRULEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

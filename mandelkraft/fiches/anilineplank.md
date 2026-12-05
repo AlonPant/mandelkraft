@@ -1,0 +1,10 @@
+kit=13119
+ver=14118
+den=14000
+lot=1312.8
+volet=132
+nomkit=anilineplankkit
+gdb=anilineplank
+cls=ANILINEPLANKKIT
+chemin=ia/aniline/anilineplank.gd
+resume=metier anilineplank : Anilines de banc : cadre de resultats planifies et revus pour la famille aniline, acteur direct du volet 132.

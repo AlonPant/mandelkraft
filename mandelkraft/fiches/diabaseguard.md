@@ -1,0 +1,10 @@
+kit=13334
+ver=14333
+den=14000
+lot=1334.3
+volet=134
+nomkit=diabaseguardkit
+gdb=diabaseguard
+cls=DIABASEGUARDKIT
+chemin=ia/diabase/diabaseguard.gd
+resume=metier diabaseguard : Diabases de cuir : sentinelle a seuils avec reprise mesuree pour la famille diabase, acteur direct du volet 134.

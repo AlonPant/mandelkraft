@@ -1,0 +1,10 @@
+kit=13820
+ver=14819
+den=14000
+lot=1382.9
+volet=139
+nomkit=olivinesealkit
+gdb=olivineseal
+cls=OLIVINESEALKIT
+chemin=ia/olivine/olivineseal.gd
+resume=metier olivineseal : Olivines de poincon : registre canonique signe pour la famille olivine, acteur direct du volet 139.

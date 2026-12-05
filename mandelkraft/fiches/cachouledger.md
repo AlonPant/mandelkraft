@@ -1,0 +1,10 @@
+kit=13199
+ver=14198
+den=14000
+lot=1320.8
+volet=132
+nomkit=cachouledgerkit
+gdb=cachouledger
+cls=CACHOULEDGERKIT
+chemin=ia/cachou/cachouledger.gd
+resume=metier cachouledger : Cachous de camaieu : etat des evenements horodate pour la famille cachou, acteur direct du volet 132.

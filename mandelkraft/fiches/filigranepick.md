@@ -1,0 +1,10 @@
+kit=13395
+ver=14394
+den=14000
+lot=1340.4
+volet=134
+nomkit=filigranepickkit
+gdb=filigranepick
+cls=FILIGRANEPICKKIT
+chemin=ia/filigrane/filigranepick.gd
+resume=metier filigranepick : Filigranes de fournaise : echantillonneur selectif pondere pour la famille filigrane, acteur direct du volet 134.

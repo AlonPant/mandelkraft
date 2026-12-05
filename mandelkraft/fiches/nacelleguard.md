@@ -1,0 +1,10 @@
+kit=13761
+ver=14760
+den=14000
+lot=1377
+volet=138
+nomkit=nacelleguardkit
+gdb=nacelleguard
+cls=NACELLEGUARDKIT
+chemin=ia/nacelle/nacelleguard.gd
+resume=metier nacelleguard : Nacelles de pivert : sentinelle a seuils avec reprise mesuree pour la famille nacelle, acteur direct du volet 138.

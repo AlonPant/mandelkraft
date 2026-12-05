@@ -1,0 +1,10 @@
+kit=13108
+ver=14107
+den=14000
+lot=1311.7
+volet=132
+nomkit=albatreledgerkit
+gdb=albatreledger
+cls=ALBATRELEDGERKIT
+chemin=ia/albatre/albatreledger.gd
+resume=metier albatreledger : Albatres de bain : etat des evenements horodate pour la famille albatre, acteur direct du volet 132.
