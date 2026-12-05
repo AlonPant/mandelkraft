@@ -7,3 +7,8 @@ outils/comptes_ia.json
 outils/_etat_comptes_ia.json
 outils/_dernier_compte_ia.txt
 outils/_rapport_comptes_ia.csv
+
+# Donnees locales de la gestion memoire (hors depot)
+outils/profils_memoire.json
+outils/_profil_memoire_actif.txt
+demarrer_mandelkraft.ps1
