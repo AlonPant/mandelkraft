@@ -50,6 +50,7 @@ grow_vertical = 2
 script = ExtResource("1_mk")
 '@
 $MkTscnPath = "$AddonDir\mandelkrafter.tscn"
+$MkTscnPath = $MkTscnPath.Replace('\','/')
 if ((Test-Path -LiteralPath $MkTscnPath) -and ([System.IO.File]::ReadAllText($MkTscnPath) -ne $MkTscn)) {
     Write-Host "obsolete, mise a jour v6.24 : $MkTscnPath" -ForegroundColor Yellow
     $__DirE = Split-Path -Parent $MkTscnPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MkTscn -and -not $MkTscn.EndsWith("`n")) { $MkTscn = $MkTscn + "`n" }; [System.IO.File]::WriteAllText($MkTscnPath, $MkTscn, $Utf8NoBom)
@@ -62,6 +63,7 @@ if ((Test-Path -LiteralPath $MkTscnPath) -and ([System.IO.File]::ReadAllText($Mk
 # ---------------------------------------------------------------------------
 $MkUid = 'uid://cmk0mandelkraftgd01'
 $MkUidPath = "$AddonDir\mandelkrafter.uid"
+$MkUidPath = $MkUidPath.Replace('\','/')
 if ((Test-Path -LiteralPath $MkUidPath) -and ([System.IO.File]::ReadAllText($MkUidPath) -ne $MkUid)) {
     $__DirE = Split-Path -Parent $MkUidPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MkUid -and -not $MkUid.EndsWith("`n")) { $MkUid = $MkUid + "`n" }; [System.IO.File]::WriteAllText($MkUidPath, $MkUid, $Utf8NoBom)
 } else {
@@ -91,6 +93,7 @@ func _ready() -> void:
 		add_child(vue)
 '@
 $MainGdThinPath = "$TargetDir\main.gd"
+$MainGdThinPath = $MainGdThinPath.Replace('\','/')
 if ((Test-Path -LiteralPath $MainGdThinPath) -and ([System.IO.File]::ReadAllText($MainGdThinPath) -ne $MainGdThin)) {
     Write-Host "obsolete, mise a jour v6.24 : $MainGdThinPath" -ForegroundColor Yellow
     $__DirE = Split-Path -Parent $MainGdThinPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MainGdThin -and -not $MainGdThin.EndsWith("`n")) { $MainGdThin = $MainGdThin + "`n" }; [System.IO.File]::WriteAllText($MainGdThinPath, $MainGdThin, $Utf8NoBom)
@@ -115,6 +118,7 @@ grow_vertical = 2
 script = ExtResource("1_main")
 '@
 $MainTscnPath = "$TargetDir\main.tscn"
+$MainTscnPath = $MainTscnPath.Replace('\','/')
 if ((Test-Path -LiteralPath $MainTscnPath) -and ([System.IO.File]::ReadAllText($MainTscnPath) -ne $MainTscn)) {
     Write-Host "obsolete, mise a jour v6.24 : $MainTscnPath" -ForegroundColor Yellow
     $__DirE = Split-Path -Parent $MainTscnPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MainTscn -and -not $MainTscn.EndsWith("`n")) { $MainTscn = $MainTscn + "`n" }; [System.IO.File]::WriteAllText($MainTscnPath, $MainTscn, $Utf8NoBom)
@@ -123,6 +127,7 @@ if ((Test-Path -LiteralPath $MainTscnPath) -and ([System.IO.File]::ReadAllText($
 }
 $MainUid = 'uid://cmain0thin0001mkgd'
 $MainUidPath = "$TargetDir\main.uid"
+$MainUidPath = $MainUidPath.Replace('\','/')
 if ((Test-Path -LiteralPath $MainUidPath) -and ([System.IO.File]::ReadAllText($MainUidPath) -ne $MainUid)) {
     $__DirE = Split-Path -Parent $MainUidPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MainUid -and -not $MainUid.EndsWith("`n")) { $MainUid = $MainUid + "`n" }; [System.IO.File]::WriteAllText($MainUidPath, $MainUid, $Utf8NoBom)
 } else {

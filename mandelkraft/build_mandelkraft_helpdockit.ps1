@@ -236,6 +236,7 @@ Write-FileUtf8 "$TargetDir\tests\help_doc_test.gd" $HelpDocTest
 
 # patch idempotent project.godot : autoload HelpDoc apres EnetHub
 $ProjPath = "$TargetDir\project.godot"
+$ProjPath = $ProjPath.Replace('\','/')
 if (Test-Path -LiteralPath $ProjPath) {
     $Proj = [System.IO.File]::ReadAllText($ProjPath)
     if ($Proj -notmatch "HelpDoc=") {
@@ -472,6 +473,7 @@ Write-FileUtf8 "$TargetDir\tests\tooltip_doc_test.gd" $TooltipDocTest
 
 # patch idempotent project.godot : autoload TooltipDoc apres HelpDoc
 $ProjPath = "$TargetDir\project.godot"
+$ProjPath = $ProjPath.Replace('\','/')
 if (Test-Path -LiteralPath $ProjPath) {
     $Proj = [System.IO.File]::ReadAllText($ProjPath)
     if ($Proj -notmatch "TooltipDoc=") {

@@ -984,6 +984,7 @@ Write-FileUtf8 "$TargetDir\tests\enet_hub_test.gd" $EnetHubTest
 
 # patch idempotent project.godot : autoload EnetHub apres MissionControl
 $ProjPath = "$TargetDir\project.godot"
+$ProjPath = $ProjPath.Replace('\','/')
 if (Test-Path -LiteralPath $ProjPath) {
     $Proj = [System.IO.File]::ReadAllText($ProjPath)
     if ($Proj -notmatch "EnetHub") {

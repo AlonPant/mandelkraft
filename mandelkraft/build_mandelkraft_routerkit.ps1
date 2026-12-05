@@ -1154,6 +1154,7 @@ func _on_models_done(_result: int, code: int, _headers: PackedStringArray, body:
 	models_listed.emit(names)
 '@
 $OllamaClientPath = "$TargetDir\servers\ollama\ollama_client.gd"
+$OllamaClientPath = $OllamaClientPath.Replace('\','/')
 if ((Test-Path -LiteralPath $OllamaClientPath) -and -not ([System.IO.File]::ReadAllText($OllamaClientPath).Contains("deja lance par le projet"))) {
     $__DirE = Split-Path -Parent $OllamaClientPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($OllamaClient -and -not $OllamaClient.EndsWith("`n")) { $OllamaClient = $OllamaClient + "`n" }; [System.IO.File]::WriteAllText($OllamaClientPath, $OllamaClient, $Utf8NoBom)
     Write-Host "obsolete, mise a jour v6.4.2 : $OllamaClientPath" -ForegroundColor Yellow
@@ -1644,6 +1645,7 @@ Write-FileUtf8 "$TargetDir\tests\saga_stream_test.gd" $SagaStreamTest
 #    ce monolithe, la base restaure saga_client.gd (non flux).
 # ---------------------------------------------------------------------------
 $ProjectPath = "$TargetDir\project.godot"
+$ProjectPath = $ProjectPath.Replace('\','/')
 if (Test-Path -LiteralPath $ProjectPath) {
     $Cfg = [System.IO.File]::ReadAllText($ProjectPath)
     if ($Cfg -match 'SagaClient="\*res://servers/llm/saga_client\.gd"') {

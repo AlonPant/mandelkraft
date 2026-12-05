@@ -3874,6 +3874,7 @@ if (-not (Test-Path -LiteralPath $AddonDir)) {
 # v6.24), il est remplace par la version courante ; sinon conservation
 # habituelle.
 $MkGdPath = "$AddonDir\mandelkrafter.gd"
+$MkGdPath = $MkGdPath.Replace('\','/')
 if ((Test-Path -LiteralPath $MkGdPath) -and -not ([System.IO.File]::ReadAllText($MkGdPath).Contains("_setup_lint"))) {
     Write-Host "obsolete, mise a jour v6.24 : $MkGdPath" -ForegroundColor Yellow
     $__DirE = Split-Path -Parent $MkGdPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MainGd -and -not $MainGd.EndsWith("`n")) { $MainGd = $MainGd + "`n" }; [System.IO.File]::WriteAllText($MkGdPath, $MainGd, $Utf8NoBom)

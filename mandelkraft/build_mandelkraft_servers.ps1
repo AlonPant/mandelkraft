@@ -734,6 +734,7 @@ static func parse_tool_calls(content: String) -> Array:
 # resolve_path, il est remplace par la version v6 du kit ; sinon
 # comportement habituel : conservation de l existant.
 $AiCmdPath = "$TargetDir\addons\mandelkrafter\ai\core\ai_cmd.gd"
+$AiCmdPath = $AiCmdPath.Replace('\','/')
 if ((Test-Path -LiteralPath $AiCmdPath) -and -not ([System.IO.File]::ReadAllText($AiCmdPath).Contains("resolve_path"))) {
     Write-Host "obsolete, mise a jour v6 : $AiCmdPath" -ForegroundColor Yellow
     $__DirE = Split-Path -Parent $AiCmdPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($AiCmd -and -not $AiCmd.EndsWith("`n")) { $AiCmd = $AiCmd + "`n" }; [System.IO.File]::WriteAllText($AiCmdPath, $AiCmd, $Utf8NoBom)

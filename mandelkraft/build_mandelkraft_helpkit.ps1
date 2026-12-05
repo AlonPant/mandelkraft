@@ -377,6 +377,7 @@ Write-FileUtf8 "$TargetDir\tests\tooltip_doc_test.gd" $TooltipDocTest
 #    ancre sur la ligne CoreStore de project.godot.
 # ---------------------------------------------------------------------------
 $ProjectPath = "$TargetDir\project.godot"
+$ProjectPath = $ProjectPath.Replace('\','/')
 if (Test-Path -LiteralPath $ProjectPath) {
     $Cfg = [System.IO.File]::ReadAllText($ProjectPath)
     $Anchor = 'CoreStore="*res://servers/agent/core_store.gd"'
