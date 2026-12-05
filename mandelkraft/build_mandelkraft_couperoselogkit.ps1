@@ -3,7 +3,10 @@
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = $PSScriptRoot
+$Racine = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.Environment]::CurrentDirectory = $Racine
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
@@ -16,7 +19,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }

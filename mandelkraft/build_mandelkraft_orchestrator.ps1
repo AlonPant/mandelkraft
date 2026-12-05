@@ -21,15 +21,18 @@
 #  des chaines simples ; aucun walrus ; aucun acces reseau sortant.
 # ============================================================================
 
-$EnvScript = @'
 param(
     [string]$ProjectDir = "",
     [string]$GodotPath = "",
     [switch]$DownloadGodot,
     [string]$GodotDownloadUrl = ""
 )
+$EnvScript = @'
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 Write-Host "======================================================================"
@@ -342,11 +345,9 @@ Write-Host "[ORCH] fin de la surveillance ($WatchMinutes min). godot et le pont 
 Write-OrchLog "fin de la surveillance ($WatchMinutes min)"
 '@
 
-$TargetDir = "mandelkraft"
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
-Write-FileUtf8 "$PSScriptRoot/Mandelkraft_Environment.ps1" $EnvScript
-Write-FileUtf8 "$PSScriptRoot/Mandelkraft_GodotBridge.ps1" $BridgeScript
-Write-FileUtf8 "$PSScriptRoot/Mandelkraft_Orchestrator.ps1" $OrchestratorScript
+Write-FileUtf8 "$PSScriptRoot\Mandelkraft_Environment.ps1" $EnvScript
+Write-FileUtf8 "$PSScriptRoot\Mandelkraft_GodotBridge.ps1" $BridgeScript
+Write-FileUtf8 "$PSScriptRoot\Mandelkraft_Orchestrator.ps1" $OrchestratorScript
 
 Write-Host "[ORCHESTRATOR] Suite PowerShell prete v6.50 (Environment, GodotBridge, Orchestrator ; lancement : .\Mandelkraft_Orchestrator.ps1 -ProjectDir <chemin> -EnableOllama)." -ForegroundColor Green
 

@@ -22,6 +22,8 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 Write-Host "[SPELLKIT] installation du monolithe orthographe v6.41..." -ForegroundColor Cyan
 function Write-FileUtf8([string]$Path, [string]$Content) {
     if (Test-Path -LiteralPath $Path) {
@@ -32,7 +34,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 # ---------------------------------------------------------------------------
@@ -266,7 +268,7 @@ func perso_summary() -> String:
 	var perso: Dictionary = _load_perso()
 	return "dictionnaire personnel : " + str(perso.size()) + " mot(s) (" + perso_path + ")"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/spell_check.gd" $SpellCheck
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\spell_check.gd" $SpellCheck
 
 # ---------------------------------------------------------------------------
 # 4. tests/spell_check_test.gd : 4 tests headless (pliage, detection,
@@ -333,7 +335,7 @@ func test_regex_reuse() -> String:
 		return "regex_stats devrait decrire la reserve"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/spell_check_test.gd" $SpellCheckTest
+Write-FileUtf8 "$TargetDir\tests\spell_check_test.gd" $SpellCheckTest
 # ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # 3. verification du monolithe

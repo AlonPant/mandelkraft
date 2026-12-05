@@ -19,6 +19,8 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[SOCLEKIT] installation du socle zero-allocation lot 2 v6.56..." -ForegroundColor Cyan
 
@@ -31,7 +33,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -92,7 +94,7 @@ func nb_etats() -> int:
 func nb_events() -> int:
 	return _nb_events
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/fsm_flat.gd" $FsmFlat
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\fsm_flat.gd" $FsmFlat
 
 # ---------------------------------------------------------------------------
 # 2. fsm_flat_test.gd : 7 tests headless
@@ -181,7 +183,7 @@ func test_reconstruction() -> String:
 		return "la nouvelle table devrait faire foi"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/fsm_flat_test.gd" $FsmFlatTest
+Write-FileUtf8 "$TargetDir\tests\fsm_flat_test.gd" $FsmFlatTest
 
 # ---------------------------------------------------------------------------
 # 3. delta_ser.gd : encodage delta XOR (class_name DeltaSer)
@@ -226,7 +228,7 @@ func decode(octets: PackedByteArray) -> Dictionary:
 		precedent = v
 	return {"ok": true, "valeurs": sortie, "error": ""}
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/delta_ser.gd" $DeltaSer
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\delta_ser.gd" $DeltaSer
 
 # ---------------------------------------------------------------------------
 # 4. delta_ser_test.gd : 7 tests headless
@@ -303,7 +305,7 @@ func test_plafond() -> String:
 		return "un encodage de 4097 elements devrait renvoyer vide (max 4096)"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/delta_ser_test.gd" $DeltaSerTest
+Write-FileUtf8 "$TargetDir\tests\delta_ser_test.gd" $DeltaSerTest
 
 # ---------------------------------------------------------------------------
 # 5. knn_flat.gd : k plus proches voisins cosinus (class_name KnnFlat)
@@ -357,7 +359,7 @@ func recherche(requete: PackedFloat32Array, index: Array, k: int) -> Dictionary:
 func _tri_score_desc(a: Dictionary, b: Dictionary) -> bool:
 	return float(a.get("score", 0.0)) > float(b.get("score", 0.0))
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/knn_flat.gd" $KnnFlat
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\knn_flat.gd" $KnnFlat
 
 # ---------------------------------------------------------------------------
 # 6. knn_flat_test.gd : 7 tests headless
@@ -441,7 +443,7 @@ func test_parametres_invalides() -> String:
 		return "un index vide devrait etre refuse"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/knn_flat_test.gd" $KnnFlatTest
+Write-FileUtf8 "$TargetDir\tests\knn_flat_test.gd" $KnnFlatTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe

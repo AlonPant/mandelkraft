@@ -16,6 +16,8 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[ZEROKIT] installation du socle zero-allocation v6.53..." -ForegroundColor Cyan
 
@@ -28,7 +30,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -94,7 +96,7 @@ func reinitialiser() -> void:
 func stats() -> Dictionary:
 	return {"capacite": _capacite, "utilise": _curseur, "libre": _capacite - _curseur, "allocations": _allocations, "reinitialisations": _reinitialisations}
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/mem_arena.gd" $MemArena
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\mem_arena.gd" $MemArena
 
 # ---------------------------------------------------------------------------
 # 2. mem_arena_test.gd : 8 tests headless
@@ -189,7 +191,7 @@ func test_stats() -> String:
 		return "apres reset, utilise devrait valoir 0 : " + str(s)
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/mem_arena_test.gd" $MemArenaTest
+Write-FileUtf8 "$TargetDir\tests\mem_arena_test.gd" $MemArenaTest
 
 # ---------------------------------------------------------------------------
 # 3. spsc_queue.gd : file circulaire producteur unique (class_name SpscQueue)
@@ -248,7 +250,7 @@ func capacite() -> int:
 func stats() -> Dictionary:
 	return {"capacite": _capacite, "taille": _taille, "refus_plein": _refus_plein, "refus_vide": _refus_vide}
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/spsc_queue.gd" $SpscQueue
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\spsc_queue.gd" $SpscQueue
 
 # ---------------------------------------------------------------------------
 # 4. spsc_queue_test.gd : 8 tests headless
@@ -353,7 +355,7 @@ func test_valeurs_negatives() -> String:
 		return "les valeurs negatives devraient traverser la file"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/spsc_queue_test.gd" $SpscQueueTest
+Write-FileUtf8 "$TargetDir\tests\spsc_queue_test.gd" $SpscQueueTest
 
 # ---------------------------------------------------------------------------
 # 5. json_inplace.gd : parseur JSON direct sur octets (class_name JsonInplace)
@@ -594,7 +596,7 @@ func _tableau(profondeur: int) -> Array:
 	_erreur = "crochet fermant manquant"
 	return []
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/json_inplace.gd" $JsonInplace
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\json_inplace.gd" $JsonInplace
 
 # ---------------------------------------------------------------------------
 # 6. json_inplace_test.gd : 8 tests headless
@@ -704,7 +706,7 @@ func test_objet_et_tableau_vides() -> String:
 		return "un tableau vide devrait parser en tableau vide : " + str(ra)
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/json_inplace_test.gd" $JsonInplaceTest
+Write-FileUtf8 "$TargetDir\tests\json_inplace_test.gd" $JsonInplaceTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe

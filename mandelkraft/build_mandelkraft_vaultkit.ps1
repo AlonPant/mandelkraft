@@ -6,6 +6,11 @@
 # ---------------------------------------------------------------------------
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
+$TargetDir = "mandelkraft"
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path -Parent $full; if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 $SnipVault = @'
 class_name SnipVault
 extends RefCounted
@@ -151,7 +156,7 @@ func remove(nom: String) -> Dictionary:
 	out["ok"] = true
 	return out
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/snip_vault.gd" $SnipVault
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\snip_vault.gd" $SnipVault
 
 # ---------------------------------------------------------------------------
 # 4. tests/snip_vault_test.gd : 4 tests headless (fichier temporaire
@@ -247,7 +252,7 @@ func test_remove_et_liste() -> String:
 		return "seul le snippet b devrait rester"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/snip_vault_test.gd" $SnipVaultTest
+Write-FileUtf8 "$TargetDir\tests\snip_vault_test.gd" $SnipVaultTest
 # ---------------------------------------------------------------------------
 # 5. bookmark_store.gd : signets annotes (class_name BookmarkStore)
 # ---------------------------------------------------------------------------
@@ -367,7 +372,7 @@ func reload() -> void:
 	if donnees is Dictionary:
 		_signets = donnees
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/bookmark_store.gd" $BookmarkStore
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\bookmark_store.gd" $BookmarkStore
 
 # ---------------------------------------------------------------------------
 # 6. bookmark_store_test.gd : 8 tests headless
@@ -491,7 +496,7 @@ func test_refus() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/bookmark_store_test.gd" $BookmarkStoreTest
+Write-FileUtf8 "$TargetDir\tests\bookmark_store_test.gd" $BookmarkStoreTest
 # ---------------------------------------------------------------------------
 
 # ============================================================================
@@ -523,7 +528,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -574,7 +579,7 @@ func report(r: Dictionary) -> String:
 		return "contexte : REFUS " + String(r.get("erreur", "?"))
 	return "contexte : " + str(int(r.get("avant", 0))) + " -> " + str(int(r.get("apres", 0))) + " caracteres, " + str(int(r.get("compacts", 0))) + " tour(s) compact(s)"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/context_compactor.gd" $ContextCompactor
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\context_compactor.gd" $ContextCompactor
 
 $ContextCompactorTest = @'
 extends RefCounted
@@ -652,7 +657,7 @@ func test_report_refus() -> String:
 		return "report refus : inattendu"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/context_compactor_test.gd" $ContextCompactorTest
+Write-FileUtf8 "$TargetDir\tests\context_compactor_test.gd" $ContextCompactorTest
 
 # 3. verification du monolithe
 $AllScripts = @($SnipVault, $SnipVaultTest, $BookmarkStore, $BookmarkStoreTest)

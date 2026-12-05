@@ -21,6 +21,11 @@
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
+$TargetDir = "mandelkraft"
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path -Parent $full; if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 $StateDelta = @'
 class_name StateDelta
 extends RefCounted
@@ -221,10 +226,8 @@ func test_rapport() -> String:
 	return ""
 '@
 
-$TargetDir = "mandelkraft"
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/state_delta.gd" $StateDelta
-Write-FileUtf8 "$TargetDir/tests/state_delta_test.gd" $StateDeltaTest
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\state_delta.gd" $StateDelta
+Write-FileUtf8 "$TargetDir\tests\state_delta_test.gd" $StateDeltaTest
 
 Write-Host "[STATEKIT] Module pret v6.52 (state_delta.gd + 9 tests ; TOOLs state_snap et state_apply, commande /statedelta, menu 131)." -ForegroundColor Green
 

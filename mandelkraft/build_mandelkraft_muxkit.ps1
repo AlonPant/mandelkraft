@@ -22,6 +22,11 @@
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
+$TargetDir = "mandelkraft"
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path -Parent $full; if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 $TcpMux = @'
 class_name TcpMux
 extends RefCounted
@@ -276,10 +281,8 @@ func test_rapport() -> String:
 	return ""
 '@
 
-$TargetDir = "mandelkraft"
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/tcp_mux.gd" $TcpMux
-Write-FileUtf8 "$TargetDir/tests/tcp_mux_test.gd" $TcpMuxTest
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\net\tcp_mux.gd" $TcpMux
+Write-FileUtf8 "$TargetDir\tests\tcp_mux_test.gd" $TcpMuxTest
 
 Write-Host "[MUXKIT] Module pret v6.52 (tcp_mux.gd + 9 tests ; TOOL mux_frame, commande /mux, menu 140)." -ForegroundColor Green
 

@@ -15,6 +15,11 @@
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
+$TargetDir = "mandelkraft"
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path -Parent $full; if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 $MessageRing = @'
 class_name MessageRing
 extends RefCounted
@@ -215,10 +220,8 @@ func test_rapport_ecrasements() -> String:
 	return ""
 '@
 
-$TargetDir = "mandelkraft"
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/message_ring.gd" $MessageRing
-Write-FileUtf8 "$TargetDir/tests/message_ring_test.gd" $MessageRingTest
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\message_ring.gd" $MessageRing
+Write-FileUtf8 "$TargetDir\tests\message_ring_test.gd" $MessageRingTest
 
 Write-Host "[RINGKIT] Module pret v6.50 (message_ring.gd + 9 tests ; TOOLs ring_post et ring_drain, commande /ring, menu 127)." -ForegroundColor Green
 

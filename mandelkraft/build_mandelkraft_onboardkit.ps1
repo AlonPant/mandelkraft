@@ -13,6 +13,11 @@
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
+$TargetDir = "mandelkraft"
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path -Parent $full; if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 $Onboarding = @'
 class_name Onboarding
 extends RefCounted
@@ -173,10 +178,8 @@ func test_rapport() -> String:
 	return ""
 '@
 
-$TargetDir = "mandelkraft"
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/onboarding.gd" $Onboarding
-Write-FileUtf8 "$TargetDir/tests/onboarding_test.gd" $OnboardingTest
+Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\onboarding.gd" $Onboarding
+Write-FileUtf8 "$TargetDir\tests\onboarding_test.gd" $OnboardingTest
 
 Write-Host "[ONBOARDKIT] Module pret v6.44 (onboarding.gd + 8 tests ; TOOL onboarding, commande /onboard, menu 117)." -ForegroundColor Green
 
