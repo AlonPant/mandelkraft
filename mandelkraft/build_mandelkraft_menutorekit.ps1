@@ -400,7 +400,7 @@ $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
 	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
-	[System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
 	$FichiersEcrits = $FichiersEcrits + 1
 	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
 	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -420,7 +420,7 @@ try {
 		('hash gd : ' + $HashGD.Substring(0, 16))
 		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
 	)
-	[System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
 	Write-Log ('erreur : ' + $_.Exception.Message)
 	Write-Host ('[MENUTOREKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red

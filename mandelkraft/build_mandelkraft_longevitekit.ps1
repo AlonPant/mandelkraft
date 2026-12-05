@@ -8,6 +8,10 @@ param([switch]$Forcer, [switch]$Ollama)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = "Stop"
+$ProjetKit = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $ProjetKit)) { New-Item -ItemType Directory -Force -Path $ProjetKit | Out-Null }
+Set-Location -LiteralPath $ProjetKit
+[System.Environment]::CurrentDirectory = $ProjetKit
 
 # --- Identite du kit ---
 $NomKit = "longevitekit"
@@ -41,7 +45,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 	}
 	[string]$Temp = $chemin + ".tmp"
 	$Encodage = New-Object System.Text.UTF8Encoding($false)
-	[System.IO.File]::WriteAllText($Temp, $contenu, $Encodage)
+	$__DirE = Split-Path -Parent $Temp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($contenu -and -not $contenu.EndsWith("`n")) { $contenu = $contenu + "`n" }; [System.IO.File]::WriteAllText($Temp, $contenu, $Encodage)
 	if (Test-Path $chemin) { Remove-Item $chemin -Force }
 	Move-Item $Temp $chemin -Force
 	Write-Output ("ecrit : " + $chemin)
