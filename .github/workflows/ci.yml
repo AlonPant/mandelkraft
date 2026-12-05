@@ -19,7 +19,9 @@ jobs:
         env:
           JETON: ${{ github.token }}
           REF: ${{ github.event.pull_request.head.ref || github.ref }}
-        run: git clone --depth 1 --branch "$REF" "https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git" .
+        run: |
+          BRANCHE="${REF#refs/heads/}"
+          git clone --depth 1 --branch "$BRANCHE" "https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git" .
 
       - name: Configurer Python
         uses: actions/setup-python@v5
@@ -31,3 +33,38 @@ jobs:
 
       - name: Balayer les secrets
         run: python3 ci/balayer_secrets.py --racine .
+
+  banc_godot:
+    name: Banc de tests Godot 4.7 headless
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GODOT_VERSION: 4.7.2-stable
+    steps:
+      - name: Recuperer le depot (clone, format sha256 auto-detecte)
+        env:
+          JETON: ${{ github.token }}
+          REF: ${{ github.event.pull_request.head.ref || github.ref }}
+        run: |
+          BRANCHE="${REF#refs/heads/}"
+          git clone --depth 1 --branch "$BRANCHE" "https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git" .
+
+      - name: Recuperer Godot ${{ env.GODOT_VERSION }}
+        run: |
+          wget -q -O /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -o -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64
+
+      - name: Import headless du projet
+        run: |
+          cd mandelkraft/mandelkraft
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --import . 2>&1 | tee /tmp/import.log
+          if grep -E "ERROR|SCRIPT ERROR" /tmp/import.log | grep -qv "fontconfig"; then
+            echo "Erreurs pendant l import headless"
+            exit 1
+          fi
+
+      - name: Banc de tests res://tests
+        run: |
+          cd mandelkraft/mandelkraft
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless -s "$GITHUB_WORKSPACE/ci/banc_tests.gd"
