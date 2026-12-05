@@ -10,9 +10,15 @@ Nommage : `build_mandelkraft_<famille>_<nomkit>.ps1`. Marqueurs miroir : `[START
 
 - `mandelkraft/build_mandelkraft_*.ps1` : le corpus de monolithes generateurs (pour chacun : here-strings GDScript ASCII + verificateurs internes + livraison via `Write-FileUtf8`, qui ne reecrit jamais un fichier existant).
 - `mandelkraft/_install_mandelkraft.ps1` : l'installateur (enchainement des monolithes dans l'ordre du socle, puis generation des scenes) ; produit le projet Godot 4 dans `mandelkraft/mandelkraft/` (non versionne).
-- `mandelkraft/_valider_mandelkraft.ps1` : le harnais de validation (6 controles : integrite du corpus, structure des monolithes, miroir parts/index, projet installe, socle, tests/modules).
+- `mandelkraft/_valider_mandelkraft.ps1` : le harnais de validation (7 controles : integrite du corpus, structure des monolithes, miroir parts/index, projet installe, socle, tests/modules, scenes generees).
+- `mandelkraft/_mandelkraft_extractor.ps1` : l'extracteur (reconstitue chaque `build_mandelkraft_*.ps1` depuis les parts, avec controle post-extraction et rapport).
+- `mandelkraft/_corriger_mandelkraft.ps1` : le correcteur (reparation du socle base.ps1, kits a arguments invalides, kits gabarit, normalisation `:=`) ; idempotent, marqueur `MANDELKRAFT-CORRECTIF-V*`.
+- `mandelkraft/_renamer_mandelkraft.ps1` et le fusionneur `mandelkraft/_mandelkraft_fusion.ps1` : renommage et regenerations des parts/index (fusion globale v3.3).
 - `projet_mandelkraft_part_*.txt` + `projet_mandelkraft_index_global.txt` : le miroir round-trip du corpus (chaque bloc `[START/...] ... [.../END]` re-extrait identique au monolithe source).
 - `volets/` + `sources/` : les fiches sources par volet (100 kits par volet).
+- `phases/` : les roadmaps de suivi par lots (`monolithes_suivants_*`).
+- `outils/gestion_comptes_ia.ps1` : le gestionnaire multi-comptes IA avec limites par compte (voir section dédiée).
+- `ci/` + `.github/workflows/` : la CI (garde de coherence Python, balayage des secrets, banc de tests Godot).
 
 ## Installation
 
