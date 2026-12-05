@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 978/1000 - lot 98
 # build_mandelkraft_taskagekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TaskAge - fichier : ai/core/task_age.gd
+# Classe : TaskAge - fichier : addons/mandelkrafter/ai/core/task_age.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_taskagekit'
 $NomFichierGD = 'task_age.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('task_age.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

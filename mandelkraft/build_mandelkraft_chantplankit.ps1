@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chantplankit'
 $NomFichierGD = 'chantplan.gd'
-$CheminGD = Join-Path $Repertoire 'orch/chant'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/orch/chant'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chantplan.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

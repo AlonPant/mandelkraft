@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 15/100 - lot 2
 # build_mandelkraft_selffinishkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SelfFinish - fichier : ai/core/self_finish.gd
+# Classe : SelfFinish - fichier : addons/mandelkrafter/ai/core/self_finish.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_selffinishkit'
 $NomFichierGD = 'self_finish.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('self_finish.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

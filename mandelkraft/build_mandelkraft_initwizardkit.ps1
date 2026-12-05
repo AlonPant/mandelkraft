@@ -2,7 +2,7 @@
 # build_mandelkraft_initwizardkit.ps1 v1.7 - templates et demarrage de projets
 # Fiche 1275 - lot 128. assistant d'initialisation : questions locales, choix de gabarit, resume, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : InitWizard (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/init_wizard.gd
+# Classe GDScript : InitWizard (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/init_wizard.gd
 # Evolutions v1.7 lues dans la fiche : complement de wizardkit (assistants) par l'initialisation, gabarits par projtemplatekit (voisin), validation par buildprecheckkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "initwizardkit"
 $Classe = "InitWizard"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/init_wizard.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/init_wizard.gd"
 $NomFichierGd = "initwizardkit.gd"
 $NomFichierTest = "initwizardkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/init_wizard.gd - kit initwizardkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/init_wizard.gd - kit initwizardkit - v1.7
 _T_# assistant d'initialisation : questions locales, choix de gabarit, resume, rapport
 _T_# Volet 13, lot 128 : templates et demarrage de projets
 _T_# InitWizard - TOOLs : initwizard_run, initwizard_report - plafond 128 entrees - longueur max 128

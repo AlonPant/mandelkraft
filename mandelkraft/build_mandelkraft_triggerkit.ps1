@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 272/300 - lot 28
 # build_mandelkraft_triggerkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Trigger - fichier : ai/core/trigger.gd
+# Classe : Trigger - fichier : addons/mandelkrafter/ai/core/trigger.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_triggerkit'
 $NomFichierGD = 'trigger.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('trigger.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

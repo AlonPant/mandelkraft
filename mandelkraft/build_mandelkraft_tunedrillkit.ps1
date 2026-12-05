@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_tunedrillkit'
 $NomFichierGD = 'tune_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('tune_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

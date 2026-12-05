@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 274/300 - lot 28
 # build_mandelkraft_toastkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Toast - fichier : ai/ui/toast.gd
+# Classe : Toast - fichier : addons/mandelkrafter/ai/ui/toast.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_toastkit'
 $NomFichierGD = 'toast.gd'
-$CheminGD = Join-Path $Repertoire 'ai/ui'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/ui'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('toast.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

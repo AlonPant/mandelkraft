@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1410/1500 - lot 141
 # build_mandelkraft_editdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : EditDrill - fichier : ai/tools/edit_drill.gd
+# Classe : EditDrill - fichier : addons/mandelkrafter/ai/tools/edit_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_editdrillkit'
 $NomFichierGD = 'edit_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('edit_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

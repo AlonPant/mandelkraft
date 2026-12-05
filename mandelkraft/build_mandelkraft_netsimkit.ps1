@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1430/1500 - lot 143
 # build_mandelkraft_netsimkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NetSim - fichier : ai/tools/net_sim.gd
+# Classe : NetSim - fichier : addons/mandelkrafter/ai/tools/net_sim.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_netsimkit'
 $NomFichierGD = 'net_sim.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('net_sim.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

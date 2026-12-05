@@ -28508,7 +28508,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_kernhintkit'
 $NomFichierGD = 'kernhint.gd'
-$CheminGD = Join-Path $Repertoire 'ui/texte'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/texte'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('kernhint.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -34063,7 +34063,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyagekit'
 $NomFichierGD = 'keyage.gd'
-$CheminGD = Join-Path $Repertoire 'sec/vault'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/vault'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keyage.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -34498,7 +34498,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keybankkit'
 $NomFichierGD = 'keybank.gd'
-$CheminGD = Join-Path $Repertoire 'ui/racc'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/racc'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keybank.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -34930,7 +34930,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Keybinds = @'
-# ai/core/keybindkit.gd - classe Keybinds - keybindkit - OUTILS - v18b-1244
+# addons/mandelkrafter/ai/core/keybindkit.gd - classe Keybinds - keybindkit - OUTILS - v18b-1244
 # OUTILS : metier historique conserve en classe interne MetierKeybinds,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -35454,7 +35454,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/keybindkit.gd" $Keybinds
+Write-FileUtf8 "addons/mandelkrafter/ai/core/keybindkit.gd" $Keybinds
 Write-FileUtf8 "tests/keybindkit_test.gd" $KeybindsTest
 
 $AllScripts = @($Keybinds, $KeybindsTest); $problemes = 0
@@ -35489,7 +35489,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keycellkit'
 $NomFichierGD = 'keycell.gd'
-$CheminGD = Join-Path $Repertoire 'sec/crypt'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/crypt'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keycell.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -35914,7 +35914,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyconflictkit'
 $NomFichierGD = 'key_conflict.gd'
-$CheminGD = Join-Path $Repertoire 'input/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/input/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('key_conflict.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -36310,7 +36310,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keydrillkit'
 $NomFichierGD = 'key_drill.gd'
-$CheminGD = Join-Path $Repertoire 'input/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/input/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('key_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -36726,7 +36726,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyfamilykit'
 $NomFichierGD = 'keyfamily.gd'
-$CheminGD = Join-Path $Repertoire 'sec/vault'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/vault'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keyfamily.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -37161,7 +37161,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyhintkit'
 $NomFichierGD = 'key_hint.gd'
-$CheminGD = Join-Path $Repertoire 'input/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/input/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('key_hint.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -37557,7 +37557,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyholekit'
 $NomFichierGD = 'keyhole.gd'
-$CheminGD = Join-Path $Repertoire 'sec/vault'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/vault'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keyhole.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -37992,7 +37992,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyhousekit'
 $NomFichierGD = 'keyhouse.gd'
-$CheminGD = Join-Path $Repertoire 'sec/crypt'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/crypt'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keyhouse.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -38417,7 +38417,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyledgerkit'
 $NomFichierGD = 'keyledger.gd'
-$CheminGD = Join-Path $Repertoire 'sec/crypt'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/crypt'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keyledger.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -38839,7 +38839,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keymapdiffkit'
 $NomFichierGD = 'keymap_diff.gd'
-$CheminGD = Join-Path $Repertoire 'input/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/input/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keymap_diff.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -39255,7 +39255,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keymapportkit'
 $NomFichierGD = 'keymap_port.gd'
-$CheminGD = Join-Path $Repertoire 'input/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/input/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keymap_port.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -39671,7 +39671,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keymeterkit'
 $NomFichierGD = 'keymeter.gd'
-$CheminGD = Join-Path $Repertoire 'sec/vault'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/vault'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keymeter.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -40100,7 +40100,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $KeyNav = @'
-# ai/core/key_nav.gd - classe KeyNav - Kit 852 keynavkit - lot 86 - INTERFACE - v9-852
+# addons/mandelkrafter/ai/core/key_nav.gd - classe KeyNav - Kit 852 keynavkit - lot 86 - INTERFACE - v9-852
 # # navigation clavier : ordre de tabulation declare, focus
 # # visible, boucles evitees, raccourcis de deplacement, rapport,
 # # tout en local, sans reseau.
@@ -40422,7 +40422,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $KeyNorm = @'
-# ai/core/keynormkit.gd - classe KeyNorm - keynormkit - OUTILS - v18b-2843
+# addons/mandelkrafter/ai/core/keynormkit.gd - classe KeyNorm - keynormkit - OUTILS - v18b-2843
 # OUTILS : metier historique conserve en classe interne MetierKeyNorm,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -40963,7 +40963,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/keynormkit.gd" $KeyNorm
+Write-FileUtf8 "addons/mandelkrafter/ai/core/keynormkit.gd" $KeyNorm
 Write-FileUtf8 "tests/keynormkit_test.gd" $KeyNormTest
 
 $AllScripts = @($KeyNorm, $KeyNormTest); $problemes = 0
@@ -40998,7 +40998,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $KeyPoints = @'
-# ai/core/key_points.gd - classe KeyPoints - Kit 1702 keypointskit - lot 171 - IA - v18b-2701
+# addons/mandelkrafter/ai/core/key_points.gd - classe KeyPoints - Kit 1702 keypointskit - lot 171 - IA - v18b-2701
 # # notation des items puis selection de la tete de liste (plafond
 # # CIBLE) ; recalcul pur a chaque appel, aucune donnee externe, aucun reseau.
 # v18b-2701 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -41557,7 +41557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/key_points.gd" $KeyPoints
+Write-FileUtf8 "addons/mandelkrafter/ai/core/key_points.gd" $KeyPoints
 Write-FileUtf8 "tests/keypointskit_test.gd" $KeyPointsTest
 
 $AllScripts = @($KeyPoints, $KeyPointsTest); $problemes = 0
@@ -41594,7 +41594,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyprofilekit'
 $NomFichierGD = 'key_profile.gd'
-$CheminGD = Join-Path $Repertoire 'input/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/input/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('key_profile.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -41990,7 +41990,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyquestkit'
 $NomFichierGD = 'keyquest.gd'
-$CheminGD = Join-Path $Repertoire 'ui/racc'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/racc'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keyquest.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -42425,7 +42425,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyrefkit'
 $NomFichierGD = 'key_ref.gd'
-$CheminGD = Join-Path $Repertoire 'data/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/data/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('key_ref.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -42841,7 +42841,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyrenewkit'
 $NomFichierGD = 'keyrenew.gd'
-$CheminGD = Join-Path $Repertoire 'sec/crypt'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/crypt'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keyrenew.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -43266,7 +43266,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $KeySalvageKit = @'
-# ai/core/keysalvagekit.gd - classe KeySalvageKit - keysalvagekit - OUTILS - v18b-2625
+# addons/mandelkrafter/ai/core/keysalvagekit.gd - classe KeySalvageKit - keysalvagekit - OUTILS - v18b-2625
 # OUTILS : metier historique conserve en classe interne MetierKeySalvageKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -44489,7 +44489,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/keysalvagekit.gd" $KeySalvageKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/keysalvagekit.gd" $KeySalvageKit
 Write-FileUtf8 "tests/keysalvagekit_test.gd" $KeySalvageKitTest
 
 $AllScripts = @($KeySalvageKit, $KeySalvageKitTest); $problemes = 0
@@ -44528,7 +44528,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $KeySeqSim = @'
-# ai/core/keyseqsimkit.gd - classe KeySeqSim - keyseqsimkit - OUTILS - v18b-2862
+# addons/mandelkrafter/ai/core/keyseqsimkit.gd - classe KeySeqSim - keyseqsimkit - OUTILS - v18b-2862
 # OUTILS : metier historique conserve en classe interne MetierKeySeqSim,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -45069,7 +45069,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/keyseqsimkit.gd" $KeySeqSim
+Write-FileUtf8 "addons/mandelkrafter/ai/core/keyseqsimkit.gd" $KeySeqSim
 Write-FileUtf8 "tests/keyseqsimkit_test.gd" $KeySeqSimTest
 
 $AllScripts = @($KeySeqSim, $KeySeqSimTest); $problemes = 0
@@ -45108,7 +45108,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyspreadkit'
 $NomFichierGD = 'keyspread.gd'
-$CheminGD = Join-Path $Repertoire 'sec/vault'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/vault'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keyspread.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -45978,7 +45978,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keytestkit'
 $NomFichierGD = 'keytest.gd'
-$CheminGD = Join-Path $Repertoire 'sec/crypt'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/crypt'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keytest.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -83430,7 +83430,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $KnnIndex = @'
-# ai/core/knnkit.gd - classe KnnIndex - knnkit - OUTILS - v18b-1245
+# addons/mandelkrafter/ai/core/knnkit.gd - classe KnnIndex - knnkit - OUTILS - v18b-1245
 # OUTILS : metier historique conserve en classe interne MetierKnnIndex,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -84055,7 +84055,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/knnkit.gd" $KnnIndex
+Write-FileUtf8 "addons/mandelkrafter/ai/core/knnkit.gd" $KnnIndex
 Write-FileUtf8 "tests/knnkit_test.gd" $KnnIndexTest
 
 $AllScripts = @($KnnIndex, $KnnIndexTest); $problemes = 0
@@ -89239,7 +89239,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $KnowledgeSnapshot = @'
-# ai/tools/knowledge_snapshot.gd - classe KnowledgeSnapshot - Kit 499 knowledgesnapshotkit - lot 50 - GOUVERNANCE FINALE ET EPILOGUE - v1-2
+# addons/mandelkrafter/ai/tools/knowledge_snapshot.gd - classe KnowledgeSnapshot - Kit 499 knowledgesnapshotkit - lot 50 - GOUVERNANCE FINALE ET EPILOGUE - v1-2
 # instantanes : savoirs + empreinte, comparaison (ajouts, retraits), plafonds.
 class_name KnowledgeSnapshot
 extends RefCounted

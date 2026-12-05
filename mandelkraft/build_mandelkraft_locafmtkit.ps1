@@ -2,7 +2,7 @@
 # build_mandelkraft_locafmtkit.ps1 v1.7 - localisation v3 - texte et formats
 # Fiche 1219 - lot 122. formats localises : nombres, listes, unites, rapports
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : LocaFmt (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/loca_fmt.gd
+# Classe GDScript : LocaFmt (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/loca_fmt.gd
 # Evolutions v1.7 lues dans la fiche : complement de numstylekit (nombres) et datefmtkit (voisin, dates) par les listes et unites, affichage par uicopykit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "locafmtkit"
 $Classe = "LocaFmt"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/loca_fmt.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/loca_fmt.gd"
 $NomFichierGd = "locafmtkit.gd"
 $NomFichierTest = "locafmtkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/loca_fmt.gd - kit locafmtkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/loca_fmt.gd - kit locafmtkit - v1.7
 _T_# formats localises : nombres, listes, unites, rapports
 _T_# Volet 13, lot 122 : localisation v3 - texte et formats
 _T_# LocaFmt - TOOLs : locafmt_set, locafmt_report - plafond 256 entrees - longueur max 128

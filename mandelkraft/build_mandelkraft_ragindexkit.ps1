@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 40/100 - lot 4
 # build_mandelkraft_ragindexkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RagIndex - fichier : ai/tools/rag_index.gd
+# Classe : RagIndex - fichier : addons/mandelkrafter/ai/tools/rag_index.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ragindexkit'
 $NomFichierGD = 'rag_index.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('rag_index.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

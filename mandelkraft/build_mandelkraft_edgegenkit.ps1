@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1387/1400 - lot 139
 # build_mandelkraft_edgegenkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : EdgeGen - fichier : ai/tools/edge_gen.gd
+# Classe : EdgeGen - fichier : addons/mandelkrafter/ai/tools/edge_gen.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_edgegenkit'
 $NomFichierGD = 'edge_gen.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('edge_gen.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

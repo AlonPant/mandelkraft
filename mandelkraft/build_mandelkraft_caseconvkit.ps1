@@ -6,7 +6,7 @@
 # ============================================================
 # Role : conversions de casse ; camel, snake et kebab, avec exceptions declarees (sigles, chiffres) ; aller-retour verifies
 # Fichiers generes :
-#   - ai/tools/case_conv.gd (CaseConv, class_name CaseConvKit)
+#   - addons/mandelkrafter/ai/tools/case_conv.gd (CaseConv, class_name CaseConvKit)
 #   - tests/caseconvkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : caseconv_convert, caseconv_check
 # Commande : /caseconv
@@ -326,11 +326,11 @@ func explique() -> Array:
 	lignes.append("camel, snake et kebab, avec exceptions declarees (sigles, chiffres) ; aller-retour verifies")
 	lignes.append("convertit via caseconv_convert : effectue l action principale du kit sur ses arguments")
 	lignes.append("traite la demande declaree puis restitue le resultat du kit")
-	lignes.append("commande /caseconv ; fichiers : ai/tools/case_conv.gd et tests/caseconvkit_test.gd")
+	lignes.append("commande /caseconv ; fichiers : addons/mandelkrafter/ai/tools/case_conv.gd et tests/caseconvkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/case_conv.gd", "tests/caseconvkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/case_conv.gd", "tests/caseconvkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -420,12 +420,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/case_conv.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/case_conv.gd" $core
 Write-FileUtf8 "tests/caseconvkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/case_conv.gd", "tests/caseconvkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/case_conv.gd", "tests/caseconvkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -2,7 +2,7 @@
 # build_mandelkraft_photosenskit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1209 - lot 121. photosensibilite : audit des flashs et clignotements, seuils de frequence, lissage propose, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Photosens (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/photosens.gd
+# Classe GDScript : Photosens (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/photosens.gd
 # Evolutions v1.7 lues dans la fiche : complement de motionlesskit (mouvement) par la lumiere, effets par postchainkit, budgets par shaderbudgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "photosenskit"
 $Classe = "Photosens"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/photosens.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/photosens.gd"
 $NomFichierGd = "photosenskit.gd"
 $NomFichierTest = "photosenskit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/photosens.gd - kit photosenskit - v1.7
+_T_# addons/mandelkrafter/ai/tools/photosens.gd - kit photosenskit - v1.7
 _T_# photosensibilite : audit des flashs et clignotements, seuils de frequence, lissage propose, rapport
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# Photosens - TOOLs : photosens_audit, photosens_set - plafond 96 entrees - longueur max 128

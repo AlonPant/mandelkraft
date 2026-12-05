@@ -2,7 +2,7 @@
 # build_mandelkraft_samplebankkit.ps1 v1.7 - templates et demarrage de projets
 # Fiche 1276 - lot 128. banque d'exemples : mini-scenes, scripts types, licences, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : SampleBank (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/sample_bank.gd
+# Classe GDScript : SampleBank (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/sample_bank.gd
 # Evolutions v1.7 lues dans la fiche : complement de usageexamplekit (exemples d'usage) par les scenes, licences par licensekit, catalogue par templatelibkit (voisin)
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "samplebankkit"
 $Classe = "SampleBank"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/sample_bank.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/sample_bank.gd"
 $NomFichierGd = "samplebankkit.gd"
 $NomFichierTest = "samplebankkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/sample_bank.gd - kit samplebankkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/sample_bank.gd - kit samplebankkit - v1.7
 _T_# banque d'exemples : mini-scenes, scripts types, licences, rapport
 _T_# Volet 13, lot 128 : templates et demarrage de projets
 _T_# SampleBank - TOOLs : samplebank_add, samplebank_report - plafond 256 entrees - longueur max 128

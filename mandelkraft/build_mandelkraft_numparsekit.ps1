@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 235/300 - lot 24
 # build_mandelkraft_numparsekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NumParse - fichier : ai/tools/num_parse.gd
+# Classe : NumParse - fichier : addons/mandelkrafter/ai/tools/num_parse.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_numparsekit'
 $NomFichierGD = 'num_parse.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('num_parse.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

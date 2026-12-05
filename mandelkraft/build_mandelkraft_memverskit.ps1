@@ -6,7 +6,7 @@
 # ============================================================
 # Role : versionnage des souvenirs ; chaque modification horodatee avec motif ; historique plafonne par entree ; retour arriere declare
 # Fichiers generes :
-#   - ai/core/mem_vers.gd (MemVers, class_name MemVersKit)
+#   - addons/mandelkrafter/ai/core/mem_vers.gd (MemVers, class_name MemVersKit)
 #   - tests/memverskit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memvers_history, memvers_revert
 # Commande : /memvers
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("chaque modification horodatee avec motif ; historique plafonne par entree ; retour arriere declare")
 	lignes.append("versionne via memvers_history : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /memvers ; fichiers : ai/core/mem_vers.gd et tests/memverskit_test.gd")
+	lignes.append("commande /memvers ; fichiers : addons/mandelkrafter/ai/core/mem_vers.gd et tests/memverskit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/mem_vers.gd", "tests/memverskit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/mem_vers.gd", "tests/memverskit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/mem_vers.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_vers.gd" $core
 Write-FileUtf8 "tests/memverskit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/mem_vers.gd", "tests/memverskit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/mem_vers.gd", "tests/memverskit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

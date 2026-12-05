@@ -10,7 +10,7 @@
 #        verification d'existence des citations, rapport de
 #        couverture plafonne.
 # Fichiers generes :
-#   - ai/tools/quote_ground.gd   (QuoteGround, class_name QuoteGroundKit)
+#   - addons/mandelkrafter/ai/tools/quote_ground.gd   (QuoteGround, class_name QuoteGroundKit)
 #   - tests/quote_ground_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : quoteground_check, quoteground_report
 # Commande : /quotes
@@ -116,22 +116,22 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "quotegroundkit", "version": "1.3", "classe": "QuoteGroundKit", "fichiers": ["ai/tools/quote_ground.gd", "tests/quote_ground_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "quotegroundkit", "version": "1.3", "classe": "QuoteGroundKit", "fichiers": ["addons/mandelkrafter/ai/tools/quote_ground.gd", "tests/quote_ground_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
 	var q: QuoteGroundKit = QuoteGroundKit.new()
-	var v1: Dictionary = q.declare_source("ai/core/x.gd", 120)
+	var v1: Dictionary = q.declare_source("addons/mandelkrafter/ai/core/x.gd", 120)
 	resultats.append({"nom": "declare_ok", "ok": bool(v1.get("ok", false))})
 	var v2: Dictionary = q.declare_source("", 10)
 	resultats.append({"nom": "fichier_invalide_refuse", "ok": not bool(v2.get("ok", true))})
 	var v3: Dictionary = q.check("la classe existe", "autre.gd", 10)
 	var v3_res: Dictionary = v3.get("resultat", {}) as Dictionary
 	resultats.append({"nom": "source_inconnue", "ok": not bool(v3_res.get("cite", true))})
-	var v4: Dictionary = q.check("la classe existe", "ai/core/x.gd", 999)
+	var v4: Dictionary = q.check("la classe existe", "addons/mandelkrafter/ai/core/x.gd", 999)
 	var v4_res: Dictionary = v4.get("resultat", {}) as Dictionary
 	resultats.append({"nom": "ligne_hors_fichier", "ok": not bool(v4_res.get("cite", true))})
-	var v5: Dictionary = q.check("la classe existe", "ai/core/x.gd", 42)
+	var v5: Dictionary = q.check("la classe existe", "addons/mandelkrafter/ai/core/x.gd", 42)
 	var v5_res: Dictionary = v5.get("resultat", {}) as Dictionary
 	resultats.append({"nom": "citation_ok", "ok": bool(v5_res.get("cite", false))})
 	var r: Dictionary = q.report()
@@ -158,7 +158,7 @@ func _fabriquer() -> Object:
 
 func _verifier_declare_ok() -> bool:
 	var q: Object = _fabriquer()
-	var v: Dictionary = q.declare_source("ai/core/x.gd", 100)
+	var v: Dictionary = q.declare_source("addons/mandelkrafter/ai/core/x.gd", 100)
 	return bool(v.get("ok", false))
 
 func _verifier_source_inconnue() -> bool:
@@ -169,21 +169,21 @@ func _verifier_source_inconnue() -> bool:
 
 func _verifier_ligne_hors() -> bool:
 	var q: Object = _fabriquer()
-	q.declare_source("ai/core/x.gd", 10)
-	var v: Dictionary = q.check("affirmation", "ai/core/x.gd", 11)
+	q.declare_source("addons/mandelkrafter/ai/core/x.gd", 10)
+	var v: Dictionary = q.check("affirmation", "addons/mandelkrafter/ai/core/x.gd", 11)
 	var res: Dictionary = v.get("resultat", {}) as Dictionary
 	return not bool(res.get("cite", true))
 
 func _verifier_citation_ok() -> bool:
 	var q: Object = _fabriquer()
-	q.declare_source("ai/core/x.gd", 10)
-	var v: Dictionary = q.check("affirmation", "ai/core/x.gd", 5)
+	q.declare_source("addons/mandelkrafter/ai/core/x.gd", 10)
+	var v: Dictionary = q.check("affirmation", "addons/mandelkrafter/ai/core/x.gd", 5)
 	var res: Dictionary = v.get("resultat", {}) as Dictionary
 	return bool(res.get("cite", false))
 
 func _verifier_affirmation_vide() -> bool:
 	var q: Object = _fabriquer()
-	var v: Dictionary = q.check("", "ai/core/x.gd", 1)
+	var v: Dictionary = q.check("", "addons/mandelkrafter/ai/core/x.gd", 1)
 	return not bool(v.get("ok", true))
 
 func _verifier_report_couverture() -> bool:
@@ -238,12 +238,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/quote_ground.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/quote_ground.gd" $core
 Write-FileUtf8 "tests/quote_ground_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/quote_ground.gd", "tests/quote_ground_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/quote_ground.gd", "tests/quote_ground_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

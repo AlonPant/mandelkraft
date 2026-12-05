@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1333/1400 - lot 134
 # build_mandelkraft_seasonwheelkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SeasonWheel - fichier : ai/core/season_wheel.gd
+# Classe : SeasonWheel - fichier : addons/mandelkrafter/ai/core/season_wheel.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_seasonwheelkit'
 $NomFichierGD = 'season_wheel.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('season_wheel.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

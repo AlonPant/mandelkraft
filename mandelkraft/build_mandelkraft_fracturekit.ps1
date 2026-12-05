@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Fracture = @'
-# phys/pool/fracture.gd - classe Fracture - Kit 1742 fracturekit - lot 175 - PHYSIQUE - v18b-2741
+# addons/mandelkrafter/phys/pool/fracture.gd - classe Fracture - Kit 1742 fracturekit - lot 175 - PHYSIQUE - v18b-2741
 # # decompte des jetons et repartition par marqueurs texte (MARKS) ;
 # # totals et uniques restitues ; aucun reseau.
 # v18b-2741 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -574,7 +574,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "phys/pool/fracture.gd" $Fracture
+Write-FileUtf8 "addons/mandelkrafter/phys/pool/fracture.gd" $Fracture
 Write-FileUtf8 "tests/fracturekit_test.gd" $FractureTest
 
 $AllScripts = @($Fracture, $FractureTest); $problemes = 0

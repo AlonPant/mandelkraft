@@ -6,7 +6,7 @@
 # ============================================================
 # Role : purge planifiee ; regles de purge declarees (age, taille, theme) ; simulation avant application ; purge par tranches plafonnees
 # Fichiers generes :
-#   - ai/core/mem_prune.gd (MemPrune, class_name MemPruneKit)
+#   - addons/mandelkrafter/ai/core/mem_prune.gd (MemPrune, class_name MemPruneKit)
 #   - tests/memprunekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memprune_plan, memprune_run
 # Commande : /memprune
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("regles de purge declarees (age, taille, theme) ; simulation avant application ; purge par tranches plafonnees")
 	lignes.append("declare via memprune_plan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /memprune ; fichiers : ai/core/mem_prune.gd et tests/memprunekit_test.gd")
+	lignes.append("commande /memprune ; fichiers : addons/mandelkrafter/ai/core/mem_prune.gd et tests/memprunekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/mem_prune.gd", "tests/memprunekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/mem_prune.gd", "tests/memprunekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/mem_prune.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_prune.gd" $core
 Write-FileUtf8 "tests/memprunekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/mem_prune.gd", "tests/memprunekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/mem_prune.gd", "tests/memprunekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1441/1500 - lot 145
 # build_mandelkraft_vehicledrivekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : VehicleDrive - fichier : ai/core/vehicle_drive.gd
+# Classe : VehicleDrive - fichier : addons/mandelkrafter/ai/core/vehicle_drive.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vehicledrivekit'
 $NomFichierGD = 'vehicle_drive.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vehicle_drive.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_autodrillkit'
 $NomFichierGD = 'autodrill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/autonom'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/autonom'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('autodrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

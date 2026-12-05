@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 261/300 - lot 27
 # build_mandelkraft_tabkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Tab - fichier : ai/ui/tab_tool.gd
+# Classe : Tab - fichier : addons/mandelkrafter/ai/ui/tab_tool.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_tabkit'
 $NomFichierGD = 'tab_tool.gd'
-$CheminGD = Join-Path $Repertoire 'ai/ui'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/ui'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('tab_tool.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

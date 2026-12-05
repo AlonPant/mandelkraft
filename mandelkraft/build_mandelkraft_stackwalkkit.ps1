@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1415/1500 - lot 142
 # build_mandelkraft_stackwalkkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : StackWalk - fichier : ai/tools/stack_walk.gd
+# Classe : StackWalk - fichier : addons/mandelkrafter/ai/tools/stack_walk.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_stackwalkkit'
 $NomFichierGD = 'stack_walk.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('stack_walk.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

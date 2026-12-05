@@ -19,7 +19,7 @@
 #        if not bool(hc_res.get("ok", false)):
 #            return "ERROR: " + String(hc_res.get("error", ""))
 #        return "OK: " + String(hc_res.get("resultat", ""))
-#    "hull_diametre": (meme pattern avec ai/tools/hull_diametre.gd)
+#    "hull_diametre": (meme pattern avec addons/mandelkrafter/ai/tools/hull_diametre.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_hullkit-v1-0"

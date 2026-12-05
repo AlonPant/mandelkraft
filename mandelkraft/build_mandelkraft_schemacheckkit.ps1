@@ -10,7 +10,7 @@
 #        optionnels, liste des ecarts trouvee, plafond d ecarts
 #        rapportes.
 # Fichiers generes :
-#   - ai/core/schema_check.gd    (SchemaCheck, class_name SchemacheckKit)
+#   - addons/mandelkrafter/ai/core/schema_check.gd    (SchemaCheck, class_name SchemacheckKit)
 #   - tests/schema_check_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : schemacheck_verifie, schemacheck_ecarts
 # Commande : /schemacheck
@@ -113,7 +113,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "schemacheckkit", "version": "1.3", "classe": "SchemacheckKit", "fichiers": ["ai/core/schema_check.gd", "tests/schema_check_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "schemacheckkit", "version": "1.3", "classe": "SchemacheckKit", "fichiers": ["addons/mandelkrafter/ai/core/schema_check.gd", "tests/schema_check_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -237,12 +237,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/schema_check.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/schema_check.gd" $core
 Write-FileUtf8 "tests/schema_check_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/schema_check.gd", "tests/schema_check_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/schema_check.gd", "tests/schema_check_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

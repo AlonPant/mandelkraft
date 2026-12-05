@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1463/1500 - lot 147
 # build_mandelkraft_pindepkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PinDep - fichier : ai/tools/pin_dep.gd
+# Classe : PinDep - fichier : addons/mandelkrafter/ai/tools/pin_dep.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_pindepkit'
 $NomFichierGD = 'pin_dep.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('pin_dep.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

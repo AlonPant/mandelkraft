@@ -531,7 +531,7 @@ Write-Host "[FAILUREATLASKIT] v6-66 termine : module + test + verification OK - 
 # ========================================
 # Mandelkraft - volet 10 - kit 972/1000 - lot 98
 # build_mandelkraft_fairsharekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FairShare - fichier : ai/core/fair_share.gd
+# Classe : FairShare - fichier : addons/mandelkrafter/ai/core/fair_share.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -546,7 +546,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_fairsharekit'
 $NomFichierGD = 'fair_share.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('fair_share.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -10448,7 +10448,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FallbackPlan = @'
-# ai/core/fallbackplankit.gd - classe FallbackPlan - fallbackplankit - OUTILS - v18b-2813
+# addons/mandelkrafter/ai/core/fallbackplankit.gd - classe FallbackPlan - fallbackplankit - OUTILS - v18b-2813
 # OUTILS : metier historique conserve en classe interne MetierFallbackPlan,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -10989,7 +10989,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/fallbackplankit.gd" $FallbackPlan
+Write-FileUtf8 "addons/mandelkrafter/ai/core/fallbackplankit.gd" $FallbackPlan
 Write-FileUtf8 "tests/fallbackplankit_test.gd" $FallbackPlanTest
 
 $AllScripts = @($FallbackPlan, $FallbackPlanTest); $problemes = 0
@@ -29142,7 +29142,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FaqGen = @'
-# ai/tools/faq_gen.gd - classe FaqGen - Kit 494 faqgenkit - lot 50 - GOUVERNANCE FINALE ET EPILOGUE - v1-2
+# addons/mandelkrafter/ai/tools/faq_gen.gd - classe FaqGen - Kit 494 faqgenkit - lot 50 - GOUVERNANCE FINALE ET EPILOGUE - v1-2
 # FAQ : questions + reponses courtes, tri par frequence, plafonds.
 class_name FaqGen
 extends RefCounted
@@ -39709,7 +39709,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_fastforwardkit'
 $NomFichierGD = 'fast_forward.gd'
-$CheminGD = Join-Path $Repertoire 'core/time'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/core/time'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('fast_forward.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -40098,7 +40098,7 @@ exit 0
 #        cible), enregistrement, resolution, conflits refuses
 #        (une touche = une cible), suppression, liste triee.
 # Fichiers generes :
-#   - ai/core/fast_nav.gd    (FastNav, class_name FastnavKit)
+#   - addons/mandelkrafter/ai/core/fast_nav.gd    (FastNav, class_name FastnavKit)
 #   - tests/fast_nav_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : fastnav_resout, fastnav_enregistre
 # Commande : /fastnav
@@ -40223,7 +40223,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "fastnavkit", "version": "1.3", "classe": "FastnavKit", "fichiers": ["ai/core/fast_nav.gd", "tests/fast_nav_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "fastnavkit", "version": "1.3", "classe": "FastnavKit", "fichiers": ["addons/mandelkrafter/ai/core/fast_nav.gd", "tests/fast_nav_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -40329,12 +40329,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/fast_nav.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/fast_nav.gd" $core
 Write-FileUtf8 "tests/fast_nav_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/fast_nav.gd", "tests/fast_nav_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/fast_nav.gd", "tests/fast_nav_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -40364,7 +40364,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FatigueStat = @'
-# ai/core/fatigue_stat.gd - classe FatigueStat - Kit 867 fatiguestatkit - lot 87 - TESTS - v9-867
+# addons/mandelkrafter/ai/core/fatigue_stat.gd - classe FatigueStat - Kit 867 fatiguestatkit - lot 87 - TESTS - v9-867
 # # statistiques de fatigue : degradation des performances sur
 # # longue duree, tendances par tranche, seuils, rapport, tout en
 # # local, sans reseau.
@@ -55303,7 +55303,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FaultScheduleKit = @'
-# ai/core/faultschedulekit.gd - classe FaultScheduleKit - faultschedulekit - QUALITE ET SECURITE - v18b-2681
+# addons/mandelkrafter/ai/core/faultschedulekit.gd - classe FaultScheduleKit - faultschedulekit - QUALITE ET SECURITE - v18b-2681
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierFaultScheduleKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -56570,7 +56570,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/faultschedulekit.gd" $FaultScheduleKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/faultschedulekit.gd" $FaultScheduleKit
 Write-FileUtf8 "tests/faultschedulekit_test.gd" $FaultScheduleKitTest
 
 $AllScripts = @($FaultScheduleKit, $FaultScheduleKitTest); $problemes = 0
@@ -66856,7 +66856,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Fav = @'
-# ai/core/favkit.gd - classe Fav - favkit - OUTILS - v18b-1170
+# addons/mandelkrafter/ai/core/favkit.gd - classe Fav - favkit - OUTILS - v18b-1170
 # OUTILS : metier historique conserve en classe interne MetierFav,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -67539,7 +67539,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/favkit.gd" $Fav
+Write-FileUtf8 "addons/mandelkrafter/ai/core/favkit.gd" $Fav
 Write-FileUtf8 "tests/favkit_test.gd" $FavTest
 
 $AllScripts = @($Fav, $FavTest); $problemes = 0
@@ -72701,7 +72701,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Feedback = @'
-# ai/core/feedbackkit.gd - classe Feedback - feedbackkit - OUTILS - v18b-1171
+# addons/mandelkrafter/ai/core/feedbackkit.gd - classe Feedback - feedbackkit - OUTILS - v18b-1171
 # OUTILS : metier historique conserve en classe interne MetierFeedback,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -73308,7 +73308,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/feedbackkit.gd" $Feedback
+Write-FileUtf8 "addons/mandelkrafter/ai/core/feedbackkit.gd" $Feedback
 Write-FileUtf8 "tests/feedbackkit_test.gd" $FeedbackTest
 
 $AllScripts = @($Feedback, $FeedbackTest); $problemes = 0
@@ -73333,7 +73333,7 @@ Write-Host "[FEEDBACKKIT] v18b-1171 termine : module + test + verification OK - 
 # ============================================================
 # Role : journal des retours ; retours utilisateur horodates (theme, verdict, action suivie) ; themes recurrents
 # Fichiers generes :
-#   - ai/core/feedback_log.gd (FeedbackLog, class_name FeedbackLogKit)
+#   - addons/mandelkrafter/ai/core/feedback_log.gd (FeedbackLog, class_name FeedbackLogKit)
 #   - tests/feedbacklogkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : feedbacklog_add, feedbacklog_themes
 # Commande : /feedback
@@ -73633,11 +73633,11 @@ func explique() -> Array:
 	lignes.append("retours utilisateur horodates (theme, verdict, action suivie) ; themes recurrents")
 	lignes.append("inscrit via feedbacklog_add : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /feedback ; fichiers : ai/core/feedback_log.gd et tests/feedbacklogkit_test.gd")
+	lignes.append("commande /feedback ; fichiers : addons/mandelkrafter/ai/core/feedback_log.gd et tests/feedbacklogkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/feedback_log.gd", "tests/feedbacklogkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/feedback_log.gd", "tests/feedbacklogkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -73727,12 +73727,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/feedback_log.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/feedback_log.gd" $core
 Write-FileUtf8 "tests/feedbacklogkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/feedback_log.gd", "tests/feedbacklogkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/feedback_log.gd", "tests/feedbacklogkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -73778,7 +73778,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FeedbackWeight = @'
-# ai/core/feedback_weight.gd - classe FeedbackWeight - Kit 422 feedbackweightkit - lot 43 - IA V5 - v1-2
+# addons/mandelkrafter/ai/core/feedback_weight.gd - classe FeedbackWeight - Kit 422 feedbackweightkit - lot 43 - IA V5 - v1-2
 # lecons ponderees : poids 0-100, confirmations et infirmations, decroissance temporelle declaree.
 class_name FeedbackWeight
 extends RefCounted
@@ -74144,7 +74144,7 @@ Write-Host "[FEEDBACKWEIGHTKIT] v1-2 termine : module + test + verification OK -
 # ========================================
 # Mandelkraft - volet 14 - kit 1358/1400 - lot 136
 # build_mandelkraft_feedfilterkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FeedFilter - fichier : ai/tools/feed_filter.gd
+# Classe : FeedFilter - fichier : addons/mandelkrafter/ai/tools/feed_filter.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -74159,7 +74159,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_feedfilterkit'
 $NomFichierGD = 'feed_filter.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('feed_filter.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -74536,7 +74536,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1359/1400 - lot 136
 # build_mandelkraft_feedpinkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FeedPin - fichier : ai/tools/feed_pin.gd
+# Classe : FeedPin - fichier : addons/mandelkrafter/ai/tools/feed_pin.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -74551,7 +74551,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_feedpinkit'
 $NomFichierGD = 'feed_pin.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('feed_pin.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

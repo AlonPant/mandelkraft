@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $SlowUi = @'
-# ui/access/slow_ui.gd - classe SlowUi - Kit 1773 slowuikit - lot 178 - ACCESSIBILITE - v18b-2772
+# addons/mandelkrafter/ui/access/slow_ui.gd - classe SlowUi - Kit 1773 slowuikit - lot 178 - ACCESSIBILITE - v18b-2772
 # # filtrage d items par marqueurs texte (MARKS) ; conserves versus
 # # grades alternatifs classes par categorie ; aucun reseau.
 # v18b-2772 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -542,7 +542,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/access/slow_ui.gd" $SlowUi
+Write-FileUtf8 "addons/mandelkrafter/ui/access/slow_ui.gd" $SlowUi
 Write-FileUtf8 "tests/slowuikit_test.gd" $SlowUiTest
 
 $AllScripts = @($SlowUi, $SlowUiTest); $problemes = 0

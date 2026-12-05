@@ -20,7 +20,7 @@
 #        if not bool(rt_res.get("ok", false)):
 #            return "ERROR: " + String(rt_res.get("error", ""))
 #        return "OK: " + String(rt_res.get("resultat", ""))
-#    "regex_split": (même pattern avec ai/tools/regex_split.gd)
+#    "regex_split": (même pattern avec addons/mandelkrafter/ai/tools/regex_split.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_regextest-v1-0"

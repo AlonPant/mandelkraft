@@ -6,7 +6,7 @@
 # ============================================================
 # Role : corbeille interne ; suppression douce (deplacement vers dossier clos horodate) ; restauration verifiee ; retention
 # Fichiers generes :
-#   - ai/core/trash.gd (Trash, class_name TrashKit)
+#   - addons/mandelkrafter/ai/core/trash.gd (Trash, class_name TrashKit)
 #   - tests/trashkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : trash_put, trash_restore
 # Commande : /trash
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("suppression douce (deplacement vers dossier clos horodate) ; restauration verifiee ; retention")
 	lignes.append("depose via trash_put : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /trash ; fichiers : ai/core/trash.gd et tests/trashkit_test.gd")
+	lignes.append("commande /trash ; fichiers : addons/mandelkrafter/ai/core/trash.gd et tests/trashkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/trash.gd", "tests/trashkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/trash.gd", "tests/trashkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/trash.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/trash.gd" $core
 Write-FileUtf8 "tests/trashkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/trash.gd", "tests/trashkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/trash.gd", "tests/trashkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

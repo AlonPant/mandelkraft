@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 977/1000 - lot 98
 # build_mandelkraft_deadletterkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : DeadLetter - fichier : ai/core/dead_letter.gd
+# Classe : DeadLetter - fichier : addons/mandelkrafter/ai/core/dead_letter.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_deadletterkit'
 $NomFichierGD = 'dead_letter.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dead_letter.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

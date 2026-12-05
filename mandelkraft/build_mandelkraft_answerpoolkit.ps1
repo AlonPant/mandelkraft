@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_answerpoolkit'
 $NomFichierGD = 'answerpool.gd'
-$CheminGD = Join-Path $Repertoire 'ai/questions'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/questions'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('answerpool.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

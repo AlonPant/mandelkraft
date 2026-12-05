@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_glosspickkit'
 $NomFichierGD = 'glosspick.gd'
-$CheminGD = Join-Path $Repertoire 'ai/loc'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/loc'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('glosspick.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

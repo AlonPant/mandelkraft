@@ -2,7 +2,7 @@
 # build_mandelkraft_locadrillkit.ps1 v1.7 - localisation v3 - texte et formats
 # Fiche 1220 - lot 122. drill localisation : langue longue, ecriture de droite a gauche, pluriels massifs, jeux de caracteres, rapport d'ecarts
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : LocaDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/loca_drill.gd
+# Classe GDScript : LocaDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/loca_drill.gd
 # Evolutions v1.7 lues dans la fiche : drills sur le principe de mobiledrillkit et a11ydrillkit (voisin), jeux par fixturekit, ecarts par riskmapkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "locadrillkit"
 $Classe = "LocaDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/loca_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/loca_drill.gd"
 $NomFichierGd = "locadrillkit.gd"
 $NomFichierTest = "locadrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/loca_drill.gd - kit locadrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/loca_drill.gd - kit locadrillkit - v1.7
 _T_# drill localisation : langue longue, ecriture de droite a gauche, pluriels massifs, jeux de caracteres, rapport d'ecarts
 _T_# Volet 13, lot 122 : localisation v3 - texte et formats
 _T_# LocaDrill - TOOLs : locadrill_run, locadrill_report - plafond 128 entrees - longueur max 128

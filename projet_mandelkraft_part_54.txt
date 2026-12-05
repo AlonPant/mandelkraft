@@ -4840,7 +4840,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GenMem = @'
-# ai/core/gen_mem.gd - classe GenMem - Kit 806 genmemkit - lot 81 - MEMOIRE - v9-806
+# addons/mandelkrafter/ai/core/gen_mem.gd - classe GenMem - Kit 806 genmemkit - lot 81 - MEMOIRE - v9-806
 # # memoire generative : resumes declares de souvenirs anciens par
 # # niveaux de detail, regeneration a la demande, plafonds par niveau,
 # # rapport, sans reseau.
@@ -10292,7 +10292,7 @@ Write-Host "monolithe gentianesealkit termine : gentianesealkit r3 9464 (kit 846
 #        if not bool(br_res.get("ok", false)):
 #            return "ERROR: " + String(br_res.get("error", ""))
 #        return "OK: " + String(br_res.get("resultat", ""))
-#    "polygon_area": (même pattern avec ai/tools/polygon_area.gd)
+#    "polygon_area": (même pattern avec addons/mandelkrafter/ai/tools/polygon_area.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_geomkit-v1-0"
@@ -31694,7 +31694,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GestureLintKit = @'
-# ai/core/gesturelintkit.gd - classe GestureLintKit - gesturelintkit - OUTILS - v18b-2673
+# addons/mandelkrafter/ai/core/gesturelintkit.gd - classe GestureLintKit - gesturelintkit - OUTILS - v18b-2673
 # OUTILS : metier historique conserve en classe interne MetierGestureLintKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -32926,7 +32926,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/gesturelintkit.gd" $GestureLintKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/gesturelintkit.gd" $GestureLintKit
 Write-FileUtf8 "tests/gesturelintkit_test.gd" $GestureLintKitTest
 
 $AllScripts = @($GestureLintKit, $GestureLintKitTest); $problemes = 0
@@ -33388,7 +33388,7 @@ Write-Host "OK kit 3094 r2 6000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # ========================================
 # Mandelkraft - volet 10 - kit 959/1000 - lot 96
 # build_mandelkraft_gesturemapkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GestureMap - fichier : ai/core/gesture_map.gd
+# Classe : GestureMap - fichier : addons/mandelkrafter/ai/core/gesture_map.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -33403,7 +33403,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gesturemapkit'
 $NomFichierGD = 'gesture_map.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gesture_map.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -71412,7 +71412,7 @@ Write-Host "monolithe girouettesealkit termine : girouettesealkit r3 9319 (kit 8
 # ========================================
 # Mandelkraft - volet 1 - kit 71/100 - lot 8
 # build_mandelkraft_gitstatkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GitStat - fichier : ai/tools/git_stat.gd
+# Classe : GitStat - fichier : addons/mandelkrafter/ai/tools/git_stat.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -71427,7 +71427,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gitstatkit'
 $NomFichierGD = 'git_stat.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('git_stat.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -75282,7 +75282,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gizmotoolkit'
 $NomFichierGD = 'gizmo_tool.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gizmo_tool.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -76110,7 +76110,7 @@ Write-Host "OK kit 3058 r2 6000 : $nbTests tests, $St fonctions r2, $Lg octets G
 #        priorite, plafond d entrees, rafraichissement horodate
 #        par horloge interne.
 # Fichiers generes :
-#   - ai/core/glance.gd    (Glance, class_name GlanceKit)
+#   - addons/mandelkrafter/ai/core/glance.gd    (Glance, class_name GlanceKit)
 #   - tests/glance_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : glance_compteur, glance_resume
 # Commande : /glance
@@ -76229,7 +76229,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "glancekit", "version": "1.3", "classe": "GlanceKit", "fichiers": ["ai/core/glance.gd", "tests/glance_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "glancekit", "version": "1.3", "classe": "GlanceKit", "fichiers": ["addons/mandelkrafter/ai/core/glance.gd", "tests/glance_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -76360,12 +76360,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/glance.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/glance.gd" $core
 Write-FileUtf8 "tests/glance_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/glance.gd", "tests/glance_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/glance.gd", "tests/glance_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -81531,7 +81531,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_glideplankit'
 $NomFichierGD = 'glideplan.gd'
-$CheminGD = Join-Path $Repertoire 'physics/air'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physics/air'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('glideplan.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -87071,7 +87071,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/globigerine/globigerineseal
 # ========================================
 # Mandelkraft - volet 3 - kit 233/300 - lot 24
 # build_mandelkraft_glossarykit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Glossary - fichier : ai/tools/glossary.gd
+# Classe : Glossary - fichier : addons/mandelkrafter/ai/tools/glossary.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -87086,7 +87086,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_glossarykit'
 $NomFichierGD = 'glossary.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('glossary.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -87478,7 +87478,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_glosspickkit'
 $NomFichierGD = 'glosspick.gd'
-$CheminGD = Join-Path $Repertoire 'ai/loc'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/loc'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('glosspick.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -87897,7 +87897,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GlossRev = @'
-# ai/core/gloss_rev.gd - classe GlossRev - Kit 892 glossrevkit - lot 90 - GOUVERNANCE - v9-892
+# addons/mandelkrafter/ai/core/gloss_rev.gd - classe GlossRev - Kit 892 glossrevkit - lot 90 - GOUVERNANCE - v9-892
 # # revision du glossaire : termes nouveaux declares, definitions,
 # # harmonisation, historique des revisions, rapport, tout en
 # # local, sans reseau.
@@ -88200,7 +88200,7 @@ Write-Host "[GLOSSREV] v9-892 termine : module + test + verification OK - 14 tes
 # ========================================
 # Mandelkraft - volet 14 - kit 1321/1400 - lot 133
 # build_mandelkraft_gltfvalkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GltfVal - fichier : ai/tools/gltf_val.gd
+# Classe : GltfVal - fichier : addons/mandelkrafter/ai/tools/gltf_val.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -88215,7 +88215,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gltfvalkit'
 $NomFichierGD = 'gltf_val.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gltf_val.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -93737,7 +93737,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_glyphcachekit'
 $NomFichierGD = 'glyphcache.gd'
-$CheminGD = Join-Path $Repertoire 'ui/texte'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/texte'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('glyphcache.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -94172,7 +94172,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_glyphtestkit'
 $NomFichierGD = 'glyphtest.gd'
-$CheminGD = Join-Path $Repertoire 'ui/texte'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/texte'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('glyphtest.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

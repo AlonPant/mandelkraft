@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1413/1500 - lot 142
 # build_mandelkraft_stepdebugkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : StepDebug - fichier : ai/core/step_debug.gd
+# Classe : StepDebug - fichier : addons/mandelkrafter/ai/core/step_debug.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_stepdebugkit'
 $NomFichierGD = 'step_debug.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('step_debug.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

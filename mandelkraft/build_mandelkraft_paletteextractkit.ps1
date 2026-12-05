@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 254/300 - lot 26
 # build_mandelkraft_paletteextractkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PaletteExtract - fichier : ai/tools/palette_extract.gd
+# Classe : PaletteExtract - fichier : addons/mandelkrafter/ai/tools/palette_extract.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_paletteextractkit'
 $NomFichierGD = 'palette_extract.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('palette_extract.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

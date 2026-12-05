@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_annexpickkit'
 $NomFichierGD = 'annexpick.gd'
-$CheminGD = Join-Path $Repertoire 'files/annexe'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/files/annexe'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('annexpick.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

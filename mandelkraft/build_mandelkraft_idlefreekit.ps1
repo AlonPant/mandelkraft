@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $IdleFree = @'
-# ai/core/idle_free.gd - classe IdleFree - Kit 406 idlefreekit - lot 41 - MEMOIRE V5 - TEMPS MORTS - v1-2
+# addons/mandelkrafter/ai/core/idle_free.gd - classe IdleFree - Kit 406 idlefreekit - lot 41 - MEMOIRE V5 - TEMPS MORTS - v1-2
 # liberation pendant les temps morts : file d operations de purge
 # (caches, index, tampons) executees quand l interface est inactive,
 # plafond par frame, horloge injectable.

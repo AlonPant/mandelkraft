@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FrameTime = @'
-# ai/core/frame_time.gd - classe FrameTime - Kit 887 frametimekit - lot 89 - RUNTIME - v9-887
+# addons/mandelkrafter/ai/core/frame_time.gd - classe FrameTime - Kit 887 frametimekit - lot 89 - RUNTIME - v9-887
 # # temps de frame : distribution des durees, valeurs aberrantes,
 # # correlation avec les scenes declarees, rapport, tout en local,
 # # sans reseau.

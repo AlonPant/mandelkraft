@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NetTrace = @'
-# net/monitor/net_trace.gd - classe NetTrace - Kit 1756 nettracekit - lot 176 - RESEAU - v18b-2755
+# addons/mandelkrafter/net/monitor/net_trace.gd - classe NetTrace - Kit 1756 nettracekit - lot 176 - RESEAU - v18b-2755
 # # filtrage d items par marqueurs texte (MARKS) ; conserves versus
 # # grades alternatifs classes par categorie ; aucun reseau.
 # v18b-2755 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -542,7 +542,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "net/monitor/net_trace.gd" $NetTrace
+Write-FileUtf8 "addons/mandelkrafter/net/monitor/net_trace.gd" $NetTrace
 Write-FileUtf8 "tests/nettracekit_test.gd" $NetTraceTest
 
 $AllScripts = @($NetTrace, $NetTraceTest); $problemes = 0

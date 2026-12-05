@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AuditCost = @'
-# gov/parc/audit_cost.gd - classe AuditCost - Kit 1794 auditcostkit - lot 180 - GOUVERNANCE - v18b-2793
+# addons/mandelkrafter/gov/parc/audit_cost.gd - classe AuditCost - Kit 1794 auditcostkit - lot 180 - GOUVERNANCE - v18b-2793
 # # statistiques de serie : somme, moyenne entiere, plage, et prolonges
 # # (mediane, variance, quartiles, p90) selon la variante ; aucun reseau.
 # v18b-2793 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -559,7 +559,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "gov/parc/audit_cost.gd" $AuditCost
+Write-FileUtf8 "addons/mandelkrafter/gov/parc/audit_cost.gd" $AuditCost
 Write-FileUtf8 "tests/auditcostkit_test.gd" $AuditCostTest
 
 $AllScripts = @($AuditCost, $AuditCostTest); $problemes = 0

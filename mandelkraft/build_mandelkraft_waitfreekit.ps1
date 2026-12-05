@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 61/100 - lot 7
 # build_mandelkraft_waitfreekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : WaitFree - fichier : ai/core/wait_free.gd
+# Classe : WaitFree - fichier : addons/mandelkrafter/ai/core/wait_free.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_waitfreekit'
 $NomFichierGD = 'wait_free.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('wait_free.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

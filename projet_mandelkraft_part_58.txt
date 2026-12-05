@@ -3822,7 +3822,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_habitformkit'
 $NomFichierGD = 'habitform.gd'
-$CheminGD = Join-Path $Repertoire 'ai/habitudes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/habitudes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('habitform.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -4559,7 +4559,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_habitlintkit'
 $NomFichierGD = 'habitlint.gd'
-$CheminGD = Join-Path $Repertoire 'ai/habitudes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/habitudes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('habitlint.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -4994,7 +4994,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_habitmeterkit'
 $NomFichierGD = 'habitmeter.gd'
-$CheminGD = Join-Path $Repertoire 'ai/habitudes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/habitudes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('habitmeter.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -14924,7 +14924,7 @@ Write-Host "OK kit 7456 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # ========================================
 # Mandelkraft - volet 1 - kit 47/100 - lot 5
 # build_mandelkraft_halluciguardkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HalluciGuard - fichier : ai/tools/halluci_guard.gd
+# Classe : HalluciGuard - fichier : addons/mandelkrafter/ai/tools/halluci_guard.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -14939,7 +14939,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_halluciguardkit'
 $NomFichierGD = 'halluci_guard.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('halluci_guard.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -23915,7 +23915,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Handbook = @'
-# ai/tools/handbook.gd - classe Handbook - Kit 200 handbookkit - lot 20 - FINALISATION - v6-63
+# addons/mandelkrafter/ai/tools/handbook.gd - classe Handbook - Kit 200 handbookkit - lot 20 - FINALISATION - v6-63
 # manuel de l IDE : sections embarquees demarrage, commandes, tests et
 # depannage, rendu markdown, recherche par mot-cle, plafond de sections
 # personnelles.
@@ -24142,7 +24142,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Handoff = @'
-# ai/core/handoff.gd - classe Handoff - Kit 120 handoffkit - lot 12 - AUTONOMIE V2 - RELAIS - v6-63
+# addons/mandelkrafter/ai/core/handoff.gd - classe Handoff - Kit 120 handoffkit - lot 12 - AUTONOMIE V2 - RELAIS - v6-63
 # relais entre sessions : paquets etat + restes a faire horodates,
 # lecture des derniers paquets, plafond de paquets, persistance
 # atomique.
@@ -24383,7 +24383,7 @@ Write-Host "[HANDOFFKIT] v6-63 termine : module + test + verification OK - 11 te
 #        pieges rencontres), format declare, verification de
 #        completude, export texte, historique plafonne.
 # Fichiers generes :
-#   - ai/tools/handover.gd       (Handover, class_name HandOverKit)
+#   - addons/mandelkrafter/ai/tools/handover.gd       (Handover, class_name HandOverKit)
 #   - tests/handover_test.gd     (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : handover_write, handover_read
 # Commande : /handover
@@ -24509,7 +24509,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "handoverkit", "version": "1.3", "classe": "HandOverKit", "fichiers": ["ai/tools/handover.gd", "tests/handover_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "handoverkit", "version": "1.3", "classe": "HandOverKit", "fichiers": ["addons/mandelkrafter/ai/tools/handover.gd", "tests/handover_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -24650,12 +24650,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/handover.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/handover.gd" $core
 Write-FileUtf8 "tests/handover_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/handover.gd", "tests/handover_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/handover.gd", "tests/handover_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -24691,7 +24691,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_handshakekit'
 $NomFichierGD = 'handshake.gd'
-$CheminGD = Join-Path $Repertoire 'net/svc'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/svc'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('handshake.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -29506,7 +29506,7 @@ Write-Host "OK kit 6174 r2 7000 : $nbTests tests, $St fonctions r2, $Lg octets G
 #        if not bool(hs_res.get("ok", false)):
 #            return "ERROR: " + String(hs_res.get("error", ""))
 #        return "OK: " + String(hs_res.get("resultat", ""))
-#    "hanoi_render": (meme pattern avec ai/tools/hanoi_render.gd)
+#    "hanoi_render": (meme pattern avec addons/mandelkrafter/ai/tools/hanoi_render.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_hanoikit-v1-0"
@@ -29719,7 +29719,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hapticvibkit'
 $NomFichierGD = 'haptic_vib.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('haptic_vib.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -30114,7 +30114,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hardeningkit'
 $NomFichierGD = 'hardening.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hardening.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -30510,7 +30510,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hardlinkkit'
 $NomFichierGD = 'hardlink.gd'
-$CheminGD = Join-Path $Repertoire 'io/tree'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/tree'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hardlink.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -44023,7 +44023,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $HashChain = @'
-# ai/core/hash_chain.gd - classe HashChain - Kit 832 hashchainkit - lot 84 - SECURITE - v9-832
+# addons/mandelkrafter/ai/core/hash_chain.gd - classe HashChain - Kit 832 hashchainkit - lot 84 - SECURITE - v9-832
 # # chaine de hachage : chaque entree liee a la precedente par
 # # empreinte, verification d integrite de la chaine, point de
 # # rupture localise, rapport, tout en local, sans reseau.
@@ -44591,7 +44591,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $HashId = @'
-# ai/tools/hash_id.gd - classe HashId - Kit 487 hashidkit - lot 49 - UTILITAIRES V2 - v1-2
+# addons/mandelkrafter/ai/tools/hash_id.gd - classe HashId - Kit 487 hashidkit - lot 49 - UTILITAIRES V2 - v1-2
 # ids courts : prefixe par type + empreinte tronquee, unicite verifiee.
 class_name HashId
 extends RefCounted
@@ -48366,7 +48366,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_healplankit'
 $NomFichierGD = 'healplan.gd'
-$CheminGD = Join-Path $Repertoire 'net/svc'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/svc'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('healplan.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -48787,7 +48787,7 @@ exit 0
 # build_mandelkraft_healthboardkit.ps1 v1.7 - observabilite locale - tableaux de bord
 # Fiche 1254 - lot 126. sante du systeme : voyants par domaine, historique, alertes, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : HealthBoard (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/health_board.gd
+# Classe GDScript : HealthBoard (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/health_board.gd
 # Evolutions v1.7 lues dans la fiche : complement de healthscorekit (score) par le tableau, score par healthscorekit, alertes par alertrulekit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -48798,7 +48798,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "healthboardkit"
 $Classe = "HealthBoard"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/health_board.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/health_board.gd"
 $NomFichierGd = "healthboardkit.gd"
 $NomFichierTest = "healthboardkit_test.gd"
 $RepertoireTst = "tests"
@@ -48837,7 +48837,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/health_board.gd - kit healthboardkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/health_board.gd - kit healthboardkit - v1.7
 _T_# sante du systeme : voyants par domaine, historique, alertes, rapport
 _T_# Volet 13, lot 126 : observabilite locale - tableaux de bord
 _T_# HealthBoard - TOOLs : healthboard_set, healthboard_report - plafond 256 entrees - longueur max 128
@@ -50528,7 +50528,7 @@ Write-Host "[HEALTHKIT] branchements : TOOLs health_check (servers v6.18) et hea
 # ========================================
 # Mandelkraft - volet 3 - kit 219/300 - lot 22
 # build_mandelkraft_healthscorekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HealthScore - fichier : ai/tools/health_score.gd
+# Classe : HealthScore - fichier : addons/mandelkrafter/ai/tools/health_score.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -50543,7 +50543,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_healthscorekit'
 $NomFichierGD = 'health_score.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('health_score.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -50920,7 +50920,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 15 - kit 1416/1500 - lot 142
 # build_mandelkraft_heapdumpkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HeapDump - fichier : ai/tools/heap_dump.gd
+# Classe : HeapDump - fichier : addons/mandelkrafter/ai/tools/heap_dump.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -50935,7 +50935,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_heapdumpkit'
 $NomFichierGD = 'heap_dump.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('heap_dump.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -51631,7 +51631,7 @@ Write-Host "[HEAPKIT] verification du monolithe OK" -ForegroundColor Green
 #        test vivant si l ecart avec maintenant est sous le
 #        seuil, historique plafonne des battements.
 # Fichiers generes :
-#   - ai/core/heartbeat.gd    (Heartbeat, class_name HeartbeatKit)
+#   - addons/mandelkrafter/ai/core/heartbeat.gd    (Heartbeat, class_name HeartbeatKit)
 #   - tests/heartbeat_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : heartbeat_bat, heartbeat_vivant
 # Commande : /heartbeat
@@ -51725,7 +51725,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "heartbeatkit", "version": "1.3", "classe": "HeartbeatKit", "fichiers": ["ai/core/heartbeat.gd", "tests/heartbeat_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "heartbeatkit", "version": "1.3", "classe": "HeartbeatKit", "fichiers": ["addons/mandelkrafter/ai/core/heartbeat.gd", "tests/heartbeat_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -51859,12 +51859,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/heartbeat.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/heartbeat.gd" $core
 Write-FileUtf8 "tests/heartbeat_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/heartbeat.gd", "tests/heartbeat_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/heartbeat.gd", "tests/heartbeat_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -51900,7 +51900,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_heatmapkit'
 $NomFichierGD = 'heatmap.gd'
-$CheminGD = Join-Path $Repertoire 'data/viz'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/data/viz'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('heatmap.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -52325,7 +52325,7 @@ exit 0
 # ============================================================
 # Role : gros fichiers ; seuils declares ; rapport des fichiers lourds par dossier ; conseils de fractionnement
 # Fichiers generes :
-#   - ai/tools/heavy_file.gd (HeavyFile, class_name HeavyFileKit)
+#   - addons/mandelkrafter/ai/tools/heavy_file.gd (HeavyFile, class_name HeavyFileKit)
 #   - tests/heavyfilekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : heavyfile_scan, heavyfile_report
 # Commande : /heavyfile
@@ -52631,11 +52631,11 @@ func explique() -> Array:
 	lignes.append("seuils declares ; rapport des fichiers lourds par dossier ; conseils de fractionnement")
 	lignes.append("enregistre via heavyfile_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /heavyfile ; fichiers : ai/tools/heavy_file.gd et tests/heavyfilekit_test.gd")
+	lignes.append("commande /heavyfile ; fichiers : addons/mandelkrafter/ai/tools/heavy_file.gd et tests/heavyfilekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/heavy_file.gd", "tests/heavyfilekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/heavy_file.gd", "tests/heavyfilekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -52725,12 +52725,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/heavy_file.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/heavy_file.gd" $core
 Write-FileUtf8 "tests/heavyfilekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/heavy_file.gd", "tests/heavyfilekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/heavy_file.gd", "tests/heavyfilekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -69878,7 +69878,7 @@ Write-Host "[HELPKIT] Module pret v6.39 (help_doc + tooltip_doc + tour_guide + 1
 # ========================================
 # Mandelkraft - volet 1 - kit 100/100 - lot 10
 # build_mandelkraft_helpsearchkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HelpSearch - fichier : ai/tools/help_search.gd
+# Classe : HelpSearch - fichier : addons/mandelkrafter/ai/tools/help_search.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -69893,7 +69893,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_helpsearchkit'
 $NomFichierGD = 'help_search.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('help_search.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

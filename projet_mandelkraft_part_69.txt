@@ -15076,7 +15076,7 @@ Write-Host "monolithe mascaradesealkit termine : mascaradesealkit r3 9455 (kit 8
 # build_mandelkraft_masseditkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1234 - lot 124. masses : edition en lot, centre de masse, equilibre, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : MassEdit (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/mass_edit.gd
+# Classe GDScript : MassEdit (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/mass_edit.gd
 # Evolutions v1.7 lues dans la fiche : complement de rigidauditkit (audit des corps) par l'edition de masse, budgets par physbudgetkit, annulation par undosessionkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -15087,7 +15087,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "masseditkit"
 $Classe = "MassEdit"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/mass_edit.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/mass_edit.gd"
 $NomFichierGd = "masseditkit.gd"
 $NomFichierTest = "masseditkit_test.gd"
 $RepertoireTst = "tests"
@@ -15126,7 +15126,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/mass_edit.gd - kit masseditkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/mass_edit.gd - kit masseditkit - v1.7
 _T_# masses : edition en lot, centre de masse, equilibre, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# MassEdit - TOOLs : massedit_set, massedit_report - plafond 256 entrees - longueur max 128
@@ -15898,7 +15898,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MatchKeyKit = @'
-# ai/core/matchkeykit.gd - classe MatchKeyKit - matchkeykit - OUTILS - v18b-2621
+# addons/mandelkrafter/ai/core/matchkeykit.gd - classe MatchKeyKit - matchkeykit - OUTILS - v18b-2621
 # OUTILS : metier historique conserve en classe interne MetierMatchKeyKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -17165,7 +17165,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/matchkeykit.gd" $MatchKeyKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/matchkeykit.gd" $MatchKeyKit
 Write-FileUtf8 "tests/matchkeykit_test.gd" $MatchKeyKitTest
 
 $AllScripts = @($MatchKeyKit, $MatchKeyKitTest); $problemes = 0
@@ -27449,7 +27449,7 @@ Write-Host "monolithe matelotsealkit termine : matelotsealkit r3 11082 (kit 1008
 # ========================================
 # Mandelkraft - volet 10 - kit 985/1000 - lot 99
 # build_mandelkraft_materialauditkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : MaterialAudit - fichier : ai/tools/material_audit.gd
+# Classe : MaterialAudit - fichier : addons/mandelkrafter/ai/tools/material_audit.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -27464,7 +27464,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_materialauditkit'
 $NomFichierGD = 'material_audit.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('material_audit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -37363,7 +37363,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MatriceTool = @'
-# ai/core/matrixkit.gd - classe MatriceTool - matrixkit - OUTILS - v18b-1275
+# addons/mandelkrafter/ai/core/matrixkit.gd - classe MatriceTool - matrixkit - OUTILS - v18b-1275
 # OUTILS : metier historique conserve en classe interne MetierMatriceTool,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -37940,7 +37940,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/matrixkit.gd" $MatriceTool
+Write-FileUtf8 "addons/mandelkrafter/ai/core/matrixkit.gd" $MatriceTool
 Write-FileUtf8 "tests/matrixkit_test.gd" $MatriceToolTest
 
 $AllScripts = @($MatriceTool, $MatriceToolTest); $problemes = 0
@@ -43102,7 +43102,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Maze = @'
-# ai/core/mazekit.gd - classe Maze - mazekit - OUTILS - v18b-1276
+# addons/mandelkrafter/ai/core/mazekit.gd - classe Maze - mazekit - OUTILS - v18b-1276
 # OUTILS : metier historique conserve en classe interne MetierMaze,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -43720,7 +43720,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/mazekit.gd" $Maze
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mazekit.gd" $Maze
 Write-FileUtf8 "tests/mazekit_test.gd" $MazeTest
 
 $AllScripts = @($Maze, $MazeTest); $problemes = 0
@@ -43752,7 +43752,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Mdcheck = @'
-# ai/core/mdcheck.gd - classe Mdcheck - mdcheck - OUTILS - v18b-1277
+# addons/mandelkrafter/ai/core/mdcheck.gd - classe Mdcheck - mdcheck - OUTILS - v18b-1277
 # OUTILS : metier historique conserve en classe interne MetierMdcheck,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -44396,7 +44396,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/mdcheck.gd" $Mdcheck
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mdcheck.gd" $Mdcheck
 Write-FileUtf8 "tests/mdcheck_test.gd" $MdcheckTest
 
 $AllScripts = @($Mdcheck, $MdcheckTest); $problemes = 0
@@ -44427,7 +44427,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MeanMed = @'
-# tools/analysis/mean_med.gd - classe MeanMed - Kit 1721 meanmedkit - lot 173 - ANALYSE - v18b-2720
+# addons/mandelkrafter/tools/analysis/mean_med.gd - classe MeanMed - Kit 1721 meanmedkit - lot 173 - ANALYSE - v18b-2720
 # # statistiques de serie : somme, moyenne entiere, plage, et prolonges
 # # (mediane, variance, quartiles, p90) selon la variante ; aucun reseau.
 # v18b-2720 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -44968,7 +44968,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/analysis/mean_med.gd" $MeanMed
+Write-FileUtf8 "addons/mandelkrafter/tools/analysis/mean_med.gd" $MeanMed
 Write-FileUtf8 "tests/meanmedkit_test.gd" $MeanMedTest
 
 $AllScripts = @($MeanMed, $MeanMedTest); $problemes = 0
@@ -44998,7 +44998,7 @@ Write-Host "[MEANMED] v18b-2720 termine : module + test + verification OK - 13 T
 #        injectable), moyenne, minimum, maximum d une liste
 #        d entiers, liste vide refusee, plafond d echantillons.
 # Fichiers generes :
-#   - ai/core/measure.gd    (Measure, class_name MeasureKit)
+#   - addons/mandelkrafter/ai/core/measure.gd    (Measure, class_name MeasureKit)
 #   - tests/measure_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : measure_moyenne, measure_duree
 # Commande : /measure
@@ -45097,7 +45097,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "measurekit", "version": "1.3", "classe": "MeasureKit", "fichiers": ["ai/core/measure.gd", "tests/measure_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "measurekit", "version": "1.3", "classe": "MeasureKit", "fichiers": ["addons/mandelkrafter/ai/core/measure.gd", "tests/measure_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -45215,12 +45215,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/measure.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/measure.gd" $core
 Write-FileUtf8 "tests/measure_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/measure.gd", "tests/measure_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/measure.gd", "tests/measure_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -45241,7 +45241,7 @@ Write-Host "[MEASUREKIT] termine."
 # ========================================
 # Mandelkraft - volet 14 - kit 1379/1400 - lot 138
 # build_mandelkraft_mediarotakit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : MediaRota - fichier : ai/tools/media_rota.gd
+# Classe : MediaRota - fichier : addons/mandelkrafter/ai/tools/media_rota.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -45256,7 +45256,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_mediarotakit'
 $NomFichierGD = 'media_rota.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('media_rota.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -65408,7 +65408,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_meltplankit'
 $NomFichierGD = 'meltplan.gd'
-$CheminGD = Join-Path $Repertoire 'io/cold'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/cold'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('meltplan.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -65842,7 +65842,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memaffinitykit'
 $NomFichierGD = 'mem_affinity.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mem_affinity.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -66237,7 +66237,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memanticipkit'
 $NomFichierGD = 'mem_anticip.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mem_anticip.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -66641,7 +66641,7 @@ exit 0
 #        if not bool(ma_r_res.get("ok", false)):
 #            return "ERROR: " + String(ma_r_res.get("error", ""))
 #        return "OK: " + String(ma_r_res.get("resultat", ""))
-#    "memaudit_diff": (meme pattern avec ai/core/memaudit_diff.gd)
+#    "memaudit_diff": (meme pattern avec addons/mandelkrafter/ai/core/memaudit_diff.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft-memauditkit-v1-0"
@@ -66756,7 +66756,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "memauditkit", "version": "1.3", "classe": "MemAuditRun", "fichiers": ["ai/core/memaudit_run.gd", "ai/core/memaudit_diff.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "memauditkit", "version": "1.3", "classe": "MemAuditRun", "fichiers": ["addons/mandelkrafter/ai/core/memaudit_run.gd", "addons/mandelkrafter/ai/core/memaudit_diff.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0
@@ -66889,7 +66889,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "memauditkit", "version": "1.3", "classe": "MemAuditDiff", "fichiers": ["ai/core/memaudit_run.gd", "ai/core/memaudit_diff.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "memauditkit", "version": "1.3", "classe": "MemAuditDiff", "fichiers": ["addons/mandelkrafter/ai/core/memaudit_run.gd", "addons/mandelkrafter/ai/core/memaudit_diff.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0
@@ -66963,7 +66963,7 @@ Write-Host "[MEMAUDITKIT] termine." -ForegroundColor Cyan
 # ============================================================
 # Role : banc de memoire ; mesures declarees (lecture, ecriture, requete) sur stores factices ; resultats horodates ; comparaison
 # Fichiers generes :
-#   - ai/tools/mem_bench.gd (MemBench, class_name MemBenchKit)
+#   - addons/mandelkrafter/ai/tools/mem_bench.gd (MemBench, class_name MemBenchKit)
 #   - tests/membenchkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : membench_run, membench_report
 # Commande : /membench
@@ -67263,11 +67263,11 @@ func explique() -> Array:
 	lignes.append("mesures declarees (lecture, ecriture, requete) sur stores factices ; resultats horodates ; comparaison")
 	lignes.append("mesure via membench_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /membench ; fichiers : ai/tools/mem_bench.gd et tests/membenchkit_test.gd")
+	lignes.append("commande /membench ; fichiers : addons/mandelkrafter/ai/tools/mem_bench.gd et tests/membenchkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/mem_bench.gd", "tests/membenchkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/mem_bench.gd", "tests/membenchkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -67357,12 +67357,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/mem_bench.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/mem_bench.gd" $core
 Write-FileUtf8 "tests/membenchkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/mem_bench.gd", "tests/membenchkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/mem_bench.gd", "tests/membenchkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -67398,7 +67398,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_membookkit'
 $NomFichierGD = 'membook.gd'
-$CheminGD = Join-Path $Repertoire 'ai/mem'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/mem'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('membook.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -67832,7 +67832,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memclusterkit'
 $NomFichierGD = 'mem_cluster.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mem_cluster.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -68222,7 +68222,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemConf = @'
-# ai/core/mem_conf.gd - classe MemConf - Kit 808 memconfkit - lot 81 - MEMOIRE - v9-808
+# addons/mandelkrafter/ai/core/mem_conf.gd - classe MemConf - Kit 808 memconfkit - lot 81 - MEMOIRE - v9-808
 # # conflits de souvenirs : detection de contradictions entre souvenirs
 # # declares, resolution explicite (garder, fusionner, privileger le
 # # recent), journal des decisions, rapport, sans reseau.
@@ -68548,7 +68548,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memconsolkit'
 $NomFichierGD = 'memconsol.gd'
-$CheminGD = Join-Path $Repertoire 'ai/mem'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/mem'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('memconsol.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -68973,7 +68973,7 @@ exit 0
 # ============================================================
 # Role : memoire chiffree au repos ; stores sensibles chiffres (cle locale) ; dechiffrement a la demande plafonne ; verification d integrite
 # Fichiers generes :
-#   - ai/core/mem_crypt.gd (MemCrypt, class_name MemCryptKit)
+#   - addons/mandelkrafter/ai/core/mem_crypt.gd (MemCrypt, class_name MemCryptKit)
 #   - tests/memcryptkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memcrypt_set, memcrypt_status
 # Commande : /memcrypt
@@ -69289,11 +69289,11 @@ func explique() -> Array:
 	lignes.append("stores sensibles chiffres (cle locale) ; dechiffrement a la demande plafonne ; verification d integrite")
 	lignes.append("chiffre via memcrypt_set : effectue l action principale du kit sur ses arguments")
 	lignes.append("traite la demande declaree puis restitue le resultat du kit")
-	lignes.append("commande /memcrypt ; fichiers : ai/core/mem_crypt.gd et tests/memcryptkit_test.gd")
+	lignes.append("commande /memcrypt ; fichiers : addons/mandelkrafter/ai/core/mem_crypt.gd et tests/memcryptkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/mem_crypt.gd", "tests/memcryptkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/mem_crypt.gd", "tests/memcryptkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -69383,12 +69383,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/mem_crypt.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_crypt.gd" $core
 Write-FileUtf8 "tests/memcryptkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/mem_crypt.gd", "tests/memcryptkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/mem_crypt.gd", "tests/memcryptkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -69418,7 +69418,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemDecay = @'
-# ai/core/mem_decay.gd - classe MemDecay - Kit 807 memdecaykit - lot 81 - MEMOIRE - v9-807
+# addons/mandelkrafter/ai/core/mem_decay.gd - classe MemDecay - Kit 807 memdecaykit - lot 81 - MEMOIRE - v9-807
 # # decroissance memoirelle : score d activite par souvenir, decroissance
 # # temporelle a horloge injectable, archivage automatique plafonne sous
 # # seuil, rapport, sans reseau.
@@ -69748,7 +69748,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memdiffkit'
 $NomFichierGD = 'mem_diff.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mem_diff.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -70144,7 +70144,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memdrillkit'
 $NomFichierGD = 'memdrill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/mem'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/mem'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('memdrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -70579,7 +70579,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memfadekit'
 $NomFichierGD = 'memfade.gd'
-$CheminGD = Join-Path $Repertoire 'ai/mem'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/mem'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('memfade.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -71011,7 +71011,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemFreeze = @'
-# ai/core/memfreezekit.gd - classe MemFreeze - memfreezekit - MEMOIRE V2 - GEL - v18b-1278
+# addons/mandelkrafter/ai/core/memfreezekit.gd - classe MemFreeze - memfreezekit - MEMOIRE V2 - GEL - v18b-1278
 # MEMOIRE V2 - GEL : metier historique conserve en classe interne MetierMemFreeze,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -71598,7 +71598,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/memfreezekit.gd" $MemFreeze
+Write-FileUtf8 "addons/mandelkrafter/ai/core/memfreezekit.gd" $MemFreeze
 Write-FileUtf8 "tests/memfreezekit_test.gd" $MemFreezeTest
 
 $AllScripts = @($MemFreeze, $MemFreezeTest); $problemes = 0
@@ -71623,7 +71623,7 @@ Write-Host "[MEMFREEZEKIT] v18b-1278 termine : module + test + verification OK -
 # ============================================================
 # Role : index de memoire ; index inverse (mot clef vers entrees) reconstruit par tranches ; requetes rapides plafonnees
 # Fichiers generes :
-#   - ai/core/mem_index.gd (MemIndex, class_name MemIndexKit)
+#   - addons/mandelkrafter/ai/core/mem_index.gd (MemIndex, class_name MemIndexKit)
 #   - tests/memindexkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memindex_build, memindex_query
 # Commande : /memindex
@@ -71929,11 +71929,11 @@ func explique() -> Array:
 	lignes.append("index inverse (mot clef vers entrees) reconstruit par tranches ; requetes rapides plafonnees")
 	lignes.append("enregistre via memindex_build : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /memindex ; fichiers : ai/core/mem_index.gd et tests/memindexkit_test.gd")
+	lignes.append("commande /memindex ; fichiers : addons/mandelkrafter/ai/core/mem_index.gd et tests/memindexkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/mem_index.gd", "tests/memindexkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/mem_index.gd", "tests/memindexkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -72023,12 +72023,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/mem_index.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_index.gd" $core
 Write-FileUtf8 "tests/memindexkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/mem_index.gd", "tests/memindexkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/mem_index.gd", "tests/memindexkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -72061,7 +72061,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemSearch = @'
-# ai/core/memkit.gd - classe MemSearch - memkit - OUTILS - v18b-1279
+# addons/mandelkrafter/ai/core/memkit.gd - classe MemSearch - memkit - OUTILS - v18b-1279
 # OUTILS : metier historique conserve en classe interne MetierMemSearch,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -73178,7 +73178,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/memkit.gd" $MemSearch
+Write-FileUtf8 "addons/mandelkrafter/ai/core/memkit.gd" $MemSearch
 Write-FileUtf8 "tests/memkit_test.gd" $MemSearchTest
 
 $AllScripts = @($MemSearch, $MemSearchTest); $problemes = 0
@@ -73203,7 +73203,7 @@ Write-Host "[MEMKIT] v18b-1279 termine : module + test + verification OK - 13 TO
 # ============================================================
 # Role : lint des stores ; formats declares (champs obligatoires, tailles, types) ; ecarts listes avec positions
 # Fichiers generes :
-#   - ai/tools/mem_lint.gd (MemLint, class_name MemLintKit)
+#   - addons/mandelkrafter/ai/tools/mem_lint.gd (MemLint, class_name MemLintKit)
 #   - tests/memlintkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memlint_run, memlint_rules
 # Commande : /memlint
@@ -73509,11 +73509,11 @@ func explique() -> Array:
 	lignes.append("formats declares (champs obligatoires, tailles, types) ; ecarts listes avec positions")
 	lignes.append("enregistre via memlint_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /memlint ; fichiers : ai/tools/mem_lint.gd et tests/memlintkit_test.gd")
+	lignes.append("commande /memlint ; fichiers : addons/mandelkrafter/ai/tools/mem_lint.gd et tests/memlintkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/mem_lint.gd", "tests/memlintkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/mem_lint.gd", "tests/memlintkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -73603,12 +73603,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/mem_lint.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/mem_lint.gd" $core
 Write-FileUtf8 "tests/memlintkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/mem_lint.gd", "tests/memlintkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/mem_lint.gd", "tests/memlintkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -73637,7 +73637,7 @@ Write-Host "[MEMLINTKIT] termine."
 #        domaine avec tailles et compteurs, export texte du plan,
 #        comparaison de deux cartes, plafonds.
 # Fichiers generes :
-#   - ai/core/mem_map.gd          (MemMap, class_name MemMapKit)
+#   - addons/mandelkrafter/ai/core/mem_map.gd          (MemMap, class_name MemMapKit)
 #   - tests/memmap_test.gd        (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memmap_export, memmap_diff
 # Commande : /memmap
@@ -73830,7 +73830,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "memmapkit", "version": "1.3", "classe": "MemMapKit", "fichiers": ["ai/core/mem_map.gd", "tests/memmap_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "memmapkit", "version": "1.3", "classe": "MemMapKit", "fichiers": ["addons/mandelkrafter/ai/core/mem_map.gd", "tests/memmap_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -73955,12 +73955,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/mem_map.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_map.gd" $core
 Write-FileUtf8 "tests/memmap_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/mem_map.gd", "tests/memmap_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/mem_map.gd", "tests/memmap_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -73990,7 +73990,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemMerge = @'
-# ai/core/mem_merge.gd - classe MemMerge - Kit 809 memmergkit - lot 81 - MEMOIRE - v9-809
+# addons/mandelkrafter/ai/core/mem_merge.gd - classe MemMerge - Kit 809 memmergkit - lot 81 - MEMOIRE - v9-809
 # # fusion de souvenirs : doublons proches declares, fusion conservee
 # # (sources, dates, trace), annulation plafonnee, rapport, sans
 # # reseau.
@@ -74324,7 +74324,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memmeterkit'
 $NomFichierGD = 'memmeter.gd'
-$CheminGD = Join-Path $Repertoire 'ai/mem'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/mem'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('memmeter.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -74744,7 +74744,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 15 - kit 1497/1500 - lot 150
 # build_mandelkraft_memolearnkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : MemoLearn - fichier : ai/tools/memo_learn.gd
+# Classe : MemoLearn - fichier : addons/mandelkrafter/ai/tools/memo_learn.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -74759,7 +74759,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memolearnkit'
 $NomFichierGD = 'memo_learn.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('memo_learn.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -75148,7 +75148,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemOrch = @'
-# ai/core/memorchkit.gd - classe MemOrch - memorchkit - MEMOIRE V2 - ORCHESTRATION - v18b-1280
+# addons/mandelkrafter/ai/core/memorchkit.gd - classe MemOrch - memorchkit - MEMOIRE V2 - ORCHESTRATION - v18b-1280
 # MEMOIRE V2 - ORCHESTRATION : metier historique conserve en classe interne MetierMemOrch,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -75749,7 +75749,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/memorchkit.gd" $MemOrch
+Write-FileUtf8 "addons/mandelkrafter/ai/core/memorchkit.gd" $MemOrch
 Write-FileUtf8 "tests/memorchkit_test.gd" $MemOrchTest
 
 $AllScripts = @($MemOrch, $MemOrchTest); $problemes = 0
@@ -75774,7 +75774,7 @@ Write-Host "[MEMORCHKIT] v18b-1280 termine : module + test + verification OK - 1
 # ============================================================
 # Role : portage de memoire ; export d un espace de travail memoire vers un paquet declare ; import verifie ; conflits signales
 # Fichiers generes :
-#   - ai/tools/mem_port.gd (MemPort, class_name MemPortKit)
+#   - addons/mandelkrafter/ai/tools/mem_port.gd (MemPort, class_name MemPortKit)
 #   - tests/memportkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memport_export, memport_import
 # Commande : /memport
@@ -76074,11 +76074,11 @@ func explique() -> Array:
 	lignes.append("export d un espace de travail memoire vers un paquet declare ; import verifie ; conflits signales")
 	lignes.append("exporte via memport_export : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /memport ; fichiers : ai/tools/mem_port.gd et tests/memportkit_test.gd")
+	lignes.append("commande /memport ; fichiers : addons/mandelkrafter/ai/tools/mem_port.gd et tests/memportkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/mem_port.gd", "tests/memportkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/mem_port.gd", "tests/memportkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -76168,12 +76168,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/mem_port.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/mem_port.gd" $core
 Write-FileUtf8 "tests/memportkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/mem_port.gd", "tests/memportkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/mem_port.gd", "tests/memportkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -76208,7 +76208,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_mempredictkit'
 $NomFichierGD = 'mem_predict.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mem_predict.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -76603,7 +76603,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memprewarmkit'
 $NomFichierGD = 'mem_prewarm.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mem_prewarm.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -76996,7 +76996,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemProfile = @'
-# ai/core/memprofilekit.gd - classe MemProfile - memprofilekit - OUTILS - v18b-1281
+# addons/mandelkrafter/ai/core/memprofilekit.gd - classe MemProfile - memprofilekit - OUTILS - v18b-1281
 # OUTILS : metier historique conserve en classe interne MetierMemProfile,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -77603,7 +77603,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/memprofilekit.gd" $MemProfile
+Write-FileUtf8 "addons/mandelkrafter/ai/core/memprofilekit.gd" $MemProfile
 Write-FileUtf8 "tests/memprofilekit_test.gd" $MemProfileTest
 
 $AllScripts = @($MemProfile, $MemProfileTest); $problemes = 0
@@ -77628,7 +77628,7 @@ Write-Host "[MEMPROFILEKIT] v18b-1281 termine : module + test + verification OK 
 # ============================================================
 # Role : purge planifiee ; regles de purge declarees (age, taille, theme) ; simulation avant application ; purge par tranches plafonnees
 # Fichiers generes :
-#   - ai/core/mem_prune.gd (MemPrune, class_name MemPruneKit)
+#   - addons/mandelkrafter/ai/core/mem_prune.gd (MemPrune, class_name MemPruneKit)
 #   - tests/memprunekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memprune_plan, memprune_run
 # Commande : /memprune
@@ -77928,11 +77928,11 @@ func explique() -> Array:
 	lignes.append("regles de purge declarees (age, taille, theme) ; simulation avant application ; purge par tranches plafonnees")
 	lignes.append("declare via memprune_plan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /memprune ; fichiers : ai/core/mem_prune.gd et tests/memprunekit_test.gd")
+	lignes.append("commande /memprune ; fichiers : addons/mandelkrafter/ai/core/mem_prune.gd et tests/memprunekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/mem_prune.gd", "tests/memprunekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/mem_prune.gd", "tests/memprunekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -78022,12 +78022,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/mem_prune.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_prune.gd" $core
 Write-FileUtf8 "tests/memprunekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/mem_prune.gd", "tests/memprunekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/mem_prune.gd", "tests/memprunekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -78057,7 +78057,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemQuery = @'
-# ai/tools/mem_query.gd - classe MemQuery - Kit 810 memquerykit - lot 81 - MEMOIRE - v9-810
+# addons/mandelkrafter/ai/tools/mem_query.gd - classe MemQuery - Kit 810 memquerykit - lot 81 - MEMOIRE - v9-810
 # # langage de requete memoire : filtres composes declares (theme, date,
 # # score, source), tri, pagination, resultats plafonnes, rapport, sans
 # # reseau.
@@ -78370,7 +78370,7 @@ Write-Host "[MEMQUERY] v9-810 termine : module + test + verification OK - 14 tes
 #        budgets declares, depassement refuse ou degrade,
 #        rapport de consommation par domaine.
 # Fichiers generes :
-#   - ai/core/mem_quota.gd        (MemQuota, class_name MemQuotaKit)
+#   - addons/mandelkrafter/ai/core/mem_quota.gd        (MemQuota, class_name MemQuotaKit)
 #   - tests/memquota_test.gd      (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memquota_set, memquota_status
 # Commande : /memquota
@@ -78571,7 +78571,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "memquotakit", "version": "1.3", "classe": "MemQuotaKit", "fichiers": ["ai/core/mem_quota.gd", "tests/memquota_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "memquotakit", "version": "1.3", "classe": "MemQuotaKit", "fichiers": ["addons/mandelkrafter/ai/core/mem_quota.gd", "tests/memquota_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -78693,12 +78693,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/mem_quota.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_quota.gd" $core
 Write-FileUtf8 "tests/memquota_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/mem_quota.gd", "tests/memquota_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/mem_quota.gd", "tests/memquota_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -78744,7 +78744,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemRegress = @'
-# ai/tools/mem_regress.gd - classe MemRegress - Kit 408 memregresskit - lot 41 - MEMOIRE V5 - REGRESSION - v1-2
+# addons/mandelkrafter/ai/tools/mem_regress.gd - classe MemRegress - Kit 408 memregresskit - lot 41 - MEMOIRE V5 - REGRESSION - v1-2
 # regression memoire : empreinte mesuree par version (instantanes),
 # comparaison entre versions, alerte de hausse au-dela d un seuil,
 # rapport, complement de benchregkit (temps) par la memoire.
@@ -79140,7 +79140,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemReport = @'
-# ai/core/memreportkit.gd - classe MemReport - memreportkit - JOURNAL ET RAPPORTS - v18b-1282
+# addons/mandelkrafter/ai/core/memreportkit.gd - classe MemReport - memreportkit - JOURNAL ET RAPPORTS - v18b-1282
 # JOURNAL ET RAPPORTS : metier historique conserve en classe interne MetierMemReport,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -79747,7 +79747,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/memreportkit.gd" $MemReport
+Write-FileUtf8 "addons/mandelkrafter/ai/core/memreportkit.gd" $MemReport
 Write-FileUtf8 "tests/memreportkit_test.gd" $MemReportTest
 
 $AllScripts = @($MemReport, $MemReportTest); $problemes = 0
@@ -79781,7 +79781,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memrestorekit'
 $NomFichierGD = 'mem_restore.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mem_restore.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -80177,7 +80177,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemRing = @'
-# ai/core/memringkit.gd - classe MemRing - memringkit - OUTILS - v18b-2803
+# addons/mandelkrafter/ai/core/memringkit.gd - classe MemRing - memringkit - OUTILS - v18b-2803
 # OUTILS : metier historique conserve en classe interne MetierMemRing,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -80718,7 +80718,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/memringkit.gd" $MemRing
+Write-FileUtf8 "addons/mandelkrafter/ai/core/memringkit.gd" $MemRing
 Write-FileUtf8 "tests/memringkit_test.gd" $MemRingTest
 
 $AllScripts = @($MemRing, $MemRingTest); $problemes = 0
@@ -80754,7 +80754,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemSentry = @'
-# ai/core/memsentrykit.gd - classe MemSentry - memsentrykit - OUTILS - v18b-1283
+# addons/mandelkrafter/ai/core/memsentrykit.gd - classe MemSentry - memsentrykit - OUTILS - v18b-1283
 # OUTILS : metier historique conserve en classe interne MetierMemSentry,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -81361,7 +81361,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/memsentrykit.gd" $MemSentry
+Write-FileUtf8 "addons/mandelkrafter/ai/core/memsentrykit.gd" $MemSentry
 Write-FileUtf8 "tests/memsentrykit_test.gd" $MemSentryTest
 
 $AllScripts = @($MemSentry, $MemSentryTest); $problemes = 0
@@ -81386,7 +81386,7 @@ Write-Host "[MEMSENTRYKIT] v18b-1283 termine : module + test + verification OK -
 # ============================================================
 # Role : memoire partagee entre agents ; espaces declares par mission ; acces concilies (tours d ecriture) ; conflits signales ; plafonds par espace
 # Fichiers generes :
-#   - ai/core/mem_share.gd (MemShare, class_name MemShareKit)
+#   - addons/mandelkrafter/ai/core/mem_share.gd (MemShare, class_name MemShareKit)
 #   - tests/memsharekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memshare_read, memshare_write
 # Commande : /memshare
@@ -81686,11 +81686,11 @@ func explique() -> Array:
 	lignes.append("espaces declares par mission ; acces concilies (tours d ecriture) ; conflits signales ; plafonds par espace")
 	lignes.append("ecrit via memshare_read : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /memshare ; fichiers : ai/core/mem_share.gd et tests/memsharekit_test.gd")
+	lignes.append("commande /memshare ; fichiers : addons/mandelkrafter/ai/core/mem_share.gd et tests/memsharekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/mem_share.gd", "tests/memsharekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/mem_share.gd", "tests/memsharekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -81780,12 +81780,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/mem_share.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_share.gd" $core
 Write-FileUtf8 "tests/memsharekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/mem_share.gd", "tests/memsharekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/mem_share.gd", "tests/memsharekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -81820,7 +81820,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memsnapshotkit'
 $NomFichierGD = 'mem_snapshot.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mem_snapshot.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -82215,7 +82215,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memstatskit'
 $NomFichierGD = 'mem_stats.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mem_stats.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -82610,7 +82610,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memtimelinekit'
 $NomFichierGD = 'mem_timeline.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mem_timeline.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -83006,7 +83006,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memtrimkit'
 $NomFichierGD = 'memtrim.gd'
-$CheminGD = Join-Path $Repertoire 'ai/mem'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/mem'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('memtrim.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -83431,7 +83431,7 @@ exit 0
 # ============================================================
 # Role : versionnage des souvenirs ; chaque modification horodatee avec motif ; historique plafonne par entree ; retour arriere declare
 # Fichiers generes :
-#   - ai/core/mem_vers.gd (MemVers, class_name MemVersKit)
+#   - addons/mandelkrafter/ai/core/mem_vers.gd (MemVers, class_name MemVersKit)
 #   - tests/memverskit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memvers_history, memvers_revert
 # Commande : /memvers
@@ -83731,11 +83731,11 @@ func explique() -> Array:
 	lignes.append("chaque modification horodatee avec motif ; historique plafonne par entree ; retour arriere declare")
 	lignes.append("versionne via memvers_history : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /memvers ; fichiers : ai/core/mem_vers.gd et tests/memverskit_test.gd")
+	lignes.append("commande /memvers ; fichiers : addons/mandelkrafter/ai/core/mem_vers.gd et tests/memverskit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/mem_vers.gd", "tests/memverskit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/mem_vers.gd", "tests/memverskit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -83825,12 +83825,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/mem_vers.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_vers.gd" $core
 Write-FileUtf8 "tests/memverskit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/mem_vers.gd", "tests/memverskit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/mem_vers.gd", "tests/memverskit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -89732,7 +89732,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MenuBarKit = @'
-# ai/core/menubarkit.gd - classe MenuBarKit - menubarkit - INTERFACE - v18b-1285
+# addons/mandelkrafter/ai/core/menubarkit.gd - classe MenuBarKit - menubarkit - INTERFACE - v18b-1285
 # INTERFACE : metier historique conserve en classe interne MetierMenuBarKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -90323,7 +90323,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/menubarkit.gd" $MenuBarKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/menubarkit.gd" $MenuBarKit
 Write-FileUtf8 "tests/menubarkit_test.gd" $MenuBarKitTest
 
 $AllScripts = @($MenuBarKit, $MenuBarKitTest); $problemes = 0
@@ -90792,7 +90792,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_menuctxkit'
 $NomFichierGD = 'menu_ctx.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('menu_ctx.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

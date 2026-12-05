@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1491/1500 - lot 150
 # build_mandelkraft_govcalkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GovCal - fichier : ai/tools/gov_cal.gd
+# Classe : GovCal - fichier : addons/mandelkrafter/ai/tools/gov_cal.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_govcalkit'
 $NomFichierGD = 'gov_cal.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gov_cal.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

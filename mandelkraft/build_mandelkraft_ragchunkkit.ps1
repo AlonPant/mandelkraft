@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 38/100 - lot 4
 # build_mandelkraft_ragchunkkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RagChunk - fichier : ai/tools/rag_chunk.gd
+# Classe : RagChunk - fichier : addons/mandelkrafter/ai/tools/rag_chunk.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ragchunkkit'
 $NomFichierGD = 'rag_chunk.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('rag_chunk.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

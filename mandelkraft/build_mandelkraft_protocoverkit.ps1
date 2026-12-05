@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 283/300 - lot 29
 # build_mandelkraft_protocoverkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ProtoCover - fichier : ai/tools/proto_cover.gd
+# Classe : ProtoCover - fichier : addons/mandelkrafter/ai/tools/proto_cover.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_protocoverkit'
 $NomFichierGD = 'proto_cover.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('proto_cover.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

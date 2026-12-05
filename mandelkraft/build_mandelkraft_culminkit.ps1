@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1499/1500 - lot 150
 # build_mandelkraft_culminkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Culmin - fichier : ai/tools/culmin.gd
+# Classe : Culmin - fichier : addons/mandelkrafter/ai/tools/culmin.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_culminkit'
 $NomFichierGD = 'culmin.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('culmin.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

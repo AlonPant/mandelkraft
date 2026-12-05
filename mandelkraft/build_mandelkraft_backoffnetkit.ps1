@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1428/1500 - lot 143
 # build_mandelkraft_backoffnetkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : BackoffNet - fichier : ai/core/backoff_net.gd
+# Classe : BackoffNet - fichier : addons/mandelkrafter/ai/core/backoff_net.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_backoffnetkit'
 $NomFichierGD = 'backoff_net.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('backoff_net.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

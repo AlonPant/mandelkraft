@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_outtemplkit'
 $NomFichierGD = 'outtempl.gd'
-$CheminGD = Join-Path $Repertoire 'ai/schema'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/schema'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('outtempl.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

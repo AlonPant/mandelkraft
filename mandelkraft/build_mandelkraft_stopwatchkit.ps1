@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 89/100 - lot 9
 # build_mandelkraft_stopwatchkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Stopwatch - fichier : ai/tools/stopwatch.gd
+# Classe : Stopwatch - fichier : addons/mandelkrafter/ai/tools/stopwatch.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_stopwatchkit'
 $NomFichierGD = 'stopwatch.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('stopwatch.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

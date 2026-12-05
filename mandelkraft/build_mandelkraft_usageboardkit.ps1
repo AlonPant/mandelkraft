@@ -2,7 +2,7 @@
 # build_mandelkraft_usageboardkit.ps1 v1.7 - observabilite locale - tableaux de bord
 # Fiche 1257 - lot 126. usage local : fonctionnalites appelees, frequences, tendances, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : UsageBoard (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/usage_board.gd
+# Classe GDScript : UsageBoard (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/usage_board.gd
 # Evolutions v1.7 lues dans la fiche : complement de statscenterkit (stats) par l'usage, tendances par trendkit, respect de la vie privee par privacykit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "usageboardkit"
 $Classe = "UsageBoard"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/usage_board.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/usage_board.gd"
 $NomFichierGd = "usageboardkit.gd"
 $NomFichierTest = "usageboardkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/usage_board.gd - kit usageboardkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/usage_board.gd - kit usageboardkit - v1.7
 _T_# usage local : fonctionnalites appelees, frequences, tendances, rapport
 _T_# Volet 13, lot 126 : observabilite locale - tableaux de bord
 _T_# UsageBoard - TOOLs : usageboard_set, usageboard_report - plafond 256 entrees - longueur max 128

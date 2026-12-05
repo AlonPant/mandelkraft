@@ -18,7 +18,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_schemadocskit'
 $NomFichierGD = 'schema_docs.gd'
-$CheminGD = Join-Path $Repertoire 'data/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/data/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('schema_docs.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1422/1500 - lot 143
 # build_mandelkraft_pingmeshkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PingMesh - fichier : ai/tools/ping_mesh.gd
+# Classe : PingMesh - fichier : addons/mandelkrafter/ai/tools/ping_mesh.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_pingmeshkit'
 $NomFichierGD = 'ping_mesh.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ping_mesh.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

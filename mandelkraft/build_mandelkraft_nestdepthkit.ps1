@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1482/1500 - lot 149
 # build_mandelkraft_nestdepthkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NestDepth - fichier : ai/tools/nest_depth.gd
+# Classe : NestDepth - fichier : addons/mandelkrafter/ai/tools/nest_depth.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_nestdepthkit'
 $NomFichierGD = 'nest_depth.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('nest_depth.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

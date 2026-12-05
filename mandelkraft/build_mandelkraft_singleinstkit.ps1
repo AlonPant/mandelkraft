@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 207/300 - lot 21
 # build_mandelkraft_singleinstkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SingleInst - fichier : ai/core/single_inst.gd
+# Classe : SingleInst - fichier : addons/mandelkrafter/ai/core/single_inst.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_singleinstkit'
 $NomFichierGD = 'single_inst.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('single_inst.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

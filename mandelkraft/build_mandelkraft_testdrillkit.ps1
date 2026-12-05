@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1390/1400 - lot 139
 # build_mandelkraft_testdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TestDrill - fichier : ai/tools/test_drill.gd
+# Classe : TestDrill - fichier : addons/mandelkrafter/ai/tools/test_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_testdrillkit'
 $NomFichierGD = 'test_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('test_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

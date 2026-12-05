@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 968/1000 - lot 97
 # build_mandelkraft_nightlykit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Nightly - fichier : ai/core/nightly.gd
+# Classe : Nightly - fichier : addons/mandelkrafter/ai/core/nightly.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_nightlykit'
 $NomFichierGD = 'nightly.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('nightly.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

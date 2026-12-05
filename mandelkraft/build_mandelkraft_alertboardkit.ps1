@@ -2,7 +2,7 @@
 # build_mandelkraft_alertboardkit.ps1 v1.7 - observabilite locale - tableaux de bord
 # Fiche 1259 - lot 126. tableau d'alertes : file, severites, acquittement, historique, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AlertBoard (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/alert_board.gd
+# Classe GDScript : AlertBoard (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/alert_board.gd
 # Evolutions v1.7 lues dans la fiche : complement de alertrulekit (regles) par le suivi, severites par riskmapkit, historique par timeserieskit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "alertboardkit"
 $Classe = "AlertBoard"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/alert_board.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/alert_board.gd"
 $NomFichierGd = "alertboardkit.gd"
 $NomFichierTest = "alertboardkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/alert_board.gd - kit alertboardkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/alert_board.gd - kit alertboardkit - v1.7
 _T_# tableau d'alertes : file, severites, acquittement, historique, rapport
 _T_# Volet 13, lot 126 : observabilite locale - tableaux de bord
 _T_# AlertBoard - TOOLs : alertboard_set, alertboard_report - plafond 256 entrees - longueur max 128

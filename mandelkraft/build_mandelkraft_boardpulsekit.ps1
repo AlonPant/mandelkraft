@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boardpulsekit'
 $NomFichierGD = 'boardpulse.gd'
-$CheminGD = Join-Path $Repertoire 'ui/boards'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/boards'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boardpulse.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

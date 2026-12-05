@@ -2,7 +2,7 @@
 # build_mandelkraft_tplversionkit.ps1 v1.7 - templates et demarrage de projets
 # Fiche 1279 - lot 128. versions de gabarits : changelog, compatibilite, migration, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : TplVersion (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/tpl_version.gd
+# Classe GDScript : TplVersion (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/tpl_version.gd
 # Evolutions v1.7 lues dans la fiche : complement de schemaversionkit (schemas) par les gabarits, migrations par migrunnerkit, compatibilite par compatmatrixkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "tplversionkit"
 $Classe = "TplVersion"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/tpl_version.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/tpl_version.gd"
 $NomFichierGd = "tplversionkit.gd"
 $NomFichierTest = "tplversionkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/tpl_version.gd - kit tplversionkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/tpl_version.gd - kit tplversionkit - v1.7
 _T_# versions de gabarits : changelog, compatibilite, migration, rapport
 _T_# Volet 13, lot 128 : templates et demarrage de projets
 _T_# TplVersion - TOOLs : tplversion_set, tplversion_migrate - plafond 256 entrees - longueur max 128

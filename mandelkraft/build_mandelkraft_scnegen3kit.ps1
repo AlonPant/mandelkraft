@@ -57,7 +57,7 @@ func _ready() -> void:
 
 # --- module : ScnGen3 ------------------------------------------------------
 $ScnGen3 = @'
-# ai/tools/scnegen3kit.gd - classe ScnGen3 - scnegen3kit - SCENES - v18c-1000
+# addons/mandelkrafter/ai/tools/scnegen3kit.gd - classe ScnGen3 - scnegen3kit - SCENES - v18c-1000
 # Lot -3 : gabarits de scenes .tscn pour les scripts du projet (plage e-g).
 # Recalcul pur : couverture de plage, resolution d heritage, gabarits de scene,
 # aucun reseau, aucune ecriture disque.
@@ -228,7 +228,7 @@ func test_nom_de_scene() -> String:
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/scnegen/host_refcounted.gd" $HostRefCounted
-Write-FileUtf8 "ai/tools/scnegen3kit.gd" $ScnGen3
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/scnegen3kit.gd" $ScnGen3
 Write-FileUtf8 "tests/scnegen3kit_test.gd" $ScnGen3Test
 
 # ---------------------------------------------------------------------------

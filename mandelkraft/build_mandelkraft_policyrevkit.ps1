@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1492/1500 - lot 150
 # build_mandelkraft_policyrevkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PolicyRev - fichier : ai/tools/policy_rev.gd
+# Classe : PolicyRev - fichier : addons/mandelkrafter/ai/tools/policy_rev.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_policyrevkit'
 $NomFichierGD = 'policy_rev.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('policy_rev.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

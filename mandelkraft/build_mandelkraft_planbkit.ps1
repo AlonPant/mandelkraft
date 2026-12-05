@@ -9,7 +9,7 @@
 #        declencheur decrit, etapes ordonnees, activation
 #        journalisee, plafond de plans, historique plafonne.
 # Fichiers generes :
-#   - ai/core/planb.gd           (PlanB, class_name PlanBKit)
+#   - addons/mandelkrafter/ai/core/planb.gd           (PlanB, class_name PlanBKit)
 #   - tests/planb_test.gd        (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : planb_add, planb_activate
 # Commande : /planb
@@ -137,7 +137,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "planbkit", "version": "1.3", "classe": "PlanBKit", "fichiers": ["ai/core/planb.gd", "tests/planb_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "planbkit", "version": "1.3", "classe": "PlanBKit", "fichiers": ["addons/mandelkrafter/ai/core/planb.gd", "tests/planb_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -266,12 +266,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/planb.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/planb.gd" $core
 Write-FileUtf8 "tests/planb_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/planb.gd", "tests/planb_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/planb.gd", "tests/planb_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

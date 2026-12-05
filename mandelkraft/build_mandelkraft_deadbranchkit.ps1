@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1486/1500 - lot 149
 # build_mandelkraft_deadbranchkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : DeadBranch - fichier : ai/tools/dead_branch.gd
+# Classe : DeadBranch - fichier : addons/mandelkrafter/ai/tools/dead_branch.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_deadbranchkit'
 $NomFichierGD = 'dead_branch.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dead_branch.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

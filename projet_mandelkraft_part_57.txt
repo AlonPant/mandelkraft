@@ -9253,7 +9253,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GridExport = @'
-# ui/tools/grid_export.gd - classe GridExport - Kit 1719 gridexportkit - lot 172 - INTERFACE - v18b-2718
+# addons/mandelkrafter/ui/tools/grid_export.gd - classe GridExport - Kit 1719 gridexportkit - lot 172 - INTERFACE - v18b-2718
 # # statistiques de serie : somme, moyenne entiere, plage, et prolonges
 # # (mediane, variance, quartiles, p90) selon la variante ; aucun reseau.
 # v18b-2718 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -9800,7 +9800,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/tools/grid_export.gd" $GridExport
+Write-FileUtf8 "addons/mandelkrafter/ui/tools/grid_export.gd" $GridExport
 Write-FileUtf8 "tests/gridexportkit_test.gd" $GridExportTest
 
 $AllScripts = @($GridExport, $GridExportTest); $problemes = 0
@@ -40179,7 +40179,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GroupCommit = @'
-# ai/core/groupcommitkit.gd - classe GroupCommit - groupcommitkit - OUTILS - v18b-2887
+# addons/mandelkrafter/ai/core/groupcommitkit.gd - classe GroupCommit - groupcommitkit - OUTILS - v18b-2887
 # OUTILS : metier historique conserve en classe interne MetierGroupCommit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -40720,7 +40720,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/groupcommitkit.gd" $GroupCommit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/groupcommitkit.gd" $GroupCommit
 Write-FileUtf8 "tests/groupcommitkit_test.gd" $GroupCommitTest
 
 $AllScripts = @($GroupCommit, $GroupCommitTest); $problemes = 0
@@ -40758,7 +40758,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_groupforcekit'
 $NomFichierGD = 'group_force.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('group_force.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -41139,7 +41139,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 3 - kit 292/300 - lot 30
 # build_mandelkraft_growthkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Growth - fichier : ai/tools/growth.gd
+# Classe : Growth - fichier : addons/mandelkrafter/ai/tools/growth.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -41154,7 +41154,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_growthkit'
 $NomFichierGD = 'growth.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('growth.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -41527,7 +41527,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1336/1400 - lot 134
 # build_mandelkraft_growthsimkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GrowthSim - fichier : ai/core/growth_sim.gd
+# Classe : GrowthSim - fichier : addons/mandelkrafter/ai/core/growth_sim.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -41542,7 +41542,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_growthsimkit'
 $NomFichierGD = 'growth_sim.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('growth_sim.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -52170,7 +52170,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15583 lot 1559 volet 156 : " + $
 # build_mandelkraft_guardiankit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1297 - lot 130. gardien : veille des regles non negociables, alertes de derive, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Guardian (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/guardian.gd
+# Classe GDScript : Guardian (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/guardian.gd
 # Evolutions v1.7 lues dans la fiche : complement de safetyrailkit (rails) par la veille, regles par policycheckkit, derive par driftwatchkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -52181,7 +52181,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "guardiankit"
 $Classe = "Guardian"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/guardian.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/guardian.gd"
 $NomFichierGd = "guardiankit.gd"
 $NomFichierTest = "guardiankit_test.gd"
 $RepertoireTst = "tests"
@@ -52220,7 +52220,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/guardian.gd - kit guardiankit - v1.7
+_T_# addons/mandelkrafter/ai/tools/guardian.gd - kit guardiankit - v1.7
 _T_# gardien : veille des regles non negociables, alertes de derive, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# Guardian - TOOLs : guardian_watch, guardian_report - plafond 128 entrees - longueur max 128
@@ -53038,7 +53038,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Guardrail = @'
-# ai/core/guardrail.gd - classe Guardrail - Kit 115 guardrailkit - lot 12 - AUTONOMIE V2 - GARDE-FOUS - v6-63
+# addons/mandelkrafter/ai/core/guardrail.gd - classe Guardrail - Kit 115 guardrailkit - lot 12 - AUTONOMIE V2 - GARDE-FOUS - v6-63
 # garde-fous de l autonomie : liste d actions interdites et a valider,
 # verdict par action, journal plafonne des verdicts, aucune decision
 # hors du registre.
@@ -63521,7 +63521,7 @@ Write-Host "monolithe guicheteursealkit termine : guicheteursealkit r3 10955 (ki
 # ========================================
 # Mandelkraft - volet 15 - kit 1473/1500 - lot 148
 # build_mandelkraft_guidedtourkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GuidedTour - fichier : ai/tools/guided_tour.gd
+# Classe : GuidedTour - fichier : addons/mandelkrafter/ai/tools/guided_tour.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -63536,7 +63536,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_guidedtourkit'
 $NomFichierGD = 'guided_tour.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('guided_tour.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -76902,7 +76902,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GuiTrace = @'
-# ai/core/guitracekit.gd - classe GuiTrace - guitracekit - OUTILS - v18b-2865
+# addons/mandelkrafter/ai/core/guitracekit.gd - classe GuiTrace - guitracekit - OUTILS - v18b-2865
 # OUTILS : metier historique conserve en classe interne MetierGuiTrace,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -77443,7 +77443,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/guitracekit.gd" $GuiTrace
+Write-FileUtf8 "addons/mandelkrafter/ai/core/guitracekit.gd" $GuiTrace
 Write-FileUtf8 "tests/guitracekit_test.gd" $GuiTraceTest
 
 $AllScripts = @($GuiTrace, $GuiTraceTest); $problemes = 0
@@ -77482,7 +77482,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gustlinekit'
 $NomFichierGD = 'gustline.gd'
-$CheminGD = Join-Path $Repertoire 'phys/dust'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/phys/dust'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gustline.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -83032,7 +83032,7 @@ Write-Host "monolithe guttationsealkit termine : guttationsealkit r3 13946 (kit 
 # ========================================
 # Mandelkraft - volet 15 - kit 1409/1500 - lot 141
 # build_mandelkraft_guttermarkkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GutterMark - fichier : ai/tools/gutter_mark.gd
+# Classe : GutterMark - fichier : addons/mandelkrafter/ai/tools/gutter_mark.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -83047,7 +83047,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_guttermarkkit'
 $NomFichierGD = 'gutter_mark.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gutter_mark.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

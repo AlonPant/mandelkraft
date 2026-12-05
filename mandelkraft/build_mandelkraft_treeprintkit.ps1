@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 99/100 - lot 10
 # build_mandelkraft_treeprintkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TreePrint - fichier : ai/tools/tree_print.gd
+# Classe : TreePrint - fichier : addons/mandelkrafter/ai/tools/tree_print.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_treeprintkit'
 $NomFichierGD = 'tree_print.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('tree_print.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

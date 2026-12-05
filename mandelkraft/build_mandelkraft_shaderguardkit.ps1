@@ -6,7 +6,7 @@
 # ============================================================
 # Role : shaders ; balayage declare des fichiers shader ; motifs d erreur connus ; declarations non supportees
 # Fichiers generes :
-#   - ai/tools/shader_guard.gd (ShaderGuard, class_name ShaderGuardKit)
+#   - addons/mandelkrafter/ai/tools/shader_guard.gd (ShaderGuard, class_name ShaderGuardKit)
 #   - tests/shaderguardkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : shaderguard_scan, shaderguard_report
 # Commande : /shaderguard
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("balayage declare des fichiers shader ; motifs d erreur connus ; declarations non supportees")
 	lignes.append("enregistre via shaderguard_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /shaderguard ; fichiers : ai/tools/shader_guard.gd et tests/shaderguardkit_test.gd")
+	lignes.append("commande /shaderguard ; fichiers : addons/mandelkrafter/ai/tools/shader_guard.gd et tests/shaderguardkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/shader_guard.gd", "tests/shaderguardkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/shader_guard.gd", "tests/shaderguardkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/shader_guard.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/shader_guard.gd" $core
 Write-FileUtf8 "tests/shaderguardkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/shader_guard.gd", "tests/shaderguardkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/shader_guard.gd", "tests/shaderguardkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

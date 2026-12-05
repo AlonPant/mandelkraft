@@ -6,7 +6,7 @@
 # ============================================================
 # Role : seuils de validation ; pour chaque type d action declare, nombre d accords requis (quorum) ; comptage ; refus documente
 # Fichiers generes :
-#   - ai/core/vote_quorum.gd (VoteQuorum, class_name VoteQuorumKit)
+#   - addons/mandelkrafter/ai/core/vote_quorum.gd (VoteQuorum, class_name VoteQuorumKit)
 #   - tests/votequorumkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : votequorum_set, votequorum_check
 # Commande : /quorum
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("pour chaque type d action declare, nombre d accords requis (quorum) ; comptage ; refus documente")
 	lignes.append("declare via votequorum_set : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /quorum ; fichiers : ai/core/vote_quorum.gd et tests/votequorumkit_test.gd")
+	lignes.append("commande /quorum ; fichiers : addons/mandelkrafter/ai/core/vote_quorum.gd et tests/votequorumkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/vote_quorum.gd", "tests/votequorumkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/vote_quorum.gd", "tests/votequorumkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/vote_quorum.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/vote_quorum.gd" $core
 Write-FileUtf8 "tests/votequorumkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/vote_quorum.gd", "tests/votequorumkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/vote_quorum.gd", "tests/votequorumkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

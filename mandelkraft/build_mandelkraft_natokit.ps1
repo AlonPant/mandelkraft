@@ -18,7 +18,7 @@
 #        if not bool(ne_res.get("ok", false)):
 #            return "ERROR: " + String(ne_res.get("error", ""))
 #        return "OK: " + String(ne_res.get("resultat", ""))
-#    "nato_decode": (meme pattern avec ai/tools/nato_decode.gd)
+#    "nato_decode": (meme pattern avec addons/mandelkrafter/ai/tools/nato_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_natokit-v1-0"

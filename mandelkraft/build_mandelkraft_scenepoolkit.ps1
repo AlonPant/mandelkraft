@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ScenePool = @'
-# ai/core/scene_pool.gd - classe ScenePool - Kit 881 scenepoolkit - lot 89 - RUNTIME - v9-881
+# addons/mandelkrafter/ai/core/scene_pool.gd - classe ScenePool - Kit 881 scenepoolkit - lot 89 - RUNTIME - v9-881
 # # pool de scenes : instances reutilisees par type declare,
 # # acquisition, restitution, plafonds, rapport d usage, tout en
 # # local, sans reseau.

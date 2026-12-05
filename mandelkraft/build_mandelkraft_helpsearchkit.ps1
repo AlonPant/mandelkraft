@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 100/100 - lot 10
 # build_mandelkraft_helpsearchkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HelpSearch - fichier : ai/tools/help_search.gd
+# Classe : HelpSearch - fichier : addons/mandelkrafter/ai/tools/help_search.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_helpsearchkit'
 $NomFichierGD = 'help_search.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('help_search.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

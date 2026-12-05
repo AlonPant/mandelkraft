@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1435/1500 - lot 144
 # build_mandelkraft_themeswapkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ThemeSwap - fichier : ai/tools/theme_swap.gd
+# Classe : ThemeSwap - fichier : addons/mandelkrafter/ai/tools/theme_swap.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_themeswapkit'
 $NomFichierGD = 'theme_swap.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('theme_swap.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

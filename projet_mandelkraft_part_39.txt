@@ -51307,7 +51307,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CoverEst = @'
-# ai/core/coverestkit.gd - classe CoverEst - coverestkit - QUALITE ET SECURITE - v18b-1101
+# addons/mandelkrafter/ai/core/coverestkit.gd - classe CoverEst - coverestkit - QUALITE ET SECURITE - v18b-1101
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierCoverEst,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -51858,7 +51858,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/coverestkit.gd" $CoverEst
+Write-FileUtf8 "addons/mandelkrafter/ai/core/coverestkit.gd" $CoverEst
 Write-FileUtf8 "tests/coverestkit_test.gd" $CoverEstTest
 
 $AllScripts = @($CoverEst, $CoverEstTest); $problemes = 0
@@ -51878,7 +51878,7 @@ Write-Host "[COVERESTKIT] v18b-1101 termine : module + test + verification OK - 
 # ========================================
 # Mandelkraft - volet 10 - kit 961/1000 - lot 97
 # build_mandelkraft_covergapkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : CoverGap - fichier : ai/tools/cover_gap.gd
+# Classe : CoverGap - fichier : addons/mandelkrafter/ai/tools/cover_gap.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -51893,7 +51893,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_covergapkit'
 $NomFichierGD = 'cover_gap.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('cover_gap.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -52278,7 +52278,7 @@ exit 0
 #        marques couverts, pourcentage, liste des non couverts,
 #        point inconnu refuse, plafond de points.
 # Fichiers generes :
-#   - ai/core/cover_map.gd    (CoverMap, class_name CovermapKit)
+#   - addons/mandelkrafter/ai/core/cover_map.gd    (CoverMap, class_name CovermapKit)
 #   - tests/cover_map_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : covermap_marque, covermap_rapport
 # Commande : /covermap
@@ -52379,7 +52379,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "covermapkit", "version": "1.3", "classe": "CovermapKit", "fichiers": ["ai/core/cover_map.gd", "tests/cover_map_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "covermapkit", "version": "1.3", "classe": "CovermapKit", "fichiers": ["addons/mandelkrafter/ai/core/cover_map.gd", "tests/cover_map_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -52490,12 +52490,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/cover_map.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/cover_map.gd" $core
 Write-FileUtf8 "tests/cover_map_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/cover_map.gd", "tests/cover_map_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/cover_map.gd", "tests/cover_map_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -55141,7 +55141,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_cowatchkit'
 $NomFichierGD = 'cowatch.gd'
-$CheminGD = Join-Path $Repertoire 'ai/deleg'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/deleg'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('cowatch.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -55573,7 +55573,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ComplexTool = @'
-# ai/core/cplxkit.gd - classe ComplexTool - cplxkit - OUTILS - v18b-1102
+# addons/mandelkrafter/ai/core/cplxkit.gd - classe ComplexTool - cplxkit - OUTILS - v18b-1102
 # OUTILS : metier historique conserve en classe interne MetierComplexTool,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -56133,7 +56133,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/cplxkit.gd" $ComplexTool
+Write-FileUtf8 "addons/mandelkrafter/ai/core/cplxkit.gd" $ComplexTool
 Write-FileUtf8 "tests/cplxkit_test.gd" $ComplexToolTest
 
 $AllScripts = @($ComplexTool, $ComplexToolTest); $problemes = 0
@@ -76655,7 +76655,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CrashDump = @'
-# ai/core/crashdumpkit.gd - classe CrashDump - crashdumpkit - QUALITE ET SECURITE - v18b-1103
+# addons/mandelkrafter/ai/core/crashdumpkit.gd - classe CrashDump - crashdumpkit - QUALITE ET SECURITE - v18b-1103
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierCrashDump,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -77262,7 +77262,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/crashdumpkit.gd" $CrashDump
+Write-FileUtf8 "addons/mandelkrafter/ai/core/crashdumpkit.gd" $CrashDump
 Write-FileUtf8 "tests/crashdumpkit_test.gd" $CrashDumpTest
 
 $AllScripts = @($CrashDump, $CrashDumpTest); $problemes = 0
@@ -77297,7 +77297,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CrashSeedKit = @'
-# ai/core/crashseedkit.gd - classe CrashSeedKit - crashseedkit - QUALITE ET SECURITE - v18b-2682
+# addons/mandelkrafter/ai/core/crashseedkit.gd - classe CrashSeedKit - crashseedkit - QUALITE ET SECURITE - v18b-2682
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierCrashSeedKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -78500,7 +78500,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/crashseedkit.gd" $CrashSeedKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/crashseedkit.gd" $CrashSeedKit
 Write-FileUtf8 "tests/crashseedkit_test.gd" $CrashSeedKitTest
 
 $AllScripts = @($CrashSeedKit, $CrashSeedKitTest); $problemes = 0
@@ -88045,7 +88045,7 @@ param(
 
 # build_mandelkraft_creditskit.ps1 - socle v6.0 - genere, ne pas editer a la main
 
-# Classe : Credits - fichier : ai/core/credits.gd
+# Classe : Credits - fichier : addons/mandelkrafter/ai/core/credits.gd
 
 # ========================================
 
@@ -88055,7 +88055,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_creditskit'
 $NomFichierGD = 'credits.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('credits.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -88160,7 +88160,7 @@ const REGISTRE_MILLIER: Array = [
 	{"ref": "1000/1000", "lot": 100, "volet": 10, "niveau": "enrichi", "statut": "verifie", "nom": "transmissionkit"},
 ]
 const REGISTRE_CRITERES: Array = [
-	"critere 01/10 : presence verifiee du module Credits (ai/core/credits.gd) pour le kit 0996/1000",
+	"critere 01/10 : presence verifiee du module Credits (addons/mandelkrafter/ai/core/credits.gd) pour le kit 0996/1000",
 	"critere 02/10 : tests headless passant vert sans reseau",
 	"critere 03/10 : outils credits_show et credits_report declares et dispatches",
 	"critere 04/10 : commande dediee cablable dans cmdkit et ui",

@@ -739,7 +739,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ErrClass = @'
-# ai/core/errclasskit.gd - classe ErrClass - errclasskit - IA V2 - QUALITE - v18b-1159
+# addons/mandelkrafter/ai/core/errclasskit.gd - classe ErrClass - errclasskit - IA V2 - QUALITE - v18b-1159
 # IA V2 - QUALITE : metier historique conserve en classe interne MetierErrClass,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1332,7 +1332,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/errclasskit.gd" $ErrClass
+Write-FileUtf8 "addons/mandelkrafter/ai/core/errclasskit.gd" $ErrClass
 Write-FileUtf8 "tests/errclasskit_test.gd" $ErrClassTest
 
 $AllScripts = @($ErrClass, $ErrClassTest); $problemes = 0
@@ -1364,7 +1364,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ErrDict = @'
-# ai/core/errdictkit.gd - classe ErrDict - errdictkit - FINALISATION - v18b-1160
+# addons/mandelkrafter/ai/core/errdictkit.gd - classe ErrDict - errdictkit - FINALISATION - v18b-1160
 # FINALISATION : metier historique conserve en classe interne MetierErrDict,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1953,7 +1953,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/errdictkit.gd" $ErrDict
+Write-FileUtf8 "addons/mandelkrafter/ai/core/errdictkit.gd" $ErrDict
 Write-FileUtf8 "tests/errdictkit_test.gd" $ErrDictTest
 
 $AllScripts = @($ErrDict, $ErrDictTest); $problemes = 0
@@ -1985,7 +1985,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Err = @'
-# ai/core/errkit.gd - classe Err - errkit - OUTILS - v18b-1161
+# addons/mandelkrafter/ai/core/errkit.gd - classe Err - errkit - OUTILS - v18b-1161
 # OUTILS : metier historique conserve en classe interne MetierErr,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -2614,7 +2614,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/errkit.gd" $Err
+Write-FileUtf8 "addons/mandelkrafter/ai/core/errkit.gd" $Err
 Write-FileUtf8 "tests/errkit_test.gd" $ErrTest
 
 $AllScripts = @($Err, $ErrTest); $problemes = 0
@@ -2634,7 +2634,7 @@ Write-Host "[ERRKIT] v18b-1161 termine : module + test + verification OK - 13 TO
 # ========================================
 # Mandelkraft - volet 15 - kit 1417/1500 - lot 142
 # build_mandelkraft_errtracekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ErrTrace - fichier : ai/tools/err_trace.gd
+# Classe : ErrTrace - fichier : addons/mandelkrafter/ai/tools/err_trace.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -2649,7 +2649,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_errtracekit'
 $NomFichierGD = 'err_trace.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('err_trace.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -8181,7 +8181,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Escalation = @'
-# ai/core/escalation.gd - classe Escalation - Kit 418 escalationkit - lot 42 - AUTONOMIE V5 - v1-2
+# addons/mandelkrafter/ai/core/escalation.gd - classe Escalation - Kit 418 escalationkit - lot 42 - AUTONOMIE V5 - v1-2
 # escalade : niveaux 1 a 5 (agent vers humain), montee par echecs repetes, journal.
 class_name Escalation
 extends RefCounted
@@ -13672,7 +13672,7 @@ Write-Host "monolithe escalopesealkit termine : escalopesealkit r3 13637 (kit 12
 # ============================================================
 # Role : echappements ; echappement et desechappement declares par format (JSON, regex, glob, shell)
 # Fichiers generes :
-#   - ai/tools/escape.gd (Escape, class_name EscapeKit)
+#   - addons/mandelkrafter/ai/tools/escape.gd (Escape, class_name EscapeKit)
 #   - tests/escapekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : escape_encode, escape_decode
 # Commande : /escape
@@ -14002,11 +14002,11 @@ func explique() -> Array:
 	lignes.append("echappement et desechappement declares par format (JSON, regex, glob, shell)")
 	lignes.append("echappe via escape_encode : effectue l action principale du kit sur ses arguments")
 	lignes.append("traite la demande declaree puis restitue le resultat du kit")
-	lignes.append("commande /escape ; fichiers : ai/tools/escape.gd et tests/escapekit_test.gd")
+	lignes.append("commande /escape ; fichiers : addons/mandelkrafter/ai/tools/escape.gd et tests/escapekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/escape.gd", "tests/escapekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/escape.gd", "tests/escapekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -14096,12 +14096,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/escape.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/escape.gd" $core
 Write-FileUtf8 "tests/escapekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/escape.gd", "tests/escapekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/escape.gd", "tests/escapekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -14123,7 +14123,7 @@ Write-Host "[ESCAPEKIT] termine."
 # build_mandelkraft_escapevelkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1239 - lot 124. vitesse de liberation : calculs par puits, seuils, tests de sortie, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : EscapeVel (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/escape_vel.gd
+# Classe GDScript : EscapeVel (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/escape_vel.gd
 # Evolutions v1.7 lues dans la fiche : complement de gravitywellkit (voisin, puits) par les seuils de sortie, calculs par statmath, tests par leveltestkit (voisin)
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -14134,7 +14134,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "escapevelkit"
 $Classe = "EscapeVel"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/escape_vel.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/escape_vel.gd"
 $NomFichierGd = "escapevelkit.gd"
 $NomFichierTest = "escapevelkit_test.gd"
 $RepertoireTst = "tests"
@@ -14173,7 +14173,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/escape_vel.gd - kit escapevelkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/escape_vel.gd - kit escapevelkit - v1.7
 _T_# vitesse de liberation : calculs par puits, seuils, tests de sortie, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# EscapeVel - TOOLs : escapevel_calc, escapevel_report - plafond 128 entrees - longueur max 128
@@ -72784,7 +72784,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Esti = @'
-# ai/core/estikit.gd - classe Esti - estikit - OUTILS - v18b-1162
+# addons/mandelkrafter/ai/core/estikit.gd - classe Esti - estikit - OUTILS - v18b-1162
 # OUTILS : metier historique conserve en classe interne MetierEsti,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -73391,7 +73391,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/estikit.gd" $Esti
+Write-FileUtf8 "addons/mandelkrafter/ai/core/estikit.gd" $Esti
 Write-FileUtf8 "tests/estikit_test.gd" $EstiTest
 
 $AllScripts = @($Esti, $EstiTest); $problemes = 0
@@ -73419,7 +73419,7 @@ Write-Host "[ESTIKIT] v18b-1162 termine : module + test + verification OK - 13 T
 #        (plages optimiste/pessimiste), comparaison estime vs
 #        reel, facteurs de correction appris, rapport.
 # Fichiers generes :
-#   - ai/core/estim.gd            (Estim, class_name EstimKit)
+#   - addons/mandelkrafter/ai/core/estim.gd            (Estim, class_name EstimKit)
 #   - tests/estim_test.gd         (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : estim_add, estim_report
 # Commande : /estim
@@ -73546,7 +73546,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "estimkit", "version": "1.3", "classe": "EstimKit", "fichiers": ["ai/core/estim.gd", "tests/estim_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "estimkit", "version": "1.3", "classe": "EstimKit", "fichiers": ["addons/mandelkrafter/ai/core/estim.gd", "tests/estim_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -73658,12 +73658,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/estim.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/estim.gd" $core
 Write-FileUtf8 "tests/estim_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/estim.gd", "tests/estim_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/estim.gd", "tests/estim_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_schemafrozekit'
 $NomFichierGD = 'schema_freeze.gd'
-$CheminGD = Join-Path $Repertoire 'data/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/data/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('schema_freeze.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

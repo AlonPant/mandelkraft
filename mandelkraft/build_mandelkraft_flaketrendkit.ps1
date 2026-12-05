@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 965/1000 - lot 97
 # build_mandelkraft_flaketrendkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FlakeTrend - fichier : ai/core/flake_trend.gd
+# Classe : FlakeTrend - fichier : addons/mandelkrafter/ai/core/flake_trend.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_flaketrendkit'
 $NomFichierGD = 'flake_trend.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('flake_trend.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

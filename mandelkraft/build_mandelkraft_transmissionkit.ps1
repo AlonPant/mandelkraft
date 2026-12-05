@@ -12,7 +12,7 @@ param(
 
 # build_mandelkraft_transmissionkit.ps1 - socle v6.0 - genere, ne pas editer a la main
 
-# Classe : Transmission - fichier : ai/core/transmission.gd
+# Classe : Transmission - fichier : addons/mandelkrafter/ai/core/transmission.gd
 
 # ========================================
 
@@ -22,7 +22,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_transmissionkit'
 $NomFichierGD = 'transmission.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('transmission.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -127,7 +127,7 @@ const REGISTRE_MILLIER: Array = [
 	{"ref": "1000/1000", "lot": 100, "volet": 10, "niveau": "enrichi", "statut": "verifie", "nom": "transmissionkit"},
 ]
 const REGISTRE_CRITERES: Array = [
-	"critere 01/10 : presence verifiee du module Transmission (ai/core/transmission.gd) pour le kit 1000/1000",
+	"critere 01/10 : presence verifiee du module Transmission (addons/mandelkrafter/ai/core/transmission.gd) pour le kit 1000/1000",
 	"critere 02/10 : tests headless passant vert sans reseau",
 	"critere 03/10 : outils transmission_build et transmission_show declares et dispatches",
 	"critere 04/10 : commande dediee cablable dans cmdkit et ui",

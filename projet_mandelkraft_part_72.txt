@@ -4321,7 +4321,7 @@ Write-Host "monolithe muidsealkit termine : muidsealkit r3 11091 (kit 10092, lot
 # ========================================
 # Mandelkraft - volet 15 - kit 1406/1500 - lot 141
 # build_mandelkraft_multicursorkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : MultiCursor - fichier : ai/core/multi_cursor.gd
+# Classe : MultiCursor - fichier : addons/mandelkrafter/ai/core/multi_cursor.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -4336,7 +4336,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_multicursorkit'
 $NomFichierGD = 'multi_cursor.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('multi_cursor.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -4713,7 +4713,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 1 - kit 48/100 - lot 5
 # build_mandelkraft_multimodelkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : MultiModel - fichier : ai/core/multi_model.gd
+# Classe : MultiModel - fichier : addons/mandelkrafter/ai/core/multi_model.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -4728,7 +4728,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_multimodelkit'
 $NomFichierGD = 'multi_model.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('multi_model.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -5115,7 +5115,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_multimonkit'
 $NomFichierGD = 'multimon.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('multimon.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -5510,7 +5510,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_multiselectkit'
 $NomFichierGD = 'multiselect.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('multiselect.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -5905,7 +5905,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_multitaskkit'
 $NomFichierGD = 'multitask.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('multitask.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -16550,7 +16550,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_musiccrosskit'
 $NomFichierGD = 'music_cross.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('music_cross.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -17165,7 +17165,7 @@ Write-Host "[MUTANTKIT] v6-65 termine : verification OK - 11 tests"
 # ========================================
 # Mandelkraft - volet 10 - kit 970/1000 - lot 97
 # build_mandelkraft_mutationtestkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : MutationTest - fichier : ai/tools/mutation_test.gd
+# Classe : MutationTest - fichier : addons/mandelkrafter/ai/tools/mutation_test.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -17180,7 +17180,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_mutationtestkit'
 $NomFichierGD = 'mutation_test.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mutation_test.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -52536,7 +52536,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/nacre/nacreseal.gd + docs/f
 #        unicite dans une session (journal des noms deja donnes),
 #        plafond de noms, nom vide refuse, compteur.
 # Fichiers generes :
-#   - ai/core/name_gen.gd    (NameGen, class_name NamegenKit)
+#   - addons/mandelkrafter/ai/core/name_gen.gd    (NameGen, class_name NamegenKit)
 #   - tests/name_gen_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : namegen_suivant, namegen_journal
 # Commande : /namegen
@@ -52629,7 +52629,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "namegenkit", "version": "1.3", "classe": "NamegenKit", "fichiers": ["ai/core/name_gen.gd", "tests/name_gen_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "namegenkit", "version": "1.3", "classe": "NamegenKit", "fichiers": ["addons/mandelkrafter/ai/core/name_gen.gd", "tests/name_gen_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -52741,12 +52741,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/name_gen.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/name_gen.gd" $core
 Write-FileUtf8 "tests/name_gen_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/name_gen.gd", "tests/name_gen_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/name_gen.gd", "tests/name_gen_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -52782,7 +52782,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_namemapkit'
 $NomFichierGD = 'namemap.gd'
-$CheminGD = Join-Path $Repertoire 'io/tree'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/tree'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('namemap.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -53194,7 +53194,7 @@ exit 0
 # ============================================================
 # Role : conventions de nommage ; regles declarees (prefixes, casse, suffixes) pour fichiers et noeuds ; ecarts listes
 # Fichiers generes :
-#   - ai/tools/naming_lint.gd (NamingLint, class_name NamingLintKit)
+#   - addons/mandelkrafter/ai/tools/naming_lint.gd (NamingLint, class_name NamingLintKit)
 #   - tests/naminglintkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : naminglint_run, naminglint_rules
 # Commande : /naminglint
@@ -53500,11 +53500,11 @@ func explique() -> Array:
 	lignes.append("regles declarees (prefixes, casse, suffixes) pour fichiers et noeuds ; ecarts listes")
 	lignes.append("enregistre via naminglint_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /naminglint ; fichiers : ai/tools/naming_lint.gd et tests/naminglintkit_test.gd")
+	lignes.append("commande /naminglint ; fichiers : addons/mandelkrafter/ai/tools/naming_lint.gd et tests/naminglintkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/naming_lint.gd", "tests/naminglintkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/naming_lint.gd", "tests/naminglintkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -53594,12 +53594,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/naming_lint.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/naming_lint.gd" $core
 Write-FileUtf8 "tests/naminglintkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/naming_lint.gd", "tests/naminglintkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/naming_lint.gd", "tests/naminglintkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -62215,7 +62215,7 @@ Write-Host "monolithe narcissesealkit termine : narcissesealkit r3 9628 (kit 862
 # build_mandelkraft_narratorkit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1202 - lot 121. narration d'interface : description des menus et actions, file d'attente des annonces, vitesse, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Narrator (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/narrator.gd
+# Classe GDScript : Narrator (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/narrator.gd
 # Evolutions v1.7 lues dans la fiche : complement de screenreadkit et readaloudkit par la narration contextuelle, voies par audioroutekit, reglages par parampanelkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -62226,7 +62226,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "narratorkit"
 $Classe = "Narrator"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/narrator.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/narrator.gd"
 $NomFichierGd = "narratorkit.gd"
 $NomFichierTest = "narratorkit_test.gd"
 $RepertoireTst = "tests"
@@ -62265,7 +62265,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/narrator.gd - kit narratorkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/narrator.gd - kit narratorkit - v1.7
 _T_# narration d'interface : description des menus et actions, file d'attente des annonces, vitesse, rapport
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# Narrator - TOOLs : narrator_say, narrator_report - plafond 256 entrees - longueur max 128
@@ -67434,7 +67434,7 @@ Write-Host "OK kit 6856 r2 7000 : $nbTests tests, $St fonctions r2, $Lg octets G
 #        if not bool(ne_res.get("ok", false)):
 #            return "ERROR: " + String(ne_res.get("error", ""))
 #        return "OK: " + String(ne_res.get("resultat", ""))
-#    "nato_decode": (meme pattern avec ai/tools/nato_decode.gd)
+#    "nato_decode": (meme pattern avec addons/mandelkrafter/ai/tools/nato_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_natokit-v1-0"
@@ -92373,7 +92373,7 @@ Write-Host "[NAVKIT] branchement : TOOL path_find (servers v6.19, grille ascii e
 # build_mandelkraft_navmeshkit.ps1 v1.7 - editeur de niveaux v2 - construction du monde
 # Fiche 1226 - lot 123. navigation : maillage de navigation, couts, zones interdites, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Navmesh (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/navmesh.gd
+# Classe GDScript : Navmesh (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/navmesh.gd
 # Evolutions v1.7 lues dans la fiche : complement de pathfindkit (traces de graphes) par la navigation 3D, graphes par graphstorekit, visualisation sur le principe de gravdebugkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -92384,7 +92384,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "navmeshkit"
 $Classe = "Navmesh"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/navmesh.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/navmesh.gd"
 $NomFichierGd = "navmeshkit.gd"
 $NomFichierTest = "navmeshkit_test.gd"
 $RepertoireTst = "tests"
@@ -92423,7 +92423,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/navmesh.gd - kit navmeshkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/navmesh.gd - kit navmeshkit - v1.7
 _T_# navigation : maillage de navigation, couts, zones interdites, rapport
 _T_# Volet 13, lot 123 : editeur de niveaux v2 - construction du monde
 _T_# Navmesh - TOOLs : navmesh_build, navmesh_report - plafond 96 entrees - longueur max 128
@@ -93189,7 +93189,7 @@ exit 0
 #        cas d erreur, serialisation d un tableau de dictionnaires,
 #        plafond de lignes.
 # Fichiers generes :
-#   - ai/core/ndjson.gd    (Ndjson, class_name NdjsonKit)
+#   - addons/mandelkrafter/ai/core/ndjson.gd    (Ndjson, class_name NdjsonKit)
 #   - tests/ndjson_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ndjson_lit, ndjson_ecrit
 # Commande : /ndjson
@@ -93286,7 +93286,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "ndjsonkit", "version": "1.3", "classe": "NdjsonKit", "fichiers": ["ai/core/ndjson.gd", "tests/ndjson_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "ndjsonkit", "version": "1.3", "classe": "NdjsonKit", "fichiers": ["addons/mandelkrafter/ai/core/ndjson.gd", "tests/ndjson_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -93404,12 +93404,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/ndjson.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ndjson.gd" $core
 Write-FileUtf8 "tests/ndjson_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/ndjson.gd", "tests/ndjson_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/ndjson.gd", "tests/ndjson_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

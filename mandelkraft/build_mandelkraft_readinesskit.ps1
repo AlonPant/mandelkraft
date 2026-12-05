@@ -10,7 +10,7 @@
 #        vert) selon des seuils, critere inconnu refuse, plafond
 #        de criteres.
 # Fichiers generes :
-#   - ai/core/readiness.gd    (Readiness, class_name ReadinessKit)
+#   - addons/mandelkrafter/ai/core/readiness.gd    (Readiness, class_name ReadinessKit)
 #   - tests/readiness_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : readiness_critere, readiness_score
 # Commande : /readiness
@@ -114,7 +114,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "readinesskit", "version": "1.3", "classe": "ReadinessKit", "fichiers": ["ai/core/readiness.gd", "tests/readiness_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "readinesskit", "version": "1.3", "classe": "ReadinessKit", "fichiers": ["addons/mandelkrafter/ai/core/readiness.gd", "tests/readiness_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -228,12 +228,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/readiness.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/readiness.gd" $core
 Write-FileUtf8 "tests/readiness_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/readiness.gd", "tests/readiness_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/readiness.gd", "tests/readiness_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

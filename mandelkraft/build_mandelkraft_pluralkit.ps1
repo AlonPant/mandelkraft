@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 234/300 - lot 24
 # build_mandelkraft_pluralkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Plural - fichier : ai/tools/plural.gd
+# Classe : Plural - fichier : addons/mandelkrafter/ai/tools/plural.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_pluralkit'
 $NomFichierGD = 'plural.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('plural.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

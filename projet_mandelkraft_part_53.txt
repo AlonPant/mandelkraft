@@ -2832,7 +2832,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gamepaduikit'
 $NomFichierGD = 'gamepad_ui.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gamepad_ui.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -6692,7 +6692,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GapFinder = @'
-# ai/core/gapfinderkit.gd - classe GapFinder - gapfinderkit - OUTILS - v18b-2872
+# addons/mandelkrafter/ai/core/gapfinderkit.gd - classe GapFinder - gapfinderkit - OUTILS - v18b-2872
 # OUTILS : metier historique conserve en classe interne MetierGapFinder,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -7233,7 +7233,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/gapfinderkit.gd" $GapFinder
+Write-FileUtf8 "addons/mandelkrafter/ai/core/gapfinderkit.gd" $GapFinder
 Write-FileUtf8 "tests/gapfinderkit_test.gd" $GapFinderTest
 
 $AllScripts = @($GapFinder, $GapFinderTest); $problemes = 0
@@ -40182,7 +40182,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gateauditkit'
 $NomFichierGD = 'gateaudit.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gateaudit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -40604,7 +40604,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gatedirkit'
 $NomFichierGD = 'gatedir.gd'
-$CheminGD = Join-Path $Repertoire 'io/watch'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/watch'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gatedir.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -41039,7 +41039,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gatedrillkit'
 $NomFichierGD = 'gate_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/safety'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/safety'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gate_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -41455,7 +41455,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gatepickkit'
 $NomFichierGD = 'gatepick.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gatepick.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -41890,7 +41890,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gatescorekit'
 $NomFichierGD = 'gatescore.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gatescore.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -42325,7 +42325,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gatesensekit'
 $NomFichierGD = 'gatesense.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan2400'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan2400'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gatesense.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -81209,7 +81209,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GcAdvisor = @'
-# ai/core/gc_advisor.gd - classe GcAdvisor - Kit 109 gcadvisorkit - lot 11 - MEMOIRE V2 - GC - v6-63
+# addons/mandelkrafter/ai/core/gc_advisor.gd - classe GcAdvisor - Kit 109 gcadvisorkit - lot 11 - MEMOIRE V2 - GC - v6-63
 # conseiller de collecte : sites d allocation instrumentes, top des
 # sites chauds tries par allocations, recommandation de pooling ou de
 # pre-allocation, rapport horodate plafonne.
@@ -81460,7 +81460,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GcPressure = @'
-# ai/core/gc_pressure.gd - classe GcPressure - Kit 409 gcpressurekit - lot 41 - MEMOIRE V5 - PRESSION DE COLLECTE - v1-2
+# addons/mandelkrafter/ai/core/gc_pressure.gd - classe GcPressure - Kit 409 gcpressurekit - lot 41 - MEMOIRE V5 - PRESSION DE COLLECTE - v1-2
 # pression de collecte : frequence et cout des collectes mesures,
 # correlation avec les sites chauds (allocwatchkit), recommandations
 # de reduction, rapport, plafonds.
@@ -81840,7 +81840,7 @@ Write-Host "[GCPRESSUREKIT] v1-2 termine : module + test + verification OK - 10 
 # build_mandelkraft_gctracekit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1284 - lot 129. traces de collecte : pressions, pauses, cycles, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : GcTrace (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/gc_trace.gd
+# Classe GDScript : GcTrace (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/gc_trace.gd
 # Evolutions v1.7 lues dans la fiche : complement de gcpressurekit (pression) par la trace, pauses par framegapkit, budgets par budgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -81851,7 +81851,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "gctracekit"
 $Classe = "GcTrace"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/gc_trace.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/gc_trace.gd"
 $NomFichierGd = "gctracekit.gd"
 $NomFichierTest = "gctracekit_test.gd"
 $RepertoireTst = "tests"
@@ -81890,7 +81890,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/gc_trace.gd - kit gctracekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/gc_trace.gd - kit gctracekit - v1.7
 _T_# traces de collecte : pressions, pauses, cycles, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# GcTrace - TOOLs : gctrace_start, gctrace_report - plafond 256 entrees - longueur max 128
@@ -82819,7 +82819,7 @@ Write-Host "[GDEXTKIT] v6-65 termine : verification OK - 10 tests"
 # ========================================
 # Mandelkraft - volet 1 - kit 73/100 - lot 8
 # build_mandelkraft_gdsapikit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GdsApi - fichier : ai/core/gds_api.gd
+# Classe : GdsApi - fichier : addons/mandelkrafter/ai/core/gds_api.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -82834,7 +82834,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gdsapikit'
 $NomFichierGD = 'gds_api.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gds_api.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -88356,7 +88356,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_genalarmkit'
 $NomFichierGD = 'genalarm.gd'
-$CheminGD = Join-Path $Repertoire 'io/alertes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/alertes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('genalarm.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

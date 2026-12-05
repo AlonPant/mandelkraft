@@ -2,7 +2,7 @@
 # build_mandelkraft_narratorkit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1202 - lot 121. narration d'interface : description des menus et actions, file d'attente des annonces, vitesse, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Narrator (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/narrator.gd
+# Classe GDScript : Narrator (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/narrator.gd
 # Evolutions v1.7 lues dans la fiche : complement de screenreadkit et readaloudkit par la narration contextuelle, voies par audioroutekit, reglages par parampanelkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "narratorkit"
 $Classe = "Narrator"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/narrator.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/narrator.gd"
 $NomFichierGd = "narratorkit.gd"
 $NomFichierTest = "narratorkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/narrator.gd - kit narratorkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/narrator.gd - kit narratorkit - v1.7
 _T_# narration d'interface : description des menus et actions, file d'attente des annonces, vitesse, rapport
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# Narrator - TOOLs : narrator_say, narrator_report - plafond 256 entrees - longueur max 128

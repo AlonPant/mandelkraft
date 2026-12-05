@@ -2,7 +2,7 @@
 # build_mandelkraft_rtlguardkit.ps1 v1.7 - localisation v3 - texte et formats
 # Fiche 1213 - lot 122. ecritures de droite a gauche : miroir des mises en page, melanges de directions, audit, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : RtlGuard (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/rtl_guard.gd
+# Classe GDScript : RtlGuard (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/rtl_guard.gd
 # Evolutions v1.7 lues dans la fiche : complement de responsivekit (mises en page) par le miroir, panneaux par panelayoutkit, audit par layoutlockkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "rtlguardkit"
 $Classe = "RtlGuard"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/rtl_guard.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/rtl_guard.gd"
 $NomFichierGd = "rtlguardkit.gd"
 $NomFichierTest = "rtlguardkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/rtl_guard.gd - kit rtlguardkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/rtl_guard.gd - kit rtlguardkit - v1.7
 _T_# ecritures de droite a gauche : miroir des mises en page, melanges de directions, audit, rapport
 _T_# Volet 13, lot 122 : localisation v3 - texte et formats
 _T_# RtlGuard - TOOLs : rtlguard_audit, rtlguard_set - plafond 96 entrees - longueur max 128

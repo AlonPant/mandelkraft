@@ -4158,7 +4158,7 @@ Write-Host "OK kit 5338 r2 6337 : $nbTests tests, $St fonctions r2, $Lg octets G
 #        (champs attendus, types, plages), verdict ok/ko avec
 #        motifs, complements de verifierkit par le format.
 # Fichiers generes :
-#   - ai/tools/answer_check.gd   (AnswerCheck, class_name AnswerCheckKit)
+#   - addons/mandelkrafter/ai/tools/answer_check.gd   (AnswerCheck, class_name AnswerCheckKit)
 #   - tests/answer_check_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : answercheck_run, answercheck_set
 # Commande : /answercheck
@@ -4275,7 +4275,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "answercheckkit", "version": "1.3", "classe": "AnswerCheckKit", "fichiers": ["ai/tools/answer_check.gd", "tests/answer_check_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "answercheckkit", "version": "1.3", "classe": "AnswerCheckKit", "fichiers": ["addons/mandelkrafter/ai/tools/answer_check.gd", "tests/answer_check_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -4396,12 +4396,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/answer_check.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/answer_check.gd" $core
 Write-FileUtf8 "tests/answer_check_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/answer_check.gd", "tests/answer_check_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/answer_check.gd", "tests/answer_check_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -4437,7 +4437,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_answerpoolkit'
 $NomFichierGD = 'answerpool.gd'
-$CheminGD = Join-Path $Repertoire 'ai/questions'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/questions'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('answerpool.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -4872,7 +4872,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_answerscorekit'
 $NomFichierGD = 'answerscore.gd'
-$CheminGD = Join-Path $Repertoire 'ai/questions'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/questions'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('answerscore.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -26078,7 +26078,7 @@ Write-Host "monolithe antresealkit termine : antresealkit r3 12128 (kit 11129, l
 # build_mandelkraft_apexkit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1299 - lot 130. bilan des 1300 : recapitulatif des treize volets, couvertures, dettes, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Apex (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/apex.gd
+# Classe GDScript : Apex (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/apex.gd
 # Evolutions v1.7 lues dans la fiche : cloture du volet 13, suite des bilans sommetkit (999), apogeekit (1099) et zenithkit (1199), transmission vers avenirkit (1200) et longevitekit (1300)
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -26089,7 +26089,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "apexkit"
 $Classe = "Apex"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/apex.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/apex.gd"
 $NomFichierGd = "apexkit.gd"
 $NomFichierTest = "apexkit_test.gd"
 $RepertoireTst = "tests"
@@ -26128,7 +26128,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/apex.gd - kit apexkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/apex.gd - kit apexkit - v1.7
 _T_# bilan des 1300 : recapitulatif des treize volets, couvertures, dettes, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# Apex - TOOLs : apex_report, apex_export - plafond 128 entrees - longueur max 128
@@ -37388,7 +37388,7 @@ Write-Host "[APISIGNKIT] v6-66 termine : module + test + verification OK - 12 te
 # ============================================================
 # Role : usage des API Godot ; appels declares rares ou deprecies detectes ; alternatives suggerees ; rapport
 # Fichiers generes :
-#   - ai/tools/api_use.gd (ApiUse, class_name ApiUseKit)
+#   - addons/mandelkrafter/ai/tools/api_use.gd (ApiUse, class_name ApiUseKit)
 #   - tests/apiusekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : apiuse_scan, apiuse_report
 # Commande : /apiuse
@@ -37694,11 +37694,11 @@ func explique() -> Array:
 	lignes.append("appels declares rares ou deprecies detectes ; alternatives suggerees ; rapport")
 	lignes.append("enregistre via apiuse_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /apiuse ; fichiers : ai/tools/api_use.gd et tests/apiusekit_test.gd")
+	lignes.append("commande /apiuse ; fichiers : addons/mandelkrafter/ai/tools/api_use.gd et tests/apiusekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/api_use.gd", "tests/apiusekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/api_use.gd", "tests/apiusekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -37788,12 +37788,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/api_use.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/api_use.gd" $core
 Write-FileUtf8 "tests/apiusekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/api_use.gd", "tests/apiusekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/api_use.gd", "tests/apiusekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

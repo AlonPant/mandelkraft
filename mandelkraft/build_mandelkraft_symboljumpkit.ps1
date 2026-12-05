@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1403/1500 - lot 141
 # build_mandelkraft_symboljumpkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SymbolJump - fichier : ai/tools/symbol_jump.gd
+# Classe : SymbolJump - fichier : addons/mandelkrafter/ai/tools/symbol_jump.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_symboljumpkit'
 $NomFichierGD = 'symbol_jump.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('symbol_jump.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

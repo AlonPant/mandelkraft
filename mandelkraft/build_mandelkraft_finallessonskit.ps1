@@ -12,7 +12,7 @@ param(
 
 # build_mandelkraft_finallessonskit.ps1 - socle v6.0 - genere, ne pas editer a la main
 
-# Classe : FinalLessons - fichier : ai/core/final_lessons.gd
+# Classe : FinalLessons - fichier : addons/mandelkrafter/ai/core/final_lessons.gd
 
 # ========================================
 
@@ -22,7 +22,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_finallessonskit'
 $NomFichierGD = 'final_lessons.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('final_lessons.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -127,7 +127,7 @@ const REGISTRE_MILLIER: Array = [
 	{"ref": "1000/1000", "lot": 100, "volet": 10, "niveau": "enrichi", "statut": "verifie", "nom": "transmissionkit"},
 ]
 const REGISTRE_CRITERES: Array = [
-	"critere 01/10 : presence verifiee du module FinalLessons (ai/core/final_lessons.gd) pour le kit 0995/1000",
+	"critere 01/10 : presence verifiee du module FinalLessons (addons/mandelkrafter/ai/core/final_lessons.gd) pour le kit 0995/1000",
 	"critere 02/10 : tests headless passant vert sans reseau",
 	"critere 03/10 : outils finallessons_build et finallessons_share declares et dispatches",
 	"critere 04/10 : commande dediee cablable dans cmdkit et ui",

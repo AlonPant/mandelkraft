@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 50/100 - lot 5
 # build_mandelkraft_offlinecheckkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : OfflineCheck - fichier : ai/net/offline_check.gd
+# Classe : OfflineCheck - fichier : addons/mandelkrafter/ai/net/offline_check.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_offlinecheckkit'
 $NomFichierGD = 'offline_check.gd'
-$CheminGD = Join-Path $Repertoire 'ai/net'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/net'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('offline_check.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -6,7 +6,7 @@
 # ============================================================
 # Role : code mort candidat ; fonctions jamais referencees dans le projet ; liste proposee jamais supprimee sans validation
 # Fichiers generes :
-#   - ai/tools/dead_code.gd (DeadCode, class_name DeadCodeKit)
+#   - addons/mandelkrafter/ai/tools/dead_code.gd (DeadCode, class_name DeadCodeKit)
 #   - tests/deadcodekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : deadcode_scan, deadcode_report
 # Commande : /deadcode
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("fonctions jamais referencees dans le projet ; liste proposee jamais supprimee sans validation")
 	lignes.append("enregistre via deadcode_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /deadcode ; fichiers : ai/tools/dead_code.gd et tests/deadcodekit_test.gd")
+	lignes.append("commande /deadcode ; fichiers : addons/mandelkrafter/ai/tools/dead_code.gd et tests/deadcodekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/dead_code.gd", "tests/deadcodekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/dead_code.gd", "tests/deadcodekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/dead_code.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/dead_code.gd" $core
 Write-FileUtf8 "tests/deadcodekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/dead_code.gd", "tests/deadcodekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/dead_code.gd", "tests/deadcodekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

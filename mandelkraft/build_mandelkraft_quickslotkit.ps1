@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 958/1000 - lot 96
 # build_mandelkraft_quickslotkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : QuickSlot - fichier : ai/core/quick_slot.gd
+# Classe : QuickSlot - fichier : addons/mandelkrafter/ai/core/quick_slot.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_quickslotkit'
 $NomFichierGD = 'quick_slot.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('quick_slot.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

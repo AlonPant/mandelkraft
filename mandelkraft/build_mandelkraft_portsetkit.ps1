@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_portsetkit'
 $NomFichierGD = 'portset.gd'
-$CheminGD = Join-Path $Repertoire 'net/sync'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/sync'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('portset.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

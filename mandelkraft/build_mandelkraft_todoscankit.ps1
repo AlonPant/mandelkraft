@@ -6,7 +6,7 @@
 # ============================================================
 # Role : balayage des TODO et FIXME ; occurrences avec ages declares ; tri par anciennete ; rapport
 # Fichiers generes :
-#   - ai/tools/todo_scan.gd (TodoScan, class_name TodoScanKit)
+#   - addons/mandelkrafter/ai/tools/todo_scan.gd (TodoScan, class_name TodoScanKit)
 #   - tests/todoscankit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : todoscan_run, todoscan_report
 # Commande : /todoscan
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("occurrences avec ages declares ; tri par anciennete ; rapport")
 	lignes.append("enregistre via todoscan_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /todoscan ; fichiers : ai/tools/todo_scan.gd et tests/todoscankit_test.gd")
+	lignes.append("commande /todoscan ; fichiers : addons/mandelkrafter/ai/tools/todo_scan.gd et tests/todoscankit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/todo_scan.gd", "tests/todoscankit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/todo_scan.gd", "tests/todoscankit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/todo_scan.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/todo_scan.gd" $core
 Write-FileUtf8 "tests/todoscankit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/todo_scan.gd", "tests/todoscankit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/todo_scan.gd", "tests/todoscankit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

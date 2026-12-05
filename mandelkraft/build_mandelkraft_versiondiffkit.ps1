@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $VersionDiffKit = @'
-# ai/core/versiondiffkit.gd - classe VersionDiffKit - versiondiffkit - DONNEES - v18b-2661
+# addons/mandelkrafter/ai/core/versiondiffkit.gd - classe VersionDiffKit - versiondiffkit - DONNEES - v18b-2661
 # DONNEES : metier historique conserve en classe interne MetierVersionDiffKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1248,7 +1248,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/versiondiffkit.gd" $VersionDiffKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/versiondiffkit.gd" $VersionDiffKit
 Write-FileUtf8 "tests/versiondiffkit_test.gd" $VersionDiffKitTest
 
 $AllScripts = @($VersionDiffKit, $VersionDiffKitTest); $problemes = 0

@@ -5905,7 +5905,7 @@ Write-Host "kit 3682 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # ========================================
 # Mandelkraft - volet 10 - kit 980/1000 - lot 98
 # build_mandelkraft_yieldkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Yield - fichier : ai/core/yield.gd
+# Classe : Yield - fichier : addons/mandelkrafter/ai/core/yield.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -5920,7 +5920,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_yieldkit'
 $NomFichierGD = 'yield.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('yield.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -62286,7 +62286,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_zenithkit'
 $NomFichierGD = 'zenith.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('zenith.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -94584,7 +94584,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_zipdrillkit'
 $NomFichierGD = 'zipdrill.gd'
-$CheminGD = Join-Path $Repertoire 'net/zip'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/zip'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('zipdrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -95019,7 +95019,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_zipledgerkit'
 $NomFichierGD = 'zipledger.gd'
-$CheminGD = Join-Path $Repertoire 'net/zip'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/zip'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('zipledger.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -95454,7 +95454,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_zipstreamkit'
 $NomFichierGD = 'zipstream.gd'
-$CheminGD = Join-Path $Repertoire 'net/zip'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/zip'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('zipstream.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -95889,7 +95889,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_zipverifkit'
 $NomFichierGD = 'zipverif.gd'
-$CheminGD = Join-Path $Repertoire 'net/zip'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/zip'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('zipverif.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -96324,7 +96324,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_zonesnapkit'
 $NomFichierGD = 'zonesnap.gd'
-$CheminGD = Join-Path $Repertoire 'ui/win'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/win'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('zonesnap.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -96759,7 +96759,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_zonetilekit'
 $NomFichierGD = 'zonetile.gd'
-$CheminGD = Join-Path $Repertoire 'ui/win'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/win'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('zonetile.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

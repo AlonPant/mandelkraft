@@ -2,7 +2,7 @@
 # build_mandelkraft_longevitekit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1300 - lot 130. longevite : plan de survie du projet a cinq ans, dependances critiques, releves, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Longevite (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/longevite.gd
+# Classe GDScript : Longevite (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/longevite.gd
 # Evolutions v1.7 lues dans la fiche : complement de duraplankit (durabilite machine) par la durabilite du projet, releves par successionkit (voisin), cap par compasskit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "longevitekit"
 $Classe = "Longevite"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/longevite.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/longevite.gd"
 $NomFichierGd = "longevitekit.gd"
 $NomFichierTest = "longevitekit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/longevite.gd - kit longevitekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/longevite.gd - kit longevitekit - v1.7
 _T_# longevite : plan de survie du projet a cinq ans, dependances critiques, releves, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# Longevite - TOOLs : longevite_plan, longevite_report - plafond 64 entrees - longueur max 128

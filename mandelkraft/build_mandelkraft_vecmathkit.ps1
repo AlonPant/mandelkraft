@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 70/100 - lot 7
 # build_mandelkraft_vecmathkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : VecMath - fichier : ai/core/vec_math.gd
+# Classe : VecMath - fichier : addons/mandelkrafter/ai/core/vec_math.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vecmathkit'
 $NomFichierGD = 'vec_math.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vec_math.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

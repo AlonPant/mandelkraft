@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 27/100 - lot 3
 # build_mandelkraft_selfpatchkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SelfPatch - fichier : ai/core/self_patch.gd
+# Classe : SelfPatch - fichier : addons/mandelkrafter/ai/core/self_patch.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_selfpatchkit'
 $NomFichierGD = 'self_patch.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('self_patch.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

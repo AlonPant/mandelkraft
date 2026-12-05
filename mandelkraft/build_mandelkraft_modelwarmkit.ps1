@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1345/1400 - lot 135
 # build_mandelkraft_modelwarmkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ModelWarm - fichier : ai/tools/model_warm.gd
+# Classe : ModelWarm - fichier : addons/mandelkrafter/ai/tools/model_warm.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_modelwarmkit'
 $NomFichierGD = 'model_warm.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('model_warm.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

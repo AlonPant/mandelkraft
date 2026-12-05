@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 36/100 - lot 4
 # build_mandelkraft_modeselectkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ModeSelect - fichier : ai/core/mode_select.gd
+# Classe : ModeSelect - fichier : addons/mandelkrafter/ai/core/mode_select.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_modeselectkit'
 $NomFichierGD = 'mode_select.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mode_select.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

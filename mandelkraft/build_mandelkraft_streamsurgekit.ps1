@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_streamsurgekit'
 $NomFichierGD = 'streamsurge.gd'
-$CheminGD = Join-Path $Repertoire 'physjeux/fluid2'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physjeux/fluid2'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('streamsurge.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

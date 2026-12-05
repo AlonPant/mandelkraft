@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 290/300 - lot 29
 # build_mandelkraft_regresscasekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RegressCase - fichier : ai/tools/regress_case.gd
+# Classe : RegressCase - fichier : addons/mandelkrafter/ai/tools/regress_case.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_regresscasekit'
 $NomFichierGD = 'regress_case.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('regress_case.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

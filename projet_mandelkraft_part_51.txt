@@ -2795,7 +2795,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_forgetplankit'
 $NomFichierGD = 'forgetplan.gd'
-$CheminGD = Join-Path $Repertoire 'ai/mem'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/mem'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('forgetplan.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -3215,7 +3215,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1328/1400 - lot 133
 # build_mandelkraft_formatdetectkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FormatDetect - fichier : ai/tools/format_detect.gd
+# Classe : FormatDetect - fichier : addons/mandelkrafter/ai/tools/format_detect.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -3230,7 +3230,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_formatdetectkit'
 $NomFichierGD = 'format_detect.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('format_detect.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -14530,7 +14530,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FpsProbe = @'
-# ai/core/fps_probe.gd - classe FpsProbe - Kit 886 fpsprobekit - lot 89 - RUNTIME - v9-886
+# addons/mandelkrafter/ai/core/fps_probe.gd - classe FpsProbe - Kit 886 fpsprobekit - lot 89 - RUNTIME - v9-886
 # # sonde de FPS : mesures periodiques, min, moyenne et maximum,
 # # gels detectes, historique plafonne, rapport, tout en local,
 # # sans reseau.
@@ -14846,7 +14846,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_fractal3dkit'
 $NomFichierGD = 'fractal_3d.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('fractal_3d.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -15241,7 +15241,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_fractalcookkit'
 $NomFichierGD = 'fractal_cook.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('fractal_cook.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -15633,7 +15633,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Fracture = @'
-# phys/pool/fracture.gd - classe Fracture - Kit 1742 fracturekit - lot 175 - PHYSIQUE - v18b-2741
+# addons/mandelkrafter/phys/pool/fracture.gd - classe Fracture - Kit 1742 fracturekit - lot 175 - PHYSIQUE - v18b-2741
 # # decompte des jetons et repartition par marqueurs texte (MARKS) ;
 # # totals et uniques restitues ; aucun reseau.
 # v18b-2741 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -16195,7 +16195,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "phys/pool/fracture.gd" $Fracture
+Write-FileUtf8 "addons/mandelkrafter/phys/pool/fracture.gd" $Fracture
 Write-FileUtf8 "tests/fracturekit_test.gd" $FractureTest
 
 $AllScripts = @($Fracture, $FractureTest); $problemes = 0
@@ -21362,7 +21362,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_framedrillkit'
 $NomFichierGD = 'framedrill.gd'
-$CheminGD = Join-Path $Repertoire 'core/pacing'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/core/pacing'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('framedrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -21787,7 +21787,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_framegatekit'
 $NomFichierGD = 'framegate.gd'
-$CheminGD = Join-Path $Repertoire 'core/pacing'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/core/pacing'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('framegate.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -22497,7 +22497,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_framelockkit'
 $NomFichierGD = 'framelock.gd'
-$CheminGD = Join-Path $Repertoire 'core/pacing'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/core/pacing'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('framelock.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -22922,7 +22922,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_framemeterkit'
 $NomFichierGD = 'framemeter.gd'
-$CheminGD = Join-Path $Repertoire 'core/pacing'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/core/pacing'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('framemeter.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -23341,7 +23341,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FrameProf = @'
-# ai/tools/frame_prof.gd - classe FrameProf - Kit 154 frameprofkit - lot 16 - PERF V2 - v6-63
+# addons/mandelkrafter/ai/tools/frame_prof.gd - classe FrameProf - Kit 154 frameprofkit - lot 16 - PERF V2 - v6-63
 # profil de frames : durees cumulees et echantillons par section,
 # moyenne par section, sections les plus couteuses en tete, persistance.
 class_name FrameProf
@@ -23568,7 +23568,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FrameTime = @'
-# ai/core/frame_time.gd - classe FrameTime - Kit 887 frametimekit - lot 89 - RUNTIME - v9-887
+# addons/mandelkrafter/ai/core/frame_time.gd - classe FrameTime - Kit 887 frametimekit - lot 89 - RUNTIME - v9-887
 # # temps de frame : distribution des durees, valeurs aberrantes,
 # # correlation avec les scenes declarees, rapport, tout en local,
 # # sans reseau.
@@ -23875,7 +23875,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_framewatchkit'
 $NomFichierGD = 'framewatch.gd'
-$CheminGD = Join-Path $Repertoire 'core/pacing'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/core/pacing'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('framewatch.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -48447,7 +48447,7 @@ Write-Host ("verification OK - 2 fichiers - kit 14683 lot 1469 volet 147 : " + $
 #        if not bool(fr_s_res.get("ok", false)):
 #            return "ERROR: " + String(fr_s_res.get("error", ""))
 #        return "OK: " + String(fr_s_res.get("resultat", ""))
-#    "freshrank_set": (meme pattern avec ai/core/freshrank_set.gd)
+#    "freshrank_set": (meme pattern avec addons/mandelkrafter/ai/core/freshrank_set.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft-freshrankkit-v1-0"
@@ -48576,7 +48576,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "freshrankkit", "version": "1.3", "classe": "FreshRankSet", "fichiers": ["ai/core/freshrank_set.gd", "ai/core/freshrank_scan.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "freshrankkit", "version": "1.3", "classe": "FreshRankSet", "fichiers": ["addons/mandelkrafter/ai/core/freshrank_set.gd", "addons/mandelkrafter/ai/core/freshrank_scan.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0
@@ -48724,7 +48724,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "freshrankkit", "version": "1.3", "classe": "FreshRankScan", "fichiers": ["ai/core/freshrank_set.gd", "ai/core/freshrank_scan.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "freshrankkit", "version": "1.3", "classe": "FreshRankScan", "fichiers": ["addons/mandelkrafter/ai/core/freshrank_set.gd", "addons/mandelkrafter/ai/core/freshrank_scan.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0
@@ -53946,7 +53946,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FriseDrill = @'
-# ai/core/frisedrillkit.gd - classe FriseDrill - frisedrillkit - OUTILS - v18b-2829
+# addons/mandelkrafter/ai/core/frisedrillkit.gd - classe FriseDrill - frisedrillkit - OUTILS - v18b-2829
 # OUTILS : metier historique conserve en classe interne MetierFriseDrill,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -54487,7 +54487,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/frisedrillkit.gd" $FriseDrill
+Write-FileUtf8 "addons/mandelkrafter/ai/core/frisedrillkit.gd" $FriseDrill
 Write-FileUtf8 "tests/frisedrillkit_test.gd" $FriseDrillTest
 
 $AllScripts = @($FriseDrill, $FriseDrillTest); $problemes = 0
@@ -54526,7 +54526,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FriseLint = @'
-# ai/core/friselintkit.gd - classe FriseLint - friselintkit - OUTILS - v18b-2828
+# addons/mandelkrafter/ai/core/friselintkit.gd - classe FriseLint - friselintkit - OUTILS - v18b-2828
 # OUTILS : metier historique conserve en classe interne MetierFriseLint,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -55067,7 +55067,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/friselintkit.gd" $FriseLint
+Write-FileUtf8 "addons/mandelkrafter/ai/core/friselintkit.gd" $FriseLint
 Write-FileUtf8 "tests/friselintkit_test.gd" $FriseLintTest
 
 $AllScripts = @($FriseLint, $FriseLintTest); $problemes = 0
@@ -55106,7 +55106,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FriseView = @'
-# ai/core/friseviewkit.gd - classe FriseView - friseviewkit - INTERFACE - v18b-2820
+# addons/mandelkrafter/ai/core/friseviewkit.gd - classe FriseView - friseviewkit - INTERFACE - v18b-2820
 # INTERFACE : metier historique conserve en classe interne MetierFriseView,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -55647,7 +55647,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/friseviewkit.gd" $FriseView
+Write-FileUtf8 "addons/mandelkrafter/ai/core/friseviewkit.gd" $FriseView
 Write-FileUtf8 "tests/friseviewkit_test.gd" $FriseViewTest
 
 $AllScripts = @($FriseView, $FriseViewTest); $problemes = 0
@@ -80566,7 +80566,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_frostguardkit'
 $NomFichierGD = 'frostguard.gd'
-$CheminGD = Join-Path $Repertoire 'io/cold'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/cold'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('frostguard.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -80986,7 +80986,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1370/1400 - lot 137
 # build_mandelkraft_fsdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FsDrill - fichier : ai/tools/fs_drill.gd
+# Classe : FsDrill - fichier : addons/mandelkrafter/ai/tools/fs_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -81001,7 +81001,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_fsdrillkit'
 $NomFichierGD = 'fs_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('fs_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -81403,7 +81403,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FsHealth = @'
-# ai/tools/fs_health.gd - classe FsHealth - Kit 460 fshealthkit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
+# addons/mandelkrafter/ai/tools/fs_health.gd - classe FsHealth - Kit 460 fshealthkit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
 # sante : volumes declares (libre, total), erreurs de lecture, temps d acces plafonnes, lecture seule.
 class_name FsHealth
 extends RefCounted
@@ -81715,7 +81715,7 @@ Write-Host "[FSHEALTHKIT] v1-2 termine : module + test + verification OK - 10 te
 # ============================================================
 # Role : permissions et attributs ; lecture seule, dates et attributs declares ; rapport des anomalies ; suivi
 # Fichiers generes :
-#   - ai/tools/fs_perm.gd (FsPerm, class_name FsPermKit)
+#   - addons/mandelkrafter/ai/tools/fs_perm.gd (FsPerm, class_name FsPermKit)
 #   - tests/fspermkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : fsperm_scan, fsperm_report
 # Commande : /fsperm
@@ -82015,11 +82015,11 @@ func explique() -> Array:
 	lignes.append("lecture seule, dates et attributs declares ; rapport des anomalies ; suivi")
 	lignes.append("enregistre via fsperm_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /fsperm ; fichiers : ai/tools/fs_perm.gd et tests/fspermkit_test.gd")
+	lignes.append("commande /fsperm ; fichiers : addons/mandelkrafter/ai/tools/fs_perm.gd et tests/fspermkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/fs_perm.gd", "tests/fspermkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/fs_perm.gd", "tests/fspermkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -82109,12 +82109,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/fs_perm.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/fs_perm.gd" $core
 Write-FileUtf8 "tests/fspermkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/fs_perm.gd", "tests/fspermkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/fs_perm.gd", "tests/fspermkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -82140,7 +82140,7 @@ Write-Host "[FSPERMKIT] termine."
 # ============================================================
 # Role : instantanes d arborescence ; capture declaree (chemins, tailles, horodatages) plafonnee ; comparaison de deux instantanes
 # Fichiers generes :
-#   - ai/tools/fs_snap.gd (FsSnap, class_name FsSnapKit)
+#   - addons/mandelkrafter/ai/tools/fs_snap.gd (FsSnap, class_name FsSnapKit)
 #   - tests/fssnapkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : fssnap_take, fssnap_diff
 # Commande : /fssnap
@@ -82440,11 +82440,11 @@ func explique() -> Array:
 	lignes.append("capture declaree (chemins, tailles, horodatages) plafonnee ; comparaison de deux instantanes")
 	lignes.append("capture via fssnap_take : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /fssnap ; fichiers : ai/tools/fs_snap.gd et tests/fssnapkit_test.gd")
+	lignes.append("commande /fssnap ; fichiers : addons/mandelkrafter/ai/tools/fs_snap.gd et tests/fssnapkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/fs_snap.gd", "tests/fssnapkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/fs_snap.gd", "tests/fssnapkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -82534,12 +82534,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/fs_snap.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/fs_snap.gd" $core
 Write-FileUtf8 "tests/fssnapkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/fs_snap.gd", "tests/fssnapkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/fs_snap.gd", "tests/fssnapkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -82560,7 +82560,7 @@ Write-Host "[FSSNAPKIT] termine."
 # ========================================
 # Mandelkraft - volet 3 - kit 241/300 - lot 25
 # build_mandelkraft_ftindexkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FtIndex - fichier : ai/tools/ft_index.gd
+# Classe : FtIndex - fichier : addons/mandelkrafter/ai/tools/ft_index.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -82575,7 +82575,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ftindexkit'
 $NomFichierGD = 'ft_index.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ft_index.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -88097,7 +88097,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_fullexportkit'
 $NomFichierGD = 'fullexport.gd'
-$CheminGD = Join-Path $Repertoire 'exp/exports'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/exp/exports'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('fullexport.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -88522,7 +88522,7 @@ exit 0
 # ============================================================
 # Role : taille des fonctions ; nombre de lignes declare par fonction ; seuils ; fonctions longues listees
 # Fichiers generes :
-#   - ai/tools/func_size.gd (FuncSize, class_name FuncSizeKit)
+#   - addons/mandelkrafter/ai/tools/func_size.gd (FuncSize, class_name FuncSizeKit)
 #   - tests/funcsizekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : funcsize_scan, funcsize_report
 # Commande : /funcsize
@@ -88828,11 +88828,11 @@ func explique() -> Array:
 	lignes.append("nombre de lignes declare par fonction ; seuils ; fonctions longues listees")
 	lignes.append("enregistre via funcsize_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /funcsize ; fichiers : ai/tools/func_size.gd et tests/funcsizekit_test.gd")
+	lignes.append("commande /funcsize ; fichiers : addons/mandelkrafter/ai/tools/func_size.gd et tests/funcsizekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/func_size.gd", "tests/funcsizekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/func_size.gd", "tests/funcsizekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -88922,12 +88922,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/func_size.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/func_size.gd" $core
 Write-FileUtf8 "tests/funcsizekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/func_size.gd", "tests/funcsizekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/func_size.gd", "tests/funcsizekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

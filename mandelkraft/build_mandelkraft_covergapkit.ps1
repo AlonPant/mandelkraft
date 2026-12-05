@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 961/1000 - lot 97
 # build_mandelkraft_covergapkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : CoverGap - fichier : ai/tools/cover_gap.gd
+# Classe : CoverGap - fichier : addons/mandelkrafter/ai/tools/cover_gap.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_covergapkit'
 $NomFichierGD = 'cover_gap.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('cover_gap.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

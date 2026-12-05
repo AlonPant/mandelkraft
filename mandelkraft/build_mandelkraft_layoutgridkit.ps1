@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_layoutgridkit'
 $NomFichierGD = 'layout_grid.gd'
-$CheminGD = Join-Path $Repertoire 'ui/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('layout_grid.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

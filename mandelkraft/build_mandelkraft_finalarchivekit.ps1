@@ -12,7 +12,7 @@ param(
 
 # build_mandelkraft_finalarchivekit.ps1 - socle v6.0 - genere, ne pas editer a la main
 
-# Classe : FinalArchive - fichier : ai/tools/final_archive.gd
+# Classe : FinalArchive - fichier : addons/mandelkrafter/ai/tools/final_archive.gd
 
 # ========================================
 
@@ -22,7 +22,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_finalarchivekit'
 $NomFichierGD = 'final_archive.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('final_archive.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -127,7 +127,7 @@ const REGISTRE_MILLIER: Array = [
 	{"ref": "1000/1000", "lot": 100, "volet": 10, "niveau": "enrichi", "statut": "verifie", "nom": "transmissionkit"},
 ]
 const REGISTRE_CRITERES: Array = [
-	"critere 01/10 : presence verifiee du module FinalArchive (ai/tools/final_archive.gd) pour le kit 0992/1000",
+	"critere 01/10 : presence verifiee du module FinalArchive (addons/mandelkrafter/ai/tools/final_archive.gd) pour le kit 0992/1000",
 	"critere 02/10 : tests headless passant vert sans reseau",
 	"critere 03/10 : outils finalarchive_build et finalarchive_index declares et dispatches",
 	"critere 04/10 : commande dediee cablable dans cmdkit et ui",

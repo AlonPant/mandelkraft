@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_liftmeterkit'
 $NomFichierGD = 'liftmeter.gd'
-$CheminGD = Join-Path $Repertoire 'physics/air'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physics/air'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('liftmeter.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

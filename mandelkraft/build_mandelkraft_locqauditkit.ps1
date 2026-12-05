@@ -2,7 +2,7 @@
 # build_mandelkraft_locqauditkit.ps1 v1.7 - localisation v3 - texte et formats
 # Fiche 1217 - lot 122. audit de localisation : cles manquantes, non traduites, trop longues, incoherentes, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : LocQAudit (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/locq_audit.gd
+# Classe GDScript : LocQAudit (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/locq_audit.gd
 # Evolutions v1.7 lues dans la fiche : complement de i18npackkit (paquets) par la qualite, incoherences par glossarykit, longueur par pseudolockit (voisin)
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "locqauditkit"
 $Classe = "LocQAudit"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/locq_audit.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/locq_audit.gd"
 $NomFichierGd = "locqauditkit.gd"
 $NomFichierTest = "locqauditkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/locq_audit.gd - kit locqauditkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/locq_audit.gd - kit locqauditkit - v1.7
 _T_# audit de localisation : cles manquantes, non traduites, trop longues, incoherentes, rapport
 _T_# Volet 13, lot 122 : localisation v3 - texte et formats
 _T_# LocQAudit - TOOLs : locqaudit_run, locqaudit_report - plafond 128 entrees - longueur max 128

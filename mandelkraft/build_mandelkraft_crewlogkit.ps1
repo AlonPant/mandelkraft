@@ -6,7 +6,7 @@
 # ============================================================
 # Role : journal d equipe ; evenements de cooperation declares (attribution, verrou, revue, decision) ; entrees horodatees plafonnees
 # Fichiers generes :
-#   - ai/core/crew_log.gd (CrewLog, class_name CrewLogKit)
+#   - addons/mandelkrafter/ai/core/crew_log.gd (CrewLog, class_name CrewLogKit)
 #   - tests/crewlogkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : crewlog_append, crewlog_show
 # Commande : /crewlog
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("evenements de cooperation declares (attribution, verrou, revue, decision) ; entrees horodatees plafonnees")
 	lignes.append("inscrit via crewlog_append : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /crewlog ; fichiers : ai/core/crew_log.gd et tests/crewlogkit_test.gd")
+	lignes.append("commande /crewlog ; fichiers : addons/mandelkrafter/ai/core/crew_log.gd et tests/crewlogkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/crew_log.gd", "tests/crewlogkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/crew_log.gd", "tests/crewlogkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/crew_log.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/crew_log.gd" $core
 Write-FileUtf8 "tests/crewlogkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/crew_log.gd", "tests/crewlogkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/crew_log.gd", "tests/crewlogkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

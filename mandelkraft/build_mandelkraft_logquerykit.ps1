@@ -2,7 +2,7 @@
 # build_mandelkraft_logquerykit.ps1 v1.7 - observabilite locale - tableaux de bord
 # Fiche 1252 - lot 126. requetes de journal : filtres, plages, compteurs, export, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : LogQuery (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/log_query.gd
+# Classe GDScript : LogQuery (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/log_query.gd
 # Evolutions v1.7 lues dans la fiche : complement de evlogkit (evenements) par la requete, masquage par logmaskkit, retention par logretentionkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "logquerykit"
 $Classe = "LogQuery"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/log_query.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/log_query.gd"
 $NomFichierGd = "logquerykit.gd"
 $NomFichierTest = "logquerykit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/log_query.gd - kit logquerykit - v1.7
+_T_# addons/mandelkrafter/ai/tools/log_query.gd - kit logquerykit - v1.7
 _T_# requetes de journal : filtres, plages, compteurs, export, rapport
 _T_# Volet 13, lot 126 : observabilite locale - tableaux de bord
 _T_# LogQuery - TOOLs : logquery_run, logquery_export - plafond 128 entrees - longueur max 128

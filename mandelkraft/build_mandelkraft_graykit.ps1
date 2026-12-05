@@ -18,7 +18,7 @@
 #        if not bool(ge_res.get("ok", false)):
 #            return "ERROR: " + String(ge_res.get("error", ""))
 #        return "OK: " + String(ge_res.get("resultat", ""))
-#    "gray_decode": (meme pattern avec ai/tools/gray_decode.gd)
+#    "gray_decode": (meme pattern avec addons/mandelkrafter/ai/tools/gray_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_graykit-v1-0"

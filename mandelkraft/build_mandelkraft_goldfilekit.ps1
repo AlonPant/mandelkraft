@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 281/300 - lot 29
 # build_mandelkraft_goldfilekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GoldFile - fichier : ai/tools/gold_file.gd
+# Classe : GoldFile - fichier : addons/mandelkrafter/ai/tools/gold_file.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_goldfilekit'
 $NomFichierGD = 'gold_file.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gold_file.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

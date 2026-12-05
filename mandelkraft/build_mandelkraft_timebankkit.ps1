@@ -18,7 +18,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_timebankkit'
 $NomFichierGD = 'time_bank.gd'
-$CheminGD = Join-Path $Repertoire 'core/time'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/core/time'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('time_bank.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

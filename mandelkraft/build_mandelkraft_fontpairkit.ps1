@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1439/1500 - lot 144
 # build_mandelkraft_fontpairkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FontPair - fichier : ai/tools/font_pair.gd
+# Classe : FontPair - fichier : addons/mandelkrafter/ai/tools/font_pair.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_fontpairkit'
 $NomFichierGD = 'font_pair.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('font_pair.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

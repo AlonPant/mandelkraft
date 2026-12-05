@@ -6,7 +6,7 @@
 # ============================================================
 # Role : usage des API Godot ; appels declares rares ou deprecies detectes ; alternatives suggerees ; rapport
 # Fichiers generes :
-#   - ai/tools/api_use.gd (ApiUse, class_name ApiUseKit)
+#   - addons/mandelkrafter/ai/tools/api_use.gd (ApiUse, class_name ApiUseKit)
 #   - tests/apiusekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : apiuse_scan, apiuse_report
 # Commande : /apiuse
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("appels declares rares ou deprecies detectes ; alternatives suggerees ; rapport")
 	lignes.append("enregistre via apiuse_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /apiuse ; fichiers : ai/tools/api_use.gd et tests/apiusekit_test.gd")
+	lignes.append("commande /apiuse ; fichiers : addons/mandelkrafter/ai/tools/api_use.gd et tests/apiusekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/api_use.gd", "tests/apiusekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/api_use.gd", "tests/apiusekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/api_use.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/api_use.gd" $core
 Write-FileUtf8 "tests/apiusekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/api_use.gd", "tests/apiusekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/api_use.gd", "tests/apiusekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

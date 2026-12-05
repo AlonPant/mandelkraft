@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Transfer = @'
-# ai/core/transfer.gd - classe Transfer - Kit 894 transferkit - lot 90 - GOUVERNANCE - v9-894
+# addons/mandelkrafter/ai/core/transfer.gd - classe Transfer - Kit 894 transferkit - lot 90 - GOUVERNANCE - v9-894
 # # transfert de connaissances : sessions declarees (sujet,
 # # support, audience), supports archives plafonnes, rapport, tout
 # # en local, sans reseau.

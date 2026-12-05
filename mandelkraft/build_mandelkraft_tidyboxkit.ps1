@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_tidyboxkit'
 $NomFichierGD = 'tidybox.gd'
-$CheminGD = Join-Path $Repertoire 'files/rang'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/files/rang'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('tidybox.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

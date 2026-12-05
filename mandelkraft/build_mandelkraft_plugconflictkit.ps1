@@ -2,7 +2,7 @@
 # build_mandelkraft_plugconflictkit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1246 - lot 125. conflits de plugins : doublons de TOOLs, collisions de noms, arbitrage, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugConflict (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_conflict.gd
+# Classe GDScript : PlugConflict (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_conflict.gd
 # Evolutions v1.7 lues dans la fiche : complement de toolaliaskit (alias) par l'arbitrage, detection par tooldiffkit, regles par agentruleskit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugconflictkit"
 $Classe = "PlugConflict"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_conflict.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_conflict.gd"
 $NomFichierGd = "plugconflictkit.gd"
 $NomFichierTest = "plugconflictkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_conflict.gd - kit plugconflictkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_conflict.gd - kit plugconflictkit - v1.7
 _T_# conflits de plugins : doublons de TOOLs, collisions de noms, arbitrage, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugConflict - TOOLs : plugconflict_scan, plugconflict_report - plafond 192 entrees - longueur max 128

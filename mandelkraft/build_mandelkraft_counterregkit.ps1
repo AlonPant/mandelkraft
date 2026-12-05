@@ -2,7 +2,7 @@
 # build_mandelkraft_counterregkit.ps1 v1.7 - observabilite locale - tableaux de bord
 # Fiche 1255 - lot 126. compteurs : registre central, unites, plafonds, export, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : CounterReg (RefCounted, type strict, zero walrus). Fichier genere : ai/core/counter_reg.gd
+# Classe GDScript : CounterReg (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/counter_reg.gd
 # Evolutions v1.7 lues dans la fiche : complement de budgetkit (budgets) par les compteurs, series par metricstorekit, export par datadumpkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "counterregkit"
 $Classe = "CounterReg"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/counter_reg.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/counter_reg.gd"
 $NomFichierGd = "counterregkit.gd"
 $NomFichierTest = "counterregkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/counter_reg.gd - kit counterregkit - v1.7
+_T_# addons/mandelkrafter/ai/core/counter_reg.gd - kit counterregkit - v1.7
 _T_# compteurs : registre central, unites, plafonds, export, rapport
 _T_# Volet 13, lot 126 : observabilite locale - tableaux de bord
 _T_# CounterReg - TOOLs : counterreg_add, counterreg_export - plafond 256 entrees - longueur max 128

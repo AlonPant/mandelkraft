@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 952/1000 - lot 96
 # build_mandelkraft_uiprofilekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : UiProfile - fichier : ai/core/ui_profile.gd
+# Classe : UiProfile - fichier : addons/mandelkrafter/ai/core/ui_profile.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_uiprofilekit'
 $NomFichierGD = 'ui_profile.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ui_profile.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

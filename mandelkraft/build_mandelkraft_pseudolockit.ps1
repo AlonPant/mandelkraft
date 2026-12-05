@@ -2,7 +2,7 @@
 # build_mandelkraft_pseudolockit.ps1 v1.7 - localisation v3 - texte et formats
 # Fiche 1216 - lot 122. pseudo-localisation : chaines allongees, accents factices, marqueurs, detection des chaines non passees par i18nkit, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Pseudolock (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/pseudolock.gd
+# Classe GDScript : Pseudolock (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/pseudolock.gd
 # Evolutions v1.7 lues dans la fiche : complement de i18nkit par la detection des chaines dures, audit par locqauditkit (voisin), garde par utfguardkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "pseudolockit"
 $Classe = "Pseudolock"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/pseudolock.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/pseudolock.gd"
 $NomFichierGd = "pseudolockit.gd"
 $NomFichierTest = "pseudolockit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/pseudolock.gd - kit pseudolockit - v1.7
+_T_# addons/mandelkrafter/ai/tools/pseudolock.gd - kit pseudolockit - v1.7
 _T_# pseudo-localisation : chaines allongees, accents factices, marqueurs, detection des chaines non passees par i18nkit, rapport
 _T_# Volet 13, lot 122 : localisation v3 - texte et formats
 _T_# Pseudolock - TOOLs : pseudolock_run, pseudolock_report - plafond 128 entrees - longueur max 128

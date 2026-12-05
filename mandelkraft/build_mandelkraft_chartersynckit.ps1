@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chartersynckit'
 $NomFichierGD = 'charter_sync.gd'
-$CheminGD = Join-Path $Repertoire 'gov/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('charter_sync.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

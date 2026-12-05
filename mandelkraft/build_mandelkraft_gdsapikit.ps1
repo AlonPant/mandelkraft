@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 73/100 - lot 8
 # build_mandelkraft_gdsapikit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GdsApi - fichier : ai/core/gds_api.gd
+# Classe : GdsApi - fichier : addons/mandelkrafter/ai/core/gds_api.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gdsapikit'
 $NomFichierGD = 'gds_api.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gds_api.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1356/1400 - lot 136
 # build_mandelkraft_notifmutekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NotifMute - fichier : ai/tools/notif_mute.gd
+# Classe : NotifMute - fichier : addons/mandelkrafter/ai/tools/notif_mute.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_notifmutekit'
 $NomFichierGD = 'notif_mute.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('notif_mute.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

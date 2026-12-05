@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ByteSize = @'
-# tools/fmt/byte_size.gd - classe ByteSize - Kit 1786 bytesizekit - lot 179 - UTILITAIRES - v18b-2785
+# addons/mandelkrafter/tools/fmt/byte_size.gd - classe ByteSize - Kit 1786 bytesizekit - lot 179 - UTILITAIRES - v18b-2785
 # # mise en forme de nombres et unites : echelles K/M, deltas, conversions,
 # # pourcentages, montants, octets, durees, separateurs ; aucun reseau.
 # v18b-2785 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -534,7 +534,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/fmt/byte_size.gd" $ByteSize
+Write-FileUtf8 "addons/mandelkrafter/tools/fmt/byte_size.gd" $ByteSize
 Write-FileUtf8 "tests/bytesizekit_test.gd" $ByteSizeTest
 
 $AllScripts = @($ByteSize, $ByteSizeTest); $problemes = 0

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1470/1500 - lot 147
 # build_mandelkraft_depdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : DepDrill - fichier : ai/tools/dep_drill.gd
+# Classe : DepDrill - fichier : addons/mandelkrafter/ai/tools/dep_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_depdrillkit'
 $NomFichierGD = 'dep_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dep_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DriftAlertKit = @'
-# ai/core/driftalertkit.gd - classe DriftAlertKit - driftalertkit - OUTILS - v18b-2632
+# addons/mandelkrafter/ai/core/driftalertkit.gd - classe DriftAlertKit - driftalertkit - OUTILS - v18b-2632
 # OUTILS : metier historique conserve en classe interne MetierDriftAlertKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1203,7 +1203,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/driftalertkit.gd" $DriftAlertKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/driftalertkit.gd" $DriftAlertKit
 Write-FileUtf8 "tests/driftalertkit_test.gd" $DriftAlertKitTest
 
 $AllScripts = @($DriftAlertKit, $DriftAlertKitTest); $problemes = 0

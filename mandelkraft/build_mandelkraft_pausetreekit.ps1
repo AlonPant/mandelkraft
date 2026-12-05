@@ -18,7 +18,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_pausetreekit'
 $NomFichierGD = 'pause_tree.gd'
-$CheminGD = Join-Path $Repertoire 'core/time'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/core/time'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('pause_tree.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

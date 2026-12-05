@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1401/1500 - lot 141
 # build_mandelkraft_bracketmatchkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : BracketMatch - fichier : ai/core/bracket_match.gd
+# Classe : BracketMatch - fichier : addons/mandelkrafter/ai/core/bracket_match.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bracketmatchkit'
 $NomFichierGD = 'bracket_match.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bracket_match.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

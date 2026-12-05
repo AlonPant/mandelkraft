@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1346/1400 - lot 135
 # build_mandelkraft_promptdraftkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PromptDraft - fichier : ai/tools/prompt_draft.gd
+# Classe : PromptDraft - fichier : addons/mandelkrafter/ai/tools/prompt_draft.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_promptdraftkit'
 $NomFichierGD = 'prompt_draft.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('prompt_draft.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

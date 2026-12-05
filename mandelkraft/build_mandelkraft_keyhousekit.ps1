@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyhousekit'
 $NomFichierGD = 'keyhouse.gd'
-$CheminGD = Join-Path $Repertoire 'sec/crypt'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/crypt'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keyhouse.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

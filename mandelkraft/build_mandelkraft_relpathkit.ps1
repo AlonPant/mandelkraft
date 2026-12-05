@@ -18,7 +18,7 @@
 #        if not bool(rp_res.get("ok", false)):
 #            return "ERROR: " + String(rp_res.get("error", ""))
 #        return "OK: " + String(rp_res.get("resultat", ""))
-#    "rel_join": (même pattern avec ai/tools/rel_join.gd)
+#    "rel_join": (même pattern avec addons/mandelkrafter/ai/tools/rel_join.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_relpathkit-v1-0"
@@ -184,7 +184,7 @@ func self_test() -> Dictionary:
 	if String(r.get("absolu", "")) != "res://scripts/main.gd":
 		echecs += 1
 		notes.append("attendu res://scripts/main.gd, obtenu " + String(r.get("absolu", "")))
-	var r2: Dictionary = run({"base": "res://addons/mandelkrafter/", "relatif": "ai/tools/x.gd"})
+	var r2: Dictionary = run({"base": "res://addons/mandelkrafter/", "relatif": "addons/mandelkrafter/ai/tools/x.gd"})
 	if String(r2.get("absolu", "")) != "res://addons/mandelkrafter/ai/tools/x.gd":
 		echecs += 1
 		notes.append("base dossier : obtenu " + String(r2.get("absolu", "")))

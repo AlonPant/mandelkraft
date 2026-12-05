@@ -220,7 +220,7 @@ build_mandelkraft_kaolindrillkit.ps1 : lignes 95177 a 95611
 # ============================================================
 # Role : jargon du projet ; termes declares avec definitions courtes ; detection des termes non definis dans un texte
 # Fichiers generes :
-#   - ai/tools/jargon.gd (Jargon, class_name JargonKit)
+#   - addons/mandelkrafter/ai/tools/jargon.gd (Jargon, class_name JargonKit)
 #   - tests/jargonkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : jargon_define, jargon_check
 # Commande : /jargon
@@ -526,11 +526,11 @@ func explique() -> Array:
 	lignes.append("termes declares avec definitions courtes ; detection des termes non definis dans un texte")
 	lignes.append("define via jargon_define : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /jargon ; fichiers : ai/tools/jargon.gd et tests/jargonkit_test.gd")
+	lignes.append("commande /jargon ; fichiers : addons/mandelkrafter/ai/tools/jargon.gd et tests/jargonkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/jargon.gd", "tests/jargonkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/jargon.gd", "tests/jargonkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -620,12 +620,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/jargon.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/jargon.gd" $core
 Write-FileUtf8 "tests/jargonkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/jargon.gd", "tests/jargonkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/jargon.gd", "tests/jargonkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -37781,7 +37781,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $JitterCap = @'
-# tools/orchestration/jitter_cap.gd - classe JitterCap - Kit 1736 jittercapkit - lot 174 - ORCHESTRATION - v18b-2735
+# addons/mandelkrafter/tools/orchestration/jitter_cap.gd - classe JitterCap - Kit 1736 jittercapkit - lot 174 - ORCHESTRATION - v18b-2735
 # # filtrage d items par marqueurs texte (MARKS) ; conserves versus
 # # grades alternatifs classes par categorie ; aucun reseau.
 # v18b-2735 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -38311,7 +38311,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/orchestration/jitter_cap.gd" $JitterCap
+Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/jitter_cap.gd" $JitterCap
 Write-FileUtf8 "tests/jittercapkit_test.gd" $JitterCapTest
 
 $AllScripts = @($JitterCap, $JitterCapTest); $problemes = 0
@@ -38344,7 +38344,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $JitterChart = @'
-# net/monitor/jitter_chart.gd - classe JitterChart - Kit 1759 jitterchartkit - lot 176 - RESEAU - v18b-2758
+# addons/mandelkrafter/net/monitor/jitter_chart.gd - classe JitterChart - Kit 1759 jitterchartkit - lot 176 - RESEAU - v18b-2758
 # # fenetre glissante de FENETRE items ; classement par paliers numeriques
 # # ou par marqueurs textuels ; aucun reseau.
 # v18b-2758 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -38852,7 +38852,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "net/monitor/jitter_chart.gd" $JitterChart
+Write-FileUtf8 "addons/mandelkrafter/net/monitor/jitter_chart.gd" $JitterChart
 Write-FileUtf8 "tests/jitterchartkit_test.gd" $JitterChartTest
 
 $AllScripts = @($JitterChart, $JitterChartTest); $problemes = 0
@@ -38879,7 +38879,7 @@ Write-Host "[JITTERCHART] v18b-2758 termine : module + test + verification OK - 
 # ============================================================
 # Role : gigue et latence locale ; mesures declarees par service (min, median, max) ; historique court ; alerte de derive
 # Fichiers generes :
-#   - ai/tools/jitter.gd (Jitter, class_name JitterKit)
+#   - addons/mandelkrafter/ai/tools/jitter.gd (Jitter, class_name JitterKit)
 #   - tests/jitterkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : jitter_measure, jitter_report
 # Commande : /jitter
@@ -39179,11 +39179,11 @@ func explique() -> Array:
 	lignes.append("mesures declarees par service (min, median, max) ; historique court ; alerte de derive")
 	lignes.append("mesure via jitter_measure : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /jitter ; fichiers : ai/tools/jitter.gd et tests/jitterkit_test.gd")
+	lignes.append("commande /jitter ; fichiers : addons/mandelkrafter/ai/tools/jitter.gd et tests/jitterkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/jitter.gd", "tests/jitterkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/jitter.gd", "tests/jitterkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -39273,12 +39273,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/jitter.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/jitter.gd" $core
 Write-FileUtf8 "tests/jitterkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/jitter.gd", "tests/jitterkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/jitter.gd", "tests/jitterkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -39311,7 +39311,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $JobLedger = @'
-# ai/core/jobledgerkit.gd - classe JobLedger - jobledgerkit - OUTILS - v18b-1238
+# addons/mandelkrafter/ai/core/jobledgerkit.gd - classe JobLedger - jobledgerkit - OUTILS - v18b-1238
 # OUTILS : metier historique conserve en classe interne MetierJobLedger,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -39918,7 +39918,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/jobledgerkit.gd" $JobLedger
+Write-FileUtf8 "addons/mandelkrafter/ai/core/jobledgerkit.gd" $JobLedger
 Write-FileUtf8 "tests/jobledgerkit_test.gd" $JobLedgerTest
 
 $AllScripts = @($JobLedger, $JobLedgerTest); $problemes = 0
@@ -39938,7 +39938,7 @@ Write-Host "[JOBLEDGERKIT] v18b-1238 termine : module + test + verification OK -
 # ========================================
 # Mandelkraft - volet 15 - kit 1445/1500 - lot 145
 # build_mandelkraft_jointlimitkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : JointLimit - fichier : ai/core/joint_limit.gd
+# Classe : JointLimit - fichier : addons/mandelkrafter/ai/core/joint_limit.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -39953,7 +39953,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_jointlimitkit'
 $NomFichierGD = 'joint_limit.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('joint_limit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -58436,7 +58436,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Josephus = @'
-# ai/core/josephuskit.gd - classe Josephus - josephuskit - OUTILS - v18b-1239
+# addons/mandelkrafter/ai/core/josephuskit.gd - classe Josephus - josephuskit - OUTILS - v18b-1239
 # OUTILS : metier historique conserve en classe interne MetierJosephus,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -58997,7 +58997,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/josephuskit.gd" $Josephus
+Write-FileUtf8 "addons/mandelkrafter/ai/core/josephuskit.gd" $Josephus
 Write-FileUtf8 "tests/josephuskit_test.gd" $JosephusTest
 
 $AllScripts = @($Josephus, $JosephusTest); $problemes = 0
@@ -59032,7 +59032,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $JotRam = @'
-# ai/core/jotramkit.gd - classe JotRam - jotramkit - OUTILS - v18b-2807
+# addons/mandelkrafter/ai/core/jotramkit.gd - classe JotRam - jotramkit - OUTILS - v18b-2807
 # OUTILS : metier historique conserve en classe interne MetierJotRam,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -59573,7 +59573,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/jotramkit.gd" $JotRam
+Write-FileUtf8 "addons/mandelkrafter/ai/core/jotramkit.gd" $JotRam
 Write-FileUtf8 "tests/jotramkit_test.gd" $JotRamTest
 
 $AllScripts = @($JotRam, $JotRamTest); $problemes = 0
@@ -65032,7 +65032,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $JsonLite = @'
-# ai/core/jsonkit.gd - classe JsonLite - jsonkit - DONNEES - v18b-1241
+# addons/mandelkrafter/ai/core/jsonkit.gd - classe JsonLite - jsonkit - DONNEES - v18b-1241
 # DONNEES : metier historique conserve en classe interne MetierJsonLite,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -65805,7 +65805,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/jsonkit.gd" $JsonLite
+Write-FileUtf8 "addons/mandelkrafter/ai/core/jsonkit.gd" $JsonLite
 Write-FileUtf8 "tests/jsonkit_test.gd" $JsonLiteTest
 
 $AllScripts = @($JsonLite, $JsonLiteTest); $problemes = 0
@@ -65837,7 +65837,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $JsonlKit = @'
-# ai/core/jsonlkit.gd - classe JsonlKit - jsonlkit - DONNEES - v18b-1242
+# addons/mandelkrafter/ai/core/jsonlkit.gd - classe JsonlKit - jsonlkit - DONNEES - v18b-1242
 # DONNEES : metier historique conserve en classe interne MetierJsonlKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -66430,7 +66430,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/jsonlkit.gd" $JsonlKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/jsonlkit.gd" $JsonlKit
 Write-FileUtf8 "tests/jsonlkit_test.gd" $JsonlKitTest
 
 $AllScripts = @($JsonlKit, $JsonlKitTest); $problemes = 0
@@ -66475,7 +66475,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $JsonPath = @'
-# ai/tools/json_path.gd - classe JsonPath - Kit 486 jsonpathkit - lot 49 - UTILITAIRES V2 - v1-2
+# addons/mandelkrafter/ai/tools/json_path.gd - classe JsonPath - Kit 486 jsonpathkit - lot 49 - UTILITAIRES V2 - v1-2
 # chemins : cle.indice, etoile = joker, extraction plafonnee, erreurs explicites.
 class_name JsonPath
 extends RefCounted
@@ -66817,7 +66817,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $JsonSchemaKit = @'
-# ai/core/jsonschemakit.gd - classe JsonSchemaKit - jsonschemakit - DONNEES - v18b-1243
+# addons/mandelkrafter/ai/core/jsonschemakit.gd - classe JsonSchemaKit - jsonschemakit - DONNEES - v18b-1243
 # DONNEES : metier historique conserve en classe interne MetierJsonSchemaKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -67424,7 +67424,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/jsonschemakit.gd" $JsonSchemaKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/jsonschemakit.gd" $JsonSchemaKit
 Write-FileUtf8 "tests/jsonschemakit_test.gd" $JsonSchemaKitTest
 
 $AllScripts = @($JsonSchemaKit, $JsonSchemaKitTest); $problemes = 0
@@ -82078,7 +82078,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_juliaanimkit'
 $NomFichierGD = 'julia_anim.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('julia_anim.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -82474,7 +82474,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $JumpAuditKit = @'
-# ai/core/jumpauditkit.gd - classe JumpAuditKit - jumpauditkit - QUALITE ET SECURITE - v18b-2634
+# addons/mandelkrafter/ai/core/jumpauditkit.gd - classe JumpAuditKit - jumpauditkit - QUALITE ET SECURITE - v18b-2634
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierJumpAuditKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -83706,7 +83706,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/jumpauditkit.gd" $JumpAuditKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/jumpauditkit.gd" $JumpAuditKit
 Write-FileUtf8 "tests/jumpauditkit_test.gd" $JumpAuditKitTest
 
 $AllScripts = @($JumpAuditKit, $JumpAuditKitTest); $problemes = 0
@@ -83745,7 +83745,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_junctmapkit'
 $NomFichierGD = 'junctmap.gd'
-$CheminGD = Join-Path $Repertoire 'io/tree'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/tree'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('junctmap.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

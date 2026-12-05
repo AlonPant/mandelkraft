@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_repomapkit'
 $NomFichierGD = 'repomap.gd'
-$CheminGD = Join-Path $Repertoire 'code/repos'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/repos'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('repomap.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

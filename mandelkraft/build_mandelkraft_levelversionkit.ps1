@@ -2,7 +2,7 @@
 # build_mandelkraft_levelversionkit.ps1 v1.7 - editeur de niveaux v2 - construction du monde
 # Fiche 1229 - lot 123. versions de niveau : instantanes, differences de cellules, retour arriere, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : LevelVersion (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/level_version.gd
+# Classe GDScript : LevelVersion (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/level_version.gd
 # Evolutions v1.7 lues dans la fiche : complement de undosessionkit (annulation) par l'historique long, differences par treecomparekit, stockage par coldstorekit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "levelversionkit"
 $Classe = "LevelVersion"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/level_version.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/level_version.gd"
 $NomFichierGd = "levelversionkit.gd"
 $NomFichierTest = "levelversionkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/level_version.gd - kit levelversionkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/level_version.gd - kit levelversionkit - v1.7
 _T_# versions de niveau : instantanes, differences de cellules, retour arriere, rapport
 _T_# Volet 13, lot 123 : editeur de niveaux v2 - construction du monde
 _T_# LevelVersion - TOOLs : levelversion_save, levelversion_diff - plafond 256 entrees - longueur max 128

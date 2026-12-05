@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_refletgaugekit'
 $NomFichierGD = 'refletgauge.gd'
-$CheminGD = Join-Path $Repertoire 'audio/reflex'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/reflex'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('refletgauge.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

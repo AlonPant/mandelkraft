@@ -43752,7 +43752,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Bbcode = @'
-# ai/core/bbcodekit.gd - classe Bbcode - bbcodekit - INTERFACE - v18b-1052
+# addons/mandelkrafter/ai/core/bbcodekit.gd - classe Bbcode - bbcodekit - INTERFACE - v18b-1052
 # INTERFACE : metier historique conserve en classe interne MetierBbcode,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -44324,7 +44324,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/bbcodekit.gd" $Bbcode
+Write-FileUtf8 "addons/mandelkrafter/ai/core/bbcodekit.gd" $Bbcode
 Write-FileUtf8 "tests/bbcodekit_test.gd" $BbcodeTest
 
 $AllScripts = @($Bbcode, $BbcodeTest); $problemes = 0
@@ -44359,7 +44359,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_beaconkit'
 $NomFichierGD = 'beacon.gd'
-$CheminGD = Join-Path $Repertoire 'net/svc'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/svc'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('beacon.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -67265,7 +67265,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Beha = @'
-# ai/core/behakit.gd - classe Beha - behakit - IA ET AGENTS - v18b-1053
+# addons/mandelkrafter/ai/core/behakit.gd - classe Beha - behakit - IA ET AGENTS - v18b-1053
 # IA ET AGENTS : metier historique conserve en classe interne MetierBeha,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -67952,7 +67952,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/behakit.gd" $Beha
+Write-FileUtf8 "addons/mandelkrafter/ai/core/behakit.gd" $Beha
 Write-FileUtf8 "tests/behakit_test.gd" $BehaTest
 
 $AllScripts = @($Beha, $BehaTest); $problemes = 0

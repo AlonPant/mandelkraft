@@ -2,7 +2,7 @@
 # build_mandelkraft_highcontrastkit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1204 - lot 121. theme a contraste eleve : palettes validees, bordures marquees, focus visible, rapport de contraste
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : HighContrast (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/high_contrast.gd
+# Classe GDScript : HighContrast (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/high_contrast.gd
 # Evolutions v1.7 lues dans la fiche : complement de contrastkit (reglages) par un theme complet, palettes par colorscalekit, focus par focusringkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "highcontrastkit"
 $Classe = "HighContrast"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/high_contrast.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/high_contrast.gd"
 $NomFichierGd = "highcontrastkit.gd"
 $NomFichierTest = "highcontrastkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/high_contrast.gd - kit highcontrastkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/high_contrast.gd - kit highcontrastkit - v1.7
 _T_# theme a contraste eleve : palettes validees, bordures marquees, focus visible, rapport de contraste
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# HighContrast - TOOLs : highcontrast_set, highcontrast_report - plafond 256 entrees - longueur max 128

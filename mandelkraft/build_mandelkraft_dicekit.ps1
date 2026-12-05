@@ -6,7 +6,7 @@
 # ============================================================
 # Role : distributions simples ; de a N faces, piece, pondere numerique ; graine injectable ; series deterministes
 # Fichiers generes :
-#   - ai/tools/dice.gd (Dice, class_name DiceKit)
+#   - addons/mandelkrafter/ai/tools/dice.gd (Dice, class_name DiceKit)
 #   - tests/dicekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : dice_roll, dice_series
 # Commande : /dice
@@ -316,11 +316,11 @@ func explique() -> Array:
 	lignes.append("de a N faces, piece, pondere numerique ; graine injectable ; series deterministes")
 	lignes.append("tire via dice_roll : effectue l action principale du kit sur ses arguments")
 	lignes.append("traite la demande declaree puis restitue le resultat du kit")
-	lignes.append("commande /dice ; fichiers : ai/tools/dice.gd et tests/dicekit_test.gd")
+	lignes.append("commande /dice ; fichiers : addons/mandelkrafter/ai/tools/dice.gd et tests/dicekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/dice.gd", "tests/dicekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/dice.gd", "tests/dicekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -410,12 +410,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/dice.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/dice.gd" $core
 Write-FileUtf8 "tests/dicekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/dice.gd", "tests/dicekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/dice.gd", "tests/dicekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

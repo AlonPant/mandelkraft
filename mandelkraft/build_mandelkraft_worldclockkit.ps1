@@ -18,7 +18,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_worldclockkit'
 $NomFichierGD = 'world_clock.gd'
-$CheminGD = Join-Path $Repertoire 'core/time'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/core/time'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('world_clock.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

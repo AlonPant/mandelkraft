@@ -5364,7 +5364,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DotExport = @'
-# ai/tools/dot_export.gd - classe DotExport - Kit 484 dotexportkit - lot 49 - UTILITAIRES V2 - v1-2
+# addons/mandelkrafter/ai/tools/dot_export.gd - classe DotExport - Kit 484 dotexportkit - lot 49 - UTILITAIRES V2 - v1-2
 # DOT : graphe oriente ascii, noeuds, aretes, plafonds.
 class_name DotExport
 extends RefCounted
@@ -45205,7 +45205,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DownloadGuard = @'
-# ai/net/download_guard.gd - classe DownloadGuard - Kit 448 downloadguardkit - lot 45 - RESEAU LOCAL V3 - v1-2
+# addons/mandelkrafter/ai/net/download_guard.gd - classe DownloadGuard - Kit 448 downloadguardkit - lot 45 - RESEAU LOCAL V3 - v1-2
 # garde : hotes en liste blanche, taille max par URL, journal des decisions.
 class_name DownloadGuard
 extends RefCounted
@@ -45526,7 +45526,7 @@ Write-Host "[DOWNLOADGUARDKIT] v1-2 termine : module + test + verification OK - 
 # ========================================
 # Mandelkraft - volet 10 - kit 988/1000 - lot 99
 # build_mandelkraft_dpiscalekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : DpiScale - fichier : ai/core/dpi_scale.gd
+# Classe : DpiScale - fichier : addons/mandelkrafter/ai/core/dpi_scale.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -45541,7 +45541,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dpiscalekit'
 $NomFichierGD = 'dpi_scale.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dpi_scale.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -51367,7 +51367,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DragGhostKit = @'
-# ai/core/dragghostkit.gd - classe DragGhostKit - dragghostkit - OUTILS - v18b-2672
+# addons/mandelkrafter/ai/core/dragghostkit.gd - classe DragGhostKit - dragghostkit - OUTILS - v18b-2672
 # OUTILS : metier historique conserve en classe interne MetierDragGhostKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -52554,7 +52554,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/dragghostkit.gd" $DragGhostKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/dragghostkit.gd" $DragGhostKit
 Write-FileUtf8 "tests/dragghostkit_test.gd" $DragGhostKitTest
 
 $AllScripts = @($DragGhostKit, $DragGhostKitTest); $problemes = 0
@@ -56973,7 +56973,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DragSim = @'
-# ai/core/dragsimkit.gd - classe DragSim - dragsimkit - OUTILS - v18b-2861
+# addons/mandelkrafter/ai/core/dragsimkit.gd - classe DragSim - dragsimkit - OUTILS - v18b-2861
 # OUTILS : metier historique conserve en classe interne MetierDragSim,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -57514,7 +57514,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/dragsimkit.gd" $DragSim
+Write-FileUtf8 "addons/mandelkrafter/ai/core/dragsimkit.gd" $DragSim
 Write-FileUtf8 "tests/dragsimkit_test.gd" $DragSimTest
 
 $AllScripts = @($DragSim, $DragSimTest); $problemes = 0
@@ -72919,7 +72919,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15392 lot 1540 volet 154 : " + $
 # build_mandelkraft_drawbatchkit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1285 - lot 129. lotissement de dessin : fusions proposees, gains estimes, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : DrawBatch (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/draw_batch.gd
+# Classe GDScript : DrawBatch (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/draw_batch.gd
 # Evolutions v1.7 lues dans la fiche : complement de drawcallauditkit (audit) par le lotissement, fusions par meshmergkit, validation par perfregkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -72930,7 +72930,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "drawbatchkit"
 $Classe = "DrawBatch"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/draw_batch.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/draw_batch.gd"
 $NomFichierGd = "drawbatchkit.gd"
 $NomFichierTest = "drawbatchkit_test.gd"
 $RepertoireTst = "tests"
@@ -72969,7 +72969,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/draw_batch.gd - kit drawbatchkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/draw_batch.gd - kit drawbatchkit - v1.7
 _T_# lotissement de dessin : fusions proposees, gains estimes, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# DrawBatch - TOOLs : drawbatch_plan, drawbatch_report - plafond 64 entrees - longueur max 128
@@ -73743,7 +73743,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DrawCallAudit = @'
-# ai/tools/drawcall_audit.gd - classe DrawCallAudit - Kit 888 drawcallauditkit - lot 89 - RUNTIME - v9-888
+# addons/mandelkrafter/ai/tools/drawcall_audit.gd - classe DrawCallAudit - Kit 888 drawcallauditkit - lot 89 - RUNTIME - v9-888
 # # audit des draw calls : comptage par scene declaree, valeurs
 # # aberrantes, recommandations, rapport, tout en local, sans
 # # reseau.
@@ -78437,7 +78437,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DriftAlertKit = @'
-# ai/core/driftalertkit.gd - classe DriftAlertKit - driftalertkit - OUTILS - v18b-2632
+# addons/mandelkrafter/ai/core/driftalertkit.gd - classe DriftAlertKit - driftalertkit - OUTILS - v18b-2632
 # OUTILS : metier historique conserve en classe interne MetierDriftAlertKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -79624,7 +79624,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/driftalertkit.gd" $DriftAlertKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/driftalertkit.gd" $DriftAlertKit
 Write-FileUtf8 "tests/driftalertkit_test.gd" $DriftAlertKitTest
 
 $AllScripts = @($DriftAlertKit, $DriftAlertKitTest); $problemes = 0
@@ -79673,7 +79673,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DriftWatch = @'
-# ai/core/drift_watch.gd - classe DriftWatch - Kit 428 driftwatchkit - lot 43 - IA V5 - v1-2
+# addons/mandelkrafter/ai/core/drift_watch.gd - classe DriftWatch - Kit 428 driftwatchkit - lot 43 - IA V5 - v1-2
 # metriques par periode : moyenne par periode, alerte si ecart entre periodes depasse le seuil.
 class_name DriftWatch
 extends RefCounted
@@ -80042,7 +80042,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_droneportkit'
 $NomFichierGD = 'droneport.gd'
-$CheminGD = Join-Path $Repertoire 'physics/air'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physics/air'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('droneport.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -80473,7 +80473,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DropOldest = @'
-# tools/orchestration/drop_oldest.gd - classe DropOldest - Kit 1737 dropoldestkit - lot 174 - ORCHESTRATION - v18b-2736
+# addons/mandelkrafter/tools/orchestration/drop_oldest.gd - classe DropOldest - Kit 1737 dropoldestkit - lot 174 - ORCHESTRATION - v18b-2736
 # # regroupement des items en bacs nommes ou numeriques, sous-totaux et
 # # pointe de charge ; recalcul a chaque appel, aucun reseau.
 # v18b-2736 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -81013,7 +81013,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/orchestration/drop_oldest.gd" $DropOldest
+Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/drop_oldest.gd" $DropOldest
 Write-FileUtf8 "tests/dropoldestkit_test.gd" $DropOldestTest
 
 $AllScripts = @($DropOldest, $DropOldestTest); $problemes = 0
@@ -86180,7 +86180,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_drymigrkit'
 $NomFichierGD = 'drymigr.gd'
-$CheminGD = Join-Path $Repertoire 'data/recette'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/data/recette'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('drymigr.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -86612,7 +86612,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DryRun = @'
-# ai/core/dryrunkit.gd - classe DryRun - dryrunkit - QUALITE ET SECURITE - v18b-1145
+# addons/mandelkrafter/ai/core/dryrunkit.gd - classe DryRun - dryrunkit - QUALITE ET SECURITE - v18b-1145
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierDryRun,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -87211,7 +87211,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/dryrunkit.gd" $DryRun
+Write-FileUtf8 "addons/mandelkrafter/ai/core/dryrunkit.gd" $DryRun
 Write-FileUtf8 "tests/dryrunkit_test.gd" $DryRunTest
 
 $AllScripts = @($DryRun, $DryRunTest); $problemes = 0
@@ -87246,7 +87246,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_duckmixkit'
 $NomFichierGD = 'duckmix.gd'
-$CheminGD = Join-Path $Repertoire 'godot/spatial'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/godot/spatial'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('duckmix.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -91593,7 +91593,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DupCode = @'
-# ai/tools/dup_code.gd - classe DupCode - Kit 457 dupcodekit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
+# addons/mandelkrafter/ai/tools/dup_code.gd - classe DupCode - Kit 457 dupcodekit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
 # duplication : blocs normalises (trim + suppression des lignes vides et de commentaires), paires identiques, lecture seule.
 class_name DupCode
 extends RefCounted
@@ -91934,7 +91934,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DupeBoardKit = @'
-# ai/core/dupeboardkit.gd - classe DupeBoardKit - dupeboardkit - OUTILS - v18b-2623
+# addons/mandelkrafter/ai/core/dupeboardkit.gd - classe DupeBoardKit - dupeboardkit - OUTILS - v18b-2623
 # OUTILS : metier historique conserve en classe interne MetierDupeBoardKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -93113,7 +93113,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/dupeboardkit.gd" $DupeBoardKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/dupeboardkit.gd" $DupeBoardKit
 Write-FileUtf8 "tests/dupeboardkit_test.gd" $DupeBoardKitTest
 
 $AllScripts = @($DupeBoardKit, $DupeBoardKitTest); $problemes = 0
@@ -93152,7 +93152,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dupemapkit'
 $NomFichierGD = 'dupemap.gd'
-$CheminGD = Join-Path $Repertoire 'data/quality'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/data/quality'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dupemap.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -93999,7 +93999,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DupFile = @'
-# ai/core/dupfilekit.gd - classe DupFile - dupfilekit - DONNEES - v18b-1146
+# addons/mandelkrafter/ai/core/dupfilekit.gd - classe DupFile - dupfilekit - DONNEES - v18b-1146
 # DONNEES : metier historique conserve en classe interne MetierDupFile,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -94592,7 +94592,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/dupfilekit.gd" $DupFile
+Write-FileUtf8 "addons/mandelkrafter/ai/core/dupfilekit.gd" $DupFile
 Write-FileUtf8 "tests/dupfilekit_test.gd" $DupFileTest
 
 $AllScripts = @($DupFile, $DupFileTest); $problemes = 0

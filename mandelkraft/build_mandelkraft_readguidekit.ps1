@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ReadGuide = @'
-# ui/access/read_guide.gd - classe ReadGuide - Kit 1771 readguidekit - lot 178 - ACCESSIBILITE - v18b-2770
+# addons/mandelkrafter/ui/access/read_guide.gd - classe ReadGuide - Kit 1771 readguidekit - lot 178 - ACCESSIBILITE - v18b-2770
 # # chaine ordonnee d etapes : items relies dans l ordre, premiere et
 # # derniere etape mises en avant ; aucun reseau.
 # v18b-2770 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -509,7 +509,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/access/read_guide.gd" $ReadGuide
+Write-FileUtf8 "addons/mandelkrafter/ui/access/read_guide.gd" $ReadGuide
 Write-FileUtf8 "tests/readguidekit_test.gd" $ReadGuideTest
 
 $AllScripts = @($ReadGuide, $ReadGuideTest); $problemes = 0

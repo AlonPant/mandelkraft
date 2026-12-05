@@ -35,7 +35,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentFatigue = @'
-# ai/core/agent_fatigue.gd - classe AgentFatigue - Kit 473 agentfatiguekit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_fatigue.gd - classe AgentFatigue - Kit 473 agentfatiguekit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # fatigue : tours suivis, erreurs comptees, seuil de pause, reprise, horloge injectable.
 class_name AgentFatigue
 extends RefCounted

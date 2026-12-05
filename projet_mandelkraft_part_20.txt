@@ -13532,7 +13532,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bridgealarmkit'
 $NomFichierGD = 'bridgealarm.gd'
-$CheminGD = Join-Path $Repertoire 'net/bridge'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/bridge'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bridgealarm.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -13967,7 +13967,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bridgecostkit'
 $NomFichierGD = 'bridgecost.gd'
-$CheminGD = Join-Path $Repertoire 'net/bridge'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/bridge'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bridgecost.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -14402,7 +14402,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bridgediffkit'
 $NomFichierGD = 'bridgediff.gd'
-$CheminGD = Join-Path $Repertoire 'net/bridge'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/bridge'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bridgediff.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -14837,7 +14837,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bridgedrillkit'
 $NomFichierGD = 'bridgedrill.gd'
-$CheminGD = Join-Path $Repertoire 'net/bridge'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/bridge'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bridgedrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -15272,7 +15272,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bridgegaugekit'
 $NomFichierGD = 'bridgegauge.gd'
-$CheminGD = Join-Path $Repertoire 'net/bridge'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/bridge'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bridgegauge.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -15704,7 +15704,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Bridgehealth = @'
-# ai/core/bridgehealthkit.gd - classe Bridgehealth - bridgehealthkit - OUTILS - v18b-1070
+# addons/mandelkrafter/ai/core/bridgehealthkit.gd - classe Bridgehealth - bridgehealthkit - OUTILS - v18b-1070
 # OUTILS : metier historique conserve en classe interne MetierBridgehealth,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -16311,7 +16311,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/bridgehealthkit.gd" $Bridgehealth
+Write-FileUtf8 "addons/mandelkrafter/ai/core/bridgehealthkit.gd" $Bridgehealth
 Write-FileUtf8 "tests/bridgehealthkit_test.gd" $BridgehealthTest
 
 $AllScripts = @($Bridgehealth, $BridgehealthTest); $problemes = 0
@@ -16346,7 +16346,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bridgeledgerkit'
 $NomFichierGD = 'bridgeledger.gd'
-$CheminGD = Join-Path $Repertoire 'net/bridge'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/bridge'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bridgeledger.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -16781,7 +16781,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bridgemapkit'
 $NomFichierGD = 'bridgemap.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bridgemap.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -17216,7 +17216,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bridgeprobekit'
 $NomFichierGD = 'bridgeprobe.gd'
-$CheminGD = Join-Path $Repertoire 'net/bridge'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/bridge'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bridgeprobe.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -17651,7 +17651,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bridgerepairkit'
 $NomFichierGD = 'bridgerepair.gd'
-$CheminGD = Join-Path $Repertoire 'net/bridge'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/bridge'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bridgerepair.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -18086,7 +18086,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bridgeseedkit'
 $NomFichierGD = 'bridgeseed.gd'
-$CheminGD = Join-Path $Repertoire 'net/bridge'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/bridge'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bridgeseed.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -18521,7 +18521,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bridgewalkkit'
 $NomFichierGD = 'bridgewalk.gd'
-$CheminGD = Join-Path $Repertoire 'net/bridge'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/bridge'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bridgewalk.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

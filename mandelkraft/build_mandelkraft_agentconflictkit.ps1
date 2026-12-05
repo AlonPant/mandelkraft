@@ -35,7 +35,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentConflict = @'
-# ai/core/agent_conflict.gd - classe AgentConflict - Kit 479 agentconflictkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_conflict.gd - classe AgentConflict - Kit 479 agentconflictkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # conflits : deux agents visent le meme fichier ; arbitrage par priorite puis ordre ; verrous et journal.
 class_name AgentConflict
 extends RefCounted

@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dicteekit'
 $NomFichierGD = 'dictee.gd'
-$CheminGD = Join-Path $Repertoire 'ai/voice'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/voice'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dictee.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

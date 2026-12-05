@@ -2,7 +2,7 @@
 # build_mandelkraft_alloclivekit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1283 - lot 129. allocations a chaud : pointes par frame, coupables, plafonds, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AllocLive (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/alloc_live.gd
+# Classe GDScript : AllocLive (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/alloc_live.gd
 # Evolutions v1.7 lues dans la fiche : complement de allocspikekit (pointes) par le suivi continu, coupables par gdmemauditkit, plafonds par allocquotakit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "alloclivekit"
 $Classe = "AllocLive"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/alloc_live.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/alloc_live.gd"
 $NomFichierGd = "alloclivekit.gd"
 $NomFichierTest = "alloclivekit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/alloc_live.gd - kit alloclivekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/alloc_live.gd - kit alloclivekit - v1.7
 _T_# allocations a chaud : pointes par frame, coupables, plafonds, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# AllocLive - TOOLs : alloclive_watch, alloclive_report - plafond 128 entrees - longueur max 128

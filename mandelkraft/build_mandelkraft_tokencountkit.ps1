@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 42/100 - lot 5
 # build_mandelkraft_tokencountkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TokenCount - fichier : ai/tools/token_count.gd
+# Classe : TokenCount - fichier : addons/mandelkrafter/ai/tools/token_count.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_tokencountkit'
 $NomFichierGD = 'token_count.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('token_count.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -6,7 +6,7 @@
 # ============================================================
 # Role : constantes dupliquees ; valeurs declarees presentes dans plusieurs fichiers ; candidats de mutualisation
 # Fichiers generes :
-#   - ai/tools/const_pool.gd (ConstPool, class_name ConstPoolKit)
+#   - addons/mandelkrafter/ai/tools/const_pool.gd (ConstPool, class_name ConstPoolKit)
 #   - tests/constpoolkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : constpool_scan, constpool_report
 # Commande : /constpool
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("valeurs declarees presentes dans plusieurs fichiers ; candidats de mutualisation")
 	lignes.append("enregistre via constpool_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /constpool ; fichiers : ai/tools/const_pool.gd et tests/constpoolkit_test.gd")
+	lignes.append("commande /constpool ; fichiers : addons/mandelkrafter/ai/tools/const_pool.gd et tests/constpoolkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/const_pool.gd", "tests/constpoolkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/const_pool.gd", "tests/constpoolkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/const_pool.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/const_pool.gd" $core
 Write-FileUtf8 "tests/constpoolkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/const_pool.gd", "tests/constpoolkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/const_pool.gd", "tests/constpoolkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

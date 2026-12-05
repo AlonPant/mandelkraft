@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_earconkit'
 $NomFichierGD = 'earcon.gd'
-$CheminGD = Join-Path $Repertoire 'godot/spatial'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/godot/spatial'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('earcon.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

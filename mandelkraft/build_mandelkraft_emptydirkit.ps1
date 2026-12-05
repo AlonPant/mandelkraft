@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1362/1400 - lot 137
 # build_mandelkraft_emptydirkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : EmptyDir - fichier : ai/tools/empty_dir.gd
+# Classe : EmptyDir - fichier : addons/mandelkrafter/ai/tools/empty_dir.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_emptydirkit'
 $NomFichierGD = 'empty_dir.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('empty_dir.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

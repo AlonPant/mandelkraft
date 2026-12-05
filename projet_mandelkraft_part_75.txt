@@ -216,7 +216,7 @@ build_mandelkraft_ourquemouillerkit.ps1 : lignes 96657 a 97088
 # build_mandelkraft_onehandkit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1205 - lot 121. mode une main : portee des actions, zones de pouce, remap propose, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : OneHand (RefCounted, type strict, zero walrus). Fichier genere : ai/core/one_hand.gd
+# Classe GDScript : OneHand (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/one_hand.gd
 # Evolutions v1.7 lues dans la fiche : complement de keybindkit (raccourcis) par l'ergonomie tactile, gestes par touchgesturekit, cartes par touchmapkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -227,7 +227,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "onehandkit"
 $Classe = "OneHand"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/one_hand.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/one_hand.gd"
 $NomFichierGd = "onehandkit.gd"
 $NomFichierTest = "onehandkit_test.gd"
 $RepertoireTst = "tests"
@@ -266,7 +266,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/one_hand.gd - kit onehandkit - v1.7
+_T_# addons/mandelkrafter/ai/core/one_hand.gd - kit onehandkit - v1.7
 _T_# mode une main : portee des actions, zones de pouce, remap propose, rapport
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# OneHand - TOOLs : onehand_set, onehand_report - plafond 256 entrees - longueur max 128
@@ -6729,7 +6729,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/opaline/opalineseal.gd + do
 # ========================================
 # Mandelkraft - volet 14 - kit 1392/1400 - lot 140
 # build_mandelkraft_openauditkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : OpenAudit - fichier : ai/tools/open_audit.gd
+# Classe : OpenAudit - fichier : addons/mandelkrafter/ai/tools/open_audit.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -6744,7 +6744,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_openauditkit'
 $NomFichierGD = 'open_audit.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('open_audit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -7136,7 +7136,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_openlockkit'
 $NomFichierGD = 'openlock.gd'
-$CheminGD = Join-Path $Repertoire 'sec/locks'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/locks'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('openlock.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -7556,7 +7556,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1391/1400 - lot 140
 # build_mandelkraft_openmetricskit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : OpenMetrics - fichier : ai/tools/open_metrics.gd
+# Classe : OpenMetrics - fichier : addons/mandelkrafter/ai/tools/open_metrics.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -7571,7 +7571,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_openmetricskit'
 $NomFichierGD = 'open_metrics.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('open_metrics.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -7948,7 +7948,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1393/1400 - lot 140
 # build_mandelkraft_openreportkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : OpenReport - fichier : ai/tools/open_report.gd
+# Classe : OpenReport - fichier : addons/mandelkrafter/ai/tools/open_report.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -7963,7 +7963,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_openreportkit'
 $NomFichierGD = 'open_report.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('open_report.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -8341,7 +8341,7 @@ exit 0
 # build_mandelkraft_openroadkit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1295 - lot 130. feuille de route ouverte : propositions locales, arbitrage, priorites, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : OpenRoad (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/open_road.gd
+# Classe GDScript : OpenRoad (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/open_road.gd
 # Evolutions v1.7 lues dans la fiche : complement de roadmapguardkit (garde-fous) par l'ouverture, propositions par feedbacklogkit, arbitrage par votequorumkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -8352,7 +8352,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "openroadkit"
 $Classe = "OpenRoad"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/open_road.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/open_road.gd"
 $NomFichierGd = "openroadkit.gd"
 $NomFichierTest = "openroadkit_test.gd"
 $RepertoireTst = "tests"
@@ -8391,7 +8391,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/open_road.gd - kit openroadkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/open_road.gd - kit openroadkit - v1.7
 _T_# feuille de route ouverte : propositions locales, arbitrage, priorites, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# OpenRoad - TOOLs : openroad_propose, openroad_report - plafond 256 entrees - longueur max 128
@@ -22878,7 +22878,7 @@ Write-Host ("verification OK - 2 fichiers - kit 14992 lot 1500 volet 150 : " + $
 # build_mandelkraft_orbitstabkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1233 - lot 124. stabilite d'orbite : integration, derive, corrections douces, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : OrbitStab (RefCounted, type strict, zero walrus). Fichier genere : ai/core/orbit_stab.gd
+# Classe GDScript : OrbitStab (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/orbit_stab.gd
 # Evolutions v1.7 lues dans la fiche : complement de physstepkit (pas de simulation) par l'orbite, mesures par frametimekit, rejeux par physreplaykit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -22889,7 +22889,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "orbitstabkit"
 $Classe = "OrbitStab"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/orbit_stab.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/orbit_stab.gd"
 $NomFichierGd = "orbitstabkit.gd"
 $NomFichierTest = "orbitstabkit_test.gd"
 $RepertoireTst = "tests"
@@ -22928,7 +22928,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/orbit_stab.gd - kit orbitstabkit - v1.7
+_T_# addons/mandelkrafter/ai/core/orbit_stab.gd - kit orbitstabkit - v1.7
 _T_# stabilite d'orbite : integration, derive, corrections douces, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# OrbitStab - TOOLs : orbitstab_run, orbitstab_report - plafond 128 entrees - longueur max 128
@@ -23751,7 +23751,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_orbittoolkit'
 $NomFichierGD = 'orbit_tool.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('orbit_tool.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -24146,7 +24146,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_orbittrapkit'
 $NomFichierGD = 'orbit_trap.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('orbit_trap.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -40312,7 +40312,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $OrderChaosKit = @'
-# ai/core/orderchaoskit.gd - classe OrderChaosKit - orderchaoskit - QUALITE ET SECURITE - v18b-2686
+# addons/mandelkrafter/ai/core/orderchaoskit.gd - classe OrderChaosKit - orderchaoskit - QUALITE ET SECURITE - v18b-2686
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierOrderChaosKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -41544,7 +41544,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/orderchaoskit.gd" $OrderChaosKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/orderchaoskit.gd" $OrderChaosKit
 Write-FileUtf8 "tests/orderchaoskit_test.gd" $OrderChaosKitTest
 
 $AllScripts = @($OrderChaosKit, $OrderChaosKitTest); $problemes = 0
@@ -65943,7 +65943,7 @@ Write-Host "monolithe orpailleursealkit termine : orpailleursealkit r3 9182 (kit
 # ============================================================
 # Role : fichiers orphelins ; fichiers presents mais non references par le projet ; detection declaree ; jamais de suppression directe
 # Fichiers generes :
-#   - ai/tools/orphan_file.gd (OrphanFile, class_name OrphanFileKit)
+#   - addons/mandelkrafter/ai/tools/orphan_file.gd (OrphanFile, class_name OrphanFileKit)
 #   - tests/orphanfilekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : orphanfile_scan, orphanfile_report
 # Commande : /orphan
@@ -66249,11 +66249,11 @@ func explique() -> Array:
 	lignes.append("fichiers presents mais non references par le projet ; detection declaree ; jamais de suppression directe")
 	lignes.append("enregistre via orphanfile_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /orphan ; fichiers : ai/tools/orphan_file.gd et tests/orphanfilekit_test.gd")
+	lignes.append("commande /orphan ; fichiers : addons/mandelkrafter/ai/tools/orphan_file.gd et tests/orphanfilekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/orphan_file.gd", "tests/orphanfilekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/orphan_file.gd", "tests/orphanfilekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -66343,12 +66343,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/orphan_file.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/orphan_file.gd" $core
 Write-FileUtf8 "tests/orphanfilekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/orphan_file.gd", "tests/orphanfilekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/orphan_file.gd", "tests/orphanfilekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

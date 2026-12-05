@@ -2,7 +2,7 @@
 # build_mandelkraft_agentdrillkit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1270 - lot 127. drill d'agents : taches factices, echecs injectes, reprises, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AgentDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/agent_drill.gd
+# Classe GDScript : AgentDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/agent_drill.gd
 # Evolutions v1.7 lues dans la fiche : drills sur le principe de loopdrillkit et netdrillkit, echecs par faultinjectkit, reprises par stallrecoverkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "agentdrillkit"
 $Classe = "AgentDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/agent_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/agent_drill.gd"
 $NomFichierGd = "agentdrillkit.gd"
 $NomFichierTest = "agentdrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/agent_drill.gd - kit agentdrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/agent_drill.gd - kit agentdrillkit - v1.7
 _T_# drill d'agents : taches factices, echecs injectes, reprises, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# AgentDrill - TOOLs : agentdrill_run, agentdrill_report - plafond 128 entrees - longueur max 128

@@ -6,7 +6,7 @@
 # ============================================================
 # Role : graphe d imports ; dependances entre scripts GDScript declarees ; cycles detectes ; scripts les plus dependus
 # Fichiers generes :
-#   - ai/tools/import_graph.gd (ImportGraph, class_name ImportGraphKit)
+#   - addons/mandelkrafter/ai/tools/import_graph.gd (ImportGraph, class_name ImportGraphKit)
 #   - tests/importgraphkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : importgraph_build, importgraph_show
 # Commande : /importgraph
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("dependances entre scripts GDScript declarees ; cycles detectes ; scripts les plus dependus")
 	lignes.append("enregistre via importgraph_build : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /importgraph ; fichiers : ai/tools/import_graph.gd et tests/importgraphkit_test.gd")
+	lignes.append("commande /importgraph ; fichiers : addons/mandelkrafter/ai/tools/import_graph.gd et tests/importgraphkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/import_graph.gd", "tests/importgraphkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/import_graph.gd", "tests/importgraphkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/import_graph.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/import_graph.gd" $core
 Write-FileUtf8 "tests/importgraphkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/import_graph.gd", "tests/importgraphkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/import_graph.gd", "tests/importgraphkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

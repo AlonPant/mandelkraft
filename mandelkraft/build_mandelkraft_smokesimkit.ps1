@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1339/1400 - lot 134
 # build_mandelkraft_smokesimkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SmokeSim - fichier : ai/core/smoke_sim.gd
+# Classe : SmokeSim - fichier : addons/mandelkrafter/ai/core/smoke_sim.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_smokesimkit'
 $NomFichierGD = 'smoke_sim.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('smoke_sim.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

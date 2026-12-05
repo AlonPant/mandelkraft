@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 98/100 - lot 10
 # build_mandelkraft_tabulatekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Tabulate - fichier : ai/tools/tabulate.gd
+# Classe : Tabulate - fichier : addons/mandelkrafter/ai/tools/tabulate.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_tabulatekit'
 $NomFichierGD = 'tabulate.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('tabulate.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

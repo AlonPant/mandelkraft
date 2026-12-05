@@ -204,7 +204,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $A11yAudit = @'
-# ai/core/a11yauditkit.gd - classe A11yAudit - a11yauditkit - INTERFACE - v18b-1000
+# addons/mandelkrafter/ai/core/a11yauditkit.gd - classe A11yAudit - a11yauditkit - INTERFACE - v18b-1000
 # INTERFACE : metier historique conserve en classe interne MetierA11yAudit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -741,7 +741,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/a11yauditkit.gd" $A11yAudit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/a11yauditkit.gd" $A11yAudit
 Write-FileUtf8 "tests/a11yauditkit_test.gd" $A11yAuditTest
 
 $AllScripts = @($A11yAudit, $A11yAuditTest); $problemes = 0
@@ -762,7 +762,7 @@ Write-Host "[A11YAUDITKIT] v18b-1000 termine : module + test + verification OK -
 # build_mandelkraft_a11ydrillkit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1210 - lot 121. drill accessibilite : parcours clavier seul, lecteur seul, contraste eleve, rapport d'ecarts
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : A11yDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/a11y_drill.gd
+# Classe GDScript : A11yDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/a11y_drill.gd
 # Evolutions v1.7 lues dans la fiche : drills sur le principe de mobiledrillkit et audiodrillkit, parcours par walkthroughkit, ecarts par riskmapkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -773,7 +773,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "a11ydrillkit"
 $Classe = "A11yDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/a11y_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/a11y_drill.gd"
 $NomFichierGd = "a11ydrillkit.gd"
 $NomFichierTest = "a11ydrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -812,7 +812,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/a11y_drill.gd - kit a11ydrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/a11y_drill.gd - kit a11ydrillkit - v1.7
 _T_# drill accessibilite : parcours clavier seul, lecteur seul, contraste eleve, rapport d'ecarts
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# A11yDrill - TOOLs : a11ydrill_run, a11ydrill_report - plafond 128 entrees - longueur max 128
@@ -1632,7 +1632,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $A11yKey = @'
-# ui/access/a11y_key.gd - classe A11yKey - Kit 1779 a11ykeykit - lot 178 - ACCESSIBILITE - v18b-2778
+# addons/mandelkrafter/ui/access/a11y_key.gd - classe A11yKey - Kit 1779 a11ykeykit - lot 178 - ACCESSIBILITE - v18b-2778
 # # notation des items puis selection de la tete de liste (plafond
 # # CIBLE) ; recalcul pur a chaque appel, aucune donnee externe, aucun reseau.
 # v18b-2778 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -2191,7 +2191,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/access/a11y_key.gd" $A11yKey
+Write-FileUtf8 "addons/mandelkrafter/ui/access/a11y_key.gd" $A11yKey
 Write-FileUtf8 "tests/a11ykeykit_test.gd" $A11yKeyTest
 
 $AllScripts = @($A11yKey, $A11yKeyTest); $problemes = 0
@@ -2225,7 +2225,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $A11y = @'
-# ai/core/a11ykit.gd - classe A11y - a11ykit - QUALITE ET SECURITE - v18b-1001
+# addons/mandelkrafter/ai/core/a11ykit.gd - classe A11y - a11ykit - QUALITE ET SECURITE - v18b-1001
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierA11y,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -2791,7 +2791,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/a11ykit.gd" $A11y
+Write-FileUtf8 "addons/mandelkrafter/ai/core/a11ykit.gd" $A11y
 Write-FileUtf8 "tests/a11ykit_test.gd" $A11yTest
 
 $AllScripts = @($A11y, $A11yTest); $problemes = 0
@@ -2822,7 +2822,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $A11yLab = @'
-# tools/dev/a11y_lab.gd - classe A11yLab - Kit 1780 a11ylabkit - lot 178 - ACCESSIBILITE - v18b-2779
+# addons/mandelkrafter/tools/dev/a11y_lab.gd - classe A11yLab - Kit 1780 a11ylabkit - lot 178 - ACCESSIBILITE - v18b-2779
 # # regroupement des items en bacs nommes ou numeriques, sous-totaux et
 # # pointe de charge ; recalcul a chaque appel, aucun reseau.
 # v18b-2779 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -3362,7 +3362,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/dev/a11y_lab.gd" $A11yLab
+Write-FileUtf8 "addons/mandelkrafter/tools/dev/a11y_lab.gd" $A11yLab
 Write-FileUtf8 "tests/a11ylabkit_test.gd" $A11yLabTest
 
 $AllScripts = @($A11yLab, $A11yLabTest); $problemes = 0
@@ -3385,7 +3385,7 @@ Write-Host "[A11YLAB] v18b-2779 termine : module + test + verification OK - 13 T
 # build_mandelkraft_a11yprofilekit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1207 - lot 121. profils d'accessibilite : presets confort, vision, motricite, auditifs, export et partage local
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : A11yProfile (RefCounted, type strict, zero walrus). Fichier genere : ai/core/a11y_profile.gd
+# Classe GDScript : A11yProfile (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/a11y_profile.gd
 # Evolutions v1.7 lues dans la fiche : rassemble les reglages de colblindkit, dysfontkit, resteyekit et motionlesskit en profils, stockage par uiprofilekit, export par profileportkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -3396,7 +3396,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "a11yprofilekit"
 $Classe = "A11yProfile"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/a11y_profile.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/a11y_profile.gd"
 $NomFichierGd = "a11yprofilekit.gd"
 $NomFichierTest = "a11yprofilekit_test.gd"
 $RepertoireTst = "tests"
@@ -3435,7 +3435,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/a11y_profile.gd - kit a11yprofilekit - v1.7
+_T_# addons/mandelkrafter/ai/core/a11y_profile.gd - kit a11yprofilekit - v1.7
 _T_# profils d'accessibilite : presets confort, vision, motricite, auditifs, export et partage local
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# A11yProfile - TOOLs : a11yprofile_set, a11yprofile_export - plafond 256 entrees - longueur max 128
@@ -4207,7 +4207,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $A11ySim = @'
-# ai/core/a11ysimkit.gd - classe A11ySim - a11ysimkit - OUTILS - v18b-2864
+# addons/mandelkrafter/ai/core/a11ysimkit.gd - classe A11ySim - a11ysimkit - OUTILS - v18b-2864
 # OUTILS : metier historique conserve en classe interne MetierA11ySim,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -4748,7 +4748,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/a11ysimkit.gd" $A11ySim
+Write-FileUtf8 "addons/mandelkrafter/ai/core/a11ysimkit.gd" $A11ySim
 Write-FileUtf8 "tests/a11ysimkit_test.gd" $A11ySimTest
 
 $AllScripts = @($A11ySim, $A11ySimTest); $problemes = 0
@@ -9904,7 +9904,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Abbrev = @'
-# ai/core/abbrevkit.gd - classe Abbrev - abbrevkit - OUTILS - v18b-1002
+# addons/mandelkrafter/ai/core/abbrevkit.gd - classe Abbrev - abbrevkit - OUTILS - v18b-1002
 # OUTILS : metier historique conserve en classe interne MetierAbbrev,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -10511,7 +10511,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/abbrevkit.gd" $Abbrev
+Write-FileUtf8 "addons/mandelkrafter/ai/core/abbrevkit.gd" $Abbrev
 Write-FileUtf8 "tests/abbrevkit_test.gd" $AbbrevTest
 
 $AllScripts = @($Abbrev, $AbbrevTest); $problemes = 0
@@ -10540,7 +10540,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ABPrompt = @'
-# ai/tools/ab_prompt.gd - classe ABPrompt - Kit 826 abpromptkit - lot 83 - IA - v9-826
+# addons/mandelkrafter/ai/tools/ab_prompt.gd - classe ABPrompt - Kit 826 abpromptkit - lot 83 - IA - v9-826
 # # test A/B de prompts : variantes declarees, assignation alternee,
 # # metriques (longueur, latence, score), verdict, rapport, sans
 # # reseau.
@@ -26231,7 +26231,7 @@ Write-Host "monolithe acanthesealkit termine : acanthesealkit r3 11100 (kit 1010
 # ========================================
 # Mandelkraft - volet 15 - kit 1433/1500 - lot 144
 # build_mandelkraft_accentcolorkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : AccentColor - fichier : ai/tools/accent_color.gd
+# Classe : AccentColor - fichier : addons/mandelkrafter/ai/tools/accent_color.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -26246,7 +26246,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_accentcolorkit'
 $NomFichierGD = 'accent_color.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('accent_color.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -26635,7 +26635,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Acceptance = @'
-# ai/core/acceptancekit.gd - classe Acceptance - acceptancekit - QUALITE ET SECURITE - v18b-1003
+# addons/mandelkrafter/ai/core/acceptancekit.gd - classe Acceptance - acceptancekit - QUALITE ET SECURITE - v18b-1003
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierAcceptance,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -27242,7 +27242,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/acceptancekit.gd" $Acceptance
+Write-FileUtf8 "addons/mandelkrafter/ai/core/acceptancekit.gd" $Acceptance
 Write-FileUtf8 "tests/acceptancekit_test.gd" $AcceptanceTest
 
 $AllScripts = @($Acceptance, $AcceptanceTest); $problemes = 0
@@ -32391,7 +32391,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AccessMap = @'
-# ai/core/access_map.gd - classe AccessMap - Kit 837 accessmapkit - lot 84 - SECURITE - v9-837
+# addons/mandelkrafter/ai/core/access_map.gd - classe AccessMap - Kit 837 accessmapkit - lot 84 - SECURITE - v9-837
 # # cartographie des acces : matrice declaree (roles, ressources),
 # # detection d acces non prevu, journal des acces, rapport, tout
 # # en local, sans reseau.
@@ -46413,7 +46413,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AckLedgerKit = @'
-# ai/core/ackledgerkit.gd - classe AckLedgerKit - ackledgerkit - OUTILS - v18b-2654
+# addons/mandelkrafter/ai/core/ackledgerkit.gd - classe AckLedgerKit - ackledgerkit - OUTILS - v18b-2654
 # OUTILS : metier historique conserve en classe interne MetierAckLedgerKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -47645,7 +47645,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/ackledgerkit.gd" $AckLedgerKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ackledgerkit.gd" $AckLedgerKit
 Write-FileUtf8 "tests/ackledgerkit_test.gd" $AckLedgerKitTest
 
 $AllScripts = @($AckLedgerKit, $AckLedgerKitTest); $problemes = 0
@@ -52804,7 +52804,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_actionquotakit'
 $NomFichierGD = 'action_quota.gd'
-$CheminGD = Join-Path $Repertoire 'ai/safety'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/safety'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('action_quota.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -53199,7 +53199,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_actionreplaykit'
 $NomFichierGD = 'action_replay.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('action_replay.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -53580,7 +53580,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1353/1400 - lot 136
 # build_mandelkraft_activityfeedkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ActivityFeed - fichier : ai/tools/activity_feed.gd
+# Classe : ActivityFeed - fichier : addons/mandelkrafter/ai/tools/activity_feed.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -53595,7 +53595,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_activityfeedkit'
 $NomFichierGD = 'activity_feed.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('activity_feed.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -59104,7 +59104,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Adr = @'
-# ai/core/adrkit.gd - classe Adr - adrkit - OUTILS - v18b-1004
+# addons/mandelkrafter/ai/core/adrkit.gd - classe Adr - adrkit - OUTILS - v18b-1004
 # OUTILS : metier historique conserve en classe interne MetierAdr,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -59711,7 +59711,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/adrkit.gd" $Adr
+Write-FileUtf8 "addons/mandelkrafter/ai/core/adrkit.gd" $Adr
 Write-FileUtf8 "tests/adrkit_test.gd" $AdrTest
 
 $AllScripts = @($Adr, $AdrTest); $problemes = 0
@@ -59743,7 +59743,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Affine = @'
-# ai/core/affinekit.gd - classe Affine - affinekit - DONNEES - v18b-1005
+# addons/mandelkrafter/ai/core/affinekit.gd - classe Affine - affinekit - DONNEES - v18b-1005
 # DONNEES : metier historique conserve en classe interne MetierAffine,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -60353,7 +60353,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/affinekit.gd" $Affine
+Write-FileUtf8 "addons/mandelkrafter/ai/core/affinekit.gd" $Affine
 Write-FileUtf8 "tests/affinekit_test.gd" $AffineTest
 
 $AllScripts = @($Affine, $AffineTest); $problemes = 0
@@ -60384,7 +60384,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AfterChain = @'
-# tools/orchestration/after_chain.gd - classe AfterChain - Kit 1733 afterchainkit - lot 174 - ORCHESTRATION - v18b-2732
+# addons/mandelkrafter/tools/orchestration/after_chain.gd - classe AfterChain - Kit 1733 afterchainkit - lot 174 - ORCHESTRATION - v18b-2732
 # # chaine ordonnee d etapes : items relies dans l ordre, premiere et
 # # derniere etape mises en avant ; aucun reseau.
 # v18b-2732 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -60881,7 +60881,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/orchestration/after_chain.gd" $AfterChain
+Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/after_chain.gd" $AfterChain
 Write-FileUtf8 "tests/afterchainkit_test.gd" $AfterChainTest
 
 $AllScripts = @($AfterChain, $AfterChainTest); $problemes = 0
@@ -74622,7 +74622,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_agentauditkit'
 $NomFichierGD = 'agent_audit.gd'
-$CheminGD = Join-Path $Repertoire 'ai/safety'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/safety'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('agent_audit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -75035,7 +75035,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Agentcoach = @'
-# ai/core/agentcoachkit.gd - classe Agentcoach - agentcoachkit - IA ET AGENTS - v18b-1006
+# addons/mandelkrafter/ai/core/agentcoachkit.gd - classe Agentcoach - agentcoachkit - IA ET AGENTS - v18b-1006
 # IA ET AGENTS : metier historique conserve en classe interne MetierAgentcoach,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -75642,7 +75642,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/agentcoachkit.gd" $Agentcoach
+Write-FileUtf8 "addons/mandelkrafter/ai/core/agentcoachkit.gd" $Agentcoach
 Write-FileUtf8 "tests/agentcoachkit_test.gd" $AgentcoachTest
 
 $AllScripts = @($Agentcoach, $AgentcoachTest); $problemes = 0
@@ -75674,7 +75674,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentComm = @'
-# ai/core/agentcommkit.gd - classe AgentComm - agentcommkit - IA V2 - MULTI-AGENTS - v18b-1007
+# addons/mandelkrafter/ai/core/agentcommkit.gd - classe AgentComm - agentcommkit - IA V2 - MULTI-AGENTS - v18b-1007
 # IA V2 - MULTI-AGENTS : metier historique conserve en classe interne MetierAgentComm,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -76265,7 +76265,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/agentcommkit.gd" $AgentComm
+Write-FileUtf8 "addons/mandelkrafter/ai/core/agentcommkit.gd" $AgentComm
 Write-FileUtf8 "tests/agentcommkit_test.gd" $AgentCommTest
 
 $AllScripts = @($AgentComm, $AgentCommTest); $problemes = 0
@@ -76319,7 +76319,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentConflict = @'
-# ai/core/agent_conflict.gd - classe AgentConflict - Kit 479 agentconflictkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_conflict.gd - classe AgentConflict - Kit 479 agentconflictkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # conflits : deux agents visent le meme fichier ; arbitrage par priorite puis ordre ; verrous et journal.
 class_name AgentConflict
 extends RefCounted
@@ -76660,7 +76660,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Agentcore = @'
-# ai/core/agentcorekit.gd - classe Agentcore - agentcorekit - IA ET AGENTS - v18b-1008
+# addons/mandelkrafter/ai/core/agentcorekit.gd - classe Agentcore - agentcorekit - IA ET AGENTS - v18b-1008
 # IA ET AGENTS : metier historique conserve en classe interne MetierAgentcore,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -80183,7 +80183,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/agentcorekit.gd" $Agentcore
+Write-FileUtf8 "addons/mandelkrafter/ai/core/agentcorekit.gd" $Agentcore
 Write-FileUtf8 "tests/agentcorekit_test.gd" $AgentcoreTest
 
 $AllScripts = @($Agentcore, $AgentcoreTest); $problemes = 0
@@ -80204,7 +80204,7 @@ Write-Host "[AGENTCOREKIT] v18b-1008 termine : module + test + verification OK -
 # build_mandelkraft_agentdrillkit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1270 - lot 127. drill d'agents : taches factices, echecs injectes, reprises, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AgentDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/agent_drill.gd
+# Classe GDScript : AgentDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/agent_drill.gd
 # Evolutions v1.7 lues dans la fiche : drills sur le principe de loopdrillkit et netdrillkit, echecs par faultinjectkit, reprises par stallrecoverkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -80215,7 +80215,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "agentdrillkit"
 $Classe = "AgentDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/agent_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/agent_drill.gd"
 $NomFichierGd = "agentdrillkit.gd"
 $NomFichierTest = "agentdrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -80254,7 +80254,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/agent_drill.gd - kit agentdrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/agent_drill.gd - kit agentdrillkit - v1.7
 _T_# drill d'agents : taches factices, echecs injectes, reprises, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# AgentDrill - TOOLs : agentdrill_run, agentdrill_report - plafond 128 entrees - longueur max 128
@@ -81097,7 +81097,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentEtiquette = @'
-# ai/core/agent_etiquette.gd - classe AgentEtiquette - Kit 472 agentetiquettekit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_etiquette.gd - classe AgentEtiquette - Kit 472 agentetiquettekit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # etiquettes : regles declarees (longueur max, langue), verification des messages, rapport.
 class_name AgentEtiquette
 extends RefCounted
@@ -81437,7 +81437,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentExplain = @'
-# ai/core/agent_explain.gd - classe AgentExplain - Kit 478 agentexplainkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_explain.gd - classe AgentExplain - Kit 478 agentexplainkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # pourquoi : decision, outil, fichier ; format court, plafond de longueur, historique.
 class_name AgentExplain
 extends RefCounted
@@ -81778,7 +81778,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentFatigue = @'
-# ai/core/agent_fatigue.gd - classe AgentFatigue - Kit 473 agentfatiguekit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_fatigue.gd - classe AgentFatigue - Kit 473 agentfatiguekit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # fatigue : tours suivis, erreurs comptees, seuil de pause, reprise, horloge injectable.
 class_name AgentFatigue
 extends RefCounted
@@ -82129,7 +82129,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_agentguardkit'
 $NomFichierGD = 'agent_guard.gd'
-$CheminGD = Join-Path $Repertoire 'ai/safety'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/safety'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('agent_guard.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -82522,7 +82522,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentJournal = @'
-# ai/core/agentjournalkit.gd - classe AgentJournal - agentjournalkit - AUTONOMIE V2 - JOURNAL - v18b-1009
+# addons/mandelkrafter/ai/core/agentjournalkit.gd - classe AgentJournal - agentjournalkit - AUTONOMIE V2 - JOURNAL - v18b-1009
 # AUTONOMIE V2 - JOURNAL : metier historique conserve en classe interne MetierAgentJournal,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -83111,7 +83111,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/agentjournalkit.gd" $AgentJournal
+Write-FileUtf8 "addons/mandelkrafter/ai/core/agentjournalkit.gd" $AgentJournal
 Write-FileUtf8 "tests/agentjournalkit_test.gd" $AgentJournalTest
 
 $AllScripts = @($AgentJournal, $AgentJournalTest); $problemes = 0
@@ -83136,7 +83136,7 @@ Write-Host "[AGENTJOURNALKIT] v18b-1009 termine : module + test + verification O
 # ============================================================
 # Role : charge par agent ; taches en cours, capacite restante declaree ; equilibrage suggere jamais impose
 # Fichiers generes :
-#   - ai/core/agent_load.gd (AgentLoad, class_name AgentLoadKit)
+#   - addons/mandelkrafter/ai/core/agent_load.gd (AgentLoad, class_name AgentLoadKit)
 #   - tests/agentloadkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : agentload_show, agentload_rebalance
 # Commande : /agentload
@@ -83436,11 +83436,11 @@ func explique() -> Array:
 	lignes.append("taches en cours, capacite restante declaree ; equilibrage suggere jamais impose")
 	lignes.append("declare via agentload_show : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /agentload ; fichiers : ai/core/agent_load.gd et tests/agentloadkit_test.gd")
+	lignes.append("commande /agentload ; fichiers : addons/mandelkrafter/ai/core/agent_load.gd et tests/agentloadkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/agent_load.gd", "tests/agentloadkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/agent_load.gd", "tests/agentloadkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -83530,12 +83530,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/agent_load.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/agent_load.gd" $core
 Write-FileUtf8 "tests/agentloadkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/agent_load.gd", "tests/agentloadkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/agent_load.gd", "tests/agentloadkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -83581,7 +83581,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentMetrics = @'
-# ai/tools/agent_metrics.gd - classe AgentMetrics - Kit 476 agentmetricskit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/tools/agent_metrics.gd - classe AgentMetrics - Kit 476 agentmetricskit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # metriques : agent -> {tours, outils, erreurs, succes, duree_ms} ; comparaison et rapport.
 class_name AgentMetrics
 extends RefCounted
@@ -83917,7 +83917,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentOnboard = @'
-# ai/core/agent_onboard.gd - classe AgentOnboard - Kit 471 agentonboardkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_onboard.gd - classe AgentOnboard - Kit 471 agentonboardkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # brief : sections declarees (etat, conventions, tache), taille mesuree, plafond, minimal d abord.
 class_name AgentOnboard
 extends RefCounted
@@ -84237,7 +84237,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_agentpacekit'
 $NomFichierGD = 'agentpace.gd'
-$CheminGD = Join-Path $Repertoire 'ai/autonom'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/autonom'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('agentpace.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -84658,7 +84658,7 @@ exit 0
 # build_mandelkraft_agentpausekit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1267 - lot 127. pause d'agent : points de pause, reprise confirmee, etat fige, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AgentPause (RefCounted, type strict, zero walrus). Fichier genere : ai/core/agent_pause.gd
+# Classe GDScript : AgentPause (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/agent_pause.gd
 # Evolutions v1.7 lues dans la fiche : complement de interruptkit (interruptions) par la pause propre, etat par memsnapshotkit, reprise par resumepointkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -84669,7 +84669,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "agentpausekit"
 $Classe = "AgentPause"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/agent_pause.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/agent_pause.gd"
 $NomFichierGd = "agentpausekit.gd"
 $NomFichierTest = "agentpausekit_test.gd"
 $RepertoireTst = "tests"
@@ -84708,7 +84708,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/agent_pause.gd - kit agentpausekit - v1.7
+_T_# addons/mandelkrafter/ai/core/agent_pause.gd - kit agentpausekit - v1.7
 _T_# pause d'agent : points de pause, reprise confirmee, etat fige, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# AgentPause - TOOLs : agentpause_set, agentpause_resume - plafond 256 entrees - longueur max 128
@@ -85513,7 +85513,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_agentpermkit'
 $NomFichierGD = 'agent_perm.gd'
-$CheminGD = Join-Path $Repertoire 'ai/safety'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/safety'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('agent_perm.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -85895,7 +85895,7 @@ exit 0
 # build_mandelkraft_agentplankit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1261 - lot 127. plans d'agent : etapes, preconditions, livrables, points de controle, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AgentPlan (RefCounted, type strict, zero walrus). Fichier genere : ai/core/agent_plan.gd
+# Classe GDScript : AgentPlan (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/agent_plan.gd
 # Evolutions v1.7 lues dans la fiche : complement de goalstackkit (objectifs) par les plans executables, etapes par subtaskkit, controle par criteriakit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -85906,7 +85906,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "agentplankit"
 $Classe = "AgentPlan"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/agent_plan.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/agent_plan.gd"
 $NomFichierGd = "agentplankit.gd"
 $NomFichierTest = "agentplankit_test.gd"
 $RepertoireTst = "tests"
@@ -85945,7 +85945,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/agent_plan.gd - kit agentplankit - v1.7
+_T_# addons/mandelkrafter/ai/core/agent_plan.gd - kit agentplankit - v1.7
 _T_# plans d'agent : etapes, preconditions, livrables, points de controle, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# AgentPlan - TOOLs : agentplan_set, agentplan_report - plafond 256 entrees - longueur max 128
@@ -86736,7 +86736,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentQuiet = @'
-# ai/ui/agent_quiet.gd - classe AgentQuiet - Kit 477 agentquietkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/ui/agent_quiet.gd - classe AgentQuiet - Kit 477 agentquietkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # silence : categories (progres, rappels, details) muettes ou non, restauration, essentiel toujours affiche.
 class_name AgentQuiet
 extends RefCounted
@@ -87056,7 +87056,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Agentram = @'
-# ai/core/agentramkit.gd - classe Agentram - agentramkit - IA ET AGENTS - v18b-1010
+# addons/mandelkrafter/ai/core/agentramkit.gd - classe Agentram - agentramkit - IA ET AGENTS - v18b-1010
 # IA ET AGENTS : metier historique conserve en classe interne MetierAgentram,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -87663,7 +87663,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/agentramkit.gd" $Agentram
+Write-FileUtf8 "addons/mandelkrafter/ai/core/agentramkit.gd" $Agentram
 Write-FileUtf8 "tests/agentramkit_test.gd" $AgentramTest
 
 $AllScripts = @($Agentram, $AgentramTest); $problemes = 0
@@ -87695,7 +87695,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Agentrules = @'
-# ai/core/agentruleskit.gd - classe Agentrules - agentruleskit - IA ET AGENTS - v18b-1011
+# addons/mandelkrafter/ai/core/agentruleskit.gd - classe Agentrules - agentruleskit - IA ET AGENTS - v18b-1011
 # IA ET AGENTS : metier historique conserve en classe interne MetierAgentrules,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -88302,7 +88302,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/agentruleskit.gd" $Agentrules
+Write-FileUtf8 "addons/mandelkrafter/ai/core/agentruleskit.gd" $Agentrules
 Write-FileUtf8 "tests/agentruleskit_test.gd" $AgentrulesTest
 
 $AllScripts = @($Agentrules, $AgentrulesTest); $problemes = 0
@@ -88337,7 +88337,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_agentsandboxkit'
 $NomFichierGD = 'agent_sandbox.gd'
-$CheminGD = Join-Path $Repertoire 'ai/safety'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/safety'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('agent_sandbox.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -88739,7 +88739,7 @@ exit 0
 # build_mandelkraft_agentscratchkit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1265 - lot 127. brouillon d'agent : notes de travail, purge automatique, plafonds, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AgentScratch (RefCounted, type strict, zero walrus). Fichier genere : ai/core/agent_scratch.gd
+# Classe GDScript : AgentScratch (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/agent_scratch.gd
 # Evolutions v1.7 lues dans la fiche : complement de scratchpadkit (notes) par le brouillon d'agent, purge par userpurgekit, plafonds par ctxbudgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -88750,7 +88750,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "agentscratchkit"
 $Classe = "AgentScratch"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/agent_scratch.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/agent_scratch.gd"
 $NomFichierGd = "agentscratchkit.gd"
 $NomFichierTest = "agentscratchkit_test.gd"
 $RepertoireTst = "tests"
@@ -88789,7 +88789,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/agent_scratch.gd - kit agentscratchkit - v1.7
+_T_# addons/mandelkrafter/ai/core/agent_scratch.gd - kit agentscratchkit - v1.7
 _T_# brouillon d'agent : notes de travail, purge automatique, plafonds, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# AgentScratch - TOOLs : agentscratch_note, agentscratch_purge - plafond 256 entrees - longueur max 128
@@ -89592,7 +89592,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentShadow = @'
-# ai/core/agent_shadow.gd - classe AgentShadow - Kit 480 agentshadowkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_shadow.gd - classe AgentShadow - Kit 480 agentshadowkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # ombre : l agent ombre propose, l agent reel agit ; ecarts comptes, rapport, plafonds.
 class_name AgentShadow
 extends RefCounted
@@ -89943,7 +89943,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentShift = @'
-# ai/core/agent_shift.gd - classe AgentShift - Kit 474 agentshiftkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_shift.gd - classe AgentShift - Kit 474 agentshiftkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # shifts : nom, fenetre (debut, fin), plafond d agents ; rotation et journal ; horloge injectable.
 class_name AgentShift
 extends RefCounted
@@ -90307,7 +90307,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentTaskBoard = @'
-# ai/ui/agent_taskboard.gd - classe AgentTaskBoard - Kit 475 agenttaskboardkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/ui/agent_taskboard.gd - classe AgentTaskBoard - Kit 475 agenttaskboardkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # tableau : taches declarees (titre, agent, statut, progres), affichage plafonne, lecture seule.
 class_name AgentTaskBoard
 extends RefCounted
@@ -90616,7 +90616,7 @@ Write-Host "[AGENTTASKBOARDKIT] v1-2 termine : module + test + verification OK -
 # build_mandelkraft_agenttracekit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1269 - lot 127. trace d'agent : decisions, outils appeles, durees, export, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AgentTrace (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/agent_trace.gd
+# Classe GDScript : AgentTrace (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/agent_trace.gd
 # Evolutions v1.7 lues dans la fiche : complement de crewlogkit (equipes) par la trace individuelle, export par datadumpkit, durees par traceflowkit (voisin)
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -90627,7 +90627,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "agenttracekit"
 $Classe = "AgentTrace"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/agent_trace.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/agent_trace.gd"
 $NomFichierGd = "agenttracekit.gd"
 $NomFichierTest = "agenttracekit_test.gd"
 $RepertoireTst = "tests"
@@ -90666,7 +90666,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/agent_trace.gd - kit agenttracekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/agent_trace.gd - kit agenttracekit - v1.7
 _T_# trace d'agent : decisions, outils appeles, durees, export, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# AgentTrace - TOOLs : agenttrace_start, agenttrace_export - plafond 256 entrees - longueur max 128

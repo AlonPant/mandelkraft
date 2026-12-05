@@ -19,7 +19,7 @@
 #        if not bool(nw_res.get("ok", false)):
 #            return "ERROR: " + String(nw_res.get("error", ""))
 #        return "OK: " + String(nw_res.get("resultat", ""))
-#    "initials": (même pattern avec ai/tools/initials.gd)
+#    "initials": (même pattern avec addons/mandelkrafter/ai/tools/initials.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_wordskit-v1-0"

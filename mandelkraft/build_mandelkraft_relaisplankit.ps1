@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_relaisplankit'
 $NomFichierGD = 'relaisplan.gd'
-$CheminGD = Join-Path $Repertoire 'ai/deleg'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/deleg'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('relaisplan.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

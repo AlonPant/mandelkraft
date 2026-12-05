@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 208/300 - lot 21
 # build_mandelkraft_portpickkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PortPick - fichier : ai/core/port_pick.gd
+# Classe : PortPick - fichier : addons/mandelkrafter/ai/core/port_pick.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_portpickkit'
 $NomFichierGD = 'port_pick.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('port_pick.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

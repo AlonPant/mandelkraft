@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_icediffkit'
 $NomFichierGD = 'icediff.gd'
-$CheminGD = Join-Path $Repertoire 'io/cold'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/cold'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('icediff.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

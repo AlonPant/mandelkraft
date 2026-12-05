@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Panorama = @'
-# ai/tools/panorama.gd - classe Panorama - Kit 899 panoramakit - lot 90 - GOUVERNANCE - v9-899
+# addons/mandelkrafter/ai/tools/panorama.gd - classe Panorama - Kit 899 panoramakit - lot 90 - GOUVERNANCE - v9-899
 # # panorama des 900 : bilan complet des 900 monolithes (lots 81
 # # a 90 inclus) : inventaire declare (presence, tests, TOOLs,
 # # commandes, standards), couverture par lot, dettes restantes,

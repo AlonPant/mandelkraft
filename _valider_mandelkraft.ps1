@@ -121,13 +121,14 @@ if ($NbIndex -gt 0 -and $NbBlocs -gt 0) {
 # ---------------------------------------------------------------------------
 Write-Val ""
 Write-Val "[2/6] structure des monolithes" "Cyan"
-$RxHs1O = [regex]"(?m)@'(?=\r?\n)"
+$RxHs1O = [regex]"(?m)^@'(?=\r?\n)"
 $RxHs1F = [regex]"(?m)^'@\r?$"
-$RxHs2O = [regex]'(?m)@"(?=\r?\n)'
+$RxHs2O = [regex]'(?m)^@"(?=\r?\n)'
 $RxHs2F = [regex]'(?m)^"@\r?$'
 $RxSeg1 = [regex]"(?ms)@'\r?\n(.*?)\r?\n'@"
 $RxSeg2 = [regex]'(?ms)@"\r?\n(.*?)\r?\n"@'
 $RxWalrus = [regex]":="
+$RxWalrusValide = [regex]'^\s*(var|const)\s+[A-Za-z_][A-Za-z0-9_]*\s*(:\s*[A-Za-z_][A-Za-z0-9_<>\[\], .]*)?\s*:='
 $RxNonAscii = [regex]"[^\x00-\x7F]"
 $RxClass = [regex]"(?m)^class_name\s+([A-Za-z0-9_]+)"
 $Classes = @{}
@@ -147,7 +148,7 @@ foreach ($m in $Monos) {
         $c = $seg.Groups[1].Value
         if ($RxNonAscii.IsMatch($c)) { Err "GDScript non ascii dans $($m.Name)" }
         foreach ($l in ($c -split "\r?\n")) {
-            if ($RxWalrus.IsMatch($l) -and -not $l.TrimStart().StartsWith("#")) {
+            if ($RxWalrus.IsMatch($l) -and -not $RxWalrusValide.IsMatch($l) -and -not $l.TrimStart().StartsWith("#")) {
                 Err "walrus := dans le GDScript de $($m.Name)"
                 break
             }
@@ -157,7 +158,7 @@ foreach ($m in $Monos) {
         $c = $seg.Groups[1].Value
         if ($RxNonAscii.IsMatch($c)) { Err "GDScript non ascii dans $($m.Name)" }
         foreach ($l in ($c -split "\r?\n")) {
-            if ($RxWalrus.IsMatch($l) -and -not $l.TrimStart().StartsWith("#")) {
+            if ($RxWalrus.IsMatch($l) -and -not $RxWalrusValide.IsMatch($l) -and -not $l.TrimStart().StartsWith("#")) {
                 Err "walrus := dans le GDScript de $($m.Name)"
                 break
             }
@@ -173,7 +174,7 @@ foreach ($m in $Monos) {
     }
     if (($Nb % 2000) -eq 0) { Write-Val "       ... $($Nb)/$($Monos.Count) monolithes analyses" }
 }
-Write-Val "[OK] here-strings, ascii et walrus verifies sur $($Monos.Count) monolithes."
+Write-Val "[OK] here-strings, ascii et walrus verifies sur $($Monos.Count) monolithes (affectation var/const := admise, Godot 4)."
 $ScnegenClasses = @{}
 foreach ($m in ($Monos | Where-Object { $_.Name -like "build_mandelkraft_scnegen*.ps1" })) {
     $txt = [System.IO.File]::ReadAllText($m.FullName)
@@ -213,7 +214,7 @@ if (Test-Path -LiteralPath $CibleSocle) {
     } else {
         Write-Val "[OK] pas d'arbre mandelkraft\mandelkraft."
     }
-    $GdRacine = @(Get-ChildItem -LiteralPath $CibleSocle -File -Filter "*.gd" -ErrorAction SilentlyContinue)
+    $GdRacine = @(Get-ChildItem -LiteralPath $CibleSocle -File -Filter "*.gd" -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "main.gd" })
     if ($GdRacine.Count -gt 0) {
         Err "$($GdRacine.Count) .gd nu(x) a la racine du projet : $($GdRacine[0].Name)..."
     } else {
@@ -263,16 +264,37 @@ Write-Val "[6/6] tests" "Cyan"
 if (Test-Path -LiteralPath (Join-Path $CibleSocle "tests")) {
     $Tests = @(Get-ChildItem -LiteralPath (Join-Path $CibleSocle "tests") -File -Filter "*_test.gd" -ErrorAction SilentlyContinue)
     Write-Val "[INFO] $($Tests.Count) test(s) dans tests\."
+    $Classes = @{}
+    @(Get-ChildItem -LiteralPath $CibleSocle -Recurse -File -Filter "*.gd" -ErrorAction SilentlyContinue | Where-Object { $_.DirectoryName -notlike "*\tests" }) | ForEach-Object {
+        foreach ($m in [regex]::Matches((@(Get-Content -LiteralPath $_.FullName -TotalCount 40 -ErrorAction SilentlyContinue) -join "`n"), "(?m)^\s*class_name\s+([A-Za-z_][A-Za-z0-9_]*)")) {
+            $Classes[$m.Groups[1].Value] = $_.FullName
+        }
+    }
+    Write-Val "[INFO] $($Classes.Count) classe(s) class_name indexee(s) dans le projet."
     $Orphelins = 0
     foreach ($t in $Tests) {
         $base = $t.BaseName
         if ($base.EndsWith("_test")) { $base = $base.Substring(0, $base.Length - 5) }
-        $module = Join-Path $CibleSocle "tests\$base.gd"
-        if (-not (Test-Path -LiteralPath $module)) {
-            $trouve = @(Get-ChildItem -LiteralPath $CibleSocle -Recurse -File -Filter "$base.gd" -ErrorAction SilentlyContinue | Where-Object { $_.DirectoryName -notlike "*\tests" })
-            if ($trouve.Count -eq 0) {
-                Err "test orphelin : tests\$($t.Name) (module $base.gd introuvable)"
-                $Orphelins++
+        $contenu = Get-Content -LiteralPath $t.FullName -Raw -ErrorAction SilentlyContinue
+        $trouve = $false
+        foreach ($r in (@([regex]::Matches($contenu, "res://([A-Za-z0-9_./\-]+\.gd)") | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique))) {
+            if (Test-Path -LiteralPath (Join-Path $CibleSocle $r)) { $trouve = $true; break }
+        }
+        if (-not $trouve) {
+            $candidats = @([regex]::Matches($contenu, "([A-Z][A-Za-z0-9_]*)\.new\(") | ForEach-Object { $_.Groups[1].Value })
+            $candidats += @([regex]::Matches($contenu, ":\s*([A-Z][A-Za-z0-9_]*)\s*=") | ForEach-Object { $_.Groups[1].Value })
+            foreach ($c in ($candidats | Select-Object -Unique)) {
+                if ($c -and $Classes.ContainsKey($c)) { $trouve = $true; break }
+            }
+        }
+        if (-not $trouve) {
+            $module = Join-Path $CibleSocle "tests\$base.gd"
+            if (-not (Test-Path -LiteralPath $module)) {
+                $fichierModule = @(Get-ChildItem -LiteralPath $CibleSocle -Recurse -File -Filter "$base.gd" -ErrorAction SilentlyContinue | Where-Object { $_.DirectoryName -notlike "*\tests" })
+                if ($fichierModule.Count -eq 0) {
+                    Err "test orphelin : tests\$($t.Name) (module $base.gd introuvable)"
+                    $Orphelins++
+                }
             }
         }
     }

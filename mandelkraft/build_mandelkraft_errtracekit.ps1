@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1417/1500 - lot 142
 # build_mandelkraft_errtracekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ErrTrace - fichier : ai/tools/err_trace.gd
+# Classe : ErrTrace - fichier : addons/mandelkrafter/ai/tools/err_trace.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_errtracekit'
 $NomFichierGD = 'err_trace.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('err_trace.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

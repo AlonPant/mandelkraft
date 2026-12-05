@@ -13516,7 +13516,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15856 lot 1586 volet 159 : " + $
 # ========================================
 # Mandelkraft - volet 15 - kit 1444/1500 - lot 145
 # build_mandelkraft_ropechainkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RopeChain - fichier : ai/core/rope_chain.gd
+# Classe : RopeChain - fichier : addons/mandelkrafter/ai/core/rope_chain.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -13531,7 +13531,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ropechainkit'
 $NomFichierGD = 'rope_chain.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('rope_chain.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -13923,7 +13923,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ropedrillkit'
 $NomFichierGD = 'ropedrill.gd'
-$CheminGD = Join-Path $Repertoire 'physics/rope'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physics/rope'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ropedrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -14348,7 +14348,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ropephyskit'
 $NomFichierGD = 'ropephys.gd'
-$CheminGD = Join-Path $Repertoire 'physics/rope'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physics/rope'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ropephys.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -14770,7 +14770,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ropetensionkit'
 $NomFichierGD = 'ropetension.gd'
-$CheminGD = Join-Path $Repertoire 'physics/rope'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physics/rope'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ropetension.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -30257,7 +30257,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_rotadutykit'
 $NomFichierGD = 'rotaduty.gd'
-$CheminGD = Join-Path $Repertoire 'net/svc'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/svc'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('rotaduty.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -30686,7 +30686,7 @@ exit 0
 #        injectable), garde N generations, verifie qu une cle
 #        est bien la cle active.
 # Fichiers generes :
-#   - ai/core/rotakey.gd    (RotaKey, class_name RotaKeyKit)
+#   - addons/mandelkrafter/ai/core/rotakey.gd    (RotaKey, class_name RotaKeyKit)
 #   - tests/rotakey_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : rotakey_active, rotakey_rotation
 # Commande : /rotakey
@@ -30797,7 +30797,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "rotakeykit", "version": "1.3", "classe": "RotaKeyKit", "fichiers": ["ai/core/rotakey.gd", "tests/rotakey_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "rotakeykit", "version": "1.3", "classe": "RotaKeyKit", "fichiers": ["addons/mandelkrafter/ai/core/rotakey.gd", "tests/rotakey_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -30917,12 +30917,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/rotakey.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/rotakey.gd" $core
 Write-FileUtf8 "tests/rotakey_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/rotakey.gd", "tests/rotakey_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/rotakey.gd", "tests/rotakey_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -30957,7 +30957,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_rotasecretkit'
 $NomFichierGD = 'rota_secret.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('rota_secret.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -31353,7 +31353,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $RotAudit = @'
-# ai/core/rotauditkit.gd - classe RotAudit - rotauditkit - QUALITE ET SECURITE - v18b-2834
+# addons/mandelkrafter/ai/core/rotauditkit.gd - classe RotAudit - rotauditkit - QUALITE ET SECURITE - v18b-2834
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierRotAudit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -31894,7 +31894,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/rotauditkit.gd" $RotAudit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/rotauditkit.gd" $RotAudit
 Write-FileUtf8 "tests/rotauditkit_test.gd" $RotAuditTest
 
 $AllScripts = @($RotAudit, $RotAuditTest); $problemes = 0
@@ -45823,7 +45823,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_routauditkit'
 $NomFichierGD = 'routaudit.gd'
-$CheminGD = Join-Path $Repertoire 'ai/habitudes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/habitudes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('routaudit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -46258,7 +46258,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_routclockkit'
 $NomFichierGD = 'routclock.gd'
-$CheminGD = Join-Path $Repertoire 'ai/habitudes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/habitudes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('routclock.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -46693,7 +46693,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_routdrillkit'
 $NomFichierGD = 'routdrill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/habitudes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/habitudes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('routdrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -49161,7 +49161,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_routledgerkit'
 $NomFichierGD = 'routledger.gd'
-$CheminGD = Join-Path $Repertoire 'ai/habitudes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/habitudes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('routledger.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -49596,7 +49596,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_routslotkit'
 $NomFichierGD = 'routslot.gd'
-$CheminGD = Join-Path $Repertoire 'ai/habitudes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/habitudes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('routslot.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -50031,7 +50031,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_routwheelkit'
 $NomFichierGD = 'routwheel.gd'
-$CheminGD = Join-Path $Repertoire 'ai/habitudes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/habitudes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('routwheel.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -50459,7 +50459,7 @@ exit 0
 #        primaire : lignes ajoutees, supprimees, modifiees (avec
 #        les champs changes), bilan compte, cle primaire obligatoire.
 # Fichiers generes :
-#   - ai/core/row_diff.gd    (RowDiff, class_name RowdiffKit)
+#   - addons/mandelkrafter/ai/core/row_diff.gd    (RowDiff, class_name RowdiffKit)
 #   - tests/row_diff_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : rowdiff_compare, rowdiff_bilan
 # Commande : /rowdiff
@@ -50572,7 +50572,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "rowdiffkit", "version": "1.3", "classe": "RowdiffKit", "fichiers": ["ai/core/row_diff.gd", "tests/row_diff_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "rowdiffkit", "version": "1.3", "classe": "RowdiffKit", "fichiers": ["addons/mandelkrafter/ai/core/row_diff.gd", "tests/row_diff_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -50679,12 +50679,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/row_diff.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/row_diff.gd" $core
 Write-FileUtf8 "tests/row_diff_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/row_diff.gd", "tests/row_diff_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/row_diff.gd", "tests/row_diff_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -50720,7 +50720,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $RowFold = @'
-# ai/core/rowfoldkit.gd - classe RowFold - rowfoldkit - OUTILS - v18b-2840
+# addons/mandelkrafter/ai/core/rowfoldkit.gd - classe RowFold - rowfoldkit - OUTILS - v18b-2840
 # OUTILS : metier historique conserve en classe interne MetierRowFold,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -51261,7 +51261,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/rowfoldkit.gd" $RowFold
+Write-FileUtf8 "addons/mandelkrafter/ai/core/rowfoldkit.gd" $RowFold
 Write-FileUtf8 "tests/rowfoldkit_test.gd" $RowFoldTest
 
 $AllScripts = @($RowFold, $RowFoldTest); $problemes = 0
@@ -51296,7 +51296,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $RowGroup = @'
-# ui/core/row_group.gd - classe RowGroup - Kit 1713 rowgroupkit - lot 172 - INTERFACE - v18b-2712
+# addons/mandelkrafter/ui/core/row_group.gd - classe RowGroup - Kit 1713 rowgroupkit - lot 172 - INTERFACE - v18b-2712
 # # regroupement des items en bacs nommes ou numeriques, sous-totaux et
 # # pointe de charge ; recalcul a chaque appel, aucun reseau.
 # v18b-2712 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -51836,7 +51836,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/core/row_group.gd" $RowGroup
+Write-FileUtf8 "addons/mandelkrafter/ui/core/row_group.gd" $RowGroup
 Write-FileUtf8 "tests/rowgroupkit_test.gd" $RowGroupTest
 
 $AllScripts = @($RowGroup, $RowGroupTest); $problemes = 0
@@ -51873,7 +51873,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $RowLineageKit = @'
-# ai/core/rowlineagekit.gd - classe RowLineageKit - rowlineagekit - OUTILS - v18b-2626
+# addons/mandelkrafter/ai/core/rowlineagekit.gd - classe RowLineageKit - rowlineagekit - OUTILS - v18b-2626
 # OUTILS : metier historique conserve en classe interne MetierRowLineageKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -53076,7 +53076,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/rowlineagekit.gd" $RowLineageKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/rowlineagekit.gd" $RowLineageKit
 Write-FileUtf8 "tests/rowlineagekit_test.gd" $RowLineageKitTest
 
 $AllScripts = @($RowLineageKit, $RowLineageKitTest); $problemes = 0
@@ -53101,7 +53101,7 @@ Write-Host "[ROWLINEAGEKIT] v18b-2626 termine : module + test + verification OK 
 # build_mandelkraft_rtlguardkit.ps1 v1.7 - localisation v3 - texte et formats
 # Fiche 1213 - lot 122. ecritures de droite a gauche : miroir des mises en page, melanges de directions, audit, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : RtlGuard (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/rtl_guard.gd
+# Classe GDScript : RtlGuard (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/rtl_guard.gd
 # Evolutions v1.7 lues dans la fiche : complement de responsivekit (mises en page) par le miroir, panneaux par panelayoutkit, audit par layoutlockkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -53112,7 +53112,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "rtlguardkit"
 $Classe = "RtlGuard"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/rtl_guard.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/rtl_guard.gd"
 $NomFichierGd = "rtlguardkit.gd"
 $NomFichierTest = "rtlguardkit_test.gd"
 $RepertoireTst = "tests"
@@ -53151,7 +53151,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/rtl_guard.gd - kit rtlguardkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/rtl_guard.gd - kit rtlguardkit - v1.7
 _T_# ecritures de droite a gauche : miroir des mises en page, melanges de directions, audit, rapport
 _T_# Volet 13, lot 122 : localisation v3 - texte et formats
 _T_# RtlGuard - TOOLs : rtlguard_audit, rtlguard_set - plafond 96 entrees - longueur max 128
@@ -53968,7 +53968,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $RttLedger = @'
-# net/monitor/rtt_ledger.gd - classe RttLedger - Kit 1753 rttledgerkit - lot 176 - RESEAU - v18b-2752
+# addons/mandelkrafter/net/monitor/rtt_ledger.gd - classe RttLedger - Kit 1753 rttledgerkit - lot 176 - RESEAU - v18b-2752
 # # comparaison binaire : deux jeux separes par # ou couples x-y ; les
 # # ecarts sont classes puis bilan final ; aucun reseau.
 # v18b-2752 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -54487,7 +54487,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "net/monitor/rtt_ledger.gd" $RttLedger
+Write-FileUtf8 "addons/mandelkrafter/net/monitor/rtt_ledger.gd" $RttLedger
 Write-FileUtf8 "tests/rttledgerkit_test.gd" $RttLedgerTest
 
 $AllScripts = @($RttLedger, $RttLedgerTest); $problemes = 0
@@ -64770,7 +64770,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $RunGate = @'
-# tools/orchestration/run_gate.gd - classe RunGate - Kit 1738 rungatekit - lot 174 - ORCHESTRATION - v18b-2737
+# addons/mandelkrafter/tools/orchestration/run_gate.gd - classe RunGate - Kit 1738 rungatekit - lot 174 - ORCHESTRATION - v18b-2737
 # # filtrage d items par marqueurs texte (MARKS) ; conserves versus
 # # grades alternatifs classes par categorie ; aucun reseau.
 # v18b-2737 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -65300,7 +65300,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/orchestration/run_gate.gd" $RunGate
+Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/run_gate.gd" $RunGate
 Write-FileUtf8 "tests/rungatekit_test.gd" $RunGateTest
 
 $AllScripts = @($RunGate, $RunGateTest); $problemes = 0
@@ -65330,7 +65330,7 @@ Write-Host "[RUNGATE] v18b-2737 termine : module + test + verification OK - 13 T
 #        consommation declaree, quota depasse refuse, remise a
 #        zero du budget, quota restant, quota invalide refuse.
 # Fichiers generes :
-#   - ai/core/run_quota.gd    (RunQuota, class_name Runquotakit)
+#   - addons/mandelkrafter/ai/core/run_quota.gd    (RunQuota, class_name Runquotakit)
 #   - tests/run_quota_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : runquota_consomme, runquota_restant
 # Commande : /runquota
@@ -65421,7 +65421,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "runquotakit", "version": "1.3", "classe": "Runquotakit", "fichiers": ["ai/core/run_quota.gd", "tests/run_quota_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "runquotakit", "version": "1.3", "classe": "Runquotakit", "fichiers": ["addons/mandelkrafter/ai/core/run_quota.gd", "tests/run_quota_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -65530,12 +65530,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/run_quota.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/run_quota.gd" $core
 Write-FileUtf8 "tests/run_quota_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/run_quota.gd", "tests/run_quota_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/run_quota.gd", "tests/run_quota_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

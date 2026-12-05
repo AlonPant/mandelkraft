@@ -2,7 +2,7 @@
 # build_mandelkraft_spawnmarkerkit.ps1 v1.7 - editeur de niveaux v2 - construction du monde
 # Fiche 1225 - lot 123. marqueurs : points d'apparition, conditions, plafonds, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : SpawnMarker (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/spawn_marker.gd
+# Classe GDScript : SpawnMarker (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/spawn_marker.gd
 # Evolutions v1.7 lues dans la fiche : complement de objectspawnkit (appareils) par les marqueurs, conditions par triggerkit, plafonds par nodebudgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "spawnmarkerkit"
 $Classe = "SpawnMarker"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/spawn_marker.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/spawn_marker.gd"
 $NomFichierGd = "spawnmarkerkit.gd"
 $NomFichierTest = "spawnmarkerkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/spawn_marker.gd - kit spawnmarkerkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/spawn_marker.gd - kit spawnmarkerkit - v1.7
 _T_# marqueurs : points d'apparition, conditions, plafonds, rapport
 _T_# Volet 13, lot 123 : editeur de niveaux v2 - construction du monde
 _T_# SpawnMarker - TOOLs : spawnmarker_set, spawnmarker_report - plafond 256 entrees - longueur max 128

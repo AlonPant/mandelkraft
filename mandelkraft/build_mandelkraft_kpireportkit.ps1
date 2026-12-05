@@ -9,7 +9,7 @@
 #        et unite, statut atteint / rate, rapport trie manuellement
 #        (pires d abord), KPI inconnu refuse, plafond de KPI.
 # Fichiers generes :
-#   - ai/core/kpi_report.gd    (KpiReport, class_name KpireportKit)
+#   - addons/mandelkrafter/ai/core/kpi_report.gd    (KpiReport, class_name KpireportKit)
 #   - tests/kpi_report_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : kpireport_kpi, kpireport_rapport
 # Commande : /kpireport
@@ -115,7 +115,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "kpireportkit", "version": "1.3", "classe": "KpireportKit", "fichiers": ["ai/core/kpi_report.gd", "tests/kpi_report_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "kpireportkit", "version": "1.3", "classe": "KpireportKit", "fichiers": ["addons/mandelkrafter/ai/core/kpi_report.gd", "tests/kpi_report_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -230,12 +230,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/kpi_report.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/kpi_report.gd" $core
 Write-FileUtf8 "tests/kpi_report_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/kpi_report.gd", "tests/kpi_report_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/kpi_report.gd", "tests/kpi_report_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

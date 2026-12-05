@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_secdiffkit'
 $NomFichierGD = 'secdiff.gd'
-$CheminGD = Join-Path $Repertoire 'sec/final'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/final'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('secdiff.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

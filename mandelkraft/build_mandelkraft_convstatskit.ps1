@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ConvStatsKit = @'
-# ai/core/convstatskit.gd - classe ConvStatsKit - convstatskit - PILOTAGE - v18b-2605
+# addons/mandelkrafter/ai/core/convstatskit.gd - classe ConvStatsKit - convstatskit - PILOTAGE - v18b-2605
 # PILOTAGE : metier historique conserve en classe interne MetierConvStatsKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1248,7 +1248,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/convstatskit.gd" $ConvStatsKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/convstatskit.gd" $ConvStatsKit
 Write-FileUtf8 "tests/convstatskit_test.gd" $ConvStatsKitTest
 
 $AllScripts = @($ConvStatsKit, $ConvStatsKitTest); $problemes = 0

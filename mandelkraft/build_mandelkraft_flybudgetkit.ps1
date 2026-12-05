@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_flybudgetkit'
 $NomFichierGD = 'flybudget.gd'
-$CheminGD = Join-Path $Repertoire 'phys/fly'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/phys/fly'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('flybudget.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

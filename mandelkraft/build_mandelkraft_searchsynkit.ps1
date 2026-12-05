@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1305/1400 - lot 131
 # build_mandelkraft_searchsynkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SearchSyn - fichier : ai/tools/search_syn.gd
+# Classe : SearchSyn - fichier : addons/mandelkrafter/ai/tools/search_syn.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_searchsynkit'
 $NomFichierGD = 'search_syn.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('search_syn.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

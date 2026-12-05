@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 47/100 - lot 5
 # build_mandelkraft_halluciguardkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HalluciGuard - fichier : ai/tools/halluci_guard.gd
+# Classe : HalluciGuard - fichier : addons/mandelkrafter/ai/tools/halluci_guard.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_halluciguardkit'
 $NomFichierGD = 'halluci_guard.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('halluci_guard.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

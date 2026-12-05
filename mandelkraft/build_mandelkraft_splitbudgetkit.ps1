@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_splitbudgetkit'
 $NomFichierGD = 'splitbudget.gd'
-$CheminGD = Join-Path $Repertoire 'core/pacing'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/core/pacing'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('splitbudget.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

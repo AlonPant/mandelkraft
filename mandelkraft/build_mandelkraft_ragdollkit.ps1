@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1447/1500 - lot 145
 # build_mandelkraft_ragdollkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Ragdoll - fichier : ai/core/ragdoll.gd
+# Classe : Ragdoll - fichier : addons/mandelkrafter/ai/core/ragdoll.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ragdollkit'
 $NomFichierGD = 'ragdoll.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ragdoll.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 989/1000 - lot 99
 # build_mandelkraft_safeareakit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SafeArea - fichier : ai/core/safe_area.gd
+# Classe : SafeArea - fichier : addons/mandelkrafter/ai/core/safe_area.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_safeareakit'
 $NomFichierGD = 'safe_area.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('safe_area.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

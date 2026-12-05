@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ToolInspect = @'
-# ai/tools/tool_inspect.gd - classe ToolInspect - Kit 440 toolinspectkit - lot 44 - PROTOCOLE ET OUTILS V2 - v1-2
+# addons/mandelkrafter/ai/tools/tool_inspect.gd - classe ToolInspect - Kit 440 toolinspectkit - lot 44 - PROTOCOLE ET OUTILS V2 - v1-2
 # inspecteur : dernier appel par TOOL, historique plafonne, replay hors effet.
 class_name ToolInspect
 extends RefCounted

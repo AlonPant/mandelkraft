@@ -10,7 +10,7 @@
 #        N secondes (horloge injectable) le statut passe a
 #        bloque, reprise quand la progression repart, plafond.
 # Fichiers generes :
-#   - ai/core/stall_watch.gd    (StallWatch, class_name StallwatchKit)
+#   - addons/mandelkrafter/ai/core/stall_watch.gd    (StallWatch, class_name StallwatchKit)
 #   - tests/stall_watch_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : stallwatch_avance, stallwatch_statut
 # Commande : /stallwatch
@@ -106,7 +106,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "stallwatchkit", "version": "1.3", "classe": "StallwatchKit", "fichiers": ["ai/core/stall_watch.gd", "tests/stall_watch_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "stallwatchkit", "version": "1.3", "classe": "StallwatchKit", "fichiers": ["addons/mandelkrafter/ai/core/stall_watch.gd", "tests/stall_watch_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -236,12 +236,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/stall_watch.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/stall_watch.gd" $core
 Write-FileUtf8 "tests/stall_watch_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/stall_watch.gd", "tests/stall_watch_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/stall_watch.gd", "tests/stall_watch_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

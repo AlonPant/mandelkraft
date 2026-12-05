@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1475/1500 - lot 148
 # build_mandelkraft_learnpathkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : LearnPath - fichier : ai/tools/learn_path.gd
+# Classe : LearnPath - fichier : addons/mandelkrafter/ai/tools/learn_path.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_learnpathkit'
 $NomFichierGD = 'learn_path.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('learn_path.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1493/1500 - lot 150
 # build_mandelkraft_riskboardkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RiskBoard - fichier : ai/tools/risk_board.gd
+# Classe : RiskBoard - fichier : addons/mandelkrafter/ai/tools/risk_board.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_riskboardkit'
 $NomFichierGD = 'risk_board.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('risk_board.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

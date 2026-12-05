@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $A11yKey = @'
-# ui/access/a11y_key.gd - classe A11yKey - Kit 1779 a11ykeykit - lot 178 - ACCESSIBILITE - v18b-2778
+# addons/mandelkrafter/ui/access/a11y_key.gd - classe A11yKey - Kit 1779 a11ykeykit - lot 178 - ACCESSIBILITE - v18b-2778
 # # notation des items puis selection de la tete de liste (plafond
 # # CIBLE) ; recalcul pur a chaque appel, aucune donnee externe, aucun reseau.
 # v18b-2778 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -571,7 +571,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/access/a11y_key.gd" $A11yKey
+Write-FileUtf8 "addons/mandelkrafter/ui/access/a11y_key.gd" $A11yKey
 Write-FileUtf8 "tests/a11ykeykit_test.gd" $A11yKeyTest
 
 $AllScripts = @($A11yKey, $A11yKeyTest); $problemes = 0

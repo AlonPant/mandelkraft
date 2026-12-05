@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1411/1500 - lot 142
 # build_mandelkraft_breakpointkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Breakpoint - fichier : ai/core/breakpoint.gd
+# Classe : Breakpoint - fichier : addons/mandelkrafter/ai/core/breakpoint.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_breakpointkit'
 $NomFichierGD = 'breakpoint.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('breakpoint.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

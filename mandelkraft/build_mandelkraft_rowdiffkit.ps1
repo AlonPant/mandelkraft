@@ -9,7 +9,7 @@
 #        primaire : lignes ajoutees, supprimees, modifiees (avec
 #        les champs changes), bilan compte, cle primaire obligatoire.
 # Fichiers generes :
-#   - ai/core/row_diff.gd    (RowDiff, class_name RowdiffKit)
+#   - addons/mandelkrafter/ai/core/row_diff.gd    (RowDiff, class_name RowdiffKit)
 #   - tests/row_diff_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : rowdiff_compare, rowdiff_bilan
 # Commande : /rowdiff
@@ -122,7 +122,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "rowdiffkit", "version": "1.3", "classe": "RowdiffKit", "fichiers": ["ai/core/row_diff.gd", "tests/row_diff_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "rowdiffkit", "version": "1.3", "classe": "RowdiffKit", "fichiers": ["addons/mandelkrafter/ai/core/row_diff.gd", "tests/row_diff_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -229,12 +229,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/row_diff.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/row_diff.gd" $core
 Write-FileUtf8 "tests/row_diff_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/row_diff.gd", "tests/row_diff_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/row_diff.gd", "tests/row_diff_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

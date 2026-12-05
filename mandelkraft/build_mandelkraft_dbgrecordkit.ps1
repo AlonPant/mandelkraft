@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1418/1500 - lot 142
 # build_mandelkraft_dbgrecordkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : DbgRecord - fichier : ai/tools/dbg_record.gd
+# Classe : DbgRecord - fichier : addons/mandelkrafter/ai/tools/dbg_record.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dbgrecordkit'
 $NomFichierGD = 'dbg_record.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dbg_record.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

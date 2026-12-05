@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1451/1500 - lot 146
 # build_mandelkraft_chunkerkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Chunker - fichier : ai/tools/chunker.gd
+# Classe : Chunker - fichier : addons/mandelkrafter/ai/tools/chunker.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chunkerkit'
 $NomFichierGD = 'chunker.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chunker.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -7890,7 +7890,7 @@ Write-Host "monolithe pivoinesealkit termine : pivoinesealkit r3 9646 (kit 8647,
 # ========================================
 # Mandelkraft - volet 14 - kit 1384/1400 - lot 139
 # build_mandelkraft_pixelcompkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PixelComp - fichier : ai/tools/pixel_comp.gd
+# Classe : PixelComp - fichier : addons/mandelkrafter/ai/tools/pixel_comp.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -7905,7 +7905,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_pixelcompkit'
 $NomFichierGD = 'pixel_comp.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('pixel_comp.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -13714,7 +13714,7 @@ Write-Host "[PLACEHOLDERKIT] v6-66 termine : module + test + verification OK - 1
 #        declencheur decrit, etapes ordonnees, activation
 #        journalisee, plafond de plans, historique plafonne.
 # Fichiers generes :
-#   - ai/core/planb.gd           (PlanB, class_name PlanBKit)
+#   - addons/mandelkrafter/ai/core/planb.gd           (PlanB, class_name PlanBKit)
 #   - tests/planb_test.gd        (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : planb_add, planb_activate
 # Commande : /planb
@@ -13842,7 +13842,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "planbkit", "version": "1.3", "classe": "PlanBKit", "fichiers": ["ai/core/planb.gd", "tests/planb_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "planbkit", "version": "1.3", "classe": "PlanBKit", "fichiers": ["addons/mandelkrafter/ai/core/planb.gd", "tests/planb_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -13971,12 +13971,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/planb.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/planb.gd" $core
 Write-FileUtf8 "tests/planb_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/planb.gd", "tests/planb_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/planb.gd", "tests/planb_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -14006,7 +14006,7 @@ Write-Host "[PLANBKIT] termine."
 #        avec transitions validees, compte par statut, entree
 #        inconnue refusee, plafond d entrees.
 # Fichiers generes :
-#   - ai/core/plan_board.gd    (PlanBoard, class_name PlanboardKit)
+#   - addons/mandelkrafter/ai/core/plan_board.gd    (PlanBoard, class_name PlanboardKit)
 #   - tests/plan_board_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : planboard_ajoute, planboard_statut
 # Commande : /planboard
@@ -14121,7 +14121,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "planboardkit", "version": "1.3", "classe": "PlanboardKit", "fichiers": ["ai/core/plan_board.gd", "tests/plan_board_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "planboardkit", "version": "1.3", "classe": "PlanboardKit", "fichiers": ["addons/mandelkrafter/ai/core/plan_board.gd", "tests/plan_board_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -14243,12 +14243,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/plan_board.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/plan_board.gd" $core
 Write-FileUtf8 "tests/plan_board_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/plan_board.gd", "tests/plan_board_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/plan_board.gd", "tests/plan_board_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -14284,7 +14284,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PlanCost = @'
-# ai/core/plancostkit.gd - classe PlanCost - plancostkit - OUTILS - v18b-2818
+# addons/mandelkrafter/ai/core/plancostkit.gd - classe PlanCost - plancostkit - OUTILS - v18b-2818
 # OUTILS : metier historique conserve en classe interne MetierPlanCost,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -14825,7 +14825,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/plancostkit.gd" $PlanCost
+Write-FileUtf8 "addons/mandelkrafter/ai/core/plancostkit.gd" $PlanCost
 Write-FileUtf8 "tests/plancostkit_test.gd" $PlanCostTest
 
 $AllScripts = @($PlanCost, $PlanCostTest); $problemes = 0
@@ -14858,7 +14858,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PlanDrift = @'
-# ai/core/plan_drift.gd - classe PlanDrift - Kit 820 plandriftkit - lot 82 - AUTONOMIE - v9-820
+# addons/mandelkrafter/ai/core/plan_drift.gd - classe PlanDrift - Kit 820 plandriftkit - lot 82 - AUTONOMIE - v9-820
 # # derive de plan : comparaison du plan initial et du realise (jalons,
 # # perimetre), ecart cumule, causes, rapport, sans reseau.
 # v9-820 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -15181,7 +15181,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PlanDrill = @'
-# ai/core/plandrillkit.gd - classe PlanDrill - plandrillkit - OUTILS - v18b-2819
+# addons/mandelkrafter/ai/core/plandrillkit.gd - classe PlanDrill - plandrillkit - OUTILS - v18b-2819
 # OUTILS : metier historique conserve en classe interne MetierPlanDrill,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -15722,7 +15722,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/plandrillkit.gd" $PlanDrill
+Write-FileUtf8 "addons/mandelkrafter/ai/core/plandrillkit.gd" $PlanDrill
 Write-FileUtf8 "tests/plandrillkit_test.gd" $PlanDrillTest
 
 $AllScripts = @($PlanDrill, $PlanDrillTest); $problemes = 0
@@ -15757,7 +15757,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PlanHorizon = @'
-# gov/parc/plan_horizon.gd - classe PlanHorizon - Kit 1793 planhorizonkit - lot 180 - GOUVERNANCE - v18b-2792
+# addons/mandelkrafter/gov/parc/plan_horizon.gd - classe PlanHorizon - Kit 1793 planhorizonkit - lot 180 - GOUVERNANCE - v18b-2792
 # # chaine ordonnee d etapes : items relies dans l ordre, premiere et
 # # derniere etape mises en avant ; aucun reseau.
 # v18b-2792 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -16254,7 +16254,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "gov/parc/plan_horizon.gd" $PlanHorizon
+Write-FileUtf8 "addons/mandelkrafter/gov/parc/plan_horizon.gd" $PlanHorizon
 Write-FileUtf8 "tests/planhorizonkit_test.gd" $PlanHorizonTest
 
 $AllScripts = @($PlanHorizon, $PlanHorizonTest); $problemes = 0
@@ -16291,7 +16291,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PlanLint = @'
-# ai/core/planlintkit.gd - classe PlanLint - planlintkit - OUTILS - v18b-2811
+# addons/mandelkrafter/ai/core/planlintkit.gd - classe PlanLint - planlintkit - OUTILS - v18b-2811
 # OUTILS : metier historique conserve en classe interne MetierPlanLint,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -16832,7 +16832,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/planlintkit.gd" $PlanLint
+Write-FileUtf8 "addons/mandelkrafter/ai/core/planlintkit.gd" $PlanLint
 Write-FileUtf8 "tests/planlintkit_test.gd" $PlanLintTest
 
 $AllScripts = @($PlanLint, $PlanLintTest); $problemes = 0
@@ -16871,7 +16871,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PlanMerge = @'
-# ai/core/planmergekit.gd - classe PlanMerge - planmergekit - DONNEES - v18b-2815
+# addons/mandelkrafter/ai/core/planmergekit.gd - classe PlanMerge - planmergekit - DONNEES - v18b-2815
 # DONNEES : metier historique conserve en classe interne MetierPlanMerge,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -17412,7 +17412,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/planmergekit.gd" $PlanMerge
+Write-FileUtf8 "addons/mandelkrafter/ai/core/planmergekit.gd" $PlanMerge
 Write-FileUtf8 "tests/planmergekit_test.gd" $PlanMergeTest
 
 $AllScripts = @($PlanMerge, $PlanMergeTest); $problemes = 0
@@ -17451,7 +17451,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PlanMock = @'
-# ai/core/planmockkit.gd - classe PlanMock - planmockkit - OUTILS - v18b-2817
+# addons/mandelkrafter/ai/core/planmockkit.gd - classe PlanMock - planmockkit - OUTILS - v18b-2817
 # OUTILS : metier historique conserve en classe interne MetierPlanMock,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -17992,7 +17992,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/planmockkit.gd" $PlanMock
+Write-FileUtf8 "addons/mandelkrafter/ai/core/planmockkit.gd" $PlanMock
 Write-FileUtf8 "tests/planmockkit_test.gd" $PlanMockTest
 
 $AllScripts = @($PlanMock, $PlanMockTest); $problemes = 0
@@ -18031,7 +18031,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_planrankkit'
 $NomFichierGD = 'planrank.gd'
-$CheminGD = Join-Path $Repertoire 'ai/autonom'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/autonom'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('planrank.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -18460,7 +18460,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PlanReview = @'
-# ai/tools/plan_review.gd - classe PlanReview - Kit 813 planreviewkit - lot 82 - AUTONOMIE - v9-813
+# addons/mandelkrafter/ai/tools/plan_review.gd - classe PlanReview - Kit 813 planreviewkit - lot 82 - AUTONOMIE - v9-813
 # # revue de plan : verification declaree (coherence, dependances,
 # # ressources), ecarts constates, recommandations ordonnees, rapport,
 # # sans reseau.
@@ -18777,7 +18777,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PlanSag = @'
-# ai/core/plansagkit.gd - classe PlanSag - plansagkit - OUTILS - v18b-2810
+# addons/mandelkrafter/ai/core/plansagkit.gd - classe PlanSag - plansagkit - OUTILS - v18b-2810
 # OUTILS : metier historique conserve en classe interne MetierPlanSag,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -19318,7 +19318,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/plansagkit.gd" $PlanSag
+Write-FileUtf8 "addons/mandelkrafter/ai/core/plansagkit.gd" $PlanSag
 Write-FileUtf8 "tests/plansagkit_test.gd" $PlanSagTest
 
 $AllScripts = @($PlanSag, $PlanSagTest); $problemes = 0
@@ -29593,7 +29593,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15692 lot 1570 volet 157 : " + $
 # build_mandelkraft_plugapikit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1243 - lot 125. API de plugins : surface stable, versionnee, erreurs codees, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugApi (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_api.gd
+# Classe GDScript : PlugApi (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_api.gd
 # Evolutions v1.7 lues dans la fiche : complement de protocolkit (protocole interne) par l'API de plugins, versions par toolversionkit, erreurs par toolerrorcodekit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -29604,7 +29604,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugapikit"
 $Classe = "PlugApi"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_api.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_api.gd"
 $NomFichierGd = "plugapikit.gd"
 $NomFichierTest = "plugapikit_test.gd"
 $RepertoireTst = "tests"
@@ -29643,7 +29643,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_api.gd - kit plugapikit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_api.gd - kit plugapikit - v1.7
 _T_# API de plugins : surface stable, versionnee, erreurs codees, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugApi - TOOLs : plugapi_desc, plugapi_check - plafond 512 entrees - longueur max 128
@@ -30464,7 +30464,7 @@ exit 0
 # build_mandelkraft_plugconflictkit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1246 - lot 125. conflits de plugins : doublons de TOOLs, collisions de noms, arbitrage, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugConflict (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_conflict.gd
+# Classe GDScript : PlugConflict (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_conflict.gd
 # Evolutions v1.7 lues dans la fiche : complement de toolaliaskit (alias) par l'arbitrage, detection par tooldiffkit, regles par agentruleskit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -30475,7 +30475,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugconflictkit"
 $Classe = "PlugConflict"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_conflict.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_conflict.gd"
 $NomFichierGd = "plugconflictkit.gd"
 $NomFichierTest = "plugconflictkit_test.gd"
 $RepertoireTst = "tests"
@@ -30514,7 +30514,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_conflict.gd - kit plugconflictkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_conflict.gd - kit plugconflictkit - v1.7
 _T_# conflits de plugins : doublons de TOOLs, collisions de noms, arbitrage, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugConflict - TOOLs : plugconflict_scan, plugconflict_report - plafond 192 entrees - longueur max 128
@@ -31275,7 +31275,7 @@ exit 0
 # build_mandelkraft_plugdrillkit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1250 - lot 125. drill plugins : plugins factices, crash isole, quotas franchis, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_drill.gd
+# Classe GDScript : PlugDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_drill.gd
 # Evolutions v1.7 lues dans la fiche : drills sur le principe de loopdrillkit et mobiledrillkit, pannes par faultinjectkit, rapports par nightreportkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -31286,7 +31286,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugdrillkit"
 $Classe = "PlugDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_drill.gd"
 $NomFichierGd = "plugdrillkit.gd"
 $NomFichierTest = "plugdrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -31325,7 +31325,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_drill.gd - kit plugdrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_drill.gd - kit plugdrillkit - v1.7
 _T_# drill plugins : plugins factices, crash isole, quotas franchis, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugDrill - TOOLs : plugdrill_run, plugdrill_report - plafond 128 entrees - longueur max 128
@@ -32135,7 +32135,7 @@ exit 0
 # build_mandelkraft_plugguidekit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1248 - lot 125. guide de plugins : gabarits, checklist de qualite, exemples, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugGuide (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_guide.gd
+# Classe GDScript : PlugGuide (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_guide.gd
 # Evolutions v1.7 lues dans la fiche : complement de contribguidekit (contribution) par le guide de plugins, gabarits par usageexamplekit, docs par docsbuildkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -32146,7 +32146,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugguidekit"
 $Classe = "PlugGuide"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_guide.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_guide.gd"
 $NomFichierGd = "plugguidekit.gd"
 $NomFichierTest = "plugguidekit_test.gd"
 $RepertoireTst = "tests"
@@ -32185,7 +32185,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_guide.gd - kit plugguidekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_guide.gd - kit plugguidekit - v1.7
 _T_# guide de plugins : gabarits, checklist de qualite, exemples, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugGuide - TOOLs : plugguide_build, plugguide_report - plafond 96 entrees - longueur max 128
@@ -33138,7 +33138,7 @@ Write-Host "[PLUGINKIT] verification du monolithe OK" -ForegroundColor Green
 # build_mandelkraft_pluginloaderkit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1241 - lot 125. chargeur de plugins : decouverte locale, chargement differe, erreurs isolees, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PluginLoader (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plugin_loader.gd
+# Classe GDScript : PluginLoader (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plugin_loader.gd
 # Evolutions v1.7 lues dans la fiche : complement de agentcorekit (TOOLs internes) par les plugins externes, gardes par ResourceLoader.exists selon les conventions, journal par evlogkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -33149,7 +33149,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "pluginloaderkit"
 $Classe = "PluginLoader"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plugin_loader.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plugin_loader.gd"
 $NomFichierGd = "pluginloaderkit.gd"
 $NomFichierTest = "pluginloaderkit_test.gd"
 $RepertoireTst = "tests"
@@ -33188,7 +33188,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plugin_loader.gd - kit pluginloaderkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plugin_loader.gd - kit pluginloaderkit - v1.7
 _T_# chargeur de plugins : decouverte locale, chargement differe, erreurs isolees, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PluginLoader - TOOLs : pluginloader_load, pluginloader_report - plafond 128 entrees - longueur max 128
@@ -33998,7 +33998,7 @@ exit 0
 # build_mandelkraft_plugpermkit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1242 - lot 125. permissions de plugins : capacites declarees, consentement, revocation, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugPerm (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_perm.gd
+# Classe GDScript : PlugPerm (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_perm.gd
 # Evolutions v1.7 lues dans la fiche : complement de permrolekit (roles) par les plugins, murs par writewallkit et netwallkit, consentement par consentkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -34009,7 +34009,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugpermkit"
 $Classe = "PlugPerm"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_perm.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_perm.gd"
 $NomFichierGd = "plugpermkit.gd"
 $NomFichierTest = "plugpermkit_test.gd"
 $RepertoireTst = "tests"
@@ -34048,7 +34048,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_perm.gd - kit plugpermkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_perm.gd - kit plugpermkit - v1.7
 _T_# permissions de plugins : capacites declarees, consentement, revocation, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugPerm - TOOLs : plugperm_set, plugperm_report - plafond 256 entrees - longueur max 128
@@ -34806,7 +34806,7 @@ exit 0
 # build_mandelkraft_plugregistrykit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1244 - lot 125. registre local : catalogue installe, signatures, dependances, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugRegistry (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_registry.gd
+# Classe GDScript : PlugRegistry (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_registry.gd
 # Evolutions v1.7 lues dans la fiche : complement de pluginloaderkit (voisin, chargement) par le registre, integrite par hashguardkit, dependances par depgraphkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -34817,7 +34817,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugregistrykit"
 $Classe = "PlugRegistry"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_registry.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_registry.gd"
 $NomFichierGd = "plugregistrykit.gd"
 $NomFichierTest = "plugregistrykit_test.gd"
 $RepertoireTst = "tests"
@@ -34856,7 +34856,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_registry.gd - kit plugregistrykit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_registry.gd - kit plugregistrykit - v1.7
 _T_# registre local : catalogue installe, signatures, dependances, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugRegistry - TOOLs : plugregistry_add, plugregistry_report - plafond 256 entrees - longueur max 128
@@ -35629,7 +35629,7 @@ exit 0
 # build_mandelkraft_plugsandboxkit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1247 - lot 125. bac a sable : quotas de plugins, interdictions, plafonds de temps, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugSandbox (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_sandbox.gd
+# Classe GDScript : PlugSandbox (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_sandbox.gd
 # Evolutions v1.7 lues dans la fiche : complement de isolationkit (isolation) par les plugins, quotas par allocquotakit, plafonds par timeboxkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -35640,7 +35640,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugsandboxkit"
 $Classe = "PlugSandbox"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_sandbox.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_sandbox.gd"
 $NomFichierGd = "plugsandboxkit.gd"
 $NomFichierTest = "plugsandboxkit_test.gd"
 $RepertoireTst = "tests"
@@ -35679,7 +35679,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_sandbox.gd - kit plugsandboxkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_sandbox.gd - kit plugsandboxkit - v1.7
 _T_# bac a sable : quotas de plugins, interdictions, plafonds de temps, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugSandbox - TOOLs : plugsandbox_set, plugsandbox_report - plafond 256 entrees - longueur max 128
@@ -36437,7 +36437,7 @@ exit 0
 # build_mandelkraft_plugtemplatekit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1249 - lot 125. gabarits de plugins : squelettes, tests inclus, conventions, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugTemplate (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_template.gd
+# Classe GDScript : PlugTemplate (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_template.gd
 # Evolutions v1.7 lues dans la fiche : complement de workspacetplkit (espaces de travail) par les plugins, squelettes sur le principe de refsmakit, tests par testkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -36448,7 +36448,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugtemplatekit"
 $Classe = "PlugTemplate"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_template.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_template.gd"
 $NomFichierGd = "plugtemplatekit.gd"
 $NomFichierTest = "plugtemplatekit_test.gd"
 $RepertoireTst = "tests"
@@ -36487,7 +36487,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_template.gd - kit plugtemplatekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_template.gd - kit plugtemplatekit - v1.7
 _T_# gabarits de plugins : squelettes, tests inclus, conventions, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugTemplate - TOOLs : plugtemplate_new, plugtemplate_report - plafond 96 entrees - longueur max 128
@@ -37245,7 +37245,7 @@ exit 0
 # build_mandelkraft_plugversionkit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1245 - lot 125. versions de plugins : compatibilite, migrations, retour arriere, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugVersion (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_version.gd
+# Classe GDScript : PlugVersion (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_version.gd
 # Evolutions v1.7 lues dans la fiche : complement de versionlockkit (verrou projet) par les plugins, matrices par compatmatrixkit, migrations par migrunnerkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -37256,7 +37256,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugversionkit"
 $Classe = "PlugVersion"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_version.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_version.gd"
 $NomFichierGd = "plugversionkit.gd"
 $NomFichierTest = "plugversionkit_test.gd"
 $RepertoireTst = "tests"
@@ -37295,7 +37295,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_version.gd - kit plugversionkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_version.gd - kit plugversionkit - v1.7
 _T_# versions de plugins : compatibilite, migrations, retour arriere, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugVersion - TOOLs : plugversion_set, plugversion_migrate - plafond 256 entrees - longueur max 128
@@ -42465,7 +42465,7 @@ Write-Host "OK kit 3020 r2 6000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # ========================================
 # Mandelkraft - volet 3 - kit 234/300 - lot 24
 # build_mandelkraft_pluralkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Plural - fichier : ai/tools/plural.gd
+# Classe : Plural - fichier : addons/mandelkrafter/ai/tools/plural.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -42480,7 +42480,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_pluralkit'
 $NomFichierGD = 'plural.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('plural.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -42854,7 +42854,7 @@ exit 0
 # build_mandelkraft_pluralrulekit.ps1 v1.7 - localisation v3 - texte et formats
 # Fiche 1211 - lot 122. pluriels : regles par langue, categories, test des cles, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PluralRule (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plural_rule.gd
+# Classe GDScript : PluralRule (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plural_rule.gd
 # Evolutions v1.7 lues dans la fiche : complement de i18nkit (cles fr/en) par les pluriels, langues par i18npackkit, glossaire par glossarykit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -42865,7 +42865,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "pluralrulekit"
 $Classe = "PluralRule"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plural_rule.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plural_rule.gd"
 $NomFichierGd = "pluralrulekit.gd"
 $NomFichierTest = "pluralrulekit_test.gd"
 $RepertoireTst = "tests"
@@ -42904,7 +42904,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plural_rule.gd - kit pluralrulekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plural_rule.gd - kit pluralrulekit - v1.7
 _T_# pluriels : regles par langue, categories, test des cles, rapport
 _T_# Volet 13, lot 122 : localisation v3 - texte et formats
 _T_# PluralRule - TOOLs : pluralrule_set, pluralrule_test - plafond 256 entrees - longueur max 128
@@ -58345,7 +58345,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PointerDrillKit = @'
-# ai/core/pointerdrillkit.gd - classe PointerDrillKit - pointerdrillkit - OUTILS - v18b-2679
+# addons/mandelkrafter/ai/core/pointerdrillkit.gd - classe PointerDrillKit - pointerdrillkit - OUTILS - v18b-2679
 # OUTILS : metier historique conserve en classe interne MetierPointerDrillKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -59577,7 +59577,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/pointerdrillkit.gd" $PointerDrillKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/pointerdrillkit.gd" $PointerDrillKit
 Write-FileUtf8 "tests/pointerdrillkit_test.gd" $PointerDrillKitTest
 
 $AllScripts = @($PointerDrillKit, $PointerDrillKitTest); $problemes = 0
@@ -59616,7 +59616,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PointerRadialKit = @'
-# ai/core/pointerradialkit.gd - classe PointerRadialKit - pointerradialkit - OUTILS - v18b-2676
+# addons/mandelkrafter/ai/core/pointerradialkit.gd - classe PointerRadialKit - pointerradialkit - OUTILS - v18b-2676
 # OUTILS : metier historique conserve en classe interne MetierPointerRadialKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -60854,7 +60854,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/pointerradialkit.gd" $PointerRadialKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/pointerradialkit.gd" $PointerRadialKit
 Write-FileUtf8 "tests/pointerradialkit_test.gd" $PointerRadialKitTest
 
 $AllScripts = @($PointerRadialKit, $PointerRadialKitTest); $problemes = 0
@@ -60893,7 +60893,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PointerTuneKit = @'
-# ai/core/pointertunekit.gd - classe PointerTuneKit - pointertunekit - OUTILS - v18b-2670
+# addons/mandelkrafter/ai/core/pointertunekit.gd - classe PointerTuneKit - pointertunekit - OUTILS - v18b-2670
 # OUTILS : metier historique conserve en classe interne MetierPointerTuneKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -62080,7 +62080,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/pointertunekit.gd" $PointerTuneKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/pointertunekit.gd" $PointerTuneKit
 Write-FileUtf8 "tests/pointertunekit_test.gd" $PointerTuneKitTest
 
 $AllScripts = @($PointerTuneKit, $PointerTuneKitTest); $problemes = 0
@@ -67254,7 +67254,7 @@ Write-Host "monolithe poiriersealkit termine : poiriersealkit r3 12046 (kit 1104
 #        if not bool(pd_res.get("ok", false)):
 #            return "ERROR: " + String(pd_res.get("error", ""))
 #        return "OK: " + String(pd_res.get("resultat", ""))
-#    "poisson_rand": (meme pattern avec ai/tools/poisson_rand.gd)
+#    "poisson_rand": (meme pattern avec addons/mandelkrafter/ai/tools/poisson_rand.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_poissonkit-v1-0"
@@ -82108,7 +82108,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_policycheckkit'
 $NomFichierGD = 'policy_check.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('policy_check.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -82489,7 +82489,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1348/1400 - lot 135
 # build_mandelkraft_policydrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PolicyDrill - fichier : ai/tools/policy_drill.gd
+# Classe : PolicyDrill - fichier : addons/mandelkrafter/ai/tools/policy_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -82504,7 +82504,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_policydrillkit'
 $NomFichierGD = 'policy_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('policy_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -82906,7 +82906,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Policy = @'
-# ai/core/policy.gd - classe Policy - Kit 414 policykit - lot 42 - AUTONOMIE V5 - v1-2
+# addons/mandelkrafter/ai/core/policy.gd - classe Policy - Kit 414 policykit - lot 42 - AUTONOMIE V5 - v1-2
 # politiques declaratives : domaines + conditions + actions, versionnees, journal des applications.
 class_name Policy
 extends RefCounted
@@ -83273,7 +83273,7 @@ Write-Host "[POLICYKIT] v1-2 termine : module + test + verification OK - 10 test
 # ========================================
 # Mandelkraft - volet 15 - kit 1492/1500 - lot 150
 # build_mandelkraft_policyrevkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PolicyRev - fichier : ai/tools/policy_rev.gd
+# Classe : PolicyRev - fichier : addons/mandelkrafter/ai/tools/policy_rev.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -83288,7 +83288,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_policyrevkit'
 $NomFichierGD = 'policy_rev.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('policy_rev.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

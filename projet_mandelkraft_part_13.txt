@@ -1527,7 +1527,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $BenchReg = @'
-# ai/core/benchregkit.gd - classe BenchReg - benchregkit - QUALITE ET SECURITE - v18b-1054
+# addons/mandelkrafter/ai/core/benchregkit.gd - classe BenchReg - benchregkit - QUALITE ET SECURITE - v18b-1054
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierBenchReg,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -2123,7 +2123,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/benchregkit.gd" $BenchReg
+Write-FileUtf8 "addons/mandelkrafter/ai/core/benchregkit.gd" $BenchReg
 Write-FileUtf8 "tests/benchregkit_test.gd" $BenchRegTest
 
 $AllScripts = @($BenchReg, $BenchRegTest); $problemes = 0
@@ -3460,7 +3460,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Benchsuite = @'
-# ai/core/benchsuitekit.gd - classe Benchsuite - benchsuitekit - OUTILS - v18b-1055
+# addons/mandelkrafter/ai/core/benchsuitekit.gd - classe Benchsuite - benchsuitekit - OUTILS - v18b-1055
 # OUTILS : metier historique conserve en classe interne MetierBenchsuite,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -4067,7 +4067,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/benchsuitekit.gd" $Benchsuite
+Write-FileUtf8 "addons/mandelkrafter/ai/core/benchsuitekit.gd" $Benchsuite
 Write-FileUtf8 "tests/benchsuitekit_test.gd" $BenchsuiteTest
 
 $AllScripts = @($Benchsuite, $BenchsuiteTest); $problemes = 0
@@ -19482,7 +19482,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_berceaukit'
 $NomFichierGD = 'berceau.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('berceau.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -74056,7 +74056,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_betachannelkit'
 $NomFichierGD = 'beta_channel.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('beta_channel.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -84722,7 +84722,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $BiasGuard = @'
-# ai/core/bias_guard.gd - classe BiasGuard - Kit 430 biasguardkit - lot 43 - IA V5 - v1-2
+# addons/mandelkrafter/ai/core/bias_guard.gd - classe BiasGuard - Kit 430 biasguardkit - lot 43 - IA V5 - v1-2
 # detection de biais : longueur, confiance excessive, repetitions consecutives, melange de langues.
 class_name BiasGuard
 extends RefCounted

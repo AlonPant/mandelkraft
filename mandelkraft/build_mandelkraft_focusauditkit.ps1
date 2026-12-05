@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1398/1400 - lot 140
 # build_mandelkraft_focusauditkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FocusAudit - fichier : ai/tools/focus_audit.gd
+# Classe : FocusAudit - fichier : addons/mandelkrafter/ai/tools/focus_audit.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_focusauditkit'
 $NomFichierGD = 'focus_audit.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('focus_audit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

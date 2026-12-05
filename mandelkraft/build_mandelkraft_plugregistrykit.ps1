@@ -2,7 +2,7 @@
 # build_mandelkraft_plugregistrykit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1244 - lot 125. registre local : catalogue installe, signatures, dependances, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugRegistry (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_registry.gd
+# Classe GDScript : PlugRegistry (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_registry.gd
 # Evolutions v1.7 lues dans la fiche : complement de pluginloaderkit (voisin, chargement) par le registre, integrite par hashguardkit, dependances par depgraphkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugregistrykit"
 $Classe = "PlugRegistry"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_registry.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_registry.gd"
 $NomFichierGd = "plugregistrykit.gd"
 $NomFichierTest = "plugregistrykit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_registry.gd - kit plugregistrykit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_registry.gd - kit plugregistrykit - v1.7
 _T_# registre local : catalogue installe, signatures, dependances, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugRegistry - TOOLs : plugregistry_add, plugregistry_report - plafond 256 entrees - longueur max 128

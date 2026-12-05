@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 970/1000 - lot 97
 # build_mandelkraft_mutationtestkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : MutationTest - fichier : ai/tools/mutation_test.gd
+# Classe : MutationTest - fichier : addons/mandelkrafter/ai/tools/mutation_test.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_mutationtestkit'
 $NomFichierGD = 'mutation_test.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mutation_test.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 223/300 - lot 23
 # build_mandelkraft_selfconsistkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SelfConsist - fichier : ai/core/self_consist.gd
+# Classe : SelfConsist - fichier : addons/mandelkrafter/ai/core/self_consist.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_selfconsistkit'
 $NomFichierGD = 'self_consist.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('self_consist.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

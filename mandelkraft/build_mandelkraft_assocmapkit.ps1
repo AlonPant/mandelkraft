@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_assocmapkit'
 $NomFichierGD = 'assoc_map.gd'
-$CheminGD = Join-Path $Repertoire 'fs/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/fs/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('assoc_map.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

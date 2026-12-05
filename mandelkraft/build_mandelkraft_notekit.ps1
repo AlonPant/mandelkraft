@@ -20,7 +20,7 @@
 #        if not bool(nf_res.get("ok", false)):
 #            return "ERROR: " + String(nf_res.get("error", ""))
 #        return "OK: " + String(nf_res.get("resultat", ""))
-#    "scale_gen": (même pattern avec ai/tools/scale_gen.gd)
+#    "scale_gen": (même pattern avec addons/mandelkrafter/ai/tools/scale_gen.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_notekit-v1-0"

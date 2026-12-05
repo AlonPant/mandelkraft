@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1379/1400 - lot 138
 # build_mandelkraft_mediarotakit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : MediaRota - fichier : ai/tools/media_rota.gd
+# Classe : MediaRota - fichier : addons/mandelkrafter/ai/tools/media_rota.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_mediarotakit'
 $NomFichierGD = 'media_rota.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('media_rota.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

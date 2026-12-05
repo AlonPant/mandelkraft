@@ -22720,7 +22720,7 @@ Write-Host "monolithe valesealkit termine : valesealkit r3 5700 (kit 4701, lot 4
 #  TOOL validate_project deja dispatche par agentcorekit v6.9 (interface
 #  amont inchangee ; champs supplementaires ignores par l ancien dispatch).
 #  BRANCHES DISPATCH pour les nouveautes (a coller dans _execute_tool) :
-#    "dep_check": (même pattern avec ai/tools/dep_check.gd)
+#    "dep_check": (même pattern avec addons/mandelkrafter/ai/tools/dep_check.gd)
 #    "module_test_all": (snippet complet dans la section Integration)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -47228,7 +47228,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vaultauditkit'
 $NomFichierGD = 'vaultaudit.gd'
-$CheminGD = Join-Path $Repertoire 'sec/vault'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/vault'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vaultaudit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -47663,7 +47663,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vaultcheckkit'
 $NomFichierGD = 'vaultcheck.gd'
-$CheminGD = Join-Path $Repertoire 'sec/vault'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/vault'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vaultcheck.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -48098,7 +48098,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vaultdrillkit'
 $NomFichierGD = 'vaultdrill.gd'
-$CheminGD = Join-Path $Repertoire 'sec/vault'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/vault'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vaultdrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -49233,7 +49233,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vaultledgerkit'
 $NomFichierGD = 'vaultledger.gd'
-$CheminGD = Join-Path $Repertoire 'sec/vault'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/vault'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vaultledger.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -49668,7 +49668,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vaultstackkit'
 $NomFichierGD = 'vaultstack.gd'
-$CheminGD = Join-Path $Repertoire 'sec/vault'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/vault'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vaultstack.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -50088,7 +50088,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 1 - kit 70/100 - lot 7
 # build_mandelkraft_vecmathkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : VecMath - fichier : ai/core/vec_math.gd
+# Classe : VecMath - fichier : addons/mandelkrafter/ai/core/vec_math.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -50103,7 +50103,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vecmathkit'
 $NomFichierGD = 'vec_math.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vec_math.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -50476,7 +50476,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 15 - kit 1450/1500 - lot 145
 # build_mandelkraft_vehicledrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : VehicleDrill - fichier : ai/tools/vehicle_drill.gd
+# Classe : VehicleDrill - fichier : addons/mandelkrafter/ai/tools/vehicle_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -50491,7 +50491,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vehicledrillkit'
 $NomFichierGD = 'vehicle_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vehicle_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -50868,7 +50868,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 15 - kit 1441/1500 - lot 145
 # build_mandelkraft_vehicledrivekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : VehicleDrive - fichier : ai/core/vehicle_drive.gd
+# Classe : VehicleDrive - fichier : addons/mandelkrafter/ai/core/vehicle_drive.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -50883,7 +50883,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vehicledrivekit'
 $NomFichierGD = 'vehicle_drive.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vehicle_drive.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -64224,7 +64224,7 @@ Write-Host "kit 3674 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # ========================================
 # Mandelkraft - volet 15 - kit 1466/1500 - lot 147
 # build_mandelkraft_vendorlockkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : VendorLock - fichier : ai/tools/vendor_lock.gd
+# Classe : VendorLock - fichier : addons/mandelkrafter/ai/tools/vendor_lock.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -64239,7 +64239,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vendorlockkit'
 $NomFichierGD = 'vendor_lock.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vendor_lock.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -79246,7 +79246,7 @@ Write-Host "monolithe vergersealkit termine : vergersealkit r3 5891 (kit 4892, l
 # ========================================
 # Mandelkraft - volet 3 - kit 222/300 - lot 23
 # build_mandelkraft_verifierkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Verifier - fichier : ai/core/verifier.gd
+# Classe : Verifier - fichier : addons/mandelkrafter/ai/core/verifier.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -79261,7 +79261,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_verifierkit'
 $NomFichierGD = 'verifier.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('verifier.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -79643,7 +79643,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $VerifyChain = @'
-# ai/core/verify_chain.gd - classe VerifyChain - Kit 117 verifychainkit - lot 12 - AUTONOMIE V2 - PREUVE - v6-63
+# addons/mandelkrafter/ai/core/verify_chain.gd - classe VerifyChain - Kit 117 verifychainkit - lot 12 - AUTONOMIE V2 - PREUVE - v6-63
 # chaine de verification : maillons etape + empreinte ajoutes dans l
 # ordre, lecture de la chaine complete, plafond de maillons, persistance
 # atomique.
@@ -87713,7 +87713,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $VersionBump = @'
-# ai/tools/version_bump.gd - classe VersionBump - Kit 198 versionbumpkit - lot 20 - FINALISATION - v6-63
+# addons/mandelkrafter/ai/tools/version_bump.gd - classe VersionBump - Kit 198 versionbumpkit - lot 20 - FINALISATION - v6-63
 # increment de version : semver parse et incremente majeur, mineur ou
 # patch, historique des bumps plafonne, persistance.
 class_name VersionBump
@@ -87961,7 +87961,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $VersionDiffKit = @'
-# ai/core/versiondiffkit.gd - classe VersionDiffKit - versiondiffkit - DONNEES - v18b-2661
+# addons/mandelkrafter/ai/core/versiondiffkit.gd - classe VersionDiffKit - versiondiffkit - DONNEES - v18b-2661
 # DONNEES : metier historique conserve en classe interne MetierVersionDiffKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -89193,7 +89193,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/versiondiffkit.gd" $VersionDiffKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/versiondiffkit.gd" $VersionDiffKit
 Write-FileUtf8 "tests/versiondiffkit_test.gd" $VersionDiffKitTest
 
 $AllScripts = @($VersionDiffKit, $VersionDiffKitTest); $problemes = 0
@@ -89217,7 +89217,7 @@ Write-Host "[VERSIONDIFFKIT] v18b-2661 termine : module + test + verification OK
 # ========================================
 # Mandelkraft - volet 1 - kit 24/100 - lot 3
 # build_mandelkraft_versionlockkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : VersionLock - fichier : ai/tools/version_lock.gd
+# Classe : VersionLock - fichier : addons/mandelkrafter/ai/tools/version_lock.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -89232,7 +89232,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_versionlockkit'
 $NomFichierGD = 'version_lock.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('version_lock.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -89609,7 +89609,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 1 - kit 54/100 - lot 6
 # build_mandelkraft_versionstampkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : VersionStamp - fichier : ai/tools/version_stamp.gd
+# Classe : VersionStamp - fichier : addons/mandelkrafter/ai/tools/version_stamp.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -89624,7 +89624,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_versionstampkit'
 $NomFichierGD = 'version_stamp.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('version_stamp.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

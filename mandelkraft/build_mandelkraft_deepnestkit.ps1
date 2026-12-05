@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1363/1400 - lot 137
 # build_mandelkraft_deepnestkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : DeepNest - fichier : ai/tools/deep_nest.gd
+# Classe : DeepNest - fichier : addons/mandelkrafter/ai/tools/deep_nest.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_deepnestkit'
 $NomFichierGD = 'deep_nest.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('deep_nest.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

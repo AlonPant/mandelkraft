@@ -23,7 +23,7 @@
 #        if not bool(tm_s_res.get("ok", false)):
 #            return "ERROR: " + String(tm_s_res.get("error", ""))
 #        return "OK: " + String(tm_s_res.get("resultat", ""))
-#    "tiermem_set": (meme pattern avec ai/core/tiermem_set.gd)
+#    "tiermem_set": (meme pattern avec addons/mandelkrafter/ai/core/tiermem_set.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft-tiermemkit-v1-0"
@@ -176,7 +176,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "tiermemkit", "version": "1.3", "classe": "TierMemSet", "fichiers": ["ai/core/tiermem_set.gd", "ai/core/tiermem_status.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "tiermemkit", "version": "1.3", "classe": "TierMemSet", "fichiers": ["addons/mandelkrafter/ai/core/tiermem_set.gd", "addons/mandelkrafter/ai/core/tiermem_status.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0
@@ -283,7 +283,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "tiermemkit", "version": "1.3", "classe": "TierMemStatus", "fichiers": ["ai/core/tiermem_set.gd", "ai/core/tiermem_status.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "tiermemkit", "version": "1.3", "classe": "TierMemStatus", "fichiers": ["addons/mandelkrafter/ai/core/tiermem_set.gd", "addons/mandelkrafter/ai/core/tiermem_status.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0

@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $JitterChart = @'
-# net/monitor/jitter_chart.gd - classe JitterChart - Kit 1759 jitterchartkit - lot 176 - RESEAU - v18b-2758
+# addons/mandelkrafter/net/monitor/jitter_chart.gd - classe JitterChart - Kit 1759 jitterchartkit - lot 176 - RESEAU - v18b-2758
 # # fenetre glissante de FENETRE items ; classement par paliers numeriques
 # # ou par marqueurs textuels ; aucun reseau.
 # v18b-2758 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -520,7 +520,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "net/monitor/jitter_chart.gd" $JitterChart
+Write-FileUtf8 "addons/mandelkrafter/net/monitor/jitter_chart.gd" $JitterChart
 Write-FileUtf8 "tests/jitterchartkit_test.gd" $JitterChartTest
 
 $AllScripts = @($JitterChart, $JitterChartTest); $problemes = 0

@@ -2,7 +2,7 @@
 # build_mandelkraft_plugapikit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1243 - lot 125. API de plugins : surface stable, versionnee, erreurs codees, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugApi (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_api.gd
+# Classe GDScript : PlugApi (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_api.gd
 # Evolutions v1.7 lues dans la fiche : complement de protocolkit (protocole interne) par l'API de plugins, versions par toolversionkit, erreurs par toolerrorcodekit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugapikit"
 $Classe = "PlugApi"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_api.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_api.gd"
 $NomFichierGd = "plugapikit.gd"
 $NomFichierTest = "plugapikit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_api.gd - kit plugapikit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_api.gd - kit plugapikit - v1.7
 _T_# API de plugins : surface stable, versionnee, erreurs codees, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugApi - TOOLs : plugapi_desc, plugapi_check - plafond 512 entrees - longueur max 128

@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PlanHorizon = @'
-# gov/parc/plan_horizon.gd - classe PlanHorizon - Kit 1793 planhorizonkit - lot 180 - GOUVERNANCE - v18b-2792
+# addons/mandelkrafter/gov/parc/plan_horizon.gd - classe PlanHorizon - Kit 1793 planhorizonkit - lot 180 - GOUVERNANCE - v18b-2792
 # # chaine ordonnee d etapes : items relies dans l ordre, premiere et
 # # derniere etape mises en avant ; aucun reseau.
 # v18b-2792 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -509,7 +509,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "gov/parc/plan_horizon.gd" $PlanHorizon
+Write-FileUtf8 "addons/mandelkrafter/gov/parc/plan_horizon.gd" $PlanHorizon
 Write-FileUtf8 "tests/planhorizonkit_test.gd" $PlanHorizonTest
 
 $AllScripts = @($PlanHorizon, $PlanHorizonTest); $problemes = 0

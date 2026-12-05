@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 226/300 - lot 23
 # build_mandelkraft_turncachekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TurnCache - fichier : ai/core/turn_cache.gd
+# Classe : TurnCache - fichier : addons/mandelkrafter/ai/core/turn_cache.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_turncachekit'
 $NomFichierGD = 'turn_cache.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('turn_cache.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -2,7 +2,7 @@
 # build_mandelkraft_perfboardkit.ps1 v1.7 - observabilite locale - tableaux de bord
 # Fiche 1258 - lot 126. tableau de performance : FPS, memoire, disque, VRAM, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PerfBoard (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/perf_board.gd
+# Classe GDScript : PerfBoard (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/perf_board.gd
 # Evolutions v1.7 lues dans la fiche : complement de frametimekit (mesures) par le tableau, gardes par cpuguardkit et ramwatchkit, VRAM par vramwatchkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "perfboardkit"
 $Classe = "PerfBoard"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/perf_board.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/perf_board.gd"
 $NomFichierGd = "perfboardkit.gd"
 $NomFichierTest = "perfboardkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/perf_board.gd - kit perfboardkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/perf_board.gd - kit perfboardkit - v1.7
 _T_# tableau de performance : FPS, memoire, disque, VRAM, rapport
 _T_# Volet 13, lot 126 : observabilite locale - tableaux de bord
 _T_# PerfBoard - TOOLs : perfboard_set, perfboard_report - plafond 256 entrees - longueur max 128

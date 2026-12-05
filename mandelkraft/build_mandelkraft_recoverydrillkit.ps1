@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1373/1400 - lot 138
 # build_mandelkraft_recoverydrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RecoveryDrill - fichier : ai/tools/recovery_drill.gd
+# Classe : RecoveryDrill - fichier : addons/mandelkrafter/ai/tools/recovery_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_recoverydrillkit'
 $NomFichierGD = 'recovery_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('recovery_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

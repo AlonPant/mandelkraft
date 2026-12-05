@@ -2,7 +2,7 @@
 # build_mandelkraft_navmeshkit.ps1 v1.7 - editeur de niveaux v2 - construction du monde
 # Fiche 1226 - lot 123. navigation : maillage de navigation, couts, zones interdites, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Navmesh (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/navmesh.gd
+# Classe GDScript : Navmesh (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/navmesh.gd
 # Evolutions v1.7 lues dans la fiche : complement de pathfindkit (traces de graphes) par la navigation 3D, graphes par graphstorekit, visualisation sur le principe de gravdebugkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "navmeshkit"
 $Classe = "Navmesh"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/navmesh.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/navmesh.gd"
 $NomFichierGd = "navmeshkit.gd"
 $NomFichierTest = "navmeshkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/navmesh.gd - kit navmeshkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/navmesh.gd - kit navmeshkit - v1.7
 _T_# navigation : maillage de navigation, couts, zones interdites, rapport
 _T_# Volet 13, lot 123 : editeur de niveaux v2 - construction du monde
 _T_# Navmesh - TOOLs : navmesh_build, navmesh_report - plafond 96 entrees - longueur max 128

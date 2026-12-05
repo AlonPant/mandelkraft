@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_nullrulekit'
 $NomFichierGD = 'null_rule.gd'
-$CheminGD = Join-Path $Repertoire 'data/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/data/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('null_rule.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1414/1500 - lot 142
 # build_mandelkraft_condbreakkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : CondBreak - fichier : ai/core/cond_break.gd
+# Classe : CondBreak - fichier : addons/mandelkrafter/ai/core/cond_break.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_condbreakkit'
 $NomFichierGD = 'cond_break.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('cond_break.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

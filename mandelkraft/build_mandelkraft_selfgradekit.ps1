@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1347/1400 - lot 135
 # build_mandelkraft_selfgradekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SelfGrade - fichier : ai/core/self_grade.gd
+# Classe : SelfGrade - fichier : addons/mandelkrafter/ai/core/self_grade.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_selfgradekit'
 $NomFichierGD = 'self_grade.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('self_grade.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

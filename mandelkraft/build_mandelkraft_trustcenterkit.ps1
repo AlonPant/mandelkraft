@@ -2,7 +2,7 @@
 # build_mandelkraft_trustcenterkit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1298 - lot 130. centre de confiance : preuves de qualite, historique des releases, transparence, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : TrustCenter (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/trust_center.gd
+# Classe GDScript : TrustCenter (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/trust_center.gd
 # Evolutions v1.7 lues dans la fiche : complement de trustscorekit (score) par le centre, preuves par evidencekit, releases par releasenoteskit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "trustcenterkit"
 $Classe = "TrustCenter"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/trust_center.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/trust_center.gd"
 $NomFichierGd = "trustcenterkit.gd"
 $NomFichierTest = "trustcenterkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/trust_center.gd - kit trustcenterkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/trust_center.gd - kit trustcenterkit - v1.7
 _T_# centre de confiance : preuves de qualite, historique des releases, transparence, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# TrustCenter - TOOLs : trustcenter_set, trustcenter_report - plafond 256 entrees - longueur max 128

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 63/100 - lot 7
 # build_mandelkraft_tcpmuxkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TcpMux - fichier : ai/core/tcp_mux.gd
+# Classe : TcpMux - fichier : addons/mandelkrafter/ai/core/tcp_mux.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_tcpmuxkit'
 $NomFichierGD = 'tcp_mux.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('tcp_mux.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

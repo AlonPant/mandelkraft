@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_carrierspeakkit'
 $NomFichierGD = 'carrierspeak.gd'
-$CheminGD = Join-Path $Repertoire 'audio/mods'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/mods'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('carrierspeak.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

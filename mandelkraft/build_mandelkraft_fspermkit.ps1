@@ -6,7 +6,7 @@
 # ============================================================
 # Role : permissions et attributs ; lecture seule, dates et attributs declares ; rapport des anomalies ; suivi
 # Fichiers generes :
-#   - ai/tools/fs_perm.gd (FsPerm, class_name FsPermKit)
+#   - addons/mandelkrafter/ai/tools/fs_perm.gd (FsPerm, class_name FsPermKit)
 #   - tests/fspermkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : fsperm_scan, fsperm_report
 # Commande : /fsperm
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("lecture seule, dates et attributs declares ; rapport des anomalies ; suivi")
 	lignes.append("enregistre via fsperm_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /fsperm ; fichiers : ai/tools/fs_perm.gd et tests/fspermkit_test.gd")
+	lignes.append("commande /fsperm ; fichiers : addons/mandelkrafter/ai/tools/fs_perm.gd et tests/fspermkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/fs_perm.gd", "tests/fspermkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/fs_perm.gd", "tests/fspermkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/fs_perm.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/fs_perm.gd" $core
 Write-FileUtf8 "tests/fspermkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/fs_perm.gd", "tests/fspermkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/fs_perm.gd", "tests/fspermkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

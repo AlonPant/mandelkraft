@@ -2,7 +2,7 @@
 # build_mandelkraft_agentplankit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1261 - lot 127. plans d'agent : etapes, preconditions, livrables, points de controle, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AgentPlan (RefCounted, type strict, zero walrus). Fichier genere : ai/core/agent_plan.gd
+# Classe GDScript : AgentPlan (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/agent_plan.gd
 # Evolutions v1.7 lues dans la fiche : complement de goalstackkit (objectifs) par les plans executables, etapes par subtaskkit, controle par criteriakit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "agentplankit"
 $Classe = "AgentPlan"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/agent_plan.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/agent_plan.gd"
 $NomFichierGd = "agentplankit.gd"
 $NomFichierTest = "agentplankit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/agent_plan.gd - kit agentplankit - v1.7
+_T_# addons/mandelkrafter/ai/core/agent_plan.gd - kit agentplankit - v1.7
 _T_# plans d'agent : etapes, preconditions, livrables, points de controle, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# AgentPlan - TOOLs : agentplan_set, agentplan_report - plafond 256 entrees - longueur max 128

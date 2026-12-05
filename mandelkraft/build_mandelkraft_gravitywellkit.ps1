@@ -2,7 +2,7 @@
 # build_mandelkraft_gravitywellkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1232 - lot 124. puits de gravite : attracteurs ponctuels, orbites, plafonds de force, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : GravityWell (RefCounted, type strict, zero walrus). Fichier genere : ai/core/gravity_well.gd
+# Classe GDScript : GravityWell (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/gravity_well.gd
 # Evolutions v1.7 lues dans la fiche : complement de gravfieldkit (champs continus) par les puits, attracteurs du cahier des charges, budgets par physbudgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "gravitywellkit"
 $Classe = "GravityWell"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/gravity_well.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/gravity_well.gd"
 $NomFichierGd = "gravitywellkit.gd"
 $NomFichierTest = "gravitywellkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/gravity_well.gd - kit gravitywellkit - v1.7
+_T_# addons/mandelkrafter/ai/core/gravity_well.gd - kit gravitywellkit - v1.7
 _T_# puits de gravite : attracteurs ponctuels, orbites, plafonds de force, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# GravityWell - TOOLs : gravitywell_set, gravitywell_report - plafond 256 entrees - longueur max 128

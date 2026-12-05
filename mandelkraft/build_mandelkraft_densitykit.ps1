@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 953/1000 - lot 96
 # build_mandelkraft_densitykit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Density - fichier : ai/core/density.gd
+# Classe : Density - fichier : addons/mandelkrafter/ai/core/density.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_densitykit'
 $NomFichierGD = 'density.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('density.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

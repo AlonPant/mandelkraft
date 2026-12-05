@@ -2,7 +2,7 @@
 # build_mandelkraft_perfdrillkit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1290 - lot 129. drill performance : scenarios de charge, seuils, regressions, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PerfDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/perf_drill.gd
+# Classe GDScript : PerfDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/perf_drill.gd
 # Evolutions v1.7 lues dans la fiche : complement de perfregkit (regressions) par les drills, charges par ramploadkit, seuils par alertrulekit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "perfdrillkit"
 $Classe = "PerfDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/perf_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/perf_drill.gd"
 $NomFichierGd = "perfdrillkit.gd"
 $NomFichierTest = "perfdrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/perf_drill.gd - kit perfdrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/perf_drill.gd - kit perfdrillkit - v1.7
 _T_# drill performance : scenarios de charge, seuils, regressions, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# PerfDrill - TOOLs : perfdrill_run, perfdrill_report - plafond 128 entrees - longueur max 128

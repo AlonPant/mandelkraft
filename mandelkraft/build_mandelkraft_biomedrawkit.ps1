@@ -2,7 +2,7 @@
 # build_mandelkraft_biomedrawkit.ps1 v1.7 - editeur de niveaux v2 - construction du monde
 # Fiche 1228 - lot 123. biomes : zones climatiques, transitions, palettes, grain, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : BiomeDraw (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/biome_draw.gd
+# Classe GDScript : BiomeDraw (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/biome_draw.gd
 # Evolutions v1.7 lues dans la fiche : complement de noise2dkit (bruit) par les biomes, palettes par palettizekit, rendu par worldenvkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "biomedrawkit"
 $Classe = "BiomeDraw"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/biome_draw.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/biome_draw.gd"
 $NomFichierGd = "biomedrawkit.gd"
 $NomFichierTest = "biomedrawkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/biome_draw.gd - kit biomedrawkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/biome_draw.gd - kit biomedrawkit - v1.7
 _T_# biomes : zones climatiques, transitions, palettes, grain, rapport
 _T_# Volet 13, lot 123 : editeur de niveaux v2 - construction du monde
 _T_# BiomeDraw - TOOLs : biomedraw_set, biomedraw_report - plafond 256 entrees - longueur max 128

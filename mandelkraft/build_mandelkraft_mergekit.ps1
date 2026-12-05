@@ -13,7 +13,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MergeKitMerge3 = @'
-# ai/core/mergekit.gd - classe MergeKitMerge3 - mergekit - fusion a trois voies de fichiers texte - v18b-1287
+# addons/mandelkrafter/ai/core/mergekit.gd - classe MergeKitMerge3 - mergekit - fusion a trois voies de fichiers texte - v18b-1287
 # fusion a trois voies de fichiers texte : metier historique conserve en classe interne MetierMerge3,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -638,7 +638,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/mergekit.gd" $MergeKitMerge3
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mergekit.gd" $MergeKitMerge3
 Write-FileUtf8 "tests/mergekit_test.gd" $Merge3Test
 
 $AllScripts = @($MergeKitMerge3, $Merge3Test); $problemes = 0

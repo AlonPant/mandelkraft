@@ -2,7 +2,7 @@
 # build_mandelkraft_plugdrillkit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1250 - lot 125. drill plugins : plugins factices, crash isole, quotas franchis, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_drill.gd
+# Classe GDScript : PlugDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_drill.gd
 # Evolutions v1.7 lues dans la fiche : drills sur le principe de loopdrillkit et mobiledrillkit, pannes par faultinjectkit, rapports par nightreportkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugdrillkit"
 $Classe = "PlugDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_drill.gd"
 $NomFichierGd = "plugdrillkit.gd"
 $NomFichierTest = "plugdrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_drill.gd - kit plugdrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_drill.gd - kit plugdrillkit - v1.7
 _T_# drill plugins : plugins factices, crash isole, quotas franchis, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugDrill - TOOLs : plugdrill_run, plugdrill_report - plafond 128 entrees - longueur max 128

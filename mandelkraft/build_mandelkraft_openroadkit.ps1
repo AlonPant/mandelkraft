@@ -2,7 +2,7 @@
 # build_mandelkraft_openroadkit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1295 - lot 130. feuille de route ouverte : propositions locales, arbitrage, priorites, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : OpenRoad (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/open_road.gd
+# Classe GDScript : OpenRoad (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/open_road.gd
 # Evolutions v1.7 lues dans la fiche : complement de roadmapguardkit (garde-fous) par l'ouverture, propositions par feedbacklogkit, arbitrage par votequorumkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "openroadkit"
 $Classe = "OpenRoad"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/open_road.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/open_road.gd"
 $NomFichierGd = "openroadkit.gd"
 $NomFichierTest = "openroadkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/open_road.gd - kit openroadkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/open_road.gd - kit openroadkit - v1.7
 _T_# feuille de route ouverte : propositions locales, arbitrage, priorites, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# OpenRoad - TOOLs : openroad_propose, openroad_report - plafond 256 entrees - longueur max 128

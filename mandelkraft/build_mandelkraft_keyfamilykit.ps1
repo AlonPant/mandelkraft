@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_keyfamilykit'
 $NomFichierGD = 'keyfamily.gd'
-$CheminGD = Join-Path $Repertoire 'sec/vault'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/vault'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('keyfamily.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

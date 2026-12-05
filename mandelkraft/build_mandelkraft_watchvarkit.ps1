@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1412/1500 - lot 142
 # build_mandelkraft_watchvarkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : WatchVar - fichier : ai/core/watch_var.gd
+# Classe : WatchVar - fichier : addons/mandelkrafter/ai/core/watch_var.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_watchvarkit'
 $NomFichierGD = 'watch_var.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('watch_var.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1421/1500 - lot 143
 # build_mandelkraft_serviceregkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ServiceReg - fichier : ai/tools/service_reg.gd
+# Classe : ServiceReg - fichier : addons/mandelkrafter/ai/tools/service_reg.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_serviceregkit'
 $NomFichierGD = 'service_reg.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('service_reg.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

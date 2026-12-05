@@ -18,7 +18,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_raybatchkit'
 $NomFichierGD = 'ray_batch.gd'
-$CheminGD = Join-Path $Repertoire 'physics/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physics/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ray_batch.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

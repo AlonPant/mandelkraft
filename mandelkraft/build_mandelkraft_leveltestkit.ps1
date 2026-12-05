@@ -2,7 +2,7 @@
 # build_mandelkraft_leveltestkit.ps1 v1.7 - editeur de niveaux v2 - construction du monde
 # Fiche 1227 - lot 123. test de niveau : parcours automatique, checkpoints, temps cibles, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : LevelTest (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/level_test.gd
+# Classe GDScript : LevelTest (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/level_test.gd
 # Evolutions v1.7 lues dans la fiche : complement de scenecleankit (proprete) par le test de jouabilite, parcours par actionreplaykit, budgets par scenebudgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "leveltestkit"
 $Classe = "LevelTest"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/level_test.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/level_test.gd"
 $NomFichierGd = "leveltestkit.gd"
 $NomFichierTest = "leveltestkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/level_test.gd - kit leveltestkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/level_test.gd - kit leveltestkit - v1.7
 _T_# test de niveau : parcours automatique, checkpoints, temps cibles, rapport
 _T_# Volet 13, lot 123 : editeur de niveaux v2 - construction du monde
 _T_# LevelTest - TOOLs : leveltest_run, leveltest_report - plafond 128 entrees - longueur max 128

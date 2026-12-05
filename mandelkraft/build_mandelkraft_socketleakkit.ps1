@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1424/1500 - lot 143
 # build_mandelkraft_socketleakkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SocketLeak - fichier : ai/tools/socket_leak.gd
+# Classe : SocketLeak - fichier : addons/mandelkrafter/ai/tools/socket_leak.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_socketleakkit'
 $NomFichierGD = 'socket_leak.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('socket_leak.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

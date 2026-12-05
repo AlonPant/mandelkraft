@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1384/1400 - lot 139
 # build_mandelkraft_pixelcompkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PixelComp - fichier : ai/tools/pixel_comp.gd
+# Classe : PixelComp - fichier : addons/mandelkrafter/ai/tools/pixel_comp.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_pixelcompkit'
 $NomFichierGD = 'pixel_comp.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('pixel_comp.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

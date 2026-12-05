@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_exportalarmkit'
 $NomFichierGD = 'exportalarm.gd'
-$CheminGD = Join-Path $Repertoire 'exp/exports'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/exp/exports'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('exportalarm.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

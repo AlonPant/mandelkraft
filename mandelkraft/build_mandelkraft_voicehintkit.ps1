@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $VoiceHint = @'
-# ui/access/voice_hint.gd - classe VoiceHint - Kit 1776 voicehintkit - lot 178 - ACCESSIBILITE - v18b-2775
+# addons/mandelkrafter/ui/access/voice_hint.gd - classe VoiceHint - Kit 1776 voicehintkit - lot 178 - ACCESSIBILITE - v18b-2775
 # # tri stable ascendant des items au format cle libelle ; ordre final
 # # restitue tel quel ; aucune donnee externe, aucun reseau.
 # v18b-2775 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -555,7 +555,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/access/voice_hint.gd" $VoiceHint
+Write-FileUtf8 "addons/mandelkrafter/ui/access/voice_hint.gd" $VoiceHint
 Write-FileUtf8 "tests/voicehintkit_test.gd" $VoiceHintTest
 
 $AllScripts = @($VoiceHint, $VoiceHintTest); $problemes = 0

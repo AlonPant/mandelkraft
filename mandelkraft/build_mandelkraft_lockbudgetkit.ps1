@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_lockbudgetkit'
 $NomFichierGD = 'lockbudget.gd'
-$CheminGD = Join-Path $Repertoire 'sec/locks'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/locks'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('lockbudget.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

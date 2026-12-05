@@ -2,7 +2,7 @@
 # build_mandelkraft_datefmtkit.ps1 v1.7 - localisation v3 - texte et formats
 # Fiche 1212 - lot 122. dates et heures : formats par langue, fuseaux affiches, durees relatives, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : DateFmt (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/date_fmt.gd
+# Classe GDScript : DateFmt (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/date_fmt.gd
 # Evolutions v1.7 lues dans la fiche : complement de numstylekit (nombres) par les dates, horloge injectable selon les conventions, tests par mockclockkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "datefmtkit"
 $Classe = "DateFmt"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/date_fmt.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/date_fmt.gd"
 $NomFichierGd = "datefmtkit.gd"
 $NomFichierTest = "datefmtkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/date_fmt.gd - kit datefmtkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/date_fmt.gd - kit datefmtkit - v1.7
 _T_# dates et heures : formats par langue, fuseaux affiches, durees relatives, rapport
 _T_# Volet 13, lot 122 : localisation v3 - texte et formats
 _T_# DateFmt - TOOLs : datefmt_set, datefmt_report - plafond 256 entrees - longueur max 128

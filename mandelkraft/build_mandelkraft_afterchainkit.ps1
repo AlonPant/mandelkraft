@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AfterChain = @'
-# tools/orchestration/after_chain.gd - classe AfterChain - Kit 1733 afterchainkit - lot 174 - ORCHESTRATION - v18b-2732
+# addons/mandelkrafter/tools/orchestration/after_chain.gd - classe AfterChain - Kit 1733 afterchainkit - lot 174 - ORCHESTRATION - v18b-2732
 # # chaine ordonnee d etapes : items relies dans l ordre, premiere et
 # # derniere etape mises en avant ; aucun reseau.
 # v18b-2732 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -509,7 +509,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/orchestration/after_chain.gd" $AfterChain
+Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/after_chain.gd" $AfterChain
 Write-FileUtf8 "tests/afterchainkit_test.gd" $AfterChainTest
 
 $AllScripts = @($AfterChain, $AfterChainTest); $problemes = 0

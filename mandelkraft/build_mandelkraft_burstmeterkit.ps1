@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_burstmeterkit'
 $NomFichierGD = 'burstmeter.gd'
-$CheminGD = Join-Path $Repertoire 'perf/vitesse'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/perf/vitesse'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('burstmeter.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

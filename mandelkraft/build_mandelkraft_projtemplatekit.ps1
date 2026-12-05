@@ -2,7 +2,7 @@
 # build_mandelkraft_projtemplatekit.ps1 v1.7 - templates et demarrage de projets
 # Fiche 1271 - lot 128. gabarits de projet : arborescences, autoloads, presets, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : ProjTemplate (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/proj_template.gd
+# Classe GDScript : ProjTemplate (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/proj_template.gd
 # Evolutions v1.7 lues dans la fiche : complement de workspacetplkit (espaces de travail) par les projets, socle par la base v6.57, presets par exportkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "projtemplatekit"
 $Classe = "ProjTemplate"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/proj_template.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/proj_template.gd"
 $NomFichierGd = "projtemplatekit.gd"
 $NomFichierTest = "projtemplatekit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/proj_template.gd - kit projtemplatekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/proj_template.gd - kit projtemplatekit - v1.7
 _T_# gabarits de projet : arborescences, autoloads, presets, rapport
 _T_# Volet 13, lot 128 : templates et demarrage de projets
 _T_# ProjTemplate - TOOLs : projtemplate_new, projtemplate_report - plafond 96 entrees - longueur max 128

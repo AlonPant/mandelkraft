@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 284/300 - lot 29
 # build_mandelkraft_testmapkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TestMap - fichier : ai/tools/test_map.gd
+# Classe : TestMap - fichier : addons/mandelkrafter/ai/tools/test_map.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_testmapkit'
 $NomFichierGD = 'test_map.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('test_map.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

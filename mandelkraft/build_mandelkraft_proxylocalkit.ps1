@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 228/300 - lot 23
 # build_mandelkraft_proxylocalkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ProxyLocal - fichier : ai/net/proxy_local.gd
+# Classe : ProxyLocal - fichier : addons/mandelkrafter/ai/net/proxy_local.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_proxylocalkit'
 $NomFichierGD = 'proxy_local.gd'
-$CheminGD = Join-Path $Repertoire 'ai/net'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/net'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('proxy_local.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

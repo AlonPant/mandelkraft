@@ -2,7 +2,7 @@
 # build_mandelkraft_traceflowkit.ps1 v1.7 - observabilite locale - tableaux de bord
 # Fiche 1253 - lot 126. traces : spans par tache, durees, parents, goulots, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : TraceFlow (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/trace_flow.gd
+# Classe GDScript : TraceFlow (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/trace_flow.gd
 # Evolutions v1.7 lues dans la fiche : complement de loopmetricskit (boucle) par les traces, durees par spankit, goulots par hotspotkit (voisin)
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "traceflowkit"
 $Classe = "TraceFlow"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/trace_flow.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/trace_flow.gd"
 $NomFichierGd = "traceflowkit.gd"
 $NomFichierTest = "traceflowkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/trace_flow.gd - kit traceflowkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/trace_flow.gd - kit traceflowkit - v1.7
 _T_# traces : spans par tache, durees, parents, goulots, rapport
 _T_# Volet 13, lot 126 : observabilite locale - tableaux de bord
 _T_# TraceFlow - TOOLs : traceflow_start, traceflow_report - plafond 256 entrees - longueur max 128

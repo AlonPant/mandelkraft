@@ -2,7 +2,7 @@
 # build_mandelkraft_ioprofilekit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1288 - lot 129. profil d'entrees-sorties : lectures, ecritures, tailles, goulots, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : IoProfile (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/io_profile.gd
+# Classe GDScript : IoProfile (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/io_profile.gd
 # Evolutions v1.7 lues dans la fiche : complement de diskguardkit (gardes) par le profil, gros fichiers par heavyfilekit, cache par buildcachekit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "ioprofilekit"
 $Classe = "IoProfile"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/io_profile.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/io_profile.gd"
 $NomFichierGd = "ioprofilekit.gd"
 $NomFichierTest = "ioprofilekit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/io_profile.gd - kit ioprofilekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/io_profile.gd - kit ioprofilekit - v1.7
 _T_# profil d'entrees-sorties : lectures, ecritures, tailles, goulots, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# IoProfile - TOOLs : ioprofile_run, ioprofile_report - plafond 128 entrees - longueur max 128

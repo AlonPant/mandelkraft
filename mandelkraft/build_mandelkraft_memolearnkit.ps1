@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1497/1500 - lot 150
 # build_mandelkraft_memolearnkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : MemoLearn - fichier : ai/tools/memo_learn.gd
+# Classe : MemoLearn - fichier : addons/mandelkrafter/ai/tools/memo_learn.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_memolearnkit'
 $NomFichierGD = 'memo_learn.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('memo_learn.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

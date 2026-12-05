@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_stewardcalkit'
 $NomFichierGD = 'steward_cal.gd'
-$CheminGD = Join-Path $Repertoire 'gov/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('steward_cal.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

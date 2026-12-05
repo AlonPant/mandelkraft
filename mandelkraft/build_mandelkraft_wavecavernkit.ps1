@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_wavecavernkit'
 $NomFichierGD = 'wavecavern.gd'
-$CheminGD = Join-Path $Repertoire 'physics/shadow'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physics/shadow'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('wavecavern.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

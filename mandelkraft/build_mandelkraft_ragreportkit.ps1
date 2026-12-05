@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1459/1500 - lot 146
 # build_mandelkraft_ragreportkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RagReport - fichier : ai/tools/rag_report.gd
+# Classe : RagReport - fichier : addons/mandelkrafter/ai/tools/rag_report.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ragreportkit'
 $NomFichierGD = 'rag_report.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('rag_report.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

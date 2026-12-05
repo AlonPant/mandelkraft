@@ -19,7 +19,7 @@
 #        if not bool(sp_res.get("ok", false)):
 #            return "ERROR: " + String(sp_res.get("error", ""))
 #        return "OK: " + String(sp_res.get("resultat", ""))
-#    "progress_bar": (même pattern avec ai/tools/progress_bar.gd)
+#    "progress_bar": (même pattern avec addons/mandelkrafter/ai/tools/progress_bar.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_sparkkit-v1-0"

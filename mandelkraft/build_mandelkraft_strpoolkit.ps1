@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 64/100 - lot 7
 # build_mandelkraft_strpoolkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : StrPool - fichier : ai/core/str_pool.gd
+# Classe : StrPool - fichier : addons/mandelkrafter/ai/core/str_pool.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_strpoolkit'
 $NomFichierGD = 'str_pool.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('str_pool.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

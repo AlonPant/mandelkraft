@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1469/1500 - lot 147
 # build_mandelkraft_depdocskit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : DepDocs - fichier : ai/tools/dep_docs.gd
+# Classe : DepDocs - fichier : addons/mandelkrafter/ai/tools/dep_docs.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_depdocskit'
 $NomFichierGD = 'dep_docs.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dep_docs.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

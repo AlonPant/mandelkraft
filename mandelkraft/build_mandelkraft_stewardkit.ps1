@@ -2,7 +2,7 @@
 # build_mandelkraft_stewardkit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1291 - lot 130. intendance : routines de maintenance, calendrier, responsables declares, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Steward (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/steward.gd
+# Classe GDScript : Steward (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/steward.gd
 # Evolutions v1.7 lues dans la fiche : complement de maintkit (maintenance) par la routine, cadence par reviewcadencekit, planning par maintplankit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "stewardkit"
 $Classe = "Steward"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/steward.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/steward.gd"
 $NomFichierGd = "stewardkit.gd"
 $NomFichierTest = "stewardkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/steward.gd - kit stewardkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/steward.gd - kit stewardkit - v1.7
 _T_# intendance : routines de maintenance, calendrier, responsables declares, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# Steward - TOOLs : steward_set, steward_report - plafond 256 entrees - longueur max 128

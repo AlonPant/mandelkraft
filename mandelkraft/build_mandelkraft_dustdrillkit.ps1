@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dustdrillkit'
 $NomFichierGD = 'dustdrill.gd'
-$CheminGD = Join-Path $Repertoire 'phys/dust'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/phys/dust'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dustdrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

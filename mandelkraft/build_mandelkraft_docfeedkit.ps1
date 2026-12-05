@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1456/1500 - lot 146
 # build_mandelkraft_docfeedkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : DocFeed - fichier : ai/tools/doc_feed.gd
+# Classe : DocFeed - fichier : addons/mandelkrafter/ai/tools/doc_feed.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_docfeedkit'
 $NomFichierGD = 'doc_feed.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('doc_feed.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

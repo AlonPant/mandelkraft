@@ -28469,7 +28469,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_crewfieldkit'
 $NomFichierGD = 'crewfield.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('crewfield.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -28904,7 +28904,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_crewledgerkit'
 $NomFichierGD = 'crewledger.gd'
-$CheminGD = Join-Path $Repertoire 'ai/autonom'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/autonom'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('crewledger.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -29329,7 +29329,7 @@ exit 0
 # ============================================================
 # Role : journal d equipe ; evenements de cooperation declares (attribution, verrou, revue, decision) ; entrees horodatees plafonnees
 # Fichiers generes :
-#   - ai/core/crew_log.gd (CrewLog, class_name CrewLogKit)
+#   - addons/mandelkrafter/ai/core/crew_log.gd (CrewLog, class_name CrewLogKit)
 #   - tests/crewlogkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : crewlog_append, crewlog_show
 # Commande : /crewlog
@@ -29629,11 +29629,11 @@ func explique() -> Array:
 	lignes.append("evenements de cooperation declares (attribution, verrou, revue, decision) ; entrees horodatees plafonnees")
 	lignes.append("inscrit via crewlog_append : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /crewlog ; fichiers : ai/core/crew_log.gd et tests/crewlogkit_test.gd")
+	lignes.append("commande /crewlog ; fichiers : addons/mandelkrafter/ai/core/crew_log.gd et tests/crewlogkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/crew_log.gd", "tests/crewlogkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/crew_log.gd", "tests/crewlogkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -29723,12 +29723,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/crew_log.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/crew_log.gd" $core
 Write-FileUtf8 "tests/crewlogkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/crew_log.gd", "tests/crewlogkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/crew_log.gd", "tests/crewlogkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -29764,7 +29764,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_crewplankit'
 $NomFichierGD = 'crewplan.gd'
-$CheminGD = Join-Path $Repertoire 'ai/deleg'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/deleg'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('crewplan.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -30199,7 +30199,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_crewrosterkit'
 $NomFichierGD = 'crewroster.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan2400'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan2400'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('crewroster.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -35754,7 +35754,7 @@ Write-Host "monolithe cricsealkit termine : cricsealkit r3 10691 (kit 9692, lot 
 # ============================================================
 # Role : criteres d acceptation ; criteres declares mesurables pour une tache ; verification a la fin ; verdict par critere
 # Fichiers generes :
-#   - ai/core/criteria.gd (Criterion, class_name CriterionKit)
+#   - addons/mandelkrafter/ai/core/criteria.gd (Criterion, class_name CriterionKit)
 #   - tests/criteriakit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : criteria_declare, criteria_check
 # Commande : /criteria
@@ -36054,11 +36054,11 @@ func explique() -> Array:
 	lignes.append("criteres declares mesurables pour une tache ; verification a la fin ; verdict par critere")
 	lignes.append("declare via criteria_declare : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /criteria ; fichiers : ai/core/criteria.gd et tests/criteriakit_test.gd")
+	lignes.append("commande /criteria ; fichiers : addons/mandelkrafter/ai/core/criteria.gd et tests/criteriakit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/criteria.gd", "tests/criteriakit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/criteria.gd", "tests/criteriakit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -36148,12 +36148,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/criteria.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/criteria.gd" $core
 Write-FileUtf8 "tests/criteriakit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/criteria.gd", "tests/criteriakit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/criteria.gd", "tests/criteriakit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -46436,7 +46436,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Cron = @'
-# ai/core/cronkit.gd - classe Cron - cronkit - OUTILS - v18b-1104
+# addons/mandelkrafter/ai/core/cronkit.gd - classe Cron - cronkit - OUTILS - v18b-1104
 # OUTILS : metier historique conserve en classe interne MetierCron,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -47043,7 +47043,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/cronkit.gd" $Cron
+Write-FileUtf8 "addons/mandelkrafter/ai/core/cronkit.gd" $Cron
 Write-FileUtf8 "tests/cronkit_test.gd" $CronTest
 
 $AllScripts = @($Cron, $CronTest); $problemes = 0
@@ -47078,7 +47078,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CronLint = @'
-# ai/core/cronlintkit.gd - classe CronLint - cronlintkit - OUTILS - v18b-2878
+# addons/mandelkrafter/ai/core/cronlintkit.gd - classe CronLint - cronlintkit - OUTILS - v18b-2878
 # OUTILS : metier historique conserve en classe interne MetierCronLint,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -47619,7 +47619,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/cronlintkit.gd" $CronLint
+Write-FileUtf8 "addons/mandelkrafter/ai/core/cronlintkit.gd" $CronLint
 Write-FileUtf8 "tests/cronlintkit_test.gd" $CronLintTest
 
 $AllScripts = @($CronLint, $CronLintTest); $problemes = 0
@@ -52788,7 +52788,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CrossFileKit = @'
-# ai/core/crossfilekit.gd - classe CrossFileKit - crossfilekit - DONNEES - v18b-2627
+# addons/mandelkrafter/ai/core/crossfilekit.gd - classe CrossFileKit - crossfilekit - DONNEES - v18b-2627
 # DONNEES : metier historique conserve en classe interne MetierCrossFileKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -54020,7 +54020,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/crossfilekit.gd" $CrossFileKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/crossfilekit.gd" $CrossFileKit
 Write-FileUtf8 "tests/crossfilekit_test.gd" $CrossFileKitTest
 
 $AllScripts = @($CrossFileKit, $CrossFileKitTest); $problemes = 0
@@ -54059,7 +54059,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CrossJoinLite = @'
-# ai/core/crossjoinlitekit.gd - classe CrossJoinLite - crossjoinlitekit - OUTILS - v18b-2845
+# addons/mandelkrafter/ai/core/crossjoinlitekit.gd - classe CrossJoinLite - crossjoinlitekit - OUTILS - v18b-2845
 # OUTILS : metier historique conserve en classe interne MetierCrossJoinLite,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -54600,7 +54600,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/crossjoinlitekit.gd" $CrossJoinLite
+Write-FileUtf8 "addons/mandelkrafter/ai/core/crossjoinlitekit.gd" $CrossJoinLite
 Write-FileUtf8 "tests/crossjoinlitekit_test.gd" $CrossJoinLiteTest
 
 $AllScripts = @($CrossJoinLite, $CrossJoinLiteTest); $problemes = 0
@@ -54624,7 +54624,7 @@ Write-Host "[CROSSJOINLITEKIT] v18b-2845 termine : module + test + verification 
 # ========================================
 # Mandelkraft - volet 14 - kit 1337/1400 - lot 134
 # build_mandelkraft_crowdflowkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : CrowdFlow - fichier : ai/core/crowd_flow.gd
+# Classe : CrowdFlow - fichier : addons/mandelkrafter/ai/core/crowd_flow.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -54639,7 +54639,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_crowdflowkit'
 $NomFichierGD = 'crowd_flow.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('crowd_flow.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -55027,7 +55027,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Crumble = @'
-# phys/pool/crumble.gd - classe Crumble - Kit 1744 crumblekit - lot 175 - PHYSIQUE - v18b-2743
+# addons/mandelkrafter/phys/pool/crumble.gd - classe Crumble - Kit 1744 crumblekit - lot 175 - PHYSIQUE - v18b-2743
 # # fenetre glissante de FENETRE items ; classement par paliers numeriques
 # # ou par marqueurs textuels ; aucun reseau.
 # v18b-2743 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -55535,7 +55535,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "phys/pool/crumble.gd" $Crumble
+Write-FileUtf8 "addons/mandelkrafter/phys/pool/crumble.gd" $Crumble
 Write-FileUtf8 "tests/crumblekit_test.gd" $CrumbleTest
 
 $AllScripts = @($Crumble, $CrumbleTest); $problemes = 0
@@ -55572,7 +55572,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_cryptdrillkit'
 $NomFichierGD = 'cryptdrill.gd'
-$CheminGD = Join-Path $Repertoire 'sec/crypt'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/crypt'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('cryptdrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -55994,7 +55994,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CryptoKit = @'
-# ai/core/cryptkit.gd - classe CryptoKit - cryptkit - QUALITE ET SECURITE - v18b-1105
+# addons/mandelkrafter/ai/core/cryptkit.gd - classe CryptoKit - cryptkit - QUALITE ET SECURITE - v18b-1105
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierCryptoKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -57028,7 +57028,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/cryptkit.gd" $CryptoKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/cryptkit.gd" $CryptoKit
 Write-FileUtf8 "tests/cryptkit_test.gd" $CryptoKitTest
 
 $AllScripts = @($CryptoKit, $CryptoKitTest); $problemes = 0
@@ -57063,7 +57063,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_cryptlogkit'
 $NomFichierGD = 'cryptlog.gd'
-$CheminGD = Join-Path $Repertoire 'sec/crypt'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/crypt'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('cryptlog.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -57485,7 +57485,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_cryptmeterkit'
 $NomFichierGD = 'cryptmeter.gd'
-$CheminGD = Join-Path $Repertoire 'sec/crypt'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/crypt'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('cryptmeter.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -63037,7 +63037,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_cryptplankit'
 $NomFichierGD = 'cryptplan.gd'
-$CheminGD = Join-Path $Repertoire 'sec/crypt'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/crypt'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('cryptplan.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -63456,7 +63456,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CsvDiff = @'
-# ai/core/csvdiffkit.gd - classe CsvDiff - csvdiffkit - DONNEES - v18b-1106
+# addons/mandelkrafter/ai/core/csvdiffkit.gd - classe CsvDiff - csvdiffkit - DONNEES - v18b-1106
 # DONNEES : metier historique conserve en classe interne MetierCsvDiff,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -64063,7 +64063,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/csvdiffkit.gd" $CsvDiff
+Write-FileUtf8 "addons/mandelkrafter/ai/core/csvdiffkit.gd" $CsvDiff
 Write-FileUtf8 "tests/csvdiffkit_test.gd" $CsvDiffTest
 
 $AllScripts = @($CsvDiff, $CsvDiffTest); $problemes = 0
@@ -64092,7 +64092,7 @@ Write-Host "[CSVDIFFKIT] v18b-1106 termine : module + test + verification OK - 1
 #        colonnes, lignes de longueur inegale signalees, plafond
 #        de lignes.
 # Fichiers generes :
-#   - ai/core/csv_flow.gd    (CsvFlow, class_name CsvFlowKit)
+#   - addons/mandelkrafter/ai/core/csv_flow.gd    (CsvFlow, class_name CsvFlowKit)
 #   - tests/csv_flow_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : csvflow_lit, csvflow_ecrit
 # Commande : /csvflow
@@ -64238,7 +64238,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "csvflowkit", "version": "1.3", "classe": "CsvFlowKit", "fichiers": ["ai/core/csv_flow.gd", "tests/csv_flow_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "csvflowkit", "version": "1.3", "classe": "CsvFlowKit", "fichiers": ["addons/mandelkrafter/ai/core/csv_flow.gd", "tests/csv_flow_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -64355,12 +64355,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/csv_flow.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/csv_flow.gd" $core
 Write-FileUtf8 "tests/csv_flow_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/csv_flow.gd", "tests/csv_flow_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/csv_flow.gd", "tests/csv_flow_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -64381,7 +64381,7 @@ Write-Host "[CSVFLOWKIT] termine."
 # ========================================
 # Mandelkraft - volet 14 - kit 1323/1400 - lot 133
 # build_mandelkraft_csvimportkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : CsvImport - fichier : ai/tools/csv_import.gd
+# Classe : CsvImport - fichier : addons/mandelkrafter/ai/tools/csv_import.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -64396,7 +64396,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_csvimportkit'
 $NomFichierGD = 'csv_import.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('csv_import.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -65057,7 +65057,7 @@ Write-Host "[CSVSTREAMKIT] v6-66 termine : module + test + verification OK - 13 
 # ============================================================
 # Role : audit du contexte ; doublons, passages caducs et hors-sujet declares ; score de qualite ; rapport
 # Fichiers generes :
-#   - ai/tools/ctx_audit.gd (CtxAudit, class_name CtxAuditKit)
+#   - addons/mandelkrafter/ai/tools/ctx_audit.gd (CtxAudit, class_name CtxAuditKit)
 #   - tests/ctxauditkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxaudit_run, ctxaudit_report
 # Commande : /ctxaudit
@@ -65363,11 +65363,11 @@ func explique() -> Array:
 	lignes.append("doublons, passages caducs et hors-sujet declares ; score de qualite ; rapport")
 	lignes.append("enregistre via ctxaudit_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /ctxaudit ; fichiers : ai/tools/ctx_audit.gd et tests/ctxauditkit_test.gd")
+	lignes.append("commande /ctxaudit ; fichiers : addons/mandelkrafter/ai/tools/ctx_audit.gd et tests/ctxauditkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/ctx_audit.gd", "tests/ctxauditkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/ctx_audit.gd", "tests/ctxauditkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -65457,12 +65457,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/ctx_audit.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/ctx_audit.gd" $core
 Write-FileUtf8 "tests/ctxauditkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/ctx_audit.gd", "tests/ctxauditkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/ctx_audit.gd", "tests/ctxauditkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -65488,7 +65488,7 @@ Write-Host "[CTXAUDITKIT] termine."
 # ============================================================
 # Role : budget de contexte ; repartition declaree entre sections (systeme, historique, sources) ; suivi ; alerte de depassement
 # Fichiers generes :
-#   - ai/core/ctx_budget.gd (CtxBudget, class_name CtxBudgetKit)
+#   - addons/mandelkrafter/ai/core/ctx_budget.gd (CtxBudget, class_name CtxBudgetKit)
 #   - tests/ctxbudgetkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxbudget_set, ctxbudget_status
 # Commande : /ctxbudget
@@ -65788,11 +65788,11 @@ func explique() -> Array:
 	lignes.append("repartition declaree entre sections (systeme, historique, sources) ; suivi ; alerte de depassement")
 	lignes.append("repartit via ctxbudget_set : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /ctxbudget ; fichiers : ai/core/ctx_budget.gd et tests/ctxbudgetkit_test.gd")
+	lignes.append("commande /ctxbudget ; fichiers : addons/mandelkrafter/ai/core/ctx_budget.gd et tests/ctxbudgetkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/ctx_budget.gd", "tests/ctxbudgetkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/ctx_budget.gd", "tests/ctxbudgetkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -65882,12 +65882,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/ctx_budget.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ctx_budget.gd" $core
 Write-FileUtf8 "tests/ctxbudgetkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/ctx_budget.gd", "tests/ctxbudgetkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/ctx_budget.gd", "tests/ctxbudgetkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -65922,7 +65922,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ctxcarverkit'
 $NomFichierGD = 'ctx_carver.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ctx_carver.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -66303,7 +66303,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1343/1400 - lot 135
 # build_mandelkraft_ctxcompkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : CtxComp - fichier : ai/core/ctx_comp.gd
+# Classe : CtxComp - fichier : addons/mandelkrafter/ai/core/ctx_comp.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -66318,7 +66318,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ctxcompkit'
 $NomFichierGD = 'ctx_comp.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ctx_comp.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -66700,7 +66700,7 @@ exit 0
 # ============================================================
 # Role : evolution du contexte ; ce qui a change entre deux tours (sections ajoutees, retirees, modifiees) ; rapport compact
 # Fichiers generes :
-#   - ai/core/ctx_diff.gd (CtxDiff, class_name CtxDiffKit)
+#   - addons/mandelkrafter/ai/core/ctx_diff.gd (CtxDiff, class_name CtxDiffKit)
 #   - tests/ctxdiffkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxdiff_show, ctxdiff_list
 # Commande : /ctxdiff
@@ -67000,11 +67000,11 @@ func explique() -> Array:
 	lignes.append("ce qui a change entre deux tours (sections ajoutees, retirees, modifiees) ; rapport compact")
 	lignes.append("inscrit via ctxdiff_show : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /ctxdiff ; fichiers : ai/core/ctx_diff.gd et tests/ctxdiffkit_test.gd")
+	lignes.append("commande /ctxdiff ; fichiers : addons/mandelkrafter/ai/core/ctx_diff.gd et tests/ctxdiffkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/ctx_diff.gd", "tests/ctxdiffkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/ctx_diff.gd", "tests/ctxdiffkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -67094,12 +67094,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/ctx_diff.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ctx_diff.gd" $core
 Write-FileUtf8 "tests/ctxdiffkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/ctx_diff.gd", "tests/ctxdiffkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/ctx_diff.gd", "tests/ctxdiffkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -67134,7 +67134,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ctxfocuskit'
 $NomFichierGD = 'ctx_focus.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ctx_focus.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -67520,7 +67520,7 @@ exit 0
 # ============================================================
 # Role : carte du contexte courant ; sections, tailles, sources et ages affiches ; comparaison de deux cartes ; export plafonne
 # Fichiers generes :
-#   - ai/core/ctx_map.gd (CtxMap, class_name CtxMapKit)
+#   - addons/mandelkrafter/ai/core/ctx_map.gd (CtxMap, class_name CtxMapKit)
 #   - tests/ctxmapkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxmap_show, ctxmap_export
 # Commande : /ctxmap
@@ -67820,11 +67820,11 @@ func explique() -> Array:
 	lignes.append("sections, tailles, sources et ages affiches ; comparaison de deux cartes ; export plafonne")
 	lignes.append("inscrit via ctxmap_show : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /ctxmap ; fichiers : ai/core/ctx_map.gd et tests/ctxmapkit_test.gd")
+	lignes.append("commande /ctxmap ; fichiers : addons/mandelkrafter/ai/core/ctx_map.gd et tests/ctxmapkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/ctx_map.gd", "tests/ctxmapkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/ctx_map.gd", "tests/ctxmapkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -67914,12 +67914,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/ctx_map.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ctx_map.gd" $core
 Write-FileUtf8 "tests/ctxmapkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/ctx_map.gd", "tests/ctxmapkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/ctx_map.gd", "tests/ctxmapkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -67945,7 +67945,7 @@ Write-Host "[CTXMAPKIT] termine."
 # ============================================================
 # Role : selection du contexte pertinent ; candidats scores (recence, similarite, utilite passee) ; top N plafonne injecte ; journal
 # Fichiers generes :
-#   - ai/core/ctx_rank.gd (CtxRank, class_name CtxRankKit)
+#   - addons/mandelkrafter/ai/core/ctx_rank.gd (CtxRank, class_name CtxRankKit)
 #   - tests/ctxrankkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxrank_select, ctxrank_set
 # Commande : /ctxrank
@@ -68245,11 +68245,11 @@ func explique() -> Array:
 	lignes.append("candidats scores (recence, similarite, utilite passee) ; top N plafonne injecte ; journal")
 	lignes.append("note via ctxrank_select : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /ctxrank ; fichiers : ai/core/ctx_rank.gd et tests/ctxrankkit_test.gd")
+	lignes.append("commande /ctxrank ; fichiers : addons/mandelkrafter/ai/core/ctx_rank.gd et tests/ctxrankkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/ctx_rank.gd", "tests/ctxrankkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/ctx_rank.gd", "tests/ctxrankkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -68339,12 +68339,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/ctx_rank.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ctx_rank.gd" $core
 Write-FileUtf8 "tests/ctxrankkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/ctx_rank.gd", "tests/ctxrankkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/ctx_rank.gd", "tests/ctxrankkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -68370,7 +68370,7 @@ Write-Host "[CTXRANKKIT] termine."
 # ============================================================
 # Role : rejeu de conversation ; reconstruction d un historique condense depuis les resumes et points d ancrage ; verification
 # Fichiers generes :
-#   - ai/tools/ctx_replay.gd (CtxReplay, class_name CtxReplayKit)
+#   - addons/mandelkrafter/ai/tools/ctx_replay.gd (CtxReplay, class_name CtxReplayKit)
 #   - tests/ctxreplaykit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxreplay_run, ctxreplay_check
 # Commande : /ctxreplay
@@ -68670,11 +68670,11 @@ func explique() -> Array:
 	lignes.append("reconstruction d un historique condense depuis les resumes et points d ancrage ; verification")
 	lignes.append("enregistre via ctxreplay_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /ctxreplay ; fichiers : ai/tools/ctx_replay.gd et tests/ctxreplaykit_test.gd")
+	lignes.append("commande /ctxreplay ; fichiers : addons/mandelkrafter/ai/tools/ctx_replay.gd et tests/ctxreplaykit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/ctx_replay.gd", "tests/ctxreplaykit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/ctx_replay.gd", "tests/ctxreplaykit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -68764,12 +68764,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/ctx_replay.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/ctx_replay.gd" $core
 Write-FileUtf8 "tests/ctxreplaykit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/ctx_replay.gd", "tests/ctxreplaykit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/ctx_replay.gd", "tests/ctxreplaykit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -68802,7 +68802,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CtxSelect = @'
-# ai/core/ctxselectkit.gd - classe CtxSelect - ctxselectkit - IA V2 - QUALITE - v18b-1108
+# addons/mandelkrafter/ai/core/ctxselectkit.gd - classe CtxSelect - ctxselectkit - IA V2 - QUALITE - v18b-1108
 # IA V2 - QUALITE : metier historique conserve en classe interne MetierCtxSelect,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -69346,7 +69346,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/ctxselectkit.gd" $CtxSelect
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ctxselectkit.gd" $CtxSelect
 Write-FileUtf8 "tests/ctxselectkit_test.gd" $CtxSelectTest
 
 $AllScripts = @($CtxSelect, $CtxSelectTest); $problemes = 0
@@ -69378,7 +69378,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CtxShrink = @'
-# ai/core/ctxshrinkkit.gd - classe CtxShrink - ctxshrinkkit - OUTILS - v18b-1109
+# addons/mandelkrafter/ai/core/ctxshrinkkit.gd - classe CtxShrink - ctxshrinkkit - OUTILS - v18b-1109
 # OUTILS : metier historique conserve en classe interne MetierCtxShrink,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -69985,7 +69985,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/ctxshrinkkit.gd" $CtxShrink
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ctxshrinkkit.gd" $CtxShrink
 Write-FileUtf8 "tests/ctxshrinkkit_test.gd" $CtxShrinkTest
 
 $AllScripts = @($CtxShrink, $CtxShrinkTest); $problemes = 0
@@ -70010,7 +70010,7 @@ Write-Host "[CTXSHRINKKIT] v18b-1109 termine : module + test + verification OK -
 # ============================================================
 # Role : condensation de l historique ; tranches anciennes resumees ; resume declare et plafonne ; origine conservee ; rejouable
 # Fichiers generes :
-#   - ai/core/ctx_slim.gd (CtxSlim, class_name CtxSlimKit)
+#   - addons/mandelkrafter/ai/core/ctx_slim.gd (CtxSlim, class_name CtxSlimKit)
 #   - tests/ctxslimkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxslim_condense, ctxslim_status
 # Commande : /ctxslim
@@ -70310,11 +70310,11 @@ func explique() -> Array:
 	lignes.append("tranches anciennes resumees ; resume declare et plafonne ; origine conservee ; rejouable")
 	lignes.append("condense via ctxslim_condense : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /ctxslim ; fichiers : ai/core/ctx_slim.gd et tests/ctxslimkit_test.gd")
+	lignes.append("commande /ctxslim ; fichiers : addons/mandelkrafter/ai/core/ctx_slim.gd et tests/ctxslimkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/ctx_slim.gd", "tests/ctxslimkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/ctx_slim.gd", "tests/ctxslimkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -70404,12 +70404,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/ctx_slim.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ctx_slim.gd" $core
 Write-FileUtf8 "tests/ctxslimkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/ctx_slim.gd", "tests/ctxslimkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/ctx_slim.gd", "tests/ctxslimkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -70435,7 +70435,7 @@ Write-Host "[CTXSLIMKIT] termine."
 # ============================================================
 # Role : couture de tranches ; assemblage declare de tranches de contexte longues (coutures horodatees, ordre stable) ; plafonds
 # Fichiers generes :
-#   - ai/core/ctx_stitch.gd (CtxStitch, class_name CtxStitchKit)
+#   - addons/mandelkrafter/ai/core/ctx_stitch.gd (CtxStitch, class_name CtxStitchKit)
 #   - tests/ctxstitchkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxstitch_build, ctxstitch_verify
 # Commande : /ctxstitch
@@ -70735,11 +70735,11 @@ func explique() -> Array:
 	lignes.append("assemblage declare de tranches de contexte longues (coutures horodatees, ordre stable) ; plafonds")
 	lignes.append("coud via ctxstitch_build : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /ctxstitch ; fichiers : ai/core/ctx_stitch.gd et tests/ctxstitchkit_test.gd")
+	lignes.append("commande /ctxstitch ; fichiers : addons/mandelkrafter/ai/core/ctx_stitch.gd et tests/ctxstitchkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/ctx_stitch.gd", "tests/ctxstitchkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/ctx_stitch.gd", "tests/ctxstitchkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -70829,12 +70829,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/ctx_stitch.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ctx_stitch.gd" $core
 Write-FileUtf8 "tests/ctxstitchkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/ctx_stitch.gd", "tests/ctxstitchkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/ctx_stitch.gd", "tests/ctxstitchkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -79449,7 +79449,7 @@ Write-Host "kit 3690 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # ========================================
 # Mandelkraft - volet 10 - kit 982/1000 - lot 99
 # build_mandelkraft_cullauditkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : CullAudit - fichier : ai/tools/cull_audit.gd
+# Classe : CullAudit - fichier : addons/mandelkrafter/ai/tools/cull_audit.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -79464,7 +79464,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_cullauditkit'
 $NomFichierGD = 'cull_audit.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('cull_audit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -79841,7 +79841,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 15 - kit 1499/1500 - lot 150
 # build_mandelkraft_culminkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Culmin - fichier : ai/tools/culmin.gd
+# Classe : Culmin - fichier : addons/mandelkrafter/ai/tools/culmin.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -79856,7 +79856,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_culminkit'
 $NomFichierGD = 'culmin.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('culmin.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

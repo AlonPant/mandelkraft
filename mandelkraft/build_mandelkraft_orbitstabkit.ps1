@@ -2,7 +2,7 @@
 # build_mandelkraft_orbitstabkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1233 - lot 124. stabilite d'orbite : integration, derive, corrections douces, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : OrbitStab (RefCounted, type strict, zero walrus). Fichier genere : ai/core/orbit_stab.gd
+# Classe GDScript : OrbitStab (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/orbit_stab.gd
 # Evolutions v1.7 lues dans la fiche : complement de physstepkit (pas de simulation) par l'orbite, mesures par frametimekit, rejeux par physreplaykit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "orbitstabkit"
 $Classe = "OrbitStab"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/orbit_stab.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/orbit_stab.gd"
 $NomFichierGd = "orbitstabkit.gd"
 $NomFichierTest = "orbitstabkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/orbit_stab.gd - kit orbitstabkit - v1.7
+_T_# addons/mandelkrafter/ai/core/orbit_stab.gd - kit orbitstabkit - v1.7
 _T_# stabilite d'orbite : integration, derive, corrections douces, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# OrbitStab - TOOLs : orbitstab_run, orbitstab_report - plafond 128 entrees - longueur max 128

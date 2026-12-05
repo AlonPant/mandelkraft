@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 984/1000 - lot 99
 # build_mandelkraft_shaderbudgetkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ShaderBudget - fichier : ai/core/shader_budget.gd
+# Classe : ShaderBudget - fichier : addons/mandelkrafter/ai/core/shader_budget.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_shaderbudgetkit'
 $NomFichierGD = 'shader_budget.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('shader_budget.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

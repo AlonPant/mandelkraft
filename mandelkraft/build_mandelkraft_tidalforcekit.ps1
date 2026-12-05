@@ -2,7 +2,7 @@
 # build_mandelkraft_tidalforcekit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1236 - lot 124. forces de maree : gradients, seuils de rupture, effets visuels, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : TidalForce (RefCounted, type strict, zero walrus). Fichier genere : ai/core/tidal_force.gd
+# Classe GDScript : TidalForce (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/tidal_force.gd
 # Evolutions v1.7 lues dans la fiche : complement de gravitywellkit (voisin, puits) par les gradients, champs par gravfieldkit, effets par gravdistortkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "tidalforcekit"
 $Classe = "TidalForce"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/tidal_force.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/tidal_force.gd"
 $NomFichierGd = "tidalforcekit.gd"
 $NomFichierTest = "tidalforcekit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/tidal_force.gd - kit tidalforcekit - v1.7
+_T_# addons/mandelkrafter/ai/core/tidal_force.gd - kit tidalforcekit - v1.7
 _T_# forces de maree : gradients, seuils de rupture, effets visuels, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# TidalForce - TOOLs : tidalforce_set, tidalforce_report - plafond 256 entrees - longueur max 128

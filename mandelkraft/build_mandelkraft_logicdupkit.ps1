@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1485/1500 - lot 149
 # build_mandelkraft_logicdupkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : LogicDup - fichier : ai/tools/logic_dup.gd
+# Classe : LogicDup - fichier : addons/mandelkrafter/ai/tools/logic_dup.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_logicdupkit'
 $NomFichierGD = 'logic_dup.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('logic_dup.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

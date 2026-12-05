@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1400/1400 - lot 140
 # build_mandelkraft_perennitekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Perennite - fichier : ai/tools/perennite.gd
+# Classe : Perennite - fichier : addons/mandelkrafter/ai/tools/perennite.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_perennitekit'
 $NomFichierGD = 'perennite.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('perennite.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

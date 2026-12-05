@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1450/1500 - lot 145
 # build_mandelkraft_vehicledrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : VehicleDrill - fichier : ai/tools/vehicle_drill.gd
+# Classe : VehicleDrill - fichier : addons/mandelkrafter/ai/tools/vehicle_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vehicledrillkit'
 $NomFichierGD = 'vehicle_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vehicle_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

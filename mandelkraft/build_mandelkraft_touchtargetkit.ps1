@@ -2,7 +2,7 @@
 # build_mandelkraft_touchtargetkit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1203 - lot 121. tailles de cible : zones minimales par action, marges entre cibles, audit des petits boutons, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : TouchTarget (RefCounted, type strict, zero walrus). Fichier genere : ai/core/touch_target.gd
+# Classe GDScript : TouchTarget (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/touch_target.gd
 # Evolutions v1.7 lues dans la fiche : complement de touchgesturekit (gestes) par la taille des cibles, mise en page par panelayoutkit, densite par densitykit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "touchtargetkit"
 $Classe = "TouchTarget"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/touch_target.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/touch_target.gd"
 $NomFichierGd = "touchtargetkit.gd"
 $NomFichierTest = "touchtargetkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/touch_target.gd - kit touchtargetkit - v1.7
+_T_# addons/mandelkrafter/ai/core/touch_target.gd - kit touchtargetkit - v1.7
 _T_# tailles de cible : zones minimales par action, marges entre cibles, audit des petits boutons, rapport
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# TouchTarget - TOOLs : touchtarget_audit, touchtarget_set - plafond 96 entrees - longueur max 128

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1352/1400 - lot 136
 # build_mandelkraft_toastqueuekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ToastQueue - fichier : ai/core/toast_queue.gd
+# Classe : ToastQueue - fichier : addons/mandelkrafter/ai/core/toast_queue.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_toastqueuekit'
 $NomFichierGD = 'toast_queue.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('toast_queue.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

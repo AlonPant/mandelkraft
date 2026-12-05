@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_routauditkit'
 $NomFichierGD = 'routaudit.gd'
-$CheminGD = Join-Path $Repertoire 'ai/habitudes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/habitudes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('routaudit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1315/1400 - lot 132
 # build_mandelkraft_axesscalekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : AxesScale - fichier : ai/core/axes_scale.gd
+# Classe : AxesScale - fichier : addons/mandelkrafter/ai/core/axes_scale.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_axesscalekit'
 $NomFichierGD = 'axes_scale.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('axes_scale.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

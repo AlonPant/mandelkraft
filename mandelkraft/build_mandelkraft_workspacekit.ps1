@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 262/300 - lot 27
 # build_mandelkraft_workspacekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Workspace - fichier : ai/ui/workspace.gd
+# Classe : Workspace - fichier : addons/mandelkrafter/ai/ui/workspace.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_workspacekit'
 $NomFichierGD = 'workspace.gd'
-$CheminGD = Join-Path $Repertoire 'ai/ui'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/ui'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('workspace.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

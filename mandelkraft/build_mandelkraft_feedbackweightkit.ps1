@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FeedbackWeight = @'
-# ai/core/feedback_weight.gd - classe FeedbackWeight - Kit 422 feedbackweightkit - lot 43 - IA V5 - v1-2
+# addons/mandelkrafter/ai/core/feedback_weight.gd - classe FeedbackWeight - Kit 422 feedbackweightkit - lot 43 - IA V5 - v1-2
 # lecons ponderees : poids 0-100, confirmations et infirmations, decroissance temporelle declaree.
 class_name FeedbackWeight
 extends RefCounted

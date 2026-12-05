@@ -2,7 +2,7 @@
 # build_mandelkraft_gravpaintkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1231 - lot 124. peinture de gravite : pinceaux de champs, intensites, fusion, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : GravPaint (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/grav_paint.gd
+# Classe GDScript : GravPaint (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/grav_paint.gd
 # Evolutions v1.7 lues dans la fiche : complement de gravfieldkit (champs) par l'edition, zones par gravzonekit, debug par gravdebugkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "gravpaintkit"
 $Classe = "GravPaint"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/grav_paint.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/grav_paint.gd"
 $NomFichierGd = "gravpaintkit.gd"
 $NomFichierTest = "gravpaintkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/grav_paint.gd - kit gravpaintkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/grav_paint.gd - kit gravpaintkit - v1.7
 _T_# peinture de gravite : pinceaux de champs, intensites, fusion, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# GravPaint - TOOLs : gravpaint_paint, gravpaint_report - plafond 256 entrees - longueur max 128

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 202/300 - lot 21
 # build_mandelkraft_powermodekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PowerMode - fichier : ai/core/power_mode.gd
+# Classe : PowerMode - fichier : addons/mandelkrafter/ai/core/power_mode.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_powermodekit'
 $NomFichierGD = 'power_mode.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('power_mode.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ToolPerf = @'
-# ai/tools/tool_perf.gd - classe ToolPerf - Kit 433 toolperfkit - lot 44 - PROTOCOLE ET OUTILS V2 - v1-2
+# addons/mandelkrafter/ai/tools/tool_perf.gd - classe ToolPerf - Kit 433 toolperfkit - lot 44 - PROTOCOLE ET OUTILS V2 - v1-2
 # durees par TOOL : moyenne, nombre d appels, top des TOOLs lents.
 class_name ToolPerf
 extends RefCounted

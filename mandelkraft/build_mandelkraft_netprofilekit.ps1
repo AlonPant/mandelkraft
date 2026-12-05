@@ -2,7 +2,7 @@
 # build_mandelkraft_netprofilekit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1289 - lot 129. profil reseau local : pont 8765, Ollama 11434, latences, volumes, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : NetProfile (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/net_profile.gd
+# Classe GDScript : NetProfile (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/net_profile.gd
 # Evolutions v1.7 lues dans la fiche : complement de latencysimkit (simulation) par la mesure, sante par endpointhealthkit, volumes par payloadcompactkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "netprofilekit"
 $Classe = "NetProfile"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/net_profile.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/net_profile.gd"
 $NomFichierGd = "netprofilekit.gd"
 $NomFichierTest = "netprofilekit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/net_profile.gd - kit netprofilekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/net_profile.gd - kit netprofilekit - v1.7
 _T_# profil reseau local : pont 8765, Ollama 11434, latences, volumes, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# NetProfile - TOOLs : netprofile_run, netprofile_report - plafond 128 entrees - longueur max 128

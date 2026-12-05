@@ -2,7 +2,7 @@
 # build_mandelkraft_hotspotkit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1282 - lot 129. points chauds : fonctions les plus couteuses, tendances, suspects, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : HotSpot (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/hotspot.gd
+# Classe GDScript : HotSpot (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/hotspot.gd
 # Evolutions v1.7 lues dans la fiche : complement de cyclokit (complexite) par le cout reel, tendances par regresstrendkit, suspects par riskmapkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "hotspotkit"
 $Classe = "HotSpot"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/hotspot.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/hotspot.gd"
 $NomFichierGd = "hotspotkit.gd"
 $NomFichierTest = "hotspotkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/hotspot.gd - kit hotspotkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/hotspot.gd - kit hotspotkit - v1.7
 _T_# points chauds : fonctions les plus couteuses, tendances, suspects, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# HotSpot - TOOLs : hotspot_rank, hotspot_report - plafond 128 entrees - longueur max 128

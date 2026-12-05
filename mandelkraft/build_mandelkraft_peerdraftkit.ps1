@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_peerdraftkit'
 $NomFichierGD = 'peerdraft.gd'
-$CheminGD = Join-Path $Repertoire 'code/revue'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/revue'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('peerdraft.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

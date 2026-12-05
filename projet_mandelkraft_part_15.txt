@@ -223,7 +223,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Binpack = @'
-# ai/core/binpack.gd - classe Binpack - binpack - MEMOIRE ET BUDGETS - v18b-1059
+# addons/mandelkrafter/ai/core/binpack.gd - classe Binpack - binpack - MEMOIRE ET BUDGETS - v18b-1059
 # MEMOIRE ET BUDGETS : metier historique conserve en classe interne MetierBinpack,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1021,7 +1021,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/binpack.gd" $Binpack
+Write-FileUtf8 "addons/mandelkrafter/ai/core/binpack.gd" $Binpack
 Write-FileUtf8 "tests/binpack_test.gd" $BinpackTest
 
 $AllScripts = @($Binpack, $BinpackTest); $problemes = 0
@@ -1056,7 +1056,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_binpageskit'
 $NomFichierGD = 'binpages.gd'
-$CheminGD = Join-Path $Repertoire 'files/corbin'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/files/corbin'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('binpages.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -1488,7 +1488,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Binser = @'
-# ai/core/binserkit.gd - classe Binser - binserkit - DONNEES - v18b-1060
+# addons/mandelkrafter/ai/core/binserkit.gd - classe Binser - binserkit - DONNEES - v18b-1060
 # DONNEES : metier historique conserve en classe interne MetierBinser,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -2129,7 +2129,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/binserkit.gd" $Binser
+Write-FileUtf8 "addons/mandelkrafter/ai/core/binserkit.gd" $Binser
 Write-FileUtf8 "tests/binserkit_test.gd" $BinserTest
 
 $AllScripts = @($Binser, $BinserTest); $problemes = 0
@@ -2164,7 +2164,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_binshelfkit'
 $NomFichierGD = 'binshelf.gd'
-$CheminGD = Join-Path $Repertoire 'files/corbin'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/files/corbin'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('binshelf.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -2599,7 +2599,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_binslicekit'
 $NomFichierGD = 'binslice.gd'
-$CheminGD = Join-Path $Repertoire 'files/corbin'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/files/corbin'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('binslice.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -3034,7 +3034,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_binsounderkit'
 $NomFichierGD = 'binsounder.gd'
-$CheminGD = Join-Path $Repertoire 'files/corbin'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/files/corbin'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('binsounder.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -3469,7 +3469,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_binverifykit'
 $NomFichierGD = 'binverify.gd'
-$CheminGD = Join-Path $Repertoire 'files/corbin'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/files/corbin'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('binverify.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -3890,7 +3890,7 @@ exit 0
 # build_mandelkraft_biomedrawkit.ps1 v1.7 - editeur de niveaux v2 - construction du monde
 # Fiche 1228 - lot 123. biomes : zones climatiques, transitions, palettes, grain, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : BiomeDraw (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/biome_draw.gd
+# Classe GDScript : BiomeDraw (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/biome_draw.gd
 # Evolutions v1.7 lues dans la fiche : complement de noise2dkit (bruit) par les biomes, palettes par palettizekit, rendu par worldenvkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -3901,7 +3901,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "biomedrawkit"
 $Classe = "BiomeDraw"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/biome_draw.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/biome_draw.gd"
 $NomFichierGd = "biomedrawkit.gd"
 $NomFichierTest = "biomedrawkit_test.gd"
 $RepertoireTst = "tests"
@@ -3940,7 +3940,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/biome_draw.gd - kit biomedrawkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/biome_draw.gd - kit biomedrawkit - v1.7
 _T_# biomes : zones climatiques, transitions, palettes, grain, rapport
 _T_# Volet 13, lot 123 : editeur de niveaux v2 - construction du monde
 _T_# BiomeDraw - TOOLs : biomedraw_set, biomedraw_report - plafond 256 entrees - longueur max 128
@@ -47935,7 +47935,7 @@ Write-Host "OK kit 6938 r2 7000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # ============================================================
 # Role : champs de bits declares ; drapeaux nommes dans un entier ; lecture, ecriture, verification ; description declaree
 # Fichiers generes :
-#   - ai/tools/bit_field.gd (BitField, class_name BitFieldKit)
+#   - addons/mandelkrafter/ai/tools/bit_field.gd (BitField, class_name BitFieldKit)
 #   - tests/bitfieldkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : bitfield_get, bitfield_set
 # Commande : /bitfield
@@ -48230,11 +48230,11 @@ func explique() -> Array:
 	lignes.append("drapeaux nommes dans un entier ; lecture, ecriture, verification ; description declaree")
 	lignes.append("pose via bitfield_get : effectue l action principale du kit sur ses arguments")
 	lignes.append("traite la demande declaree puis restitue le resultat du kit")
-	lignes.append("commande /bitfield ; fichiers : ai/tools/bit_field.gd et tests/bitfieldkit_test.gd")
+	lignes.append("commande /bitfield ; fichiers : addons/mandelkrafter/ai/tools/bit_field.gd et tests/bitfieldkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/bit_field.gd", "tests/bitfieldkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/bit_field.gd", "tests/bitfieldkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -48324,12 +48324,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/bit_field.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/bit_field.gd" $core
 Write-FileUtf8 "tests/bitfieldkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/bit_field.gd", "tests/bitfieldkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/bit_field.gd", "tests/bitfieldkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -53492,7 +53492,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Bitset = @'
-# ai/core/bitsetkit.gd - classe Bitset - bitsetkit - DONNEES - v18b-1062
+# addons/mandelkrafter/ai/core/bitsetkit.gd - classe Bitset - bitsetkit - DONNEES - v18b-1062
 # DONNEES : metier historique conserve en classe interne MetierBitset,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -54099,7 +54099,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/bitsetkit.gd" $Bitset
+Write-FileUtf8 "addons/mandelkrafter/ai/core/bitsetkit.gd" $Bitset
 Write-FileUtf8 "tests/bitsetkit_test.gd" $BitsetTest
 
 $AllScripts = @($Bitset, $BitsetTest); $problemes = 0
@@ -54134,7 +54134,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bitstitchkit'
 $NomFichierGD = 'bitstitch.gd'
-$CheminGD = Join-Path $Repertoire 'net/zip'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/zip'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bitstitch.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -69946,7 +69946,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Blackboard = @'
-# ai/core/blackboardkit.gd - classe Blackboard - blackboardkit - IA ET AGENTS - v18b-1063
+# addons/mandelkrafter/ai/core/blackboardkit.gd - classe Blackboard - blackboardkit - IA ET AGENTS - v18b-1063
 # IA ET AGENTS : metier historique conserve en classe interne MetierBlackboard,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -70570,7 +70570,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/blackboardkit.gd" $Blackboard
+Write-FileUtf8 "addons/mandelkrafter/ai/core/blackboardkit.gd" $Blackboard
 Write-FileUtf8 "tests/blackboardkit_test.gd" $BlackboardTest
 
 $AllScripts = @($Blackboard, $BlackboardTest); $problemes = 0
@@ -85205,7 +85205,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $BlindSpot = @'
-# ai/tools/blind_spot.gd - classe BlindSpot - Kit 419 blindspotkit - lot 42 - AUTONOMIE V5 - v1-2
+# addons/mandelkrafter/ai/tools/blind_spot.gd - classe BlindSpot - Kit 419 blindspotkit - lot 42 - AUTONOMIE V5 - v1-2
 # angles morts : compteur de visites par fichier, scan des jamais visites, propositions plafonnees.
 class_name BlindSpot
 extends RefCounted
@@ -90269,7 +90269,7 @@ Write-Host "[BLOBSTOREKIT] v6-66 termine : module + test + verification OK - 14 
 #        critique), delai d'attente plafonne, escalade
 #        automatique, rapport des blocages ouverts.
 # Fichiers generes :
-#   - ai/core/blocker.gd         (Blocker, class_name BlockerKit)
+#   - addons/mandelkrafter/ai/core/blocker.gd         (Blocker, class_name BlockerKit)
 #   - tests/blocker_test.gd      (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : blocker_declare, blocker_list
 # Commande : /blocker
@@ -90400,7 +90400,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "blockerkit", "version": "1.3", "classe": "BlockerKit", "fichiers": ["ai/core/blocker.gd", "tests/blocker_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "blockerkit", "version": "1.3", "classe": "BlockerKit", "fichiers": ["addons/mandelkrafter/ai/core/blocker.gd", "tests/blocker_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -90543,12 +90543,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/blocker.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/blocker.gd" $core
 Write-FileUtf8 "tests/blocker_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/blocker.gd", "tests/blocker_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/blocker.gd", "tests/blocker_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

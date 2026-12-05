@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1480/1500 - lot 148
 # build_mandelkraft_tutodrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TutoDrill - fichier : ai/tools/tuto_drill.gd
+# Classe : TutoDrill - fichier : addons/mandelkrafter/ai/tools/tuto_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_tutodrillkit'
 $NomFichierGD = 'tuto_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('tuto_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

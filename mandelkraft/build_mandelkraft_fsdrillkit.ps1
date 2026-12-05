@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1370/1400 - lot 137
 # build_mandelkraft_fsdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FsDrill - fichier : ai/tools/fs_drill.gd
+# Classe : FsDrill - fichier : addons/mandelkrafter/ai/tools/fs_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_fsdrillkit'
 $NomFichierGD = 'fs_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('fs_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

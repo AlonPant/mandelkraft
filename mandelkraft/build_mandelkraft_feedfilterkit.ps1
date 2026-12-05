@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1358/1400 - lot 136
 # build_mandelkraft_feedfilterkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FeedFilter - fichier : ai/tools/feed_filter.gd
+# Classe : FeedFilter - fichier : addons/mandelkrafter/ai/tools/feed_filter.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_feedfilterkit'
 $NomFichierGD = 'feed_filter.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('feed_filter.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

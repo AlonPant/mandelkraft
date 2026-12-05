@@ -6,7 +6,7 @@
 # ============================================================
 # Role : portage de memoire ; export d un espace de travail memoire vers un paquet declare ; import verifie ; conflits signales
 # Fichiers generes :
-#   - ai/tools/mem_port.gd (MemPort, class_name MemPortKit)
+#   - addons/mandelkrafter/ai/tools/mem_port.gd (MemPort, class_name MemPortKit)
 #   - tests/memportkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memport_export, memport_import
 # Commande : /memport
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("export d un espace de travail memoire vers un paquet declare ; import verifie ; conflits signales")
 	lignes.append("exporte via memport_export : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /memport ; fichiers : ai/tools/mem_port.gd et tests/memportkit_test.gd")
+	lignes.append("commande /memport ; fichiers : addons/mandelkrafter/ai/tools/mem_port.gd et tests/memportkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/mem_port.gd", "tests/memportkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/mem_port.gd", "tests/memportkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/mem_port.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/mem_port.gd" $core
 Write-FileUtf8 "tests/memportkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/mem_port.gd", "tests/memportkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/mem_port.gd", "tests/memportkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

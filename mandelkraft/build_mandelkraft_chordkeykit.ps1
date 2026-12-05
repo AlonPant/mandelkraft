@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chordkeykit'
 $NomFichierGD = 'chord_key.gd'
-$CheminGD = Join-Path $Repertoire 'input/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/input/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chord_key.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

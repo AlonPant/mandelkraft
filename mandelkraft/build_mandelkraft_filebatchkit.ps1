@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_filebatchkit'
 $NomFichierGD = 'filebatch.gd'
-$CheminGD = Join-Path $Repertoire 'io/watch'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/watch'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('filebatch.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

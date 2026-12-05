@@ -2,7 +2,7 @@
 # build_mandelkraft_plugversionkit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1245 - lot 125. versions de plugins : compatibilite, migrations, retour arriere, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugVersion (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_version.gd
+# Classe GDScript : PlugVersion (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_version.gd
 # Evolutions v1.7 lues dans la fiche : complement de versionlockkit (verrou projet) par les plugins, matrices par compatmatrixkit, migrations par migrunnerkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugversionkit"
 $Classe = "PlugVersion"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_version.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_version.gd"
 $NomFichierGd = "plugversionkit.gd"
 $NomFichierTest = "plugversionkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_version.gd - kit plugversionkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_version.gd - kit plugversionkit - v1.7
 _T_# versions de plugins : compatibilite, migrations, retour arriere, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugVersion - TOOLs : plugversion_set, plugversion_migrate - plafond 256 entrees - longueur max 128

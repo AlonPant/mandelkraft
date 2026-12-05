@@ -6,7 +6,7 @@
 # ============================================================
 # Role : premiers pas ; parcours guide declare d un nouvel agent (etapes, verifications, lectures) ; progression suivie
 # Fichiers generes :
-#   - ai/core/first_steps.gd (FirstSteps, class_name FirstStepsKit)
+#   - addons/mandelkrafter/ai/core/first_steps.gd (FirstSteps, class_name FirstStepsKit)
 #   - tests/firststepskit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : firststeps_start, firststeps_status
 # Commande : /firststeps
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("parcours guide declare d un nouvel agent (etapes, verifications, lectures) ; progression suivie")
 	lignes.append("declare via firststeps_start : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /firststeps ; fichiers : ai/core/first_steps.gd et tests/firststepskit_test.gd")
+	lignes.append("commande /firststeps ; fichiers : addons/mandelkrafter/ai/core/first_steps.gd et tests/firststepskit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/first_steps.gd", "tests/firststepskit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/first_steps.gd", "tests/firststepskit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/first_steps.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/first_steps.gd" $core
 Write-FileUtf8 "tests/firststepskit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/first_steps.gd", "tests/firststepskit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/first_steps.gd", "tests/firststepskit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

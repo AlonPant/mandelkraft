@@ -2,7 +2,7 @@
 # build_mandelkraft_councilkit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1296 - lot 130. conseil local : decisions collegiales, ordre du jour, proces-verbal, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Council (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/council.gd
+# Classe GDScript : Council (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/council.gd
 # Evolutions v1.7 lues dans la fiche : complement de consensuskit (consensus) par l'instance, debats par debatekit, verbal par decisionlogkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "councilkit"
 $Classe = "Council"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/council.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/council.gd"
 $NomFichierGd = "councilkit.gd"
 $NomFichierTest = "councilkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/council.gd - kit councilkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/council.gd - kit councilkit - v1.7
 _T_# conseil local : decisions collegiales, ordre du jour, proces-verbal, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# Council - TOOLs : council_meet, council_report - plafond 256 entrees - longueur max 128

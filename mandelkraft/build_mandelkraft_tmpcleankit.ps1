@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1364/1400 - lot 137
 # build_mandelkraft_tmpcleankit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TmpClean - fichier : ai/tools/tmp_clean.gd
+# Classe : TmpClean - fichier : addons/mandelkrafter/ai/tools/tmp_clean.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_tmpcleankit'
 $NomFichierGD = 'tmp_clean.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('tmp_clean.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

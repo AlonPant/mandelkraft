@@ -2,7 +2,7 @@
 # build_mandelkraft_subgoalkit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1262 - lot 127. sous-objectifs : decoupe, dependances, plafonds, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : SubGoal (RefCounted, type strict, zero walrus). Fichier genere : ai/core/sub_goal.gd
+# Classe GDScript : SubGoal (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/sub_goal.gd
 # Evolutions v1.7 lues dans la fiche : complement de goalstackkit (pile) par la decoupe, dependances par depgraphkit, plafonds par wipguardkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "subgoalkit"
 $Classe = "SubGoal"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/sub_goal.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/sub_goal.gd"
 $NomFichierGd = "subgoalkit.gd"
 $NomFichierTest = "subgoalkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/sub_goal.gd - kit subgoalkit - v1.7
+_T_# addons/mandelkrafter/ai/core/sub_goal.gd - kit subgoalkit - v1.7
 _T_# sous-objectifs : decoupe, dependances, plafonds, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# SubGoal - TOOLs : subgoal_split, subgoal_report - plafond 64 entrees - longueur max 128

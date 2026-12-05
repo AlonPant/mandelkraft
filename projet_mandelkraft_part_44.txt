@@ -216,7 +216,7 @@ build_mandelkraft_embarcaderedrillkit.ps1 : lignes 94368 a 94879
 # ========================================
 # Mandelkraft - volet 14 - kit 1366/1400 - lot 137
 # build_mandelkraft_dupmediakit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : DupMedia - fichier : ai/tools/dup_media.gd
+# Classe : DupMedia - fichier : addons/mandelkrafter/ai/tools/dup_media.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -231,7 +231,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dupmediakit'
 $NomFichierGD = 'dup_media.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dup_media.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -622,7 +622,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_duprowkit'
 $NomFichierGD = 'dup_row.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dup_row.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -1012,7 +1012,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DuraPlan = @'
-# ai/core/dura_plan.gd - classe DuraPlan - Kit 880 duraplankit - lot 88 - ORCHESTRATION - v9-880
+# addons/mandelkrafter/ai/core/dura_plan.gd - classe DuraPlan - Kit 880 duraplankit - lot 88 - ORCHESTRATION - v9-880
 # # plan de durabilite : duree de vie des composants estimee,
 # # charge repartie dans le temps, recommandations, rapport, tout
 # # en local, sans reseau.
@@ -1321,7 +1321,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DurFmt = @'
-# tools/fmt/dur_fmt.gd - classe DurFmt - Kit 1787 durfmtkit - lot 179 - UTILITAIRES - v18b-2786
+# addons/mandelkrafter/tools/fmt/dur_fmt.gd - classe DurFmt - Kit 1787 durfmtkit - lot 179 - UTILITAIRES - v18b-2786
 # # mise en forme de nombres et unites : echelles K/M, deltas, conversions,
 # # pourcentages, montants, octets, durees, separateurs ; aucun reseau.
 # v18b-2786 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -1851,7 +1851,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/fmt/dur_fmt.gd" $DurFmt
+Write-FileUtf8 "addons/mandelkrafter/tools/fmt/dur_fmt.gd" $DurFmt
 Write-FileUtf8 "tests/durfmtkit_test.gd" $DurFmtTest
 
 $AllScripts = @($DurFmt, $DurFmtTest); $problemes = 0
@@ -1885,7 +1885,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Dusize = @'
-# ai/core/dusizekit.gd - classe Dusize - dusizekit - OUTILS - v18b-1147
+# addons/mandelkrafter/ai/core/dusizekit.gd - classe Dusize - dusizekit - OUTILS - v18b-1147
 # OUTILS : metier historique conserve en classe interne MetierDusize,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -2550,7 +2550,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/dusizekit.gd" $Dusize
+Write-FileUtf8 "addons/mandelkrafter/ai/core/dusizekit.gd" $Dusize
 Write-FileUtf8 "tests/dusizekit_test.gd" $DusizeTest
 
 $AllScripts = @($Dusize, $DusizeTest); $problemes = 0
@@ -2585,7 +2585,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dustalarmkit'
 $NomFichierGD = 'dustalarm.gd'
-$CheminGD = Join-Path $Repertoire 'phys/dust'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/phys/dust'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dustalarm.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -3020,7 +3020,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dustbrushkit'
 $NomFichierGD = 'dustbrush.gd'
-$CheminGD = Join-Path $Repertoire 'phys/dust'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/phys/dust'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dustbrush.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -3455,7 +3455,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dustdebugkit'
 $NomFichierGD = 'dustdebug.gd'
-$CheminGD = Join-Path $Repertoire 'phys/dust'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/phys/dust'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dustdebug.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -3890,7 +3890,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dustdrillkit'
 $NomFichierGD = 'dustdrill.gd'
-$CheminGD = Join-Path $Repertoire 'phys/dust'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/phys/dust'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dustdrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -4325,7 +4325,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dustmeterkit'
 $NomFichierGD = 'dustmeter.gd'
-$CheminGD = Join-Path $Repertoire 'phys/dust'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/phys/dust'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dustmeter.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -4760,7 +4760,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dustrulekit'
 $NomFichierGD = 'dustrule.gd'
-$CheminGD = Join-Path $Repertoire 'phys/dust'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/phys/dust'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dustrule.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -5195,7 +5195,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dustsweepkit'
 $NomFichierGD = 'dustsweep.gd'
-$CheminGD = Join-Path $Repertoire 'phys/dust'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/phys/dust'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dustsweep.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -5630,7 +5630,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_dutylistkit'
 $NomFichierGD = 'dutylist.gd'
-$CheminGD = Join-Path $Repertoire 'ai/deleg'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/deleg'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('dutylist.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -6061,7 +6061,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DysAid = @'
-# ui/access/dys_aid.gd - classe DysAid - Kit 1777 dysaidkit - lot 178 - ACCESSIBILITE - v18b-2776
+# addons/mandelkrafter/ui/access/dys_aid.gd - classe DysAid - Kit 1777 dysaidkit - lot 178 - ACCESSIBILITE - v18b-2776
 # # filtrage d items par marqueurs texte (MARKS) ; conserves versus
 # # grades alternatifs classes par categorie ; aucun reseau.
 # v18b-2776 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -6591,7 +6591,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/access/dys_aid.gd" $DysAid
+Write-FileUtf8 "addons/mandelkrafter/ui/access/dys_aid.gd" $DysAid
 Write-FileUtf8 "tests/dysaidkit_test.gd" $DysAidTest
 
 $AllScripts = @($DysAid, $DysAidTest); $problemes = 0
@@ -6622,7 +6622,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DysFont = @'
-# ai/core/dys_font.gd - classe DysFont - Kit 859 dysfontkit - lot 86 - INTERFACE - v9-859
+# addons/mandelkrafter/ai/core/dys_font.gd - classe DysFont - Kit 859 dysfontkit - lot 86 - INTERFACE - v9-859
 # # police adaptee dyslexie : police et espacement declares,
 # # substitution globale, preference persistee, verification de
 # # lisibilite, rapport, tout en local, sans reseau.
@@ -6929,7 +6929,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_earbleedkit'
 $NomFichierGD = 'earbleed.gd'
-$CheminGD = Join-Path $Repertoire 'audio/ecouts'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/ecouts'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('earbleed.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -7364,7 +7364,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_earconkit'
 $NomFichierGD = 'earcon.gd'
-$CheminGD = Join-Path $Repertoire 'godot/spatial'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/godot/spatial'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('earcon.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -7799,7 +7799,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_eardrillkit'
 $NomFichierGD = 'eardrill.gd'
-$CheminGD = Join-Path $Repertoire 'audio/ecouts'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/ecouts'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('eardrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -8234,7 +8234,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_earflarekit'
 $NomFichierGD = 'earflare.gd'
-$CheminGD = Join-Path $Repertoire 'audio/ecouts'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/ecouts'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('earflare.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -8669,7 +8669,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_eargrainkit'
 $NomFichierGD = 'eargrain.gd'
-$CheminGD = Join-Path $Repertoire 'audio/ecouts'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/ecouts'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('eargrain.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -9104,7 +9104,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_eargridkit'
 $NomFichierGD = 'eargrid.gd'
-$CheminGD = Join-Path $Repertoire 'audio/ecouts'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/ecouts'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('eargrid.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -9539,7 +9539,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_earloomkit'
 $NomFichierGD = 'earloom.gd'
-$CheminGD = Join-Path $Repertoire 'audio/ecouts'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/ecouts'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('earloom.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -9974,7 +9974,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_earpathkit'
 $NomFichierGD = 'earpath.gd'
-$CheminGD = Join-Path $Repertoire 'audio/ecouts'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/ecouts'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('earpath.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -10409,7 +10409,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_earpitchkit'
 $NomFichierGD = 'earpitch.gd'
-$CheminGD = Join-Path $Repertoire 'audio/ecouts'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/ecouts'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('earpitch.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -10844,7 +10844,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_earpostkit'
 $NomFichierGD = 'earpost.gd'
-$CheminGD = Join-Path $Repertoire 'audio/ecouts'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/ecouts'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('earpost.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -11279,7 +11279,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_earvaultkit'
 $NomFichierGD = 'earvault.gd'
-$CheminGD = Join-Path $Repertoire 'audio/ecouts'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/ecouts'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('earvault.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -11711,7 +11711,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Easing = @'
-# ai/core/easekit.gd - classe Easing - easekit - OUTILS - v18b-1148
+# addons/mandelkrafter/ai/core/easekit.gd - classe Easing - easekit - OUTILS - v18b-1148
 # OUTILS : metier historique conserve en classe interne MetierEasing,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -12255,7 +12255,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/easekit.gd" $Easing
+Write-FileUtf8 "addons/mandelkrafter/ai/core/easekit.gd" $Easing
 Write-FileUtf8 "tests/easekit_test.gd" $EasingTest
 
 $AllScripts = @($Easing, $EasingTest); $problemes = 0
@@ -48160,7 +48160,7 @@ Write-Host "monolithe echidnesealkit termine : echidnesealkit r3 13573 (kit 1257
 # ============================================================
 # Role : echo de verification ; requete minimale declaree par service ; comparaison de la reponse attendue ; verdict rapide
 # Fichiers generes :
-#   - ai/tools/echo_check.gd (EchoCheck, class_name EchoCheckKit)
+#   - addons/mandelkrafter/ai/tools/echo_check.gd (EchoCheck, class_name EchoCheckKit)
 #   - tests/echocheckkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : echocheck_run, echocheck_set
 # Commande : /echocheck
@@ -48460,11 +48460,11 @@ func explique() -> Array:
 	lignes.append("requete minimale declaree par service ; comparaison de la reponse attendue ; verdict rapide")
 	lignes.append("declare via echocheck_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /echocheck ; fichiers : ai/tools/echo_check.gd et tests/echocheckkit_test.gd")
+	lignes.append("commande /echocheck ; fichiers : addons/mandelkrafter/ai/tools/echo_check.gd et tests/echocheckkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/echo_check.gd", "tests/echocheckkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/echo_check.gd", "tests/echocheckkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -48554,12 +48554,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/echo_check.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/echo_check.gd" $core
 Write-FileUtf8 "tests/echocheckkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/echo_check.gd", "tests/echocheckkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/echo_check.gd", "tests/echocheckkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -52975,7 +52975,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_echotrailkit'
 $NomFichierGD = 'echotrail.gd'
-$CheminGD = Join-Path $Repertoire 'godot/spatial'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/godot/spatial'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('echotrail.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -56868,7 +56868,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $EcoQueue = @'
-# ai/core/eco_queue.gd - classe EcoQueue - Kit 878 ecoqueuekit - lot 88 - ORCHESTRATION - v9-878
+# addons/mandelkrafter/ai/core/eco_queue.gd - classe EcoQueue - Kit 878 ecoqueuekit - lot 88 - ORCHESTRATION - v9-878
 # # file eco : regroupement des taches pour reduire les
 # # rechauffements, lots declares, ordre optimise, rapport, tout
 # # en local, sans reseau.
@@ -62295,7 +62295,7 @@ Write-Host "monolithe ecorcheursealkit termine : ecorcheursealkit r3 10764 (kit 
 # ========================================
 # Mandelkraft - volet 14 - kit 1335/1400 - lot 134
 # build_mandelkraft_ecosystemkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Ecosystem - fichier : ai/core/ecosystem.gd
+# Classe : Ecosystem - fichier : addons/mandelkrafter/ai/core/ecosystem.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -62310,7 +62310,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ecosystemkit'
 $NomFichierGD = 'ecosystem.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ecosystem.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -71290,7 +71290,7 @@ Write-Host "monolithe edelweisssealkit termine : edelweisssealkit r3 11446 (kit 
 #        extreme ; chaque cas est joue contre une fonction cible
 #        declaree (tolerante ou stricte), rapport des cas refuses.
 # Fichiers generes :
-#   - ai/core/edgecase.gd    (EdgeCase, class_name EdgecaseKit)
+#   - addons/mandelkrafter/ai/core/edgecase.gd    (EdgeCase, class_name EdgecaseKit)
 #   - tests/edgecase_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : edgecase_joue, edgecase_rapport
 # Commande : /edgecase
@@ -71392,7 +71392,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "edgecasekit", "version": "1.3", "classe": "EdgecaseKit", "fichiers": ["ai/core/edgecase.gd", "tests/edgecase_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "edgecasekit", "version": "1.3", "classe": "EdgecaseKit", "fichiers": ["addons/mandelkrafter/ai/core/edgecase.gd", "tests/edgecase_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -71494,12 +71494,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/edgecase.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/edgecase.gd" $core
 Write-FileUtf8 "tests/edgecase_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/edgecase.gd", "tests/edgecase_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/edgecase.gd", "tests/edgecase_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -71520,7 +71520,7 @@ Write-Host "[EDGECASEKIT] termine."
 # ========================================
 # Mandelkraft - volet 14 - kit 1387/1400 - lot 139
 # build_mandelkraft_edgegenkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : EdgeGen - fichier : ai/tools/edge_gen.gd
+# Classe : EdgeGen - fichier : addons/mandelkrafter/ai/tools/edge_gen.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -71535,7 +71535,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_edgegenkit'
 $NomFichierGD = 'edge_gen.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('edge_gen.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -71921,7 +71921,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $EdgeWeight = @'
-# ai/core/edge_weight.gd - classe EdgeWeight - Kit 843 edgeweightkit - lot 85 - DONNEES - v9-843
+# addons/mandelkrafter/ai/core/edge_weight.gd - classe EdgeWeight - Kit 843 edgeweightkit - lot 85 - DONNEES - v9-843
 # # ponderation des liens : poids declares, normalisation,
 # # seuils, recalcul en cascade plafonne, rapport, tout en local,
 # # sans reseau.
@@ -72661,7 +72661,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 15 - kit 1410/1500 - lot 141
 # build_mandelkraft_editdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : EditDrill - fichier : ai/tools/edit_drill.gd
+# Classe : EditDrill - fichier : addons/mandelkrafter/ai/tools/edit_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -72676,7 +72676,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_editdrillkit'
 $NomFichierGD = 'edit_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('edit_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -73058,7 +73058,7 @@ exit 0
 # ============================================================
 # Role : verrous d edition ; fichier ou ressource verrouillee pour une duree plafonnee ; demande en file ; liberation declaree
 # Fichiers generes :
-#   - ai/core/edit_lock.gd (EditLock, class_name EditLockKit)
+#   - addons/mandelkrafter/ai/core/edit_lock.gd (EditLock, class_name EditLockKit)
 #   - tests/editlockkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : editlock_acquire, editlock_release
 # Commande : /editlock
@@ -73358,11 +73358,11 @@ func explique() -> Array:
 	lignes.append("fichier ou ressource verrouillee pour une duree plafonnee ; demande en file ; liberation declaree")
 	lignes.append("verrouille via editlock_acquire : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /editlock ; fichiers : ai/core/edit_lock.gd et tests/editlockkit_test.gd")
+	lignes.append("commande /editlock ; fichiers : addons/mandelkrafter/ai/core/edit_lock.gd et tests/editlockkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/edit_lock.gd", "tests/editlockkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/edit_lock.gd", "tests/editlockkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -73452,12 +73452,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/edit_lock.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/edit_lock.gd" $core
 Write-FileUtf8 "tests/editlockkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/edit_lock.gd", "tests/editlockkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/edit_lock.gd", "tests/editlockkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -73490,7 +73490,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $EditorCmd = @'
-# ai/core/editorcmdkit.gd - classe EditorCmd - editorcmdkit - OUTILS - v18b-1149
+# addons/mandelkrafter/ai/core/editorcmdkit.gd - classe EditorCmd - editorcmdkit - OUTILS - v18b-1149
 # OUTILS : metier historique conserve en classe interne MetierEditorCmd,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -74097,7 +74097,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/editorcmdkit.gd" $EditorCmd
+Write-FileUtf8 "addons/mandelkrafter/ai/core/editorcmdkit.gd" $EditorCmd
 Write-FileUtf8 "tests/editorcmdkit_test.gd" $EditorCmdTest
 
 $AllScripts = @($EditorCmd, $EditorCmdTest); $problemes = 0
@@ -74129,7 +74129,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $SafetyGuard = @'
-# ai/core/editorplugin.gd - classe SafetyGuard - editorplugin - OUTILS - v18b-1150
+# addons/mandelkrafter/ai/core/editorplugin.gd - classe SafetyGuard - editorplugin - OUTILS - v18b-1150
 # OUTILS : metier historique conserve en classe interne MetierSafetyGuard,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -74923,7 +74923,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/editorplugin.gd" $SafetyGuard
+Write-FileUtf8 "addons/mandelkrafter/ai/core/editorplugin.gd" $SafetyGuard
 Write-FileUtf8 "tests/editorplugin_test.gd" $SafetyGuardTest
 
 $AllScripts = @($SafetyGuard, $SafetyGuardTest); $problemes = 0
@@ -80082,7 +80082,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $EffortCalib = @'
-# ai/core/effort_calib.gd - classe EffortCalib - Kit 818 effortcalibkit - lot 82 - AUTONOMIE - v9-818
+# addons/mandelkrafter/ai/core/effort_calib.gd - classe EffortCalib - Kit 818 effortcalibkit - lot 82 - AUTONOMIE - v9-818
 # # calibration d effort : estimations passees vs reelles declarees,
 # # facteurs de correction par categorie, application aux nouvelles
 # # estimations, rapport, sans reseau.
@@ -80406,7 +80406,7 @@ Write-Host "[EFFORTCALIB] v9-818 termine : module + test + verification OK - 14 
 #        tache, total global, entree invalide refusee, plafond
 #        d entrees, top des taches (tri manuel sans lambda).
 # Fichiers generes :
-#   - ai/core/effort_log.gd    (EffortLog, class_name EffortlogKit)
+#   - addons/mandelkrafter/ai/core/effort_log.gd    (EffortLog, class_name EffortlogKit)
 #   - tests/effort_log_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : effortlog_ajoute, effortlog_total
 # Commande : /effortlog
@@ -80518,7 +80518,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "effortlogkit", "version": "1.3", "classe": "EffortlogKit", "fichiers": ["ai/core/effort_log.gd", "tests/effort_log_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "effortlogkit", "version": "1.3", "classe": "EffortlogKit", "fichiers": ["addons/mandelkrafter/ai/core/effort_log.gd", "tests/effort_log_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -80639,12 +80639,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/effort_log.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/effort_log.gd" $core
 Write-FileUtf8 "tests/effort_log_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/effort_log.gd", "tests/effort_log_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/effort_log.gd", "tests/effort_log_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

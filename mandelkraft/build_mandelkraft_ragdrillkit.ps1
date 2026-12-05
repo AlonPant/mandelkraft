@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1460/1500 - lot 146
 # build_mandelkraft_ragdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RagDrill - fichier : ai/tools/rag_drill.gd
+# Classe : RagDrill - fichier : addons/mandelkrafter/ai/tools/rag_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ragdrillkit'
 $NomFichierGD = 'rag_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('rag_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

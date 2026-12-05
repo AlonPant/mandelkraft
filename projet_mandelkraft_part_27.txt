@@ -9959,7 +9959,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_carillonkit'
 $NomFichierGD = 'carillon.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan2500'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan2500'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('carillon.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -59576,7 +59576,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_carrierbenchkit'
 $NomFichierGD = 'carrierbench.gd'
-$CheminGD = Join-Path $Repertoire 'audio/mods'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/mods'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('carrierbench.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -60011,7 +60011,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_carrierdriftkit'
 $NomFichierGD = 'carrierdrift.gd'
-$CheminGD = Join-Path $Repertoire 'audio/mods'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/mods'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('carrierdrift.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -60446,7 +60446,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_carrierdrillkit'
 $NomFichierGD = 'carrierdrill.gd'
-$CheminGD = Join-Path $Repertoire 'audio/mods'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/mods'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('carrierdrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -60881,7 +60881,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_carriergatekit'
 $NomFichierGD = 'carriergate.gd'
-$CheminGD = Join-Path $Repertoire 'audio/mods'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/mods'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('carriergate.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -61316,7 +61316,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_carrierlockkit'
 $NomFichierGD = 'carrierlock.gd'
-$CheminGD = Join-Path $Repertoire 'audio/mods'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/mods'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('carrierlock.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -61751,7 +61751,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_carrierlullkit'
 $NomFichierGD = 'carrierlull.gd'
-$CheminGD = Join-Path $Repertoire 'audio/mods'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/mods'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('carrierlull.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -62186,7 +62186,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_carriermaskkit'
 $NomFichierGD = 'carriermask.gd'
-$CheminGD = Join-Path $Repertoire 'audio/mods'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/mods'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('carriermask.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -62621,7 +62621,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_carriershiftkit'
 $NomFichierGD = 'carriershift.gd'
-$CheminGD = Join-Path $Repertoire 'audio/mods'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/mods'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('carriershift.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -63056,7 +63056,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_carrierspeakkit'
 $NomFichierGD = 'carrierspeak.gd'
-$CheminGD = Join-Path $Repertoire 'audio/mods'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/mods'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('carrierspeak.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -63491,7 +63491,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_carrierwavekit'
 $NomFichierGD = 'carrierwave.gd'
-$CheminGD = Join-Path $Repertoire 'audio/mods'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/audio/mods'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('carrierwave.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -83646,7 +83646,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CaseConflict = @'
-# ai/tools/case_conflict.gd - classe CaseConflict - Kit 454 caseconflictkit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
+# addons/mandelkrafter/ai/tools/case_conflict.gd - classe CaseConflict - Kit 454 caseconflictkit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
 # conflits de casse : groupe par dossier, noms egaux a la casse pres, resolution proposee.
 class_name CaseConflict
 extends RefCounted
@@ -83957,7 +83957,7 @@ Write-Host "[CASECONFLICTKIT] v1-2 termine : module + test + verification OK - 1
 # ============================================================
 # Role : conversions de casse ; camel, snake et kebab, avec exceptions declarees (sigles, chiffres) ; aller-retour verifies
 # Fichiers generes :
-#   - ai/tools/case_conv.gd (CaseConv, class_name CaseConvKit)
+#   - addons/mandelkrafter/ai/tools/case_conv.gd (CaseConv, class_name CaseConvKit)
 #   - tests/caseconvkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : caseconv_convert, caseconv_check
 # Commande : /caseconv
@@ -84277,11 +84277,11 @@ func explique() -> Array:
 	lignes.append("camel, snake et kebab, avec exceptions declarees (sigles, chiffres) ; aller-retour verifies")
 	lignes.append("convertit via caseconv_convert : effectue l action principale du kit sur ses arguments")
 	lignes.append("traite la demande declaree puis restitue le resultat du kit")
-	lignes.append("commande /caseconv ; fichiers : ai/tools/case_conv.gd et tests/caseconvkit_test.gd")
+	lignes.append("commande /caseconv ; fichiers : addons/mandelkrafter/ai/tools/case_conv.gd et tests/caseconvkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/case_conv.gd", "tests/caseconvkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/case_conv.gd", "tests/caseconvkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -84371,12 +84371,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/case_conv.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/case_conv.gd" $core
 Write-FileUtf8 "tests/caseconvkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/case_conv.gd", "tests/caseconvkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/case_conv.gd", "tests/caseconvkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

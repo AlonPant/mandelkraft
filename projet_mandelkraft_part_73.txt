@@ -16386,7 +16386,7 @@ Write-Host ("verification OK - 2 fichiers - kit 14947 lot 1495 volet 150 : " + $
 # ========================================
 # Mandelkraft - volet 15 - kit 1482/1500 - lot 149
 # build_mandelkraft_nestdepthkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NestDepth - fichier : ai/tools/nest_depth.gd
+# Classe : NestDepth - fichier : addons/mandelkrafter/ai/tools/nest_depth.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16401,7 +16401,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_nestdepthkit'
 $NomFichierGD = 'nest_depth.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('nest_depth.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -16803,7 +16803,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NetConfig = @'
-# ai/core/net_config.gd - classe NetConfig - Kit 447 netconfigkit - lot 45 - RESEAU LOCAL V3 - v1-2
+# addons/mandelkrafter/ai/core/net_config.gd - classe NetConfig - Kit 447 netconfigkit - lot 45 - RESEAU LOCAL V3 - v1-2
 # configuration centralisee : cles reseau, validation (endpoint non vide, port 1-65535, timeout > 0).
 class_name NetConfig
 extends RefCounted
@@ -17133,7 +17133,7 @@ Write-Host "[NETCONFIGKIT] v1-2 termine : module + test + verification OK - 10 t
 # ============================================================
 # Role : modes degrades reseau ; hors-ligne declare ; mode file (actions differees) ; mode reduit ; transitions journalisees
 # Fichiers generes :
-#   - ai/core/net_degrade.gd (NetDegrade, class_name NetDegradeKit)
+#   - addons/mandelkrafter/ai/core/net_degrade.gd (NetDegrade, class_name NetDegradeKit)
 #   - tests/netdegradekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : netdegrade_set, netdegrade_status
 # Commande : /netdegrade
@@ -17433,11 +17433,11 @@ func explique() -> Array:
 	lignes.append("hors-ligne declare ; mode file (actions differees) ; mode reduit ; transitions journalisees")
 	lignes.append("declare via netdegrade_set : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /netdegrade ; fichiers : ai/core/net_degrade.gd et tests/netdegradekit_test.gd")
+	lignes.append("commande /netdegrade ; fichiers : addons/mandelkrafter/ai/core/net_degrade.gd et tests/netdegradekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/net_degrade.gd", "tests/netdegradekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/net_degrade.gd", "tests/netdegradekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -17527,12 +17527,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/net_degrade.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/net_degrade.gd" $core
 Write-FileUtf8 "tests/netdegradekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/net_degrade.gd", "tests/netdegradekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/net_degrade.gd", "tests/netdegradekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -17578,7 +17578,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NetDiag = @'
-# ai/tools/net_diag.gd - classe NetDiag - Kit 441 netdiagkit - lot 45 - RESEAU LOCAL V3 - v1-2
+# addons/mandelkrafter/ai/tools/net_diag.gd - classe NetDiag - Kit 441 netdiagkit - lot 45 - RESEAU LOCAL V3 - v1-2
 # diagnostic : sondes par port (latence, perte), plafond d historique, rapport.
 class_name NetDiag
 extends RefCounted
@@ -17892,7 +17892,7 @@ Write-Host "[NETDIAGKIT] v1-2 termine : module + test + verification OK - 10 tes
 # ============================================================
 # Role : exercices de panne ; simulation declaree d un service hors-ligne (sans toucher au reel) ; comportement verifie
 # Fichiers generes :
-#   - ai/tools/net_drill.gd (NetDrill, class_name NetDrillKit)
+#   - addons/mandelkrafter/ai/tools/net_drill.gd (NetDrill, class_name NetDrillKit)
 #   - tests/netdrillkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : netdrill_run, netdrill_report
 # Commande : /netdrill
@@ -18192,11 +18192,11 @@ func explique() -> Array:
 	lignes.append("simulation declaree d un service hors-ligne (sans toucher au reel) ; comportement verifie")
 	lignes.append("declare via netdrill_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /netdrill ; fichiers : ai/tools/net_drill.gd et tests/netdrillkit_test.gd")
+	lignes.append("commande /netdrill ; fichiers : addons/mandelkrafter/ai/tools/net_drill.gd et tests/netdrillkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/net_drill.gd", "tests/netdrillkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/net_drill.gd", "tests/netdrillkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -18286,12 +18286,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/net_drill.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/net_drill.gd" $core
 Write-FileUtf8 "tests/netdrillkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/net_drill.gd", "tests/netdrillkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/net_drill.gd", "tests/netdrillkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -18327,7 +18327,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NetFaultKit = @'
-# ai/core/netfaultkit.gd - classe NetFaultKit - netfaultkit - QUALITE ET SECURITE - v18b-2683
+# addons/mandelkrafter/ai/core/netfaultkit.gd - classe NetFaultKit - netfaultkit - QUALITE ET SECURITE - v18b-2683
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierNetFaultKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -19514,7 +19514,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/netfaultkit.gd" $NetFaultKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/netfaultkit.gd" $NetFaultKit
 Write-FileUtf8 "tests/netfaultkit_test.gd" $NetFaultKitTest
 
 $AllScripts = @($NetFaultKit, $NetFaultKitTest); $problemes = 0
@@ -19549,7 +19549,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NetGauge = @'
-# net/monitor/net_gauge.gd - classe NetGauge - Kit 1752 netgaugekit - lot 176 - RESEAU - v18b-2751
+# addons/mandelkrafter/net/monitor/net_gauge.gd - classe NetGauge - Kit 1752 netgaugekit - lot 176 - RESEAU - v18b-2751
 # # comparaison binaire : deux jeux separes par # ou couples x-y ; les
 # # ecarts sont classes puis bilan final ; aucun reseau.
 # v18b-2751 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -20078,7 +20078,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "net/monitor/net_gauge.gd" $NetGauge
+Write-FileUtf8 "addons/mandelkrafter/net/monitor/net_gauge.gd" $NetGauge
 Write-FileUtf8 "tests/netgaugekit_test.gd" $NetGaugeTest
 
 $AllScripts = @($NetGauge, $NetGaugeTest); $problemes = 0
@@ -20125,7 +20125,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NetIsolation = @'
-# ai/core/net_isolation.gd - classe NetIsolation - Kit 445 netisolationkit - lot 45 - RESEAU LOCAL V3 - v1-2
+# addons/mandelkrafter/ai/core/net_isolation.gd - classe NetIsolation - Kit 445 netisolationkit - lot 45 - RESEAU LOCAL V3 - v1-2
 # mode isole : points d appel declares autorises ou non, fuites detectees, rapport.
 class_name NetIsolation
 extends RefCounted
@@ -22092,7 +22092,7 @@ Write-Host "[NETKIT] verification du monolithe OK" -ForegroundColor Green
 # ========================================
 # Mandelkraft - volet 3 - kit 229/300 - lot 23
 # build_mandelkraft_netmockkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NetMock - fichier : ai/tools/net_mock.gd
+# Classe : NetMock - fichier : addons/mandelkrafter/ai/tools/net_mock.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -22107,7 +22107,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_netmockkit'
 $NomFichierGD = 'net_mock.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('net_mock.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -22485,7 +22485,7 @@ exit 0
 # build_mandelkraft_netprofilekit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1289 - lot 129. profil reseau local : pont 8765, Ollama 11434, latences, volumes, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : NetProfile (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/net_profile.gd
+# Classe GDScript : NetProfile (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/net_profile.gd
 # Evolutions v1.7 lues dans la fiche : complement de latencysimkit (simulation) par la mesure, sante par endpointhealthkit, volumes par payloadcompactkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -22496,7 +22496,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "netprofilekit"
 $Classe = "NetProfile"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/net_profile.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/net_profile.gd"
 $NomFichierGd = "netprofilekit.gd"
 $NomFichierTest = "netprofilekit_test.gd"
 $RepertoireTst = "tests"
@@ -22535,7 +22535,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/net_profile.gd - kit netprofilekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/net_profile.gd - kit netprofilekit - v1.7
 _T_# profil reseau local : pont 8765, Ollama 11434, latences, volumes, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# NetProfile - TOOLs : netprofile_run, netprofile_report - plafond 128 entrees - longueur max 128
@@ -23344,7 +23344,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 15 - kit 1430/1500 - lot 143
 # build_mandelkraft_netsimkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NetSim - fichier : ai/tools/net_sim.gd
+# Classe : NetSim - fichier : addons/mandelkrafter/ai/tools/net_sim.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -23359,7 +23359,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_netsimkit'
 $NomFichierGD = 'net_sim.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('net_sim.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -23736,7 +23736,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 3 - kit 227/300 - lot 23
 # build_mandelkraft_netthrottlekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NetThrottle - fichier : ai/net/net_throttle.gd
+# Classe : NetThrottle - fichier : addons/mandelkrafter/ai/net/net_throttle.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -23751,7 +23751,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_netthrottlekit'
 $NomFichierGD = 'net_throttle.gd'
-$CheminGD = Join-Path $Repertoire 'ai/net'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/net'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('net_throttle.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -24139,7 +24139,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NetTrace = @'
-# net/monitor/net_trace.gd - classe NetTrace - Kit 1756 nettracekit - lot 176 - RESEAU - v18b-2755
+# addons/mandelkrafter/net/monitor/net_trace.gd - classe NetTrace - Kit 1756 nettracekit - lot 176 - RESEAU - v18b-2755
 # # filtrage d items par marqueurs texte (MARKS) ; conserves versus
 # # grades alternatifs classes par categorie ; aucun reseau.
 # v18b-2755 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -24669,7 +24669,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "net/monitor/net_trace.gd" $NetTrace
+Write-FileUtf8 "addons/mandelkrafter/net/monitor/net_trace.gd" $NetTrace
 Write-FileUtf8 "tests/nettracekit_test.gd" $NetTraceTest
 
 $AllScripts = @($NetTrace, $NetTraceTest); $problemes = 0
@@ -25018,7 +25018,7 @@ param(
 
 # build_mandelkraft_nextgenkit.ps1 - socle v6.0 - genere, ne pas editer a la main
 
-# Classe : NextGen - fichier : ai/core/next_gen.gd
+# Classe : NextGen - fichier : addons/mandelkrafter/ai/core/next_gen.gd
 
 # ========================================
 
@@ -25028,7 +25028,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_nextgenkit'
 $NomFichierGD = 'next_gen.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('next_gen.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -25133,7 +25133,7 @@ const REGISTRE_MILLIER: Array = [
 	{"ref": "1000/1000", "lot": 100, "volet": 10, "niveau": "enrichi", "statut": "verifie", "nom": "transmissionkit"},
 ]
 const REGISTRE_CRITERES: Array = [
-	"critere 01/10 : presence verifiee du module NextGen (ai/core/next_gen.gd) pour le kit 0998/1000",
+	"critere 01/10 : presence verifiee du module NextGen (addons/mandelkrafter/ai/core/next_gen.gd) pour le kit 0998/1000",
 	"critere 02/10 : tests headless passant vert sans reseau",
 	"critere 03/10 : outils nextgen_declare et nextgen_rank declares et dispatches",
 	"critere 04/10 : commande dediee cablable dans cmdkit et ui",
@@ -25545,7 +25545,7 @@ exit 0
 # ============================================================
 # Role : prochaines etapes ; file courte declaree (trois a cinq etapes maximum) ; priorites et echeances
 # Fichiers generes :
-#   - ai/core/next_steps.gd (NextSteps, class_name NextStepsKit)
+#   - addons/mandelkrafter/ai/core/next_steps.gd (NextSteps, class_name NextStepsKit)
 #   - tests/nextstepskit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : nextsteps_set, nextsteps_show
 # Commande : /nextsteps
@@ -25845,11 +25845,11 @@ func explique() -> Array:
 	lignes.append("file courte declaree (trois a cinq etapes maximum) ; priorites et echeances")
 	lignes.append("planifie via nextsteps_set : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /nextsteps ; fichiers : ai/core/next_steps.gd et tests/nextstepskit_test.gd")
+	lignes.append("commande /nextsteps ; fichiers : addons/mandelkrafter/ai/core/next_steps.gd et tests/nextstepskit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/next_steps.gd", "tests/nextstepskit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/next_steps.gd", "tests/nextstepskit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -25939,12 +25939,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/next_steps.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/next_steps.gd" $core
 Write-FileUtf8 "tests/nextstepskit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/next_steps.gd", "tests/nextstepskit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/next_steps.gd", "tests/nextstepskit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -25984,7 +25984,7 @@ Write-Host "[NEXTSTEPSKIT] termine."
 #        if not bool(ng_res.get("ok", false)):
 #            return "ERROR: " + String(ng_res.get("error", ""))
 #        return "OK: " + String(ng_res.get("resultat", ""))
-#    "ngram_simil": (meme pattern avec ai/tools/ngram_simil.gd)
+#    "ngram_simil": (meme pattern avec addons/mandelkrafter/ai/tools/ngram_simil.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_ngramkit-v1-0"
@@ -40774,7 +40774,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NightGrid = @'
-# ai/core/night_grid.gd - classe NightGrid - Kit 876 nightgridkit - lot 88 - ORCHESTRATION - v9-876
+# addons/mandelkrafter/ai/core/night_grid.gd - classe NightGrid - Kit 876 nightgridkit - lot 88 - ORCHESTRATION - v9-876
 # # grille de nuit : taches lourdes planifiees la nuit, creneaux
 # # declares, reprise apres interruption, journal, rapport, tout
 # # en local, sans reseau.
@@ -46204,7 +46204,7 @@ Write-Host "monolithe nightingalesealkit termine : nightingalesealkit r3 5882 (k
 # ========================================
 # Mandelkraft - volet 10 - kit 968/1000 - lot 97
 # build_mandelkraft_nightlykit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Nightly - fichier : ai/core/nightly.gd
+# Classe : Nightly - fichier : addons/mandelkrafter/ai/core/nightly.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -46219,7 +46219,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_nightlykit'
 $NomFichierGD = 'nightly.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('nightly.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -46610,7 +46610,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_nightreportkit'
 $NomFichierGD = 'night_report.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('night_report.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -46997,7 +46997,7 @@ exit 0
 #        minutes restantes avant fermeture, fenetre invalide
 #        refusee.
 # Fichiers generes :
-#   - ai/core/night_window.gd    (NightWindow, class_name NightwindowKit)
+#   - addons/mandelkrafter/ai/core/night_window.gd    (NightWindow, class_name NightwindowKit)
 #   - tests/night_window_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : nightwindow_dedans, nightwindow_restant
 # Commande : /nightwindow
@@ -47105,7 +47105,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "nightwindowkit", "version": "1.3", "classe": "NightwindowKit", "fichiers": ["ai/core/night_window.gd", "tests/night_window_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "nightwindowkit", "version": "1.3", "classe": "NightwindowKit", "fichiers": ["addons/mandelkrafter/ai/core/night_window.gd", "tests/night_window_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -47209,12 +47209,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/night_window.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/night_window.gd" $core
 Write-FileUtf8 "tests/night_window_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/night_window.gd", "tests/night_window_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/night_window.gd", "tests/night_window_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -60204,7 +60204,7 @@ Write-Host "kit 3948 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # ============================================================
 # Role : audit des arbres ; profondeurs, nombres de noeuds, noms doublons, noeuds vides ; rapport par scene
 # Fichiers generes :
-#   - ai/tools/node_audit.gd (NodeAudit, class_name NodeAuditKit)
+#   - addons/mandelkrafter/ai/tools/node_audit.gd (NodeAudit, class_name NodeAuditKit)
 #   - tests/nodeauditkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : nodeaudit_run, nodeaudit_report
 # Commande : /nodeaudit
@@ -60510,11 +60510,11 @@ func explique() -> Array:
 	lignes.append("profondeurs, nombres de noeuds, noms doublons, noeuds vides ; rapport par scene")
 	lignes.append("enregistre via nodeaudit_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /nodeaudit ; fichiers : ai/tools/node_audit.gd et tests/nodeauditkit_test.gd")
+	lignes.append("commande /nodeaudit ; fichiers : addons/mandelkrafter/ai/tools/node_audit.gd et tests/nodeauditkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/node_audit.gd", "tests/nodeauditkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/node_audit.gd", "tests/nodeauditkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -60604,12 +60604,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/node_audit.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/node_audit.gd" $core
 Write-FileUtf8 "tests/nodeauditkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/node_audit.gd", "tests/nodeauditkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/node_audit.gd", "tests/nodeauditkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -60639,7 +60639,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NodeBudget = @'
-# ai/core/node_budget.gd - classe NodeBudget - Kit 108 nodebudgetkit - lot 11 - MEMOIRE V2 - NOEUDS - v6-63
+# addons/mandelkrafter/ai/core/node_budget.gd - classe NodeBudget - Kit 108 nodebudgetkit - lot 11 - MEMOIRE V2 - NOEUDS - v6-63
 # budget de noeuds par categorie : compteurs declares, plafond pour l
 # arbre d interface, alerte de croissance anormale au-dela du plafond,
 # rapport lisible.
@@ -60871,7 +60871,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NodeClone = @'
-# ai/core/nodeclonekit.gd - classe NodeClone - nodeclonekit - OUTILS - v18b-2881
+# addons/mandelkrafter/ai/core/nodeclonekit.gd - classe NodeClone - nodeclonekit - OUTILS - v18b-2881
 # OUTILS : metier historique conserve en classe interne MetierNodeClone,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -61412,7 +61412,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/nodeclonekit.gd" $NodeClone
+Write-FileUtf8 "addons/mandelkrafter/ai/core/nodeclonekit.gd" $NodeClone
 Write-FileUtf8 "tests/nodeclonekit_test.gd" $NodeCloneTest
 
 $AllScripts = @($NodeClone, $NodeCloneTest); $problemes = 0
@@ -61445,7 +61445,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NodeLink = @'
-# ai/core/node_link.gd - classe NodeLink - Kit 842 nodelinkkit - lot 85 - DONNEES - v9-842
+# addons/mandelkrafter/ai/core/node_link.gd - classe NodeLink - Kit 842 nodelinkkit - lot 85 - DONNEES - v9-842
 # # edition noeuds-liens : ajout, suppression et modification
 # # declarees, undo plafonne, verifications de coherence, rapport,
 # # tout en local, sans reseau.
@@ -61795,7 +61795,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NodePool = @'
-# ai/core/node_pool.gd - classe NodePool - Kit 882 nodepoolkit - lot 89 - RUNTIME - v9-882
+# addons/mandelkrafter/ai/core/node_pool.gd - classe NodePool - Kit 882 nodepoolkit - lot 89 - RUNTIME - v9-882
 # # pool de noeuds : noeuds generiques reutilises, cycle de vie
 # # declare, plafonds, rapport d usage, tout en local, sans
 # # reseau.
@@ -62103,7 +62103,7 @@ Write-Host "[NODEPOOL] v9-882 termine : module + test + verification OK - 14 tes
 # ========================================
 # Mandelkraft - volet 3 - kit 256/300 - lot 26
 # build_mandelkraft_noise2dkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Noise2D - fichier : ai/tools/noise_2d.gd
+# Classe : Noise2D - fichier : addons/mandelkrafter/ai/tools/noise_2d.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -62118,7 +62118,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_noise2dkit'
 $NomFichierGD = 'noise_2d.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('noise_2d.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -62505,7 +62505,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_noiseextkit'
 $NomFichierGD = 'noise_ext.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('noise_ext.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -75865,7 +75865,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NormDrill = @'
-# ai/core/normdrillkit.gd - classe NormDrill - normdrillkit - OUTILS - v18b-2849
+# addons/mandelkrafter/ai/core/normdrillkit.gd - classe NormDrill - normdrillkit - OUTILS - v18b-2849
 # OUTILS : metier historique conserve en classe interne MetierNormDrill,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -76406,7 +76406,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/normdrillkit.gd" $NormDrill
+Write-FileUtf8 "addons/mandelkrafter/ai/core/normdrillkit.gd" $NormDrill
 Write-FileUtf8 "tests/normdrillkit_test.gd" $NormDrillTest
 
 $AllScripts = @($NormDrill, $NormDrillTest); $problemes = 0
@@ -76445,7 +76445,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NormRules = @'
-# ai/core/normruleskit.gd - classe NormRules - normruleskit - OUTILS - v18b-2846
+# addons/mandelkrafter/ai/core/normruleskit.gd - classe NormRules - normruleskit - OUTILS - v18b-2846
 # OUTILS : metier historique conserve en classe interne MetierNormRules,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -76986,7 +76986,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/normruleskit.gd" $NormRules
+Write-FileUtf8 "addons/mandelkrafter/ai/core/normruleskit.gd" $NormRules
 Write-FileUtf8 "tests/normruleskit_test.gd" $NormRulesTest
 
 $AllScripts = @($NormRules, $NormRulesTest); $problemes = 0
@@ -77029,7 +77029,7 @@ Write-Host "[NORMRULESKIT] v18b-2846 termine : module + test + verification OK -
 #        if not bool(nf_res.get("ok", false)):
 #            return "ERROR: " + String(nf_res.get("error", ""))
 #        return "OK: " + String(nf_res.get("resultat", ""))
-#    "scale_gen": (même pattern avec ai/tools/scale_gen.gd)
+#    "scale_gen": (même pattern avec addons/mandelkrafter/ai/tools/scale_gen.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_notekit-v1-0"
@@ -77226,7 +77226,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NoteStack = @'
-# ai/core/note_stack.gd - classe NoteStack - Kit 1704 notestackkit - lot 171 - IA - v18b-2703
+# addons/mandelkrafter/ai/core/note_stack.gd - classe NoteStack - Kit 1704 notestackkit - lot 171 - IA - v18b-2703
 # # chaine ordonnee d etapes : items relies dans l ordre, premiere et
 # # derniere etape mises en avant ; aucun reseau.
 # v18b-2703 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -77723,7 +77723,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/note_stack.gd" $NoteStack
+Write-FileUtf8 "addons/mandelkrafter/ai/core/note_stack.gd" $NoteStack
 Write-FileUtf8 "tests/notestackkit_test.gd" $NoteStackTest
 
 $AllScripts = @($NoteStack, $NoteStackTest); $problemes = 0
@@ -77745,7 +77745,7 @@ Write-Host "[NOTESTACK] v18b-2703 termine : module + test + verification OK - 13
 # ========================================
 # Mandelkraft - volet 14 - kit 1351/1400 - lot 136
 # build_mandelkraft_notifcenterkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NotifCenter - fichier : ai/tools/notif_center.gd
+# Classe : NotifCenter - fichier : addons/mandelkrafter/ai/tools/notif_center.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -77760,7 +77760,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_notifcenterkit'
 $NomFichierGD = 'notif_center.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('notif_center.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -78137,7 +78137,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1360/1400 - lot 136
 # build_mandelkraft_notifdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NotifDrill - fichier : ai/tools/notif_drill.gd
+# Classe : NotifDrill - fichier : addons/mandelkrafter/ai/tools/notif_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -78152,7 +78152,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_notifdrillkit'
 $NomFichierGD = 'notif_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('notif_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -78529,7 +78529,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1357/1400 - lot 136
 # build_mandelkraft_notifhistorykit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NotifHistory - fichier : ai/tools/notif_history.gd
+# Classe : NotifHistory - fichier : addons/mandelkrafter/ai/tools/notif_history.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -78544,7 +78544,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_notifhistorykit'
 $NomFichierGD = 'notif_history.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('notif_history.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -78921,7 +78921,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1356/1400 - lot 136
 # build_mandelkraft_notifmutekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NotifMute - fichier : ai/tools/notif_mute.gd
+# Classe : NotifMute - fichier : addons/mandelkrafter/ai/tools/notif_mute.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -78936,7 +78936,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_notifmutekit'
 $NomFichierGD = 'notif_mute.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('notif_mute.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -79313,7 +79313,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1355/1400 - lot 136
 # build_mandelkraft_notifruleskit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NotifRules - fichier : ai/tools/notif_rules.gd
+# Classe : NotifRules - fichier : addons/mandelkrafter/ai/tools/notif_rules.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -79328,7 +79328,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_notifruleskit'
 $NomFichierGD = 'notif_rules.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('notif_rules.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

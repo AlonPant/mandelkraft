@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $SelfCritique = @'
-# ai/core/self_critique.gd - classe SelfCritique - Kit 426 selfcritiquekit - lot 43 - IA V5 - v1-2
+# addons/mandelkrafter/ai/core/self_critique.gd - classe SelfCritique - Kit 426 selfcritiquekit - lot 43 - IA V5 - v1-2
 # grille de critique : criteres avec mot-cle attendu et gravite, application aux livrables, journal.
 class_name SelfCritique
 extends RefCounted

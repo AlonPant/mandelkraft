@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ImpactSpawn = @'
-# phys/pool/impact_spawn.gd - classe ImpactSpawn - Kit 1745 impactspawnkit - lot 175 - PHYSIQUE - v18b-2744
+# addons/mandelkrafter/phys/pool/impact_spawn.gd - classe ImpactSpawn - Kit 1745 impactspawnkit - lot 175 - PHYSIQUE - v18b-2744
 # # decompte des jetons et repartition par marqueurs texte (MARKS) ;
 # # totals et uniques restitues ; aucun reseau.
 # v18b-2744 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -574,7 +574,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "phys/pool/impact_spawn.gd" $ImpactSpawn
+Write-FileUtf8 "addons/mandelkrafter/phys/pool/impact_spawn.gd" $ImpactSpawn
 Write-FileUtf8 "tests/impactspawnkit_test.gd" $ImpactSpawnTest
 
 $AllScripts = @($ImpactSpawn, $ImpactSpawnTest); $problemes = 0

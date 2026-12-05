@@ -2,7 +2,7 @@
 # build_mandelkraft_toolseqkit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1266 - lot 127. sequences d'outils : chaines declarees, reessais, echeances, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : ToolSeq (RefCounted, type strict, zero walrus). Fichier genere : ai/core/tool_seq.gd
+# Classe GDScript : ToolSeq (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/tool_seq.gd
 # Evolutions v1.7 lues dans la fiche : complement de toolgraphkit (graphe) par les sequences lineaires, echeances par timeoutlibkit, reessais par retrycapkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "toolseqkit"
 $Classe = "ToolSeq"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/tool_seq.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/tool_seq.gd"
 $NomFichierGd = "toolseqkit.gd"
 $NomFichierTest = "toolseqkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/tool_seq.gd - kit toolseqkit - v1.7
+_T_# addons/mandelkrafter/ai/core/tool_seq.gd - kit toolseqkit - v1.7
 _T_# sequences d'outils : chaines declarees, reessais, echeances, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# ToolSeq - TOOLs : toolseq_set, toolseq_run - plafond 256 entrees - longueur max 128

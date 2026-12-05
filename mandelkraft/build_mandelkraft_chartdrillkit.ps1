@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1320/1400 - lot 132
 # build_mandelkraft_chartdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ChartDrill - fichier : ai/tools/chart_drill.gd
+# Classe : ChartDrill - fichier : addons/mandelkrafter/ai/tools/chart_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chartdrillkit'
 $NomFichierGD = 'chart_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chart_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

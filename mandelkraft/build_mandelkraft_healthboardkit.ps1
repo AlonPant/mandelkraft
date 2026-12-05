@@ -2,7 +2,7 @@
 # build_mandelkraft_healthboardkit.ps1 v1.7 - observabilite locale - tableaux de bord
 # Fiche 1254 - lot 126. sante du systeme : voyants par domaine, historique, alertes, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : HealthBoard (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/health_board.gd
+# Classe GDScript : HealthBoard (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/health_board.gd
 # Evolutions v1.7 lues dans la fiche : complement de healthscorekit (score) par le tableau, score par healthscorekit, alertes par alertrulekit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "healthboardkit"
 $Classe = "HealthBoard"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/health_board.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/health_board.gd"
 $NomFichierGd = "healthboardkit.gd"
 $NomFichierTest = "healthboardkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/health_board.gd - kit healthboardkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/health_board.gd - kit healthboardkit - v1.7
 _T_# sante du systeme : voyants par domaine, historique, alertes, rapport
 _T_# Volet 13, lot 126 : observabilite locale - tableaux de bord
 _T_# HealthBoard - TOOLs : healthboard_set, healthboard_report - plafond 256 entrees - longueur max 128

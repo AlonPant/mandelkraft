@@ -35,7 +35,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MovePlan = @'
-# ai/tools/move_plan.gd - classe MovePlan - Kit 459 moveplankit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
+# addons/mandelkrafter/ai/tools/move_plan.gd - classe MovePlan - Kit 459 moveplankit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
 # plan : fichier -> destination valide, simulation puis application etape par etape, journal complet.
 class_name MovePlan
 extends RefCounted

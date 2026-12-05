@@ -2,7 +2,7 @@
 # build_mandelkraft_pluginloaderkit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1241 - lot 125. chargeur de plugins : decouverte locale, chargement differe, erreurs isolees, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PluginLoader (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plugin_loader.gd
+# Classe GDScript : PluginLoader (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plugin_loader.gd
 # Evolutions v1.7 lues dans la fiche : complement de agentcorekit (TOOLs internes) par les plugins externes, gardes par ResourceLoader.exists selon les conventions, journal par evlogkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "pluginloaderkit"
 $Classe = "PluginLoader"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plugin_loader.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plugin_loader.gd"
 $NomFichierGd = "pluginloaderkit.gd"
 $NomFichierTest = "pluginloaderkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plugin_loader.gd - kit pluginloaderkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plugin_loader.gd - kit pluginloaderkit - v1.7
 _T_# chargeur de plugins : decouverte locale, chargement differe, erreurs isolees, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PluginLoader - TOOLs : pluginloader_load, pluginloader_report - plafond 128 entrees - longueur max 128

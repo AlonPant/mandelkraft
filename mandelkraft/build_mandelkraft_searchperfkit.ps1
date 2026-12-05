@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1308/1400 - lot 131
 # build_mandelkraft_searchperfkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SearchPerf - fichier : ai/tools/search_perf.gd
+# Classe : SearchPerf - fichier : addons/mandelkrafter/ai/tools/search_perf.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_searchperfkit'
 $NomFichierGD = 'search_perf.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('search_perf.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

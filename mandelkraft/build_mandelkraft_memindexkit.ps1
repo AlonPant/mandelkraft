@@ -6,7 +6,7 @@
 # ============================================================
 # Role : index de memoire ; index inverse (mot clef vers entrees) reconstruit par tranches ; requetes rapides plafonnees
 # Fichiers generes :
-#   - ai/core/mem_index.gd (MemIndex, class_name MemIndexKit)
+#   - addons/mandelkrafter/ai/core/mem_index.gd (MemIndex, class_name MemIndexKit)
 #   - tests/memindexkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memindex_build, memindex_query
 # Commande : /memindex
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("index inverse (mot clef vers entrees) reconstruit par tranches ; requetes rapides plafonnees")
 	lignes.append("enregistre via memindex_build : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /memindex ; fichiers : ai/core/mem_index.gd et tests/memindexkit_test.gd")
+	lignes.append("commande /memindex ; fichiers : addons/mandelkrafter/ai/core/mem_index.gd et tests/memindexkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/mem_index.gd", "tests/memindexkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/mem_index.gd", "tests/memindexkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/mem_index.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_index.gd" $core
 Write-FileUtf8 "tests/memindexkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/mem_index.gd", "tests/memindexkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/mem_index.gd", "tests/memindexkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

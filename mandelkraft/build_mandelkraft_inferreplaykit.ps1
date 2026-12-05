@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_inferreplaykit'
 $NomFichierGD = 'inferreplay.gd'
-$CheminGD = Join-Path $Repertoire 'ai/infcache'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/infcache'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('inferreplay.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

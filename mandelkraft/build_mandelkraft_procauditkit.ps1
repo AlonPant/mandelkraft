@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_procauditkit'
 $NomFichierGD = 'procaudit.gd'
-$CheminGD = Join-Path $Repertoire 'ai/process'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/process'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('procaudit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

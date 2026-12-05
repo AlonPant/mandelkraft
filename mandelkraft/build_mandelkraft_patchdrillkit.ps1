@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_patchdrillkit'
 $NomFichierGD = 'patchdrill.gd'
-$CheminGD = Join-Path $Repertoire 'fs/patch'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/fs/patch'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('patchdrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -15,13 +15,13 @@
 #  TestRunner, le harnais headless et le test d exemple sont isoles ici.
 #  Contenu conserve a l identique ; chemins inchanges
 #  (addons/mandelkrafter/ai/tools/test_runner.gd,
-#  servers/testing/test_harness.gd, tests/exemple_test.gd) : TOOL run_tests
+#  addons/mandelkrafter/servers/testing/test_harness.gd, tests/exemple_test.gd) : TOOL run_tests
 #  (servers) et commande /tests (ui) continuent de fonctionner sans
 #  modification. L ancien section du serveur est retiree.
 #  contenu :
 #   - addons/mandelkrafter/ai/tools/test_runner.gd : TestRunner (class_name,
 #     RefCounted) : execution du banc (godot --headless -s le harnais) ;
-#   - servers/testing/test_harness.gd : harnais SceneTree (sans class_name),
+#   - addons/mandelkrafter/servers/testing/test_harness.gd : harnais SceneTree (sans class_name),
 #     scan de res://tests/, rapport BILAN + RAPPORT_JSON ;
 #   - tests/exemple_test.gd : test d exemple (3 tests).
 # ============================================================================
@@ -148,7 +148,7 @@ func _init() -> void:
 		return
 	quit(0)
 '@
-Write-FileUtf8 "$TargetDir/servers/testing/test_harness.gd" $TestHarness
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/servers/testing/test_harness.gd" $TestHarness
 
 # ---------------------------------------------------------------------------
 # 3. Test d exemple (res://tests/exemple_test.gd)
@@ -418,4 +418,4 @@ if ($Open -ne $Close) {
     exit 1
 }
 Write-Host "[TESTKIT] module banc de tests v6.32 installe et verifie (ascii, walrus, accolades)." -ForegroundColor Green
-Write-Host "[TESTKIT] branchements : TOOL run_tests (servers), commande /tests (ui), harnais servers/testing/test_harness.gd." -ForegroundColor Green
+Write-Host "[TESTKIT] branchements : TOOL run_tests (servers), commande /tests (ui), harnais addons/mandelkrafter/servers/testing/test_harness.gd." -ForegroundColor Green

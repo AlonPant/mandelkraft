@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1318/1400 - lot 132
 # build_mandelkraft_chartexportkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ChartExport - fichier : ai/tools/chart_export.gd
+# Classe : ChartExport - fichier : addons/mandelkrafter/ai/tools/chart_export.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chartexportkit'
 $NomFichierGD = 'chart_export.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chart_export.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chantsharekit'
 $NomFichierGD = 'chantshare.gd'
-$CheminGD = Join-Path $Repertoire 'orch/chant'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/orch/chant'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chantshare.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

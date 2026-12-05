@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1323/1400 - lot 133
 # build_mandelkraft_csvimportkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : CsvImport - fichier : ai/tools/csv_import.gd
+# Classe : CsvImport - fichier : addons/mandelkrafter/ai/tools/csv_import.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_csvimportkit'
 $NomFichierGD = 'csv_import.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('csv_import.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

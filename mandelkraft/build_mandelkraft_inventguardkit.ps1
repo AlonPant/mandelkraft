@@ -9,7 +9,7 @@
 #        (fichiers, symboles, commandes), noms proches suggeres
 #        via distance de Levenshtein bornee, rapport plafonne.
 # Fichiers generes :
-#   - ai/tools/invent_guard.gd   (InventGuard, class_name InventGuardKit)
+#   - addons/mandelkrafter/ai/tools/invent_guard.gd   (InventGuard, class_name InventGuardKit)
 #   - tests/invent_guard_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : inventguard_scan
 # Commande : /inventguard
@@ -147,7 +147,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "inventguardkit", "version": "1.3", "classe": "InventGuardKit", "fichiers": ["ai/tools/invent_guard.gd", "tests/invent_guard_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "inventguardkit", "version": "1.3", "classe": "InventGuardKit", "fichiers": ["addons/mandelkrafter/ai/tools/invent_guard.gd", "tests/invent_guard_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -277,12 +277,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/invent_guard.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/invent_guard.gd" $core
 Write-FileUtf8 "tests/invent_guard_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/invent_guard.gd", "tests/invent_guard_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/invent_guard.gd", "tests/invent_guard_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

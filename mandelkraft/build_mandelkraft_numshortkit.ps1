@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NumShort = @'
-# tools/fmt/num_short.gd - classe NumShort - Kit 1781 numshortkit - lot 179 - UTILITAIRES - v18b-2780
+# addons/mandelkrafter/tools/fmt/num_short.gd - classe NumShort - Kit 1781 numshortkit - lot 179 - UTILITAIRES - v18b-2780
 # # mise en forme de nombres et unites : echelles K/M, deltas, conversions,
 # # pourcentages, montants, octets, durees, separateurs ; aucun reseau.
 # v18b-2780 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -534,7 +534,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/fmt/num_short.gd" $NumShort
+Write-FileUtf8 "addons/mandelkrafter/tools/fmt/num_short.gd" $NumShort
 Write-FileUtf8 "tests/numshortkit_test.gd" $NumShortTest
 
 $AllScripts = @($NumShort, $NumShortTest); $problemes = 0

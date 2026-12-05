@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PrioAge = @'
-# tools/orchestration/prio_age.gd - classe PrioAge - Kit 1732 prioagekit - lot 174 - ORCHESTRATION - v18b-2731
+# addons/mandelkrafter/tools/orchestration/prio_age.gd - classe PrioAge - Kit 1732 prioagekit - lot 174 - ORCHESTRATION - v18b-2731
 # # notation des items puis selection de la tete de liste (plafond
 # # CIBLE) ; recalcul pur a chaque appel, aucune donnee externe, aucun reseau.
 # v18b-2731 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -571,7 +571,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/orchestration/prio_age.gd" $PrioAge
+Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/prio_age.gd" $PrioAge
 Write-FileUtf8 "tests/prioagekit_test.gd" $PrioAgeTest
 
 $AllScripts = @($PrioAge, $PrioAgeTest); $problemes = 0

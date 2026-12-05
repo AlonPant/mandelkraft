@@ -2,7 +2,7 @@
 # build_mandelkraft_starterpackkit.ps1 v1.7 - templates et demarrage de projets
 # Fiche 1272 - lot 128. pack de demarrage : scene de base, camera, HUD minimal, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : StarterPack (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/starter_pack.gd
+# Classe GDScript : StarterPack (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/starter_pack.gd
 # Evolutions v1.7 lues dans la fiche : complement de scenehierarkit (hierarchies) par le pack, HUD par hudlayerkit, camera par camrigkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "starterpackkit"
 $Classe = "StarterPack"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/starter_pack.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/starter_pack.gd"
 $NomFichierGd = "starterpackkit.gd"
 $NomFichierTest = "starterpackkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/starter_pack.gd - kit starterpackkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/starter_pack.gd - kit starterpackkit - v1.7
 _T_# pack de demarrage : scene de base, camera, HUD minimal, rapport
 _T_# Volet 13, lot 128 : templates et demarrage de projets
 _T_# StarterPack - TOOLs : starterpack_build, starterpack_report - plafond 96 entrees - longueur max 128

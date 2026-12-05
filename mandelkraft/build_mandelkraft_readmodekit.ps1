@@ -10,7 +10,7 @@
 #        secondaires a masquer quand le mode est actif, etat
 #        exporte pour l interface.
 # Fichiers generes :
-#   - ai/core/read_mode.gd    (ReadMode, class_name ReadmodeKit)
+#   - addons/mandelkrafter/ai/core/read_mode.gd    (ReadMode, class_name ReadmodeKit)
 #   - tests/read_mode_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : readmode_etat, readmode_bascule
 # Commande : /readmode
@@ -102,7 +102,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "readmodekit", "version": "1.3", "classe": "ReadmodeKit", "fichiers": ["ai/core/read_mode.gd", "tests/read_mode_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "readmodekit", "version": "1.3", "classe": "ReadmodeKit", "fichiers": ["addons/mandelkrafter/ai/core/read_mode.gd", "tests/read_mode_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -211,12 +211,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/read_mode.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/read_mode.gd" $core
 Write-FileUtf8 "tests/read_mode_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/read_mode.gd", "tests/read_mode_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/read_mode.gd", "tests/read_mode_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

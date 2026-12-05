@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 241/300 - lot 25
 # build_mandelkraft_ftindexkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FtIndex - fichier : ai/tools/ft_index.gd
+# Classe : FtIndex - fichier : addons/mandelkrafter/ai/tools/ft_index.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ftindexkit'
 $NomFichierGD = 'ft_index.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ft_index.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1498/1500 - lot 150
 # build_mandelkraft_trustrenewkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TrustRenew - fichier : ai/tools/trust_renew.gd
+# Classe : TrustRenew - fichier : addons/mandelkrafter/ai/tools/trust_renew.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_trustrenewkit'
 $NomFichierGD = 'trust_renew.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('trust_renew.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

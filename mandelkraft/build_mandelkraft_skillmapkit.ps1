@@ -6,7 +6,7 @@
 # ============================================================
 # Role : carte des competences ; par agent, competences declarees avec niveaux ; consultation pour l attribution ; plafonds
 # Fichiers generes :
-#   - ai/core/skill_map.gd (SkillMap, class_name SkillMapKit)
+#   - addons/mandelkrafter/ai/core/skill_map.gd (SkillMap, class_name SkillMapKit)
 #   - tests/skillmapkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : skillmap_show, skillmap_update
 # Commande : /skillmap
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("par agent, competences declarees avec niveaux ; consultation pour l attribution ; plafonds")
 	lignes.append("declare via skillmap_show : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /skillmap ; fichiers : ai/core/skill_map.gd et tests/skillmapkit_test.gd")
+	lignes.append("commande /skillmap ; fichiers : addons/mandelkrafter/ai/core/skill_map.gd et tests/skillmapkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/skill_map.gd", "tests/skillmapkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/skill_map.gd", "tests/skillmapkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/skill_map.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/skill_map.gd" $core
 Write-FileUtf8 "tests/skillmapkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/skill_map.gd", "tests/skillmapkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/skill_map.gd", "tests/skillmapkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -22,7 +22,7 @@
 #        if not bool(sv_res.get("ok", false)):
 #            return "ERROR: " + String(sv_res.get("error", ""))
 #        return "OK: " + String(sv_res.get("resultat", ""))
-#    "version_bump": (même pattern avec ai/tools/version_file.gd)
+#    "version_bump": (même pattern avec addons/mandelkrafter/ai/tools/version_file.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_semverkit-v3-2"

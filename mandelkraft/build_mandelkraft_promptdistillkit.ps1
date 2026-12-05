@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 225/300 - lot 23
 # build_mandelkraft_promptdistillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PromptDistill - fichier : ai/tools/prompt_distill.gd
+# Classe : PromptDistill - fichier : addons/mandelkrafter/ai/tools/prompt_distill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_promptdistillkit'
 $NomFichierGD = 'prompt_distill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('prompt_distill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

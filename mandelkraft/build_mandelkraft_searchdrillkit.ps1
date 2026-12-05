@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1310/1400 - lot 131
 # build_mandelkraft_searchdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SearchDrill - fichier : ai/tools/search_drill.gd
+# Classe : SearchDrill - fichier : addons/mandelkrafter/ai/tools/search_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_searchdrillkit'
 $NomFichierGD = 'search_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('search_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -230,7 +230,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_peerviewkit'
 $NomFichierGD = 'peerview.gd'
-$CheminGD = Join-Path $Repertoire 'code/revue'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/revue'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('peerview.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -18749,7 +18749,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_pendulumkit'
 $NomFichierGD = 'pendulum.gd'
-$CheminGD = Join-Path $Repertoire 'physics/rope'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physics/rope'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('pendulum.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -28677,7 +28677,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PercentFmt = @'
-# tools/fmt/percent_fmt.gd - classe PercentFmt - Kit 1784 percentfmtkit - lot 179 - UTILITAIRES - v18b-2783
+# addons/mandelkrafter/tools/fmt/percent_fmt.gd - classe PercentFmt - Kit 1784 percentfmtkit - lot 179 - UTILITAIRES - v18b-2783
 # # mise en forme de nombres et unites : echelles K/M, deltas, conversions,
 # # pourcentages, montants, octets, durees, separateurs ; aucun reseau.
 # v18b-2783 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -29195,7 +29195,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/fmt/percent_fmt.gd" $PercentFmt
+Write-FileUtf8 "addons/mandelkrafter/tools/fmt/percent_fmt.gd" $PercentFmt
 Write-FileUtf8 "tests/percentfmtkit_test.gd" $PercentFmtTest
 
 $AllScripts = @($PercentFmt, $PercentFmtTest); $problemes = 0
@@ -29228,7 +29228,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Percentile = @'
-# tools/analysis/percentile.gd - classe Percentile - Kit 1724 percentilekit - lot 173 - ANALYSE - v18b-2723
+# addons/mandelkrafter/tools/analysis/percentile.gd - classe Percentile - Kit 1724 percentilekit - lot 173 - ANALYSE - v18b-2723
 # # statistiques de serie : somme, moyenne entiere, plage, et prolonges
 # # (mediane, variance, quartiles, p90) selon la variante ; aucun reseau.
 # v18b-2723 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -29782,7 +29782,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/analysis/percentile.gd" $Percentile
+Write-FileUtf8 "addons/mandelkrafter/tools/analysis/percentile.gd" $Percentile
 Write-FileUtf8 "tests/percentilekit_test.gd" $PercentileTest
 
 $AllScripts = @($Percentile, $PercentileTest); $problemes = 0
@@ -39314,7 +39314,7 @@ Write-Host "monolithe perdrixsealkit termine : perdrixsealkit r3 12964 (kit 1196
 # ========================================
 # Mandelkraft - volet 14 - kit 1400/1400 - lot 140
 # build_mandelkraft_perennitekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Perennite - fichier : ai/tools/perennite.gd
+# Classe : Perennite - fichier : addons/mandelkrafter/ai/tools/perennite.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -39329,7 +39329,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_perennitekit'
 $NomFichierGD = 'perennite.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('perennite.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -40969,7 +40969,7 @@ Write-Host "[PERF] branchements : TOOLs bench_run et bench_report (servers v6.22
 # build_mandelkraft_perfboardkit.ps1 v1.7 - observabilite locale - tableaux de bord
 # Fiche 1258 - lot 126. tableau de performance : FPS, memoire, disque, VRAM, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PerfBoard (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/perf_board.gd
+# Classe GDScript : PerfBoard (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/perf_board.gd
 # Evolutions v1.7 lues dans la fiche : complement de frametimekit (mesures) par le tableau, gardes par cpuguardkit et ramwatchkit, VRAM par vramwatchkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -40980,7 +40980,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "perfboardkit"
 $Classe = "PerfBoard"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/perf_board.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/perf_board.gd"
 $NomFichierGd = "perfboardkit.gd"
 $NomFichierTest = "perfboardkit_test.gd"
 $RepertoireTst = "tests"
@@ -41019,7 +41019,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/perf_board.gd - kit perfboardkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/perf_board.gd - kit perfboardkit - v1.7
 _T_# tableau de performance : FPS, memoire, disque, VRAM, rapport
 _T_# Volet 13, lot 126 : observabilite locale - tableaux de bord
 _T_# PerfBoard - TOOLs : perfboard_set, perfboard_report - plafond 256 entrees - longueur max 128
@@ -41777,7 +41777,7 @@ exit 0
 # build_mandelkraft_perfdrillkit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1290 - lot 129. drill performance : scenarios de charge, seuils, regressions, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PerfDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/perf_drill.gd
+# Classe GDScript : PerfDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/perf_drill.gd
 # Evolutions v1.7 lues dans la fiche : complement de perfregkit (regressions) par les drills, charges par ramploadkit, seuils par alertrulekit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -41788,7 +41788,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "perfdrillkit"
 $Classe = "PerfDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/perf_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/perf_drill.gd"
 $NomFichierGd = "perfdrillkit.gd"
 $NomFichierTest = "perfdrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -41827,7 +41827,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/perf_drill.gd - kit perfdrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/perf_drill.gd - kit perfdrillkit - v1.7
 _T_# drill performance : scenarios de charge, seuils, regressions, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# PerfDrill - TOOLs : perfdrill_run, perfdrill_report - plafond 128 entrees - longueur max 128
@@ -46434,7 +46434,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PermScan = @'
-# ai/core/permscankit.gd - classe PermScan - permscankit - OUTILS - v18b-2838
+# addons/mandelkrafter/ai/core/permscankit.gd - classe PermScan - permscankit - OUTILS - v18b-2838
 # OUTILS : metier historique conserve en classe interne MetierPermScan,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -46975,7 +46975,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/permscankit.gd" $PermScan
+Write-FileUtf8 "addons/mandelkrafter/ai/core/permscankit.gd" $PermScan
 Write-FileUtf8 "tests/permscankit_test.gd" $PermScanTest
 
 $AllScripts = @($PermScan, $PermScanTest); $problemes = 0
@@ -91654,7 +91654,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_pharekit'
 $NomFichierGD = 'phare.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('phare.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -92070,7 +92070,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Phase = @'
-# ai/core/phase.gd - classe Phase - Kit 815 phasekit - lot 82 - AUTONOMIE - v9-815
+# addons/mandelkrafter/ai/core/phase.gd - classe Phase - Kit 815 phasekit - lot 82 - AUTONOMIE - v9-815
 # # gestion de phases : phases declarees (entree, sortie, criteres),
 # # transitions journalisees, phase courante, interdiction de saut,
 # # rapport, sans reseau.

@@ -12,7 +12,7 @@ param(
 
 # build_mandelkraft_finalmetricskit.ps1 - socle v6.0 - genere, ne pas editer a la main
 
-# Classe : FinalMetrics - fichier : ai/core/final_metrics.gd
+# Classe : FinalMetrics - fichier : addons/mandelkrafter/ai/core/final_metrics.gd
 
 # ========================================
 
@@ -22,7 +22,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_finalmetricskit'
 $NomFichierGD = 'final_metrics.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('final_metrics.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -127,7 +127,7 @@ const REGISTRE_MILLIER: Array = [
 	{"ref": "1000/1000", "lot": 100, "volet": 10, "niveau": "enrichi", "statut": "verifie", "nom": "transmissionkit"},
 ]
 const REGISTRE_CRITERES: Array = [
-	"critere 01/10 : presence verifiee du module FinalMetrics (ai/core/final_metrics.gd) pour le kit 0993/1000",
+	"critere 01/10 : presence verifiee du module FinalMetrics (addons/mandelkrafter/ai/core/final_metrics.gd) pour le kit 0993/1000",
 	"critere 02/10 : tests headless passant vert sans reseau",
 	"critere 03/10 : outils finalmetrics_collect et finalmetrics_report declares et dispatches",
 	"critere 04/10 : commande dediee cablable dans cmdkit et ui",

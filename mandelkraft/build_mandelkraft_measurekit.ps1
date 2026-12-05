@@ -9,7 +9,7 @@
 #        injectable), moyenne, minimum, maximum d une liste
 #        d entiers, liste vide refusee, plafond d echantillons.
 # Fichiers generes :
-#   - ai/core/measure.gd    (Measure, class_name MeasureKit)
+#   - addons/mandelkrafter/ai/core/measure.gd    (Measure, class_name MeasureKit)
 #   - tests/measure_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : measure_moyenne, measure_duree
 # Commande : /measure
@@ -108,7 +108,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "measurekit", "version": "1.3", "classe": "MeasureKit", "fichiers": ["ai/core/measure.gd", "tests/measure_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "measurekit", "version": "1.3", "classe": "MeasureKit", "fichiers": ["addons/mandelkrafter/ai/core/measure.gd", "tests/measure_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -226,12 +226,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/measure.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/measure.gd" $core
 Write-FileUtf8 "tests/measure_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/measure.gd", "tests/measure_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/measure.gd", "tests/measure_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

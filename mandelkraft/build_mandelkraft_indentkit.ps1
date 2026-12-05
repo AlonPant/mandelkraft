@@ -6,7 +6,7 @@
 # ============================================================
 # Role : normalisation d indentation ; tabs et espaces declares ; largeur declaree ; conversion proposee jamais appliquee sans validation
 # Fichiers generes :
-#   - ai/tools/indent.gd (Indent, class_name IndentKit)
+#   - addons/mandelkrafter/ai/tools/indent.gd (Indent, class_name IndentKit)
 #   - tests/indentkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : indent_scan, indent_fix
 # Commande : /indent
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("tabs et espaces declares ; largeur declaree ; conversion proposee jamais appliquee sans validation")
 	lignes.append("enregistre via indent_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /indent ; fichiers : ai/tools/indent.gd et tests/indentkit_test.gd")
+	lignes.append("commande /indent ; fichiers : addons/mandelkrafter/ai/tools/indent.gd et tests/indentkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/indent.gd", "tests/indentkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/indent.gd", "tests/indentkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/indent.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/indent.gd" $core
 Write-FileUtf8 "tests/indentkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/indent.gd", "tests/indentkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/indent.gd", "tests/indentkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

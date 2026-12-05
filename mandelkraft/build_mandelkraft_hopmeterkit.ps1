@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $HopMeter = @'
-# net/monitor/hop_meter.gd - classe HopMeter - Kit 1757 hopmeterkit - lot 176 - RESEAU - v18b-2756
+# addons/mandelkrafter/net/monitor/hop_meter.gd - classe HopMeter - Kit 1757 hopmeterkit - lot 176 - RESEAU - v18b-2756
 # # decompte des jetons et repartition par marqueurs texte (MARKS) ;
 # # totals et uniques restitues ; aucun reseau.
 # v18b-2756 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -574,7 +574,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "net/monitor/hop_meter.gd" $HopMeter
+Write-FileUtf8 "addons/mandelkrafter/net/monitor/hop_meter.gd" $HopMeter
 Write-FileUtf8 "tests/hopmeterkit_test.gd" $HopMeterTest
 
 $AllScripts = @($HopMeter, $HopMeterTest); $problemes = 0

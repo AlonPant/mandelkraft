@@ -9265,7 +9265,7 @@ Write-Host "OK kit 6474 r2 7000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # build_mandelkraft_highcontrastkit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1204 - lot 121. theme a contraste eleve : palettes validees, bordures marquees, focus visible, rapport de contraste
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : HighContrast (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/high_contrast.gd
+# Classe GDScript : HighContrast (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/high_contrast.gd
 # Evolutions v1.7 lues dans la fiche : complement de contrastkit (reglages) par un theme complet, palettes par colorscalekit, focus par focusringkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -9276,7 +9276,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "highcontrastkit"
 $Classe = "HighContrast"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/high_contrast.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/high_contrast.gd"
 $NomFichierGd = "highcontrastkit.gd"
 $NomFichierTest = "highcontrastkit_test.gd"
 $RepertoireTst = "tests"
@@ -9315,7 +9315,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/high_contrast.gd - kit highcontrastkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/high_contrast.gd - kit highcontrastkit - v1.7
 _T_# theme a contraste eleve : palettes validees, bordures marquees, focus visible, rapport de contraste
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# HighContrast - TOOLs : highcontrast_set, highcontrast_report - plafond 256 entrees - longueur max 128
@@ -14452,7 +14452,7 @@ Write-Host "OK kit 3329 r2 6000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # ========================================
 # Mandelkraft - volet 15 - kit 1474/1500 - lot 148
 # build_mandelkraft_hintbubblekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HintBubble - fichier : ai/tools/hint_bubble.gd
+# Classe : HintBubble - fichier : addons/mandelkrafter/ai/tools/hint_bubble.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -14467,7 +14467,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hintbubblekit'
 $NomFichierGD = 'hint_bubble.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hint_bubble.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -14844,7 +14844,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 15 - kit 1478/1500 - lot 148
 # build_mandelkraft_hintbudgetkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HintBudget - fichier : ai/core/hint_budget.gd
+# Classe : HintBudget - fichier : addons/mandelkrafter/ai/core/hint_budget.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -14859,7 +14859,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hintbudgetkit'
 $NomFichierGD = 'hint_budget.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hint_budget.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -15247,7 +15247,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Histogram = @'
-# tools/analysis/histogram.gd - classe Histogram - Kit 1727 histogramkit - lot 173 - ANALYSE - v18b-2726
+# addons/mandelkrafter/tools/analysis/histogram.gd - classe Histogram - Kit 1727 histogramkit - lot 173 - ANALYSE - v18b-2726
 # # regroupement des items en bacs nommes ou numeriques, sous-totaux et
 # # pointe de charge ; recalcul a chaque appel, aucun reseau.
 # v18b-2726 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -15778,7 +15778,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/analysis/histogram.gd" $Histogram
+Write-FileUtf8 "addons/mandelkrafter/tools/analysis/histogram.gd" $Histogram
 Write-FileUtf8 "tests/histogramkit_test.gd" $HistogramTest
 
 $AllScripts = @($Histogram, $HistogramTest); $problemes = 0
@@ -16458,7 +16458,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hitmaskkit'
 $NomFichierGD = 'hit_mask.gd'
-$CheminGD = Join-Path $Repertoire 'physics/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physics/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hit_mask.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -21234,7 +21234,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_holdrepeatkit'
 $NomFichierGD = 'hold_repeat.gd'
-$CheminGD = Join-Path $Repertoire 'input/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/input/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hold_repeat.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -26756,7 +26756,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $HopMeter = @'
-# net/monitor/hop_meter.gd - classe HopMeter - Kit 1757 hopmeterkit - lot 176 - RESEAU - v18b-2756
+# addons/mandelkrafter/net/monitor/hop_meter.gd - classe HopMeter - Kit 1757 hopmeterkit - lot 176 - RESEAU - v18b-2756
 # # decompte des jetons et repartition par marqueurs texte (MARKS) ;
 # # totals et uniques restitues ; aucun reseau.
 # v18b-2756 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -27318,7 +27318,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "net/monitor/hop_meter.gd" $HopMeter
+Write-FileUtf8 "addons/mandelkrafter/net/monitor/hop_meter.gd" $HopMeter
 Write-FileUtf8 "tests/hopmeterkit_test.gd" $HopMeterTest
 
 $AllScripts = @($HopMeter, $HopMeterTest); $problemes = 0
@@ -32469,7 +32469,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Horizon = @'
-# ai/core/horizon.gd - classe Horizon - Kit 811 horizonkit - lot 82 - AUTONOMIE - v9-811
+# addons/mandelkrafter/ai/core/horizon.gd - classe Horizon - Kit 811 horizonkit - lot 82 - AUTONOMIE - v9-811
 # # horizon de planification : objectifs long terme declares, decoupage
 # # en paliers dates, revue periodique, ajustement de l horizon, rapport,
 # # sans reseau.
@@ -36243,7 +36243,7 @@ Write-Host "kit 4335 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # ============================================================
 # Role : noms locaux ; correspondances nom vers adresse declarees ; resolution locale verifiee ; rapport des noms morts
 # Fichiers generes :
-#   - ai/tools/hosts_file.gd (HostsFile, class_name HostsFileKit)
+#   - addons/mandelkrafter/ai/tools/hosts_file.gd (HostsFile, class_name HostsFileKit)
 #   - tests/hostsfilekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : hostsfile_set, hostsfile_check
 # Commande : /hosts
@@ -36543,11 +36543,11 @@ func explique() -> Array:
 	lignes.append("correspondances nom vers adresse declarees ; resolution locale verifiee ; rapport des noms morts")
 	lignes.append("declare via hostsfile_set : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /hosts ; fichiers : ai/tools/hosts_file.gd et tests/hostsfilekit_test.gd")
+	lignes.append("commande /hosts ; fichiers : addons/mandelkrafter/ai/tools/hosts_file.gd et tests/hostsfilekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/hosts_file.gd", "tests/hostsfilekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/hosts_file.gd", "tests/hostsfilekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -36637,12 +36637,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/hosts_file.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/hosts_file.gd" $core
 Write-FileUtf8 "tests/hostsfilekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/hosts_file.gd", "tests/hostsfilekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/hosts_file.gd", "tests/hostsfilekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -36678,7 +36678,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hotdeckkit'
 $NomFichierGD = 'hotdeck.gd'
-$CheminGD = Join-Path $Repertoire 'ui/racc'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/racc'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hotdeck.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -37098,7 +37098,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1368/1400 - lot 137
 # build_mandelkraft_hotfolderkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HotFolder - fichier : ai/tools/hot_folder.gd
+# Classe : HotFolder - fichier : addons/mandelkrafter/ai/tools/hot_folder.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -37113,7 +37113,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hotfolderkit'
 $NomFichierGD = 'hot_folder.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hot_folder.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -38069,7 +38069,7 @@ Write-Host "[HOTRELOADKIT] v6.59 verification OK (ascii, walrus, accolades) - 10
 # build_mandelkraft_hotspotkit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1282 - lot 129. points chauds : fonctions les plus couteuses, tendances, suspects, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : HotSpot (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/hotspot.gd
+# Classe GDScript : HotSpot (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/hotspot.gd
 # Evolutions v1.7 lues dans la fiche : complement de cyclokit (complexite) par le cout reel, tendances par regresstrendkit, suspects par riskmapkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -38080,7 +38080,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "hotspotkit"
 $Classe = "HotSpot"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/hotspot.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/hotspot.gd"
 $NomFichierGd = "hotspotkit.gd"
 $NomFichierTest = "hotspotkit_test.gd"
 $RepertoireTst = "tests"
@@ -38119,7 +38119,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/hotspot.gd - kit hotspotkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/hotspot.gd - kit hotspotkit - v1.7
 _T_# points chauds : fonctions les plus couteuses, tendances, suspects, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# HotSpot - TOOLs : hotspot_rank, hotspot_report - plafond 128 entrees - longueur max 128
@@ -38943,7 +38943,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hotstripkit'
 $NomFichierGD = 'hotstrip.gd'
-$CheminGD = Join-Path $Repertoire 'ui/racc'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/racc'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hotstrip.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -66992,7 +66992,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $HoverDelayKit = @'
-# ai/core/hoverdelaykit.gd - classe HoverDelayKit - hoverdelaykit - OUTILS - v18b-2675
+# addons/mandelkrafter/ai/core/hoverdelaykit.gd - classe HoverDelayKit - hoverdelaykit - OUTILS - v18b-2675
 # OUTILS : metier historique conserve en classe interne MetierHoverDelayKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -68179,7 +68179,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/hoverdelaykit.gd" $HoverDelayKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/hoverdelaykit.gd" $HoverDelayKit
 Write-FileUtf8 "tests/hoverdelaykit_test.gd" $HoverDelayKitTest
 
 $AllScripts = @($HoverDelayKit, $HoverDelayKitTest); $problemes = 0
@@ -68203,7 +68203,7 @@ Write-Host "[HOVERDELAYKIT] v18b-2675 termine : module + test + verification OK 
 # ========================================
 # Mandelkraft - volet 15 - kit 1443/1500 - lot 145
 # build_mandelkraft_hoverphyskit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HoverPhys - fichier : ai/core/hover_phys.gd
+# Classe : HoverPhys - fichier : addons/mandelkrafter/ai/core/hover_phys.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -68218,7 +68218,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hoverphyskit'
 $NomFichierGD = 'hover_phys.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hover_phys.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -68610,7 +68610,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hrtffitkit'
 $NomFichierGD = 'hrtffit.gd'
-$CheminGD = Join-Path $Repertoire 'godot/spatial'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/godot/spatial'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hrtffit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -73424,7 +73424,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hudlockkit'
 $NomFichierGD = 'hud_lock.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hud_lock.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -73819,7 +73819,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hudthemekit'
 $NomFichierGD = 'hud_theme.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hud_theme.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -74218,7 +74218,7 @@ exit 0
 #        if not bool(hc_res.get("ok", false)):
 #            return "ERROR: " + String(hc_res.get("error", ""))
 #        return "OK: " + String(hc_res.get("resultat", ""))
-#    "hull_diametre": (meme pattern avec ai/tools/hull_diametre.gd)
+#    "hull_diametre": (meme pattern avec addons/mandelkrafter/ai/tools/hull_diametre.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_hullkit-v1-0"
@@ -78808,7 +78808,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $HumanLoop = @'
-# ai/core/human_loop.gd - classe HumanLoop - Kit 137 humanloopkit - lot 14 - IA V2 - MULTI-AGENTS - v6-63
+# addons/mandelkrafter/ai/core/human_loop.gd - classe HumanLoop - Kit 137 humanloopkit - lot 14 - IA V2 - MULTI-AGENTS - v6-63
 # boucle humaine : demandes de validation risque faible, moyen ou eleve,
 # file plafonnee, decision humaine par identifiant, compteur des
 # demandes en attente.
@@ -83432,7 +83432,7 @@ Write-Host "OK kit 7247 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # ========================================
 # Mandelkraft - volet 15 - kit 1457/1500 - lot 146
 # build_mandelkraft_hybridrankkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HybridRank - fichier : ai/tools/hybrid_rank.gd
+# Classe : HybridRank - fichier : addons/mandelkrafter/ai/tools/hybrid_rank.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -83447,7 +83447,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hybridrankkit'
 $NomFichierGD = 'hybrid_rank.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hybrid_rank.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

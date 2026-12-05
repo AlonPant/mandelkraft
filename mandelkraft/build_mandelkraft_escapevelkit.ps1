@@ -2,7 +2,7 @@
 # build_mandelkraft_escapevelkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1239 - lot 124. vitesse de liberation : calculs par puits, seuils, tests de sortie, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : EscapeVel (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/escape_vel.gd
+# Classe GDScript : EscapeVel (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/escape_vel.gd
 # Evolutions v1.7 lues dans la fiche : complement de gravitywellkit (voisin, puits) par les seuils de sortie, calculs par statmath, tests par leveltestkit (voisin)
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "escapevelkit"
 $Classe = "EscapeVel"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/escape_vel.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/escape_vel.gd"
 $NomFichierGd = "escapevelkit.gd"
 $NomFichierTest = "escapevelkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/escape_vel.gd - kit escapevelkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/escape_vel.gd - kit escapevelkit - v1.7
 _T_# vitesse de liberation : calculs par puits, seuils, tests de sortie, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# EscapeVel - TOOLs : escapevel_calc, escapevel_report - plafond 128 entrees - longueur max 128

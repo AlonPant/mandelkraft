@@ -16,7 +16,7 @@
 #        if not bool(zl_res.get("ok", false)):
 #            return "ERROR: " + String(zl_res.get("error", ""))
 #        return "OK: " + String(zl_res.get("resultat", ""))
-#    "zip_extract": (même pattern avec ai/tools/zip_extract.gd)
+#    "zip_extract": (même pattern avec addons/mandelkrafter/ai/tools/zip_extract.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_unpackkit-v1-0"

@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_finaldrillkit'
 $NomFichierGD = 'finaldrill.gd'
-$CheminGD = Join-Path $Repertoire 'liv/final'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/liv/final'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('finaldrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

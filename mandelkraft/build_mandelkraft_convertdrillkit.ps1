@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1330/1400 - lot 133
 # build_mandelkraft_convertdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ConvertDrill - fichier : ai/tools/convert_drill.gd
+# Classe : ConvertDrill - fichier : addons/mandelkrafter/ai/tools/convert_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_convertdrillkit'
 $NomFichierGD = 'convert_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('convert_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

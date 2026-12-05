@@ -2,7 +2,7 @@
 # build_mandelkraft_fontsubsetkit.ps1 v1.7 - localisation v3 - texte et formats
 # Fiche 1214 - lot 122. sous-ensembles de polices : caracteres reels utilises, tailles de fichiers, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : FontSubset (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/font_subset.gd
+# Classe GDScript : FontSubset (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/font_subset.gd
 # Evolutions v1.7 lues dans la fiche : complement de dysfontkit (lisibilite) par le poids des polices, tailles par packverkit, polices declarees par standardskit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "fontsubsetkit"
 $Classe = "FontSubset"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/font_subset.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/font_subset.gd"
 $NomFichierGd = "fontsubsetkit.gd"
 $NomFichierTest = "fontsubsetkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/font_subset.gd - kit fontsubsetkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/font_subset.gd - kit fontsubsetkit - v1.7
 _T_# sous-ensembles de polices : caracteres reels utilises, tailles de fichiers, rapport
 _T_# Volet 13, lot 122 : localisation v3 - texte et formats
 _T_# FontSubset - TOOLs : fontsubset_build, fontsubset_report - plafond 96 entrees - longueur max 128

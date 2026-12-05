@@ -2,7 +2,7 @@
 # build_mandelkraft_subtitlekit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1201 - lot 121. sous-titres : extraction des dialogues, style et position, langues, rapport de couverture
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Subtitle (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/subtitle.gd
+# Classe GDScript : Subtitle (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/subtitle.gd
 # Evolutions v1.7 lues dans la fiche : complement de readaloudkit (lecture vocale) par l'ecrit, langues par i18npackkit, rendu par hudlayerkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "subtitlekit"
 $Classe = "Subtitle"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/subtitle.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/subtitle.gd"
 $NomFichierGd = "subtitlekit.gd"
 $NomFichierTest = "subtitlekit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/subtitle.gd - kit subtitlekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/subtitle.gd - kit subtitlekit - v1.7
 _T_# sous-titres : extraction des dialogues, style et position, langues, rapport de couverture
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# Subtitle - TOOLs : subtitle_set, subtitle_report - plafond 256 entrees - longueur max 128

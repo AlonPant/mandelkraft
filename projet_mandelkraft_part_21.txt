@@ -37396,7 +37396,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $BudgetGuard = @'
-# ai/core/budgetguardkit.gd - classe BudgetGuard - budgetguardkit - AUTONOMIE V2 - BUDGET - v18b-1071
+# addons/mandelkrafter/ai/core/budgetguardkit.gd - classe BudgetGuard - budgetguardkit - AUTONOMIE V2 - BUDGET - v18b-1071
 # AUTONOMIE V2 - BUDGET : metier historique conserve en classe interne MetierBudgetGuard,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -37981,7 +37981,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/budgetguardkit.gd" $BudgetGuard
+Write-FileUtf8 "addons/mandelkrafter/ai/core/budgetguardkit.gd" $BudgetGuard
 Write-FileUtf8 "tests/budgetguardkit_test.gd" $BudgetGuardTest
 
 $AllScripts = @($BudgetGuard, $BudgetGuardTest); $problemes = 0
@@ -38013,7 +38013,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Budget = @'
-# ai/core/budgetkit.gd - classe Budget - budgetkit - MEMOIRE ET BUDGETS - v18b-1072
+# addons/mandelkrafter/ai/core/budgetkit.gd - classe Budget - budgetkit - MEMOIRE ET BUDGETS - v18b-1072
 # MEMOIRE ET BUDGETS : metier historique conserve en classe interne MetierBudget,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -38885,7 +38885,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/budgetkit.gd" $Budget
+Write-FileUtf8 "addons/mandelkrafter/ai/core/budgetkit.gd" $Budget
 Write-FileUtf8 "tests/budgetkit_test.gd" $BudgetTest
 
 $AllScripts = @($Budget, $BudgetTest); $problemes = 0
@@ -59409,7 +59409,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bugtriagekit'
 $NomFichierGD = 'bug_triage.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bug_triage.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -59802,7 +59802,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Build = @'
-# ai/core/buildkit.gd - classe Build - buildkit - OUTILS - v18b-1073
+# addons/mandelkrafter/ai/core/buildkit.gd - classe Build - buildkit - OUTILS - v18b-1073
 # OUTILS : metier historique conserve en classe interne MetierBuild,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -60783,7 +60783,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/buildkit.gd" $Build
+Write-FileUtf8 "addons/mandelkrafter/ai/core/buildkit.gd" $Build
 Write-FileUtf8 "tests/buildkit_test.gd" $BuildTest
 
 $AllScripts = @($Build, $BuildTest); $problemes = 0
@@ -60815,7 +60815,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Buildlog = @'
-# ai/core/buildlogkit.gd - classe Buildlog - buildlogkit - JOURNAL ET RAPPORTS - v18b-1074
+# addons/mandelkrafter/ai/core/buildlogkit.gd - classe Buildlog - buildlogkit - JOURNAL ET RAPPORTS - v18b-1074
 # JOURNAL ET RAPPORTS : metier historique conserve en classe interne MetierBuildlog,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -61422,7 +61422,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/buildlogkit.gd" $Buildlog
+Write-FileUtf8 "addons/mandelkrafter/ai/core/buildlogkit.gd" $Buildlog
 Write-FileUtf8 "tests/buildlogkit_test.gd" $BuildlogTest
 
 $AllScripts = @($Buildlog, $BuildlogTest); $problemes = 0
@@ -91442,7 +91442,7 @@ Write-Host "OK kit 3374 r2 6000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # ========================================
 # Mandelkraft - volet 15 - kit 1446/1500 - lot 145
 # build_mandelkraft_buoyphyskit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : BuoyPhys - fichier : ai/core/buoy_phys.gd
+# Classe : BuoyPhys - fichier : addons/mandelkrafter/ai/core/buoy_phys.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -91457,7 +91457,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_buoyphyskit'
 $NomFichierGD = 'buoy_phys.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('buoy_phys.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

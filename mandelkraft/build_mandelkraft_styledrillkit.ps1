@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1440/1500 - lot 144
 # build_mandelkraft_styledrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : StyleDrill - fichier : ai/tools/style_drill.gd
+# Classe : StyleDrill - fichier : addons/mandelkrafter/ai/tools/style_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_styledrillkit'
 $NomFichierGD = 'style_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('style_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

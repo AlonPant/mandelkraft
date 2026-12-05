@@ -13202,7 +13202,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Luhn = @'
-# ai/core/luhnkit.gd - classe Luhn - luhnkit - OUTILS - v18b-1266
+# addons/mandelkrafter/ai/core/luhnkit.gd - classe Luhn - luhnkit - OUTILS - v18b-1266
 # OUTILS : metier historique conserve en classe interne MetierLuhn,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -13785,7 +13785,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/luhnkit.gd" $Luhn
+Write-FileUtf8 "addons/mandelkrafter/ai/core/luhnkit.gd" $Luhn
 Write-FileUtf8 "tests/luhnkit_test.gd" $LuhnTest
 
 $AllScripts = @($Luhn, $LuhnTest); $problemes = 0
@@ -13820,7 +13820,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_lumierekit'
 $NomFichierGD = 'lumiere.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan2400'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan2400'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('lumiere.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -63538,7 +63538,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MacosPrep = @'
-# ai/core/macosprepkit.gd - classe MacosPrep - macosprepkit - OUTILS - v18b-1268
+# addons/mandelkrafter/ai/core/macosprepkit.gd - classe MacosPrep - macosprepkit - OUTILS - v18b-1268
 # OUTILS : metier historique conserve en classe interne MetierMacosPrep,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -64145,7 +64145,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/macosprepkit.gd" $MacosPrep
+Write-FileUtf8 "addons/mandelkrafter/ai/core/macosprepkit.gd" $MacosPrep
 Write-FileUtf8 "tests/macosprepkit_test.gd" $MacosPrepTest
 
 $AllScripts = @($MacosPrep, $MacosPrepTest); $problemes = 0
@@ -64180,7 +64180,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_macrobindkit'
 $NomFichierGD = 'macrobind.gd'
-$CheminGD = Join-Path $Repertoire 'ui/cmd'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/cmd'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('macrobind.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -64602,7 +64602,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MacroStore = @'
-# ai/core/macrokit.gd - classe MacroStore - macrokit - OUTILS - v18b-1269
+# addons/mandelkrafter/ai/core/macrokit.gd - classe MacroStore - macrokit - OUTILS - v18b-1269
 # OUTILS : metier historique conserve en classe interne MetierMacroStore,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -65130,7 +65130,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/macrokit.gd" $MacroStore
+Write-FileUtf8 "addons/mandelkrafter/ai/core/macrokit.gd" $MacroStore
 Write-FileUtf8 "tests/macrokit_test.gd" $MacroStoreTest
 
 $AllScripts = @($MacroStore, $MacroStoreTest); $problemes = 0
@@ -70291,7 +70291,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MagniFocus = @'
-# ui/access/magni_focus.gd - classe MagniFocus - Kit 1772 magnifocuskit - lot 178 - ACCESSIBILITE - v18b-2771
+# addons/mandelkrafter/ui/access/magni_focus.gd - classe MagniFocus - Kit 1772 magnifocuskit - lot 178 - ACCESSIBILITE - v18b-2771
 # # statistiques de serie : somme, moyenne entiere, plage, et prolonges
 # # (mediane, variance, quartiles, p90) selon la variante ; aucun reseau.
 # v18b-2771 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -70835,7 +70835,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/access/magni_focus.gd" $MagniFocus
+Write-FileUtf8 "addons/mandelkrafter/ui/access/magni_focus.gd" $MagniFocus
 Write-FileUtf8 "tests/magnifocuskit_test.gd" $MagniFocusTest
 
 $AllScripts = @($MagniFocus, $MagniFocusTest); $problemes = 0
@@ -81129,7 +81129,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MainLoop = @'
-# ai/core/mainloopkit.gd - classe MainLoop - mainloopkit - OUTILS - v18b-1270
+# addons/mandelkrafter/ai/core/mainloopkit.gd - classe MainLoop - mainloopkit - OUTILS - v18b-1270
 # OUTILS : metier historique conserve en classe interne MetierMainLoop,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -81736,7 +81736,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/mainloopkit.gd" $MainLoop
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mainloopkit.gd" $MainLoop
 Write-FileUtf8 "tests/mainloopkit_test.gd" $MainLoopTest
 
 $AllScripts = @($MainLoop, $MainLoopTest); $problemes = 0
@@ -81765,7 +81765,7 @@ Write-Host "[MAINLOOPKIT] v18b-1270 termine : module + test + verification OK - 
 #        l ordre, arret au premier echec avec l etape fautive,
 #        bilan des etapes passees, plafond d etapes.
 # Fichiers generes :
-#   - ai/core/main_path.gd    (MainPath, class_name MainpathKit)
+#   - addons/mandelkrafter/ai/core/main_path.gd    (MainPath, class_name MainpathKit)
 #   - tests/main_path_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : mainpath_joue, mainpath_bilan
 # Commande : /mainpath
@@ -81859,7 +81859,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "mainpathkit", "version": "1.3", "classe": "MainpathKit", "fichiers": ["ai/core/main_path.gd", "tests/main_path_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "mainpathkit", "version": "1.3", "classe": "MainpathKit", "fichiers": ["addons/mandelkrafter/ai/core/main_path.gd", "tests/main_path_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -81971,12 +81971,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/main_path.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/main_path.gd" $core
 Write-FileUtf8 "tests/main_path_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/main_path.gd", "tests/main_path_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/main_path.gd", "tests/main_path_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -82009,7 +82009,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Maint = @'
-# ai/core/maintkit.gd - classe Maint - maintkit - OUTILS - v18b-1271
+# addons/mandelkrafter/ai/core/maintkit.gd - classe Maint - maintkit - OUTILS - v18b-1271
 # OUTILS : metier historique conserve en classe interne MetierMaint,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -82616,7 +82616,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/maintkit.gd" $Maint
+Write-FileUtf8 "addons/mandelkrafter/ai/core/maintkit.gd" $Maint
 Write-FileUtf8 "tests/maintkit_test.gd" $MaintTest
 
 $AllScripts = @($Maint, $MaintTest); $problemes = 0
@@ -82650,7 +82650,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_maintplankit'
 $NomFichierGD = 'maint_plan.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('maint_plan.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -83040,7 +83040,7 @@ exit 0
 #        injectable), prise du message le plus ancien, purge des
 #        messages trop vieux, plafond de messages.
 # Fichiers generes :
-#   - ai/core/maint_relay.gd    (MaintRelay, class_name MaintrelayKit)
+#   - addons/mandelkrafter/ai/core/maint_relay.gd    (MaintRelay, class_name MaintrelayKit)
 #   - tests/maint_relay_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : maintrelay_depose, maintrelay_prend
 # Commande : /maintrelay
@@ -83146,7 +83146,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "maintrelaykit", "version": "1.3", "classe": "MaintrelayKit", "fichiers": ["ai/core/maint_relay.gd", "tests/maint_relay_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "maintrelaykit", "version": "1.3", "classe": "MaintrelayKit", "fichiers": ["addons/mandelkrafter/ai/core/maint_relay.gd", "tests/maint_relay_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -83280,12 +83280,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/maint_relay.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/maint_relay.gd" $core
 Write-FileUtf8 "tests/maint_relay_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/maint_relay.gd", "tests/maint_relay_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/maint_relay.gd", "tests/maint_relay_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

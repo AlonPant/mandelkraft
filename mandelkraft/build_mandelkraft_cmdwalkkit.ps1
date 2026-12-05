@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_cmdwalkkit'
 $NomFichierGD = 'cmdwalk.gd'
-$CheminGD = Join-Path $Repertoire 'ui/cmd'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/cmd'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('cmdwalk.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

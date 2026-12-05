@@ -16,7 +16,7 @@
 #  protocole d outils est stable : le const PROTOCOL est extrait ici dans un
 #  fichier dedie, reference par ai_agent_manager.gd (ToolProtocol.PROTOCOL).
 #  contenu :
-#   - servers/agent/tool_protocol.gd : ToolProtocol (class_name, RefCounted) :
+#   - addons/mandelkrafter/servers/agent/tool_protocol.gd : ToolProtocol (class_name, RefCounted) :
 #     texte du protocole d outils injecte dans les 3 phases de l agent.
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
@@ -385,7 +385,7 @@ quand la tache est terminee et verifiee, reponds uniquement : [FIN].
 attention : un [FIN] envoye sans avoir execute au moins un outil avec
 succes sera refuse et la tache continuera."""
 '@
-Write-FileUtf8 "$TargetDir/servers/agent/tool_protocol.gd" $ToolProtocol
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/servers/agent/tool_protocol.gd" $ToolProtocol
 
 # ---------------------------------------------------------------------------
 # 2. verification du monolithe

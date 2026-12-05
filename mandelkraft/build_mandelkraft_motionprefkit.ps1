@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1438/1500 - lot 144
 # build_mandelkraft_motionprefkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : MotionPref - fichier : ai/core/motion_pref.gd
+# Classe : MotionPref - fichier : addons/mandelkrafter/ai/core/motion_pref.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_motionprefkit'
 $NomFichierGD = 'motion_pref.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('motion_pref.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

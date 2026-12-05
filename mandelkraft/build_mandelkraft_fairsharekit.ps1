@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 972/1000 - lot 98
 # build_mandelkraft_fairsharekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : FairShare - fichier : ai/core/fair_share.gd
+# Classe : FairShare - fichier : addons/mandelkrafter/ai/core/fair_share.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_fairsharekit'
 $NomFichierGD = 'fair_share.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('fair_share.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

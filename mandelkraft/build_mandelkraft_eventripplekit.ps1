@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $EventRipple = @'
-# ai/core/eventripplekit.gd - classe EventRipple - eventripplekit - OUTILS - v18b-2827
+# addons/mandelkrafter/ai/core/eventripplekit.gd - classe EventRipple - eventripplekit - OUTILS - v18b-2827
 # OUTILS : metier historique conserve en classe interne MetierEventRipple,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/eventripplekit.gd" $EventRipple
+Write-FileUtf8 "addons/mandelkrafter/ai/core/eventripplekit.gd" $EventRipple
 Write-FileUtf8 "tests/eventripplekit_test.gd" $EventRippleTest
 
 $AllScripts = @($EventRipple, $EventRippleTest); $problemes = 0

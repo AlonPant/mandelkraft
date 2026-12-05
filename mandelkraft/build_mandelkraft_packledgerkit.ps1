@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PackLedger = @'
-# files/pack/pack_ledger.gd - classe PackLedger - Kit 1769 packledgerkit - lot 177 - FICHIERS - v18b-2768
+# addons/mandelkrafter/files/pack/pack_ledger.gd - classe PackLedger - Kit 1769 packledgerkit - lot 177 - FICHIERS - v18b-2768
 # # decompte des jetons et repartition par marqueurs texte (MARKS) ;
 # # totals et uniques restitues ; aucun reseau.
 # v18b-2768 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -574,7 +574,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "files/pack/pack_ledger.gd" $PackLedger
+Write-FileUtf8 "addons/mandelkrafter/files/pack/pack_ledger.gd" $PackLedger
 Write-FileUtf8 "tests/packledgerkit_test.gd" $PackLedgerTest
 
 $AllScripts = @($PackLedger, $PackLedgerTest); $problemes = 0

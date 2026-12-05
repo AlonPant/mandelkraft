@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1444/1500 - lot 145
 # build_mandelkraft_ropechainkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RopeChain - fichier : ai/core/rope_chain.gd
+# Classe : RopeChain - fichier : addons/mandelkrafter/ai/core/rope_chain.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ropechainkit'
 $NomFichierGD = 'rope_chain.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('rope_chain.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

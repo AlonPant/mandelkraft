@@ -18,7 +18,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_sensorcalibkit'
 $NomFichierGD = 'sensor_calib.gd'
-$CheminGD = Join-Path $Repertoire 'physics/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physics/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('sensor_calib.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

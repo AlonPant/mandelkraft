@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 41/100 - lot 5
 # build_mandelkraft_promptdiffkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PromptDiff - fichier : ai/tools/prompt_diff.gd
+# Classe : PromptDiff - fichier : addons/mandelkrafter/ai/tools/prompt_diff.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_promptdiffkit'
 $NomFichierGD = 'prompt_diff.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('prompt_diff.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_slideshadekit'
 $NomFichierGD = 'slideshade.gd'
-$CheminGD = Join-Path $Repertoire 'ui/diapo'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/diapo'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('slideshade.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

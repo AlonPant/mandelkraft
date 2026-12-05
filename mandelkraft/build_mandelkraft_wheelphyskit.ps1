@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1442/1500 - lot 145
 # build_mandelkraft_wheelphyskit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : WheelPhys - fichier : ai/core/wheel_phys.gd
+# Classe : WheelPhys - fichier : addons/mandelkrafter/ai/core/wheel_phys.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_wheelphyskit'
 $NomFichierGD = 'wheel_phys.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('wheel_phys.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

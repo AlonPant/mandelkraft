@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Analog = @'
-# ai/core/analog.gd - classe Analog - Kit 804 analogkit - lot 81 - MEMOIRE - v9-804
+# addons/mandelkrafter/ai/core/analog.gd - classe Analog - Kit 804 analogkit - lot 81 - MEMOIRE - v9-804
 # # raisonnement par analogie : correspondances declarees entre un
 # # domaine source et un domaine cible, transfert de structure, limites
 # # du mapping, rapport, sans reseau.

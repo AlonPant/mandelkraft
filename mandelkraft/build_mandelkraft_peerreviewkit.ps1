@@ -6,7 +6,7 @@
 # ============================================================
 # Role : revue croisee ; une production relue par un second agent avec grille declaree ; verdict et motifs
 # Fichiers generes :
-#   - ai/tools/peer_review.gd (PeerReview, class_name PeerReviewKit)
+#   - addons/mandelkrafter/ai/tools/peer_review.gd (PeerReview, class_name PeerReviewKit)
 #   - tests/peerreviewkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : peerreview_submit, peerreview_verdict
 # Commande : /peerreview
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("une production relue par un second agent avec grille declaree ; verdict et motifs")
 	lignes.append("soumet via peerreview_submit : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /peerreview ; fichiers : ai/tools/peer_review.gd et tests/peerreviewkit_test.gd")
+	lignes.append("commande /peerreview ; fichiers : addons/mandelkrafter/ai/tools/peer_review.gd et tests/peerreviewkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/peer_review.gd", "tests/peerreviewkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/peer_review.gd", "tests/peerreviewkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/peer_review.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/peer_review.gd" $core
 Write-FileUtf8 "tests/peerreviewkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/peer_review.gd", "tests/peerreviewkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/peer_review.gd", "tests/peerreviewkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

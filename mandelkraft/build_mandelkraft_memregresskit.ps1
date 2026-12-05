@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemRegress = @'
-# ai/tools/mem_regress.gd - classe MemRegress - Kit 408 memregresskit - lot 41 - MEMOIRE V5 - REGRESSION - v1-2
+# addons/mandelkrafter/ai/tools/mem_regress.gd - classe MemRegress - Kit 408 memregresskit - lot 41 - MEMOIRE V5 - REGRESSION - v1-2
 # regression memoire : empreinte mesuree par version (instantanes),
 # comparaison entre versions, alerte de hausse au-dela d un seuil,
 # rapport, complement de benchregkit (temps) par la memoire.

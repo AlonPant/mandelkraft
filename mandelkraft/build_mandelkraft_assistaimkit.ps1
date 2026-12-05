@@ -2,7 +2,7 @@
 # build_mandelkraft_assistaimkit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1208 - lot 121. assistance de visee : aimantage reglable, ralentissement pres de la cible, plafonds, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AssistAim (RefCounted, type strict, zero walrus). Fichier genere : ai/core/assist_aim.gd
+# Classe GDScript : AssistAim (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/assist_aim.gd
 # Evolutions v1.7 lues dans la fiche : complement de pickpreciskit (precision de picking) par la visee assistee, entree par inputkit, mesures par frametimekit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "assistaimkit"
 $Classe = "AssistAim"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/assist_aim.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/assist_aim.gd"
 $NomFichierGd = "assistaimkit.gd"
 $NomFichierTest = "assistaimkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/assist_aim.gd - kit assistaimkit - v1.7
+_T_# addons/mandelkrafter/ai/core/assist_aim.gd - kit assistaimkit - v1.7
 _T_# assistance de visee : aimantage reglable, ralentissement pres de la cible, plafonds, rapport
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# AssistAim - TOOLs : assistaim_set, assistaim_report - plafond 256 entrees - longueur max 128

@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_postalfoldkit'
 $NomFichierGD = 'postalfold.gd'
-$CheminGD = Join-Path $Repertoire 'reseau/mail2'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/reseau/mail2'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('postalfold.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

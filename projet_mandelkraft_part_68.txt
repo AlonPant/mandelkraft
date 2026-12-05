@@ -1981,7 +1981,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $UndoRedoMgr = @'
-# ai/core/mandelkraft.gd - classe UndoRedoMgr - mandelkraft - OUTILS - v18b-1272
+# addons/mandelkrafter/ai/core/mandelkraft.gd - classe UndoRedoMgr - mandelkraft - OUTILS - v18b-1272
 # OUTILS : metier historique conserve en classe interne MetierUndoRedoMgr,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -2783,7 +2783,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/mandelkraft.gd" $UndoRedoMgr
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mandelkraft.gd" $UndoRedoMgr
 Write-FileUtf8 "tests/mandelkraft_test.gd" $UndoRedoMgrTest
 
 $AllScripts = @($UndoRedoMgr, $UndoRedoMgrTest); $problemes = 0
@@ -2817,7 +2817,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_mandelzoomkit'
 $NomFichierGD = 'mandel_zoom.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mandel_zoom.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -8330,7 +8330,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Manifest = @'
-# ai/core/manifestkit.gd - classe Manifest - manifestkit - OUTILS - v18b-1273
+# addons/mandelkrafter/ai/core/manifestkit.gd - classe Manifest - manifestkit - OUTILS - v18b-1273
 # OUTILS : metier historique conserve en classe interne MetierManifest,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -8990,7 +8990,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/manifestkit.gd" $Manifest
+Write-FileUtf8 "addons/mandelkrafter/ai/core/manifestkit.gd" $Manifest
 Write-FileUtf8 "tests/manifestkit_test.gd" $ManifestTest
 
 $AllScripts = @($Manifest, $ManifestTest); $problemes = 0
@@ -12489,7 +12489,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_manualbleedkit'
 $NomFichierGD = 'manualbleed.gd'
-$CheminGD = Join-Path $Repertoire 'code/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('manualbleed.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -12924,7 +12924,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_manualcheckkit'
 $NomFichierGD = 'manualcheck.gd'
-$CheminGD = Join-Path $Repertoire 'code/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('manualcheck.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -13359,7 +13359,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_manualdrawkit'
 $NomFichierGD = 'manualdraw.gd'
-$CheminGD = Join-Path $Repertoire 'code/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('manualdraw.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -13794,7 +13794,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_manualdrillkit'
 $NomFichierGD = 'manualdrill.gd'
-$CheminGD = Join-Path $Repertoire 'code/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('manualdrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -14229,7 +14229,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_manualfootkit'
 $NomFichierGD = 'manualfoot.gd'
-$CheminGD = Join-Path $Repertoire 'code/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('manualfoot.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -14664,7 +14664,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_manualglosskit'
 $NomFichierGD = 'manualgloss.gd'
-$CheminGD = Join-Path $Repertoire 'code/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('manualgloss.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -15099,7 +15099,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_manualindexkit'
 $NomFichierGD = 'manualindex.gd'
-$CheminGD = Join-Path $Repertoire 'code/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('manualindex.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -15534,7 +15534,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_manualmarkkit'
 $NomFichierGD = 'manualmark.gd'
-$CheminGD = Join-Path $Repertoire 'code/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('manualmark.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -15969,7 +15969,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_manualpagekit'
 $NomFichierGD = 'manualpage.gd'
-$CheminGD = Join-Path $Repertoire 'code/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('manualpage.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -16404,7 +16404,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_manualreelkit'
 $NomFichierGD = 'manualreel.gd'
-$CheminGD = Join-Path $Repertoire 'code/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('manualreel.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -26343,7 +26343,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MarathonTest = @'
-# ai/tools/marathon_test.gd - classe MarathonTest - Kit 870 marathontestkit - lot 87 - TESTS - v9-870
+# addons/mandelkrafter/ai/tools/marathon_test.gd - classe MarathonTest - Kit 870 marathontestkit - lot 87 - TESTS - v9-870
 # # test marathon : scenario complet rejoue en boucle plafonnee,
 # # etats compares entre tours, derive detectee, rapport, tout en
 # # local, sans reseau.
@@ -63013,7 +63013,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Markov = @'
-# ai/core/markovkit.gd - classe Markov - markovkit - OUTILS - v18b-1274
+# addons/mandelkrafter/ai/core/markovkit.gd - classe Markov - markovkit - OUTILS - v18b-1274
 # OUTILS : metier historique conserve en classe interne MetierMarkov,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -63596,7 +63596,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/markovkit.gd" $Markov
+Write-FileUtf8 "addons/mandelkrafter/ai/core/markovkit.gd" $Markov
 Write-FileUtf8 "tests/markovkit_test.gd" $MarkovTest
 
 $AllScripts = @($Markov, $MarkovTest); $problemes = 0
@@ -63631,7 +63631,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MarkRibbon = @'
-# ai/core/markribbonkit.gd - classe MarkRibbon - markribbonkit - OUTILS - v18b-2826
+# addons/mandelkrafter/ai/core/markribbonkit.gd - classe MarkRibbon - markribbonkit - OUTILS - v18b-2826
 # OUTILS : metier historique conserve en classe interne MetierMarkRibbon,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -64172,7 +64172,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/markribbonkit.gd" $MarkRibbon
+Write-FileUtf8 "addons/mandelkrafter/ai/core/markribbonkit.gd" $MarkRibbon
 Write-FileUtf8 "tests/markribbonkit_test.gd" $MarkRibbonTest
 
 $AllScripts = @($MarkRibbon, $MarkRibbonTest); $problemes = 0

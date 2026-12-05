@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_pingcurvekit'
 $NomFichierGD = 'pingcurve.gd'
-$CheminGD = Join-Path $Repertoire 'net/ping'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/ping'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('pingcurve.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

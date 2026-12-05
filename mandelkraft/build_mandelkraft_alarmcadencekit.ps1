@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_alarmcadencekit'
 $NomFichierGD = 'alarmcadence.gd'
-$CheminGD = Join-Path $Repertoire 'io/alertes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/alertes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('alarmcadence.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

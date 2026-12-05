@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 230/300 - lot 23
 # build_mandelkraft_safetygatekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SafetyGate - fichier : ai/core/safety_gate.gd
+# Classe : SafetyGate - fichier : addons/mandelkrafter/ai/core/safety_gate.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_safetygatekit'
 $NomFichierGD = 'safety_gate.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('safety_gate.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

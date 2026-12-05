@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_spongepatkit'
 $NomFichierGD = 'spongepat.gd'
-$CheminGD = Join-Path $Repertoire 'ai/epo'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/epo'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('spongepat.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

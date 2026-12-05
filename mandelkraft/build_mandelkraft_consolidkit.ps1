@@ -10,7 +10,7 @@
 #        echec, doublon refuse, plafond de kits, rapport ordonne
 #        par nom (tri manuel sans lambda).
 # Fichiers generes :
-#   - ai/core/consolid.gd    (Consolid, class_name ConsolidKit)
+#   - addons/mandelkrafter/ai/core/consolid.gd    (Consolid, class_name ConsolidKit)
 #   - tests/consolid_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : consolid_kit, consolid_bilan
 # Commande : /consolid
@@ -108,7 +108,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "consolidkit", "version": "1.3", "classe": "ConsolidKit", "fichiers": ["ai/core/consolid.gd", "tests/consolid_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "consolidkit", "version": "1.3", "classe": "ConsolidKit", "fichiers": ["addons/mandelkrafter/ai/core/consolid.gd", "tests/consolid_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -224,12 +224,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/consolid.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/consolid.gd" $core
 Write-FileUtf8 "tests/consolid_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/consolid.gd", "tests/consolid_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/consolid.gd", "tests/consolid_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

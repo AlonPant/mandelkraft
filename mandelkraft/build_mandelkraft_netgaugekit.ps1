@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NetGauge = @'
-# net/monitor/net_gauge.gd - classe NetGauge - Kit 1752 netgaugekit - lot 176 - RESEAU - v18b-2751
+# addons/mandelkrafter/net/monitor/net_gauge.gd - classe NetGauge - Kit 1752 netgaugekit - lot 176 - RESEAU - v18b-2751
 # # comparaison binaire : deux jeux separes par # ou couples x-y ; les
 # # ecarts sont classes puis bilan final ; aucun reseau.
 # v18b-2751 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -541,7 +541,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "net/monitor/net_gauge.gd" $NetGauge
+Write-FileUtf8 "addons/mandelkrafter/net/monitor/net_gauge.gd" $NetGauge
 Write-FileUtf8 "tests/netgaugekit_test.gd" $NetGaugeTest
 
 $AllScripts = @($NetGauge, $NetGaugeTest); $problemes = 0

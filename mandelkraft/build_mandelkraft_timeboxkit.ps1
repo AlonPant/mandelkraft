@@ -35,7 +35,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $TimeBox = @'
-# ai/core/time_box.gd - classe TimeBox - Kit 489 timeboxkit - lot 49 - UTILITAIRES V2 - v1-2
+# addons/mandelkrafter/ai/core/time_box.gd - classe TimeBox - Kit 489 timeboxkit - lot 49 - UTILITAIRES V2 - v1-2
 # boites de temps : budget par tache (minutes), consomme declare, alerte, bilan.
 class_name TimeBox
 extends RefCounted

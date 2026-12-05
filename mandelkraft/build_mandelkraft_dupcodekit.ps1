@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DupCode = @'
-# ai/tools/dup_code.gd - classe DupCode - Kit 457 dupcodekit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
+# addons/mandelkrafter/ai/tools/dup_code.gd - classe DupCode - Kit 457 dupcodekit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
 # duplication : blocs normalises (trim + suppression des lignes vides et de commentaires), paires identiques, lecture seule.
 class_name DupCode
 extends RefCounted

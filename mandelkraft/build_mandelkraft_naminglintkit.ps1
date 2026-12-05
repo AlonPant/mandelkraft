@@ -6,7 +6,7 @@
 # ============================================================
 # Role : conventions de nommage ; regles declarees (prefixes, casse, suffixes) pour fichiers et noeuds ; ecarts listes
 # Fichiers generes :
-#   - ai/tools/naming_lint.gd (NamingLint, class_name NamingLintKit)
+#   - addons/mandelkrafter/ai/tools/naming_lint.gd (NamingLint, class_name NamingLintKit)
 #   - tests/naminglintkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : naminglint_run, naminglint_rules
 # Commande : /naminglint
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("regles declarees (prefixes, casse, suffixes) pour fichiers et noeuds ; ecarts listes")
 	lignes.append("enregistre via naminglint_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /naminglint ; fichiers : ai/tools/naming_lint.gd et tests/naminglintkit_test.gd")
+	lignes.append("commande /naminglint ; fichiers : addons/mandelkrafter/ai/tools/naming_lint.gd et tests/naminglintkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/naming_lint.gd", "tests/naminglintkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/naming_lint.gd", "tests/naminglintkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/naming_lint.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/naming_lint.gd" $core
 Write-FileUtf8 "tests/naminglintkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/naming_lint.gd", "tests/naminglintkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/naming_lint.gd", "tests/naminglintkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

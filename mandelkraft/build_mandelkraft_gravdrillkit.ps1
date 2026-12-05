@@ -2,7 +2,7 @@
 # build_mandelkraft_gravdrillkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1240 - lot 124. drill antigravite : scenes de charge, milliers de corps, chutes de FPS, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : GravDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/grav_drill.gd
+# Classe GDScript : GravDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/grav_drill.gd
 # Evolutions v1.7 lues dans la fiche : complement de physreplaykit (rejeux) par la charge, drills sur le principe de loopdrillkit, budgets par physbudgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "gravdrillkit"
 $Classe = "GravDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/grav_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/grav_drill.gd"
 $NomFichierGd = "gravdrillkit.gd"
 $NomFichierTest = "gravdrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/grav_drill.gd - kit gravdrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/grav_drill.gd - kit gravdrillkit - v1.7
 _T_# drill antigravite : scenes de charge, milliers de corps, chutes de FPS, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# GravDrill - TOOLs : gravdrill_run, gravdrill_report - plafond 128 entrees - longueur max 128

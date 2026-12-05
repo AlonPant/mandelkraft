@@ -6,7 +6,7 @@
 # ============================================================
 # Role : marques de temps ; formats declares (compact, lisible, ISO) ; parse valide ; ecarts lisibles
 # Fichiers generes :
-#   - ai/tools/time_mark.gd (TimeMark, class_name TimeMarkKit)
+#   - addons/mandelkrafter/ai/tools/time_mark.gd (TimeMark, class_name TimeMarkKit)
 #   - tests/timemarkkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : timemark_format, timemark_diff
 # Commande : /timemark
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("formats declares (compact, lisible, ISO) ; parse valide ; ecarts lisibles")
 	lignes.append("formate via timemark_format : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /timemark ; fichiers : ai/tools/time_mark.gd et tests/timemarkkit_test.gd")
+	lignes.append("commande /timemark ; fichiers : addons/mandelkrafter/ai/tools/time_mark.gd et tests/timemarkkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/time_mark.gd", "tests/timemarkkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/time_mark.gd", "tests/timemarkkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/time_mark.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/time_mark.gd" $core
 Write-FileUtf8 "tests/timemarkkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/time_mark.gd", "tests/timemarkkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/time_mark.gd", "tests/timemarkkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

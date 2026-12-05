@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $IdleFill = @'
-# tools/orchestration/idle_fill.gd - classe IdleFill - Kit 1735 idlefillkit - lot 174 - ORCHESTRATION - v18b-2734
+# addons/mandelkrafter/tools/orchestration/idle_fill.gd - classe IdleFill - Kit 1735 idlefillkit - lot 174 - ORCHESTRATION - v18b-2734
 # # fenetre glissante de FENETRE items ; classement par paliers numeriques
 # # ou par marqueurs textuels ; aucun reseau.
 # v18b-2734 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -520,7 +520,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/orchestration/idle_fill.gd" $IdleFill
+Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/idle_fill.gd" $IdleFill
 Write-FileUtf8 "tests/idlefillkit_test.gd" $IdleFillTest
 
 $AllScripts = @($IdleFill, $IdleFillTest); $problemes = 0

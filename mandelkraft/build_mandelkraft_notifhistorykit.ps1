@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1357/1400 - lot 136
 # build_mandelkraft_notifhistorykit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : NotifHistory - fichier : ai/tools/notif_history.gd
+# Classe : NotifHistory - fichier : addons/mandelkrafter/ai/tools/notif_history.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_notifhistorykit'
 $NomFichierGD = 'notif_history.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('notif_history.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

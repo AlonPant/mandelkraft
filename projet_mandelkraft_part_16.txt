@@ -1759,7 +1759,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Bloom = @'
-# ai/core/bloomkit.gd - classe Bloom - bloomkit - DONNEES - v18b-1065
+# addons/mandelkrafter/ai/core/bloomkit.gd - classe Bloom - bloomkit - DONNEES - v18b-1065
 # DONNEES : metier historique conserve en classe interne MetierBloom,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -2336,7 +2336,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/bloomkit.gd" $Bloom
+Write-FileUtf8 "addons/mandelkrafter/ai/core/bloomkit.gd" $Bloom
 Write-FileUtf8 "tests/bloomkit_test.gd" $BloomTest
 
 $AllScripts = @($Bloom, $BloomTest); $problemes = 0
@@ -11871,7 +11871,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boardalarmkit'
 $NomFichierGD = 'boardalarm.gd'
-$CheminGD = Join-Path $Repertoire 'ui/boards'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/boards'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boardalarm.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -12306,7 +12306,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boardcorekit'
 $NomFichierGD = 'boardcore.gd'
-$CheminGD = Join-Path $Repertoire 'ui/boards'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/boards'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boardcore.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -12741,7 +12741,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boarddiffkit'
 $NomFichierGD = 'boarddiff.gd'
-$CheminGD = Join-Path $Repertoire 'ui/boards'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/boards'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boarddiff.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -13176,7 +13176,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boarddrillkit'
 $NomFichierGD = 'boarddrill.gd'
-$CheminGD = Join-Path $Repertoire 'ui/boards'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/boards'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boarddrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -13611,7 +13611,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boardgridkit'
 $NomFichierGD = 'boardgrid.gd'
-$CheminGD = Join-Path $Repertoire 'ui/boards'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/boards'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boardgrid.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -14046,7 +14046,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boardledgerkit'
 $NomFichierGD = 'boardledger.gd'
-$CheminGD = Join-Path $Repertoire 'ui/boards'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/boards'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boardledger.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -14481,7 +14481,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boardlintkit'
 $NomFichierGD = 'boardlint.gd'
-$CheminGD = Join-Path $Repertoire 'ui/boards'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/boards'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boardlint.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -14916,7 +14916,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boardprintkit'
 $NomFichierGD = 'boardprint.gd'
-$CheminGD = Join-Path $Repertoire 'ui/boards'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/boards'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boardprint.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -15351,7 +15351,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boardpulsekit'
 $NomFichierGD = 'boardpulse.gd'
-$CheminGD = Join-Path $Repertoire 'ui/boards'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/boards'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boardpulse.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -15786,7 +15786,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boardsharekit'
 $NomFichierGD = 'boardshare.gd'
-$CheminGD = Join-Path $Repertoire 'ui/boards'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/boards'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boardshare.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -65065,7 +65065,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bomguardkit'
 $NomFichierGD = 'bom_guard.gd'
-$CheminGD = Join-Path $Repertoire 'fs/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/fs/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bom_guard.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -90650,7 +90650,7 @@ Write-Host "[BOOKMARKKIT] v6-66 termine : module + test + verification OK - 13 t
 # ============================================================
 # Role : ordre de demarrage ; sequence declaree des services du projet ; verification de l ordre reel ; ecarts signales
 # Fichiers generes :
-#   - ai/core/boot_order.gd (BootOrder, class_name BootOrderKit)
+#   - addons/mandelkrafter/ai/core/boot_order.gd (BootOrder, class_name BootOrderKit)
 #   - tests/bootorderkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : bootorder_declare, bootorder_check
 # Commande : /bootorder
@@ -90950,11 +90950,11 @@ func explique() -> Array:
 	lignes.append("sequence declaree des services du projet ; verification de l ordre reel ; ecarts signales")
 	lignes.append("declare via bootorder_declare : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /bootorder ; fichiers : ai/core/boot_order.gd et tests/bootorderkit_test.gd")
+	lignes.append("commande /bootorder ; fichiers : addons/mandelkrafter/ai/core/boot_order.gd et tests/bootorderkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/boot_order.gd", "tests/bootorderkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/boot_order.gd", "tests/bootorderkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -91044,12 +91044,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/boot_order.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/boot_order.gd" $core
 Write-FileUtf8 "tests/bootorderkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/boot_order.gd", "tests/bootorderkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/boot_order.gd", "tests/bootorderkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -91082,7 +91082,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Boot = @'
-# ai/core/bootreportkit.gd - classe Boot - bootreportkit - JOURNAL ET RAPPORTS - v18b-1067
+# addons/mandelkrafter/ai/core/bootreportkit.gd - classe Boot - bootreportkit - JOURNAL ET RAPPORTS - v18b-1067
 # JOURNAL ET RAPPORTS : metier historique conserve en classe interne MetierBoot,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -91689,7 +91689,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/bootreportkit.gd" $Boot
+Write-FileUtf8 "addons/mandelkrafter/ai/core/bootreportkit.gd" $Boot
 Write-FileUtf8 "tests/bootreportkit_test.gd" $BootTest
 
 $AllScripts = @($Boot, $BootTest); $problemes = 0
@@ -91720,7 +91720,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $BootSample = @'
-# tools/analysis/boot_sample.gd - classe BootSample - Kit 1728 bootsamplekit - lot 173 - ANALYSE - v18b-2727
+# addons/mandelkrafter/tools/analysis/boot_sample.gd - classe BootSample - Kit 1728 bootsamplekit - lot 173 - ANALYSE - v18b-2727
 # # fenetre glissante de FENETRE items ; classement par paliers numeriques
 # # ou par marqueurs textuels ; aucun reseau.
 # v18b-2727 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -92228,7 +92228,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/analysis/boot_sample.gd" $BootSample
+Write-FileUtf8 "addons/mandelkrafter/tools/analysis/boot_sample.gd" $BootSample
 Write-FileUtf8 "tests/bootsamplekit_test.gd" $BootSampleTest
 
 $AllScripts = @($BootSample, $BootSampleTest); $problemes = 0

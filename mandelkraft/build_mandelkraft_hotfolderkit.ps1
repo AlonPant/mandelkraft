@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1368/1400 - lot 137
 # build_mandelkraft_hotfolderkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HotFolder - fichier : ai/tools/hot_folder.gd
+# Classe : HotFolder - fichier : addons/mandelkrafter/ai/tools/hot_folder.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hotfolderkit'
 $NomFichierGD = 'hot_folder.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hot_folder.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

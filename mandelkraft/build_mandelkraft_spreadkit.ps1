@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Spread = @'
-# tools/analysis/spread.gd - classe Spread - Kit 1722 spreadkit - lot 173 - ANALYSE - v18b-2721
+# addons/mandelkrafter/tools/analysis/spread.gd - classe Spread - Kit 1722 spreadkit - lot 173 - ANALYSE - v18b-2721
 # # statistiques de serie : somme, moyenne entiere, plage, et prolonges
 # # (mediane, variance, quartiles, p90) selon la variante ; aucun reseau.
 # v18b-2721 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -553,7 +553,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/analysis/spread.gd" $Spread
+Write-FileUtf8 "addons/mandelkrafter/tools/analysis/spread.gd" $Spread
 Write-FileUtf8 "tests/spreadkit_test.gd" $SpreadTest
 
 $AllScripts = @($Spread, $SpreadTest); $problemes = 0

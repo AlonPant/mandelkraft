@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 242/300 - lot 25
 # build_mandelkraft_queryparsekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : QueryParse - fichier : ai/tools/query_parse.gd
+# Classe : QueryParse - fichier : addons/mandelkrafter/ai/tools/query_parse.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_queryparsekit'
 $NomFichierGD = 'query_parse.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('query_parse.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

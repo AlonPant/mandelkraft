@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1353/1400 - lot 136
 # build_mandelkraft_activityfeedkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ActivityFeed - fichier : ai/tools/activity_feed.gd
+# Classe : ActivityFeed - fichier : addons/mandelkrafter/ai/tools/activity_feed.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_activityfeedkit'
 $NomFichierGD = 'activity_feed.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('activity_feed.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

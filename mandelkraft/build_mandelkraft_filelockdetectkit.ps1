@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FileLockDetect = @'
-# ai/tools/file_lock_detect.gd - classe FileLockDetect - Kit 456 filelockdetectkit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
+# addons/mandelkrafter/ai/tools/file_lock_detect.gd - classe FileLockDetect - Kit 456 filelockdetectkit - lot 46 - FICHIERS ET ARBORESCENCE V3 - v1-2
 # verrous : etats declares (lisible, ecrivable) par fichier, rapport et conseils.
 class_name FileLockDetect
 extends RefCounted

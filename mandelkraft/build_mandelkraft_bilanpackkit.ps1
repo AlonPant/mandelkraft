@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bilanpackkit'
 $NomFichierGD = 'bilanpack.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan2600'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan2600'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bilanpack.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

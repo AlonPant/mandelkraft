@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bigblobkit'
 $NomFichierGD = 'big_blob.gd'
-$CheminGD = Join-Path $Repertoire 'fs/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/fs/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('big_blob.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

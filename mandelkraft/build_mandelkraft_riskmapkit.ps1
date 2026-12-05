@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 217/300 - lot 22
 # build_mandelkraft_riskmapkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RiskMap - fichier : ai/tools/risk_map.gd
+# Classe : RiskMap - fichier : addons/mandelkrafter/ai/tools/risk_map.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_riskmapkit'
 $NomFichierGD = 'risk_map.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('risk_map.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

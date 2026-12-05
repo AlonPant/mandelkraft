@@ -13,7 +13,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Contract = @'
-# ai/core/contractkit.gd - classe Contract - contractkit - INTERFACE - v18b-1098
+# addons/mandelkrafter/ai/core/contractkit.gd - classe Contract - contractkit - INTERFACE - v18b-1098
 # INTERFACE : metier historique conserve en classe interne MetierContract,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -620,7 +620,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/contractkit.gd" $Contract
+Write-FileUtf8 "addons/mandelkrafter/ai/core/contractkit.gd" $Contract
 Write-FileUtf8 "tests/contractkit_test.gd" $ContractTest
 
 $AllScripts = @($Contract, $ContractTest); $problemes = 0

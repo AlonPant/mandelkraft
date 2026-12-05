@@ -2,7 +2,7 @@
 # build_mandelkraft_thrustmodelkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1235 - lot 124. poussee : impulsions, carburant declare, couples, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : ThrustModel (RefCounted, type strict, zero walrus). Fichier genere : ai/core/thrust_model.gd
+# Classe GDScript : ThrustModel (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/thrust_model.gd
 # Evolutions v1.7 lues dans la fiche : complement de draginertkit (inertie) par la poussee, mouvement dans _physics_process selon le cahier des charges, budgets par physbudgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "thrustmodelkit"
 $Classe = "ThrustModel"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/thrust_model.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/thrust_model.gd"
 $NomFichierGd = "thrustmodelkit.gd"
 $NomFichierTest = "thrustmodelkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/thrust_model.gd - kit thrustmodelkit - v1.7
+_T_# addons/mandelkrafter/ai/core/thrust_model.gd - kit thrustmodelkit - v1.7
 _T_# poussee : impulsions, carburant declare, couples, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# ThrustModel - TOOLs : thrustmodel_set, thrustmodel_report - plafond 256 entrees - longueur max 128

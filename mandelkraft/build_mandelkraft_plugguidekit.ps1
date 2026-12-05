@@ -2,7 +2,7 @@
 # build_mandelkraft_plugguidekit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1248 - lot 125. guide de plugins : gabarits, checklist de qualite, exemples, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugGuide (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_guide.gd
+# Classe GDScript : PlugGuide (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_guide.gd
 # Evolutions v1.7 lues dans la fiche : complement de contribguidekit (contribution) par le guide de plugins, gabarits par usageexamplekit, docs par docsbuildkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugguidekit"
 $Classe = "PlugGuide"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_guide.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_guide.gd"
 $NomFichierGd = "plugguidekit.gd"
 $NomFichierTest = "plugguidekit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_guide.gd - kit plugguidekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_guide.gd - kit plugguidekit - v1.7
 _T_# guide de plugins : gabarits, checklist de qualite, exemples, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugGuide - TOOLs : plugguide_build, plugguide_report - plafond 96 entrees - longueur max 128

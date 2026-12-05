@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1496/1500 - lot 150
 # build_mandelkraft_archivelongkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ArchiveLong - fichier : ai/tools/archive_long.gd
+# Classe : ArchiveLong - fichier : addons/mandelkrafter/ai/tools/archive_long.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_archivelongkit'
 $NomFichierGD = 'archive_long.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('archive_long.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

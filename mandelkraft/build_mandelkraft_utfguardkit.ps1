@@ -6,7 +6,7 @@
 # ============================================================
 # Role : encodages ; detection des encodages declares (BOM, non UTF-8) ; conversion suggeree ; rapport par fichier
 # Fichiers generes :
-#   - ai/tools/utf_guard.gd (UtfGuard, class_name UtfGuardKit)
+#   - addons/mandelkrafter/ai/tools/utf_guard.gd (UtfGuard, class_name UtfGuardKit)
 #   - tests/utfguardkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : utfguard_scan, utfguard_convert
 # Commande : /utfguard
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("detection des encodages declares (BOM, non UTF-8) ; conversion suggeree ; rapport par fichier")
 	lignes.append("enregistre via utfguard_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /utfguard ; fichiers : ai/tools/utf_guard.gd et tests/utfguardkit_test.gd")
+	lignes.append("commande /utfguard ; fichiers : addons/mandelkrafter/ai/tools/utf_guard.gd et tests/utfguardkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/utf_guard.gd", "tests/utfguardkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/utf_guard.gd", "tests/utfguardkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/utf_guard.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/utf_guard.gd" $core
 Write-FileUtf8 "tests/utfguardkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/utf_guard.gd", "tests/utfguardkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/utf_guard.gd", "tests/utfguardkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

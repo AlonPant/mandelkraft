@@ -19,7 +19,7 @@
 #        if not bool(wp_res.get("ok", false)):
 #            return "ERROR: " + String(wp_res.get("error", ""))
 #        return "OK: " + String(wp_res.get("resultat", ""))
-#    "weighted_sample": (meme pattern avec ai/tools/weighted_sample.gd)
+#    "weighted_sample": (meme pattern avec addons/mandelkrafter/ai/tools/weighted_sample.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_pickkit-v1-0"

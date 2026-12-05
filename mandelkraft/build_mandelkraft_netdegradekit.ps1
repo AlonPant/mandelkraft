@@ -6,7 +6,7 @@
 # ============================================================
 # Role : modes degrades reseau ; hors-ligne declare ; mode file (actions differees) ; mode reduit ; transitions journalisees
 # Fichiers generes :
-#   - ai/core/net_degrade.gd (NetDegrade, class_name NetDegradeKit)
+#   - addons/mandelkrafter/ai/core/net_degrade.gd (NetDegrade, class_name NetDegradeKit)
 #   - tests/netdegradekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : netdegrade_set, netdegrade_status
 # Commande : /netdegrade
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("hors-ligne declare ; mode file (actions differees) ; mode reduit ; transitions journalisees")
 	lignes.append("declare via netdegrade_set : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /netdegrade ; fichiers : ai/core/net_degrade.gd et tests/netdegradekit_test.gd")
+	lignes.append("commande /netdegrade ; fichiers : addons/mandelkrafter/ai/core/net_degrade.gd et tests/netdegradekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/net_degrade.gd", "tests/netdegradekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/net_degrade.gd", "tests/netdegradekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/net_degrade.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/net_degrade.gd" $core
 Write-FileUtf8 "tests/netdegradekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/net_degrade.gd", "tests/netdegradekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/net_degrade.gd", "tests/netdegradekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

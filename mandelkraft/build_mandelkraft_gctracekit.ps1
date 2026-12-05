@@ -2,7 +2,7 @@
 # build_mandelkraft_gctracekit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1284 - lot 129. traces de collecte : pressions, pauses, cycles, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : GcTrace (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/gc_trace.gd
+# Classe GDScript : GcTrace (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/gc_trace.gd
 # Evolutions v1.7 lues dans la fiche : complement de gcpressurekit (pression) par la trace, pauses par framegapkit, budgets par budgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "gctracekit"
 $Classe = "GcTrace"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/gc_trace.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/gc_trace.gd"
 $NomFichierGd = "gctracekit.gd"
 $NomFichierTest = "gctracekit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/gc_trace.gd - kit gctracekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/gc_trace.gd - kit gctracekit - v1.7
 _T_# traces de collecte : pressions, pauses, cycles, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# GcTrace - TOOLs : gctrace_start, gctrace_report - plafond 256 entrees - longueur max 128

@@ -16,7 +16,7 @@
 #        if not bool(sp_res.get("ok", false)):
 #            return "ERROR: " + String(sp_res.get("error", ""))
 #        return "OK: " + String(sp_res.get("resultat", ""))
-#    "sheet_slice": (même pattern avec ai/tools/sheet_slice.gd)
+#    "sheet_slice": (même pattern avec addons/mandelkrafter/ai/tools/sheet_slice.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_sheetkit-v1-0"

@@ -13,7 +13,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Base = @'
-# ai/core/base.gd - classe Base - base - DONNEES - v18b-1046
+# addons/mandelkrafter/ai/core/base.gd - classe Base - base - DONNEES - v18b-1046
 # DONNEES : metier historique conserve en classe interne MetierBase,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -521,7 +521,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/base.gd" $Base
+Write-FileUtf8 "addons/mandelkrafter/ai/core/base.gd" $Base
 Write-FileUtf8 "tests/base_test.gd" $BaseTest
 
 # MANDELKRAFT-CORRECTIF-V2.0 : ecriture des fichiers cardinaux du socle
@@ -713,9 +713,9 @@ $CorrMainGd = @'
 # main.gd - point d entree du projet Mandelkraft (correctif v2.0)
 extends Node
 func _ready() -> void:
-	var chemin_base: String = "res://ai/core/base.gd"
+	var chemin_base: String = "res://addons/mandelkrafter/ai/core/base.gd"
 	if not ResourceLoader.exists(chemin_base):
-		print("Mandelkraft : socle ai/core/base.gd introuvable")
+		print("Mandelkraft : socle addons/mandelkrafter/ai/core/base.gd introuvable")
 		return
 	var script: GDScript = load(chemin_base) as GDScript
 	if script == null:

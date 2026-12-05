@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1361/1400 - lot 137
 # build_mandelkraft_diskledgerkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : DiskLedger - fichier : ai/tools/disk_ledger.gd
+# Classe : DiskLedger - fichier : addons/mandelkrafter/ai/tools/disk_ledger.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_diskledgerkit'
 $NomFichierGD = 'disk_ledger.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('disk_ledger.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

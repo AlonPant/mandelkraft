@@ -13,7 +13,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Codefold = @'
-# ai/core/codefoldkit.gd - classe Codefold - codefoldkit - OUTILS - v18b-1088
+# addons/mandelkrafter/ai/core/codefoldkit.gd - classe Codefold - codefoldkit - OUTILS - v18b-1088
 # OUTILS : metier historique conserve en classe interne MetierCodefold,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -620,7 +620,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/codefoldkit.gd" $Codefold
+Write-FileUtf8 "addons/mandelkrafter/ai/core/codefoldkit.gd" $Codefold
 Write-FileUtf8 "tests/codefoldkit_test.gd" $CodefoldTest
 
 $AllScripts = @($Codefold, $CodefoldTest); $problemes = 0

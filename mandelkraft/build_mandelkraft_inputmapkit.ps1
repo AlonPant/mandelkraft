@@ -6,7 +6,7 @@
 # ============================================================
 # Role : carte des entrees ; actions declarees ; conflits de raccourcis detectes ; actions sans affectation
 # Fichiers generes :
-#   - ai/tools/input_map.gd (InputMap, class_name InputMapKit)
+#   - addons/mandelkrafter/ai/tools/input_map.gd (InputMap, class_name InputMapKit)
 #   - tests/inputmapkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : inputmap_audit, inputmap_report
 # Commande : /inputmap
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("actions declarees ; conflits de raccourcis detectes ; actions sans affectation")
 	lignes.append("declare via inputmap_audit : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /inputmap ; fichiers : ai/tools/input_map.gd et tests/inputmapkit_test.gd")
+	lignes.append("commande /inputmap ; fichiers : addons/mandelkrafter/ai/tools/input_map.gd et tests/inputmapkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/input_map.gd", "tests/inputmapkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/input_map.gd", "tests/inputmapkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/input_map.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/input_map.gd" $core
 Write-FileUtf8 "tests/inputmapkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/input_map.gd", "tests/inputmapkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/input_map.gd", "tests/inputmapkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

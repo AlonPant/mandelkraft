@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_alarmfocuskit'
 $NomFichierGD = 'alarmfocus.gd'
-$CheminGD = Join-Path $Repertoire 'io/alertes'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/alertes'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('alarmfocus.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

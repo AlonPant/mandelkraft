@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 94/100 - lot 10
 # build_mandelkraft_wordfreqkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : WordFreq - fichier : ai/tools/word_freq.gd
+# Classe : WordFreq - fichier : addons/mandelkrafter/ai/tools/word_freq.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_wordfreqkit'
 $NomFichierGD = 'word_freq.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('word_freq.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

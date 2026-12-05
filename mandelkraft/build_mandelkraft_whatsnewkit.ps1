@@ -18,7 +18,7 @@
 #        if not bool(wn_res.get("ok", false)):
 #            return "ERROR: " + String(wn_res.get("error", ""))
 #        return "OK: " + String(wn_res.get("resultat", ""))
-#    "release_note": (même pattern avec ai/tools/release_note.gd)
+#    "release_note": (même pattern avec addons/mandelkrafter/ai/tools/release_note.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_whatsnewkit-v1-1"

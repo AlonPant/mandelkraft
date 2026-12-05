@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_tracertkit'
 $NomFichierGD = 'tracert.gd'
-$CheminGD = Join-Path $Repertoire 'net/ping'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/ping'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('tracert.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

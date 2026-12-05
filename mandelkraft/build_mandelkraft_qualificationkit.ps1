@@ -35,7 +35,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Qualification = @'
-# ai/tools/qualification.gd - classe Qualification - Kit 491 qualificationkit - lot 50 - GOUVERNANCE FINALE ET EPILOGUE - v1-2
+# addons/mandelkrafter/ai/tools/qualification.gd - classe Qualification - Kit 491 qualificationkit - lot 50 - GOUVERNANCE FINALE ET EPILOGUE - v1-2
 # qualification : preuves par monolithe (tests, verdict, empreinte), dossier versionne, conformite.
 class_name Qualification
 extends RefCounted

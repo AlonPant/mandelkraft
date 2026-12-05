@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_zonetilekit'
 $NomFichierGD = 'zonetile.gd'
-$CheminGD = Join-Path $Repertoire 'ui/win'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/win'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('zonetile.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

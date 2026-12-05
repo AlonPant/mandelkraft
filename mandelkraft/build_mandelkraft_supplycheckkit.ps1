@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1468/1500 - lot 147
 # build_mandelkraft_supplycheckkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SupplyCheck - fichier : ai/tools/supply_check.gd
+# Classe : SupplyCheck - fichier : addons/mandelkrafter/ai/tools/supply_check.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_supplycheckkit'
 $NomFichierGD = 'supply_check.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('supply_check.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

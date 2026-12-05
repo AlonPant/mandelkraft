@@ -35,7 +35,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AgentShift = @'
-# ai/core/agent_shift.gd - classe AgentShift - Kit 474 agentshiftkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
+# addons/mandelkrafter/ai/core/agent_shift.gd - classe AgentShift - Kit 474 agentshiftkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
 # shifts : nom, fenetre (debut, fin), plafond d agents ; rotation et journal ; horloge injectable.
 class_name AgentShift
 extends RefCounted

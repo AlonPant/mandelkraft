@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 247/300 - lot 25
 # build_mandelkraft_savedsearchkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SavedSearch - fichier : ai/tools/saved_search.gd
+# Classe : SavedSearch - fichier : addons/mandelkrafter/ai/tools/saved_search.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_savedsearchkit'
 $NomFichierGD = 'saved_search.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('saved_search.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

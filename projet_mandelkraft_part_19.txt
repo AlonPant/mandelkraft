@@ -16608,7 +16608,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $BranchOut = @'
-# ai/core/branchoutkit.gd - classe BranchOut - branchoutkit - OUTILS - v18b-2816
+# addons/mandelkrafter/ai/core/branchoutkit.gd - classe BranchOut - branchoutkit - OUTILS - v18b-2816
 # OUTILS : metier historique conserve en classe interne MetierBranchOut,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -17149,7 +17149,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/branchoutkit.gd" $BranchOut
+Write-FileUtf8 "addons/mandelkrafter/ai/core/branchoutkit.gd" $BranchOut
 Write-FileUtf8 "tests/branchoutkit_test.gd" $BranchOutTest
 
 $AllScripts = @($BranchOut, $BranchOutTest); $problemes = 0
@@ -22307,7 +22307,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_brandguardkit'
 $NomFichierGD = 'brand_guard.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('brand_guard.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -52672,7 +52672,7 @@ Write-Host "OK kit 5165 r2 6164 : $nbTests tests, $St fonctions r2, $Lg octets G
 #        retrait du dernier, retour direct a un niveau, rendu
 #        texte avec separateur, troncature au plafond de segments.
 # Fichiers generes :
-#   - ai/core/breadcrumb.gd    (Breadcrumb, class_name BreadcrumbKit)
+#   - addons/mandelkrafter/ai/core/breadcrumb.gd    (Breadcrumb, class_name BreadcrumbKit)
 #   - tests/breadcrumb_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : breadcrumb_va, breadcrumb_rendu
 # Commande : /breadcrumb
@@ -52774,7 +52774,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "breadcrumbkit", "version": "1.3", "classe": "BreadcrumbKit", "fichiers": ["ai/core/breadcrumb.gd", "tests/breadcrumb_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "breadcrumbkit", "version": "1.3", "classe": "BreadcrumbKit", "fichiers": ["addons/mandelkrafter/ai/core/breadcrumb.gd", "tests/breadcrumb_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -52890,12 +52890,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/breadcrumb.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/breadcrumb.gd" $core
 Write-FileUtf8 "tests/breadcrumb_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/breadcrumb.gd", "tests/breadcrumb_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/breadcrumb.gd", "tests/breadcrumb_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -52928,7 +52928,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Breaker = @'
-# ai/core/breakerkit.gd - classe Breaker - breakerkit - MEMOIRE ET BUDGETS - v18b-1069
+# addons/mandelkrafter/ai/core/breakerkit.gd - classe Breaker - breakerkit - MEMOIRE ET BUDGETS - v18b-1069
 # MEMOIRE ET BUDGETS : metier historique conserve en classe interne MetierBreaker,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -53481,7 +53481,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/breakerkit.gd" $Breaker
+Write-FileUtf8 "addons/mandelkrafter/ai/core/breakerkit.gd" $Breaker
 Write-FileUtf8 "tests/breakerkit_test.gd" $BreakerTest
 
 $AllScripts = @($Breaker, $BreakerTest); $problemes = 0
@@ -53501,7 +53501,7 @@ Write-Host "[BREAKERKIT] v18b-1069 termine : module + test + verification OK - 1
 # ========================================
 # Mandelkraft - volet 15 - kit 1411/1500 - lot 142
 # build_mandelkraft_breakpointkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Breakpoint - fichier : ai/core/breakpoint.gd
+# Classe : Breakpoint - fichier : addons/mandelkrafter/ai/core/breakpoint.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -53516,7 +53516,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_breakpointkit'
 $NomFichierGD = 'breakpoint.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('breakpoint.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_linktrapkit'
 $NomFichierGD = 'linktrap.gd'
-$CheminGD = Join-Path $Repertoire 'sec/path'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/path'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('linktrap.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

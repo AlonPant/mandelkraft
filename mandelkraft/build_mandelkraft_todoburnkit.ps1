@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1487/1500 - lot 149
 # build_mandelkraft_todoburnkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TodoBurn - fichier : ai/tools/todo_burn.gd
+# Classe : TodoBurn - fichier : addons/mandelkrafter/ai/tools/todo_burn.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_todoburnkit'
 $NomFichierGD = 'todo_burn.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('todo_burn.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

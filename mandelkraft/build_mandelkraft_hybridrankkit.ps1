@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1457/1500 - lot 146
 # build_mandelkraft_hybridrankkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HybridRank - fichier : ai/tools/hybrid_rank.gd
+# Classe : HybridRank - fichier : addons/mandelkrafter/ai/tools/hybrid_rank.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hybridrankkit'
 $NomFichierGD = 'hybrid_rank.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hybrid_rank.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

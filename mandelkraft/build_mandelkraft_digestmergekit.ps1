@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DigestMerge = @'
-# ai/core/digest_merge.gd - classe DigestMerge - Kit 1703 digestmergekit - lot 171 - IA - v18b-2702
+# addons/mandelkrafter/ai/core/digest_merge.gd - classe DigestMerge - Kit 1703 digestmergekit - lot 171 - IA - v18b-2702
 # # notation des items puis selection de la tete de liste (plafond
 # # CIBLE) ; recalcul pur a chaque appel, aucune donnee externe, aucun reseau.
 # v18b-2702 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -571,7 +571,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/digest_merge.gd" $DigestMerge
+Write-FileUtf8 "addons/mandelkrafter/ai/core/digest_merge.gd" $DigestMerge
 Write-FileUtf8 "tests/digestmergekit_test.gd" $DigestMergeTest
 
 $AllScripts = @($DigestMerge, $DigestMergeTest); $problemes = 0

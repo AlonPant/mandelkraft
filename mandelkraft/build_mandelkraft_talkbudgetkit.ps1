@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $TalkBudgetKit = @'
-# ai/core/talkbudgetkit.gd - classe TalkBudgetKit - talkbudgetkit - OUTILS - v18b-2608
+# addons/mandelkrafter/ai/core/talkbudgetkit.gd - classe TalkBudgetKit - talkbudgetkit - OUTILS - v18b-2608
 # OUTILS : metier historique conserve en classe interne MetierTalkBudgetKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1203,7 +1203,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/talkbudgetkit.gd" $TalkBudgetKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/talkbudgetkit.gd" $TalkBudgetKit
 Write-FileUtf8 "tests/talkbudgetkit_test.gd" $TalkBudgetKitTest
 
 $AllScripts = @($TalkBudgetKit, $TalkBudgetKitTest); $problemes = 0

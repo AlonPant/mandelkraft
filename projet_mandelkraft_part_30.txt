@@ -4315,7 +4315,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_certmintkit'
 $NomFichierGD = 'certmint.gd'
-$CheminGD = Join-Path $Repertoire 'sec/certs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/certs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('certmint.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -4750,7 +4750,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_certringkit'
 $NomFichierGD = 'certring.gd'
-$CheminGD = Join-Path $Repertoire 'sec/certs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/certs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('certring.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -5185,7 +5185,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_certsashkit'
 $NomFichierGD = 'certsash.gd'
-$CheminGD = Join-Path $Repertoire 'sec/certs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/certs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('certsash.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -5620,7 +5620,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_certstampkit'
 $NomFichierGD = 'certstamp.gd'
-$CheminGD = Join-Path $Repertoire 'sec/certs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/certs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('certstamp.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -6055,7 +6055,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_certtrimkit'
 $NomFichierGD = 'certtrim.gd'
-$CheminGD = Join-Path $Repertoire 'sec/certs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/certs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('certtrim.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -6490,7 +6490,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_certwaxkit'
 $NomFichierGD = 'certwax.gd'
-$CheminGD = Join-Path $Repertoire 'sec/certs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/certs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('certwax.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -22295,7 +22295,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chainsimkit'
 $NomFichierGD = 'chainsim.gd'
-$CheminGD = Join-Path $Repertoire 'physics/rope'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physics/rope'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chainsim.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -73220,7 +73220,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ChanBudgetKit = @'
-# ai/core/chanbudgetkit.gd - classe ChanBudgetKit - chanbudgetkit - OUTILS - v18b-2657
+# addons/mandelkrafter/ai/core/chanbudgetkit.gd - classe ChanBudgetKit - chanbudgetkit - OUTILS - v18b-2657
 # OUTILS : metier historique conserve en classe interne MetierChanBudgetKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -74407,7 +74407,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/chanbudgetkit.gd" $ChanBudgetKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/chanbudgetkit.gd" $ChanBudgetKit
 Write-FileUtf8 "tests/chanbudgetkit_test.gd" $ChanBudgetKitTest
 
 $AllScripts = @($ChanBudgetKit, $ChanBudgetKitTest); $problemes = 0
@@ -89066,7 +89066,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ChannelListKit = @'
-# ai/core/channellistkit.gd - classe ChannelListKit - channellistkit - INTERFACE - v18b-2651
+# addons/mandelkrafter/ai/core/channellistkit.gd - classe ChannelListKit - channellistkit - INTERFACE - v18b-2651
 # INTERFACE : metier historique conserve en classe interne MetierChannelListKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -90265,7 +90265,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/channellistkit.gd" $ChannelListKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/channellistkit.gd" $ChannelListKit
 Write-FileUtf8 "tests/channellistkit_test.gd" $ChannelListKitTest
 
 $AllScripts = @($ChannelListKit, $ChannelListKitTest); $problemes = 0
@@ -90304,7 +90304,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chantalarmkit'
 $NomFichierGD = 'chantalarm.gd'
-$CheminGD = Join-Path $Repertoire 'orch/chant'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/orch/chant'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chantalarm.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -90739,7 +90739,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chantcostkit'
 $NomFichierGD = 'chantcost.gd'
-$CheminGD = Join-Path $Repertoire 'orch/chant'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/orch/chant'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chantcost.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -91174,7 +91174,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chantdebugkit'
 $NomFichierGD = 'chantdebug.gd'
-$CheminGD = Join-Path $Repertoire 'orch/chant'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/orch/chant'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chantdebug.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -91609,7 +91609,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chantdiffkit'
 $NomFichierGD = 'chantdiff.gd'
-$CheminGD = Join-Path $Repertoire 'orch/chant'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/orch/chant'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chantdiff.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -92044,7 +92044,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chantdrillkit'
 $NomFichierGD = 'chantdrill.gd'
-$CheminGD = Join-Path $Repertoire 'orch/chant'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/orch/chant'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chantdrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

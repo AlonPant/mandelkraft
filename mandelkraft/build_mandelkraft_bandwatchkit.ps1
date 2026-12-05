@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1423/1500 - lot 143
 # build_mandelkraft_bandwatchkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : BandWatch - fichier : ai/tools/band_watch.gd
+# Classe : BandWatch - fichier : addons/mandelkrafter/ai/tools/band_watch.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bandwatchkit'
 $NomFichierGD = 'band_watch.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('band_watch.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

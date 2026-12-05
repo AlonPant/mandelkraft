@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Guardrail = @'
-# ai/core/guardrail.gd - classe Guardrail - Kit 115 guardrailkit - lot 12 - AUTONOMIE V2 - GARDE-FOUS - v6-63
+# addons/mandelkrafter/ai/core/guardrail.gd - classe Guardrail - Kit 115 guardrailkit - lot 12 - AUTONOMIE V2 - GARDE-FOUS - v6-63
 # garde-fous de l autonomie : liste d actions interdites et a valider,
 # verdict par action, journal plafonne des verdicts, aucune decision
 # hors du registre.

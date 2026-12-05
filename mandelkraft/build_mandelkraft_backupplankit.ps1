@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1375/1400 - lot 138
 # build_mandelkraft_backupplankit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : BackupPlan - fichier : ai/tools/backup_plan.gd
+# Classe : BackupPlan - fichier : addons/mandelkrafter/ai/tools/backup_plan.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_backupplankit'
 $NomFichierGD = 'backup_plan.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('backup_plan.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

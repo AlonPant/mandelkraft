@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_pagelinkkit'
 $NomFichierGD = 'pagelink.gd'
-$CheminGD = Join-Path $Repertoire 'reseau/pages'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/reseau/pages'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('pagelink.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

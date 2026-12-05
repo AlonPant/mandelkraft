@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1321/1400 - lot 133
 # build_mandelkraft_gltfvalkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GltfVal - fichier : ai/tools/gltf_val.gd
+# Classe : GltfVal - fichier : addons/mandelkrafter/ai/tools/gltf_val.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_gltfvalkit'
 $NomFichierGD = 'gltf_val.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gltf_val.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

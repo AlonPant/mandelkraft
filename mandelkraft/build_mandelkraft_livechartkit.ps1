@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1319/1400 - lot 132
 # build_mandelkraft_livechartkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : LiveChart - fichier : ai/tools/live_chart.gd
+# Classe : LiveChart - fichier : addons/mandelkrafter/ai/tools/live_chart.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_livechartkit'
 $NomFichierGD = 'live_chart.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('live_chart.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

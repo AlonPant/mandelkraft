@@ -2,7 +2,7 @@
 # build_mandelkraft_a11ydrillkit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1210 - lot 121. drill accessibilite : parcours clavier seul, lecteur seul, contraste eleve, rapport d'ecarts
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : A11yDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/a11y_drill.gd
+# Classe GDScript : A11yDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/a11y_drill.gd
 # Evolutions v1.7 lues dans la fiche : drills sur le principe de mobiledrillkit et audiodrillkit, parcours par walkthroughkit, ecarts par riskmapkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "a11ydrillkit"
 $Classe = "A11yDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/a11y_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/a11y_drill.gd"
 $NomFichierGd = "a11ydrillkit.gd"
 $NomFichierTest = "a11ydrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/a11y_drill.gd - kit a11ydrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/a11y_drill.gd - kit a11ydrillkit - v1.7
 _T_# drill accessibilite : parcours clavier seul, lecteur seul, contraste eleve, rapport d'ecarts
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# A11yDrill - TOOLs : a11ydrill_run, a11ydrill_report - plafond 128 entrees - longueur max 128

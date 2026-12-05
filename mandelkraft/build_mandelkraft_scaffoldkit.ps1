@@ -2,7 +2,7 @@
 # build_mandelkraft_scaffoldkit.ps1 v1.7 - templates et demarrage de projets
 # Fiche 1274 - lot 128. echafaudage : generation d'un kit vide conforme, tests inclus, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Scaffold (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/scaffold.gd
+# Classe GDScript : Scaffold (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/scaffold.gd
 # Evolutions v1.7 lues dans la fiche : complement de refsmakit (referentiels) par l'echafaudage, conventions des instructions communes, tests par testkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "scaffoldkit"
 $Classe = "Scaffold"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/scaffold.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/scaffold.gd"
 $NomFichierGd = "scaffoldkit.gd"
 $NomFichierTest = "scaffoldkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/scaffold.gd - kit scaffoldkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/scaffold.gd - kit scaffoldkit - v1.7
 _T_# echafaudage : generation d'un kit vide conforme, tests inclus, rapport
 _T_# Volet 13, lot 128 : templates et demarrage de projets
 _T_# Scaffold - TOOLs : scaffold_new, scaffold_check - plafond 96 entrees - longueur max 128

@@ -2,7 +2,7 @@
 # build_mandelkraft_leveldrillkit.ps1 v1.7 - editeur de niveaux v2 - construction du monde
 # Fiche 1230 - lot 123. drill niveaux : generation massive, validation de grilles, temps de chargement, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : LevelDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/level_drill.gd
+# Classe GDScript : LevelDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/level_drill.gd
 # Evolutions v1.7 lues dans la fiche : drills sur le principe de loopdrillkit et mobiledrillkit, chargement par sceneloadkit, budgets par scenebudgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "leveldrillkit"
 $Classe = "LevelDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/level_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/level_drill.gd"
 $NomFichierGd = "leveldrillkit.gd"
 $NomFichierTest = "leveldrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/level_drill.gd - kit leveldrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/level_drill.gd - kit leveldrillkit - v1.7
 _T_# drill niveaux : generation massive, validation de grilles, temps de chargement, rapport
 _T_# Volet 13, lot 123 : editeur de niveaux v2 - construction du monde
 _T_# LevelDrill - TOOLs : leveldrill_run, leveldrill_report - plafond 128 entrees - longueur max 128

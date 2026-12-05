@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 285/300 - lot 29
 # build_mandelkraft_testbudgetkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TestBudget - fichier : ai/tools/test_budget.gd
+# Classe : TestBudget - fichier : addons/mandelkrafter/ai/tools/test_budget.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_testbudgetkit'
 $NomFichierGD = 'test_budget.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('test_budget.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 276/300 - lot 28
 # build_mandelkraft_proclimitkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ProcLimit - fichier : ai/core/proc_limit.gd
+# Classe : ProcLimit - fichier : addons/mandelkrafter/ai/core/proc_limit.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_proclimitkit'
 $NomFichierGD = 'proc_limit.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('proc_limit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

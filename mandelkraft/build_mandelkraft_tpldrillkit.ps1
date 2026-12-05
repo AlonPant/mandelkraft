@@ -2,7 +2,7 @@
 # build_mandelkraft_tpldrillkit.ps1 v1.7 - templates et demarrage de projets
 # Fiche 1280 - lot 128. drill gabarits : generation massive, conformite, temps, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : TplDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/tpl_drill.gd
+# Classe GDScript : TplDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/tpl_drill.gd
 # Evolutions v1.7 lues dans la fiche : drills sur le principe de loopdrillkit, conformite par standardskit, temps par measurekit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "tpldrillkit"
 $Classe = "TplDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/tpl_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/tpl_drill.gd"
 $NomFichierGd = "tpldrillkit.gd"
 $NomFichierTest = "tpldrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/tpl_drill.gd - kit tpldrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/tpl_drill.gd - kit tpldrillkit - v1.7
 _T_# drill gabarits : generation massive, conformite, temps, rapport
 _T_# Volet 13, lot 128 : templates et demarrage de projets
 _T_# TplDrill - TOOLs : tpldrill_run, tpldrill_report - plafond 128 entrees - longueur max 128

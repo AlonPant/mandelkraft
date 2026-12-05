@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boarddiffkit'
 $NomFichierGD = 'boarddiff.gd'
-$CheminGD = Join-Path $Repertoire 'ui/boards'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/boards'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boarddiff.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

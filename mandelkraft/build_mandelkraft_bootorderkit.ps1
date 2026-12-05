@@ -6,7 +6,7 @@
 # ============================================================
 # Role : ordre de demarrage ; sequence declaree des services du projet ; verification de l ordre reel ; ecarts signales
 # Fichiers generes :
-#   - ai/core/boot_order.gd (BootOrder, class_name BootOrderKit)
+#   - addons/mandelkrafter/ai/core/boot_order.gd (BootOrder, class_name BootOrderKit)
 #   - tests/bootorderkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : bootorder_declare, bootorder_check
 # Commande : /bootorder
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("sequence declaree des services du projet ; verification de l ordre reel ; ecarts signales")
 	lignes.append("declare via bootorder_declare : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /bootorder ; fichiers : ai/core/boot_order.gd et tests/bootorderkit_test.gd")
+	lignes.append("commande /bootorder ; fichiers : addons/mandelkrafter/ai/core/boot_order.gd et tests/bootorderkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/boot_order.gd", "tests/bootorderkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/boot_order.gd", "tests/bootorderkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/boot_order.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/boot_order.gd" $core
 Write-FileUtf8 "tests/bootorderkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/boot_order.gd", "tests/bootorderkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/boot_order.gd", "tests/bootorderkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

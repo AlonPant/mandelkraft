@@ -2257,7 +2257,7 @@ Write-Host ("verification OK - 2 fichiers - kit 18165 lot 1817 volet 182 : " + $
 # build_mandelkraft_alloclivekit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1283 - lot 129. allocations a chaud : pointes par frame, coupables, plafonds, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AllocLive (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/alloc_live.gd
+# Classe GDScript : AllocLive (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/alloc_live.gd
 # Evolutions v1.7 lues dans la fiche : complement de allocspikekit (pointes) par le suivi continu, coupables par gdmemauditkit, plafonds par allocquotakit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -2268,7 +2268,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "alloclivekit"
 $Classe = "AllocLive"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/alloc_live.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/alloc_live.gd"
 $NomFichierGd = "alloclivekit.gd"
 $NomFichierTest = "alloclivekit_test.gd"
 $RepertoireTst = "tests"
@@ -2307,7 +2307,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/alloc_live.gd - kit alloclivekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/alloc_live.gd - kit alloclivekit - v1.7
 _T_# allocations a chaud : pointes par frame, coupables, plafonds, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# AllocLive - TOOLs : alloclive_watch, alloclive_report - plafond 128 entrees - longueur max 128
@@ -3430,7 +3430,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AllocWatch = @'
-# ai/core/allocwatchkit.gd - classe AllocWatch - allocwatchkit - PERF V2 - v18b-1018
+# addons/mandelkrafter/ai/core/allocwatchkit.gd - classe AllocWatch - allocwatchkit - PERF V2 - v18b-1018
 # PERF V2 : metier historique conserve en classe interne MetierAllocWatch,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -3980,7 +3980,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/allocwatchkit.gd" $AllocWatch
+Write-FileUtf8 "addons/mandelkrafter/ai/core/allocwatchkit.gd" $AllocWatch
 Write-FileUtf8 "tests/allocwatchkit_test.gd" $AllocWatchTest
 
 $AllScripts = @($AllocWatch, $AllocWatchTest); $problemes = 0
@@ -4009,7 +4009,7 @@ Write-Host "[ALLOCWATCHKIT] v18b-1018 termine : module + test + verification OK 
 #        plafond d entrees, refus des noms invalides et des
 #        doublons.
 # Fichiers generes :
-#   - ai/core/allowlist.gd    (AllowList, class_name AllowlistKit)
+#   - addons/mandelkrafter/ai/core/allowlist.gd    (AllowList, class_name AllowlistKit)
 #   - tests/allowlist_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : allowlist_verifie, allowlist_ajoute
 # Commande : /allowlist
@@ -4115,7 +4115,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "allowlistkit", "version": "1.3", "classe": "AllowlistKit", "fichiers": ["ai/core/allowlist.gd", "tests/allowlist_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "allowlistkit", "version": "1.3", "classe": "AllowlistKit", "fichiers": ["addons/mandelkrafter/ai/core/allowlist.gd", "tests/allowlist_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -4231,12 +4231,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/allowlist.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/allowlist.gd" $core
 Write-FileUtf8 "tests/allowlist_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/allowlist.gd", "tests/allowlist_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/allowlist.gd", "tests/allowlist_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -29882,7 +29882,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_altitudekit'
 $NomFichierGD = 'altitude.gd'
-$CheminGD = Join-Path $Repertoire 'gov/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('altitude.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -60298,7 +60298,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_ambigmeterkit'
 $NomFichierGD = 'ambigmeter.gd'
-$CheminGD = Join-Path $Repertoire 'ai/questions'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/questions'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ambigmeter.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

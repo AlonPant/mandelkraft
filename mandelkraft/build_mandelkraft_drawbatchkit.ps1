@@ -2,7 +2,7 @@
 # build_mandelkraft_drawbatchkit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1285 - lot 129. lotissement de dessin : fusions proposees, gains estimes, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : DrawBatch (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/draw_batch.gd
+# Classe GDScript : DrawBatch (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/draw_batch.gd
 # Evolutions v1.7 lues dans la fiche : complement de drawcallauditkit (audit) par le lotissement, fusions par meshmergkit, validation par perfregkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "drawbatchkit"
 $Classe = "DrawBatch"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/draw_batch.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/draw_batch.gd"
 $NomFichierGd = "drawbatchkit.gd"
 $NomFichierTest = "drawbatchkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/draw_batch.gd - kit drawbatchkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/draw_batch.gd - kit drawbatchkit - v1.7
 _T_# lotissement de dessin : fusions proposees, gains estimes, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# DrawBatch - TOOLs : drawbatch_plan, drawbatch_report - plafond 64 entrees - longueur max 128

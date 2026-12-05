@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $MemQuery = @'
-# ai/tools/mem_query.gd - classe MemQuery - Kit 810 memquerykit - lot 81 - MEMOIRE - v9-810
+# addons/mandelkrafter/ai/tools/mem_query.gd - classe MemQuery - Kit 810 memquerykit - lot 81 - MEMOIRE - v9-810
 # # langage de requete memoire : filtres composes declares (theme, date,
 # # score, source), tri, pagination, resultats plafonnes, rapport, sans
 # # reseau.

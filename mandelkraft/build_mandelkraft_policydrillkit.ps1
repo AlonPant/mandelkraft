@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1348/1400 - lot 135
 # build_mandelkraft_policydrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : PolicyDrill - fichier : ai/tools/policy_drill.gd
+# Classe : PolicyDrill - fichier : addons/mandelkrafter/ai/tools/policy_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_policydrillkit'
 $NomFichierGD = 'policy_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('policy_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

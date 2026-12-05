@@ -2,7 +2,7 @@
 # build_mandelkraft_fieldblendkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1238 - lot 124. melange de champs : ponderations, transitions, priorites, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : FieldBlend (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/field_blend.gd
+# Classe GDScript : FieldBlend (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/field_blend.gd
 # Evolutions v1.7 lues dans la fiche : complement de gravpaintkit (voisin, pinceaux) par la fusion, priorites par prioqueuekit, debug par gravdebugkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "fieldblendkit"
 $Classe = "FieldBlend"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/field_blend.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/field_blend.gd"
 $NomFichierGd = "fieldblendkit.gd"
 $NomFichierTest = "fieldblendkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/field_blend.gd - kit fieldblendkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/field_blend.gd - kit fieldblendkit - v1.7
 _T_# melange de champs : ponderations, transitions, priorites, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# FieldBlend - TOOLs : fieldblend_set, fieldblend_report - plafond 256 entrees - longueur max 128

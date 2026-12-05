@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 969/1000 - lot 97
 # build_mandelkraft_testquotakit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TestQuota - fichier : ai/core/test_quota.gd
+# Classe : TestQuota - fichier : addons/mandelkrafter/ai/core/test_quota.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_testquotakit'
 $NomFichierGD = 'test_quota.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('test_quota.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

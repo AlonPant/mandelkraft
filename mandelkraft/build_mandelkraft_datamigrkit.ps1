@@ -10,7 +10,7 @@
 #        valeur par defaut, suppression de champ), plan joue
 #        enregistrement par enregistrement, bilan par etape.
 # Fichiers generes :
-#   - ai/core/data_migr.gd    (DataMigr, class_name DatamigrKit)
+#   - addons/mandelkrafter/ai/core/data_migr.gd    (DataMigr, class_name DatamigrKit)
 #   - tests/data_migr_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : datamigr_joue, datamigr_bilan
 # Commande : /datamigr
@@ -121,7 +121,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "datamigrkit", "version": "1.3", "classe": "DatamigrKit", "fichiers": ["ai/core/data_migr.gd", "tests/data_migr_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "datamigrkit", "version": "1.3", "classe": "DatamigrKit", "fichiers": ["addons/mandelkrafter/ai/core/data_migr.gd", "tests/data_migr_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -241,12 +241,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/data_migr.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/data_migr.gd" $core
 Write-FileUtf8 "tests/data_migr_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/data_migr.gd", "tests/data_migr_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/data_migr.gd", "tests/data_migr_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

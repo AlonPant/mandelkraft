@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_printdrillkit'
 $NomFichierGD = 'printdrill.gd'
-$CheminGD = Join-Path $Repertoire 'ui/print'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/print'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('printdrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1378/1400 - lot 138
 # build_mandelkraft_restoreorderkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RestoreOrder - fichier : ai/tools/restore_order.gd
+# Classe : RestoreOrder - fichier : addons/mandelkrafter/ai/tools/restore_order.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_restoreorderkit'
 $NomFichierGD = 'restore_order.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('restore_order.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

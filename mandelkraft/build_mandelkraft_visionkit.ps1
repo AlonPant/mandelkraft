@@ -6,7 +6,7 @@
 # ============================================================
 # Role : vision long terme ; document vivant declare (objectifs, priorites, horizons) ; rafraichi depuis les retours
 # Fichiers generes :
-#   - ai/core/vision.gd (Vision, class_name VisionKit)
+#   - addons/mandelkrafter/ai/core/vision.gd (Vision, class_name VisionKit)
 #   - tests/visionkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : vision_show, vision_refresh
 # Commande : /vision
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("document vivant declare (objectifs, priorites, horizons) ; rafraichi depuis les retours")
 	lignes.append("inscrit via vision_show : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /vision ; fichiers : ai/core/vision.gd et tests/visionkit_test.gd")
+	lignes.append("commande /vision ; fichiers : addons/mandelkrafter/ai/core/vision.gd et tests/visionkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/vision.gd", "tests/visionkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/vision.gd", "tests/visionkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/vision.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/vision.gd" $core
 Write-FileUtf8 "tests/visionkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/vision.gd", "tests/visionkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/vision.gd", "tests/visionkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

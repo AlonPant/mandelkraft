@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1453/1500 - lot 146
 # build_mandelkraft_retrievalkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Retrieval - fichier : ai/core/retrieval.gd
+# Classe : Retrieval - fichier : addons/mandelkrafter/ai/core/retrieval.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_retrievalkit'
 $NomFichierGD = 'retrieval.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('retrieval.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -10237,7 +10237,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_banddeckkit'
 $NomFichierGD = 'banddeck.gd'
-$CheminGD = Join-Path $Repertoire 'ui/band'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/band'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('banddeck.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -10672,7 +10672,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_banddrillkit'
 $NomFichierGD = 'banddrill.gd'
-$CheminGD = Join-Path $Repertoire 'ui/band'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/band'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('banddrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -20607,7 +20607,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bandfoldkit'
 $NomFichierGD = 'bandfold.gd'
-$CheminGD = Join-Path $Repertoire 'ui/band'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/band'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bandfold.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -21038,7 +21038,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $BandLedger = @'
-# net/monitor/band_ledger.gd - classe BandLedger - Kit 1755 bandledgerkit - lot 176 - RESEAU - v18b-2754
+# addons/mandelkrafter/net/monitor/band_ledger.gd - classe BandLedger - Kit 1755 bandledgerkit - lot 176 - RESEAU - v18b-2754
 # # decompte des jetons et repartition par marqueurs texte (MARKS) ;
 # # totals et uniques restitues ; aucun reseau.
 # v18b-2754 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -21600,7 +21600,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "net/monitor/band_ledger.gd" $BandLedger
+Write-FileUtf8 "addons/mandelkrafter/net/monitor/band_ledger.gd" $BandLedger
 Write-FileUtf8 "tests/bandledgerkit_test.gd" $BandLedgerTest
 
 $AllScripts = @($BandLedger, $BandLedgerTest); $problemes = 0
@@ -21637,7 +21637,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bandlutkit'
 $NomFichierGD = 'bandlut.gd'
-$CheminGD = Join-Path $Repertoire 'ui/band'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/band'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bandlut.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -22072,7 +22072,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bandnestkit'
 $NomFichierGD = 'bandnest.gd'
-$CheminGD = Join-Path $Repertoire 'ui/band'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/band'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bandnest.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -22507,7 +22507,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bandorbitkit'
 $NomFichierGD = 'bandorbit.gd'
-$CheminGD = Join-Path $Repertoire 'ui/band'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/band'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bandorbit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -22942,7 +22942,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bandrailkit'
 $NomFichierGD = 'bandrail.gd'
-$CheminGD = Join-Path $Repertoire 'ui/band'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/band'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bandrail.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -23377,7 +23377,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bandrelaykit'
 $NomFichierGD = 'bandrelay.gd'
-$CheminGD = Join-Path $Repertoire 'ui/band'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/band'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bandrelay.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -23812,7 +23812,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bandsigkit'
 $NomFichierGD = 'bandsig.gd'
-$CheminGD = Join-Path $Repertoire 'ui/band'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/band'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bandsig.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -24247,7 +24247,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bandslotkit'
 $NomFichierGD = 'bandslot.gd'
-$CheminGD = Join-Path $Repertoire 'ui/band'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ui/band'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bandslot.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -24667,7 +24667,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 15 - kit 1423/1500 - lot 143
 # build_mandelkraft_bandwatchkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : BandWatch - fichier : ai/tools/band_watch.gd
+# Classe : BandWatch - fichier : addons/mandelkrafter/ai/tools/band_watch.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -24682,7 +24682,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bandwatchkit'
 $NomFichierGD = 'band_watch.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('band_watch.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -30201,7 +30201,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Banner = @'
-# ai/core/bannerkit.gd - classe Banner - bannerkit - INTERFACE - v18b-1045
+# addons/mandelkrafter/ai/core/bannerkit.gd - classe Banner - bannerkit - INTERFACE - v18b-1045
 # INTERFACE : metier historique conserve en classe interne MetierBanner,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -30832,7 +30832,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/bannerkit.gd" $Banner
+Write-FileUtf8 "addons/mandelkrafter/ai/core/bannerkit.gd" $Banner
 Write-FileUtf8 "tests/bannerkit_test.gd" $BannerTest
 
 $AllScripts = @($Banner, $BannerTest); $problemes = 0

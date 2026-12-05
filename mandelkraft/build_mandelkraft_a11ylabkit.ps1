@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $A11yLab = @'
-# tools/dev/a11y_lab.gd - classe A11yLab - Kit 1780 a11ylabkit - lot 178 - ACCESSIBILITE - v18b-2779
+# addons/mandelkrafter/tools/dev/a11y_lab.gd - classe A11yLab - Kit 1780 a11ylabkit - lot 178 - ACCESSIBILITE - v18b-2779
 # # regroupement des items en bacs nommes ou numeriques, sous-totaux et
 # # pointe de charge ; recalcul a chaque appel, aucun reseau.
 # v18b-2779 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -552,7 +552,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/dev/a11y_lab.gd" $A11yLab
+Write-FileUtf8 "addons/mandelkrafter/tools/dev/a11y_lab.gd" $A11yLab
 Write-FileUtf8 "tests/a11ylabkit_test.gd" $A11yLabTest
 
 $AllScripts = @($A11yLab, $A11yLabTest); $problemes = 0

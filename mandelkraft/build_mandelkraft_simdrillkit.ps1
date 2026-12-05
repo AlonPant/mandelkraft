@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1340/1400 - lot 134
 # build_mandelkraft_simdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SimDrill - fichier : ai/tools/sim_drill.gd
+# Classe : SimDrill - fichier : addons/mandelkrafter/ai/tools/sim_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_simdrillkit'
 $NomFichierGD = 'sim_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('sim_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

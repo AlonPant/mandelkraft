@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 282/300 - lot 29
 # build_mandelkraft_uidiffkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : UiDiff - fichier : ai/tools/ui_diff.gd
+# Classe : UiDiff - fichier : addons/mandelkrafter/ai/tools/ui_diff.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_uidiffkit'
 $NomFichierGD = 'ui_diff.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('ui_diff.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

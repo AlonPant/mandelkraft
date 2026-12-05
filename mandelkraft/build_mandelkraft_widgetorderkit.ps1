@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 956/1000 - lot 96
 # build_mandelkraft_widgetorderkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : WidgetOrder - fichier : ai/core/widget_order.gd
+# Classe : WidgetOrder - fichier : addons/mandelkrafter/ai/core/widget_order.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_widgetorderkit'
 $NomFichierGD = 'widget_order.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('widget_order.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

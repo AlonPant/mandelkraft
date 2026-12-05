@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1397/1400 - lot 140
 # build_mandelkraft_scopeguardkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ScopeGuard - fichier : ai/tools/scope_guard.gd
+# Classe : ScopeGuard - fichier : addons/mandelkrafter/ai/tools/scope_guard.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_scopeguardkit'
 $NomFichierGD = 'scope_guard.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('scope_guard.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

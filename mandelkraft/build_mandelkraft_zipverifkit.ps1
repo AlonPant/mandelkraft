@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_zipverifkit'
 $NomFichierGD = 'zipverif.gd'
-$CheminGD = Join-Path $Repertoire 'net/zip'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/zip'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('zipverif.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

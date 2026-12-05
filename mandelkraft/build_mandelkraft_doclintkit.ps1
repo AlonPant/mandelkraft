@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_doclintkit'
 $NomFichierGD = 'doclint.gd'
-$CheminGD = Join-Path $Repertoire 'io/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/io/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('doclint.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -57,7 +57,7 @@ if ($Verifie) {
 	exit 0
 }
 $ContenuGD = @'
-class_name DocLint
+class_name DoclintDoc
 extends RefCounted
 signal change(kind: String, cle: String)
 const VERSION: String = "7.0"

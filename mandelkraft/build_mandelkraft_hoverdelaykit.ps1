@@ -16,7 +16,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $HoverDelayKit = @'
-# ai/core/hoverdelaykit.gd - classe HoverDelayKit - hoverdelaykit - OUTILS - v18b-2675
+# addons/mandelkrafter/ai/core/hoverdelaykit.gd - classe HoverDelayKit - hoverdelaykit - OUTILS - v18b-2675
 # OUTILS : metier historique conserve en classe interne MetierHoverDelayKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1203,7 +1203,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/hoverdelaykit.gd" $HoverDelayKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/hoverdelaykit.gd" $HoverDelayKit
 Write-FileUtf8 "tests/hoverdelaykit_test.gd" $HoverDelayKitTest
 
 $AllScripts = @($HoverDelayKit, $HoverDelayKitTest); $problemes = 0

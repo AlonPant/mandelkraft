@@ -6,7 +6,7 @@
 # ============================================================
 # Role : journal des retours ; retours utilisateur horodates (theme, verdict, action suivie) ; themes recurrents
 # Fichiers generes :
-#   - ai/core/feedback_log.gd (FeedbackLog, class_name FeedbackLogKit)
+#   - addons/mandelkrafter/ai/core/feedback_log.gd (FeedbackLog, class_name FeedbackLogKit)
 #   - tests/feedbacklogkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : feedbacklog_add, feedbacklog_themes
 # Commande : /feedback
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("retours utilisateur horodates (theme, verdict, action suivie) ; themes recurrents")
 	lignes.append("inscrit via feedbacklog_add : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /feedback ; fichiers : ai/core/feedback_log.gd et tests/feedbacklogkit_test.gd")
+	lignes.append("commande /feedback ; fichiers : addons/mandelkrafter/ai/core/feedback_log.gd et tests/feedbacklogkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/feedback_log.gd", "tests/feedbacklogkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/feedback_log.gd", "tests/feedbacklogkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/feedback_log.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/feedback_log.gd" $core
 Write-FileUtf8 "tests/feedbacklogkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/feedback_log.gd", "tests/feedbacklogkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/feedback_log.gd", "tests/feedbacklogkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

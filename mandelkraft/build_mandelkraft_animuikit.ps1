@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1437/1500 - lot 144
 # build_mandelkraft_animuikit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : AnimUi - fichier : ai/tools/anim_ui.gd
+# Classe : AnimUi - fichier : addons/mandelkrafter/ai/tools/anim_ui.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_animuikit'
 $NomFichierGD = 'anim_ui.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('anim_ui.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

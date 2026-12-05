@@ -5340,7 +5340,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_audelakit'
 $NomFichierGD = 'audela.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('audela.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -5750,7 +5750,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1324/1400 - lot 133
 # build_mandelkraft_audioconvkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : AudioConv - fichier : ai/tools/audio_conv.gd
+# Classe : AudioConv - fichier : addons/mandelkrafter/ai/tools/audio_conv.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -5765,7 +5765,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_audioconvkit'
 $NomFichierGD = 'audio_conv.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('audio_conv.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -6156,7 +6156,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_audiodrillkit'
 $NomFichierGD = 'audio_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('audio_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -6545,7 +6545,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Audio = @'
-# ai/core/audiokit.gd - classe Audio - audiokit - OUTILS - v18b-1036
+# addons/mandelkrafter/ai/core/audiokit.gd - classe Audio - audiokit - OUTILS - v18b-1036
 # OUTILS : metier historique conserve en classe interne MetierAudio,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -7164,7 +7164,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/audiokit.gd" $Audio
+Write-FileUtf8 "addons/mandelkrafter/ai/core/audiokit.gd" $Audio
 Write-FileUtf8 "tests/audiokit_test.gd" $AudioTest
 
 $AllScripts = @($Audio, $AudioTest); $problemes = 0
@@ -7196,7 +7196,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AudioMem = @'
-# ai/core/audiomemkit.gd - classe AudioMem - audiomemkit - MEMOIRE V2 - VRAM - v18b-1037
+# addons/mandelkrafter/ai/core/audiomemkit.gd - classe AudioMem - audiomemkit - MEMOIRE V2 - VRAM - v18b-1037
 # MEMOIRE V2 - VRAM : metier historique conserve en classe interne MetierAudioMem,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -7785,7 +7785,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/audiomemkit.gd" $AudioMem
+Write-FileUtf8 "addons/mandelkrafter/ai/core/audiomemkit.gd" $AudioMem
 Write-FileUtf8 "tests/audiomemkit_test.gd" $AudioMemTest
 
 $AllScripts = @($AudioMem, $AudioMemTest); $problemes = 0
@@ -7819,7 +7819,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_audiomixkit'
 $NomFichierGD = 'audio_mix.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('audio_mix.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -8214,7 +8214,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_audioocclkit'
 $NomFichierGD = 'audio_occl.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('audio_occl.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -8609,7 +8609,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_audiooptkit'
 $NomFichierGD = 'audio_opt.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('audio_opt.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -8999,7 +8999,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AudioRoute = @'
-# ai/core/audio_route.gd - classe AudioRoute - Kit 884 audioroutekit - lot 89 - RUNTIME - v9-884
+# addons/mandelkrafter/ai/core/audio_route.gd - classe AudioRoute - Kit 884 audioroutekit - lot 89 - RUNTIME - v9-884
 # # routage audio : buses declarees, priorites, coupures propres,
 # # journal, rapport, tout en local, sans reseau.
 # v9-884 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -9309,7 +9309,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AuditCost = @'
-# gov/parc/audit_cost.gd - classe AuditCost - Kit 1794 auditcostkit - lot 180 - GOUVERNANCE - v18b-2793
+# addons/mandelkrafter/gov/parc/audit_cost.gd - classe AuditCost - Kit 1794 auditcostkit - lot 180 - GOUVERNANCE - v18b-2793
 # # statistiques de serie : somme, moyenne entiere, plage, et prolonges
 # # (mediane, variance, quartiles, p90) selon la variante ; aucun reseau.
 # v18b-2793 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -9856,7 +9856,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "gov/parc/audit_cost.gd" $AuditCost
+Write-FileUtf8 "addons/mandelkrafter/gov/parc/audit_cost.gd" $AuditCost
 Write-FileUtf8 "tests/auditcostkit_test.gd" $AuditCostTest
 
 $AllScripts = @($AuditCost, $AuditCostTest); $problemes = 0
@@ -9893,7 +9893,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_auditcurvekit'
 $NomFichierGD = 'auditcurve.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('auditcurve.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -10314,7 +10314,7 @@ exit 0
 # build_mandelkraft_auditcyclekit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1294 - lot 130. cycle d'audit : perimetre, preuves, constats, plan d'action, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AuditCycle (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/audit_cycle.gd
+# Classe GDScript : AuditCycle (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/audit_cycle.gd
 # Evolutions v1.7 lues dans la fiche : complement de govauditkit (audits) par le cycle, constats par debttrackerkit, actions par agenttaskboardkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -10325,7 +10325,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "auditcyclekit"
 $Classe = "AuditCycle"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/audit_cycle.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/audit_cycle.gd"
 $NomFichierGd = "auditcyclekit.gd"
 $NomFichierTest = "auditcyclekit_test.gd"
 $RepertoireTst = "tests"
@@ -10364,7 +10364,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/audit_cycle.gd - kit auditcyclekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/audit_cycle.gd - kit auditcyclekit - v1.7
 _T_# cycle d'audit : perimetre, preuves, constats, plan d'action, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# AuditCycle - TOOLs : auditcycle_run, auditcycle_report - plafond 128 entrees - longueur max 128
@@ -11188,7 +11188,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_auditdeckkit'
 $NomFichierGD = 'auditdeck.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('auditdeck.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -11623,7 +11623,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AuditFair = @'
-# ai/core/auditfairkit.gd - classe AuditFair - auditfairkit - IA ET AGENTS - v18b-2891
+# addons/mandelkrafter/ai/core/auditfairkit.gd - classe AuditFair - auditfairkit - IA ET AGENTS - v18b-2891
 # IA ET AGENTS : metier historique conserve en classe interne MetierAuditFair,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -12164,7 +12164,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/auditfairkit.gd" $AuditFair
+Write-FileUtf8 "addons/mandelkrafter/ai/core/auditfairkit.gd" $AuditFair
 Write-FileUtf8 "tests/auditfairkit_test.gd" $AuditFairTest
 
 $AllScripts = @($AuditFair, $AuditFairTest); $problemes = 0
@@ -12203,7 +12203,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_auditmixkit'
 $NomFichierGD = 'auditmix.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('auditmix.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -12638,7 +12638,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_auditpairkit'
 $NomFichierGD = 'auditpair.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan2400'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan2400'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('auditpair.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -13072,7 +13072,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_auditprepkit'
 $NomFichierGD = 'audit_prep.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('audit_prep.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -13468,7 +13468,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_auditrollkit'
 $NomFichierGD = 'auditroll.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('auditroll.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -13887,7 +13887,7 @@ exit 0
 #        pour les tests), range par categorie, filtre par
 #        categorie, export texte, plafond circulaire.
 # Fichiers generes :
-#   - ai/core/audit_trail.gd    (AuditTrail, class_name AuditTrailKit)
+#   - addons/mandelkrafter/ai/core/audit_trail.gd    (AuditTrail, class_name AuditTrailKit)
 #   - tests/audit_trail_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : audit_evenement, audit_export
 # Commande : /audit
@@ -13988,7 +13988,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "audittrailkit", "version": "1.3", "classe": "AuditTrailKit", "fichiers": ["ai/core/audit_trail.gd", "tests/audit_trail_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "audittrailkit", "version": "1.3", "classe": "AuditTrailKit", "fichiers": ["addons/mandelkrafter/ai/core/audit_trail.gd", "tests/audit_trail_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -14101,12 +14101,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/audit_trail.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/audit_trail.gd" $core
 Write-FileUtf8 "tests/audit_trail_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/audit_trail.gd", "tests/audit_trail_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/audit_trail.gd", "tests/audit_trail_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -48343,7 +48343,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Auth = @'
-# ai/core/authkit.gd - classe Auth - authkit - QUALITE ET SECURITE - v18b-1038
+# addons/mandelkrafter/ai/core/authkit.gd - classe Auth - authkit - QUALITE ET SECURITE - v18b-1038
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierAuth,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -48858,7 +48858,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/authkit.gd" $Auth
+Write-FileUtf8 "addons/mandelkrafter/ai/core/authkit.gd" $Auth
 Write-FileUtf8 "tests/authkit_test.gd" $AuthTest
 
 $AllScripts = @($Auth, $AuthTest); $problemes = 0
@@ -48893,7 +48893,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_autodrillkit'
 $NomFichierGD = 'autodrill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/autonom'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/autonom'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('autodrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -49338,7 +49338,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $AutoloadOrder = @'
-# ai/tools/autoload_order.gd - classe AutoloadOrder - Kit 464 autoloadorderkit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
+# addons/mandelkrafter/ai/tools/autoload_order.gd - classe AutoloadOrder - Kit 464 autoloadorderkit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
 # autoloads : ordre reel declare, dependances declarees, incoherences (dep charge apres son dependent), lecture seule.
 class_name AutoloadOrder
 extends RefCounted
@@ -49654,7 +49654,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Automata = @'
-# ai/core/automatakit.gd - classe Automata - automatakit - OUTILS - v18b-1039
+# addons/mandelkrafter/ai/core/automatakit.gd - classe Automata - automatakit - OUTILS - v18b-1039
 # OUTILS : metier historique conserve en classe interne MetierAutomata,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -50200,7 +50200,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/automatakit.gd" $Automata
+Write-FileUtf8 "addons/mandelkrafter/ai/core/automatakit.gd" $Automata
 Write-FileUtf8 "tests/automatakit_test.gd" $AutomataTest
 
 $AllScripts = @($Automata, $AutomataTest); $problemes = 0
@@ -55355,7 +55355,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_autonometerkit'
 $NomFichierGD = 'autonometer.gd'
-$CheminGD = Join-Path $Repertoire 'ai/autonom'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/autonom'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('autonometer.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -60896,7 +60896,7 @@ Write-Host ("verification OK - 2 fichiers - kit 18238 lot 1824 volet 183 : " + $
 # build_mandelkraft_autopausekit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1206 - lot 121. pause automatique : perte de focus, casque deconnecte, inactivite declaree, reprise confirmee, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Autopause (RefCounted, type strict, zero walrus). Fichier genere : ai/core/auto_pause.gd
+# Classe GDScript : Autopause (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/auto_pause.gd
 # Evolutions v1.7 lues dans la fiche : complement de focuslockkit (attention) par la pause, evenements par AgentEventBus, journal par evlogkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -60907,7 +60907,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "autopausekit"
 $Classe = "Autopause"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/auto_pause.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/auto_pause.gd"
 $NomFichierGd = "autopausekit.gd"
 $NomFichierTest = "autopausekit_test.gd"
 $RepertoireTst = "tests"
@@ -60946,7 +60946,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/auto_pause.gd - kit autopausekit - v1.7
+_T_# addons/mandelkrafter/ai/core/auto_pause.gd - kit autopausekit - v1.7
 _T_# pause automatique : perte de focus, casque deconnecte, inactivite declaree, reprise confirmee, rapport
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# Autopause - TOOLs : autopause_set, autopause_report - plafond 256 entrees - longueur max 128
@@ -61715,7 +61715,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Autopilot = @'
-# ai/core/autopilotkit.gd - classe Autopilot - autopilotkit - AUTONOMIE V2 - PILOTAGE - v18b-1040
+# addons/mandelkrafter/ai/core/autopilotkit.gd - classe Autopilot - autopilotkit - AUTONOMIE V2 - PILOTAGE - v18b-1040
 # AUTONOMIE V2 - PILOTAGE : metier historique conserve en classe interne MetierAutopilot,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -62320,7 +62320,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/autopilotkit.gd" $Autopilot
+Write-FileUtf8 "addons/mandelkrafter/ai/core/autopilotkit.gd" $Autopilot
 Write-FileUtf8 "tests/autopilotkit_test.gd" $AutopilotTest
 
 $AllScripts = @($Autopilot, $AutopilotTest); $problemes = 0
@@ -62354,7 +62354,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_autosavekit'
 $NomFichierGD = 'autosave.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('autosave.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -78109,7 +78109,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_avenirkit'
 $NomFichierGD = 'avenir.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('avenir.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

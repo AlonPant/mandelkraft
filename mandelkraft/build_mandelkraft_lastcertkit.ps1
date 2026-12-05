@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_lastcertkit'
 $NomFichierGD = 'lastcert.gd'
-$CheminGD = Join-Path $Repertoire 'sec/savefin'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/savefin'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('lastcert.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

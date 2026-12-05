@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 23/100 - lot 3
 # build_mandelkraft_selftestkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SelfTest - fichier : ai/tools/self_test.gd
+# Classe : SelfTest - fichier : addons/mandelkrafter/ai/tools/self_test.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_selftestkit'
 $NomFichierGD = 'self_test.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('self_test.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

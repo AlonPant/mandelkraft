@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Crumble = @'
-# phys/pool/crumble.gd - classe Crumble - Kit 1744 crumblekit - lot 175 - PHYSIQUE - v18b-2743
+# addons/mandelkrafter/phys/pool/crumble.gd - classe Crumble - Kit 1744 crumblekit - lot 175 - PHYSIQUE - v18b-2743
 # # fenetre glissante de FENETRE items ; classement par paliers numeriques
 # # ou par marqueurs textuels ; aucun reseau.
 # v18b-2743 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -520,7 +520,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "phys/pool/crumble.gd" $Crumble
+Write-FileUtf8 "addons/mandelkrafter/phys/pool/crumble.gd" $Crumble
 Write-FileUtf8 "tests/crumblekit_test.gd" $CrumbleTest
 
 $AllScripts = @($Crumble, $CrumbleTest); $problemes = 0

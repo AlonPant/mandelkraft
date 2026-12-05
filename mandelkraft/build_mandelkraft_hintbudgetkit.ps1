@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1478/1500 - lot 148
 # build_mandelkraft_hintbudgetkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HintBudget - fichier : ai/core/hint_budget.gd
+# Classe : HintBudget - fichier : addons/mandelkrafter/ai/core/hint_budget.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hintbudgetkit'
 $NomFichierGD = 'hint_budget.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hint_budget.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

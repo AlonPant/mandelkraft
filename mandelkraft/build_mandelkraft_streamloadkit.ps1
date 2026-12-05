@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $StreamLoad = @'
-# ai/core/stream_load.gd - classe StreamLoad - Kit 401 streamloadkit - lot 41 - MEMOIRE V5 - FLUX - v1-2
+# addons/mandelkrafter/ai/core/stream_load.gd - classe StreamLoad - Kit 401 streamloadkit - lot 41 - MEMOIRE V5 - FLUX - v1-2
 # chargement en flux des gros fichiers : lecture par tranches plafonnees,
 # traitement tranche par tranche, jamais de chargement complet d un
 # fichier depassant un seuil, rapport de consommation.

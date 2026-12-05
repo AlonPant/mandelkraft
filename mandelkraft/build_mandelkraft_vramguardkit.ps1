@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 6/100 - lot 1
 # build_mandelkraft_vramguardkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : VramGuard - fichier : ai/core/vram_guard.gd
+# Classe : VramGuard - fichier : addons/mandelkrafter/ai/core/vram_guard.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_vramguardkit'
 $NomFichierGD = 'vram_guard.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('vram_guard.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

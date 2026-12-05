@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1454/1500 - lot 146
 # build_mandelkraft_rerankkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Rerank - fichier : ai/core/rerank.gd
+# Classe : Rerank - fichier : addons/mandelkrafter/ai/core/rerank.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_rerankkit'
 $NomFichierGD = 'rerank.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('rerank.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

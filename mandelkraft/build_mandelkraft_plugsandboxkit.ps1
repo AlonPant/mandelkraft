@@ -2,7 +2,7 @@
 # build_mandelkraft_plugsandboxkit.ps1 v1.7 - plugins et extensions utilisateur
 # Fiche 1247 - lot 125. bac a sable : quotas de plugins, interdictions, plafonds de temps, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : PlugSandbox (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/plug_sandbox.gd
+# Classe GDScript : PlugSandbox (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/plug_sandbox.gd
 # Evolutions v1.7 lues dans la fiche : complement de isolationkit (isolation) par les plugins, quotas par allocquotakit, plafonds par timeboxkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "plugsandboxkit"
 $Classe = "PlugSandbox"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/plug_sandbox.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/plug_sandbox.gd"
 $NomFichierGd = "plugsandboxkit.gd"
 $NomFichierTest = "plugsandboxkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/plug_sandbox.gd - kit plugsandboxkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/plug_sandbox.gd - kit plugsandboxkit - v1.7
 _T_# bac a sable : quotas de plugins, interdictions, plafonds de temps, rapport
 _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PlugSandbox - TOOLs : plugsandbox_set, plugsandbox_report - plafond 256 entrees - longueur max 128

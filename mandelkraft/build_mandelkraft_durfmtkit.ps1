@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DurFmt = @'
-# tools/fmt/dur_fmt.gd - classe DurFmt - Kit 1787 durfmtkit - lot 179 - UTILITAIRES - v18b-2786
+# addons/mandelkrafter/tools/fmt/dur_fmt.gd - classe DurFmt - Kit 1787 durfmtkit - lot 179 - UTILITAIRES - v18b-2786
 # # mise en forme de nombres et unites : echelles K/M, deltas, conversions,
 # # pourcentages, montants, octets, durees, separateurs ; aucun reseau.
 # v18b-2786 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -542,7 +542,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/fmt/dur_fmt.gd" $DurFmt
+Write-FileUtf8 "addons/mandelkrafter/tools/fmt/dur_fmt.gd" $DurFmt
 Write-FileUtf8 "tests/durfmtkit_test.gd" $DurFmtTest
 
 $AllScripts = @($DurFmt, $DurFmtTest); $problemes = 0

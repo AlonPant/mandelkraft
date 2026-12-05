@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1489/1500 - lot 149
 # build_mandelkraft_refactplankit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RefactPlan - fichier : ai/tools/refact_plan.gd
+# Classe : RefactPlan - fichier : addons/mandelkrafter/ai/tools/refact_plan.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_refactplankit'
 $NomFichierGD = 'refact_plan.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('refact_plan.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

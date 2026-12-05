@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $LogRetention = @'
-# ai/core/log_retention.gd - classe LogRetention - Kit 836 logretentionkit - lot 84 - SECURITE - v9-836
+# addons/mandelkrafter/ai/core/log_retention.gd - classe LogRetention - Kit 836 logretentionkit - lot 84 - SECURITE - v9-836
 # # retention des journaux : durees declarees par categorie,
 # # purge plafonnee a horloge injectable, journal des purges,
 # # rapport, tout en local, sans reseau.

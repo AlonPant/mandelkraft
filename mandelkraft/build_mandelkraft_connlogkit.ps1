@@ -6,7 +6,7 @@
 # ============================================================
 # Role : journal des connexions ; connexions aux services locaux horodatees (service, resultat, duree) ; historique plafonne
 # Fichiers generes :
-#   - ai/tools/conn_log.gd (ConnLog, class_name ConnLogKit)
+#   - addons/mandelkrafter/ai/tools/conn_log.gd (ConnLog, class_name ConnLogKit)
 #   - tests/connlogkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : connlog_show, connlog_stats
 # Commande : /connlog
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("connexions aux services locaux horodatees (service, resultat, duree) ; historique plafonne")
 	lignes.append("inscrit via connlog_show : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /connlog ; fichiers : ai/tools/conn_log.gd et tests/connlogkit_test.gd")
+	lignes.append("commande /connlog ; fichiers : addons/mandelkrafter/ai/tools/conn_log.gd et tests/connlogkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/conn_log.gd", "tests/connlogkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/conn_log.gd", "tests/connlogkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/conn_log.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/conn_log.gd" $core
 Write-FileUtf8 "tests/connlogkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/conn_log.gd", "tests/connlogkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/conn_log.gd", "tests/connlogkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -4326,7 +4326,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GoalRef = @'
-# ai/core/goal_ref.gd - classe GoalRef - Kit 812 goalrefkit - lot 82 - AUTONOMIE - v9-812
+# addons/mandelkrafter/ai/core/goal_ref.gd - classe GoalRef - Kit 812 goalrefkit - lot 82 - AUTONOMIE - v9-812
 # # raffinement d objectifs : objectif abstrait declare, decoupage en
 # # sous-objectifs mesurables, criteres de succes, arbre plafonne,
 # # rapport, sans reseau.
@@ -4630,7 +4630,7 @@ Write-Host "[GOALREF] v9-812 termine : module + test + verification OK - 14 test
 # ========================================
 # Mandelkraft - volet 3 - kit 211/300 - lot 22
 # build_mandelkraft_goalstackkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GoalStack - fichier : ai/core/goal_stack.gd
+# Classe : GoalStack - fichier : addons/mandelkrafter/ai/core/goal_stack.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -4645,7 +4645,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_goalstackkit'
 $NomFichierGD = 'goal_stack.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('goal_stack.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -5041,7 +5041,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GoalSum = @'
-# ai/core/goalsumkit.gd - classe GoalSum - goalsumkit - PILOTAGE - v18b-2893
+# addons/mandelkrafter/ai/core/goalsumkit.gd - classe GoalSum - goalsumkit - PILOTAGE - v18b-2893
 # PILOTAGE : metier historique conserve en classe interne MetierGoalSum,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -5582,7 +5582,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/goalsumkit.gd" $GoalSum
+Write-FileUtf8 "addons/mandelkrafter/ai/core/goalsumkit.gd" $GoalSum
 Write-FileUtf8 "tests/goalsumkit_test.gd" $GoalSumTest
 
 $AllScripts = @($GoalSum, $GoalSumTest); $problemes = 0
@@ -35626,7 +35626,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/goitre/goitreseal.gd + docs
 # ========================================
 # Mandelkraft - volet 14 - kit 1383/1400 - lot 139
 # build_mandelkraft_goldenimagekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GoldenImage - fichier : ai/tools/golden_image.gd
+# Classe : GoldenImage - fichier : addons/mandelkrafter/ai/tools/golden_image.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -35641,7 +35641,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_goldenimagekit'
 $NomFichierGD = 'golden_image.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('golden_image.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -36027,7 +36027,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GoldenSet = @'
-# ai/core/golden_set.gd - classe GoldenSet - Kit 823 goldensetkit - lot 83 - IA - v9-823
+# addons/mandelkrafter/ai/core/golden_set.gd - classe GoldenSet - Kit 823 goldensetkit - lot 83 - IA - v9-823
 # # ensemble de reference : reponses de reference validees, couverture
 # # par categorie declaree, ajout controle, plafonds, rapport de
 # # couverture, sans reseau.
@@ -36332,7 +36332,7 @@ Write-Host "[GOLDENSET] v9-823 termine : module + test + verification OK - 14 te
 # ========================================
 # Mandelkraft - volet 3 - kit 281/300 - lot 29
 # build_mandelkraft_goldfilekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GoldFile - fichier : ai/tools/gold_file.gd
+# Classe : GoldFile - fichier : addons/mandelkrafter/ai/tools/gold_file.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -36347,7 +36347,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_goldfilekit'
 $NomFichierGD = 'gold_file.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gold_file.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -51348,7 +51348,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_goreadinesskit'
 $NomFichierGD = 'go_readiness.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('go_readiness.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

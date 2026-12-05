@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 269/300 - lot 27
 # build_mandelkraft_whitespacekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Whitespace - fichier : ai/tools/whitespace.gd
+# Classe : Whitespace - fichier : addons/mandelkrafter/ai/tools/whitespace.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_whitespacekit'
 $NomFichierGD = 'whitespace.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('whitespace.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

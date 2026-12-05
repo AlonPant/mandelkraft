@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1304/1400 - lot 131
 # build_mandelkraft_scopesearchkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ScopeSearch - fichier : ai/tools/scope_search.gd
+# Classe : ScopeSearch - fichier : addons/mandelkrafter/ai/tools/scope_search.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_scopesearchkit'
 $NomFichierGD = 'scope_search.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('scope_search.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1452/1500 - lot 146
 # build_mandelkraft_embedstorekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : EmbedStore - fichier : ai/tools/embed_store.gd
+# Classe : EmbedStore - fichier : addons/mandelkrafter/ai/tools/embed_store.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_embedstorekit'
 $NomFichierGD = 'embed_store.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('embed_store.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -6,7 +6,7 @@
 # ============================================================
 # Role : tableau des dettes techniques ; dettes declarees (source, motif, cout estime) ; priorites, ages ; resolution suivie
 # Fichiers generes :
-#   - ai/core/debt_board.gd (DebtBoard, class_name DebtBoardKit)
+#   - addons/mandelkrafter/ai/core/debt_board.gd (DebtBoard, class_name DebtBoardKit)
 #   - tests/debtboardkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : debtboard_add, debtboard_show
 # Commande : /debt
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("dettes declarees (source, motif, cout estime) ; priorites, ages ; resolution suivie")
 	lignes.append("ajoute via debtboard_add : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /debt ; fichiers : ai/core/debt_board.gd et tests/debtboardkit_test.gd")
+	lignes.append("commande /debt ; fichiers : addons/mandelkrafter/ai/core/debt_board.gd et tests/debtboardkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/debt_board.gd", "tests/debtboardkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/debt_board.gd", "tests/debtboardkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/debt_board.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/debt_board.gd" $core
 Write-FileUtf8 "tests/debtboardkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/debt_board.gd", "tests/debtboardkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/debt_board.gd", "tests/debtboardkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

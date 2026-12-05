@@ -21735,7 +21735,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Calcit = @'
-# ai/core/calcit.gd - classe Calcit - calcit - DONNEES - v18b-1077
+# addons/mandelkrafter/ai/core/calcit.gd - classe Calcit - calcit - DONNEES - v18b-1077
 # DONNEES : metier historique conserve en classe interne MetierCalcit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -22506,7 +22506,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/calcit.gd" $Calcit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/calcit.gd" $Calcit
 Write-FileUtf8 "tests/calcit_test.gd" $CalcitTest
 
 $AllScripts = @($Calcit, $CalcitTest); $problemes = 0
@@ -26005,7 +26005,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CalDrill = @'
-# ai/core/caldrillkit.gd - classe CalDrill - caldrillkit - OUTILS - v18b-2879
+# addons/mandelkrafter/ai/core/caldrillkit.gd - classe CalDrill - caldrillkit - OUTILS - v18b-2879
 # OUTILS : metier historique conserve en classe interne MetierCalDrill,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -26546,7 +26546,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/caldrillkit.gd" $CalDrill
+Write-FileUtf8 "addons/mandelkrafter/ai/core/caldrillkit.gd" $CalDrill
 Write-FileUtf8 "tests/caldrillkit_test.gd" $CalDrillTest
 
 $AllScripts = @($CalDrill, $CalDrillTest); $problemes = 0
@@ -26585,7 +26585,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CalendarLint = @'
-# ai/core/calendarlintkit.gd - classe CalendarLint - calendarlintkit - OUTILS - v18b-2874
+# addons/mandelkrafter/ai/core/calendarlintkit.gd - classe CalendarLint - calendarlintkit - OUTILS - v18b-2874
 # OUTILS : metier historique conserve en classe interne MetierCalendarLint,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -27126,7 +27126,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/calendarlintkit.gd" $CalendarLint
+Write-FileUtf8 "addons/mandelkrafter/ai/core/calendarlintkit.gd" $CalendarLint
 Write-FileUtf8 "tests/calendarlintkit_test.gd" $CalendarLintTest
 
 $AllScripts = @($CalendarLint, $CalendarLintTest); $problemes = 0
@@ -37412,7 +37412,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Calib = @'
-# ai/core/calibkit.gd - classe Calib - calibkit - OUTILS - v18b-1078
+# addons/mandelkrafter/ai/core/calibkit.gd - classe Calib - calibkit - OUTILS - v18b-1078
 # OUTILS : metier historique conserve en classe interne MetierCalib,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -38019,7 +38019,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/calibkit.gd" $Calib
+Write-FileUtf8 "addons/mandelkrafter/ai/core/calibkit.gd" $Calib
 Write-FileUtf8 "tests/calibkit_test.gd" $CalibTest
 
 $AllScripts = @($Calib, $CalibTest); $problemes = 0
@@ -48304,7 +48304,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $CalWindow = @'
-# ai/core/calwindowkit.gd - classe CalWindow - calwindowkit - INTERFACE - v18b-2870
+# addons/mandelkrafter/ai/core/calwindowkit.gd - classe CalWindow - calwindowkit - INTERFACE - v18b-2870
 # INTERFACE : metier historique conserve en classe interne MetierCalWindow,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -48845,7 +48845,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/calwindowkit.gd" $CalWindow
+Write-FileUtf8 "addons/mandelkrafter/ai/core/calwindowkit.gd" $CalWindow
 Write-FileUtf8 "tests/calwindowkit_test.gd" $CalWindowTest
 
 $AllScripts = @($CalWindow, $CalWindowTest); $problemes = 0

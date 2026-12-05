@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1365/1400 - lot 137
 # build_mandelkraft_stalecachekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : StaleCache - fichier : ai/tools/stale_cache.gd
+# Classe : StaleCache - fichier : addons/mandelkrafter/ai/tools/stale_cache.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_stalecachekit'
 $NomFichierGD = 'stale_cache.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('stale_cache.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1341/1400 - lot 135
 # build_mandelkraft_inferretrykit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : InferRetry - fichier : ai/core/infer_retry.gd
+# Classe : InferRetry - fichier : addons/mandelkrafter/ai/core/infer_retry.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_inferretrykit'
 $NomFichierGD = 'infer_retry.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('infer_retry.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

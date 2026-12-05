@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1472/1500 - lot 148
 # build_mandelkraft_coachmarkkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : CoachMark - fichier : ai/tools/coach_mark.gd
+# Classe : CoachMark - fichier : addons/mandelkrafter/ai/tools/coach_mark.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_coachmarkkit'
 $NomFichierGD = 'coach_mark.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('coach_mark.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

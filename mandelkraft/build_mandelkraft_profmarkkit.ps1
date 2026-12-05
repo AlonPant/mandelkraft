@@ -2,7 +2,7 @@
 # build_mandelkraft_profmarkkit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1281 - lot 129. marques de profil : zones nommees, cumuls, percentiles, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : ProfMark (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/prof_mark.gd
+# Classe GDScript : ProfMark (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/prof_mark.gd
 # Evolutions v1.7 lues dans la fiche : complement de frametimekit (frames) par les zones, percentiles par statmath, series par timeserieskit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "profmarkkit"
 $Classe = "ProfMark"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/prof_mark.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/prof_mark.gd"
 $NomFichierGd = "profmarkkit.gd"
 $NomFichierTest = "profmarkkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/prof_mark.gd - kit profmarkkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/prof_mark.gd - kit profmarkkit - v1.7
 _T_# marques de profil : zones nommees, cumuls, percentiles, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# ProfMark - TOOLs : profmark_mark, profmark_report - plafond 256 entrees - longueur max 128

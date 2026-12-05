@@ -6,7 +6,7 @@
 # ============================================================
 # Role : taille des fonctions ; nombre de lignes declare par fonction ; seuils ; fonctions longues listees
 # Fichiers generes :
-#   - ai/tools/func_size.gd (FuncSize, class_name FuncSizeKit)
+#   - addons/mandelkrafter/ai/tools/func_size.gd (FuncSize, class_name FuncSizeKit)
 #   - tests/funcsizekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : funcsize_scan, funcsize_report
 # Commande : /funcsize
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("nombre de lignes declare par fonction ; seuils ; fonctions longues listees")
 	lignes.append("enregistre via funcsize_scan : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /funcsize ; fichiers : ai/tools/func_size.gd et tests/funcsizekit_test.gd")
+	lignes.append("commande /funcsize ; fichiers : addons/mandelkrafter/ai/tools/func_size.gd et tests/funcsizekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/func_size.gd", "tests/funcsizekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/func_size.gd", "tests/funcsizekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/func_size.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/func_size.gd" $core
 Write-FileUtf8 "tests/funcsizekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/func_size.gd", "tests/funcsizekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/func_size.gd", "tests/funcsizekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

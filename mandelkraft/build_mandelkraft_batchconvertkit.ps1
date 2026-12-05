@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1327/1400 - lot 133
 # build_mandelkraft_batchconvertkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : BatchConvert - fichier : ai/tools/batch_convert.gd
+# Classe : BatchConvert - fichier : addons/mandelkrafter/ai/tools/batch_convert.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_batchconvertkit'
 $NomFichierGD = 'batch_convert.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('batch_convert.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

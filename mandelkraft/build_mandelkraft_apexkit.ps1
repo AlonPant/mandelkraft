@@ -2,7 +2,7 @@
 # build_mandelkraft_apexkit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1299 - lot 130. bilan des 1300 : recapitulatif des treize volets, couvertures, dettes, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Apex (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/apex.gd
+# Classe GDScript : Apex (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/apex.gd
 # Evolutions v1.7 lues dans la fiche : cloture du volet 13, suite des bilans sommetkit (999), apogeekit (1099) et zenithkit (1199), transmission vers avenirkit (1200) et longevitekit (1300)
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "apexkit"
 $Classe = "Apex"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/apex.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/apex.gd"
 $NomFichierGd = "apexkit.gd"
 $NomFichierTest = "apexkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/apex.gd - kit apexkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/apex.gd - kit apexkit - v1.7
 _T_# bilan des 1300 : recapitulatif des treize volets, couvertures, dettes, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# Apex - TOOLs : apex_report, apex_export - plafond 128 entrees - longueur max 128

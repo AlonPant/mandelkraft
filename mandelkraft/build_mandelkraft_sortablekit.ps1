@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Sortable = @'
-# ui/core/sortable.gd - classe Sortable - Kit 1712 sortablekit - lot 172 - INTERFACE - v18b-2711
+# addons/mandelkrafter/ui/core/sortable.gd - classe Sortable - Kit 1712 sortablekit - lot 172 - INTERFACE - v18b-2711
 # # tri stable ascendant des items au format cle libelle ; ordre final
 # # restitue tel quel ; aucune donnee externe, aucun reseau.
 # v18b-2711 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -555,7 +555,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/core/sortable.gd" $Sortable
+Write-FileUtf8 "addons/mandelkrafter/ui/core/sortable.gd" $Sortable
 Write-FileUtf8 "tests/sortablekit_test.gd" $SortableTest
 
 $AllScripts = @($Sortable, $SortableTest); $problemes = 0

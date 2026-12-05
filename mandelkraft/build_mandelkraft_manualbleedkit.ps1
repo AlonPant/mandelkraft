@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_manualbleedkit'
 $NomFichierGD = 'manualbleed.gd'
-$CheminGD = Join-Path $Repertoire 'code/docs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/code/docs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('manualbleed.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

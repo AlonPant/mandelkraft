@@ -2,7 +2,7 @@
 # build_mandelkraft_starterdocskit.ps1 v1.7 - templates et demarrage de projets
 # Fiche 1278 - lot 128. docs de demarrage : premier lancement, premiers pas, depannage, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : StarterDocs (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/starter_docs.gd
+# Classe GDScript : StarterDocs (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/starter_docs.gd
 # Evolutions v1.7 lues dans la fiche : complement de userguidekit (guide) par le demarrage, docs par docsbuildkit, faq par supportfaqkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "starterdocskit"
 $Classe = "StarterDocs"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/starter_docs.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/starter_docs.gd"
 $NomFichierGd = "starterdocskit.gd"
 $NomFichierTest = "starterdocskit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/starter_docs.gd - kit starterdocskit - v1.7
+_T_# addons/mandelkrafter/ai/tools/starter_docs.gd - kit starterdocskit - v1.7
 _T_# docs de demarrage : premier lancement, premiers pas, depannage, rapport
 _T_# Volet 13, lot 128 : templates et demarrage de projets
 _T_# StarterDocs - TOOLs : starterdocs_build, starterdocs_report - plafond 96 entrees - longueur max 128

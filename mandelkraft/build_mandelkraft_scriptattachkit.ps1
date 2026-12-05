@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ScriptAttach = @'
-# ai/tools/script_attach.gd - classe ScriptAttach - Kit 469 scriptattachkit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
+# addons/mandelkrafter/ai/tools/script_attach.gd - classe ScriptAttach - Kit 469 scriptattachkit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
 # attaches : noeud -> script ; scripts du projet ; invalides, orphelins, attendus manquants ; lecture seule.
 class_name ScriptAttach
 extends RefCounted

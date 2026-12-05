@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Trace = @'
-# ai/tools/trace.gd - classe Trace - Kit 130 tracekit - lot 13 - IA V2 - QUALITE - v6-63
+# addons/mandelkrafter/ai/tools/trace.gd - classe Trace - Kit 130 tracekit - lot 13 - IA V2 - QUALITE - v6-63
 # traces d execution : spans nommes ouverts puis fermes, parent
 # optionnel pour l arbre, statut visible, persistance des spans, dump
 # complet dans le rapport.

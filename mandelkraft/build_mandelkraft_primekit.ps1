@@ -17,7 +17,7 @@
 #        if not bool(ps_res.get("ok", false)):
 #            return "ERROR: " + String(ps_res.get("error", ""))
 #        return "OK: " + String(ps_res.get("resultat", ""))
-#    "prime_check": (meme pattern avec ai/tools/prime_check.gd)
+#    "prime_check": (meme pattern avec addons/mandelkrafter/ai/tools/prime_check.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_primekit-v1-0"

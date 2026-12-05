@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1484/1500 - lot 149
 # build_mandelkraft_paramcountkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ParamCount - fichier : ai/tools/param_count.gd
+# Classe : ParamCount - fichier : addons/mandelkrafter/ai/tools/param_count.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_paramcountkit'
 $NomFichierGD = 'param_count.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('param_count.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

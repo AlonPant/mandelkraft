@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 35/100 - lot 4
 # build_mandelkraft_sagaconnectkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SagaConnect - fichier : ai/net/saga_connect.gd
+# Classe : SagaConnect - fichier : addons/mandelkrafter/ai/net/saga_connect.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_sagaconnectkit'
 $NomFichierGD = 'saga_connect.gd'
-$CheminGD = Join-Path $Repertoire 'ai/net'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/net'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('saga_connect.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

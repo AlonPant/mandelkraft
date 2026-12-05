@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 294/300 - lot 30
 # build_mandelkraft_retrokit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Retro - fichier : ai/core/retro.gd
+# Classe : Retro - fichier : addons/mandelkrafter/ai/core/retro.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_retrokit'
 $NomFichierGD = 'retro.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('retro.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -2,7 +2,7 @@
 # build_mandelkraft_syncpointkit.ps1 v1.7 - performance v3 - profiling avance
 # Fiche 1286 - lot 129. points de synchronisation : attentes explicites, mesures, plafonds, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : SyncPoint (RefCounted, type strict, zero walrus). Fichier genere : ai/core/sync_point.gd
+# Classe GDScript : SyncPoint (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/sync_point.gd
 # Evolutions v1.7 lues dans la fiche : complement de threadauditkit (fils) par les points, jamais d'attente active selon les conventions, mesures par traceflowkit (voisin)
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "syncpointkit"
 $Classe = "SyncPoint"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/sync_point.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/sync_point.gd"
 $NomFichierGd = "syncpointkit.gd"
 $NomFichierTest = "syncpointkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/sync_point.gd - kit syncpointkit - v1.7
+_T_# addons/mandelkrafter/ai/core/sync_point.gd - kit syncpointkit - v1.7
 _T_# points de synchronisation : attentes explicites, mesures, plafonds, rapport
 _T_# Volet 13, lot 129 : performance v3 - profiling avance
 _T_# SyncPoint - TOOLs : syncpoint_set, syncpoint_report - plafond 256 entrees - longueur max 128

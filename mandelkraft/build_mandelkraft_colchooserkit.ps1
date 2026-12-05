@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ColChooser = @'
-# ui/core/col_chooser.gd - classe ColChooser - Kit 1714 colchooserkit - lot 172 - INTERFACE - v18b-2713
+# addons/mandelkrafter/ui/core/col_chooser.gd - classe ColChooser - Kit 1714 colchooserkit - lot 172 - INTERFACE - v18b-2713
 # # filtrage d items par marqueurs texte (MARKS) ; conserves versus
 # # grades alternatifs classes par categorie ; aucun reseau.
 # v18b-2713 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -542,7 +542,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/core/col_chooser.gd" $ColChooser
+Write-FileUtf8 "addons/mandelkrafter/ui/core/col_chooser.gd" $ColChooser
 Write-FileUtf8 "tests/colchooserkit_test.gd" $ColChooserTest
 
 $AllScripts = @($ColChooser, $ColChooserTest); $problemes = 0

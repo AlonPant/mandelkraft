@@ -5342,7 +5342,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chimecastkit'
 $NomFichierGD = 'chimecast.gd'
-$CheminGD = Join-Path $Repertoire 'physjeux/sons'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physjeux/sons'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chimecast.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -5777,7 +5777,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chimedampkit'
 $NomFichierGD = 'chimedamp.gd'
-$CheminGD = Join-Path $Repertoire 'physjeux/sons'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physjeux/sons'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chimedamp.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -6212,7 +6212,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chimedrillkit'
 $NomFichierGD = 'chimedrill.gd'
-$CheminGD = Join-Path $Repertoire 'physjeux/sons'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physjeux/sons'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chimedrill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -6647,7 +6647,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chimeechokit'
 $NomFichierGD = 'chimeecho.gd'
-$CheminGD = Join-Path $Repertoire 'physjeux/sons'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physjeux/sons'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chimeecho.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -7082,7 +7082,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chimefallkit'
 $NomFichierGD = 'chimefall.gd'
-$CheminGD = Join-Path $Repertoire 'physjeux/sons'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physjeux/sons'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chimefall.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -7517,7 +7517,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chimegridkit'
 $NomFichierGD = 'chimegrid.gd'
-$CheminGD = Join-Path $Repertoire 'physjeux/sons'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physjeux/sons'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chimegrid.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -7952,7 +7952,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chimehushkit'
 $NomFichierGD = 'chimehush.gd'
-$CheminGD = Join-Path $Repertoire 'physjeux/sons'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physjeux/sons'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chimehush.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -8387,7 +8387,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chimerollkit'
 $NomFichierGD = 'chimeroll.gd'
-$CheminGD = Join-Path $Repertoire 'physjeux/sons'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physjeux/sons'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chimeroll.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -8822,7 +8822,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chimetollkit'
 $NomFichierGD = 'chimetoll.gd'
-$CheminGD = Join-Path $Repertoire 'physjeux/sons'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physjeux/sons'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chimetoll.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -9257,7 +9257,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chimewellkit'
 $NomFichierGD = 'chimewell.gd'
-$CheminGD = Join-Path $Repertoire 'physjeux/sons'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physjeux/sons'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chimewell.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -25062,7 +25062,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chordkeykit'
 $NomFichierGD = 'chord_key.gd'
-$CheminGD = Join-Path $Repertoire 'input/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/input/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chord_key.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -51063,7 +51063,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/chrysolite/chrysoliteseal.g
 # ========================================
 # Mandelkraft - volet 15 - kit 1451/1500 - lot 146
 # build_mandelkraft_chunkerkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Chunker - fichier : ai/tools/chunker.gd
+# Classe : Chunker - fichier : addons/mandelkrafter/ai/tools/chunker.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -51078,7 +51078,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chunkerkit'
 $NomFichierGD = 'chunker.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chunker.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -51470,7 +51470,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chunkstreamkit'
 $NomFichierGD = 'chunkstream.gd'
-$CheminGD = Join-Path $Repertoire 'net/zip'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/zip'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chunkstream.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -92580,7 +92580,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Cipher = @'
-# ai/core/cipherkit.gd - classe Cipher - cipherkit - QUALITE ET SECURITE - v18b-1082
+# addons/mandelkrafter/ai/core/cipherkit.gd - classe Cipher - cipherkit - QUALITE ET SECURITE - v18b-1082
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierCipher,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -93160,7 +93160,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/cipherkit.gd" $Cipher
+Write-FileUtf8 "addons/mandelkrafter/ai/core/cipherkit.gd" $Cipher
 Write-FileUtf8 "tests/cipherkit_test.gd" $CipherTest
 
 $AllScripts = @($Cipher, $CipherTest); $problemes = 0

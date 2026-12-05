@@ -2,7 +2,7 @@
 # build_mandelkraft_metricdashkit.ps1 v1.7 - observabilite locale - tableaux de bord
 # Fiche 1251 - lot 126. tableau de metriques : tuiles, seuils, couleurs d'alerte, rafraichissement, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : MetricDash (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/metric_dash.gd
+# Classe GDScript : MetricDash (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/metric_dash.gd
 # Evolutions v1.7 lues dans la fiche : complement de statscenterkit (statistiques) par le tableau, series par timeserieskit, seuils par alertrulekit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "metricdashkit"
 $Classe = "MetricDash"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/metric_dash.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/metric_dash.gd"
 $NomFichierGd = "metricdashkit.gd"
 $NomFichierTest = "metricdashkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/metric_dash.gd - kit metricdashkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/metric_dash.gd - kit metricdashkit - v1.7
 _T_# tableau de metriques : tuiles, seuils, couleurs d'alerte, rafraichissement, rapport
 _T_# Volet 13, lot 126 : observabilite locale - tableaux de bord
 _T_# MetricDash - TOOLs : metricdash_set, metricdash_report - plafond 256 entrees - longueur max 128

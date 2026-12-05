@@ -12,7 +12,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $WordGap = @'
-# ui/access/word_gap.gd - classe WordGap - Kit 1775 wordgapkit - lot 178 - ACCESSIBILITE - v18b-2774
+# addons/mandelkrafter/ui/access/word_gap.gd - classe WordGap - Kit 1775 wordgapkit - lot 178 - ACCESSIBILITE - v18b-2774
 # # statistiques de serie : somme, moyenne entiere, plage, et prolonges
 # # (mediane, variance, quartiles, p90) selon la variante ; aucun reseau.
 # v18b-2774 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -553,7 +553,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/access/word_gap.gd" $WordGap
+Write-FileUtf8 "addons/mandelkrafter/ui/access/word_gap.gd" $WordGap
 Write-FileUtf8 "tests/wordgapkit_test.gd" $WordGapTest
 
 $AllScripts = @($WordGap, $WordGapTest); $problemes = 0

@@ -2,7 +2,7 @@
 # build_mandelkraft_terrainsculptkit.ps1 v1.7 - editeur de niveaux v2 - construction du monde
 # Fiche 1222 - lot 123. terrain : sculpture par pinceaux, hauteurs, couches de textures, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : TerrainSculpt (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/terrain_sculpt.gd
+# Classe GDScript : TerrainSculpt (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/terrain_sculpt.gd
 # Evolutions v1.7 lues dans la fiche : complement de noise2dkit (bruit) par la sculpture, textures par texcompkit, detail par meshlodkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "terrainsculptkit"
 $Classe = "TerrainSculpt"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/terrain_sculpt.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/terrain_sculpt.gd"
 $NomFichierGd = "terrainsculptkit.gd"
 $NomFichierTest = "terrainsculptkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/terrain_sculpt.gd - kit terrainsculptkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/terrain_sculpt.gd - kit terrainsculptkit - v1.7
 _T_# terrain : sculpture par pinceaux, hauteurs, couches de textures, rapport
 _T_# Volet 13, lot 123 : editeur de niveaux v2 - construction du monde
 _T_# TerrainSculpt - TOOLs : terrainsculpt_sculpt, terrainsculpt_report - plafond 256 entrees - longueur max 128

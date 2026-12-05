@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 980/1000 - lot 98
 # build_mandelkraft_yieldkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Yield - fichier : ai/core/yield.gd
+# Classe : Yield - fichier : addons/mandelkrafter/ai/core/yield.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_yieldkit'
 $NomFichierGD = 'yield.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('yield.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

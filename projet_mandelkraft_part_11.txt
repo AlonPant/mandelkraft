@@ -31852,7 +31852,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Base = @'
-# ai/core/base.gd - classe Base - base - DONNEES - v18b-1046
+# addons/mandelkrafter/ai/core/base.gd - classe Base - base - DONNEES - v18b-1046
 # DONNEES : metier historique conserve en classe interne MetierBase,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -32360,7 +32360,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/base.gd" $Base
+Write-FileUtf8 "addons/mandelkrafter/ai/core/base.gd" $Base
 Write-FileUtf8 "tests/base_test.gd" $BaseTest
 
 # MANDELKRAFT-CORRECTIF-V2.0 : ecriture des fichiers cardinaux du socle
@@ -32552,9 +32552,9 @@ $CorrMainGd = @'
 # main.gd - point d entree du projet Mandelkraft (correctif v2.0)
 extends Node
 func _ready() -> void:
-	var chemin_base: String = "res://ai/core/base.gd"
+	var chemin_base: String = "res://addons/mandelkrafter/ai/core/base.gd"
 	if not ResourceLoader.exists(chemin_base):
-		print("Mandelkraft : socle ai/core/base.gd introuvable")
+		print("Mandelkraft : socle addons/mandelkrafter/ai/core/base.gd introuvable")
 		return
 	var script: GDScript = load(chemin_base) as GDScript
 	if script == null:
@@ -32629,7 +32629,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Base32 = @'
-# ai/core/base32kit.gd - classe Base32 - base32kit - DONNEES - v18b-1047
+# addons/mandelkrafter/ai/core/base32kit.gd - classe Base32 - base32kit - DONNEES - v18b-1047
 # DONNEES : metier historique conserve en classe interne MetierBase32,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -33213,7 +33213,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/base32kit.gd" $Base32
+Write-FileUtf8 "addons/mandelkrafter/ai/core/base32kit.gd" $Base32
 Write-FileUtf8 "tests/base32kit_test.gd" $Base32Test
 
 $AllScripts = @($Base32, $Base32Test); $problemes = 0
@@ -33247,7 +33247,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_baselinekit'
 $NomFichierGD = 'baseline.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('baseline.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -33640,7 +33640,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Basen = @'
-# ai/core/basenkit.gd - classe Basen - basenkit - DONNEES - v18b-1048
+# addons/mandelkrafter/ai/core/basenkit.gd - classe Basen - basenkit - DONNEES - v18b-1048
 # DONNEES : metier historique conserve en classe interne MetierBasen,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -34150,7 +34150,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/basenkit.gd" $Basen
+Write-FileUtf8 "addons/mandelkrafter/ai/core/basenkit.gd" $Basen
 Write-FileUtf8 "tests/basenkit_test.gd" $BasenTest
 
 $AllScripts = @($Basen, $BasenTest); $problemes = 0
@@ -64910,7 +64910,7 @@ Write-Host ("verification OK - 2 fichiers - kit 18356 lot 1836 volet 184 : " + $
 # ========================================
 # Mandelkraft - volet 14 - kit 1327/1400 - lot 133
 # build_mandelkraft_batchconvertkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : BatchConvert - fichier : ai/tools/batch_convert.gd
+# Classe : BatchConvert - fichier : addons/mandelkrafter/ai/tools/batch_convert.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -64925,7 +64925,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_batchconvertkit'
 $NomFichierGD = 'batch_convert.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('batch_convert.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -65621,7 +65621,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Batch = @'
-# ai/core/batchkit.gd - classe Batch - batchkit - OUTILS - v18b-1050
+# addons/mandelkrafter/ai/core/batchkit.gd - classe Batch - batchkit - OUTILS - v18b-1050
 # OUTILS : metier historique conserve en classe interne MetierBatch,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -66214,7 +66214,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/batchkit.gd" $Batch
+Write-FileUtf8 "addons/mandelkrafter/ai/core/batchkit.gd" $Batch
 Write-FileUtf8 "tests/batchkit_test.gd" $BatchTest
 
 $AllScripts = @($Batch, $BatchTest); $problemes = 0
@@ -66246,7 +66246,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Batchrename = @'
-# ai/core/batchrename.gd - classe Batchrename - batchrename - OUTILS - v18b-1051
+# addons/mandelkrafter/ai/core/batchrename.gd - classe Batchrename - batchrename - OUTILS - v18b-1051
 # OUTILS : metier historique conserve en classe interne MetierBatchrename,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -66960,7 +66960,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/batchrename.gd" $Batchrename
+Write-FileUtf8 "addons/mandelkrafter/ai/core/batchrename.gd" $Batchrename
 Write-FileUtf8 "tests/batchrename_test.gd" $BatchrenameTest
 
 $AllScripts = @($Batchrename, $BatchrenameTest); $problemes = 0
@@ -66980,7 +66980,7 @@ Write-Host "[BATCHRENAME] v18b-1051 termine : module + test + verification OK - 
 # ========================================
 # Mandelkraft - volet 10 - kit 974/1000 - lot 98
 # build_mandelkraft_batchschedkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : BatchSched - fichier : ai/core/batch_sched.gd
+# Classe : BatchSched - fichier : addons/mandelkrafter/ai/core/batch_sched.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -66995,7 +66995,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_batchschedkit'
 $NomFichierGD = 'batch_sched.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('batch_sched.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -91335,7 +91335,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $BatteryMode = @'
-# ai/core/battery_mode.gd - classe BatteryMode - Kit 871 batterymodekit - lot 88 - ORCHESTRATION - v9-871
+# addons/mandelkrafter/ai/core/battery_mode.gd - classe BatteryMode - Kit 871 batterymodekit - lot 88 - ORCHESTRATION - v9-871
 # # mode sur batterie : detection declaree, reduction automatique
 # # (rafraichissements, modeles actifs), preference persistee,
 # # rapport, tout en local, sans reseau.

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 951/1000 - lot 96
 # build_mandelkraft_layoutpresetkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : LayoutPreset - fichier : ai/core/layout_preset.gd
+# Classe : LayoutPreset - fichier : addons/mandelkrafter/ai/core/layout_preset.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_layoutpresetkit'
 $NomFichierGD = 'layout_preset.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('layout_preset.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

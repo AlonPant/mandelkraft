@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bridgealarmkit'
 $NomFichierGD = 'bridgealarm.gd'
-$CheminGD = Join-Path $Repertoire 'net/bridge'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/net/bridge'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bridgealarm.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

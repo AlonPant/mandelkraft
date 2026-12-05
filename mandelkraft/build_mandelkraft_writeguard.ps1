@@ -20,7 +20,7 @@
 #        if not bool(wg_res.get("ok", false)):
 #            return "ERROR: " + String(wg_res.get("error", ""))
 #        return "OK: " + String(wg_res.get("resultat", ""))
-#    "guard_audit": (même pattern avec ai/tools/guard_audit.gd)
+#    "guard_audit": (même pattern avec addons/mandelkrafter/ai/tools/guard_audit.gd)
 #  ET, dans les branches "write_file" et "apply_patch", AVANT le traitement :
 #    var wgv: RefCounted = load("res://addons/mandelkrafter/ai/tools/write_guard.gd").new() if ResourceLoader.exists("res://addons/mandelkrafter/ai/tools/write_guard.gd") else null
 #    if wgv != null:

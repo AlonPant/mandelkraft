@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 3 - kit 237/300 - lot 24
 # build_mandelkraft_textnormkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TextNorm - fichier : ai/tools/text_norm.gd
+# Classe : TextNorm - fichier : addons/mandelkrafter/ai/tools/text_norm.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_textnormkit'
 $NomFichierGD = 'text_norm.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('text_norm.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

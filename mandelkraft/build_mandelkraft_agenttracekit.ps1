@@ -2,7 +2,7 @@
 # build_mandelkraft_agenttracekit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1269 - lot 127. trace d'agent : decisions, outils appeles, durees, export, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AgentTrace (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/agent_trace.gd
+# Classe GDScript : AgentTrace (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/agent_trace.gd
 # Evolutions v1.7 lues dans la fiche : complement de crewlogkit (equipes) par la trace individuelle, export par datadumpkit, durees par traceflowkit (voisin)
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "agenttracekit"
 $Classe = "AgentTrace"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/agent_trace.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/agent_trace.gd"
 $NomFichierGd = "agenttracekit.gd"
 $NomFichierTest = "agenttracekit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/agent_trace.gd - kit agenttracekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/agent_trace.gd - kit agenttracekit - v1.7
 _T_# trace d'agent : decisions, outils appeles, durees, export, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# AgentTrace - TOOLs : agenttrace_start, agenttrace_export - plafond 256 entrees - longueur max 128

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 83/100 - lot 9
 # build_mandelkraft_regexminikit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : RegexMini - fichier : ai/tools/regex_mini.gd
+# Classe : RegexMini - fichier : addons/mandelkrafter/ai/tools/regex_mini.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_regexminikit'
 $NomFichierGD = 'regex_mini.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('regex_mini.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -2,7 +2,7 @@
 # build_mandelkraft_termbasekit.ps1 v1.7 - localisation v3 - texte et formats
 # Fiche 1218 - lot 122. base de termes : termes du domaine, interdits, preferes, controle des traductions, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : Termbase (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/term_base.gd
+# Classe GDScript : Termbase (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/term_base.gd
 # Evolutions v1.7 lues dans la fiche : complement de glossarykit (glossaire general) par les termes du projet, controle par spellkit, partage par locexportkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "termbasekit"
 $Classe = "Termbase"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/term_base.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/term_base.gd"
 $NomFichierGd = "termbasekit.gd"
 $NomFichierTest = "termbasekit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/term_base.gd - kit termbasekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/term_base.gd - kit termbasekit - v1.7
 _T_# base de termes : termes du domaine, interdits, preferes, controle des traductions, rapport
 _T_# Volet 13, lot 122 : localisation v3 - texte et formats
 _T_# Termbase - TOOLs : termbase_set, termbase_check - plafond 256 entrees - longueur max 128

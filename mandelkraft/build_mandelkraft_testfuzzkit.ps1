@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 80/100 - lot 8
 # build_mandelkraft_testfuzzkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : TestFuzz - fichier : ai/tools/test_fuzz.gd
+# Classe : TestFuzz - fichier : addons/mandelkrafter/ai/tools/test_fuzz.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_testfuzzkit'
 $NomFichierGD = 'test_fuzz.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('test_fuzz.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

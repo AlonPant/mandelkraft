@@ -6,7 +6,7 @@
 # ============================================================
 # Role : temps de chargement ; mesure declaree du chargement des scenes ; seuils ; rapport
 # Fichiers generes :
-#   - ai/tools/scene_load.gd (SceneLoad, class_name SceneLoadKit)
+#   - addons/mandelkrafter/ai/tools/scene_load.gd (SceneLoad, class_name SceneLoadKit)
 #   - tests/sceneloadkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : sceneload_measure, sceneload_report
 # Commande : /sceneload
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("mesure declaree du chargement des scenes ; seuils ; rapport")
 	lignes.append("mesure via sceneload_measure : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /sceneload ; fichiers : ai/tools/scene_load.gd et tests/sceneloadkit_test.gd")
+	lignes.append("commande /sceneload ; fichiers : addons/mandelkrafter/ai/tools/scene_load.gd et tests/sceneloadkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/scene_load.gd", "tests/sceneloadkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/scene_load.gd", "tests/sceneloadkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/scene_load.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/scene_load.gd" $core
 Write-FileUtf8 "tests/sceneloadkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/scene_load.gd", "tests/sceneloadkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/scene_load.gd", "tests/sceneloadkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -21,7 +21,7 @@
 #        if not bool(pd_res.get("ok", false)):
 #            return "ERROR: " + String(pd_res.get("error", ""))
 #        return "OK: " + String(pd_res.get("resultat", ""))
-#    "poisson_rand": (meme pattern avec ai/tools/poisson_rand.gd)
+#    "poisson_rand": (meme pattern avec addons/mandelkrafter/ai/tools/poisson_rand.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_poissonkit-v1-0"

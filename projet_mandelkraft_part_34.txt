@@ -33815,7 +33815,7 @@ Write-Host ("verification OK - 2 fichiers - kit 17829 lot 1783 volet 179 : " + $
 # ========================================
 # Mandelkraft - volet 15 - kit 1455/1500 - lot 146
 # build_mandelkraft_citetrackkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : CiteTrack - fichier : ai/core/cite_track.gd
+# Classe : CiteTrack - fichier : addons/mandelkrafter/ai/core/cite_track.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -33830,7 +33830,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_citetrackkit'
 $NomFichierGD = 'cite_track.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('cite_track.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -70082,7 +70082,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_clarifloopkit'
 $NomFichierGD = 'clarifloop.gd'
-$CheminGD = Join-Path $Repertoire 'ai/questions'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/questions'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('clarifloop.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -70507,7 +70507,7 @@ exit 0
 # ============================================================
 # Role : questions de clarification ; ambiguites detectees dans un brief (termes non definis, criteres absents) ; liste bornee
 # Fichiers generes :
-#   - ai/core/clarify.gd (Clarify, class_name ClarifyKit)
+#   - addons/mandelkrafter/ai/core/clarify.gd (Clarify, class_name ClarifyKit)
 #   - tests/clarifykit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : clarify_ask, clarify_resolve
 # Commande : /clarify
@@ -70813,11 +70813,11 @@ func explique() -> Array:
 	lignes.append("ambiguites detectees dans un brief (termes non definis, criteres absents) ; liste bornee")
 	lignes.append("enregistre via clarify_ask : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /clarify ; fichiers : ai/core/clarify.gd et tests/clarifykit_test.gd")
+	lignes.append("commande /clarify ; fichiers : addons/mandelkrafter/ai/core/clarify.gd et tests/clarifykit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/clarify.gd", "tests/clarifykit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/clarify.gd", "tests/clarifykit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -70907,12 +70907,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/clarify.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/clarify.gd" $core
 Write-FileUtf8 "tests/clarifykit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/clarify.gd", "tests/clarifykit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/clarify.gd", "tests/clarifykit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -80448,7 +80448,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_clartekit'
 $NomFichierGD = 'clarte.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('clarte.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -86013,7 +86013,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ClassNameReg = @'
-# ai/tools/classname_reg.gd - classe ClassNameReg - Kit 468 classnameregkit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
+# addons/mandelkrafter/ai/tools/classname_reg.gd - classe ClassNameReg - Kit 468 classnameregkit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
 # class_name : fichier -> nom ; unicite, collisions autoloads, convention PascalCase, lecture seule.
 class_name ClassNameReg
 extends RefCounted

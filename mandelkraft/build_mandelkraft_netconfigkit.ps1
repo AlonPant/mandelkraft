@@ -26,7 +26,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NetConfig = @'
-# ai/core/net_config.gd - classe NetConfig - Kit 447 netconfigkit - lot 45 - RESEAU LOCAL V3 - v1-2
+# addons/mandelkrafter/ai/core/net_config.gd - classe NetConfig - Kit 447 netconfigkit - lot 45 - RESEAU LOCAL V3 - v1-2
 # configuration centralisee : cles reseau, validation (endpoint non vide, port 1-65535, timeout > 0).
 class_name NetConfig
 extends RefCounted

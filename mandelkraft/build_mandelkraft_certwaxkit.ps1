@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_certwaxkit'
 $NomFichierGD = 'certwax.gd'
-$CheminGD = Join-Path $Repertoire 'sec/certs'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/certs'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('certwax.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 14 - kit 1329/1400 - lot 133
 # build_mandelkraft_mimetypekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Mimetype - fichier : ai/tools/mimetype.gd
+# Classe : Mimetype - fichier : addons/mandelkrafter/ai/tools/mimetype.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_mimetypekit'
 $NomFichierGD = 'mimetype.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('mimetype.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

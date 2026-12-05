@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 78/100 - lot 8
 # build_mandelkraft_refactorkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : Refactor - fichier : ai/core/refactor.gd
+# Classe : Refactor - fichier : addons/mandelkrafter/ai/core/refactor.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_refactorkit'
 $NomFichierGD = 'refactor.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('refactor.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

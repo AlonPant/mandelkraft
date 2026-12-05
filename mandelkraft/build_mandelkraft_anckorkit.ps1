@@ -6,7 +6,7 @@
 # ============================================================
 # Role : ancres de contexte ; passages declares jamais evictes (contraintes, decisions, criteres) ; liste plafonnee
 # Fichiers generes :
-#   - ai/core/anchor.gd (Anchor, class_name AnchorKit)
+#   - addons/mandelkrafter/ai/core/anchor.gd (Anchor, class_name AnchorKit)
 #   - tests/anckorkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : anchor_add, anchor_list
 # Commande : /anchor
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("passages declares jamais evictes (contraintes, decisions, criteres) ; liste plafonnee")
 	lignes.append("epingle via anchor_add : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /anchor ; fichiers : ai/core/anchor.gd et tests/anckorkit_test.gd")
+	lignes.append("commande /anchor ; fichiers : addons/mandelkrafter/ai/core/anchor.gd et tests/anckorkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/anchor.gd", "tests/anckorkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/anchor.gd", "tests/anckorkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/anchor.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/anchor.gd" $core
 Write-FileUtf8 "tests/anckorkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/anchor.gd", "tests/anckorkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/anchor.gd", "tests/anckorkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

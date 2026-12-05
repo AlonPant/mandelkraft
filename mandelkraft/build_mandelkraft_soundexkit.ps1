@@ -18,7 +18,7 @@
 #        if not bool(sx_res.get("ok", false)):
 #            return "ERROR: " + String(sx_res.get("error", ""))
 #        return "OK: " + String(sx_res.get("resultat", ""))
-#    "name_dedupe": (même pattern avec ai/tools/name_dedupe.gd)
+#    "name_dedupe": (même pattern avec addons/mandelkrafter/ai/tools/name_dedupe.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_soundexkit-v1-0"

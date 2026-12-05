@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 15 - kit 1443/1500 - lot 145
 # build_mandelkraft_hoverphyskit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : HoverPhys - fichier : ai/core/hover_phys.gd
+# Classe : HoverPhys - fichier : addons/mandelkrafter/ai/core/hover_phys.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_hoverphyskit'
 $NomFichierGD = 'hover_phys.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('hover_phys.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

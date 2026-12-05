@@ -2,7 +2,7 @@
 # build_mandelkraft_translmemkit.ps1 v1.7 - localisation v3 - texte et formats
 # Fiche 1215 - lot 122. memoire de traduction : segments traduits, correspondances exactes et partielles, reutilisation locale, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : TranslMem (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/transl_mem.gd
+# Classe GDScript : TranslMem (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/transl_mem.gd
 # Evolutions v1.7 lues dans la fiche : complement de glossarykit (glossaire) par la memoire de segments, recherche par ftindexkit, stockage local user:// selon les conventions
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "translmemkit"
 $Classe = "TranslMem"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/transl_mem.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/transl_mem.gd"
 $NomFichierGd = "translmemkit.gd"
 $NomFichierTest = "translmemkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/transl_mem.gd - kit translmemkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/transl_mem.gd - kit translmemkit - v1.7
 _T_# memoire de traduction : segments traduits, correspondances exactes et partielles, reutilisation locale, rapport
 _T_# Volet 13, lot 122 : localisation v3 - texte et formats
 _T_# TranslMem - TOOLs : translmem_add, translmem_lookup - plafond 256 entrees - longueur max 128

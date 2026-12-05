@@ -2,7 +2,7 @@
 # build_mandelkraft_obsdrillkit.ps1 v1.7 - observabilite locale - tableaux de bord
 # Fiche 1260 - lot 126. drill observabilite : pannes simulees, alertes attendues, delais de detection, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : ObsDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/obs_drill.gd
+# Classe GDScript : ObsDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/obs_drill.gd
 # Evolutions v1.7 lues dans la fiche : drills sur le principe de netdrillkit et breachdrillkit, pannes par faultinjectkit, detection par watchdogkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "obsdrillkit"
 $Classe = "ObsDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/obs_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/obs_drill.gd"
 $NomFichierGd = "obsdrillkit.gd"
 $NomFichierTest = "obsdrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/obs_drill.gd - kit obsdrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/obs_drill.gd - kit obsdrillkit - v1.7
 _T_# drill observabilite : pannes simulees, alertes attendues, delais de detection, rapport
 _T_# Volet 13, lot 126 : observabilite locale - tableaux de bord
 _T_# ObsDrill - TOOLs : obsdrill_run, obsdrill_report - plafond 128 entrees - longueur max 128

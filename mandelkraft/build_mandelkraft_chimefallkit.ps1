@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chimefallkit'
 $NomFichierGD = 'chimefall.gd'
-$CheminGD = Join-Path $Repertoire 'physjeux/sons'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/physjeux/sons'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chimefall.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -10,7 +10,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DrawCallAudit = @'
-# ai/tools/drawcall_audit.gd - classe DrawCallAudit - Kit 888 drawcallauditkit - lot 89 - RUNTIME - v9-888
+# addons/mandelkrafter/ai/tools/drawcall_audit.gd - classe DrawCallAudit - Kit 888 drawcallauditkit - lot 89 - RUNTIME - v9-888
 # # audit des draw calls : comptage par scene declaree, valeurs
 # # aberrantes, recommandations, rapport, tout en local, sans
 # # reseau.

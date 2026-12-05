@@ -2,7 +2,7 @@
 # build_mandelkraft_charterevkit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1293 - lot 130. evolution de la charte : revisions, votes locaux, historique, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : CharterEv (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/charter_ev.gd
+# Classe GDScript : CharterEv (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/charter_ev.gd
 # Evolutions v1.7 lues dans la fiche : complement de chartekit (charte) par les revisions, historique par decisionlogkit, principes par principleskit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "charterevkit"
 $Classe = "CharterEv"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/charter_ev.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/charter_ev.gd"
 $NomFichierGd = "charterevkit.gd"
 $NomFichierTest = "charterevkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/charter_ev.gd - kit charterevkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/charter_ev.gd - kit charterevkit - v1.7
 _T_# evolution de la charte : revisions, votes locaux, historique, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# CharterEv - TOOLs : charterev_propose, charterev_report - plafond 256 entrees - longueur max 128

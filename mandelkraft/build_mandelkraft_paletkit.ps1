@@ -16,7 +16,7 @@
 #        if not bool(pe_res.get("ok", false)):
 #            return "ERROR: " + String(pe_res.get("error", ""))
 #        return "OK: " + String(pe_res.get("resultat", ""))
-#    "palette_export": (même pattern avec ai/tools/palette_export.gd)
+#    "palette_export": (même pattern avec addons/mandelkrafter/ai/tools/palette_export.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_paletkit-v1-0"

@@ -16616,7 +16616,7 @@ Write-Host "monolithe gouvernailsealkit termine : gouvernailsealkit r3 13900 (ki
 # ========================================
 # Mandelkraft - volet 15 - kit 1491/1500 - lot 150
 # build_mandelkraft_govcalkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : GovCal - fichier : ai/tools/gov_cal.gd
+# Classe : GovCal - fichier : addons/mandelkrafter/ai/tools/gov_cal.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16631,7 +16631,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_govcalkit'
 $NomFichierGD = 'gov_cal.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gov_cal.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -17023,7 +17023,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GovGen = @'
-# ai/core/govgenkit.gd - classe GovGen - govgenkit - PILOTAGE - v18b-2890
+# addons/mandelkrafter/ai/core/govgenkit.gd - classe GovGen - govgenkit - PILOTAGE - v18b-2890
 # PILOTAGE : metier historique conserve en classe interne MetierGovGen,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -17564,7 +17564,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/govgenkit.gd" $GovGen
+Write-FileUtf8 "addons/mandelkrafter/ai/core/govgenkit.gd" $GovGen
 Write-FileUtf8 "tests/govgenkit_test.gd" $GovGenTest
 
 $AllScripts = @($GovGen, $GovGenTest); $problemes = 0
@@ -17603,7 +17603,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_govmetricskit'
 $NomFichierGD = 'gov_metrics.gd'
-$CheminGD = Join-Path $Repertoire 'gov/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('gov_metrics.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -18019,7 +18019,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_govmirrorkit'
 $NomFichierGD = 'govmirror.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('govmirror.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -18454,7 +18454,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_govoralkit'
 $NomFichierGD = 'govoral.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan2500'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan2500'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('govoral.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -18889,7 +18889,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_govpulsekit'
 $NomFichierGD = 'govpulse.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('govpulse.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -19324,7 +19324,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_govscalekit'
 $NomFichierGD = 'govscale.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('govscale.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -19759,7 +19759,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_govscorekit'
 $NomFichierGD = 'govscore.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan2400'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan2400'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('govscore.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -20184,7 +20184,7 @@ exit 0
 # ============================================================
 # Role : rapport de gouvernance ; conformite declaree (standards, regles) ; dettes ouvertes ; risques courants ; synthese
 # Fichiers generes :
-#   - ai/tools/gov_report.gd (GovReport, class_name GovReportKit)
+#   - addons/mandelkrafter/ai/tools/gov_report.gd (GovReport, class_name GovReportKit)
 #   - tests/govsreportkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : govsreport_run, govsreport_show
 # Commande : /govreport
@@ -20484,11 +20484,11 @@ func explique() -> Array:
 	lignes.append("conformite declaree (standards, regles) ; dettes ouvertes ; risques courants ; synthese")
 	lignes.append("inscrit via govsreport_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /govreport ; fichiers : ai/tools/gov_report.gd et tests/govsreportkit_test.gd")
+	lignes.append("commande /govreport ; fichiers : addons/mandelkrafter/ai/tools/gov_report.gd et tests/govsreportkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/gov_report.gd", "tests/govsreportkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/gov_report.gd", "tests/govsreportkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -20578,12 +20578,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/gov_report.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/gov_report.gd" $core
 Write-FileUtf8 "tests/govsreportkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/gov_report.gd", "tests/govsreportkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/gov_report.gd", "tests/govsreportkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
@@ -20619,7 +20619,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_govtrendkit'
 $NomFichierGD = 'govtrend.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('govtrend.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -21041,7 +21041,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_grandauditkit'
 $NomFichierGD = 'grandaudit.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan2500'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan2500'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('grandaudit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -26606,7 +26606,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GrantLog = @'
-# ai/core/grantlogkit.gd - classe GrantLog - grantlogkit - OUTILS - v18b-2831
+# addons/mandelkrafter/ai/core/grantlogkit.gd - classe GrantLog - grantlogkit - OUTILS - v18b-2831
 # OUTILS : metier historique conserve en classe interne MetierGrantLog,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -27147,7 +27147,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/grantlogkit.gd" $GrantLog
+Write-FileUtf8 "addons/mandelkrafter/ai/core/grantlogkit.gd" $GrantLog
 Write-FileUtf8 "tests/grantlogkit_test.gd" $GrantLogTest
 
 $AllScripts = @($GrantLog, $GrantLogTest); $problemes = 0
@@ -27180,7 +27180,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GraphDiff = @'
-# ai/tools/graph_diff.gd - classe GraphDiff - Kit 849 graphdiffkit - lot 85 - DONNEES - v9-849
+# addons/mandelkrafter/ai/tools/graph_diff.gd - classe GraphDiff - Kit 849 graphdiffkit - lot 85 - DONNEES - v9-849
 # # differences de graphes : comparaison de deux versions (noeuds
 # # et liens ajoutes, retires, modifies), rapport, tout en local,
 # # sans reseau.
@@ -27496,7 +27496,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GraphExport = @'
-# ai/tools/graph_export.gd - classe GraphExport - Kit 850 graphexportkit - lot 85 - DONNEES - v9-850
+# addons/mandelkrafter/ai/tools/graph_export.gd - classe GraphExport - Kit 850 graphexportkit - lot 85 - DONNEES - v9-850
 # # export de graphe : formats declares (json, csv, dot),
 # # filtrage par type, plafonds de taille, rapport, tout en local,
 # # sans reseau.
@@ -27805,7 +27805,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GraphLayout = @'
-# ai/core/graph_layout.gd - classe GraphLayout - Kit 846 graphlayoutkit - lot 85 - DONNEES - v9-846
+# addons/mandelkrafter/ai/core/graph_layout.gd - classe GraphLayout - Kit 846 graphlayoutkit - lot 85 - DONNEES - v9-846
 # # mise en page de graphe : disposition force simple et
 # # deterministe, plafonds d iterations, export de coordonnees,
 # # rapport, tout en local, sans reseau.
@@ -28122,7 +28122,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GraphQuery = @'
-# ai/tools/graph_query.gd - classe GraphQuery - Kit 845 graphquerykit - lot 85 - DONNEES - v9-845
+# addons/mandelkrafter/ai/tools/graph_query.gd - classe GraphQuery - Kit 845 graphquerykit - lot 85 - DONNEES - v9-845
 # # requetes de graphe : motifs declares (noeuds, liens,
 # # profondeur), correspondances, pagination, resultats plafonnes,
 # # rapport, tout en local, sans reseau.
@@ -28446,7 +28446,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GraphRank = @'
-# ai/core/graph_rank.gd - classe GraphRank - Kit 847 graphrankkit - lot 85 - DONNEES - v9-847
+# addons/mandelkrafter/ai/core/graph_rank.gd - classe GraphRank - Kit 847 graphrankkit - lot 85 - DONNEES - v9-847
 # # classement de graphe : importance des noeuds (degre,
 # # PageRank simple), top N plafonne, historique des classements,
 # # rapport, tout en local, sans reseau.
@@ -28768,7 +28768,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $GraphStore = @'
-# ai/core/graph_store.gd - classe GraphStore - Kit 841 graphstorekit - lot 85 - DONNEES - v9-841
+# addons/mandelkrafter/ai/core/graph_store.gd - classe GraphStore - Kit 841 graphstorekit - lot 85 - DONNEES - v9-841
 # # stockage de graphe : noeuds et liens persistes, index par
 # # type, transactions simples, plafonds, rapport, tout en local,
 # # sans reseau.
@@ -44445,7 +44445,7 @@ Write-Host ("verification OK - 2 fichiers - kit 14756 lot 1476 volet 148 : " + $
 # build_mandelkraft_gravdrillkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1240 - lot 124. drill antigravite : scenes de charge, milliers de corps, chutes de FPS, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : GravDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/grav_drill.gd
+# Classe GDScript : GravDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/grav_drill.gd
 # Evolutions v1.7 lues dans la fiche : complement de physreplaykit (rejeux) par la charge, drills sur le principe de loopdrillkit, budgets par physbudgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -44456,7 +44456,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "gravdrillkit"
 $Classe = "GravDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/grav_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/grav_drill.gd"
 $NomFichierGd = "gravdrillkit.gd"
 $NomFichierTest = "gravdrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -44495,7 +44495,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/grav_drill.gd - kit gravdrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/grav_drill.gd - kit gravdrillkit - v1.7
 _T_# drill antigravite : scenes de charge, milliers de corps, chutes de FPS, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# GravDrill - TOOLs : gravdrill_run, gravdrill_report - plafond 128 entrees - longueur max 128
@@ -50425,7 +50425,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15574 lot 1558 volet 156 : " + $
 # build_mandelkraft_gravitywellkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1232 - lot 124. puits de gravite : attracteurs ponctuels, orbites, plafonds de force, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : GravityWell (RefCounted, type strict, zero walrus). Fichier genere : ai/core/gravity_well.gd
+# Classe GDScript : GravityWell (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/gravity_well.gd
 # Evolutions v1.7 lues dans la fiche : complement de gravfieldkit (champs continus) par les puits, attracteurs du cahier des charges, budgets par physbudgetkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -50436,7 +50436,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "gravitywellkit"
 $Classe = "GravityWell"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/gravity_well.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/gravity_well.gd"
 $NomFichierGd = "gravitywellkit.gd"
 $NomFichierTest = "gravitywellkit_test.gd"
 $RepertoireTst = "tests"
@@ -50475,7 +50475,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/gravity_well.gd - kit gravitywellkit - v1.7
+_T_# addons/mandelkrafter/ai/core/gravity_well.gd - kit gravitywellkit - v1.7
 _T_# puits de gravite : attracteurs ponctuels, orbites, plafonds de force, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# GravityWell - TOOLs : gravitywell_set, gravitywell_report - plafond 256 entrees - longueur max 128
@@ -51233,7 +51233,7 @@ exit 0
 # build_mandelkraft_gravpaintkit.ps1 v1.7 - simulation antigravite v2 - champs et forces
 # Fiche 1231 - lot 124. peinture de gravite : pinceaux de champs, intensites, fusion, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : GravPaint (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/grav_paint.gd
+# Classe GDScript : GravPaint (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/grav_paint.gd
 # Evolutions v1.7 lues dans la fiche : complement de gravfieldkit (champs) par l'edition, zones par gravzonekit, debug par gravdebugkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -51244,7 +51244,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "gravpaintkit"
 $Classe = "GravPaint"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/grav_paint.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/grav_paint.gd"
 $NomFichierGd = "gravpaintkit.gd"
 $NomFichierTest = "gravpaintkit_test.gd"
 $RepertoireTst = "tests"
@@ -51283,7 +51283,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/grav_paint.gd - kit gravpaintkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/grav_paint.gd - kit gravpaintkit - v1.7
 _T_# peinture de gravite : pinceaux de champs, intensites, fusion, rapport
 _T_# Volet 13, lot 124 : simulation antigravite v2 - champs et forces
 _T_# GravPaint - TOOLs : gravpaint_paint, gravpaint_report - plafond 256 entrees - longueur max 128
@@ -52072,7 +52072,7 @@ exit 0
 #        if not bool(ge_res.get("ok", false)):
 #            return "ERROR: " + String(ge_res.get("error", ""))
 #        return "OK: " + String(ge_res.get("resultat", ""))
-#    "gray_decode": (meme pattern avec ai/tools/gray_decode.gd)
+#    "gray_decode": (meme pattern avec addons/mandelkrafter/ai/tools/gray_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_graykit-v1-0"

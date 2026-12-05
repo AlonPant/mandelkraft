@@ -6,7 +6,7 @@
 # ============================================================
 # Role : echappements ; echappement et desechappement declares par format (JSON, regex, glob, shell)
 # Fichiers generes :
-#   - ai/tools/escape.gd (Escape, class_name EscapeKit)
+#   - addons/mandelkrafter/ai/tools/escape.gd (Escape, class_name EscapeKit)
 #   - tests/escapekit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : escape_encode, escape_decode
 # Commande : /escape
@@ -336,11 +336,11 @@ func explique() -> Array:
 	lignes.append("echappement et desechappement declares par format (JSON, regex, glob, shell)")
 	lignes.append("echappe via escape_encode : effectue l action principale du kit sur ses arguments")
 	lignes.append("traite la demande declaree puis restitue le resultat du kit")
-	lignes.append("commande /escape ; fichiers : ai/tools/escape.gd et tests/escapekit_test.gd")
+	lignes.append("commande /escape ; fichiers : addons/mandelkrafter/ai/tools/escape.gd et tests/escapekit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/escape.gd", "tests/escapekit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/escape.gd", "tests/escapekit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -430,12 +430,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/escape.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/escape.gd" $core
 Write-FileUtf8 "tests/escapekit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/escape.gd", "tests/escapekit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/escape.gd", "tests/escapekit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

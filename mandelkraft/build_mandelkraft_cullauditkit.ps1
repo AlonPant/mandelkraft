@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 982/1000 - lot 99
 # build_mandelkraft_cullauditkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : CullAudit - fichier : ai/tools/cull_audit.gd
+# Classe : CullAudit - fichier : addons/mandelkrafter/ai/tools/cull_audit.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_cullauditkit'
 $NomFichierGD = 'cull_audit.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('cull_audit.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

@@ -4318,7 +4318,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ChantierCheck = @'
-# gov/parc/chantier_check.gd - classe ChantierCheck - Kit 1798 chantiercheckkit - lot 180 - GOUVERNANCE - v18b-2797
+# addons/mandelkrafter/gov/parc/chantier_check.gd - classe ChantierCheck - Kit 1798 chantiercheckkit - lot 180 - GOUVERNANCE - v18b-2797
 # # notation des items puis selection de la tete de liste (plafond
 # # CIBLE) ; recalcul pur a chaque appel, aucune donnee externe, aucun reseau.
 # v18b-2797 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -4877,7 +4877,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "gov/parc/chantier_check.gd" $ChantierCheck
+Write-FileUtf8 "addons/mandelkrafter/gov/parc/chantier_check.gd" $ChantierCheck
 Write-FileUtf8 "tests/chantiercheckkit_test.gd" $ChantierCheckTest
 
 $AllScripts = @($ChantierCheck, $ChantierCheckTest); $problemes = 0
@@ -4914,7 +4914,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chantledgerkit'
 $NomFichierGD = 'chantledger.gd'
-$CheminGD = Join-Path $Repertoire 'orch/chant'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/orch/chant'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chantledger.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -5349,7 +5349,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chantlintkit'
 $NomFichierGD = 'chantlint.gd'
-$CheminGD = Join-Path $Repertoire 'orch/chant'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/orch/chant'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chantlint.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -5784,7 +5784,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chantplankit'
 $NomFichierGD = 'chantplan.gd'
-$CheminGD = Join-Path $Repertoire 'orch/chant'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/orch/chant'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chantplan.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -11339,7 +11339,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chantsharekit'
 $NomFichierGD = 'chantshare.gd'
-$CheminGD = Join-Path $Repertoire 'orch/chant'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/orch/chant'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chantshare.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -11774,7 +11774,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chantviewkit'
 $NomFichierGD = 'chantview.gd'
-$CheminGD = Join-Path $Repertoire 'orch/chant'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/orch/chant'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chantview.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -12209,7 +12209,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ChaosDrillKit = @'
-# ai/core/chaosdrillkit.gd - classe ChaosDrillKit - chaosdrillkit - QUALITE ET SECURITE - v18b-2689
+# addons/mandelkrafter/ai/core/chaosdrillkit.gd - classe ChaosDrillKit - chaosdrillkit - QUALITE ET SECURITE - v18b-2689
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierChaosDrillKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -13441,7 +13441,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/chaosdrillkit.gd" $ChaosDrillKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/chaosdrillkit.gd" $ChaosDrillKit
 Write-FileUtf8 "tests/chaosdrillkit_test.gd" $ChaosDrillKitTest
 
 $AllScripts = @($ChaosDrillKit, $ChaosDrillKitTest); $problemes = 0
@@ -13477,7 +13477,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ChaosKit = @'
-# ai/core/chaoskit.gd - classe ChaosKit - chaoskit - QUALITE ET SECURITE - v18b-1080
+# addons/mandelkrafter/ai/core/chaoskit.gd - classe ChaosKit - chaoskit - QUALITE ET SECURITE - v18b-1080
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierChaosKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -14015,7 +14015,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/chaoskit.gd" $ChaosKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/chaoskit.gd" $ChaosKit
 Write-FileUtf8 "tests/chaoskit_test.gd" $ChaosKitTest
 
 $AllScripts = @($ChaosKit, $ChaosKitTest); $problemes = 0
@@ -14050,7 +14050,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ChaosPlanKit = @'
-# ai/core/chaosplankit.gd - classe ChaosPlanKit - chaosplankit - QUALITE ET SECURITE - v18b-2680
+# addons/mandelkrafter/ai/core/chaosplankit.gd - classe ChaosPlanKit - chaosplankit - QUALITE ET SECURITE - v18b-2680
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierChaosPlanKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -15229,7 +15229,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/chaosplankit.gd" $ChaosPlanKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/chaosplankit.gd" $ChaosPlanKit
 Write-FileUtf8 "tests/chaosplankit_test.gd" $ChaosPlanKitTest
 
 $AllScripts = @($ChaosPlanKit, $ChaosPlanKitTest); $problemes = 0
@@ -15268,7 +15268,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ChaosReportKit = @'
-# ai/core/chaosreportkit.gd - classe ChaosReportKit - chaosreportkit - QUALITE ET SECURITE - v18b-2688
+# addons/mandelkrafter/ai/core/chaosreportkit.gd - classe ChaosReportKit - chaosreportkit - QUALITE ET SECURITE - v18b-2688
 # QUALITE ET SECURITE : metier historique conserve en classe interne MetierChaosReportKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -16447,7 +16447,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/chaosreportkit.gd" $ChaosReportKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/chaosreportkit.gd" $ChaosReportKit
 Write-FileUtf8 "tests/chaosreportkit_test.gd" $ChaosReportKitTest
 
 $AllScripts = @($ChaosReportKit, $ChaosReportKitTest); $problemes = 0
@@ -50863,7 +50863,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Charmap = @'
-# ai/core/charmapkit.gd - classe Charmap - charmapkit - DONNEES - v18b-1081
+# addons/mandelkrafter/ai/core/charmapkit.gd - classe Charmap - charmapkit - DONNEES - v18b-1081
 # DONNEES : metier historique conserve en classe interne MetierCharmap,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -51485,7 +51485,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/charmapkit.gd" $Charmap
+Write-FileUtf8 "addons/mandelkrafter/ai/core/charmapkit.gd" $Charmap
 Write-FileUtf8 "tests/charmapkit_test.gd" $CharmapTest
 
 $AllScripts = @($Charmap, $CharmapTest); $problemes = 0
@@ -66895,7 +66895,7 @@ Write-Host "monolithe charruesealkit termine : charruesealkit r3 10591 (kit 9592
 # ========================================
 # Mandelkraft - volet 14 - kit 1312/1400 - lot 132
 # build_mandelkraft_chartbarkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ChartBar - fichier : ai/tools/chart_bar.gd
+# Classe : ChartBar - fichier : addons/mandelkrafter/ai/tools/chart_bar.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -66910,7 +66910,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chartbarkit'
 $NomFichierGD = 'chart_bar.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chart_bar.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -67287,7 +67287,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1320/1400 - lot 132
 # build_mandelkraft_chartdrillkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ChartDrill - fichier : ai/tools/chart_drill.gd
+# Classe : ChartDrill - fichier : addons/mandelkrafter/ai/tools/chart_drill.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -67302,7 +67302,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chartdrillkit'
 $NomFichierGD = 'chart_drill.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chart_drill.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -67688,7 +67688,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Charte = @'
-# ai/core/charte.gd - classe Charte - Kit 897 chartekit - lot 90 - GOUVERNANCE - v9-897
+# addons/mandelkrafter/ai/core/charte.gd - classe Charte - Kit 897 chartekit - lot 90 - GOUVERNANCE - v9-897
 # # charte du projet : principes declares (qualite, securite,
 # # style), consultation, version, conformite declaree, rapport,
 # # tout en local, sans reseau.
@@ -67983,7 +67983,7 @@ Write-Host "[CHARTE] v9-897 termine : module + test + verification OK - 14 tests
 # build_mandelkraft_charterevkit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1293 - lot 130. evolution de la charte : revisions, votes locaux, historique, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : CharterEv (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/charter_ev.gd
+# Classe GDScript : CharterEv (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/charter_ev.gd
 # Evolutions v1.7 lues dans la fiche : complement de chartekit (charte) par les revisions, historique par decisionlogkit, principes par principleskit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -67994,7 +67994,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "charterevkit"
 $Classe = "CharterEv"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/charter_ev.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/charter_ev.gd"
 $NomFichierGd = "charterevkit.gd"
 $NomFichierTest = "charterevkit_test.gd"
 $RepertoireTst = "tests"
@@ -68033,7 +68033,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/charter_ev.gd - kit charterevkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/charter_ev.gd - kit charterevkit - v1.7
 _T_# evolution de la charte : revisions, votes locaux, historique, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# CharterEv - TOOLs : charterev_propose, charterev_report - plafond 256 entrees - longueur max 128
@@ -68820,7 +68820,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chartersynckit'
 $NomFichierGD = 'charter_sync.gd'
-$CheminGD = Join-Path $Repertoire 'gov/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('charter_sync.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -69221,7 +69221,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1318/1400 - lot 132
 # build_mandelkraft_chartexportkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ChartExport - fichier : ai/tools/chart_export.gd
+# Classe : ChartExport - fichier : addons/mandelkrafter/ai/tools/chart_export.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -69236,7 +69236,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chartexportkit'
 $NomFichierGD = 'chart_export.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chart_export.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -69613,7 +69613,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1311/1400 - lot 132
 # build_mandelkraft_chartlinekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ChartLine - fichier : ai/tools/chart_line.gd
+# Classe : ChartLine - fichier : addons/mandelkrafter/ai/tools/chart_line.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -69628,7 +69628,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chartlinekit'
 $NomFichierGD = 'chart_line.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chart_line.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -70005,7 +70005,7 @@ exit 0
 # ========================================
 # Mandelkraft - volet 14 - kit 1313/1400 - lot 132
 # build_mandelkraft_chartpiekit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : ChartPie - fichier : ai/tools/chart_pie.gd
+# Classe : ChartPie - fichier : addons/mandelkrafter/ai/tools/chart_pie.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -70020,7 +70020,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_chartpiekit'
 $NomFichierGD = 'chart_pie.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('chart_pie.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

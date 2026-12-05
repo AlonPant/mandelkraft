@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 10 - kit 967/1000 - lot 97
 # build_mandelkraft_smokeregkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : SmokeReg - fichier : ai/tools/smoke_reg.gd
+# Classe : SmokeReg - fichier : addons/mandelkrafter/ai/tools/smoke_reg.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_smokeregkit'
 $NomFichierGD = 'smoke_reg.gd'
-$CheminGD = Join-Path $Repertoire 'ai/tools'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/tools'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('smoke_reg.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

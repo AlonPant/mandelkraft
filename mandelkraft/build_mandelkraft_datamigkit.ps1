@@ -13,7 +13,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $DataMig = @'
-# ai/core/datamigkit.gd - classe DataMig - datamigkit - DONNEES - v18b-1114
+# addons/mandelkrafter/ai/core/datamigkit.gd - classe DataMig - datamigkit - DONNEES - v18b-1114
 # DONNEES : metier historique conserve en classe interne MetierDataMig,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -603,7 +603,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/datamigkit.gd" $DataMig
+Write-FileUtf8 "addons/mandelkrafter/ai/core/datamigkit.gd" $DataMig
 Write-FileUtf8 "tests/datamigkit_test.gd" $DataMigTest
 
 $AllScripts = @($DataMig, $DataMigTest); $problemes = 0

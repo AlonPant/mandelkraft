@@ -2,7 +2,7 @@
 # build_mandelkraft_auditcyclekit.ps1 v1.7 - gouvernance - longevite et bilan 1300
 # Fiche 1294 - lot 130. cycle d'audit : perimetre, preuves, constats, plan d'action, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AuditCycle (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/audit_cycle.gd
+# Classe GDScript : AuditCycle (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/audit_cycle.gd
 # Evolutions v1.7 lues dans la fiche : complement de govauditkit (audits) par le cycle, constats par debttrackerkit, actions par agenttaskboardkit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "auditcyclekit"
 $Classe = "AuditCycle"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/audit_cycle.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/audit_cycle.gd"
 $NomFichierGd = "auditcyclekit.gd"
 $NomFichierTest = "auditcyclekit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/audit_cycle.gd - kit auditcyclekit - v1.7
+_T_# addons/mandelkrafter/ai/tools/audit_cycle.gd - kit auditcyclekit - v1.7
 _T_# cycle d'audit : perimetre, preuves, constats, plan d'action, rapport
 _T_# Volet 13, lot 130 : gouvernance - longevite et bilan 1300
 _T_# AuditCycle - TOOLs : auditcycle_run, auditcycle_report - plafond 128 entrees - longueur max 128

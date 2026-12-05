@@ -1,7 +1,7 @@
 # ========================================
 # Mandelkraft - volet 1 - kit 48/100 - lot 5
 # build_mandelkraft_multimodelkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : MultiModel - fichier : ai/core/multi_model.gd
+# Classe : MultiModel - fichier : addons/mandelkrafter/ai/core/multi_model.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -16,7 +16,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_multimodelkit'
 $NomFichierGD = 'multi_model.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('multi_model.md')
 $CheminLogs = Join-Path $Repertoire 'logs'

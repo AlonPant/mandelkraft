@@ -9,7 +9,7 @@
 #        0.25, arrondi au pas le plus proche, conversion en taille
 #        pixels (base 16), historique plafonne des changements.
 # Fichiers generes :
-#   - ai/core/font_scale.gd    (FontScale, class_name FontscaleKit)
+#   - addons/mandelkrafter/ai/core/font_scale.gd    (FontScale, class_name FontscaleKit)
 #   - tests/font_scale_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : fontscale_regl, fontscale_pixels
 # Commande : /fontscale
@@ -111,7 +111,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "fontscalekit", "version": "1.3", "classe": "FontscaleKit", "fichiers": ["ai/core/font_scale.gd", "tests/font_scale_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "fontscalekit", "version": "1.3", "classe": "FontscaleKit", "fichiers": ["addons/mandelkrafter/ai/core/font_scale.gd", "tests/font_scale_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -224,12 +224,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/font_scale.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/font_scale.gd" $core
 Write-FileUtf8 "tests/font_scale_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/font_scale.gd", "tests/font_scale_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/font_scale.gd", "tests/font_scale_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

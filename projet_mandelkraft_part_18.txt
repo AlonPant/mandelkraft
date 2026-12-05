@@ -50071,7 +50071,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boussolekit'
 $NomFichierGD = 'boussole.gd'
-$CheminGD = Join-Path $Repertoire 'gov/bilan2500'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/gov/bilan2500'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boussole.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -79188,7 +79188,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_boxplotkit'
 $NomFichierGD = 'boxplot.gd'
-$CheminGD = Join-Path $Repertoire 'data/viz'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/data/viz'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('boxplot.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -89868,7 +89868,7 @@ Write-Host "monolithe braceletsealkit termine : braceletsealkit r3 10400 (kit 94
 # ========================================
 # Mandelkraft - volet 15 - kit 1401/1500 - lot 141
 # build_mandelkraft_bracketmatchkit.ps1 - socle v6.0 - genere, ne pas editer a la main
-# Classe : BracketMatch - fichier : ai/core/bracket_match.gd
+# Classe : BracketMatch - fichier : addons/mandelkrafter/ai/core/bracket_match.gd
 # ========================================
 param(
 	[switch]$Forcer,
@@ -89883,7 +89883,7 @@ Set-Location -LiteralPath $RacineSocleV6
 [System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_bracketmatchkit'
 $NomFichierGD = 'bracket_match.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bracket_match.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -90272,7 +90272,7 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $Bracketnav = @'
-# ai/core/bracketnavkit.gd - classe Bracketnav - bracketnavkit - INTERFACE - v18b-1068
+# addons/mandelkrafter/ai/core/bracketnavkit.gd - classe Bracketnav - bracketnavkit - INTERFACE - v18b-1068
 # INTERFACE : metier historique conserve en classe interne MetierBracketnav,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -90879,7 +90879,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/bracketnavkit.gd" $Bracketnav
+Write-FileUtf8 "addons/mandelkrafter/ai/core/bracketnavkit.gd" $Bracketnav
 Write-FileUtf8 "tests/bracketnavkit_test.gd" $BracketnavTest
 
 $AllScripts = @($Bracketnav, $BracketnavTest); $problemes = 0

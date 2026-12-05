@@ -2,7 +2,7 @@
 # build_mandelkraft_stepverifkit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1263 - lot 127. verification d'etape : criteres de sortie, preuves, refus de passer, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : StepVerif (RefCounted, type strict, zero walrus). Fichier genere : ai/core/step_verif.gd
+# Classe GDScript : StepVerif (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/step_verif.gd
 # Evolutions v1.7 lues dans la fiche : complement de verifierkit (sorties de modele) par les etapes, criteres par criteriakit, preuves par evidencekit
 param([switch]$Forcer, [switch]$Ollama)
 
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $NomKit = "stepverifkit"
 $Classe = "StepVerif"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/step_verif.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/step_verif.gd"
 $NomFichierGd = "stepverifkit.gd"
 $NomFichierTest = "stepverifkit_test.gd"
 $RepertoireTst = "tests"
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/step_verif.gd - kit stepverifkit - v1.7
+_T_# addons/mandelkrafter/ai/core/step_verif.gd - kit stepverifkit - v1.7
 _T_# verification d'etape : criteres de sortie, preuves, refus de passer, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# StepVerif - TOOLs : stepverif_check, stepverif_report - plafond 96 entrees - longueur max 128
