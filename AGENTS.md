@@ -99,6 +99,8 @@ Plusieurs agents travaillent en parallele sur ce depot. Avant de commencer :
 
 ## Ressources
 
+- `MISSION_FINALE.md` : tableau de bord permanent des missions (M1 a M6),
+  definition de "finalise", suivi des agents et canal de communication.
 - `README.md` : architecture, installation, utilisation.
 - `rapports_agents/` : rapports d'audit initiaux (Agent 1 a 6) et `apprentissage.md`.
 - `SECURITY.md` : politique de signalement (contact **prive**, jamais en PR publique).
