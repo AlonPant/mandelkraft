@@ -71,12 +71,12 @@ static func run() -> String:
 	var code: int = OS.execute(exec, args, output, true)
 	var text: String = ""
 	for l in output:
-		text += String(l) + "\n"
+		text += str(l) + "\n"
 	if code == 0:
 		return "OK: banc de tests termine.\n" + text
 	return "ERROR: echecs dans le banc de tests (code " + str(code) + ").\n" + text
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/test_runner.gd" $TestRunner
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/test_runner.gd" $TestRunner
 
 # ---------------------------------------------------------------------------
 # 2. Harnais de tests headless (extends SceneTree, SANS class_name)
@@ -111,33 +111,33 @@ func _init() -> void:
 	var passed: int = 0
 	var echoues: Array = []
 	for f in files:
-		var script_path: String = dir_path + "/" + String(f)
+		var script_path: String = dir_path + "/" + str(f)
 		var script: GDScript = load(script_path)
 		if script == null:
-			print("ECHEC " + String(f) + " : chargement impossible")
-			echoues.append({"fichier": String(f), "test": "", "message": "chargement impossible"})
+			print("ECHEC " + str(f) + " : chargement impossible")
+			echoues.append({"fichier": str(f), "test": "", "message": "chargement impossible"})
 			total += 1
 			continue
 		var instance: RefCounted = script.new()
 		if instance == null:
-			print("ECHEC " + String(f) + " : instanciation impossible")
-			echoues.append({"fichier": String(f), "test": "", "message": "instanciation impossible"})
+			print("ECHEC " + str(f) + " : instanciation impossible")
+			echoues.append({"fichier": str(f), "test": "", "message": "instanciation impossible"})
 			total += 1
 			continue
 		var methods: Array = script.get_script_method_list()
 		for method in methods:
-			var mname: String = String(method["name"])
+			var mname: String = str(method["name"])
 			if not mname.begins_with("test_"):
 				continue
 			total += 1
 			var res: Variant = instance.call(mname)
-			if typeof(res) == TYPE_STRING and String(res) == "":
+			if typeof(res) == TYPE_STRING and str(res) == "":
 				passed += 1
-				print("PASS " + String(f) + " :: " + mname)
+				print("PASS " + str(f) + " :: " + mname)
 			else:
 				var msg: String = str(res)
-				print("ECHEC " + String(f) + " :: " + mname + " : " + msg)
-				echoues.append({"fichier": String(f), "test": mname, "message": msg})
+				print("ECHEC " + str(f) + " :: " + mname + " : " + msg)
+				echoues.append({"fichier": str(f), "test": mname, "message": msg})
 	if total == 0:
 		print("BILAN : aucun test trouve dans res://tests/ (fichiers *_test.gd, methodes test_)")
 		quit(0)
@@ -150,7 +150,7 @@ func _init() -> void:
 		return
 	quit(0)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/servers/testing/test_harness.gd" $TestHarness
+Write-FileUtf8 "addons/mandelkrafter/servers/testing/test_harness.gd" $TestHarness
 
 # ---------------------------------------------------------------------------
 # 3. Test d exemple (res://tests/exemple_test.gd)
@@ -181,7 +181,7 @@ func test_exemple_workspace_inactif() -> String:
 		return "resolve_path sans workspace devrait renvoyer res://main.gd, obtenu : " + path
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/exemple_test.gd" $ExempleTest
+Write-FileUtf8 "tests/exemple_test.gd" $ExempleTest
 
 
 # ---------------------------------------------------------------------------
@@ -203,7 +203,6 @@ Write-FileUtf8 "$TargetDir/tests/exemple_test.gd" $ExempleTest
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
 [System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[TESTREPORTKIT] installation du monolithe rapports de tests v6.41..." -ForegroundColor Cyan
@@ -262,7 +261,7 @@ func parse(sortie: String) -> Dictionary:
 	var total: int = int(d.get("total_tests", 0))
 	var passes: int = int(d.get("passed", 0))
 	var echecs: int = int(d.get("failed", 0))
-	var statut: String = String(d.get("status", ""))
+	var statut: String = str(d.get("status", ""))
 	var erreurs: Array = []
 	var e: Variant = d.get("errors", [])
 	if e is Array:
@@ -270,9 +269,9 @@ func parse(sortie: String) -> Dictionary:
 			if item is Dictionary:
 				var ed: Dictionary = item
 				erreurs.append({
-					"test": String(ed.get("test", "?")),
+					"test": str(ed.get("test", "?")),
 					"line": int(ed.get("line", 0)),
-					"message": String(ed.get("message", ""))
+					"message": str(ed.get("message", ""))
 				})
 	var ok: bool = statut == "passed" and echecs == 0 and passes == total
 	var verdict: String = "succes" if ok else "echec"
@@ -297,16 +296,16 @@ func strategie_alternative(cle: String) -> bool:
 
 func verdict_texte(r: Dictionary) -> String:
 	if bool(r.get("ok", false)):
-		return "banc : " + String(r.get("resume", ""))
-	var lignes: String = String(r.get("resume", "?"))
+		return "banc : " + str(r.get("resume", ""))
+	var lignes: String = str(r.get("resume", "?"))
 	var e: Variant = r.get("erreurs", [])
 	if e is Array:
 		for item in (e as Array):
 			var d: Dictionary = item
-			lignes += " | " + String(d.get("test", "?")) + ":" + str(int(d.get("line", 0))) + " " + String(d.get("message", ""))
+			lignes += " | " + str(d.get("test", "?")) + ":" + str(int(d.get("line", 0))) + " " + str(d.get("message", ""))
 	return "banc : ECHEC " + lignes
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/test_report.gd" $TestReport
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/test_report.gd" $TestReport
 
 $TestReportTest = @'
 extends RefCounted
@@ -321,7 +320,7 @@ func test_parse_succes() -> String:
 	var sortie: String = "bruit avant\n{\"status\": \"passed\", \"total_tests\": 42, \"passed\": 42, \"failed\": 0, \"errors\": []}\nbruit apres"
 	var r: Dictionary = t.call("parse", sortie)
 	if not bool(r.get("ok", false)):
-		return "succes : " + String(r.get("resume", ""))
+		return "succes : " + str(r.get("resume", ""))
 	return ""
 
 func test_parse_echec() -> String:
@@ -331,7 +330,7 @@ func test_parse_echec() -> String:
 	if bool(r.get("ok", true)):
 		return "echec : verdict echec attendu"
 	var e: Array = r.get("erreurs", [])
-	if e.size() != 1 or String(e[0].get("test", "")) != "test_a":
+	if e.size() != 1 or str(e[0].get("test", "")) != "test_a":
 		return "erreurs : test_a attendu"
 	if int(e[0].get("line", 0)) != 54:
 		return "erreurs : ligne 54 attendue"
@@ -342,21 +341,21 @@ func test_sans_json() -> String:
 	var r: Dictionary = t.call("parse", "pas de json ici")
 	if bool(r.get("ok", true)):
 		return "sans json : echec attendu"
-	if String(r.get("verdict", "")) != "aucun json":
+	if str(r.get("verdict", "")) != "aucun json":
 		return "verdict : aucun json attendu"
 	return ""
 
 func test_json_invalide() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("parse", char(123) + "\"status\": ")
-	if String(r.get("verdict", "")) != "json invalide":
+	if str(r.get("verdict", "")) != "json invalide":
 		return "verdict : json invalide attendu"
 	return ""
 
 func test_schema_incomplet() -> String:
 	var t: RefCounted = _tool()
 	var r: Dictionary = t.call("parse", "{\"status\": \"passed\"}")
-	if String(r.get("verdict", "")) != "schema invalide":
+	if str(r.get("verdict", "")) != "schema invalide":
 		return "verdict : schema invalide attendu"
 	return ""
 
@@ -392,7 +391,7 @@ func test_verdict_texte() -> String:
 		return "verdict_texte : " + s
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/test_report_test.gd" $TestReportTest
+Write-FileUtf8 "tests/test_report_test.gd" $TestReportTest
 
 # 4. verification du monolithe
 # ---------------------------------------------------------------------------

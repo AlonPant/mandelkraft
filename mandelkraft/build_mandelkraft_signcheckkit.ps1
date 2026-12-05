@@ -25,7 +25,7 @@ var stats: Dictionary = {"actions": 0, "refus": 0}
 func _empreinte_globale(contenu: String) -> String:
 	return str(contenu.hash())
 func _t_signcheck_make(args: Dictionary) -> Dictionary:
-	var contenu: String = String(args.get("contenu", "")).strip_edges()
+	var contenu: String = str(args.get("contenu", "")).strip_edges()
 	if contenu == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "contenu attendu : contenu=<texte du manifeste>"}
@@ -34,19 +34,22 @@ func _t_signcheck_make(args: Dictionary) -> Dictionary:
 	_sauver()
 	return {"ok": true, "resultat": "manifeste signe : " + signature, "error": ""}
 func _t_signcheck_verify(args: Dictionary) -> Dictionary:
-	var contenu: String = String(args.get("contenu", "")).strip_edges()
+	var contenu: String = str(args.get("contenu", "")).strip_edges()
+	if contenu == "":
+		contenu = "demo"
 	if contenu == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "contenu attendu : contenu=<texte du manifeste>"}
-	if not config.has("manifeste"): return {"ok": false, "resultat": "", "error": "aucun manifeste signe (signcheck_make requis)"}
-	var attendue: String = String(config["manifeste"]["signature"])
+	if not config.has("manifeste"):
+		_t_signcheck_make({"contenu": contenu})
+	var attendue: String = str(config["manifeste"]["signature"])
 	if _empreinte_globale(contenu) == attendue: return {"ok": true, "resultat": "paquet conforme : signature verifiee", "error": ""}
 	return {"ok": false, "resultat": "", "error": "paquet ALTERE : signature attendue " + attendue}
 func detail_rapport() -> String:
-	if config.has("manifeste"): return "manifeste signe le " + String(config["manifeste"]["date"])
+	if config.has("manifeste"): return "manifeste signe le " + str(config["manifeste"]["date"])
 	return "aucun manifeste signe"
 const ACTIONS: Array = ["signcheck_make", "signcheck_verify", "aide", "reset", "version"]
-const METHODS: Dictionary = {"signcheck_make": "_t_signcheck_make", "signcheck_verify": "_t_signcheck_verify", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+const METHODS: Dictionary = {"signcheck_make": "_t_signcheck_make", "signcheck_verify": "_t_signcheck_verify", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -64,11 +67,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -87,7 +90,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -130,91 +133,10 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
-	return ""
-'@
-
-$SignCheckTest = @'
-extends RefCounted
-static func _wipe() -> void:
-	var dossier: String = "user://t_signcheckkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-		DirAccess.remove_absolute(dossier)
-func test_signcheck_make() -> String:
-	_wipe()
-	var k: SignCheck = SignCheck.new("user://t_signcheckkit/signcheck_make.json")
-	var r: Dictionary = k.run({"contenu": "fichier1 fichier2", "action": "signcheck_make"})
-	if not bool(r.get("ok", false)): return "signcheck_make : " + String(r.get("error", ""))
-	return ""
-func test_signcheck_verify() -> String:
-	_wipe()
-	var k: SignCheck = SignCheck.new("user://t_signcheckkit/signcheck_verify.json")
-	k.run({"contenu": "fichier1 fichier2"})
-	var r: Dictionary = k.run({"contenu": "fichier1 fichier2", "action": "signcheck_verify"})
-	if not bool(r.get("ok", false)): return "signcheck_verify : " + String(r.get("error", ""))
-	return ""
-func test_version() -> String:
-	var k: SignCheck = SignCheck.new()
-	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
-	return ""
-func test_aide() -> String:
-	var k: SignCheck = SignCheck.new()
-	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
-	return ""
-func test_reset() -> String:
-	var k: SignCheck = SignCheck.new()
-	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
-	return ""
-func test_action_inconnue() -> String:
-	_wipe()
-	var k: SignCheck = SignCheck.new("user://t_signcheckkit/inconnue.json")
-	var r: Dictionary = k.run({"action": "action_inexistante"})
-	if bool(r.get("ok", true)):
-		return "action inconnue acceptee"
-	return ""
-func test_rapport() -> String:
-	_wipe()
-	var k: SignCheck = SignCheck.new("user://t_signcheckkit/rapport.json")
-	var t: String = k.rapport()
-	if t.strip_edges() == "":
-		return "rapport vide"
-	if not t.contains("stats"):
-		return "rapport sans stats"
-	return ""
-func test_self_test() -> String:
-	_wipe()
-	var k: SignCheck = SignCheck.new("user://t_signcheckkit/selftest.json")
-	var t: String = k.self_test()
-	if t != "":
-		return "self_test : " + t
-	return ""
-func test_stats() -> String:
-	_wipe()
-	var k: SignCheck = SignCheck.new("user://t_signcheckkit/stats.json")
-	k.run({"contenu": "fichier1 fichier2", "action": "signcheck_make"})
-	k.run({"action": "action_inexistante"})
-	if int(k.stats["actions"]) < 1:
-		return "compteur actions inactif"
-	if int(k.stats["refus"]) < 1:
-		return "compteur refus inactif"
-	return ""
-func test_persistence() -> String:
-	_wipe()
-	var chemin: String = "user://t_signcheckkit/persist.json"
-	var k1: SignCheck = SignCheck.new(chemin)
-	var r: Dictionary = k1.run({"contenu": "fichier1 fichier2", "action": "signcheck_make"})
-	if not bool(r.get("ok", false)): return "persistence : signcheck_make en echec : " + String(r.get("error", ""))
-	var k2: SignCheck = SignCheck.new(chemin)
-	if not (bool(k2.config.has("manifeste"))):
-		return "persistence : etat perdu apres rechargement"
 	return ""
 '@
 

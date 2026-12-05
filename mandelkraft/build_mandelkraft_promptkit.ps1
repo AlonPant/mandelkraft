@@ -145,9 +145,9 @@ func get_prompt(role: String) -> Dictionary:
 	var e: Dictionary = _prompts[r]
 	out["ok"] = true
 	out["role"] = r
-	out["contenu"] = String(e.get("contenu", ""))
+	out["contenu"] = str(e.get("contenu", ""))
 	out["version"] = int(e.get("version", 0))
-	out["date"] = String(e.get("date", ""))
+	out["date"] = str(e.get("date", ""))
 	return out
 
 func format_for_agent(role: String) -> String:
@@ -155,25 +155,25 @@ func format_for_agent(role: String) -> String:
 	var g: Dictionary = get_prompt(role)
 	if not bool(g.get("ok", false)):
 		return ""
-	return "[" + String(g.get("role", "")) + " v" + str(int(g.get("version", 0))) + ", " + String(g.get("date", "")) + "]\n" + String(g.get("contenu", ""))
+	return "[" + str(g.get("role", "")) + " v" + str(int(g.get("version", 0))) + ", " + str(g.get("date", "")) + "]\n" + str(g.get("contenu", ""))
 
 func list_roles() -> Array:
 	## liste triee des roles : {role, version, taille, date}.
 	var out: Array = []
 	for r in _prompts.keys():
 		var e: Dictionary = _prompts[r]
-		out.append({"role": String(r), "version": int(e.get("version", 0)), "taille": String(e.get("contenu", "")).length(), "date": String(e.get("date", ""))})
+		out.append({"role": str(r), "version": int(e.get("version", 0)), "taille": str(e.get("contenu", "")).length(), "date": str(e.get("date", ""))})
 	out.sort_custom(Callable(self, "_par_role"))
 	return out
 
 func _par_role(a: Dictionary, b: Dictionary) -> bool:
-	return String(a.get("role", "")) < String(b.get("role", ""))
+	return str(a.get("role", "")) < str(b.get("role", ""))
 
 func list_role_names() -> Array:
 	## noms de roles tries, pour les messages d erreur et les listes rapides.
 	var out: Array = []
 	for r in _prompts.keys():
-		out.append(String(r))
+		out.append(str(r))
 	out.sort()
 	return out
 
@@ -185,8 +185,8 @@ func search(mot: String) -> Array:
 		return out
 	for r in _prompts.keys():
 		var e: Dictionary = _prompts[r]
-		if String(e.get("contenu", "")).to_lower().contains(m):
-			out.append(String(r))
+		if str(e.get("contenu", "")).to_lower().contains(m):
+			out.append(str(r))
 	out.sort()
 	return out
 
@@ -244,7 +244,7 @@ func _load() -> void:
 		var ed: Dictionary = e
 		if typeof(ed.get("contenu", null)) != TYPE_STRING:
 			continue
-		_prompts[String(r)] = {"contenu": String(ed.get("contenu", "")), "version": int(ed.get("version", 1)), "date": String(ed.get("date", ""))}
+		_prompts[str(r)] = {"contenu": str(ed.get("contenu", "")), "version": int(ed.get("version", 1)), "date": str(ed.get("date", ""))}
 
 func reload() -> void:
 	## recharge la bibliotheque depuis prompts_path (apres surcharge du
@@ -254,7 +254,7 @@ func reload() -> void:
 func _init() -> void:
 	_load()
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/prompt_library.gd" $PromptLibrary
+Write-FileUtf8 "addons/mandelkrafter/ai/core/prompt_library.gd" $PromptLibrary
 
 # ---------------------------------------------------------------------------
 # 2. tests/prompt_library_test.gd : 8 tests headless (dossier isole).
@@ -295,16 +295,16 @@ func test_register_et_version() -> String:
 	var l: RefCounted = _lib()
 	var r: Dictionary = l.call("register", "architecte", "decoupe la demande en etapes.")
 	if not bool(r.get("ok", false)):
-		return "premier enregistrement attendu ok : " + String(r.get("error", ""))
+		return "premier enregistrement attendu ok : " + str(r.get("error", ""))
 	if int(r.get("version", 0)) != 1:
 		return "version 1 attendue au premier enregistrement"
 	var r2: Dictionary = l.call("register", "architecte", "decoupe la demande en etapes atomiques.")
 	if not bool(r2.get("ok", false)):
-		return "mise a jour attendue ok : " + String(r2.get("error", ""))
+		return "mise a jour attendue ok : " + str(r2.get("error", ""))
 	if int(r2.get("version", 0)) != 2 or not bool(r2.get("maj", true)):
 		return "version 2 attendue a la mise a jour"
 	var g: Dictionary = l.call("get_prompt", "architecte")
-	if String(g.get("contenu", "")) != "decoupe la demande en etapes atomiques.":
+	if str(g.get("contenu", "")) != "decoupe la demande en etapes atomiques.":
 		return "le contenu le plus recent devrait faire autorite"
 	return ""
 
@@ -330,7 +330,7 @@ func test_contenu_vide_et_trop_long() -> String:
 		return "un contenu de 8001 caracteres devrait etre refuse (plafond 8000)"
 	var ok: Dictionary = l.call("register", "codeur", "x".repeat(8000))
 	if not bool(ok.get("ok", false)):
-		return "un contenu de 8000 caracteres devrait passer : " + String(ok.get("error", ""))
+		return "un contenu de 8000 caracteres devrait passer : " + str(ok.get("error", ""))
 	return ""
 
 func test_plafond() -> String:
@@ -340,7 +340,7 @@ func test_plafond() -> String:
 	while i < 64:
 		var r: Dictionary = l.call("register", "role_" + str(i), "contenu " + str(i))
 		if not bool(r.get("ok", false)):
-			return "enregistrement " + str(i) + " attendu ok : " + String(r.get("error", ""))
+			return "enregistrement " + str(i) + " attendu ok : " + str(r.get("error", ""))
 		i += 1
 	var r2: Dictionary = l.call("register", "en_trop", "contenu")
 	if bool(r2.get("ok", true)):
@@ -358,13 +358,13 @@ func test_liste_et_recherche() -> String:
 	var liste: Array = l.call("list_roles")
 	if (liste as Array).size() != 3:
 		return "3 roles attendus"
-	if String((liste[0] as Dictionary).get("role", "")) != "architecte":
+	if str((liste[0] as Dictionary).get("role", "")) != "architecte":
 		return "liste triee attendue (architecte en premier)"
 	var noms: Array = l.call("list_role_names")
-	if String(noms[0]) != "architecte" or String(noms[2]) != "qa":
+	if str(noms[0]) != "architecte" or str(noms[2]) != "qa":
 		return "noms tries attendus"
 	var trouve: Array = l.call("search", "SYNTAXE")
-	if (trouve as Array).size() != 1 or String(trouve[0]) != "qa":
+	if (trouve as Array).size() != 1 or str(trouve[0]) != "qa":
 		return "recherche insensible a la casse attendue sur qa"
 	if not (l.call("search", "") as Array).is_empty():
 		return "une recherche vide devrait rendre une liste vide"
@@ -389,8 +389,8 @@ func test_persistance_aller_retour() -> String:
 	var l2: RefCounted = _lib()
 	var g: Dictionary = l2.call("get_prompt", "qa")
 	if not bool(g.get("ok", false)):
-		return "le prompt devrait survivre a une nouvelle instance : " + String(g.get("error", ""))
-	if String(g.get("contenu", "")) != "pilote le banc de tests headless.":
+		return "le prompt devrait survivre a une nouvelle instance : " + str(g.get("error", ""))
+	if str(g.get("contenu", "")) != "pilote le banc de tests headless.":
 		return "contenu recharge inattendu"
 	return ""
 
@@ -406,14 +406,14 @@ func test_fichier_corrompu() -> String:
 		return "un fichier corrompu devrait rendre une bibliotheque vide"
 	var r: Dictionary = l.call("register", "codeur", "contenu neuf")
 	if not bool(r.get("ok", false)):
-		return "un enregistrement apres corruption devrait recreer le fichier : " + String(r.get("error", ""))
+		return "un enregistrement apres corruption devrait recreer le fichier : " + str(r.get("error", ""))
 	var l2: RefCounted = _lib()
 	if int(l2.call("count")) != 1:
 		return "le fichier recree devrait contenir le prompt"
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/prompt_library_test.gd" $PromptLibraryTest
+Write-FileUtf8 "tests/prompt_library_test.gd" $PromptLibraryTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe

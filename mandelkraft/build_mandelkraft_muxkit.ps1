@@ -133,7 +133,7 @@ func vers_dico() -> Dictionary:
 
 func charger_dico(d: Dictionary) -> bool:
 	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
-	if String(d.get("marqueur", "")) != "v6-50":
+	if str(d.get("marqueur", "")) != "v6-50":
 		return false
 	var v: Variant = d.get("_tampon", null)
 	if typeof(v) != TYPE_ARRAY and typeof(v) != TYPE_PACKED_INT64_ARRAY:
@@ -195,7 +195,7 @@ func test_aller_retour() -> String:
 	var f: Dictionary = sortis[0]
 	if int(f.get("canal", -1)) != 3 or int(f.get("seq", -1)) != 42:
 		return "canal et seq devraient etre conserves"
-	if String(PackedByteArray(f.get("charge", PackedByteArray())).get_string_from_utf8()) != "salut":
+	if str(PackedByteArray(f.get("charge", PackedByteArray())).get_string_from_utf8()) != "salut":
 		return "la charge devrait etre restituee"
 	return ""
 
@@ -274,7 +274,7 @@ func test_stats_et_reset() -> String:
 func test_rapport() -> String:
 	var m: MuxTcpMux = _m()
 	m.encoder(1, 1, "x".to_utf8_buffer())
-	if String(m.rapport()).find("1 trame(s) emise(s)") < 0:
+	if str(m.rapport()).find("1 trame(s) emise(s)") < 0:
 		return "le rapport devrait compter les trames emises"
 	return ""
 '@

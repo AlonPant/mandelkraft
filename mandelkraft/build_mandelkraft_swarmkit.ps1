@@ -25,7 +25,7 @@ var stats: Dictionary = {"actions": 0, "refus": 0}
 var taches: Array = []
 var roles: Array = ["planificateur", "executant", "verificateur"]
 func _t_swarm_start(args: Dictionary) -> Dictionary:
-	var liste: String = String(args.get("taches", "")).strip_edges()
+	var liste: String = str(args.get("taches", "")).strip_edges()
 	if liste == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "taches attendues : taches=a,b,c"}
@@ -44,7 +44,7 @@ func detail_rapport() -> String:
 func _t_swarm_status(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": rapport(), "error": ""}
 const ACTIONS: Array = ["swarm_start", "swarm_status", "aide", "reset", "version"]
-const METHODS: Dictionary = {"swarm_start": "_t_swarm_start", "swarm_status": "_t_swarm_status", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+const METHODS: Dictionary = {"swarm_start": "_t_swarm_start", "swarm_status": "_t_swarm_status", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -62,11 +62,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -85,7 +85,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -126,7 +126,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
 	return ""
@@ -144,28 +144,28 @@ func test_swarm_start() -> String:
 	_wipe()
 	var k: Swarm = Swarm.new("user://t_swarmkit/swarm_start.json")
 	var r: Dictionary = k.run({"taches": "a,b,c", "action": "swarm_start"})
-	if not bool(r.get("ok", false)): return "swarm_start : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "swarm_start : " + str(r.get("error", ""))
 	return ""
 func test_swarm_status() -> String:
 	_wipe()
 	var k: Swarm = Swarm.new("user://t_swarmkit/swarm_status.json")
 	var r: Dictionary = k.run({"action": "swarm_status"})
-	if not bool(r.get("ok", false)): return "swarm_status : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "swarm_status : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: Swarm = Swarm.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: Swarm = Swarm.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: Swarm = Swarm.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -205,7 +205,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_swarmkit/persist.json"
 	var k1: Swarm = Swarm.new(chemin)
 	var r: Dictionary = k1.run({"taches": "a,b,c", "action": "swarm_start"})
-	if not bool(r.get("ok", false)): return "persistence : swarm_start en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : swarm_start en echec : " + str(r.get("error", ""))
 	var k2: Swarm = Swarm.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

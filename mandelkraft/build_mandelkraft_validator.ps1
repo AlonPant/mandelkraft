@@ -83,7 +83,7 @@ func _parse_chemin(ligne: String) -> String:
 func _problemes_indentation(texte: String) -> int:
 	var mauvais: int = 0
 	for l_v in texte.split("\n"):
-		var ligne: String = String(l_v)
+		var ligne: String = str(l_v)
 		if ligne.begins_with("    ") or ligne.begins_with("\t "):
 			mauvais += 1
 	return mauvais
@@ -102,7 +102,7 @@ func validate_project() -> Dictionary:
 	var in_auto: bool = false
 	var noms_auto: Dictionary = {}
 	for l_v in pf.get_as_text().split("\n"):
-		var ligne: String = String(l_v).strip_edges()
+		var ligne: String = str(l_v).strip_edges()
 		if ligne.begins_with("run/main_scene") and ligne.contains("res://"):
 			var scene: String = _parse_chemin(ligne)
 			_check(FileAccess.file_exists("res://" + scene), "project.godot", "scene principale introuvable : " + scene)
@@ -189,7 +189,7 @@ func run_all_self_tests() -> Dictionary:
 	var resultats: Array = []
 	var echecs: int = 0
 	for m_v in modules:
-		var chemin: String = String(m_v)
+		var chemin: String = str(m_v)
 		var module: Variant = load(chemin).new()
 		if module == null or not (module as Object).has_method("self_test"):
 			resultats.append({"module": chemin.get_file(), "ok": false, "resultat": "auto-test absent"})
@@ -199,7 +199,7 @@ func run_all_self_tests() -> Dictionary:
 		var ok_m: bool = bool(res.get("ok", false))
 		if not ok_m:
 			echecs += 1
-		resultats.append({"module": chemin.get_file(), "ok": ok_m, "resultat": String(res.get("resultat", "")), "notes": res.get("notes", [])})
+		resultats.append({"module": chemin.get_file(), "ok": ok_m, "resultat": str(res.get("resultat", "")), "notes": res.get("notes", [])})
 	var total: int = modules.size()
 	return {"ok": echecs == 0, "modules": resultats, "echecs": echecs, "resultat": str(total - echecs) + "/" + str(total) + " modules OK"}
 
@@ -233,7 +233,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/project_validator.gd" $ProjectValidator
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/project_validator.gd" $ProjectValidator
 
 # 2. dep_check.gd : TOOL dep_check (compagnon v3.0)
 # ---------------------------------------------------------------------------
@@ -263,7 +263,7 @@ func _scanner(dossier: String, scripts: PackedStringArray, references: Dictionar
 		if d.current_is_dir():
 			var ignore: bool = false
 			for ig_v in DOSSIERS_IGNORES:
-				if nom == String(ig_v):
+				if nom == str(ig_v):
 					ignore = true
 					break
 			if not ignore:
@@ -290,21 +290,21 @@ func _extraire(chemin: String, references: Dictionary) -> void:
 		m = reg.search(txt, m.get_end())
 
 func run(args: Dictionary) -> Dictionary:
-	var racine: String = String(args.get("racine", "res://"))
-	var chercher_orphelins: bool = String(args.get("orphelins", "1")) == "1"
+	var racine: String = str(args.get("racine", "res://"))
+	var chercher_orphelins: bool = str(args.get("orphelins", "1")) == "1"
 	var scripts: PackedStringArray = PackedStringArray()
 	var references: Dictionary = {}
 	_scanner(racine, scripts, references)
 	var manquantes: Array = []
 	for ref_v in references.keys():
-		var ref: String = String(ref_v)
+		var ref: String = str(ref_v)
 		if not FileAccess.file_exists(ref) and not DirAccess.dir_exists_absolute(ref):
 			for src_v in references[ref]:
-				manquantes.append({"file": String(src_v), "ref": ref})
+				manquantes.append({"file": str(src_v), "ref": ref})
 	var orphelins: PackedStringArray = PackedStringArray()
 	if chercher_orphelins:
 		for s_v in scripts:
-			var s: String = String(s_v)
+			var s: String = str(s_v)
 			if not references.has(s):
 				orphelins.append(s)
 	var txt: String = str(scripts.size()) + " script(s) scanne(s)"
@@ -340,7 +340,7 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("scan : nombre de scripts incorrect")
 	var manq: Array = r1.get("manquantes", [])
-	if manq.size() != 1 or String((manq[0] as Dictionary).get("ref", "")) != "user://zk_absent_zk.gd":
+	if manq.size() != 1 or str((manq[0] as Dictionary).get("ref", "")) != "user://zk_absent_zk.gd":
 		echecs += 1
 		notes.append("manquantes : reference absente mal signalee")
 	var orph: PackedStringArray = r1.get("orphelins", []) as PackedStringArray
@@ -362,6 +362,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/dep_check.gd" $DepCheck
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/dep_check.gd" $DepCheck
 
 Write-Host "[VALIDATOR] termine." -ForegroundColor Cyan

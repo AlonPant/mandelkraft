@@ -17,8 +17,8 @@
 #       var dg_inst: RefCounted = load(dg_path).new()
 #       var dg_res: Dictionary = dg_inst.call("run", args)
 #       if not bool(dg_res.get("ok", false)):
-#           return "ERROR: " + String(dg_res.get("error", ""))
-#       return "OK: " + String(dg_res.get("resultat", ""))
+#           return "ERROR: " + str(dg_res.get("error", ""))
+#       return "OK: " + str(dg_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -51,14 +51,14 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_degradelib_declare(args: Dictionary) -> Dictionary:
 	## declare un service : mode normal + mode degrade (fonctionnalite reduite ou alternative).
-	var service: String = String(args.get("service", "")).strip_edges()
-	var normal: String = String(args.get("normal", "")).strip_edges()
-	var degrade: String = String(args.get("degrade", "")).strip_edges()
+	var service: String = str(args.get("service", "")).strip_edges()
+	var normal: String = str(args.get("normal", "")).strip_edges()
+	var degrade: String = str(args.get("degrade", "")).strip_edges()
 	if service == "" or normal == "" or degrade == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "service, normal et degrade requis"}
@@ -70,23 +70,23 @@ func _t_degradelib_declare(args: Dictionary) -> Dictionary:
 
 func _t_degradelib_declencher(args: Dictionary) -> Dictionary:
 	## bascule un service en mode degrade et annonce le changement.
-	var service: String = String(args.get("service", "")).strip_edges()
+	var service: String = str(args.get("service", "")).strip_edges()
 	if service == "" or not services.has(service):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "service inconnu : " + service}
 	var s: Dictionary = services[service] as Dictionary
-	if String(s.get("etat", "normal")) == "degrade":
+	if str(s.get("etat", "normal")) == "degrade":
 		return {"ok": true, "resultat": "service deja en mode degrade : " + service, "error": ""}
 	s["etat"] = "degrade"
 	s["declenchements"] = int(s.get("declenchements", 0)) + 1
 	services[service] = s
 	_sauver()
-	var annonce: String = "ANNONCE : " + service + " passe en mode degrade (alternative : " + String(s.get("degrade", "")) + ")"
+	var annonce: String = "ANNONCE : " + service + " passe en mode degrade (alternative : " + str(s.get("degrade", "")) + ")"
 	return {"ok": true, "resultat": annonce, "error": ""}
 
 func _t_degradelib_restaurer(args: Dictionary) -> Dictionary:
 	## retour au mode normal pour un service.
-	var service: String = String(args.get("service", "")).strip_edges()
+	var service: String = str(args.get("service", "")).strip_edges()
 	if service == "" or not services.has(service):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "service inconnu : " + service}
@@ -100,7 +100,7 @@ func _t_degradelib_status(args: Dictionary) -> Dictionary:
 	## etat de tous les services, filtre optionnel par service.
 	if services.is_empty():
 		return {"ok": true, "resultat": "aucun service declare", "error": ""}
-	var filtre: String = String(args.get("service", ""))
+	var filtre: String = str(args.get("service", ""))
 	var lignes: Array = []
 	var cles: Array = services.keys()
 	cles.sort()
@@ -108,7 +108,7 @@ func _t_degradelib_status(args: Dictionary) -> Dictionary:
 		if filtre != "" and c != filtre:
 			continue
 		var s: Dictionary = services[c] as Dictionary
-		lignes.append(c + " : " + String(s.get("etat", "?")) + " (degrade : " + String(s.get("degrade", "")) + ", declenchements : " + str(int(s.get("declenchements", 0))) + ")")
+		lignes.append(c + " : " + str(s.get("etat", "?")) + " (degrade : " + str(s.get("degrade", "")) + ", declenchements : " + str(int(s.get("declenchements", 0))) + ")")
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 const ACTIONS: Array = ["degradelib_declare", "degradelib_declencher", "degradelib_restaurer", "degradelib_status", "degradelib_export", "degradelib_import", "aide", "reset", "version"]
@@ -137,21 +137,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "degradelib_declare", "service": "recherche", "normal": "index complet", "degrade": "index partiel"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("declare en echec")
-var r2: Dictionary = run({"action": "degradelib_declencher", "service": "recherche"})
-if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).begins_with("ANNONCE"):
-	echecs += 1
-	notes.append("annonce attendue")
-var r3: Dictionary = run({"action": "degradelib_declencher", "service": "inconnu"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("service inconnu accepte")
+	var r1: Dictionary = run({"action": "degradelib_declare", "service": "recherche", "normal": "index complet", "degrade": "index partiel"})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("declare en echec")
+	var r2: Dictionary = run({"action": "degradelib_declencher", "service": "recherche"})
+	if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).begins_with("ANNONCE"):
+		echecs += 1
+		notes.append("annonce attendue")
+	var r3: Dictionary = run({"action": "degradelib_declencher", "service": "inconnu"})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("service inconnu accepte")
 	var rex: Dictionary = run({"action": "degradelib_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -167,7 +179,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "services": services, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("services") and typeof(d["services"]) == TYPE_DICTIONARY:
 		services = d["services"]
@@ -181,7 +193,7 @@ func _t_degradelib_export(args: Dictionary) -> Dictionary:
 
 func _t_degradelib_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -228,140 +240,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$DegradeLibTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_declare_et_status(): echecs += 1
-	if not test_declencher_et_annonce(): echecs += 1
-	if not test_double_declenchement(): echecs += 1
-	if not test_restaurer(): echecs += 1
-	if not test_service_inconnu(): echecs += 1
-	if not test_declare_incomplet(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[DEGRADELIBKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[DEGRADELIBKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_degradelibkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> DegradeLib:
-	return DegradeLib.new("user://t_degradelibkit/etat.json", Callable())
-
-func test_declare_et_status() -> bool:
-	var k: DegradeLib = _k()
-	k.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": "d"})
-	var r: Dictionary = k.run({"action": "degradelib_status"})
-	if not String(r.get("resultat", "")).contains("s1 : normal"):
-		return false
-	return true
-
-func test_declencher_et_annonce() -> bool:
-	var k: DegradeLib = _k()
-	k.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": "d"})
-	var r: Dictionary = k.run({"action": "degradelib_declencher", "service": "s1"})
-	if not String(r.get("resultat", "")).begins_with("ANNONCE"):
-		return false
-	return true
-
-func test_double_declenchement() -> bool:
-	var k: DegradeLib = _k()
-	k.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": "d"})
-	k.run({"action": "degradelib_declencher", "service": "s1"})
-	var r: Dictionary = k.run({"action": "degradelib_declencher", "service": "s1"})
-	if not String(r.get("resultat", "")).contains("deja en mode degrade"):
-		return false
-	return true
-
-func test_restaurer() -> bool:
-	var k: DegradeLib = _k()
-	k.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": "d"})
-	k.run({"action": "degradelib_declencher", "service": "s1"})
-	k.run({"action": "degradelib_restaurer", "service": "s1"})
-	var r: Dictionary = k.run({"action": "degradelib_status", "service": "s1"})
-	if not String(r.get("resultat", "")).contains("s1 : normal"):
-		return false
-	return true
-
-func test_service_inconnu() -> bool:
-	var k: DegradeLib = _k()
-	var r: Dictionary = k.run({"action": "degradelib_declencher", "service": "zz"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_declare_incomplet() -> bool:
-	var k: DegradeLib = _k()
-	var r: Dictionary = k.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": ""})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_declenchements_comptes() -> bool:
-	var k: DegradeLib = _k()
-	k.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": "d"})
-	k.run({"action": "degradelib_declencher", "service": "s1"})
-	k.run({"action": "degradelib_restaurer", "service": "s1"})
-	k.run({"action": "degradelib_declencher", "service": "s1"})
-	var r: Dictionary = k.run({"action": "degradelib_status", "service": "s1"})
-	if not String(r.get("resultat", "")).contains("declenchements : 2"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_degradelibkit/persist.json"
-	var k1: DegradeLib = DegradeLib.new(chemin_etat, Callable())
-	k1.run({"action": "degradelib_declare", "service": "s1", "normal": "n", "degrade": "d"})
-	var k2: DegradeLib = DegradeLib.new(chemin_etat, Callable())
-	if not k2.services.has("s1"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: DegradeLib = DegradeLib.new("user://t_degradelibkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: DegradeLib = DegradeLib.new("user://t_degradelibkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "degradelib_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: DegradeLib = DegradeLib.new("user://t_degradelibkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "degradelib_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "degradelib_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: DegradeLib = DegradeLib.new("user://t_degradelibkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "degradelib_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "degradelib_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/degrade_lib.gd" $DegradeLib

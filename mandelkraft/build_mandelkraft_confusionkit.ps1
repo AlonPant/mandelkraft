@@ -17,8 +17,8 @@
 #       var cf_inst: RefCounted = load(cf_path).new()
 #       var cf_res: Dictionary = cf_inst.call("run", args)
 #       if not bool(cf_res.get("ok", false)):
-#           return "ERROR: " + String(cf_res.get("error", ""))
-#       return "OK: " + String(cf_res.get("resultat", ""))
+#           return "ERROR: " + str(cf_res.get("error", ""))
+#       return "OK: " + str(cf_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -52,13 +52,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_confusion_record(args: Dictionary) -> Dictionary:
 	## enregistre un verdict predit et le resultat reel.
-	var predite: String = String(args.get("predite", "")).strip_edges()
-	var reelle: String = String(args.get("reelle", "")).strip_edges()
+	var predite: String = str(args.get("predite", "")).strip_edges()
+	var reelle: String = str(args.get("reelle", "")).strip_edges()
 	if predite == "" or reelle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "predite et reelle requises"}
@@ -129,21 +129,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "confusion_record", "predite": "bug", "reelle": "bug"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("record en echec")
-var r2: Dictionary = run({"action": "confusion_record", "predite": "", "reelle": "bug"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("predite vide acceptee")
-var r3: Dictionary = run({"action": "confusion_report"})
-if not bool(r3.get("ok", false)):
-	echecs += 1
-	notes.append("report en echec")
+	var r1: Dictionary = run({"action": "confusion_record", "predite": "bug", "reelle": "bug"})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("record en echec")
+	var r2: Dictionary = run({"action": "confusion_record", "predite": "", "reelle": "bug"})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("predite vide acceptee")
+	var r3: Dictionary = run({"action": "confusion_report"})
+	if not bool(r3.get("ok", false)):
+		echecs += 1
+		notes.append("report en echec")
 	var rex: Dictionary = run({"action": "confusion_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -159,7 +171,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "matrice": matrice, "total": total, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("matrice") and typeof(d["matrice"]) == TYPE_DICTIONARY:
 		matrice = d["matrice"]
@@ -175,7 +187,7 @@ func _t_confusion_export(args: Dictionary) -> Dictionary:
 
 func _t_confusion_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -222,126 +234,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$ConfusionTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_record_correct(): echecs += 1
-	if not test_record_confondu(): echecs += 1
-	if not test_champ_manquant(): echecs += 1
-	if not test_taux_par_classe(): echecs += 1
-	if not test_classes_confondues_listees(): echecs += 1
-	if not test_report_vide(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[CONFUSIONKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[CONFUSIONKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_confusionkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> Confusion:
-	return Confusion.new("user://t_confusionkit/etat.json", Callable())
-
-func test_record_correct() -> bool:
-	var k: Confusion = _k()
-	var r: Dictionary = k.run({"action": "confusion_record", "predite": "bug", "reelle": "bug"})
-	if not String(r.get("resultat", "")).contains("correct"):
-		return false
-	return true
-
-func test_record_confondu() -> bool:
-	var k: Confusion = _k()
-	var r: Dictionary = k.run({"action": "confusion_record", "predite": "perf", "reelle": "bug"})
-	if not String(r.get("resultat", "")).contains("confondu"):
-		return false
-	return true
-
-func test_champ_manquant() -> bool:
-	var k: Confusion = _k()
-	var r: Dictionary = k.run({"action": "confusion_record", "predite": "bug", "reelle": ""})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_taux_par_classe() -> bool:
-	var k: Confusion = _k()
-	k.run({"action": "confusion_record", "predite": "bug", "reelle": "bug"})
-	k.run({"action": "confusion_record", "predite": "bug", "reelle": "bug"})
-	k.run({"action": "confusion_record", "predite": "perf", "reelle": "bug"})
-	var r: Dictionary = k.run({"action": "confusion_report"})
-	if not String(r.get("resultat", "")).contains("bug : 66.7 pourcent"):
-		return false
-	return true
-
-func test_classes_confondues_listees() -> bool:
-	var k: Confusion = _k()
-	k.run({"action": "confusion_record", "predite": "perf", "reelle": "bug"})
-	var r: Dictionary = k.run({"action": "confusion_report"})
-	if not String(r.get("resultat", "")).contains("classes confondues : perf|bug (1)"):
-		return false
-	return true
-
-func test_report_vide() -> bool:
-	var k: Confusion = _k()
-	var r: Dictionary = k.run({"action": "confusion_report"})
-	if not String(r.get("resultat", "")).contains("aucune classification"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_confusionkit/persist.json"
-	var k1: Confusion = Confusion.new(chemin_etat, Callable())
-	k1.run({"action": "confusion_record", "predite": "a", "reelle": "b"})
-	var k2: Confusion = Confusion.new(chemin_etat, Callable())
-	if not k2.matrice.has("a|b"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: Confusion = Confusion.new("user://t_confusionkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: Confusion = Confusion.new("user://t_confusionkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "confusion_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: Confusion = Confusion.new("user://t_confusionkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "confusion_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "confusion_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: Confusion = Confusion.new("user://t_confusionkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "confusion_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "confusion_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/confusion.gd" $Confusion

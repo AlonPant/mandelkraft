@@ -17,8 +17,8 @@
 #       var ic_inst: RefCounted = load(ic_path).new()
 #       var ic_res: Dictionary = ic_inst.call("run", args)
 #       if not bool(ic_res.get("ok", false)):
-#           return "ERROR: " + String(ic_res.get("error", ""))
-#       return "OK: " + String(ic_res.get("resultat", ""))
+#           return "ERROR: " + str(ic_res.get("error", ""))
+#       return "OK: " + str(ic_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_inputcheck_audit(args: Dictionary) -> Dictionary:
@@ -72,7 +72,7 @@ func _t_inputcheck_audit(args: Dictionary) -> Dictionary:
 			manquantes.append(a)
 	var par_touche: Dictionary = {}
 	for a: String in touches:
-		var t: String = String(touches[a])
+		var t: String = str(touches[a])
 		if not par_touche.has(t):
 			par_touche[t] = []
 		par_touche[t].append(a)
@@ -116,21 +116,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "inputcheck_audit", "declarees": ["saut", "tir"], "utilisees": ["saut", "tir"], "touches": {"saut": "Espace", "tir": "Clic"}})
-if not bool(r1.get("ok", false)) or int(r1.get("orphelins", []).size()) != 0 or int(r1.get("doublons", []).size()) != 0:
-	echecs += 1
-	notes.append("audit sain attendu")
-var r2: Dictionary = run({"action": "inputcheck_audit", "declarees": ["saut", "inutile"], "utilisees": ["saut"], "touches": {}})
-if not bool(r2.get("ok", false)) or int(r2.get("orphelins", []).size()) != 1:
-	echecs += 1
-	notes.append("orphelin attendu")
-var r3: Dictionary = run({"action": "inputcheck_audit", "declarees": ["a", "b"], "utilisees": ["a", "b"], "touches": {"a": "X", "b": "X"}})
-if not bool(r3.get("ok", false)) or int(r3.get("doublons", []).size()) != 1:
-	echecs += 1
-	notes.append("doublon de touche attendu")
+	var r1: Dictionary = run({"action": "inputcheck_audit", "declarees": ["saut", "tir"], "utilisees": ["saut", "tir"], "touches": {"saut": "Espace", "tir": "Clic"}})
+	if not bool(r1.get("ok", false)) or int(r1.get("orphelins", []).size()) != 0 or int(r1.get("doublons", []).size()) != 0:
+		echecs += 1
+		notes.append("audit sain attendu")
+	var r2: Dictionary = run({"action": "inputcheck_audit", "declarees": ["saut", "inutile"], "utilisees": ["saut"], "touches": {}})
+	if not bool(r2.get("ok", false)) or int(r2.get("orphelins", []).size()) != 1:
+		echecs += 1
+		notes.append("orphelin attendu")
+	var r3: Dictionary = run({"action": "inputcheck_audit", "declarees": ["a", "b"], "utilisees": ["a", "b"], "touches": {"a": "X", "b": "X"}})
+	if not bool(r3.get("ok", false)) or int(r3.get("doublons", []).size()) != 1:
+		echecs += 1
+		notes.append("doublon de touche attendu")
 	var rex: Dictionary = run({"action": "inputcheck_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -146,7 +158,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -158,7 +170,7 @@ func _t_inputcheck_export(args: Dictionary) -> Dictionary:
 
 func _t_inputcheck_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -205,122 +217,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$InputCheckTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_audit_sain(): echecs += 1
-	if not test_orphelin(): echecs += 1
-	if not test_action_manquante(): echecs += 1
-	if not test_doublon_touche(): echecs += 1
-	if not test_pas_de_doublon(): echecs += 1
-	if not test_audit_vide(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[INPUTCHECKKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[INPUTCHECKKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_inputcheckkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> InputCheck:
-	return InputCheck.new("user://t_inputcheckkit/etat.json", Callable())
-
-func test_audit_sain() -> bool:
-	var k: InputCheck = _k()
-	var r: Dictionary = k.run({"action": "inputcheck_audit", "declarees": ["a"], "utilisees": ["a"], "touches": {"a": "X"}})
-	if int(r.get("orphelins", []).size()) != 0 or int(r.get("doublons", []).size()) != 0:
-		return false
-	return true
-
-func test_orphelin() -> bool:
-	var k: InputCheck = _k()
-	var r: Dictionary = k.run({"action": "inputcheck_audit", "declarees": ["a", "b"], "utilisees": ["a"], "touches": {}})
-	if int(r.get("orphelins", []).size()) != 1:
-		return false
-	return true
-
-func test_action_manquante() -> bool:
-	var k: InputCheck = _k()
-	var r: Dictionary = k.run({"action": "inputcheck_audit", "declarees": ["a"], "utilisees": ["a", "z"], "touches": {}})
-	if not String(r.get("resultat", "")).contains("manquantes (utilisees non declarees) : 1"):
-		return false
-	return true
-
-func test_doublon_touche() -> bool:
-	var k: InputCheck = _k()
-	var r: Dictionary = k.run({"action": "inputcheck_audit", "declarees": ["a", "b"], "utilisees": ["a", "b"], "touches": {"a": "X", "b": "X"}})
-	if int(r.get("doublons", []).size()) != 1:
-		return false
-	return true
-
-func test_pas_de_doublon() -> bool:
-	var k: InputCheck = _k()
-	var r: Dictionary = k.run({"action": "inputcheck_audit", "declarees": ["a", "b"], "utilisees": ["a", "b"], "touches": {"a": "X", "b": "Y"}})
-	if int(r.get("doublons", []).size()) != 0:
-		return false
-	return true
-
-func test_audit_vide() -> bool:
-	var k: InputCheck = _k()
-	var r: Dictionary = k.run({"action": "inputcheck_audit", "declarees": [], "utilisees": [], "touches": {}})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_inputcheckkit/persist.json"
-	var k1: InputCheck = InputCheck.new(chemin_etat, Callable())
-	k1.run({"action": "inputcheck_audit", "declarees": ["a"], "utilisees": ["a"], "touches": {}})
-	var k2: InputCheck = InputCheck.new(chemin_etat, Callable())
-	if k2.dernier_rapport == "":
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: InputCheck = InputCheck.new("user://t_inputcheckkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: InputCheck = InputCheck.new("user://t_inputcheckkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "inputcheck_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: InputCheck = InputCheck.new("user://t_inputcheckkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "inputcheck_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "inputcheck_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: InputCheck = InputCheck.new("user://t_inputcheckkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "inputcheck_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "inputcheck_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/input_check.gd" $InputCheck

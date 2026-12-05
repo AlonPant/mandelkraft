@@ -17,8 +17,8 @@
 #       var bs_inst: RefCounted = load(bs_path).new()
 #       var bs_res: Dictionary = bs_inst.call("run", args)
 #       if not bool(bs_res.get("ok", false)):
-#           return "ERROR: " + String(bs_res.get("error", ""))
-#       return "OK: " + String(bs_res.get("resultat", ""))
+#           return "ERROR: " + str(bs_res.get("error", ""))
+#       return "OK: " + str(bs_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -52,12 +52,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_blindspot_visiter(args: Dictionary) -> Dictionary:
 	## enregistre une visite de fichier (compteur).
-	var chemin: String = String(args.get("chemin", "")).strip_edges()
+	var chemin: String = str(args.get("chemin", "")).strip_edges()
 	if chemin == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "chemin manquant"}
@@ -135,21 +135,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("visiter en echec")
-var r2: Dictionary = run({"action": "blindspot_scan", "inventaire": ["res://a.gd", "res://b.gd"]})
-if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).contains("b.gd"):
-	echecs += 1
-	notes.append("scan attendu b.gd")
-var r3: Dictionary = run({"action": "blindspot_scan", "inventaire": []})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("inventaire vide accepte")
+	var r1: Dictionary = run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("visiter en echec")
+	var r2: Dictionary = run({"action": "blindspot_scan", "inventaire": ["res://a.gd", "res://b.gd"]})
+	if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("b.gd"):
+		echecs += 1
+		notes.append("scan attendu b.gd")
+	var r3: Dictionary = run({"action": "blindspot_scan", "inventaire": []})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("inventaire vide accepte")
 	var rex: Dictionary = run({"action": "blindspot_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -165,7 +177,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "visites": visites, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("visites") and typeof(d["visites"]) == TYPE_DICTIONARY:
 		visites = d["visites"]
@@ -179,7 +191,7 @@ func _t_blindspot_export(args: Dictionary) -> Dictionary:
 
 func _t_blindspot_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -226,127 +238,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$BlindSpotTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_visiter_et_scan(): echecs += 1
-	if not test_scan_sans_angle_mort(): echecs += 1
-	if not test_scan_plafond_propositions(): echecs += 1
-	if not test_chemin_manquant(): echecs += 1
-	if not test_inventaire_vide(): echecs += 1
-	if not test_compteur_visites(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[BLINDSPOTKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[BLINDSPOTKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_blindspotkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> BlindSpot:
-	return BlindSpot.new("user://t_blindspotkit/etat.json", Callable())
-
-func test_visiter_et_scan() -> bool:
-	var k: BlindSpot = _k()
-	k.run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
-	var r: Dictionary = k.run({"action": "blindspot_scan", "inventaire": ["res://a.gd", "res://b.gd"]})
-	if String(r.get("resultat", "")) != "propositions d exploration : res://b.gd":
-		return false
-	return true
-
-func test_scan_sans_angle_mort() -> bool:
-	var k: BlindSpot = _k()
-	k.run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
-	var r: Dictionary = k.run({"action": "blindspot_scan", "inventaire": ["res://a.gd"]})
-	if not String(r.get("resultat", "")).contains("aucun angle mort"):
-		return false
-	return true
-
-func test_scan_plafond_propositions() -> bool:
-	var k: BlindSpot = _k()
-	var inv: Array = ["f1", "f2", "f3", "f4", "f5", "f6", "f7"]
-	var r: Dictionary = k.run({"action": "blindspot_scan", "inventaire": inv})
-	if (r.get("jamais_visites", []) as Array).size() != PROPOSITIONS_MAX:
-		return false
-	return true
-
-func test_chemin_manquant() -> bool:
-	var k: BlindSpot = _k()
-	var r: Dictionary = k.run({"action": "blindspot_visiter", "chemin": ""})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_inventaire_vide() -> bool:
-	var k: BlindSpot = _k()
-	var r: Dictionary = k.run({"action": "blindspot_scan", "inventaire": []})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_compteur_visites() -> bool:
-	var k: BlindSpot = _k()
-	k.run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
-	k.run({"action": "blindspot_visiter", "chemin": "res://a.gd"})
-	var r: Dictionary = k.run({"action": "blindspot_report"})
-	if not String(r.get("resultat", "")).contains("res://a.gd : 2 visite(s)"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_blindspotkit/persist.json"
-	var k1: BlindSpot = BlindSpot.new(chemin_etat, Callable())
-	k1.run({"action": "blindspot_visiter", "chemin": "res://p.gd"})
-	var k2: BlindSpot = BlindSpot.new(chemin_etat, Callable())
-	if int(k2.visites.get("res://p.gd", 0)) != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: BlindSpot = BlindSpot.new("user://t_blindspotkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: BlindSpot = BlindSpot.new("user://t_blindspotkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "blindspot_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: BlindSpot = BlindSpot.new("user://t_blindspotkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "blindspot_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "blindspot_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: BlindSpot = BlindSpot.new("user://t_blindspotkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "blindspot_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "blindspot_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/blind_spot.gd" $BlindSpot

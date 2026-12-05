@@ -29,7 +29,7 @@ func _t_sessionreplay_play(args: Dictionary) -> Dictionary:
 	var i: int = debut - 1
 	while i < fin:
 		var e: Dictionary = entrees[i]
-		parties.append(str(i + 1) + ". " + String(e["prompt"]) + " -> " + String(e["reponse"]))
+		parties.append(str(i + 1) + ". " + str(e["prompt"]) + " -> " + str(e["reponse"]))
 		i += 1
 	return {"ok": true, "resultat": "\n".join(parties), "error": ""}
 func detail_rapport() -> String:
@@ -37,19 +37,19 @@ func detail_rapport() -> String:
 func _t_sessionreplay_record(args: Dictionary) -> Dictionary:
 	var champs: Array = ["prompt", "reponse"]
 	for c: String in champs:
-		if String(args.get(c, "")).strip_edges() == "":
+		if str(args.get(c, "")).strip_edges() == "":
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "champ requis manquant : " + c}
 	var e: Dictionary = {"date": _horodatage()}
 	for c: String in champs:
-		e[c] = String(args.get(c, "")).strip_edges()
+		e[c] = str(args.get(c, "")).strip_edges()
 	if entrees.size() >= PLAFOND:
 		entrees.pop_at(0)
 	entrees.append(e)
 	_sauver()
 	return {"ok": true, "resultat": "entree ajoutee (" + str(entrees.size()) + "/" + str(PLAFOND) + ")", "error": ""}
 const ACTIONS: Array = ["sessionreplay_record", "sessionreplay_play", "aide", "reset", "version"]
-const METHODS: Dictionary = {"sessionreplay_record": "_t_sessionreplay_record", "sessionreplay_play": "_t_sessionreplay_play", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+const METHODS: Dictionary = {"sessionreplay_record": "_t_sessionreplay_record", "sessionreplay_play": "_t_sessionreplay_play", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -67,11 +67,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -90,7 +90,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -131,7 +131,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
@@ -150,29 +150,29 @@ func test_sessionreplay_record() -> String:
 	_wipe()
 	var k: SessionReplay = SessionReplay.new("user://t_sessionreplaykit/sessionreplay_record.json")
 	var r: Dictionary = k.run({"prompt": "bonjour", "reponse": "salut", "action": "sessionreplay_record"})
-	if not bool(r.get("ok", false)): return "sessionreplay_record : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "sessionreplay_record : " + str(r.get("error", ""))
 	return ""
 func test_sessionreplay_play() -> String:
 	_wipe()
 	var k: SessionReplay = SessionReplay.new("user://t_sessionreplaykit/sessionreplay_play.json")
 	k.run({"prompt": "bonjour", "reponse": "salut"})
 	var r: Dictionary = k.run({"debut": "1", "fin": "2", "action": "sessionreplay_play"})
-	if not bool(r.get("ok", false)): return "sessionreplay_play : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "sessionreplay_play : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: SessionReplay = SessionReplay.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: SessionReplay = SessionReplay.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: SessionReplay = SessionReplay.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -224,7 +224,7 @@ func test_plafond() -> String:
 		var args: Dictionary = {"prompt": "bonjour\" + str(i) + \"", "reponse": "salut", "action": "sessionreplay_record"}
 		var r: Dictionary = k.run(args)
 		if not bool(r.get("ok", false)):
-			return "plafond : refus a l entree " + str(i) + " : " + String(r.get("error", ""))
+			return "plafond : refus a l entree " + str(i) + " : " + str(r.get("error", ""))
 		i += 1
 	if k.entrees.size() != SessionReplay.PLAFOND:
 		return "plafond : " + str(k.entrees.size()) + " entrees au lieu de " + str(SessionReplay.PLAFOND)

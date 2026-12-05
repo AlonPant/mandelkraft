@@ -96,7 +96,7 @@ func _prefixes_valides(liste: Array) -> bool:
 			return false
 	return true
 
-func set(dans: Array, hors: Array) -> Dictionary:
+func definir(dans: Array, hors: Array) -> Dictionary:
 	if not _prefixes_valides(dans) or not _prefixes_valides(hors):
 		return {"ok": false, "resultat": {}, "error": "prefixes invalides"}
 	_dans = dans
@@ -139,11 +139,11 @@ func self_test() -> Dictionary:
 	var resultats: Array = []
 	var horloge_factice: Object = _FabriqueHorloge.new(1000.0)
 	var s: ScopeKit = ScopeKit.new(horloge_factice)
-	var v1: Dictionary = s.set(["res://addons/mandelkrafter/"], ["res://addons/mandelkrafter/tmp/"])
+	var v1: Dictionary = s.definir(["res://addons/mandelkrafter/"], ["res://addons/mandelkrafter/tmp/"])
 	resultats.append({"nom": "set_ok", "ok": bool(v1.get("ok", false))})
-	var v2: Dictionary = s.set([""], [])
+	var v2: Dictionary = s.definir([""], [])
 	resultats.append({"nom": "prefixe_invalide_refuse", "ok": not bool(v2.get("ok", true))})
-	var v3: Dictionary = s.set(["res://addons/mandelkrafter/"], [])
+	var v3: Dictionary = s.definir(["res://addons/mandelkrafter/"], [])
 	var c1: Dictionary = s.check("res://addons/mandelkrafter/ai/core/x.gd")
 	var c1_res: Dictionary = c1.get("resultat", {}) as Dictionary
 	resultats.append({"nom": "dans_autorise", "ok": bool(v3.get("ok", false)) and bool(c1_res.get("autorise", false))})
@@ -191,31 +191,31 @@ func _fabriquer() -> Object:
 
 func _verifier_set_ok() -> bool:
 	var s: Object = _fabriquer()
-	var v: Dictionary = s.set(["res://projet/"], [])
+	var v: Dictionary = s.definir(["res://projet/"], [])
 	return bool(v.get("ok", false))
 
 func _verifier_prefixe_invalide() -> bool:
 	var s: Object = _fabriquer()
-	var v: Dictionary = s.set([""], [])
+	var v: Dictionary = s.definir([""], [])
 	return not bool(v.get("ok", true))
 
 func _verifier_dans_autorise() -> bool:
 	var s: Object = _fabriquer()
-	s.set(["res://projet/"], [])
+	s.definir(["res://projet/"], [])
 	var c: Dictionary = s.check("res://projet/ai/x.gd")
 	var res: Dictionary = c.get("resultat", {}) as Dictionary
 	return bool(res.get("autorise", false))
 
 func _verifier_hors_refuse() -> bool:
 	var s: Object = _fabriquer()
-	s.set(["res://projet/"], ["res://projet/tmp/"])
+	s.definir(["res://projet/"], ["res://projet/tmp/"])
 	var c: Dictionary = s.check("res://projet/tmp/junk.txt")
 	var res: Dictionary = c.get("resultat", {}) as Dictionary
 	return not bool(res.get("autorise", true))
 
 func _verifier_non_declare() -> bool:
 	var s: Object = _fabriquer()
-	s.set(["res://projet/"], [])
+	s.definir(["res://projet/"], [])
 	var c: Dictionary = s.check("res://autre/x.gd")
 	var res: Dictionary = c.get("resultat", {}) as Dictionary
 	return not bool(res.get("autorise", true))
@@ -227,8 +227,8 @@ func _verifier_chemin_vide() -> bool:
 
 func _verifier_journal() -> bool:
 	var s: Object = _fabriquer()
-	s.set(["a/"], [])
-	s.set(["b/"], [])
+	s.definir(["a/"], [])
+	s.definir(["b/"], [])
 	var j: Dictionary = s.journal()
 	var res: Dictionary = j.get("resultat", {}) as Dictionary
 	return int(res.get("entrees", 0)) == 2

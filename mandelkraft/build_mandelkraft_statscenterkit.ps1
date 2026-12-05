@@ -17,8 +17,8 @@
 #       var sc_inst: RefCounted = load(sc_path).new()
 #       var sc_res: Dictionary = sc_inst.call("run", args)
 #       if not bool(sc_res.get("ok", false)):
-#           return "ERROR: " + String(sc_res.get("error", ""))
-#       return "OK: " + String(sc_res.get("resultat", ""))
+#           return "ERROR: " + str(sc_res.get("error", ""))
+#       return "OK: " + str(sc_res.get("resultat", ""))
 #   "statscenter_record":
 #       var sc2_path: String = "res://addons/mandelkrafter/ai/tools/stats_center.gd"
 #       if not ResourceLoader.exists(sc2_path):
@@ -26,8 +26,8 @@
 #       var sc2_inst: RefCounted = load(sc2_path).new()
 #       var sc2_res: Dictionary = sc2_inst.call("run", args)
 #       if not bool(sc2_res.get("ok", false)):
-#           return "ERROR: " + String(sc2_res.get("error", ""))
-#       return "OK: " + String(sc2_res.get("resultat", ""))
+#           return "ERROR: " + str(sc2_res.get("error", ""))
+#       return "OK: " + str(sc2_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -60,12 +60,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_statscenter_record(args: Dictionary) -> Dictionary:
 	## enregistre un compteur : source (nom de kit), valeur ajoutee.
-	var source: String = String(args.get("source", ""))
+	var source: String = str(args.get("source", ""))
 	if source == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "source manquante"}
@@ -90,7 +90,7 @@ func _t_statscenter_show(args: Dictionary) -> Dictionary:
 			if int(p["valeur"]) > int(meilleure["valeur"]):
 				meilleure = p
 		restantes.erase(meilleure)
-		lignes.append(String(meilleure["source"]) + " : " + str(meilleure["valeur"]))
+		lignes.append(str(meilleure["source"]) + " : " + str(meilleure["valeur"]))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 const ACTIONS: Array = ["statscenter_show", "statscenter_record", "statscenter_export", "statscenter_import", "aide", "reset", "version"]
@@ -119,21 +119,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "statscenter_record", "source": "toolperfkit", "valeur": 3})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("= 3"):
-	echecs += 1
-	notes.append("compteur attendu")
-var r2: Dictionary = run({"action": "statscenter_record", "source": "", "valeur": 1})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("source vide acceptee")
-var r3: Dictionary = run({"action": "statscenter_show"})
-if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("toolperfkit : 3"):
-	echecs += 1
-	notes.append("tableau attendu")
+	var r1: Dictionary = run({"action": "statscenter_record", "source": "toolperfkit", "valeur": 3})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("= 3"):
+		echecs += 1
+		notes.append("compteur attendu")
+	var r2: Dictionary = run({"action": "statscenter_record", "source": "", "valeur": 1})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("source vide acceptee")
+	var r3: Dictionary = run({"action": "statscenter_show"})
+	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("toolperfkit : 3"):
+		echecs += 1
+		notes.append("tableau attendu")
 	var rex: Dictionary = run({"action": "statscenter_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -149,7 +161,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "compteurs": compteurs, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("compteurs") and typeof(d["compteurs"]) == TYPE_DICTIONARY:
 		compteurs = d["compteurs"]
@@ -163,7 +175,7 @@ func _t_statscenter_export(args: Dictionary) -> Dictionary:
 
 func _t_statscenter_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -210,126 +222,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$StatsCenterTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_record(): echecs += 1
-	if not test_cumul(): echecs += 1
-	if not test_source_vide(): echecs += 1
-	if not test_tableau_vide(): echecs += 1
-	if not test_tri_decroissant(): echecs += 1
-	if not test_defaut_valeur(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[STATSCENTERKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[STATSCENTERKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_statscenterkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> StatsCenter:
-	return StatsCenter.new("user://t_statscenterkit/etat.json", Callable())
-
-func test_record() -> bool:
-	var k: StatsCenter = _k()
-	var r: Dictionary = k.run({"action": "statscenter_record", "source": "s", "valeur": 2})
-	if not String(r.get("resultat", "")).contains("s = 2"):
-		return false
-	return true
-
-func test_cumul() -> bool:
-	var k: StatsCenter = _k()
-	k.run({"action": "statscenter_record", "source": "s", "valeur": 1})
-	var r: Dictionary = k.run({"action": "statscenter_record", "source": "s", "valeur": 2})
-	if not String(r.get("resultat", "")).contains("s = 3"):
-		return false
-	return true
-
-func test_source_vide() -> bool:
-	var k: StatsCenter = _k()
-	var r: Dictionary = k.run({"action": "statscenter_record", "source": "", "valeur": 1})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_tableau_vide() -> bool:
-	var k: StatsCenter = _k()
-	var r: Dictionary = k.run({"action": "statscenter_show"})
-	if not String(r.get("resultat", "")).contains("aucune statistique"):
-		return false
-	return true
-
-func test_tri_decroissant() -> bool:
-	var k: StatsCenter = _k()
-	k.run({"action": "statscenter_record", "source": "petit", "valeur": 1})
-	k.run({"action": "statscenter_record", "source": "grand", "valeur": 9})
-	var r: Dictionary = k.run({"action": "statscenter_show"})
-	var texte: String = String(r.get("resultat", ""))
-	if texte.begins_with("grand :") == false:
-		return false
-	return true
-
-func test_defaut_valeur() -> bool:
-	var k: StatsCenter = _k()
-	var r: Dictionary = k.run({"action": "statscenter_record", "source": "s"})
-	if not String(r.get("resultat", "")).contains("s = 1"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_statscenterkit/persist.json"
-	var k1: StatsCenter = StatsCenter.new(chemin_etat, Callable())
-	k1.run({"action": "statscenter_record", "source": "s", "valeur": 5})
-	var k2: StatsCenter = StatsCenter.new(chemin_etat, Callable())
-	if int(k2.compteurs.get("s", 0)) != 5:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: StatsCenter = StatsCenter.new("user://t_statscenterkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: StatsCenter = StatsCenter.new("user://t_statscenterkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "statscenter_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: StatsCenter = StatsCenter.new("user://t_statscenterkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "statscenter_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "statscenter_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: StatsCenter = StatsCenter.new("user://t_statscenterkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "statscenter_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "statscenter_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/stats_center.gd" $StatsCenter

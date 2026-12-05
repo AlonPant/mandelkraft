@@ -19,8 +19,8 @@
 #        var pd: RefCounted = load(pd_path).new()
 #        var pd_res: Dictionary = pd.call("run", args)
 #        if not bool(pd_res.get("ok", false)):
-#            return "ERROR: " + String(pd_res.get("error", ""))
-#        return "OK: " + String(pd_res.get("resultat", ""))
+#            return "ERROR: " + str(pd_res.get("error", ""))
+#        return "OK: " + str(pd_res.get("resultat", ""))
 #    "poisson_rand": (meme pattern avec addons/mandelkrafter/ai/tools/poisson_rand.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -153,7 +153,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/poisson_disk.gd" $PoissonDisk
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/poisson_disk.gd" $PoissonDisk
 
 # 2. poisson_rand.gd : TOOL poisson_rand (compagnon)
 # ---------------------------------------------------------------------------
@@ -224,6 +224,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/poisson_rand.gd" $PoissonRand
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/poisson_rand.gd" $PoissonRand
 
 Write-Host "[POISSONKIT] termine." -ForegroundColor Cyan

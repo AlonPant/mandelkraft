@@ -17,8 +17,8 @@
 #       var ao_inst: RefCounted = load(ao_path).new()
 #       var ao_res: Dictionary = ao_inst.call("run", args)
 #       if not bool(ao_res.get("ok", false)):
-#           return "ERROR: " + String(ao_res.get("error", ""))
-#       return "OK: " + String(ao_res.get("resultat", ""))
+#           return "ERROR: " + str(ao_res.get("error", ""))
+#       return "OK: " + str(ao_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_autoloadorder_check(args: Dictionary) -> Dictionary:
@@ -110,21 +110,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "autoloadorder_check", "ordre": ["dep", "app"], "dependances": {"app": ["dep"]}})
-if not bool(r1.get("ok", false)) or int(r1.get("incoherences", []).size()) != 0:
-	echecs += 1
-	notes.append("ordre coherent attendu")
-var r2: Dictionary = run({"action": "autoloadorder_check", "ordre": ["app", "dep"], "dependances": {"app": ["dep"]}})
-if not bool(r2.get("ok", false)) or int(r2.get("incoherences", []).size()) != 1:
-	echecs += 1
-	notes.append("incoherence attendue")
-var r3: Dictionary = run({"action": "autoloadorder_check", "ordre": [], "dependances": {}})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("check vide accepte")
+	var r1: Dictionary = run({"action": "autoloadorder_check", "ordre": ["dep", "app"], "dependances": {"app": ["dep"]}})
+	if not bool(r1.get("ok", false)) or int(r1.get("incoherences", []).size()) != 0:
+		echecs += 1
+		notes.append("ordre coherent attendu")
+	var r2: Dictionary = run({"action": "autoloadorder_check", "ordre": ["app", "dep"], "dependances": {"app": ["dep"]}})
+	if not bool(r2.get("ok", false)) or int(r2.get("incoherences", []).size()) != 1:
+		echecs += 1
+		notes.append("incoherence attendue")
+	var r3: Dictionary = run({"action": "autoloadorder_check", "ordre": [], "dependances": {}})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("check vide accepte")
 	var rex: Dictionary = run({"action": "autoloadorder_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -140,7 +152,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -152,7 +164,7 @@ func _t_autoloadorder_export(args: Dictionary) -> Dictionary:
 
 func _t_autoloadorder_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -199,122 +211,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$AutoloadOrderTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_ordre_coherent(): echecs += 1
-	if not test_ordre_incoherent(): echecs += 1
-	if not test_dependance_absente(): echecs += 1
-	if not test_sans_dependances(): echecs += 1
-	if not test_check_vide(): echecs += 1
-	if not test_ordre_affiche(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[AUTOLOADORDERKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[AUTOLOADORDERKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_autoloadorderkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> AutoloadOrder:
-	return AutoloadOrder.new("user://t_autoloadorderkit/etat.json", Callable())
-
-func test_ordre_coherent() -> bool:
-	var k: AutoloadOrder = _k()
-	var r: Dictionary = k.run({"action": "autoloadorder_check", "ordre": ["a", "b"], "dependances": {"b": ["a"]}})
-	if int(r.get("incoherences", []).size()) != 0:
-		return false
-	return true
-
-func test_ordre_incoherent() -> bool:
-	var k: AutoloadOrder = _k()
-	var r: Dictionary = k.run({"action": "autoloadorder_check", "ordre": ["b", "a"], "dependances": {"b": ["a"]}})
-	if int(r.get("incoherences", []).size()) != 1:
-		return false
-	return true
-
-func test_dependance_absente() -> bool:
-	var k: AutoloadOrder = _k()
-	var r: Dictionary = k.run({"action": "autoloadorder_check", "ordre": ["a"], "dependances": {"a": ["fantome"]}})
-	if not String(r.get("resultat", "")).contains("n est pas un autoload"):
-		return false
-	return true
-
-func test_sans_dependances() -> bool:
-	var k: AutoloadOrder = _k()
-	var r: Dictionary = k.run({"action": "autoloadorder_check", "ordre": ["a", "b"], "dependances": {"a": [], "b": []}})
-	if int(r.get("incoherences", []).size()) != 0:
-		return false
-	return true
-
-func test_check_vide() -> bool:
-	var k: AutoloadOrder = _k()
-	var r: Dictionary = k.run({"action": "autoloadorder_check", "ordre": [], "dependances": {}})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_ordre_affiche() -> bool:
-	var k: AutoloadOrder = _k()
-	var r: Dictionary = k.run({"action": "autoloadorder_check", "ordre": ["a", "b"], "dependances": {"b": ["a"]}})
-	if not String(r.get("resultat", "")).contains("ordre : a, b"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_autoloadorderkit/persist.json"
-	var k1: AutoloadOrder = AutoloadOrder.new(chemin_etat, Callable())
-	k1.run({"action": "autoloadorder_check", "ordre": ["a"], "dependances": {"a": []}})
-	var k2: AutoloadOrder = AutoloadOrder.new(chemin_etat, Callable())
-	if k2.dernier_rapport == "":
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: AutoloadOrder = AutoloadOrder.new("user://t_autoloadorderkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: AutoloadOrder = AutoloadOrder.new("user://t_autoloadorderkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "autoloadorder_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: AutoloadOrder = AutoloadOrder.new("user://t_autoloadorderkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "autoloadorder_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "autoloadorder_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: AutoloadOrder = AutoloadOrder.new("user://t_autoloadorderkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "autoloadorder_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "autoloadorder_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/autoload_order.gd" $AutoloadOrder

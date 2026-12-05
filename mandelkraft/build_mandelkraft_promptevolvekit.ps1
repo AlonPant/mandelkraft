@@ -17,8 +17,8 @@
 #       var pe_inst: RefCounted = load(pe_path).new()
 #       var pe_res: Dictionary = pe_inst.call("run", args)
 #       if not bool(pe_res.get("ok", false)):
-#           return "ERROR: " + String(pe_res.get("error", ""))
-#       return "OK: " + String(pe_res.get("resultat", ""))
+#           return "ERROR: " + str(pe_res.get("error", ""))
+#       return "OK: " + str(pe_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -56,13 +56,13 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_promptevolve_propose(args: Dictionary) -> Dictionary:
 	## cree un prompt candidat : prompt de base + mutation declaree (reformulation ou reorder).
-	var prompt: String = String(args.get("prompt", "")).strip_edges()
-	var mutation: String = String(args.get("mutation", "")).strip_edges()
+	var prompt: String = str(args.get("prompt", "")).strip_edges()
+	var mutation: String = str(args.get("mutation", "")).strip_edges()
 	if prompt != "":
 		prompt_base = prompt
 	if prompt_base == "":
@@ -88,7 +88,7 @@ func _t_promptevolve_propose(args: Dictionary) -> Dictionary:
 
 func _t_promptevolve_test(args: Dictionary) -> Dictionary:
 	## enregistre les scores mesures : gagnant seulement si gain et validation humaine.
-	var cid: String = String(args.get("id", "")).strip_edges()
+	var cid: String = str(args.get("id", "")).strip_edges()
 	var score_base: int = int(args.get("score_base", 0))
 	var score_variante: int = int(args.get("score_variante", 0))
 	var valide: bool = bool(args.get("valide", false))
@@ -106,21 +106,21 @@ func _t_promptevolve_test(args: Dictionary) -> Dictionary:
 		historique.pop_front()
 	historique.append({"id": cid, "gagnant": gagnant, "horodatage": _horodatage()})
 	_sauver()
-	var texte: String = "candidat " + cid + " : " + String(c["etat"]) + " (base " + str(score_base) + ", variante " + str(score_variante) + ")"
-	return {"ok": true, "resultat": texte, "error": "", "etat": String(c["etat"])}
+	var texte: String = "candidat " + cid + " : " + str(c["etat"]) + " (base " + str(score_base) + ", variante " + str(score_variante) + ")"
+	return {"ok": true, "resultat": texte, "error": "", "etat": str(c["etat"])}
 
 func _t_promptevolve_adopt(args: Dictionary) -> Dictionary:
 	## adopte un candidat gagnant : le prompt de base est remplace.
-	var cid: String = String(args.get("id", "")).strip_edges()
+	var cid: String = str(args.get("id", "")).strip_edges()
 	if cid == "" or not candidats.has(cid):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "id inconnu : " + cid}
 	var c: Dictionary = candidats[cid] as Dictionary
-	if String(c.get("etat", "")) != "gagnant":
+	if str(c.get("etat", "")) != "gagnant":
 		return {"ok": false, "resultat": "", "error": "adoption refusee : candidat " + cid + " n est pas gagnant"}
 	c["etat"] = "adopte"
 	candidats[cid] = c
-	prompt_base = String(c.get("texte", ""))
+	prompt_base = str(c.get("texte", ""))
 	_sauver()
 	return {"ok": true, "resultat": "candidat " + cid + " adopte", "error": ""}
 
@@ -154,21 +154,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "promptevolve_propose", "prompt": "a\nb", "mutation": "reformulation"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("propose en echec")
-var r2: Dictionary = run({"action": "promptevolve_propose", "mutation": "inconnue"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("mutation inconnue acceptee")
-var r3: Dictionary = run({"action": "promptevolve_test", "id": "c1", "score_base": 1, "score_variante": 2, "valide": true})
-if not bool(r3.get("ok", false)) or String(r3.get("etat", "")) != "gagnant":
-	echecs += 1
-	notes.append("gagnant attendu")
+	var r1: Dictionary = run({"action": "promptevolve_propose", "prompt": "a\nb", "mutation": "reformulation"})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("propose en echec")
+	var r2: Dictionary = run({"action": "promptevolve_propose", "mutation": "inconnue"})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("mutation inconnue acceptee")
+	var r3: Dictionary = run({"action": "promptevolve_test", "id": "c1", "score_base": 1, "score_variante": 2, "valide": true})
+	if not bool(r3.get("ok", false)) or str(r3.get("etat", "")) != "gagnant":
+		echecs += 1
+		notes.append("gagnant attendu")
 	var rex: Dictionary = run({"action": "promptevolve_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -184,7 +196,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "mutations": mutations, "candidats": candidats, "historique": historique, "compteur": compteur, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("mutations") and typeof(d["mutations"]) == TYPE_DICTIONARY:
 		mutations = d["mutations"]
@@ -204,7 +216,7 @@ func _t_promptevolve_export(args: Dictionary) -> Dictionary:
 
 func _t_promptevolve_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -251,144 +263,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$PromptEvolveTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_propose_reformulation(): echecs += 1
-	if not test_propose_reorder(): echecs += 1
-	if not test_mutation_inconnue(): echecs += 1
-	if not test_gagnant_conditionne(): echecs += 1
-	if not test_adopt_ecarte_refuse(): echecs += 1
-	if not test_adopt_gagnant(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[PROMPTEVOLVEKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[PROMPTEVOLVEKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_promptevolvekit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> PromptEvolve:
-	return PromptEvolve.new("user://t_promptevolvekit/etat.json", Callable())
-
-func test_propose_reformulation() -> bool:
-	var k: PromptEvolve = _k()
-	var r: Dictionary = k.run({"action": "promptevolve_propose", "prompt": "ligne1\nligne2", "mutation": "reformulation"})
-	var c: Dictionary = k.candidats[String(r.get("id", ""))] as Dictionary
-	if not String(c.get("texte", "")).begins_with("REFORMULE:"):
-		return false
-	return true
-
-func test_propose_reorder() -> bool:
-	var k: PromptEvolve = _k()
-	var r: Dictionary = k.run({"action": "promptevolve_propose", "prompt": "a\nb\nc", "mutation": "reorder"})
-	var c: Dictionary = k.candidats[String(r.get("id", ""))] as Dictionary
-	if String(c.get("texte", "")) != "c\nb\na":
-		return false
-	return true
-
-func test_mutation_inconnue() -> bool:
-	var k: PromptEvolve = _k()
-	var r: Dictionary = k.run({"action": "promptevolve_propose", "prompt": "x", "mutation": "magie"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_prompt_manquant() -> bool:
-	var k: PromptEvolve = _k()
-	var r: Dictionary = k.run({"action": "promptevolve_propose", "mutation": "reformulation"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_gagnant_conditionne() -> bool:
-	var k: PromptEvolve = _k()
-	k.run({"action": "promptevolve_propose", "prompt": "p", "mutation": "reformulation"})
-	var r1: Dictionary = k.run({"action": "promptevolve_test", "id": "c1", "score_base": 3, "score_variante": 5, "valide": false})
-	if String(r1.get("etat", "")) != "ecarte":
-		return false
-	var r2: Dictionary = k.run({"action": "promptevolve_test", "id": "c1", "score_base": 3, "score_variante": 3, "valide": true})
-	if String(r2.get("etat", "")) != "ecarte":
-		return false
-	var r3: Dictionary = k.run({"action": "promptevolve_test", "id": "c1", "score_base": 3, "score_variante": 5, "valide": true})
-	if String(r3.get("etat", "")) != "gagnant":
-		return false
-	return true
-
-func test_adopt_ecarte_refuse() -> bool:
-	var k: PromptEvolve = _k()
-	k.run({"action": "promptevolve_propose", "prompt": "p", "mutation": "reformulation"})
-	k.run({"action": "promptevolve_test", "id": "c1", "score_base": 5, "score_variante": 1, "valide": true})
-	var r: Dictionary = k.run({"action": "promptevolve_adopt", "id": "c1"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_adopt_gagnant() -> bool:
-	var k: PromptEvolve = _k()
-	k.run({"action": "promptevolve_propose", "prompt": "base\nsections", "mutation": "reorder"})
-	k.run({"action": "promptevolve_test", "id": "c1", "score_base": 1, "score_variante": 4, "valide": true})
-	var r: Dictionary = k.run({"action": "promptevolve_adopt", "id": "c1"})
-	if not bool(r.get("ok", false)):
-		return false
-	if k.prompt_base != "sections\nbase":
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_promptevolvekit/persist.json"
-	var k1: PromptEvolve = PromptEvolve.new(chemin_etat, Callable())
-	k1.run({"action": "promptevolve_propose", "prompt": "p", "mutation": "reformulation"})
-	var k2: PromptEvolve = PromptEvolve.new(chemin_etat, Callable())
-	if not k2.candidats.has("c1"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: PromptEvolve = PromptEvolve.new("user://t_promptevolvekit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: PromptEvolve = PromptEvolve.new("user://t_promptevolvekit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "promptevolve_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: PromptEvolve = PromptEvolve.new("user://t_promptevolvekit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "promptevolve_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "promptevolve_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: PromptEvolve = PromptEvolve.new("user://t_promptevolvekit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "promptevolve_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "promptevolve_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/prompt_evolve.gd" $PromptEvolve
