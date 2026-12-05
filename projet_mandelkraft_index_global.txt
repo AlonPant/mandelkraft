@@ -1,4 +1,4 @@
-﻿=== INDEX GLOBAL DES MONOLITHES (_mandelkraft_fusion v3.3) ===
+﻿=== INDEX GLOBAL DES MONOLITHES (_mandelkraft_fusion v3.4) ===
 limite par partie : 3.8 Mo ; decoupage a la frontiere des blocs, aucun monolithe coupe.
 
 build_mandelkraft_a11yauditkit.ps1 : partie 1, lignes 186 a 754, 28.3 Ko
@@ -1968,14 +1968,14 @@ build_mandelkraft_basilicpickkit.ps1 : partie 11, lignes 88551 a 89063, 20.8 Ko
 build_mandelkraft_basilicplankkit.ps1 : partie 11, lignes 89065 a 89577, 20.8 Ko
 build_mandelkraft_basilicsealkit.ps1 : partie 11, lignes 89579 a 90091, 20.8 Ko
 build_mandelkraft_bassin_bassindrillkit.ps1 : partie 11, lignes 90093 a 90601, 21.1 Ko
-build_mandelkraft_bassin_bassinfoldkit.ps1 : partie 11, lignes 90603 a 91111, 20.8 Ko
+build_mandelkraft_bassin_bassinfoldkit.ps1 : partie 11, lignes 90603 a 91111, 20.9 Ko
 build_mandelkraft_bassin_bassingatekit.ps1 : partie 11, lignes 91113 a 91621, 21.1 Ko
 build_mandelkraft_bassin_bassinguardkit.ps1 : partie 11, lignes 91623 a 92131, 21.1 Ko
 build_mandelkraft_bassin_bassinledgerkit.ps1 : partie 12, lignes 199 a 707, 21.1 Ko
 build_mandelkraft_bassin_bassinlogkit.ps1 : partie 12, lignes 709 a 1217, 21 Ko
 build_mandelkraft_bassin_bassinmarkkit.ps1 : partie 12, lignes 1219 a 1727, 21 Ko
 build_mandelkraft_bassin_bassinpickkit.ps1 : partie 12, lignes 1729 a 2237, 21 Ko
-build_mandelkraft_bassin_bassinplankkit.ps1 : partie 12, lignes 2239 a 2747, 21 Ko
+build_mandelkraft_bassin_bassinplankkit.ps1 : partie 12, lignes 2239 a 2747, 21.1 Ko
 build_mandelkraft_bassin_bassinsealkit.ps1 : partie 12, lignes 2749 a 3257, 21 Ko
 build_mandelkraft_bassinedrillkit.ps1 : partie 12, lignes 3259 a 3771, 20.9 Ko
 build_mandelkraft_bassinefoldkit.ps1 : partie 12, lignes 3773 a 4285, 20.9 Ko
@@ -5983,7 +5983,7 @@ build_mandelkraft_chenetsealkit.ps1 : partie 34, lignes 10021 a 10457, 19 Ko
 build_mandelkraft_chenil_chenildrillkit.ps1 : partie 34, lignes 10459 a 10967, 21.1 Ko
 build_mandelkraft_chenil_chenilfoldkit.ps1 : partie 34, lignes 10969 a 11477, 21 Ko
 build_mandelkraft_chenil_chenilgatekit.ps1 : partie 34, lignes 11479 a 11987, 21.1 Ko
-build_mandelkraft_chenil_chenilguardkit.ps1 : partie 34, lignes 11989 a 12497, 21 Ko
+build_mandelkraft_chenil_chenilguardkit.ps1 : partie 34, lignes 11989 a 12497, 21.1 Ko
 build_mandelkraft_chenil_chenilledgerkit.ps1 : partie 34, lignes 12499 a 13007, 21.1 Ko
 build_mandelkraft_chenil_chenillogkit.ps1 : partie 34, lignes 13009 a 13517, 21 Ko
 build_mandelkraft_chenil_chenilmarkkit.ps1 : partie 34, lignes 13519 a 14027, 21 Ko
@@ -11097,7 +11097,7 @@ build_mandelkraft_hauban_haubandrillkit.ps1 : partie 61, lignes 74571 a 75079, 2
 build_mandelkraft_hauban_haubanfoldkit.ps1 : partie 61, lignes 75081 a 75589, 21 Ko
 build_mandelkraft_hauban_haubangatekit.ps1 : partie 61, lignes 75591 a 76099, 21.1 Ko
 build_mandelkraft_hauban_haubanguardkit.ps1 : partie 61, lignes 76101 a 76609, 21 Ko
-build_mandelkraft_hauban_haubanledgerkit.ps1 : partie 61, lignes 76611 a 77119, 21 Ko
+build_mandelkraft_hauban_haubanledgerkit.ps1 : partie 61, lignes 76611 a 77119, 21.1 Ko
 build_mandelkraft_hauban_haubanlogkit.ps1 : partie 61, lignes 77121 a 77629, 21 Ko
 build_mandelkraft_hauban_haubanmarkkit.ps1 : partie 61, lignes 77631 a 78139, 21 Ko
 build_mandelkraft_hauban_haubanpickkit.ps1 : partie 61, lignes 78141 a 78649, 21 Ko
@@ -12358,7 +12358,7 @@ build_mandelkraft_lanterne_lanterneledgerkit.ps1 : partie 68, lignes 43076 a 435
 build_mandelkraft_lanterne_lanternelogkit.ps1 : partie 68, lignes 43586 a 44094, 21.1 Ko
 build_mandelkraft_lanterne_lanternemarkkit.ps1 : partie 68, lignes 44096 a 44604, 21.1 Ko
 build_mandelkraft_lanterne_lanternepickkit.ps1 : partie 68, lignes 44606 a 45114, 21.1 Ko
-build_mandelkraft_lanterne_lanterneplankkit.ps1 : partie 68, lignes 45116 a 45624, 21.1 Ko
+build_mandelkraft_lanterne_lanterneplankkit.ps1 : partie 68, lignes 45116 a 45624, 21.2 Ko
 build_mandelkraft_lanterne_lanternesealkit.ps1 : partie 68, lignes 45626 a 46134, 21.1 Ko
 build_mandelkraft_lanternedrillkit.ps1 : partie 68, lignes 46136 a 46572, 19.5 Ko
 build_mandelkraft_lanternefoldkit.ps1 : partie 68, lignes 46574 a 47010, 19.5 Ko
@@ -13423,7 +13423,7 @@ build_mandelkraft_memzoneskit.ps1 : partie 74, lignes 16154 a 16456, 10.3 Ko
 build_mandelkraft_menhir_menhirdrillkit.ps1 : partie 74, lignes 16458 a 16966, 21.1 Ko
 build_mandelkraft_menhir_menhirfoldkit.ps1 : partie 74, lignes 16968 a 17476, 21 Ko
 build_mandelkraft_menhir_menhirgatekit.ps1 : partie 74, lignes 17478 a 17986, 21.1 Ko
-build_mandelkraft_menhir_menhirguardkit.ps1 : partie 74, lignes 17988 a 18496, 21 Ko
+build_mandelkraft_menhir_menhirguardkit.ps1 : partie 74, lignes 17988 a 18496, 21.1 Ko
 build_mandelkraft_menhir_menhirledgerkit.ps1 : partie 74, lignes 18498 a 19006, 21.1 Ko
 build_mandelkraft_menhir_menhirlogkit.ps1 : partie 74, lignes 19008 a 19516, 21 Ko
 build_mandelkraft_menhir_menhirmarkkit.ps1 : partie 74, lignes 19518 a 20026, 21 Ko
@@ -14769,7 +14769,7 @@ build_mandelkraft_palier_palierledgerkit.ps1 : partie 81, lignes 34107 a 34615, 
 build_mandelkraft_palier_palierlogkit.ps1 : partie 81, lignes 34617 a 35125, 21 Ko
 build_mandelkraft_palier_paliermarkkit.ps1 : partie 81, lignes 35127 a 35635, 21 Ko
 build_mandelkraft_palier_palierpickkit.ps1 : partie 81, lignes 35637 a 36145, 21 Ko
-build_mandelkraft_palier_palierplankkit.ps1 : partie 81, lignes 36147 a 36655, 21 Ko
+build_mandelkraft_palier_palierplankkit.ps1 : partie 81, lignes 36147 a 36655, 21.1 Ko
 build_mandelkraft_palier_paliersealkit.ps1 : partie 81, lignes 36657 a 37165, 21 Ko
 build_mandelkraft_palissadedrillkit.ps1 : partie 81, lignes 37167 a 37603, 19.5 Ko
 build_mandelkraft_palissadefoldkit.ps1 : partie 81, lignes 37605 a 38041, 19.6 Ko
@@ -15850,7 +15850,7 @@ build_mandelkraft_poulailler_poulaillersealkit.ps1 : partie 87, lignes 24235 a 2
 build_mandelkraft_poulie_pouliedrillkit.ps1 : partie 87, lignes 24745 a 25253, 21.1 Ko
 build_mandelkraft_poulie_pouliefoldkit.ps1 : partie 87, lignes 25255 a 25763, 21 Ko
 build_mandelkraft_poulie_pouliegatekit.ps1 : partie 87, lignes 25765 a 26273, 21.1 Ko
-build_mandelkraft_poulie_poulieguardkit.ps1 : partie 87, lignes 26275 a 26783, 21 Ko
+build_mandelkraft_poulie_poulieguardkit.ps1 : partie 87, lignes 26275 a 26783, 21.1 Ko
 build_mandelkraft_poulie_poulieledgerkit.ps1 : partie 87, lignes 26785 a 27293, 21.1 Ko
 build_mandelkraft_poulie_poulielogkit.ps1 : partie 87, lignes 27295 a 27803, 21 Ko
 build_mandelkraft_poulie_pouliemarkkit.ps1 : partie 87, lignes 27805 a 28313, 21 Ko
@@ -15989,7 +15989,7 @@ build_mandelkraft_primeurs_primeursledgerkit.ps1 : partie 88, lignes 711 a 1219,
 build_mandelkraft_primeurs_primeurslogkit.ps1 : partie 88, lignes 1221 a 1729, 21.1 Ko
 build_mandelkraft_primeurs_primeursmarkkit.ps1 : partie 88, lignes 1731 a 2239, 21.1 Ko
 build_mandelkraft_primeurs_primeurspickkit.ps1 : partie 88, lignes 2241 a 2749, 21.1 Ko
-build_mandelkraft_primeurs_primeursplankkit.ps1 : partie 88, lignes 2751 a 3259, 21.1 Ko
+build_mandelkraft_primeurs_primeursplankkit.ps1 : partie 88, lignes 2751 a 3259, 21.2 Ko
 build_mandelkraft_primeurs_primeurssealkit.ps1 : partie 88, lignes 3261 a 3769, 21.1 Ko
 build_mandelkraft_principleskit.ps1 : partie 88, lignes 3771 a 4113, 15.8 Ko
 build_mandelkraft_printcheckkit.ps1 : partie 88, lignes 4115 a 4548, 22.1 Ko
@@ -16041,7 +16041,7 @@ build_mandelkraft_promenoir_promenoirfoldkit.ps1 : partie 88, lignes 24511 a 250
 build_mandelkraft_promenoir_promenoirgatekit.ps1 : partie 88, lignes 25021 a 25529, 21.2 Ko
 build_mandelkraft_promenoir_promenoirguardkit.ps1 : partie 88, lignes 25531 a 26039, 21.2 Ko
 build_mandelkraft_promenoir_promenoirledgerkit.ps1 : partie 88, lignes 26041 a 26549, 21.2 Ko
-build_mandelkraft_promenoir_promenoirlogkit.ps1 : partie 88, lignes 26551 a 27059, 21.1 Ko
+build_mandelkraft_promenoir_promenoirlogkit.ps1 : partie 88, lignes 26551 a 27059, 21.2 Ko
 build_mandelkraft_promenoir_promenoirmarkkit.ps1 : partie 88, lignes 27061 a 27569, 21.2 Ko
 build_mandelkraft_promenoir_promenoirpickkit.ps1 : partie 88, lignes 27571 a 28079, 21.2 Ko
 build_mandelkraft_promenoir_promenoirplankkit.ps1 : partie 88, lignes 28081 a 28589, 21.2 Ko
@@ -16476,7 +16476,7 @@ build_mandelkraft_radeau_radeauledgerkit.ps1 : partie 90, lignes 53434 a 53942, 
 build_mandelkraft_radeau_radeaulogkit.ps1 : partie 90, lignes 53944 a 54452, 21 Ko
 build_mandelkraft_radeau_radeaumarkkit.ps1 : partie 90, lignes 54454 a 54962, 21 Ko
 build_mandelkraft_radeau_radeaupickkit.ps1 : partie 90, lignes 54964 a 55472, 21 Ko
-build_mandelkraft_radeau_radeauplankkit.ps1 : partie 90, lignes 55474 a 55982, 21 Ko
+build_mandelkraft_radeau_radeauplankkit.ps1 : partie 90, lignes 55474 a 55982, 21.1 Ko
 build_mandelkraft_radeau_radeausealkit.ps1 : partie 90, lignes 55984 a 56492, 21 Ko
 build_mandelkraft_radeaudrillkit.ps1 : partie 90, lignes 56494 a 56930, 19.4 Ko
 build_mandelkraft_radeaufoldkit.ps1 : partie 90, lignes 56932 a 57368, 19.4 Ko
@@ -16692,7 +16692,7 @@ build_mandelkraft_recolte_recolteguardkit.ps1 : partie 91, lignes 63813 a 64321,
 build_mandelkraft_recolte_recolteledgerkit.ps1 : partie 91, lignes 64323 a 64831, 21.1 Ko
 build_mandelkraft_recolte_recoltelogkit.ps1 : partie 91, lignes 64833 a 65341, 21 Ko
 build_mandelkraft_recolte_recoltemarkkit.ps1 : partie 91, lignes 65343 a 65851, 21.1 Ko
-build_mandelkraft_recolte_recoltepickkit.ps1 : partie 91, lignes 65853 a 66361, 21 Ko
+build_mandelkraft_recolte_recoltepickkit.ps1 : partie 91, lignes 65853 a 66361, 21.1 Ko
 build_mandelkraft_recolte_recolteplankkit.ps1 : partie 91, lignes 66363 a 66871, 21.1 Ko
 build_mandelkraft_recolte_recoltesealkit.ps1 : partie 91, lignes 66873 a 67381, 20.7 Ko
 build_mandelkraft_reconcdrillkit.ps1 : partie 91, lignes 67383 a 68652, 54.1 Ko
@@ -17840,7 +17840,7 @@ build_mandelkraft_sillagelevantekit.ps1 : partie 97, lignes 75741 a 76175, 16.4 
 build_mandelkraft_sillon_sillondrillkit.ps1 : partie 97, lignes 76177 a 76685, 21.1 Ko
 build_mandelkraft_sillon_sillonfoldkit.ps1 : partie 97, lignes 76687 a 77195, 21 Ko
 build_mandelkraft_sillon_sillongatekit.ps1 : partie 97, lignes 77197 a 77705, 21 Ko
-build_mandelkraft_sillon_sillonguardkit.ps1 : partie 97, lignes 77707 a 78215, 21 Ko
+build_mandelkraft_sillon_sillonguardkit.ps1 : partie 97, lignes 77707 a 78215, 21.1 Ko
 build_mandelkraft_sillon_sillonledgerkit.ps1 : partie 97, lignes 78217 a 78725, 21.1 Ko
 build_mandelkraft_sillon_sillonlogkit.ps1 : partie 97, lignes 78727 a 79235, 21 Ko
 build_mandelkraft_sillon_sillonmarkkit.ps1 : partie 97, lignes 79237 a 79745, 21 Ko
@@ -18239,7 +18239,7 @@ build_mandelkraft_stuckmeterkit.ps1 : partie 100, lignes 1065 a 1498, 22.1 Ko
 build_mandelkraft_studio_studiodrillkit.ps1 : partie 100, lignes 1500 a 2008, 21 Ko
 build_mandelkraft_studio_studiofoldkit.ps1 : partie 100, lignes 2010 a 2518, 21 Ko
 build_mandelkraft_studio_studiogatekit.ps1 : partie 100, lignes 2520 a 3028, 21.1 Ko
-build_mandelkraft_studio_studioguardkit.ps1 : partie 100, lignes 3030 a 3538, 21 Ko
+build_mandelkraft_studio_studioguardkit.ps1 : partie 100, lignes 3030 a 3538, 21.1 Ko
 build_mandelkraft_studio_studioledgerkit.ps1 : partie 100, lignes 3540 a 4048, 21.1 Ko
 build_mandelkraft_studio_studiologkit.ps1 : partie 100, lignes 4050 a 4558, 21 Ko
 build_mandelkraft_studio_studiomarkkit.ps1 : partie 100, lignes 4560 a 5068, 21 Ko
@@ -18257,7 +18257,7 @@ build_mandelkraft_successionkit.ps1 : partie 100, lignes 10145 a 11012, 34.5 Ko
 build_mandelkraft_successpatternkit.ps1 : partie 100, lignes 11014 a 11383, 17.4 Ko
 build_mandelkraft_sucre_sucredrillkit.ps1 : partie 100, lignes 11385 a 11893, 21 Ko
 build_mandelkraft_sucre_sucrefoldkit.ps1 : partie 100, lignes 11895 a 12403, 21 Ko
-build_mandelkraft_sucre_sucregatekit.ps1 : partie 100, lignes 12405 a 12913, 20.6 Ko
+build_mandelkraft_sucre_sucregatekit.ps1 : partie 100, lignes 12405 a 12913, 20.7 Ko
 build_mandelkraft_sucre_sucreguardkit.ps1 : partie 100, lignes 12915 a 13423, 21 Ko
 build_mandelkraft_sucre_sucreledgerkit.ps1 : partie 100, lignes 13425 a 13933, 21 Ko
 build_mandelkraft_sucre_sucrelogkit.ps1 : partie 100, lignes 13935 a 14443, 20.9 Ko
@@ -18427,7 +18427,7 @@ build_mandelkraft_tambour_tambourguardkit.ps1 : partie 101, lignes 6630 a 7138, 
 build_mandelkraft_tambour_tambourledgerkit.ps1 : partie 101, lignes 7140 a 7648, 21.1 Ko
 build_mandelkraft_tambour_tambourlogkit.ps1 : partie 101, lignes 7650 a 8158, 21 Ko
 build_mandelkraft_tambour_tambourmarkkit.ps1 : partie 101, lignes 8160 a 8668, 21.1 Ko
-build_mandelkraft_tambour_tambourpickkit.ps1 : partie 101, lignes 8670 a 9178, 21 Ko
+build_mandelkraft_tambour_tambourpickkit.ps1 : partie 101, lignes 8670 a 9178, 21.1 Ko
 build_mandelkraft_tambour_tambourplankkit.ps1 : partie 101, lignes 9180 a 9688, 21.1 Ko
 build_mandelkraft_tambour_tamboursealkit.ps1 : partie 101, lignes 9690 a 10198, 21 Ko
 build_mandelkraft_tambourindrillkit.ps1 : partie 101, lignes 10200 a 10636, 19.3 Ko
@@ -18504,7 +18504,7 @@ build_mandelkraft_tariere_tariereguardkit.ps1 : partie 101, lignes 44360 a 44868
 build_mandelkraft_tariere_tariereledgerkit.ps1 : partie 101, lignes 44870 a 45378, 21.1 Ko
 build_mandelkraft_tariere_tarierelogkit.ps1 : partie 101, lignes 45380 a 45888, 21 Ko
 build_mandelkraft_tariere_tarieremarkkit.ps1 : partie 101, lignes 45890 a 46398, 21.1 Ko
-build_mandelkraft_tariere_tarierepickkit.ps1 : partie 101, lignes 46400 a 46908, 21 Ko
+build_mandelkraft_tariere_tarierepickkit.ps1 : partie 101, lignes 46400 a 46908, 21.1 Ko
 build_mandelkraft_tariere_tariereplankkit.ps1 : partie 101, lignes 46910 a 47418, 21.1 Ko
 build_mandelkraft_tariere_tarieresealkit.ps1 : partie 101, lignes 47420 a 47928, 21 Ko
 build_mandelkraft_tarlatanedrillkit.ps1 : partie 101, lignes 47930 a 48442, 21 Ko
@@ -18599,7 +18599,7 @@ build_mandelkraft_terrasse_terrasseledgerkit.ps1 : partie 102, lignes 204 a 712,
 build_mandelkraft_terrasse_terrasselogkit.ps1 : partie 102, lignes 714 a 1222, 21.1 Ko
 build_mandelkraft_terrasse_terrassemarkkit.ps1 : partie 102, lignes 1224 a 1732, 21.1 Ko
 build_mandelkraft_terrasse_terrassepickkit.ps1 : partie 102, lignes 1734 a 2242, 21.1 Ko
-build_mandelkraft_terrasse_terrasseplankkit.ps1 : partie 102, lignes 2244 a 2752, 20.8 Ko
+build_mandelkraft_terrasse_terrasseplankkit.ps1 : partie 102, lignes 2244 a 2752, 20.9 Ko
 build_mandelkraft_terrasse_terrassesealkit.ps1 : partie 102, lignes 2754 a 3262, 21.1 Ko
 build_mandelkraft_terrier_terrierdrillkit.ps1 : partie 102, lignes 3264 a 3772, 21.1 Ko
 build_mandelkraft_terrier_terrierfoldkit.ps1 : partie 102, lignes 3774 a 4282, 21.1 Ko
@@ -19264,7 +19264,7 @@ build_mandelkraft_tuilerie_tuilerieledgerkit.ps1 : partie 105, lignes 52381 a 52
 build_mandelkraft_tuilerie_tuilerielogkit.ps1 : partie 105, lignes 52891 a 53399, 21.1 Ko
 build_mandelkraft_tuilerie_tuileriemarkkit.ps1 : partie 105, lignes 53401 a 53909, 21.1 Ko
 build_mandelkraft_tuilerie_tuileriepickkit.ps1 : partie 105, lignes 53911 a 54419, 21.1 Ko
-build_mandelkraft_tuilerie_tuilerieplankkit.ps1 : partie 105, lignes 54421 a 54929, 21.1 Ko
+build_mandelkraft_tuilerie_tuilerieplankkit.ps1 : partie 105, lignes 54421 a 54929, 21.2 Ko
 build_mandelkraft_tuilerie_tuileriesealkit.ps1 : partie 105, lignes 54931 a 55439, 21.1 Ko
 build_mandelkraft_tulipdrillkit.ps1 : partie 105, lignes 55441 a 55953, 20.8 Ko
 build_mandelkraft_tulipedrillkit.ps1 : partie 105, lignes 55955 a 56468, 21.9 Ko
