@@ -24,10 +24,13 @@ func decoupe(texte: String, taille_bloc: int) -> Array:
 		var debut: int = i * taille_bloc
 		var fin: int = mini(debut + taille_bloc, octets.size())
 		var morceau: PackedByteArray = octets.slice(debut, fin)
+		var donnees: String = ""
+		if not morceau.is_empty():
+			donnees = Marshalls.raw_to_base64(morceau)
 		blocs.append({
 			"index": i,
 			"total": total,
-			"donnees": Marshalls.raw_to_base64(morceau),
+			"donnees": donnees,
 			"empreinte": empreinte
 		})
 	return blocs
@@ -47,7 +50,9 @@ func reassemble(blocs: Array) -> Dictionary:
 		par_index[i] = String(d.get("donnees", ""))
 	var octets: PackedByteArray = PackedByteArray()
 	for i in range(total):
-		var morceau: PackedByteArray = Marshalls.base64_to_raw(String(par_index[i]))
+		var morceau: PackedByteArray = PackedByteArray()
+		if not String(par_index[i]).is_empty():
+			morceau = Marshalls.base64_to_raw(String(par_index[i]))
 		if morceau.is_empty() and not String(par_index[i]).is_empty():
 			return {"ok": false, "erreur": "bloc " + str(i) + " illisible"}
 		octets.append_array(morceau)
