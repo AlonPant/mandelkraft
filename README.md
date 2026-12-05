@@ -76,3 +76,12 @@ Nommage : `build_mandelkraft_<famille>_<nomkit>.ps1`. Marqueurs miroir : `[START
 
 Extraire le bloc `[START/build_X.ps1]` ... `[build_X.ps1/END]` du volet vise, l'enregistrer comme `build_X.ps1`, puis : `powershell -ExecutionPolicy Bypass -File build_X.ps1` depuis le dossier du projet Godot. Chaque kit ecrit 2 fichiers verifies : `ia/<famille>/<gdb>.gd` et `fiches/<gdb>.md`.
 
+## Parts et monolithes
+
+Les parts `projet_mandelkraft_part_1.txt` a `part_106.txt` sont la fusion compactee des monolithes du dossier `mandelkraft/` (format `[START/nom.ps1]` ... `[nom.ps1/END]`, limite 3.8 Mo par partie, aucun bloc coupe). L'index `projet_mandelkraft_index_global.txt` liste les 20051 monolithes `build_mandelkraft_*.ps1` avec leur partie, leurs plages de lignes et leur taille.
+
+- Parts 1-100 : corpus historique (18925 monolithes).
+- Parts 101-106 : 1126 monolithes ajoutes lors de la synchronisation avec `mandelkraft/` (familles ancre, atelier, herse, poulie, rente, sable, stalactite, tertre, tiroir, tunnel, etc.), absents des 100 premieres parts.
+- Les 4 scripts non-monolithes du dossier (`Mandelkraft_Environment.ps1`, `Mandelkraft_GodotBridge.ps1`, `Mandelkraft_Orchestrator.ps1`, `_install_mandelkraft.ps1`) restent hors parts, conformement au glob `build_mandelkraft_*.ps1` du fusionneur et du validateur.
+- Plages de lignes : numerotation physique de l'extracteur (`-split "`n"`). Les entrees des parts 3-100 ont ete recalees sur les positions reelles des blocs (l'ancien index ne comptait pas les LF isoles de certains blocs).
+

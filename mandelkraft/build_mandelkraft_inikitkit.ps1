@@ -1,5 +1,5 @@
 # build_mandelkraft_inikitkit.ps1 - v18b-1230 - Lot 12
-# Monolithe 231/300 inikitkit : IniKit (OUTILS)
+# Monolithe 231/300 inikitkit : IniKitKit (OUTILS)
 # TOOLs : ini_get, ini_set, configurer, journal, statistiques, paliers, audit, calibrage, export_etat, recherche, aide, reset, version (13 TOOL(s))
 # Reprise : metier historique integre (classe interne MetierIniKit) et socle
 # gen4 ajoute (configuration, journal horodate, statistiques, paliers, audit,
@@ -12,14 +12,14 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
-$IniKit = @'
-# addons/mandelkrafter/ai/core/inikitkit.gd - classe IniKit - inikitkit - OUTILS - v18b-1230
+$IniKitKit = @'
+# addons/mandelkrafter/ai/core/inikitkit.gd - classe IniKitKit - inikitkit - OUTILS - v18b-1230
 # OUTILS : metier historique conserve en classe interne MetierIniKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
 # enrichi v18b-1230 : config cle/valeur, journal horodate borne (64), export d etat
 # JSON, recherche interne, audit, calibrage, 25 tests automatiques.
-class_name IniKit
+class_name IniKitKit
 extends RefCounted
 const PLAFOND: int = 128
 const PROBE: String = "probe alpha|probe beta gamma|probe delta epsilon"
@@ -372,7 +372,7 @@ func _journaliser(action: String) -> void:
 		journal = journal.slice(journal.size() - 64)
 func rapport() -> String:
 	var lignes: Array = []
-	lignes.append("IniKit v18b-1230")
+	lignes.append("IniKitKit v18b-1230")
 	lignes.append("config : " + str(config))
 	lignes.append("entrees : " + str(entrees.size()) + "/" + str(PLAFOND))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
@@ -424,28 +424,28 @@ func detail_rapport() -> String:
 $IniKitTest = @'
 extends RefCounted
 func test_ini_get() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var r: Dictionary = k.run({"action": "ini_get"})
 	if not bool(r.get("ok", false)): return "ini_get : " + String(r.get("error", ""))
 	if String(r.get("resultat", "")).strip_edges() == "":
 		return "ini_get : resultat vide"
 	return ""
 func test_ini_set() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var r: Dictionary = k.run({"action": "ini_set"})
 	if not bool(r.get("ok", false)): return "ini_set : " + String(r.get("error", ""))
 	if String(r.get("resultat", "")).strip_edges() == "":
 		return "ini_set : resultat vide"
 	return ""
 func test_configurer() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
 	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("mode = strict"):
 		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	k.run({"action": "ini_get"})
 	var r: Dictionary = k.run({"action": "journal"})
 	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
@@ -453,7 +453,7 @@ func test_journal() -> String:
 		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	k.run({"action": "ini_get"})
 	var r: Dictionary = k.run({"action": "export_etat"})
 	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
@@ -461,7 +461,7 @@ func test_export_etat() -> String:
 		return "export_etat sans version : " + String(r.get("resultat", ""))
 	return ""
 func test_export_json() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	k.run({"action": "ini_get"})
 	var r: Dictionary = k.run({"action": "export_etat"})
 	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
@@ -469,7 +469,7 @@ func test_export_json() -> String:
 		return "export_etat : JSON inattendu"
 	return ""
 func test_recherche() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	k.run({"action": "ini_get"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "ini_get"})
 	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
@@ -477,21 +477,21 @@ func test_recherche() -> String:
 		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_recherche_vide() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var r: Dictionary = k.run({"action": "recherche", "motif": "zz_inexistant_zz"})
 	if not bool(r.get("ok", false)): return "recherche vide : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("0 correspondance(s)"):
 		return "recherche vide : comptage inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var r: Dictionary = k.run({"action": "version"})
 	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("v18b-1230"):
 		return "version inattendue : " + String(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var r: Dictionary = k.run({"action": "aide"})
 	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
 	for outil: String in ["ini_get", "ini_set", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "reset", "version"]:
@@ -499,7 +499,7 @@ func test_aide() -> String:
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	k.run({"action": "ini_get"})
 	k.run({"action": "configurer", "cle": "cle_test", "valeur": "v"})
 	var rep: String = k.reset_etat()
@@ -507,19 +507,19 @@ func test_reset() -> String:
 		return "reset : " + rep
 	return ""
 func test_double_reset() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var rep1: String = k.reset_etat()
 	var rep2: String = k.reset_etat()
 	if rep1 != "etat reinitialise" or rep2 != "etat reinitialise":
 		return "double reset : " + rep1 + " / " + rep2
 	return ""
 func test_action_inconnue() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var r: Dictionary = k.run({"action": "action_inexistante"})
 	if bool(r.get("ok", true)): return "action inconnue acceptee"
 	return ""
 func test_rapport() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	k.run({"action": "ini_get"})
 	var rep: String = k.rapport()
 	if rep.strip_edges() == "":
@@ -529,15 +529,15 @@ func test_rapport() -> String:
 			return "rapport sans " + marqueur
 	return ""
 func test_self_test() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var rep: String = k.self_test()
 	if rep != "":
 		return "self_test : " + rep
 	return ""
 func test_determinisme() -> String:
-	var k1: IniKit = IniKit.new()
+	var k1: IniKitKit = IniKitKit.new()
 	var r1: Dictionary = k1.run({"action": "ini_get"})
-	var k2: IniKit = IniKit.new()
+	var k2: IniKitKit = IniKitKit.new()
 	var r2: Dictionary = k2.run({"action": "ini_get"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
@@ -545,7 +545,7 @@ func test_determinisme() -> String:
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	k.run({"action": "ini_get"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + String(k.stats["actions"])
@@ -553,7 +553,7 @@ func test_stats() -> String:
 		return "stats : journal vide"
 	return ""
 func test_journal_borne() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var n: int = 70
 	var i: int = 0
 	while i < n:
@@ -563,7 +563,7 @@ func test_journal_borne() -> String:
 		return "journal non borne : " + str(k.journal.size())
 	return ""
 func test_statistiques() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var r: Dictionary = k.run({"action": "statistiques"})
 	if not bool(r.get("ok", false)): return "statistiques : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("actions : 0"):
@@ -572,21 +572,21 @@ func test_statistiques() -> String:
 		return "statistiques : taux inattendu : " + String(r.get("resultat", ""))
 	return ""
 func test_paliers() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var r: Dictionary = k.run({"action": "paliers"})
 	if not bool(r.get("ok", false)): return "paliers : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("plafond : 128"):
 		return "paliers : plafond absent : " + String(r.get("resultat", ""))
 	return ""
 func test_audit() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var r: Dictionary = k.run({"action": "audit"})
 	if not bool(r.get("ok", false)): return "audit : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("tout conforme"):
 		return "audit : verifications incompletes : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
 	if not bool(r.get("ok", false)): return "calibrage : " + String(r.get("error", ""))
 	if not String(r.get("resultat", "")).contains("items : 3"):
@@ -595,19 +595,19 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var r: Dictionary = k.run({"action": "calibrage", "probe": ""})
 	if bool(r.get("ok", true)): return "calibrage : probe vide accepte"
 	return ""
 func test_actions_complete() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	for a: String in ["ini_get", "ini_set", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
 		if not bool(r.get("ok", false)):
 			return "action " + a + " en echec : " + String(r.get("error", ""))
 	return ""
 func test_plafond() -> String:
-	var k: IniKit = IniKit.new()
+	var k: IniKitKit = IniKitKit.new()
 	var refus_vus: int = 0
 	var i: int = 0
 	while i < 70:
@@ -620,17 +620,17 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "addons/mandelkrafter/ai/core/inikitkit.gd" $IniKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/inikitkit.gd" $IniKitKit
 Write-FileUtf8 "tests/inikitkit_test.gd" $IniKitTest
 
-$AllScripts = @($IniKit, $IniKitTest); $problemes = 0
+$AllScripts = @($IniKitKit, $IniKitTest); $problemes = 0
 for ($i = 0; $i -lt $AllScripts.Count; $i++) { $s = $AllScripts[$i]; foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[INIKITKIT] err ascii" } }; if ($s -match ":=") { $problemes++; Write-Host "[INIKITKIT] err walrus" } }
-$noutils = ([regex]::Matches($IniKit, "func _t_")).Count; if ($noutils -lt 13) { $problemes++; Write-Host "[INIKITKIT] err outils ($noutils < 13)" }
-if (-not $IniKit.Contains("class_name IniKit")) { $problemes++; Write-Host "[INIKITKIT] err class_name" }
-if (-not $IniKit.Contains("extends RefCounted") -or -not $IniKitTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[INIKITKIT] err heritage" }
-if (-not $IniKit.Contains("func run(") -or -not $IniKit.Contains("func rapport(") -or -not $IniKit.Contains("func self_test(")) { $problemes++; Write-Host "[INIKITKIT] err squelette" }
-if (-not $IniKit.Contains("class MetierIniKit:")) { $problemes++; Write-Host "[INIKITKIT] err classe metier absente" }
-$nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($IniKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[INIKITKIT] err socle gen4 ($nsocle4 != 4)" }
+$noutils = ([regex]::Matches($IniKitKit, "func _t_")).Count; if ($noutils -lt 13) { $problemes++; Write-Host "[INIKITKIT] err outils ($noutils < 13)" }
+if (-not $IniKitKit.Contains("class_name IniKitKit")) { $problemes++; Write-Host "[INIKITKIT] err class_name" }
+if (-not $IniKitKit.Contains("extends RefCounted") -or -not $IniKitTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[INIKITKIT] err heritage" }
+if (-not $IniKitKit.Contains("func run(") -or -not $IniKitKit.Contains("func rapport(") -or -not $IniKitKit.Contains("func self_test(")) { $problemes++; Write-Host "[INIKITKIT] err squelette" }
+if (-not $IniKitKit.Contains("class MetierIniKit:")) { $problemes++; Write-Host "[INIKITKIT] err classe metier absente" }
+$nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($IniKitKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[INIKITKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($IniKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[INIKITKIT] err tests ($ntests != 25)" }
 if ($problemes -gt 0) { Write-Host "[INIKITKIT] v18b-1230 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[INIKITKIT] v18b-1230 termine : module + test + verification OK - 13 TOOL(s) - 25 tests"
