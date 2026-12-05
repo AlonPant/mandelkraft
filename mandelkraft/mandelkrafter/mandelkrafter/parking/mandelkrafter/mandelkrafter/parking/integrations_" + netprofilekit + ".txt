@@ -1,6 +1,0 @@
-[NETPROFILEKIT - integration v1.7 (fiche 1289, lot 129)]
-agentcorekit : dispatcher Nom == 'NETPROFILEKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/net_profile.gd')
-TOOL netprofile_run -> _h_run (mode read, plafond 128)
-TOOL netprofile_report -> _h_report
-cmdkit COMMANDS : /netprofilekit
-i18n fr/en : 2 cles 'NETPROFILEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

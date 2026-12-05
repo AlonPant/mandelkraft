@@ -1,6 +1,0 @@
-[AGENTTRACEKIT - integration v1.7 (fiche 1269, lot 127)]
-agentcorekit : dispatcher Nom == 'AGENTTRACEKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/agent_trace.gd')
-TOOL agenttrace_start -> _h_set (mode add, plafond 256)
-TOOL agenttrace_export -> _h_export
-cmdkit COMMANDS : /agenttracekit
-i18n fr/en : 2 cles 'AGENTTRACEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

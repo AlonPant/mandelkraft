@@ -1,6 +1,0 @@
-[TRACEFLOWKIT - integration v1.7 (fiche 1253, lot 126)]
-agentcorekit : dispatcher Nom == 'TRACEFLOWKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/trace_flow.gd')
-TOOL traceflow_start -> _h_set (mode add, plafond 256)
-TOOL traceflow_report -> _h_report
-cmdkit COMMANDS : /traceflowkit
-i18n fr/en : 2 cles 'TRACEFLOWKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

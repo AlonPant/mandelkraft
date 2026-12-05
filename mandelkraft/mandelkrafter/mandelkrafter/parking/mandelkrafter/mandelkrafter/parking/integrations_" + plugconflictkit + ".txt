@@ -1,6 +1,0 @@
-[PLUGCONFLICTKIT - integration v1.7 (fiche 1246, lot 125)]
-agentcorekit : dispatcher Nom == 'PLUGCONFLICTKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/plug_conflict.gd')
-TOOL plugconflict_scan -> _h_scan (mode read, plafond 192)
-TOOL plugconflict_report -> _h_report
-cmdkit COMMANDS : /plugconflictkit
-i18n fr/en : 2 cles 'PLUGCONFLICTKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

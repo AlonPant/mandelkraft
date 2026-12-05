@@ -1,6 +1,0 @@
-[ESCAPEVELKIT - integration v1.7 (fiche 1239, lot 124)]
-agentcorekit : dispatcher Nom == 'ESCAPEVELKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/escape_vel.gd')
-TOOL escapevel_calc -> _h_run (mode read, plafond 128)
-TOOL escapevel_report -> _h_report
-cmdkit COMMANDS : /escapevelkit
-i18n fr/en : 2 cles 'ESCAPEVELKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

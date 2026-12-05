@@ -1,6 +1,0 @@
-[GUARDIANKIT - integration v1.7 (fiche 1297, lot 130)]
-agentcorekit : dispatcher Nom == 'GUARDIANKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/guardian.gd')
-TOOL guardian_watch -> _h_run (mode read, plafond 128)
-TOOL guardian_report -> _h_report
-cmdkit COMMANDS : /guardiankit
-i18n fr/en : 2 cles 'GUARDIANKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

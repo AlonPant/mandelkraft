@@ -1,6 +1,0 @@
-[CHARTEREVKIT - integration v1.7 (fiche 1293, lot 130)]
-agentcorekit : dispatcher Nom == 'CHARTEREVKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/charter_ev.gd')
-TOOL charterev_propose -> _h_append (mode add, plafond 256)
-TOOL charterev_report -> _h_report
-cmdkit COMMANDS : /charterevkit
-i18n fr/en : 2 cles 'CHARTEREVKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

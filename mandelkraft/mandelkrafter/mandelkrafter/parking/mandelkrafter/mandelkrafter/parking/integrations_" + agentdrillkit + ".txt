@@ -1,6 +1,0 @@
-[AGENTDRILLKIT - integration v1.7 (fiche 1270, lot 127)]
-agentcorekit : dispatcher Nom == 'AGENTDRILLKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/agent_drill.gd')
-TOOL agentdrill_run -> _h_run (mode read, plafond 128)
-TOOL agentdrill_report -> _h_report
-cmdkit COMMANDS : /agentdrillkit
-i18n fr/en : 2 cles 'AGENTDRILLKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

@@ -1,6 +1,0 @@
-[PERFDRILLKIT - integration v1.7 (fiche 1290, lot 129)]
-agentcorekit : dispatcher Nom == 'PERFDRILLKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/perf_drill.gd')
-TOOL perfdrill_run -> _h_run (mode read, plafond 128)
-TOOL perfdrill_report -> _h_report
-cmdkit COMMANDS : /perfdrillkit
-i18n fr/en : 2 cles 'PERFDRILLKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

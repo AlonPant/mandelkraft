@@ -1,6 +1,0 @@
-[STEPGUARDKIT - integration v1.7 (fiche 1268, lot 127)]
-agentcorekit : dispatcher Nom == 'STEPGUARDKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/step_guard.gd')
-TOOL stepguard_set -> _h_set (mode add, plafond 256)
-TOOL stepguard_check -> _h_check
-cmdkit COMMANDS : /stepguardkit
-i18n fr/en : 2 cles 'STEPGUARDKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

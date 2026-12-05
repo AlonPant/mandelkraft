@@ -1,6 +1,0 @@
-[PLUGINLOADERKIT - integration v1.7 (fiche 1241, lot 125)]
-agentcorekit : dispatcher Nom == 'PLUGINLOADERKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/plugin_loader.gd')
-TOOL pluginloader_load -> _h_run (mode read, plafond 128)
-TOOL pluginloader_report -> _h_report
-cmdkit COMMANDS : /pluginloaderkit
-i18n fr/en : 2 cles 'PLUGINLOADERKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

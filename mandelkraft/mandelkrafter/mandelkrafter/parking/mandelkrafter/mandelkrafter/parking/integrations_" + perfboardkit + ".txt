@@ -1,6 +1,0 @@
-[PERFBOARDKIT - integration v1.7 (fiche 1258, lot 126)]
-agentcorekit : dispatcher Nom == 'PERFBOARDKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/perf_board.gd')
-TOOL perfboard_set -> _h_set (mode add, plafond 256)
-TOOL perfboard_report -> _h_report
-cmdkit COMMANDS : /perfboardkit
-i18n fr/en : 2 cles 'PERFBOARDKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

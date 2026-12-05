@@ -1,6 +1,0 @@
-[STEPVERIFKIT - integration v1.7 (fiche 1263, lot 127)]
-agentcorekit : dispatcher Nom == 'STEPVERIFKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/step_verif.gd')
-TOOL stepverif_check -> _h_check (mode read, plafond 96)
-TOOL stepverif_report -> _h_report
-cmdkit COMMANDS : /stepverifkit
-i18n fr/en : 2 cles 'STEPVERIFKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

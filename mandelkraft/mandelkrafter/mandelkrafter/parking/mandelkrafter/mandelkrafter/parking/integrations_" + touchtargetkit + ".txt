@@ -1,6 +1,0 @@
-[TOUCHTARGETKIT - integration v1.7 (fiche 1203, lot 121)]
-agentcorekit : dispatcher Nom == 'TOUCHTARGETKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/touch_target.gd')
-TOOL touchtarget_audit -> _h_check (mode read, plafond 96)
-TOOL touchtarget_set -> _h_set
-cmdkit COMMANDS : /touchtargetkit
-i18n fr/en : 2 cles 'TOUCHTARGETKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

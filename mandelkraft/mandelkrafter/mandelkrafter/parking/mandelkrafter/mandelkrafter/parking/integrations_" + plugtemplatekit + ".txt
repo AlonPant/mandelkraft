@@ -1,6 +1,0 @@
-[PLUGTEMPLATEKIT - integration v1.7 (fiche 1249, lot 125)]
-agentcorekit : dispatcher Nom == 'PLUGTEMPLATEKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/plug_template.gd')
-TOOL plugtemplate_new -> _h_build (mode add, plafond 96)
-TOOL plugtemplate_report -> _h_report
-cmdkit COMMANDS : /plugtemplatekit
-i18n fr/en : 2 cles 'PLUGTEMPLATEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

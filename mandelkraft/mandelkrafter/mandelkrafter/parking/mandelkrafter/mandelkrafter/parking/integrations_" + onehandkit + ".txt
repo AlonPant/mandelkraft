@@ -1,6 +1,0 @@
-[ONEHANDKIT - integration v1.7 (fiche 1205, lot 121)]
-agentcorekit : dispatcher Nom == 'ONEHANDKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/one_hand.gd')
-TOOL onehand_set -> _h_set (mode add, plafond 256)
-TOOL onehand_report -> _h_report
-cmdkit COMMANDS : /onehandkit
-i18n fr/en : 2 cles 'ONEHANDKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

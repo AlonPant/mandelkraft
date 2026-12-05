@@ -1,6 +1,0 @@
-[ALLOCLIVEKIT - integration v1.7 (fiche 1283, lot 129)]
-agentcorekit : dispatcher Nom == 'ALLOCLIVEKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/alloc_live.gd')
-TOOL alloclive_watch -> _h_run (mode read, plafond 128)
-TOOL alloclive_report -> _h_report
-cmdkit COMMANDS : /alloclivekit
-i18n fr/en : 2 cles 'ALLOCLIVEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

@@ -1,6 +1,0 @@
-[HEALTHBOARDKIT - integration v1.7 (fiche 1254, lot 126)]
-agentcorekit : dispatcher Nom == 'HEALTHBOARDKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/health_board.gd')
-TOOL healthboard_set -> _h_set (mode add, plafond 256)
-TOOL healthboard_report -> _h_report
-cmdkit COMMANDS : /healthboardkit
-i18n fr/en : 2 cles 'HEALTHBOARDKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

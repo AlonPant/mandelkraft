@@ -1,6 +1,0 @@
-[STARTERPACKKIT - integration v1.7 (fiche 1272, lot 128)]
-agentcorekit : dispatcher Nom == 'STARTERPACKKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/starter_pack.gd')
-TOOL starterpack_build -> _h_build (mode add, plafond 96)
-TOOL starterpack_report -> _h_report
-cmdkit COMMANDS : /starterpackkit
-i18n fr/en : 2 cles 'STARTERPACKKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

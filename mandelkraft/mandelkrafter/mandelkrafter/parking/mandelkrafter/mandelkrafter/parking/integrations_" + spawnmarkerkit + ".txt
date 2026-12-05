@@ -1,6 +1,0 @@
-[SPAWNMARKERKIT - integration v1.7 (fiche 1225, lot 123)]
-agentcorekit : dispatcher Nom == 'SPAWNMARKERKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/spawn_marker.gd')
-TOOL spawnmarker_set -> _h_set (mode add, plafond 256)
-TOOL spawnmarker_report -> _h_report
-cmdkit COMMANDS : /spawnmarkerkit
-i18n fr/en : 2 cles 'SPAWNMARKERKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

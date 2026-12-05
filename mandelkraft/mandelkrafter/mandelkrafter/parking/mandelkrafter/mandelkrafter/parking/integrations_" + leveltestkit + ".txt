@@ -1,6 +1,0 @@
-[LEVELTESTKIT - integration v1.7 (fiche 1227, lot 123)]
-agentcorekit : dispatcher Nom == 'LEVELTESTKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/level_test.gd')
-TOOL leveltest_run -> _h_run (mode read, plafond 128)
-TOOL leveltest_report -> _h_report
-cmdkit COMMANDS : /leveltestkit
-i18n fr/en : 2 cles 'LEVELTESTKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

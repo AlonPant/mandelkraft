@@ -1,6 +1,0 @@
-[A11YPROFILEKIT - integration v1.7 (fiche 1207, lot 121)]
-agentcorekit : dispatcher Nom == 'A11YPROFILEKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/a11y_profile.gd')
-TOOL a11yprofile_set -> _h_set (mode add, plafond 256)
-TOOL a11yprofile_export -> _h_export
-cmdkit COMMANDS : /a11yprofilekit
-i18n fr/en : 2 cles 'A11YPROFILEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

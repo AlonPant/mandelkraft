@@ -1,6 +1,0 @@
-[STARTERDOCSKIT - integration v1.7 (fiche 1278, lot 128)]
-agentcorekit : dispatcher Nom == 'STARTERDOCSKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/starter_docs.gd')
-TOOL starterdocs_build -> _h_build (mode add, plafond 96)
-TOOL starterdocs_report -> _h_report
-cmdkit COMMANDS : /starterdocskit
-i18n fr/en : 2 cles 'STARTERDOCSKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

@@ -1,6 +1,0 @@
-[DAMPINGFIELDKIT - integration v1.7 (fiche 1237, lot 124)]
-agentcorekit : dispatcher Nom == 'DAMPINGFIELDKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/damping_field.gd')
-TOOL dampingfield_set -> _h_set (mode add, plafond 256)
-TOOL dampingfield_report -> _h_report
-cmdkit COMMANDS : /dampingfieldkit
-i18n fr/en : 2 cles 'DAMPINGFIELDKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

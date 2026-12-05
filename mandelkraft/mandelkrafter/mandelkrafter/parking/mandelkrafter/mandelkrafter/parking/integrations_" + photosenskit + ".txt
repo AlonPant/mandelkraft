@@ -1,6 +1,0 @@
-[PHOTOSENSKIT - integration v1.7 (fiche 1209, lot 121)]
-agentcorekit : dispatcher Nom == 'PHOTOSENSKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/photosens.gd')
-TOOL photosens_audit -> _h_check (mode read, plafond 96)
-TOOL photosens_set -> _h_set
-cmdkit COMMANDS : /photosenskit
-i18n fr/en : 2 cles 'PHOTOSENSKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

@@ -1,6 +1,0 @@
-[EVENTCORRELKIT - integration v1.7 (fiche 1256, lot 126)]
-agentcorekit : dispatcher Nom == 'EVENTCORRELKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/event_correl.gd')
-TOOL eventcorrel_run -> _h_run (mode read, plafond 128)
-TOOL eventcorrel_report -> _h_report
-cmdkit COMMANDS : /eventcorrelkit
-i18n fr/en : 2 cles 'EVENTCORRELKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

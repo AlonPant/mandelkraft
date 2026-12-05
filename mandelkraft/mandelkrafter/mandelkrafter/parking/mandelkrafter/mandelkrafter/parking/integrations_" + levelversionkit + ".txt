@@ -1,6 +1,0 @@
-[LEVELVERSIONKIT - integration v1.7 (fiche 1229, lot 123)]
-agentcorekit : dispatcher Nom == 'LEVELVERSIONKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/level_version.gd')
-TOOL levelversion_save -> _h_append (mode add, plafond 256)
-TOOL levelversion_diff -> _h_scan
-cmdkit COMMANDS : /levelversionkit
-i18n fr/en : 2 cles 'LEVELVERSIONKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

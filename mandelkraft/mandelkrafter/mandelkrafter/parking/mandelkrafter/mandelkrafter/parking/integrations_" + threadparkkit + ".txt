@@ -1,6 +1,0 @@
-[THREADPARKKIT - integration v1.7 (fiche 1287, lot 129)]
-agentcorekit : dispatcher Nom == 'THREADPARKKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/thread_park.gd')
-TOOL threadpark_set -> _h_set (mode add, plafond 256)
-TOOL threadpark_report -> _h_report
-cmdkit COMMANDS : /threadparkkit
-i18n fr/en : 2 cles 'THREADPARKKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

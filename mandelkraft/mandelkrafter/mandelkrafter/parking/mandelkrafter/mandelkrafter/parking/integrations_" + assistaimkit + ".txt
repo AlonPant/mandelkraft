@@ -1,6 +1,0 @@
-[ASSISTAIMKIT - integration v1.7 (fiche 1208, lot 121)]
-agentcorekit : dispatcher Nom == 'ASSISTAIMKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/core/assist_aim.gd')
-TOOL assistaim_set -> _h_set (mode add, plafond 256)
-TOOL assistaim_report -> _h_report
-cmdkit COMMANDS : /assistaimkit
-i18n fr/en : 2 cles 'ASSISTAIMKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

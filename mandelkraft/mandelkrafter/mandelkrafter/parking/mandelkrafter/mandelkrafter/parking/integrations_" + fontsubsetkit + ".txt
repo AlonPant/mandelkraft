@@ -1,6 +1,0 @@
-[FONTSUBSETKIT - integration v1.7 (fiche 1214, lot 122)]
-agentcorekit : dispatcher Nom == 'FONTSUBSETKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/font_subset.gd')
-TOOL fontsubset_build -> _h_build (mode add, plafond 96)
-TOOL fontsubset_report -> _h_report
-cmdkit COMMANDS : /fontsubsetkit
-i18n fr/en : 2 cles 'FONTSUBSETKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)

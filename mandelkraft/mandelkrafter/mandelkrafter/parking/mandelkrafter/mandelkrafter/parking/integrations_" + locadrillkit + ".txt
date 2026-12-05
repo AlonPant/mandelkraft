@@ -1,6 +1,0 @@
-[LOCADRILLKIT - integration v1.7 (fiche 1220, lot 122)]
-agentcorekit : dispatcher Nom == 'LOCADRILLKIT' avec garde ResourceLoader.exists('addons/mandelkrafter/ai/tools/loca_drill.gd')
-TOOL locadrill_run -> _h_run (mode read, plafond 128)
-TOOL locadrill_report -> _h_report
-cmdkit COMMANDS : /locadrillkit
-i18n fr/en : 2 cles 'LOCADRILLKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
