@@ -102,7 +102,7 @@ func _t_a11ylab_report(args: Dictionary) -> Dictionary:
 	while gi3 < noms.size():
 		totale = totale + int(sommes[gi3])
 		gi3 += 1
-	var lignes: Array = []
+	lignes = []
 	lignes.append("groupes : " + str(noms.size()))
 	lignes.append("somme totale : " + str(totale))
 	if noms.size() > 0:
