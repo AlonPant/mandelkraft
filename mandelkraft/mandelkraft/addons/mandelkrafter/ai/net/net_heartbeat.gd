@@ -98,8 +98,8 @@ func dead_peers() -> Array:
 	## identifiants des pairs muets depuis plus de timeout_ms.
 	var morts: Array = []
 	for id in _peers.keys():
-		if not is_alive(String(id)):
-			morts.append(String(id))
+		if not is_alive(str(id)):
+			morts.append(str(id))
 	morts.sort()
 	return morts
 
@@ -114,7 +114,7 @@ func stats() -> Dictionary:
 	## {pairs, vivants, morts, timeout_ms}.
 	var vivants: int = 0
 	for id in _peers.keys():
-		if is_alive(String(id)):
+		if is_alive(str(id)):
 			vivants += 1
 	return {"pairs": _peers.size(), "vivants": vivants, "morts": _peers.size() - vivants, "timeout_ms": timeout_ms}
 

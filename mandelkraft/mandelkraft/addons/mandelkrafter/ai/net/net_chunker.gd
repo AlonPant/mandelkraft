@@ -57,7 +57,7 @@ func assemble(parts: Dictionary, total: int, expected_hash: String) -> Dictionar
 		if not parts.has(i):
 			out["error"] = "fragment manquant : " + str(i)
 			return out
-		var raw: PackedByteArray = Marshalls.base64_to_raw(String(parts[i]))
+		var raw: PackedByteArray = Marshalls.base64_to_raw(str(parts[i]))
 		if raw.is_empty():
 			out["error"] = "fragment illisible : " + str(i)
 			return out
@@ -73,7 +73,7 @@ func assemble(parts: Dictionary, total: int, expected_hash: String) -> Dictionar
 func write_assembled(path: String, parts: Dictionary, total: int, expected_hash: String) -> Dictionary:
 	var a: Dictionary = assemble(parts, total, expected_hash)
 	if not bool(a.get("ok", false)):
-		return {"ok": false, "error": String(a.get("error", "")), "size": 0}
+		return {"ok": false, "error": str(a.get("error", "")), "size": 0}
 	var bytes: PackedByteArray = a.get("bytes", PackedByteArray())
 	var parent: String = path.get_base_dir()
 	if parent != "" and not DirAccess.dir_exists_absolute(parent):

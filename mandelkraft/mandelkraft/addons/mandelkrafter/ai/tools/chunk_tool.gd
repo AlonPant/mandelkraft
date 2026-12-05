@@ -24,13 +24,10 @@ func decoupe(texte: String, taille_bloc: int) -> Array:
 		var debut: int = i * taille_bloc
 		var fin: int = mini(debut + taille_bloc, octets.size())
 		var morceau: PackedByteArray = octets.slice(debut, fin)
-		var donnees: String = ""
-		if not morceau.is_empty():
-			donnees = Marshalls.raw_to_base64(morceau)
 		blocs.append({
 			"index": i,
 			"total": total,
-			"donnees": donnees,
+			"donnees": Marshalls.raw_to_base64(morceau),
 			"empreinte": empreinte
 		})
 	return blocs
@@ -47,17 +44,15 @@ func reassemble(blocs: Array) -> Dictionary:
 		var i: int = int(d.get("index", -1))
 		if i < 0 or i >= total or par_index.has(i):
 			return {"ok": false, "erreur": "index invalide ou double"}
-		par_index[i] = String(d.get("donnees", ""))
+		par_index[i] = str(d.get("donnees", ""))
 	var octets: PackedByteArray = PackedByteArray()
 	for i in range(total):
-		var morceau: PackedByteArray = PackedByteArray()
-		if not String(par_index[i]).is_empty():
-			morceau = Marshalls.base64_to_raw(String(par_index[i]))
-		if morceau.is_empty() and not String(par_index[i]).is_empty():
+		var morceau: PackedByteArray = Marshalls.base64_to_raw(str(par_index[i]))
+		if morceau.is_empty() and not str(par_index[i]).is_empty():
 			return {"ok": false, "erreur": "bloc " + str(i) + " illisible"}
 		octets.append_array(morceau)
 	var texte: String = octets.get_string_from_utf8()
-	var empreinte: String = String(blocs[0].get("empreinte", ""))
+	var empreinte: String = str(blocs[0].get("empreinte", ""))
 	if not empreinte.is_empty() and texte.sha256_text() != empreinte:
 		return {"ok": false, "erreur": "empreinte SHA-256 differente"}
 	return {"ok": true, "texte": texte, "blocs": total}
@@ -65,4 +60,4 @@ func reassemble(blocs: Array) -> Dictionary:
 func report(r: Dictionary) -> String:
 	if bool(r.get("ok", false)):
 		return "chunk : " + str(int(r.get("blocs", 0))) + " bloc(s) reassembles"
-	return "chunk : echec - " + String(r.get("erreur", "?"))
+	return "chunk : echec - " + str(r.get("erreur", "?"))

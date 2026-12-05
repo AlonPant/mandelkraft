@@ -76,7 +76,7 @@ func client_login(utilisateur: String, mot_de_passe: String) -> void:
 	if not est_serveur:
 		return
 	var id: int = multiplayer.get_remote_sender_id()
-	if comptes.get(utilisateur, "") == mot_de_passe and not String(mot_de_passe).is_empty():
+	if comptes.get(utilisateur, "") == mot_de_passe and not str(mot_de_passe).is_empty():
 		rpc_id(id, "server_login_ok", true)
 		peer_authentifie.emit(id)
 	else:

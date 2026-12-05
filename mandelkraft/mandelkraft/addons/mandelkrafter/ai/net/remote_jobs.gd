@@ -50,7 +50,7 @@ func poll() -> int:
 			hr.call("poll")
 			var results: Dictionary = hr.call("results")
 			for cle in results.keys():
-				var tag: String = String(cle)
+				var tag: String = str(cle)
 				if not tag.begins_with("remote_"):
 					continue
 				tag = tag.trim_prefix("remote_")
@@ -60,7 +60,7 @@ func poll() -> int:
 				_pending.erase(tag)
 				var r: Variant = results[cle]
 				if typeof(r) == TYPE_DICTIONARY and (r as Dictionary).has("error"):
-					_done.append({"tag": tag, "ok": false, "error": String((r as Dictionary).get("error", "")), "dest": dest})
+					_done.append({"tag": tag, "ok": false, "error": str((r as Dictionary).get("error", "")), "dest": dest})
 				else:
 					_done.append({"tag": tag, "ok": true, "resultat": r, "dest": dest})
 	return _done.size()
