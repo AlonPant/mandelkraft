@@ -38,8 +38,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_formatlock_set(args: Dictionary) -> Dictionary:
-	var contexte: String = String(args.get("contexte", "")).strip_edges()
-	var gabarit: String = String(args.get("gabarit", "")).strip_edges()
+	var contexte: String = str(args.get("contexte", "")).strip_edges()
+	var gabarit: String = str(args.get("gabarit", "")).strip_edges()
 	if not CONTEXTES.has(contexte):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "contexte inconnu : " + contexte + " (contextes : " + ", ".join(CONTEXTES) + ")"}
@@ -53,15 +53,15 @@ func _t_formatlock_set(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "gabarit verrouille (" + contexte + ") : " + gabarit, "error": ""}
 
 func _t_formatlock_check(args: Dictionary) -> Dictionary:
-	var contexte: String = String(args.get("contexte", "")).strip_edges()
-	var texte: String = String(args.get("texte", ""))
+	var contexte: String = str(args.get("contexte", "")).strip_edges()
+	var texte: String = str(args.get("texte", ""))
 	if not CONTEXTES.has(contexte):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "contexte inconnu : " + contexte}
 	var gabarits: Dictionary = config.get("gabarits", {})
 	if not gabarits.has(contexte):
 		return {"ok": true, "resultat": "aucun gabarit verrouille pour : " + contexte, "error": ""}
-	var attendu: String = String(gabarits[contexte])
+	var attendu: String = str(gabarits[contexte])
 	if texte.strip_edges() == attendu:
 		return {"ok": true, "resultat": "conforme au gabarit verrouille", "error": ""}
 	config["ecarts"] = int(config.get("ecarts", 0)) + 1
@@ -118,7 +118,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -155,7 +155,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -190,7 +190,6 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
-
 '@
 $FormatLockTest = @'
 # test formatlockkit - banc v6-66
@@ -201,7 +200,7 @@ var k2: FormatLock = FormatLock.new()
 func test_formatlock_set() -> String:
 	var r: Dictionary = k2.run("formatlock_set", {"contexte": "verdict", "gabarit": "OUI ou NON"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec formatlock_set"))
+		return str(r.get("error", "echec formatlock_set"))
 	return ""
 
 func test_formatlock_check() -> String:
@@ -210,37 +209,37 @@ func test_formatlock_check() -> String:
 		return "setup formatlock_set;contexte=verdict;gabarit=OUI ou NON en echec"
 	var r: Dictionary = k2.run("formatlock_check", {"contexte": "verdict", "texte": "OUI ou NON"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec formatlock_check"))
+		return str(r.get("error", "echec formatlock_check"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -296,7 +295,6 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/format_lock.gd" $FormatLock

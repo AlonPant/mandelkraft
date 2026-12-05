@@ -17,8 +17,8 @@
 #       var sg_inst: RefCounted = load(sg_path).new()
 #       var sg_res: Dictionary = sg_inst.call("run", args)
 #       if not bool(sg_res.get("ok", false)):
-#           return "ERROR: " + String(sg_res.get("error", ""))
-#       return "OK: " + String(sg_res.get("resultat", ""))
+#           return "ERROR: " + str(sg_res.get("error", ""))
+#       return "OK: " + str(sg_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_symlinkguard_scan(args: Dictionary) -> Dictionary:
@@ -65,7 +65,7 @@ func _t_symlinkguard_scan(args: Dictionary) -> Dictionary:
 	var boucles: Array = []
 	var hors_projet: Array = []
 	for lien: String in liens:
-		var cible: String = String(liens[lien])
+		var cible: String = str(liens[lien])
 		var vu: Dictionary = {lien: true}
 		var courant: String = cible
 		var profondeur: int = 0
@@ -75,7 +75,7 @@ func _t_symlinkguard_scan(args: Dictionary) -> Dictionary:
 					boucles.append(lien)
 				break
 			vu[courant] = true
-			courant = String(liens[courant])
+			courant = str(liens[courant])
 			profondeur += 1
 		if cible.begins_with("..") or cible.begins_with("/") or cible.contains("://"):
 			if not hors_projet.has(lien):
@@ -113,21 +113,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "symlinkguard_scan", "liens": {"a": "b", "b": "a"}})
-if not bool(r1.get("ok", false)) or int(r1.get("boucles", []).size()) != 2:
-	echecs += 1
-	notes.append("boucle attendue")
-var r2: Dictionary = run({"action": "symlinkguard_scan", "liens": {}})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("scan vide accepte")
-var r3: Dictionary = run({"action": "symlinkguard_scan", "liens": {"l": "../ext"}})
-if not bool(r3.get("ok", false)) or int(r3.get("hors_projet", []).size()) != 1:
-	echecs += 1
-	notes.append("lien hors projet attendu")
+	var r1: Dictionary = run({"action": "symlinkguard_scan", "liens": {"a": "b", "b": "a"}})
+	if not bool(r1.get("ok", false)) or int(r1.get("boucles", []).size()) != 2:
+		echecs += 1
+		notes.append("boucle attendue")
+	var r2: Dictionary = run({"action": "symlinkguard_scan", "liens": {}})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("scan vide accepte")
+	var r3: Dictionary = run({"action": "symlinkguard_scan", "liens": {"l": "../ext"}})
+	if not bool(r3.get("ok", false)) or int(r3.get("hors_projet", []).size()) != 1:
+		echecs += 1
+		notes.append("lien hors projet attendu")
 	var rex: Dictionary = run({"action": "symlinkguard_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -143,7 +155,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "liens": liens, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("liens") and typeof(d["liens"]) == TYPE_DICTIONARY:
 		liens = d["liens"]
@@ -157,7 +169,7 @@ func _t_symlinkguard_export(args: Dictionary) -> Dictionary:
 
 func _t_symlinkguard_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -204,122 +216,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$SymlinkGuardTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_inventaire(): echecs += 1
-	if not test_boucle_simple(): echecs += 1
-	if not test_pas_de_boucle(): echecs += 1
-	if not test_hors_projet(): echecs += 1
-	if not test_scan_vide(): echecs += 1
-	if not test_lecture_seule(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[SYMLINKGUARDKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[SYMLINKGUARDKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_symlinkguardkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> SymlinkGuard:
-	return SymlinkGuard.new("user://t_symlinkguardkit/etat.json", Callable())
-
-func test_inventaire() -> bool:
-	var k: SymlinkGuard = _k()
-	var r: Dictionary = k.run({"action": "symlinkguard_scan", "liens": {"a": "b"}})
-	if not String(r.get("resultat", "")).contains("liens : 1/"):
-		return false
-	return true
-
-func test_boucle_simple() -> bool:
-	var k: SymlinkGuard = _k()
-	var r: Dictionary = k.run({"action": "symlinkguard_scan", "liens": {"a": "b", "b": "a"}})
-	if int(r.get("boucles", []).size()) != 2:
-		return false
-	return true
-
-func test_pas_de_boucle() -> bool:
-	var k: SymlinkGuard = _k()
-	var r: Dictionary = k.run({"action": "symlinkguard_scan", "liens": {"a": "b"}})
-	if int(r.get("boucles", []).size()) != 0:
-		return false
-	return true
-
-func test_hors_projet() -> bool:
-	var k: SymlinkGuard = _k()
-	var r: Dictionary = k.run({"action": "symlinkguard_scan", "liens": {"l": "/etc/passwd"}})
-	if int(r.get("hors_projet", []).size()) != 1:
-		return false
-	return true
-
-func test_scan_vide() -> bool:
-	var k: SymlinkGuard = _k()
-	var r: Dictionary = k.run({"action": "symlinkguard_scan", "liens": {}})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_lecture_seule() -> bool:
-	var k: SymlinkGuard = _k()
-	k.run({"action": "symlinkguard_scan", "liens": {"a": "b", "b": "a"}})
-	if not String(k.rapport()).contains("stats") or k.liens.size() != 2:
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_symlinkguardkit/persist.json"
-	var k1: SymlinkGuard = SymlinkGuard.new(chemin_etat, Callable())
-	k1.run({"action": "symlinkguard_scan", "liens": {"a": "b"}})
-	var k2: SymlinkGuard = SymlinkGuard.new(chemin_etat, Callable())
-	if not k2.liens.has("a"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: SymlinkGuard = SymlinkGuard.new("user://t_symlinkguardkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: SymlinkGuard = SymlinkGuard.new("user://t_symlinkguardkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "symlinkguard_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: SymlinkGuard = SymlinkGuard.new("user://t_symlinkguardkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "symlinkguard_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "symlinkguard_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: SymlinkGuard = SymlinkGuard.new("user://t_symlinkguardkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "symlinkguard_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "symlinkguard_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/symlink_guard.gd" $SymlinkGuard

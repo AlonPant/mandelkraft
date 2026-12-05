@@ -17,8 +17,8 @@
 #        var an: RefCounted = load(an_path).new()
 #        var an_res: Dictionary = an.call("run", args)
 #        if not bool(an_res.get("ok", false)):
-#            return "ERROR: " + String(an_res.get("error", ""))
-#        return "OK: " + String(an_res.get("resultat", ""))
+#            return "ERROR: " + str(an_res.get("error", ""))
+#        return "OK: " + str(an_res.get("resultat", ""))
 #    "palindrome": (meme pattern avec addons/mandelkrafter/ai/tools/palindrome.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -72,14 +72,14 @@ const PLAFOND: int = 200
 func _normalise(s: String) -> String:
 	var lettres: PackedStringArray = PackedStringArray()
 	for c in s.to_lower():
-		var cl: String = String(c)
+		var cl: String = str(c)
 		if cl >= "a" and cl <= "z":
 			lettres.append(cl)
 	lettres.sort()
 	return "".join(lettres)
 
 func run(args: Dictionary) -> Dictionary:
-	var mot: String = String(args.get("mot1", String(args.get("mot", ""))))
+	var mot: String = str(args.get("mot1", str(args.get("mot", ""))))
 	if mot == "":
 		return {"ok": false, "error": "argument mot1 (ou mot) requis"}
 	var norme: String = _normalise(mot)
@@ -92,13 +92,13 @@ func run(args: Dictionary) -> Dictionary:
 	var trouve: PackedStringArray = PackedStringArray()
 	if args.has("liste"):
 		for m in args.get("liste", []) as Array:
-			var mm: String = String(m).strip_edges()
+			var mm: String = str(m).strip_edges()
 			if mm == "" or mm == mot:
 				continue
 			if _normalise(mm) == norme:
 				trouve.append(mm)
 		return {"ok": true, "anagrammes": Array(trouve), "resultat": str(trouve.size()) + " anagramme(s) de " + mot}
-	var mot2: String = String(args.get("mot2", ""))
+	var mot2: String = str(args.get("mot2", ""))
 	if mot2 == "":
 		return {"ok": false, "error": "argument mot2 requis (ou liste=<tableau>)"}
 	var est: bool = _normalise(mot2) == norme
@@ -113,7 +113,7 @@ func self_test() -> Dictionary:
 		notes.append("chien/niche : devrait etre anagrammes")
 	var r2: Dictionary = run({"mot": "chien", "liste": ["niche", "chat", "ChIeN"]})
 	var tr: Array = r2.get("anagrammes", []) as Array
-	if tr.size() != 2 or String(tr[0]) != "niche" or String(tr[1]) != "ChIeN":
+	if tr.size() != 2 or str(tr[0]) != "niche" or str(tr[1]) != "ChIeN":
 		echecs += 1
 		notes.append("liste : attendu [niche, ChIeN], obtenu " + str(tr))
 	var r3: Dictionary = run({"mot1": "chien", "mot2": "chat"})
@@ -123,7 +123,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/anagram.gd" $Anagram
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/anagram.gd" $Anagram
 
 # 2. palindrome.gd : TOOL palindrome (compagnon)
 # ---------------------------------------------------------------------------
@@ -137,21 +137,21 @@ extends RefCounted
 const PLAFOND: int = 10000
 
 func run(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", ""))
+	var texte: String = str(args.get("texte", ""))
 	if texte == "":
 		return {"ok": false, "error": "argument texte requis"}
 	if texte.length() > PLAFOND:
 		return {"ok": false, "error": "plafond de " + str(PLAFOND) + " caracteres depasse"}
 	var epure: String = ""
 	for c in texte.to_lower():
-		var cl: String = String(c)
+		var cl: String = str(c)
 		if (cl >= "a" and cl <= "z") or (cl >= "0" and cl <= "9"):
 			epure += cl
 	if epure.length() < 2:
 		return {"ok": false, "error": "au moins 2 lettres ou chiffres requis"}
 	var inverse: String = ""
 	for i in range(epure.length() - 1, -1, -1):
-		inverse += String(epure[i])
+		inverse += str(epure[i])
 	var est: bool = epure == inverse
 	return {"ok": true, "palindrome": est, "epure": epure, "resultat": texte + " : " + ("palindrome" if est else "non")}
 
@@ -177,6 +177,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/palindrome.gd" $Palindrome
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/palindrome.gd" $Palindrome
 
 Write-Host "[WORDPLAYKIT] termine." -ForegroundColor Cyan

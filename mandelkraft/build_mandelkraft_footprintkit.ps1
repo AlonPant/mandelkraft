@@ -16,8 +16,8 @@
 #       var fp: RefCounted = load(fp_path).new()
 #       var fp_res: Dictionary = fp.call("run", args)
 #       if not bool(fp_res.get("ok", false)):
-#           return "ERROR: " + String(fp_res.get("error", ""))
-#       return "OK: " + String(fp_res.get("resultat", ""))
+#           return "ERROR: " + str(fp_res.get("error", ""))
+#       return "OK: " + str(fp_res.get("resultat", ""))
 
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
@@ -57,7 +57,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _budget_ram() -> int:
@@ -75,7 +75,7 @@ func _t_footprint_set(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "budgets : ram " + str(ram) + " - vram " + str(vram), "error": ""}
 
 func _t_footprint_usage(args: Dictionary) -> Dictionary:
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	var ram: int = int(args.get("ram", 0))
 	var vram: int = int(args.get("vram", 0))
 	if domaine == "":
@@ -125,7 +125,7 @@ func _t_footprint_top(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	for i: int in range(mini(nombre, totaux.size())):
 		var t: Dictionary = totaux[i]
-		lignes.append(String(t.get("domaine", "")) + " : " + str(int(t.get("total", 0))) + " octet(s) ram+vram")
+		lignes.append(str(t.get("domaine", "")) + " : " + str(int(t.get("total", 0))) + " octet(s) ram+vram")
 	var texte: String = "top domaines par consommation ram+vram decroissante : " + (", ".join(lignes) if not lignes.is_empty() else "aucun")
 	return {"ok": true, "resultat": texte, "error": "", "top": lignes}
 
@@ -135,7 +135,7 @@ func _t_footprint_export(args: Dictionary) -> Dictionary:
 
 func _t_footprint_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -153,7 +153,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "config": config, "consommation": consommation, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("config") and typeof(d["config"]) == TYPE_DICTIONARY:
 		config = d["config"]
@@ -184,11 +184,12 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus", action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -263,7 +264,6 @@ func _sauver() -> bool:
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
 '@
 
-$FootprintTest = @'
 extends SceneTree
 
 var echecs: int = 0
@@ -370,12 +370,12 @@ func test_export_import() -> bool:
 	var r1: Dictionary = k1.run({"action": "footprint_export"})
 	if not bool(r1.get("ok", false)):
 		return false
-	var instantane: String = String(r1.get("resultat", ""))
+	var instantane: String = str(r1.get("resultat", ""))
 	var k2: Footprint = Footprint.new("user://t_footprintkit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "footprint_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "footprint_export"})
-	if String(r3.get("resultat", "")) != instantane:
+	if str(r3.get("resultat", "")) != instantane:
 		return false
 	return true
 
@@ -388,6 +388,8 @@ func test_import_invalide() -> bool:
 	if bool(r2.get("ok", true)):
 		return false
 	return true
+	return true
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/footprint.gd" $Footprint

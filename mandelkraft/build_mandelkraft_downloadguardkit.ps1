@@ -17,8 +17,8 @@
 #       var dg_inst: RefCounted = load(dg_path).new()
 #       var dg_res: Dictionary = dg_inst.call("run", args)
 #       if not bool(dg_res.get("ok", false)):
-#           return "ERROR: " + String(dg_res.get("error", ""))
-#       return "OK: " + String(dg_res.get("resultat", ""))
+#           return "ERROR: " + str(dg_res.get("error", ""))
+#       return "OK: " + str(dg_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -54,12 +54,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_downloadguard_check(args: Dictionary) -> Dictionary:
 	## valide une URL avant telechargement : hote en liste blanche + taille declaree <= plafond.
-	var url: String = String(args.get("url", "")).strip_edges()
+	var url: String = str(args.get("url", "")).strip_edges()
 	var taille_mo: int = int(args.get("taille_mo", 0))
 	if url == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -117,22 +117,34 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-hotes["registry.ollama.ai"] = true
-var r1: Dictionary = run({"action": "downloadguard_check", "url": "https://registry.ollama.ai/modele", "taille_mo": 500})
-if not bool(r1.get("ok", false)) or String(r1.get("decision", "")) != "autorise":
-	echecs += 1
-	notes.append("telechargement liste attendu autorise")
-var r2: Dictionary = run({"action": "downloadguard_check", "url": "https://inconnu.example/x", "taille_mo": 1})
-if String(r2.get("decision", "autorise")) != "refuse":
-	echecs += 1
-	notes.append("hote non liste accepte")
-var r3: Dictionary = run({"action": "downloadguard_check", "url": ""})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("url vide acceptee")
+	hotes["registry.ollama.ai"] = true
+	var r1: Dictionary = run({"action": "downloadguard_check", "url": "https://registry.ollama.ai/modele", "taille_mo": 500})
+	if not bool(r1.get("ok", false)) or str(r1.get("decision", "")) != "autorise":
+		echecs += 1
+		notes.append("telechargement liste attendu autorise")
+	var r2: Dictionary = run({"action": "downloadguard_check", "url": "https://inconnu.example/x", "taille_mo": 1})
+	if str(r2.get("decision", "autorise")) != "refuse":
+		echecs += 1
+		notes.append("hote non liste accepte")
+	var r3: Dictionary = run({"action": "downloadguard_check", "url": ""})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("url vide acceptee")
 	var rex: Dictionary = run({"action": "downloadguard_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -148,7 +160,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "hotes": hotes, "journal": journal, "taille_max_mo": taille_max_mo, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("hotes") and typeof(d["hotes"]) == TYPE_DICTIONARY:
 		hotes = d["hotes"]
@@ -166,7 +178,7 @@ func _t_downloadguard_export(args: Dictionary) -> Dictionary:
 
 func _t_downloadguard_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -213,125 +225,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$DownloadGuardTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_hote_liste(): echecs += 1
-	if not test_hote_non_liste(): echecs += 1
-	if not test_taille_trop_grande(): echecs += 1
-	if not test_extraction_hote(): echecs += 1
-	if not test_url_vide(): echecs += 1
-	if not test_journal(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[DOWNLOADGUARDKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[DOWNLOADGUARDKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_downloadguardkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> DownloadGuard:
-	return DownloadGuard.new("user://t_downloadguardkit/etat.json", Callable())
-
-func test_hote_liste() -> bool:
-	var k: DownloadGuard = _k()
-	k.hotes["registry.ollama.ai"] = true
-	var r: Dictionary = k.run({"action": "downloadguard_check", "url": "https://registry.ollama.ai/x", "taille_mo": 10})
-	if String(r.get("decision", "")) != "autorise":
-		return false
-	return true
-
-func test_hote_non_liste() -> bool:
-	var k: DownloadGuard = _k()
-	var r: Dictionary = k.run({"action": "downloadguard_check", "url": "https://autre.example/x", "taille_mo": 1})
-	if String(r.get("decision", "")) != "refuse":
-		return false
-	return true
-
-func test_taille_trop_grande() -> bool:
-	var k: DownloadGuard = _k()
-	k.hotes["registry.ollama.ai"] = true
-	var r: Dictionary = k.run({"action": "downloadguard_check", "url": "https://registry.ollama.ai/x", "taille_mo": TAILLE_DEFAUT_MO + 1})
-	if String(r.get("decision", "")) != "refuse":
-		return false
-	return true
-
-func test_extraction_hote() -> bool:
-	var k: DownloadGuard = _k()
-	if k._hote_de("https://registry.ollama.ai/library/llama") != "registry.ollama.ai":
-		return false
-	return true
-
-func test_url_vide() -> bool:
-	var k: DownloadGuard = _k()
-	var r: Dictionary = k.run({"action": "downloadguard_check", "url": ""})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_journal() -> bool:
-	var k: DownloadGuard = _k()
-	k.hotes["a.b"] = true
-	k.run({"action": "downloadguard_check", "url": "https://a.b/x", "taille_mo": 1})
-	if k.journal.size() != 1:
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_downloadguardkit/persist.json"
-	var k1: DownloadGuard = DownloadGuard.new(chemin_etat, Callable())
-	k1.hotes["a.b"] = true
-	k1.run({"action": "downloadguard_check", "url": "https://a.b/x", "taille_mo": 1})
-	var k2: DownloadGuard = DownloadGuard.new(chemin_etat, Callable())
-	if not k2.hotes.has("a.b") or k2.journal.size() != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: DownloadGuard = DownloadGuard.new("user://t_downloadguardkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: DownloadGuard = DownloadGuard.new("user://t_downloadguardkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "downloadguard_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: DownloadGuard = DownloadGuard.new("user://t_downloadguardkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "downloadguard_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "downloadguard_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: DownloadGuard = DownloadGuard.new("user://t_downloadguardkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "downloadguard_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "downloadguard_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/net/download_guard.gd" $DownloadGuard

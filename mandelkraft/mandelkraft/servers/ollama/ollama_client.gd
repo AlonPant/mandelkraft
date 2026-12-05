@@ -162,7 +162,7 @@ func generate_completion(prompt_id: String, prompt: String, model: String = "") 
 	if model != "":
 		chosen = model
 	var parsed: Array = _parse_host()
-	var host_name: String = String(parsed[0])
+	var host_name: String = str(parsed[0])
 	var host_port: int = int(parsed[1])
 	_http = HTTPClient.new()
 	var err: int = _http.connect_to_host(host_name, host_port)
@@ -271,7 +271,7 @@ func _parse_stream_line(line: String) -> void:
 	var parsed: Variant = json.data
 	if parsed is Dictionary:
 		data = parsed
-	var token: String = String(data.get("response", ""))
+	var token: String = str(data.get("response", ""))
 	if token != "":
 		_full += token
 		token_received.emit(_prompt_id, token)
@@ -346,5 +346,5 @@ func _on_models_done(_result: int, code: int, _headers: PackedStringArray, body:
 	var models: Array = data.get("models", [])
 	for m in models:
 		var md: Dictionary = m
-		names.append(String(md.get("name", "")))
+		names.append(str(md.get("name", "")))
 	models_listed.emit(names)

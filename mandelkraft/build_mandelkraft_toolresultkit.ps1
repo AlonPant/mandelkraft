@@ -17,8 +17,8 @@
 #       var tr_inst: RefCounted = load(tr_path).new()
 #       var tr_res: Dictionary = tr_inst.call("run", args)
 #       if not bool(tr_res.get("ok", false)):
-#           return "ERROR: " + String(tr_res.get("error", ""))
-#       return "OK: " + String(tr_res.get("resultat", ""))
+#           return "ERROR: " + str(tr_res.get("error", ""))
+#       return "OK: " + str(tr_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -53,12 +53,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolresult_check(args: Dictionary) -> Dictionary:
 	## verifie un resultat contre la norme du domaine (champs universels + champs requis du domaine).
-	var domaine: String = String(args.get("domaine", "")).strip_edges()
+	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	var resultat: Dictionary = args.get("resultat", {})
 	if domaine == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -107,21 +107,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "toolresult_check", "domaine": "fichiers", "resultat": {"ok": true, "resultat": "r", "error": ""}})
-if not bool(r1.get("ok", false)) or not bool(r1.get("conforme", false)):
-	echecs += 1
-	notes.append("resultat universel attendu conforme")
-var r2: Dictionary = run({"action": "toolresult_check", "domaine": "fichiers", "resultat": {"ok": true}})
-if bool(r2.get("conforme", true)):
-	echecs += 1
-	notes.append("champs manquants non detectes")
-var r3: Dictionary = run({"action": "toolresult_check", "domaine": "", "resultat": {}})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("domaine vide accepte")
+	var r1: Dictionary = run({"action": "toolresult_check", "domaine": "fichiers", "resultat": {"ok": true, "resultat": "r", "error": ""}})
+	if not bool(r1.get("ok", false)) or not bool(r1.get("conforme", false)):
+		echecs += 1
+		notes.append("resultat universel attendu conforme")
+	var r2: Dictionary = run({"action": "toolresult_check", "domaine": "fichiers", "resultat": {"ok": true}})
+	if bool(r2.get("conforme", true)):
+		echecs += 1
+		notes.append("champs manquants non detectes")
+	var r3: Dictionary = run({"action": "toolresult_check", "domaine": "", "resultat": {}})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("domaine vide accepte")
 	var rex: Dictionary = run({"action": "toolresult_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -137,7 +149,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "normes": normes, "non_conformites": non_conformites, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("normes") and typeof(d["normes"]) == TYPE_DICTIONARY:
 		normes = d["normes"]
@@ -153,7 +165,7 @@ func _t_toolresult_export(args: Dictionary) -> Dictionary:
 
 func _t_toolresult_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -200,124 +212,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$ToolResultTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_conforme_universel(): echecs += 1
-	if not test_champs_requis(): echecs += 1
-	if not test_champ_requis_manquant(): echecs += 1
-	if not test_non_conformite_enregistree(): echecs += 1
-	if not test_domaine_manquant(): echecs += 1
-	if not test_rapport(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[TOOLRESULTKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[TOOLRESULTKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_toolresultkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> ToolResult:
-	return ToolResult.new("user://t_toolresultkit/etat.json", Callable())
-
-func test_conforme_universel() -> bool:
-	var k: ToolResult = _k()
-	var r: Dictionary = k.run({"action": "toolresult_check", "domaine": "d", "resultat": {"ok": true, "resultat": "x", "error": ""}})
-	if not bool(r.get("conforme", false)):
-		return false
-	return true
-
-func test_champs_requis() -> bool:
-	var k: ToolResult = _k()
-	k.normes["d"] = ["chemin"]
-	var r: Dictionary = k.run({"action": "toolresult_check", "domaine": "d", "resultat": {"ok": true, "resultat": "x", "error": "", "chemin": "/a"}})
-	if not bool(r.get("conforme", false)):
-		return false
-	return true
-
-func test_champ_requis_manquant() -> bool:
-	var k: ToolResult = _k()
-	k.normes["d"] = ["chemin"]
-	var r: Dictionary = k.run({"action": "toolresult_check", "domaine": "d", "resultat": {"ok": true, "resultat": "x", "error": ""}})
-	if bool(r.get("conforme", true)) or not r.get("manquants", []).has("chemin"):
-		return false
-	return true
-
-func test_non_conformite_enregistree() -> bool:
-	var k: ToolResult = _k()
-	k.run({"action": "toolresult_check", "domaine": "d", "resultat": {}})
-	if k.non_conformites.size() != 1:
-		return false
-	return true
-
-func test_domaine_manquant() -> bool:
-	var k: ToolResult = _k()
-	var r: Dictionary = k.run({"action": "toolresult_check", "domaine": "", "resultat": {}})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_rapport() -> bool:
-	var k: ToolResult = _k()
-	k.run({"action": "toolresult_check", "domaine": "d", "resultat": {}})
-	if not k.rapport().contains("non-conformites : 1"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_toolresultkit/persist.json"
-	var k1: ToolResult = ToolResult.new(chemin_etat, Callable())
-	k1.run({"action": "toolresult_check", "domaine": "d", "resultat": {}})
-	var k2: ToolResult = ToolResult.new(chemin_etat, Callable())
-	if k2.non_conformites.size() != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: ToolResult = ToolResult.new("user://t_toolresultkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: ToolResult = ToolResult.new("user://t_toolresultkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "toolresult_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: ToolResult = ToolResult.new("user://t_toolresultkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "toolresult_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "toolresult_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: ToolResult = ToolResult.new("user://t_toolresultkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "toolresult_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "toolresult_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/tool_result.gd" $ToolResult

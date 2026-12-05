@@ -15,8 +15,8 @@
 #        var ps: RefCounted = load(ps_path).new()
 #        var ps_res: Dictionary = ps.call("run", args)
 #        if not bool(ps_res.get("ok", false)):
-#            return "ERROR: " + String(ps_res.get("error", ""))
-#        return "OK: " + String(ps_res.get("resultat", ""))
+#            return "ERROR: " + str(ps_res.get("error", ""))
+#        return "OK: " + str(ps_res.get("resultat", ""))
 #    "prime_check": (meme pattern avec addons/mandelkrafter/ai/tools/prime_check.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -100,7 +100,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/prime_sieve.gd" $PrimeSieve
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/prime_sieve.gd" $PrimeSieve
 
 # 2. prime_check.gd : TOOL prime_check (compagnon)
 # ---------------------------------------------------------------------------
@@ -151,6 +151,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/prime_check.gd" $PrimeCheck
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/prime_check.gd" $PrimeCheck
 
 Write-Host "[PRIMEKIT] termine." -ForegroundColor Cyan

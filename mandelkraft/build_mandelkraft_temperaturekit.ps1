@@ -38,7 +38,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_temperature_set(args: Dictionary) -> Dictionary:
-	var profil: String = String(args.get("profil", "")).strip_edges()
+	var profil: String = str(args.get("profil", "")).strip_edges()
 	if profil == "" or profil.length() > 24:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "profil requis (24 car max)"}
@@ -50,7 +50,7 @@ func _t_temperature_set(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "profil : " + profil + " (temperature " + str(temperature) + ", top_p " + str(clampf(1.0 - temperature / 4.0, 0.1, 1.0)) + ")", "error": ""}
 
 func _t_temperature_profile(args: Dictionary) -> Dictionary:
-	var profil: String = String(args.get("profil", "")).strip_edges()
+	var profil: String = str(args.get("profil", "")).strip_edges()
 	if profil == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "profil requis"}
@@ -111,7 +111,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -148,7 +148,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -183,7 +183,6 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
-
 '@
 $TemperatureKitTest = @'
 # test temperaturekit - banc v6-66
@@ -194,7 +193,7 @@ var k2: TemperatureKit = TemperatureKit.new()
 func test_temperature_set() -> String:
 	var r: Dictionary = k2.run("temperature_set", {"profil": "code", "temperature": "0.2"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec temperature_set"))
+		return str(r.get("error", "echec temperature_set"))
 	return ""
 
 func test_temperature_profile() -> String:
@@ -203,37 +202,37 @@ func test_temperature_profile() -> String:
 		return "setup temperature_set;profil=code;temperature=0.2 en echec"
 	var r: Dictionary = k2.run("temperature_profile", {"profil": "code"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec temperature_profile"))
+		return str(r.get("error", "echec temperature_profile"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -289,7 +288,6 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/temperature_kit.gd" $TemperatureKit

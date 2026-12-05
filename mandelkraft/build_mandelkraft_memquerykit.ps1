@@ -27,8 +27,8 @@ var stats: Dictionary = {"actions": 0, "refus": 0}
 var corpus: Dictionary = {}
 var journal: Array = []
 func _t_memquery_run(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("elements", "")).strip_edges()
-	var filtre_theme: String = String(args.get("theme", "")).strip_edges()
+	var brut: String = str(args.get("elements", "")).strip_edges()
+	var filtre_theme: String = str(args.get("theme", "")).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "elements attendus : elements=theme:texte,..."}
@@ -42,13 +42,13 @@ func _t_memquery_run(args: Dictionary) -> Dictionary:
 	entrees.append(brut)
 	var resultats: Array = []
 	for texte: String in corpus:
-		if filtre_theme == "" or String(corpus[texte]) == filtre_theme:
+		if filtre_theme == "" or str(corpus[texte]) == filtre_theme:
 			resultats.append(texte)
 	if resultats.size() > 16:
 		resultats = resultats.slice(0, 16)
 	return {"ok": true, "resultat": "requete : " + str(resultats.size()) + " resultat(s)" + (" (theme " + filtre_theme + ")" if filtre_theme != "" else "") + " : " + " | ".join(resultats), "error": ""}
 func _t_memquery_plan(args: Dictionary) -> Dictionary:
-	var filtre_theme: String = String(args.get("theme", "")).strip_edges()
+	var filtre_theme: String = str(args.get("theme", "")).strip_edges()
 	var page: int = int(args.get("page", "1"))
 	if page < 1:
 		page = 1
@@ -57,8 +57,8 @@ func _t_memquery_plan(args: Dictionary) -> Dictionary:
 	entrees.append("plan=" + filtre_theme)
 	return {"ok": true, "resultat": "plan : filtre theme=" + (filtre_theme if filtre_theme != "" else "*") + ", tri par score, pagination 10/page, page " + str(page) + ", corpus " + str(corpus.size()) + " element(s)", "error": ""}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
-	var valeur: String = String(args.get("valeur", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
+	var valeur: String = str(args.get("valeur", "")).strip_edges()
 	if cle == "" or valeur == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle et valeur requises"}
@@ -75,7 +75,7 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < total:
-		lignes.append(String(journal[i]).split(" ", true, 1)[1])
+		lignes.append(str(journal[i]).split(" ", true, 1)[1])
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(total) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
@@ -85,17 +85,17 @@ func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "chemin": chemin, "config": config, "stats": stats, "entrees": entrees.size(), "journal": journal.size()}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges().to_lower()
+	var motif: String = str(args.get("motif", "")).strip_edges().to_lower()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "motif requis"}
 	var trouves: Array = []
 	for e: String in entrees:
-		if String(e).to_lower().contains(motif):
-			trouves.append("entree : " + String(e))
+		if str(e).to_lower().contains(motif):
+			trouves.append("entree : " + str(e))
 	for j: String in journal:
-		if String(j).to_lower().contains(motif):
-			trouves.append("evenement : " + String(j).split(" ", true, 1)[1])
+		if str(j).to_lower().contains(motif):
+			trouves.append("evenement : " + str(j).split(" ", true, 1)[1])
 	var suite: String = ""
 	if trouves.size() > 0:
 		suite = "\n" + "\n".join(trouves)
@@ -126,11 +126,12 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -156,7 +157,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -168,15 +169,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "memquery_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
@@ -185,67 +186,66 @@ func self_test() -> String:
 	return ""
 '@
 
-$MemQueryTest = @'
 extends RefCounted
 func test_memquery_run() -> String:
 	var k: MemQuery = MemQuery.new()
 	var r: Dictionary = k.run({"elements": "reseau:cable couper,sonde:valeur lue", "action": "memquery_run"})
-	if not bool(r.get("ok", false)): return "memquery_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("requete"):
-		return "memquery_run : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "memquery_run : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("requete"):
+		return "memquery_run : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_memquery_plan() -> String:
 	var k: MemQuery = MemQuery.new()
 	k.run({"elements": "reseau:cable couper,sonde:valeur lue", "action": "memquery_run"})
 	var r: Dictionary = k.run({"theme": "reseau", "page": "1", "action": "memquery_plan"})
-	if not bool(r.get("ok", false)): return "memquery_plan : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("plan"):
-		return "memquery_plan : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "memquery_plan : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plan"):
+		return "memquery_plan : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: MemQuery = MemQuery.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
-	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("mode = strict"):
-		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
 	var k: MemQuery = MemQuery.new()
 	k.run({"elements": "reseau:cable couper,sonde:valeur lue", "action": "memquery_run"})
 	var r: Dictionary = k.run({"action": "journal"})
-	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("evenement"):
-		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
 	var k: MemQuery = MemQuery.new()
 	k.run({"elements": "reseau:cable couper,sonde:valeur lue", "action": "memquery_run"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v9-810"):
-		return "export_etat sans version : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-810"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_recherche() -> String:
 	var k: MemQuery = MemQuery.new()
 	k.run({"elements": "reseau:cable couper,sonde:valeur lue", "action": "memquery_run"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "memquery_run"})
-	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("correspondance"):
-		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("correspondance"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
 	var k: MemQuery = MemQuery.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v9-810"):
-		return "version inattendue : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v9-810"):
+		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
 	var k: MemQuery = MemQuery.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["memquery_run", "memquery_plan", "configurer", "journal", "export_etat", "recherche"]:
-		if not String(r.get("resultat", "")).contains(outil):
+		if not str(r.get("resultat", "")).contains(outil):
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
@@ -284,17 +284,19 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"elements": "reseau:cable couper,sonde:valeur lue", "action": "memquery_run"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
 	var k: MemQuery = MemQuery.new()
 	k.run({"elements": "reseau:cable couper,sonde:valeur lue", "action": "memquery_run"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
+	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/mem_query.gd" $MemQuery

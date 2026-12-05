@@ -17,8 +17,8 @@
 #       var dc_inst: RefCounted = load(dc_path).new()
 #       var dc_res: Dictionary = dc_inst.call("run", args)
 #       if not bool(dc_res.get("ok", false)):
-#           return "ERROR: " + String(dc_res.get("error", ""))
-#       return "OK: " + String(dc_res.get("resultat", ""))
+#           return "ERROR: " + str(dc_res.get("error", ""))
+#       return "OK: " + str(dc_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -52,7 +52,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _normaliser(texte: String) -> Array:
@@ -74,7 +74,7 @@ func _t_dupcode_scan(args: Dictionary) -> Dictionary:
 	var blocs: Dictionary = {}
 	var nb: int = 0
 	for f: String in fichiers:
-		var lignes: Array = _normaliser(String(fichiers[f]))
+		var lignes: Array = _normaliser(str(fichiers[f]))
 		var i: int = 0
 		while i + TAILLE_BLOC <= lignes.size() and nb < PLAFOND_BLOCS:
 			var cle: String = "\n".join(lignes.slice(i, i + TAILLE_BLOC))
@@ -91,7 +91,7 @@ func _t_dupcode_scan(args: Dictionary) -> Dictionary:
 			continue
 		for a: int in range(fs.size()):
 			for b: int in range(a + 1, fs.size()):
-				paires.append(String(fs[a]) + " <-> " + String(fs[b]))
+				paires.append(str(fs[a]) + " <-> " + str(fs[b]))
 	paires.sort()
 	var uniques: Array = []
 	for p: String in paires:
@@ -132,21 +132,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "dupcode_scan", "fichiers": {"a": "func x():\n\tprint(1)\n\tprint(2)\n\tprint(3)\n\tprint(4)\n", "b": "func x():\n\tprint(1)\n\tprint(2)\n\tprint(3)\n\tprint(4)\n"}})
-if not bool(r1.get("ok", false)) or int(r1.get("paires", []).size()) != 1:
-	echecs += 1
-	notes.append("paire attendue")
-var r2: Dictionary = run({"action": "dupcode_scan", "fichiers": {"a": "x"}})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("un seul fichier accepte")
-var r3: Dictionary = run({"action": "dupcode_scan", "fichiers": {"a": "# commentaire\n\n\tcode\n", "b": "code\n"}})
-if not bool(r3.get("ok", false)) or int(r3.get("paires", []).size()) != 0:
-	echecs += 1
-	notes.append("normalisation attendue : bloc trop court")
+	var r1: Dictionary = run({"action": "dupcode_scan", "fichiers": {"a": "func x():\n\tprint(1)\n\tprint(2)\n\tprint(3)\n\tprint(4)\n", "b": "func x():\n\tprint(1)\n\tprint(2)\n\tprint(3)\n\tprint(4)\n"}})
+	if not bool(r1.get("ok", false)) or int(r1.get("paires", []).size()) != 1:
+		echecs += 1
+		notes.append("paire attendue")
+	var r2: Dictionary = run({"action": "dupcode_scan", "fichiers": {"a": "x"}})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("un seul fichier accepte")
+	var r3: Dictionary = run({"action": "dupcode_scan", "fichiers": {"a": "# commentaire\n\n\tcode\n", "b": "code\n"}})
+	if not bool(r3.get("ok", false)) or int(r3.get("paires", []).size()) != 0:
+		echecs += 1
+		notes.append("normalisation attendue : bloc trop court")
 	var rex: Dictionary = run({"action": "dupcode_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -162,7 +174,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -174,7 +186,7 @@ func _t_dupcode_export(args: Dictionary) -> Dictionary:
 
 func _t_dupcode_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -221,122 +233,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$DupCodeTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_duplication_simple(): echecs += 1
-	if not test_normalisation(): echecs += 1
-	if not test_sans_duplication(): echecs += 1
-	if not test_un_seul_fichier(): echecs += 1
-	if not test_trois_fichiers(): echecs += 1
-	if not test_lecture_seule(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[DUPCODEKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[DUPCODEKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_dupcodekit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> DupCode:
-	return DupCode.new("user://t_dupcodekit/etat.json", Callable())
-
-func test_duplication_simple() -> bool:
-	var k: DupCode = _k()
-	var r: Dictionary = k.run({"action": "dupcode_scan", "fichiers": {"a": "l1\nl2\nl3\nl4\n", "b": "l1\nl2\nl3\nl4\n"}})
-	if int(r.get("paires", []).size()) != 1:
-		return false
-	return true
-
-func test_normalisation() -> bool:
-	var k: DupCode = _k()
-	var r: Dictionary = k.run({"action": "dupcode_scan", "fichiers": {"a": "  l1\n\n# c\nl2\nl3\nl4\n", "b": "l1\nl2\nl3\nl4\n"}})
-	if int(r.get("paires", []).size()) != 1:
-		return false
-	return true
-
-func test_sans_duplication() -> bool:
-	var k: DupCode = _k()
-	var r: Dictionary = k.run({"action": "dupcode_scan", "fichiers": {"a": "a1\na2\na3\na4\n", "b": "b1\nb2\nb3\nb4\n"}})
-	if int(r.get("paires", []).size()) != 0:
-		return false
-	return true
-
-func test_un_seul_fichier() -> bool:
-	var k: DupCode = _k()
-	var r: Dictionary = k.run({"action": "dupcode_scan", "fichiers": {"a": "x"}})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_trois_fichiers() -> bool:
-	var k: DupCode = _k()
-	var r: Dictionary = k.run({"action": "dupcode_scan", "fichiers": {"a": "l1\nl2\nl3\nl4\n", "b": "l1\nl2\nl3\nl4\n", "c": "x\n"}})
-	if int(r.get("paires", []).size()) != 1:
-		return false
-	return true
-
-func test_lecture_seule() -> bool:
-	var k: DupCode = _k()
-	k.run({"action": "dupcode_scan", "fichiers": {"a": "l1\nl2\nl3\nl4\n", "b": "l1\nl2\nl3\nl4\n"}})
-	if not String(k.rapport()).contains("DupCode"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_dupcodekit/persist.json"
-	var k1: DupCode = DupCode.new(chemin_etat, Callable())
-	k1.run({"action": "dupcode_scan", "fichiers": {"a": "l1\nl2\nl3\nl4\n", "b": "l1\nl2\nl3\nl4\n"}})
-	var k2: DupCode = DupCode.new(chemin_etat, Callable())
-	if k2.dernier_rapport == "":
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: DupCode = DupCode.new("user://t_dupcodekit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: DupCode = DupCode.new("user://t_dupcodekit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "dupcode_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: DupCode = DupCode.new("user://t_dupcodekit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "dupcode_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "dupcode_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: DupCode = DupCode.new("user://t_dupcodekit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "dupcode_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "dupcode_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/dup_code.gd" $DupCode

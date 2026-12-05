@@ -15,8 +15,8 @@
 #        var nq: RefCounted = load(nq_path).new()
 #        var nq_res: Dictionary = nq.call("run", args)
 #        if not bool(nq_res.get("ok", false)):
-#            return "ERROR: " + String(nq_res.get("error", ""))
-#        return "OK: " + String(nq_res.get("resultat", ""))
+#            return "ERROR: " + str(nq_res.get("error", ""))
+#        return "OK: " + str(nq_res.get("resultat", ""))
 #    "nqueens_count": (meme pattern avec addons/mandelkrafter/ai/tools/nqueens_count.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -133,7 +133,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/nqueens_solve.gd" $NQueensSolve
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/nqueens_solve.gd" $NQueensSolve
 
 # 2. nqueens_count.gd : TOOL nqueens_count (compagnon)
 # ---------------------------------------------------------------------------
@@ -199,6 +199,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/nqueens_count.gd" $NQueensCount
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/nqueens_count.gd" $NQueensCount
 
 Write-Host "[NQUEENSKIT] termine." -ForegroundColor Cyan

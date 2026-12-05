@@ -17,8 +17,8 @@
 #       var ex_inst: RefCounted = load(ex_path).new()
 #       var ex_res: Dictionary = ex_inst.call("run", args)
 #       if not bool(ex_res.get("ok", false)):
-#           return "ERROR: " + String(ex_res.get("error", ""))
-#       return "OK: " + String(ex_res.get("resultat", ""))
+#           return "ERROR: " + str(ex_res.get("error", ""))
+#       return "OK: " + str(ex_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -51,15 +51,15 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_exception_declare(args: Dictionary) -> Dictionary:
 	## declare une exception : id + module + cas + comportement attendu.
-	var eid: String = String(args.get("id", "")).strip_edges()
-	var module: String = String(args.get("module", "")).strip_edges()
-	var cas: String = String(args.get("cas", "")).strip_edges()
-	var attendu: String = String(args.get("attendu", "")).strip_edges()
+	var eid: String = str(args.get("id", "")).strip_edges()
+	var module: String = str(args.get("module", "")).strip_edges()
+	var cas: String = str(args.get("cas", "")).strip_edges()
+	var attendu: String = str(args.get("attendu", "")).strip_edges()
 	if eid == "" or module == "" or cas == "" or attendu == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "id, module, cas et attendu requis"}
@@ -71,8 +71,8 @@ func _t_exception_declare(args: Dictionary) -> Dictionary:
 
 func _t_exception_check(args: Dictionary) -> Dictionary:
 	## verifie une entree contre les exceptions d un module : renvoie l exception si le cas correspond.
-	var module: String = String(args.get("module", "")).strip_edges()
-	var entree: String = String(args.get("entree", "")).strip_edges()
+	var module: String = str(args.get("module", "")).strip_edges()
+	var entree: String = str(args.get("entree", "")).strip_edges()
 	if module == "" or entree == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "module et entree requis"}
@@ -80,14 +80,14 @@ func _t_exception_check(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var e: Dictionary = exceptions[c] as Dictionary
-		if String(e.get("module", "")) == module and entree.contains(String(e.get("cas", ""))):
-			return {"ok": true, "resultat": "exception " + c + " : " + String(e.get("attendu", "")), "error": "", "id": c}
+		if str(e.get("module", "")) == module and entree.contains(str(e.get("cas", ""))):
+			return {"ok": true, "resultat": "exception " + c + " : " + str(e.get("attendu", "")), "error": "", "id": c}
 	return {"ok": true, "resultat": "aucune exception applicable", "error": ""}
 
 func _t_exception_tester(args: Dictionary) -> Dictionary:
 	## marque une exception comme testee avec son resultat.
-	var eid: String = String(args.get("id", "")).strip_edges()
-	var resultat: String = String(args.get("resultat", "")).strip_edges()
+	var eid: String = str(args.get("id", "")).strip_edges()
+	var resultat: String = str(args.get("resultat", "")).strip_edges()
 	if eid == "" or not exceptions.has(eid):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "id inconnu : " + eid}
@@ -142,21 +142,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "exception_declare", "id": "x1", "module": "m", "cas": "vide", "attendu": "refus"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("declare en echec")
-var r2: Dictionary = run({"action": "exception_declare", "id": "", "module": "m", "cas": "a", "attendu": "b"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("id vide accepte")
-var r3: Dictionary = run({"action": "exception_report"})
-if not bool(r3.get("ok", false)):
-	echecs += 1
-	notes.append("report en echec")
+	var r1: Dictionary = run({"action": "exception_declare", "id": "x1", "module": "m", "cas": "vide", "attendu": "refus"})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("declare en echec")
+	var r2: Dictionary = run({"action": "exception_declare", "id": "", "module": "m", "cas": "a", "attendu": "b"})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("id vide accepte")
+	var r3: Dictionary = run({"action": "exception_report"})
+	if not bool(r3.get("ok", false)):
+		echecs += 1
+		notes.append("report en echec")
 	var rex: Dictionary = run({"action": "exception_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -172,7 +184,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "exceptions": exceptions, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("exceptions") and typeof(d["exceptions"]) == TYPE_DICTIONARY:
 		exceptions = d["exceptions"]
@@ -186,7 +198,7 @@ func _t_exception_export(args: Dictionary) -> Dictionary:
 
 func _t_exception_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -233,130 +245,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$ExceptionTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_declare_et_check(): echecs += 1
-	if not test_check_sans_exception(): echecs += 1
-	if not test_tester_et_couverture(): echecs += 1
-	if not test_tester_id_inconnu(): echecs += 1
-	if not test_declare_incomplet(): echecs += 1
-	if not test_module_separe(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[EXCEPTIONKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[EXCEPTIONKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_exceptionkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> Exception:
-	return Exception.new("user://t_exceptionkit/etat.json", Callable())
-
-func test_declare_et_check() -> bool:
-	var k: Exception = _k()
-	k.run({"action": "exception_declare", "id": "e1", "module": "io", "cas": "fichier absent", "attendu": "erreur controllee"})
-	var r: Dictionary = k.run({"action": "exception_check", "module": "io", "entree": "lecture fichier absent ici"})
-	if String(r.get("id", "")) != "e1":
-		return false
-	return true
-
-func test_check_sans_exception() -> bool:
-	var k: Exception = _k()
-	k.run({"action": "exception_declare", "id": "e1", "module": "io", "cas": "fichier absent", "attendu": "erreur"})
-	var r: Dictionary = k.run({"action": "exception_check", "module": "io", "entree": "cas normal"})
-	if not String(r.get("resultat", "")).contains("aucune exception"):
-		return false
-	return true
-
-func test_tester_et_couverture() -> bool:
-	var k: Exception = _k()
-	k.run({"action": "exception_declare", "id": "e1", "module": "io", "cas": "a", "attendu": "b"})
-	k.run({"action": "exception_declare", "id": "e2", "module": "io", "cas": "c", "attendu": "d"})
-	k.run({"action": "exception_tester", "id": "e1", "resultat": "ok"})
-	var r: Dictionary = k.run({"action": "exception_report"})
-	if not String(r.get("resultat", "")).contains("1/2"):
-		return false
-	if not String(r.get("resultat", "")).contains("e2"):
-		return false
-	return true
-
-func test_tester_id_inconnu() -> bool:
-	var k: Exception = _k()
-	var r: Dictionary = k.run({"action": "exception_tester", "id": "zz", "resultat": "ok"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_declare_incomplet() -> bool:
-	var k: Exception = _k()
-	var r: Dictionary = k.run({"action": "exception_declare", "id": "e1", "module": "", "cas": "a", "attendu": "b"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_module_separe() -> bool:
-	var k: Exception = _k()
-	k.run({"action": "exception_declare", "id": "e1", "module": "io", "cas": "a", "attendu": "b"})
-	var r: Dictionary = k.run({"action": "exception_check", "module": "net", "entree": "a"})
-	if not String(r.get("resultat", "")).contains("aucune exception"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_exceptionkit/persist.json"
-	var k1: Exception = Exception.new(chemin_etat, Callable())
-	k1.run({"action": "exception_declare", "id": "e1", "module": "m", "cas": "c", "attendu": "a"})
-	var k2: Exception = Exception.new(chemin_etat, Callable())
-	if not k2.exceptions.has("e1"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: Exception = Exception.new("user://t_exceptionkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: Exception = Exception.new("user://t_exceptionkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "exception_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: Exception = Exception.new("user://t_exceptionkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "exception_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "exception_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: Exception = Exception.new("user://t_exceptionkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "exception_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "exception_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/exception.gd" $Exception

@@ -57,7 +57,7 @@ var etat: Dictionary = {}
 var config: Dictionary = {}
 
 func _horodatage() -> String:
-	return "t" + String(journal.size()).pad_zeros(4)
+	return "t" + str(journal.size()).pad_zeros(4)
 
 func journaliser(evenement: String) -> void:
 	journal.append(evenement)
@@ -89,7 +89,7 @@ func plafond(valeur: int, borne: int) -> int:
 func statistiques() -> Dictionary:
 	var compte_actions: int = 0
 	for entree in journal:
-		if String(entree).begins_with("action:"):
+		if str(entree).begins_with("action:"):
 			compte_actions += 1
 	return {"journal": journal.size(), "etat": etat.size(), "actions": compte_actions, "version": VERSION_KIT}
 
@@ -106,7 +106,7 @@ func paliers() -> Dictionary:
 func calibrage(sonde: String) -> Dictionary:
 	var empreinte: int = hash_probe(sonde)
 	var calage: int = plafond(empreinte % 100, 99)
-	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(celage)}
+	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(calage)}
 
 func detail_rapport(mode: String) -> Dictionary:
 	var base: Dictionary = {"kit": KIT_TAG, "lot": LOT_KIT, "volet": VOLET_KIT, "version": VERSION_KIT, "chemin": CHEMIN_GD}
@@ -120,7 +120,7 @@ func joindre(morceaux: Array) -> String:
 	for i in range(morceaux.size()):
 		if i > 0:
 			sortie += String.chr(10)
-		sortie += String(morceaux[i])
+		sortie += str(morceaux[i])
 	return sortie
 
 func recherche_motif(motif: String) -> Array:
@@ -128,7 +128,7 @@ func recherche_motif(motif: String) -> Array:
 		return []
 	var resultats: Array = []
 	for clef in etat.keys():
-		if String(clef).find(motif) >= 0:
+		if str(clef).find(motif) >= 0:
 			resultats.append(clef)
 	resultats.sort()
 	return resultats
@@ -140,7 +140,7 @@ func export_etat() -> String:
 	clefs.sort()
 	var lignes: Array = []
 	for clef in clefs:
-		lignes.append(String(clef) + "=" + String(etat[clef]))
+		lignes.append(str(clef) + "=" + str(etat[clef]))
 	return joindre(lignes)
 
 func reset() -> void:
@@ -150,7 +150,7 @@ func reset() -> void:
 
 func configurer(clefs: Dictionary) -> void:
 	for clef in clefs.keys():
-		config[String(clef)] = clefs[clef]
+		config[str(clef)] = clefs[clef]
 	journaliser("configurer")
 
 func version() -> String:
@@ -170,7 +170,7 @@ func audit_socle() -> Dictionary:
 func fusion_etat(ajouts: Dictionary) -> int:
 	var compteur: int = 0
 	for clef in ajouts.keys():
-		etat[String(clef)] = ajouts[clef]
+		etat[str(clef)] = ajouts[clef]
 		compteur += 1
 	tronquer_etat()
 	return compteur
@@ -178,8 +178,8 @@ func fusion_etat(ajouts: Dictionary) -> int:
 func filtre_valeurs(prefixe: String) -> Dictionary:
 	var sortie: Dictionary = {}
 	for clef in etat.keys():
-		if String(clef).begins_with(prefixe):
-			sortie[String(clef)] = etat[clef]
+		if str(clef).begins_with(prefixe):
+			sortie[str(clef)] = etat[clef]
 	return sortie
 
 func eglilogue_detail() -> Dictionary:
@@ -205,32 +205,32 @@ func aide() -> String:
 	return joindre(lignes)
 
 func _h_coupeseal_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 	if tampon.is_empty():
 		journaliser("action:coupeseal_run:vide")
 		return ""
 	var empreinte: int = hash_probe(tampon)
 	var seau: int = empreinte % 3
-	var clef: String = "coupeseal_run_" + String(seau)
+	var clef: String = "coupeseal_run_" + str(seau)
 	etat[clef] = tampon.length()
 	tronquer_etat()
 	journaliser("action:coupeseal_run:" + clef)
 	if seau == 0:
 		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
 	if seau == 1:
-		return "B:" + String(empreinte % 1000)
-	return "C:" + String(tampon.length())
+		return "B:" + str(empreinte % 1000)
+	return "C:" + str(tampon.length())
 
 func _h_coupeseal_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["coupeseal_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:coupeseal_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "coupeseal_run":
 		return _h_coupeseal_run(charge)
 	if action == "coupeseal_report":
@@ -238,15 +238,15 @@ func run(entree: Dictionary) -> String:
 	if action == "journal":
 		return joindre(journal)
 	if action == "statistiques":
-		return String(statistiques())
+		return str(statistiques())
 	if action == "paliers":
-		return String(paliers())
+		return str(paliers())
 	if action == "calibrage":
-		return String(calibrage(charge))
+		return str(calibrage(charge))
 	if action == "export_etat":
 		return export_etat()
 	if action == "recherche":
-		return String(recherche_motif(charge))
+		return str(recherche_motif(charge))
 	if action == "aide":
 		return aide()
 	if action == "reset":
@@ -263,7 +263,7 @@ func self_test() -> Dictionary:
 	verdicts["t2"] = not _h_coupeseal_report("sonde").is_empty()
 	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
 	for i in range(MAX_JOURNAL + 5):
-		journaliser("charge_" + String(i))
+		journaliser("charge_" + str(i))
 	verdicts["journal"] = journal.size() <= MAX_JOURNAL
 	etat["cle_test"] = 1
 	etat["cle_test_bis"] = 2
@@ -290,9 +290,9 @@ func self_test() -> Dictionary:
 	verdicts["aide"] = aide().length() > 0
 	verdicts["consts"] = MAX_JOURNAL == 64 and MAX_ETAT == 128
 	configurer({"mode": "complet"})
-	verdicts["configurer"] = config.has("mode") and String(config["mode"]) == "complet"
+	verdicts["configurer"] = config.has("mode") and str(config["mode"]) == "complet"
 	for i in range(MAX_ETAT + 10):
-		etat["ton_" + String(i)] = i
+		etat["ton_" + str(i)] = i
 	tronquer_etat()
 	verdicts["tronquer"] = etat.size() == MAX_ETAT
 	verdicts["etat_borne"] = etat.size() <= MAX_ETAT
@@ -364,98 +364,98 @@ func test_t2() -> String:
 	return "OK t2:" + sortie
 
 func test_plafond() -> String:
-	return "OK plafond:" + String(plafond(999, 100))
+	return "OK plafond:" + str(plafond(999, 100))
 
 func test_journal() -> String:
 	reset()
 	journaliser("evenement_test")
-	return "OK journal:" + String(journal.size())
+	return "OK journal:" + str(journal.size())
 
 func test_recherche() -> String:
 	reset()
 	etat["cle_recherche"] = 1
 	var resultats: Array = recherche_motif("cle_recherche")
-	return "OK recherche:" + String(resultats.size())
+	return "OK recherche:" + str(resultats.size())
 
 func test_reset() -> String:
 	reset()
-	return "OK reset:" + String(etat.size())
+	return "OK reset:" + str(etat.size())
 
 func test_extension_1() -> String:
 	var marqueur: String = "ext_mark_1"
-	return "OK ext_1:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_1:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_2() -> String:
 	var marqueur: String = "ext_mark_2"
-	return "OK ext_2:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_2:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_3() -> String:
 	var marqueur: String = "ext_mark_3"
-	return "OK ext_3:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_3:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_4() -> String:
 	var marqueur: String = "ext_mark_4"
-	return "OK ext_4:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_4:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_5() -> String:
 	var marqueur: String = "ext_mark_5"
-	return "OK ext_5:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_5:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_6() -> String:
 	var marqueur: String = "ext_mark_6"
-	return "OK ext_6:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_6:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_7() -> String:
 	var marqueur: String = "ext_mark_7"
-	return "OK ext_7:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_7:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_8() -> String:
 	var marqueur: String = "ext_mark_8"
-	return "OK ext_8:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_8:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_9() -> String:
 	var marqueur: String = "ext_mark_9"
-	return "OK ext_9:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_9:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_10() -> String:
 	var marqueur: String = "ext_mark_10"
-	return "OK ext_10:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_10:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_11() -> String:
 	var marqueur: String = "ext_mark_11"
-	return "OK ext_11:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_11:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_12() -> String:
 	var marqueur: String = "ext_mark_12"
-	return "OK ext_12:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_12:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_13() -> String:
 	var marqueur: String = "ext_mark_13"
-	return "OK ext_13:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_13:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_14() -> String:
 	var marqueur: String = "ext_mark_14"
-	return "OK ext_14:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_14:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_15() -> String:
 	var marqueur: String = "ext_mark_15"
-	return "OK ext_15:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_15:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_16() -> String:
 	var marqueur: String = "ext_mark_16"
-	return "OK ext_16:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_16:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_17() -> String:
 	var marqueur: String = "ext_mark_17"
-	return "OK ext_17:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_17:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_18() -> String:
 	var marqueur: String = "ext_mark_18"
-	return "OK ext_18:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_18:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/coupe/coupeseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -488,7 +488,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25301 : " + ($DefautsMono -join ", "))
 	exit 1
 }

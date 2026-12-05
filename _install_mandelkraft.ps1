@@ -103,6 +103,14 @@ $ErrorActionPreference = "Continue"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Racine = $(if ($PSScriptRoot) { $PSScriptRoot } else { "." })
 if ($KitDir -eq "") { $KitDir = $Racine }
+# v2.5 : le kit peut etre dans un sous-dossier (mandelkraft/) : si le socle
+# est absent de $KitDir mais present dans $Racine/mandelkraft, on bascule.
+if (-not (Test-Path -LiteralPath (Join-Path $KitDir "build_mandelkraft_base.ps1"))) {
+    $KitSub = Join-Path $Racine "mandelkraft"
+    if (Test-Path -LiteralPath (Join-Path $KitSub "build_mandelkraft_base.ps1")) {
+        $KitDir = $KitSub
+    }
+}
 # v2.2 : -ProjetDir est desormais effectif (ignore en v2.1) : cible du
 # socle = dossier projet explicite, sinon <KitDir>\mandelkraft
 $CibleSocle = $(if ($ProjetDir -ne "") { $ProjetDir } else { Join-Path $KitDir "mandelkraft" })
@@ -133,7 +141,9 @@ function Duree([datetime]$De, [datetime]$A) {
 }
 
 # entree standard vide : chaque processus enfant repond seul aux invites
-$Vide = Join-Path $env:TEMP "mandelkraft_install_stdin.txt"
+# v2.5 : TEMP est absent sous Linux/macOS : repli sur GetTempPath().
+$TempDir = $(if ($env:TEMP) { $env:TEMP } else { [System.IO.Path]::GetTempPath() })
+$Vide = Join-Path $TempDir "mandelkraft_install_stdin.txt"
 Set-Content -LiteralPath $Vide -Value "" -Encoding ASCII
 
 # --- sortie propre : supprime le fichier temporaire puis quitte --------------

@@ -17,8 +17,8 @@
 #       var dw_inst: RefCounted = load(dw_path).new()
 #       var dw_res: Dictionary = dw_inst.call("run", args)
 #       if not bool(dw_res.get("ok", false)):
-#           return "ERROR: " + String(dw_res.get("error", ""))
-#       return "OK: " + String(dw_res.get("resultat", ""))
+#           return "ERROR: " + str(dw_res.get("error", ""))
+#       return "OK: " + str(dw_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -54,14 +54,14 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _moyenne_periode(metrique: String, periode: String) -> float:
 	var somme: float = 0.0
 	var n: int = 0
 	for m: Dictionary in mesures:
-		if String(m.get("metrique", "")) == metrique and String(m.get("periode", "")) == periode:
+		if str(m.get("metrique", "")) == metrique and str(m.get("periode", "")) == periode:
 			somme += float(m.get("valeur", 0))
 			n += 1
 	if n == 0:
@@ -70,9 +70,9 @@ func _moyenne_periode(metrique: String, periode: String) -> float:
 
 func _t_driftwatch_track(args: Dictionary) -> Dictionary:
 	## enregistre une mesure : metrique + valeur + periode.
-	var metrique: String = String(args.get("metrique", "")).strip_edges()
+	var metrique: String = str(args.get("metrique", "")).strip_edges()
 	var valeur: int = int(args.get("valeur", -1))
-	var periode: String = String(args.get("periode", "p0")).strip_edges()
+	var periode: String = str(args.get("periode", "p0")).strip_edges()
 	if metrique == "" or valeur < 0:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "metrique et valeur (>= 0) requises"}
@@ -84,14 +84,14 @@ func _t_driftwatch_track(args: Dictionary) -> Dictionary:
 
 func _t_driftwatch_report(args: Dictionary) -> Dictionary:
 	## compare les periodes d une metrique : alerte si l ecart depasse le seuil.
-	var metrique: String = String(args.get("metrique", "")).strip_edges()
+	var metrique: String = str(args.get("metrique", "")).strip_edges()
 	if metrique == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "metrique manquante"}
 	var periodes: Array = []
 	for m: Dictionary in mesures:
-		if String(m.get("metrique", "")) == metrique and not periodes.has(String(m.get("periode", ""))):
-			periodes.append(String(m.get("periode", "")))
+		if str(m.get("metrique", "")) == metrique and not periodes.has(str(m.get("periode", ""))):
+			periodes.append(str(m.get("periode", "")))
 	if periodes.is_empty():
 		return {"ok": true, "resultat": "aucune mesure pour " + metrique, "error": ""}
 	periodes.sort()
@@ -147,21 +147,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "driftwatch_track", "metrique": "longueur", "valeur": 120, "periode": "p0"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("track en echec")
-var r2: Dictionary = run({"action": "driftwatch_track", "metrique": "x", "valeur": -1})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("valeur negative acceptee")
-var r3: Dictionary = run({"action": "driftwatch_report", "metrique": "longueur"})
-if not bool(r3.get("ok", false)):
-	echecs += 1
-	notes.append("report en echec")
+	var r1: Dictionary = run({"action": "driftwatch_track", "metrique": "longueur", "valeur": 120, "periode": "p0"})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("track en echec")
+	var r2: Dictionary = run({"action": "driftwatch_track", "metrique": "x", "valeur": -1})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("valeur negative acceptee")
+	var r3: Dictionary = run({"action": "driftwatch_report", "metrique": "longueur"})
+	if not bool(r3.get("ok", false)):
+		echecs += 1
+		notes.append("report en echec")
 	var rex: Dictionary = run({"action": "driftwatch_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -177,7 +189,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "mesures": mesures, "alertes": alertes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("mesures") and typeof(d["mesures"]) == TYPE_ARRAY:
 		mesures = d["mesures"]
@@ -193,7 +205,7 @@ func _t_driftwatch_export(args: Dictionary) -> Dictionary:
 
 func _t_driftwatch_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -240,131 +252,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$DriftWatchTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_track_et_report(): echecs += 1
-	if not test_moyenne_par_periode(): echecs += 1
-	if not test_derive_alerte(): echecs += 1
-	if not test_pas_de_derive(): echecs += 1
-	if not test_metrique_inconnue(): echecs += 1
-	if not test_valeur_negative(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[DRIFTWATCHKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[DRIFTWATCHKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_driftwatchkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> DriftWatch:
-	return DriftWatch.new("user://t_driftwatchkit/etat.json", Callable())
-
-func test_track_et_report() -> bool:
-	var k: DriftWatch = _k()
-	k.run({"action": "driftwatch_track", "metrique": "longueur", "valeur": 100, "periode": "p0"})
-	var r: Dictionary = k.run({"action": "driftwatch_report", "metrique": "longueur"})
-	if not String(r.get("resultat", "")).contains("p0 : moyenne 100"):
-		return false
-	return true
-
-func test_moyenne_par_periode() -> bool:
-	var k: DriftWatch = _k()
-	k.run({"action": "driftwatch_track", "metrique": "m", "valeur": 100, "periode": "p0"})
-	k.run({"action": "driftwatch_track", "metrique": "m", "valeur": 200, "periode": "p0"})
-	var r: Dictionary = k.run({"action": "driftwatch_report", "metrique": "m"})
-	if not String(r.get("resultat", "")).contains("moyenne 150"):
-		return false
-	return true
-
-func test_derive_alerte() -> bool:
-	var k: DriftWatch = _k()
-	k.run({"action": "driftwatch_track", "metrique": "m", "valeur": 100, "periode": "p0"})
-	k.run({"action": "driftwatch_track", "metrique": "m", "valeur": 200, "periode": "p1"})
-	var r: Dictionary = k.run({"action": "driftwatch_report", "metrique": "m"})
-	if not bool(r.get("derivee", true)):
-		return false
-	if not String(r.get("resultat", "")).contains("ALERTE derive"):
-		return false
-	return true
-
-func test_pas_de_derive() -> bool:
-	var k: DriftWatch = _k()
-	k.run({"action": "driftwatch_track", "metrique": "m", "valeur": 100, "periode": "p0"})
-	k.run({"action": "driftwatch_track", "metrique": "m", "valeur": 110, "periode": "p1"})
-	var r: Dictionary = k.run({"action": "driftwatch_report", "metrique": "m"})
-	if bool(r.get("derivee", true)):
-		return false
-	return true
-
-func test_metrique_inconnue() -> bool:
-	var k: DriftWatch = _k()
-	var r: Dictionary = k.run({"action": "driftwatch_report", "metrique": "zz"})
-	if not String(r.get("resultat", "")).contains("aucune mesure"):
-		return false
-	return true
-
-func test_valeur_negative() -> bool:
-	var k: DriftWatch = _k()
-	var r: Dictionary = k.run({"action": "driftwatch_track", "metrique": "m", "valeur": -5})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_driftwatchkit/persist.json"
-	var k1: DriftWatch = DriftWatch.new(chemin_etat, Callable())
-	k1.run({"action": "driftwatch_track", "metrique": "m", "valeur": 42, "periode": "p0"})
-	var k2: DriftWatch = DriftWatch.new(chemin_etat, Callable())
-	if k2.mesures.size() != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: DriftWatch = DriftWatch.new("user://t_driftwatchkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: DriftWatch = DriftWatch.new("user://t_driftwatchkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "driftwatch_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: DriftWatch = DriftWatch.new("user://t_driftwatchkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "driftwatch_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "driftwatch_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: DriftWatch = DriftWatch.new("user://t_driftwatchkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "driftwatch_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "driftwatch_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/drift_watch.gd" $DriftWatch

@@ -17,8 +17,8 @@
 #        var hc: RefCounted = load(hc_path).new()
 #        var hc_res: Dictionary = hc.call("run", args)
 #        if not bool(hc_res.get("ok", false)):
-#            return "ERROR: " + String(hc_res.get("error", ""))
-#        return "OK: " + String(hc_res.get("resultat", ""))
+#            return "ERROR: " + str(hc_res.get("error", ""))
+#        return "OK: " + str(hc_res.get("resultat", ""))
 #    "hull_diametre": (meme pattern avec addons/mandelkrafter/ai/tools/hull_diametre.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -150,7 +150,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/hull_convexe.gd" $HullConvexe
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/hull_convexe.gd" $HullConvexe
 
 # 2. hull_diametre.gd : TOOL hull_diametre (compagnon)
 # ---------------------------------------------------------------------------
@@ -213,6 +213,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/hull_diametre.gd" $HullDiametre
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/hull_diametre.gd" $HullDiametre
 
 Write-Host "[HULLKIT] termine." -ForegroundColor Cyan

@@ -130,7 +130,7 @@ func vers_dico() -> Dictionary:
 
 func charger_dico(d: Dictionary) -> bool:
 	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
-	if String(d.get("marqueur", "")) != "v6-50":
+	if str(d.get("marqueur", "")) != "v6-50":
 		return false
 	if typeof(d.get("nb", null)) != TYPE_INT:
 		return false
@@ -166,7 +166,7 @@ func _conv_str(a: Variant) -> PackedStringArray:
 	var r: PackedStringArray = PackedStringArray()
 	r.resize(a.size())
 	for i: int in range(a.size()):
-		r[i] = String(a[i])
+		r[i] = str(a[i])
 	return r
 
 func _conv_i64(a: Variant) -> PackedInt64Array:
@@ -208,10 +208,10 @@ func test_soumettre_et_consommer() -> String:
 	w.soumettre(0, "a")
 	w.soumettre(0, "b")
 	var t1: Dictionary = w.consommer(0)
-	if String(t1.get("label", "")) != "a":
+	if str(t1.get("label", "")) != "a":
 		return "la consommation devrait etre FIFO"
 	var t2: Dictionary = w.consommer(0)
-	if String(t2.get("label", "")) != "b":
+	if str(t2.get("label", "")) != "b":
 		return "la seconde consommation devrait rendre b"
 	return ""
 
@@ -243,7 +243,7 @@ func test_voler_reequilibre() -> String:
 	w.soumettre(1, "d")
 	var v: Dictionary = w.voler()
 	if not bool(v.get("ok", false)):
-		return "le vol devrait reussir : " + String(v.get("erreur", ""))
+		return "le vol devrait reussir : " + str(v.get("erreur", ""))
 	if int(v.get("de", -1)) != 0 or int(v.get("vers", -1)) != 1:
 		return "le vol devrait aller du travailleur 0 vers le 1"
 	var c: PackedInt64Array = w.charges()
@@ -272,7 +272,7 @@ func test_rapport() -> String:
 	var w: WorkStealer = _ws()
 	w.soumettre(0, "a")
 	w.soumettre(2, "b")
-	if String(w.rapport()).find("1/0/1") < 0:
+	if str(w.rapport()).find("1/0/1") < 0:
 		return "le rapport devrait afficher les charges 1/0/1"
 	return ""
 '@

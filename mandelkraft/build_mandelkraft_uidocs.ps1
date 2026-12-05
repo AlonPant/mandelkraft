@@ -48,6 +48,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mk")
+
 '@
 $MkTscnPath = "$AddonDir\mandelkrafter.tscn"
 $MkTscnPath = $MkTscnPath.Replace('\','/')
@@ -115,6 +116,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main")
+
 '@
 $MainTscnPath = "$TargetDir/main.tscn"
 if ((Test-Path -LiteralPath $MainTscnPath) -and ([System.IO.File]::ReadAllText($MainTscnPath) -ne $MainTscn)) {

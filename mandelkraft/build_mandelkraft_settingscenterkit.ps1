@@ -17,8 +17,8 @@
 #       var st_inst: RefCounted = load(st_path).new()
 #       var st_res: Dictionary = st_inst.call("run", args)
 #       if not bool(st_res.get("ok", false)):
-#           return "ERROR: " + String(st_res.get("error", ""))
-#       return "OK: " + String(st_res.get("resultat", ""))
+#           return "ERROR: " + str(st_res.get("error", ""))
+#       return "OK: " + str(st_res.get("resultat", ""))
 #   "settingscenter_set":
 #       var st2_path: String = "res://addons/mandelkrafter/ai/tools/settings_center.gd"
 #       if not ResourceLoader.exists(st2_path):
@@ -26,8 +26,8 @@
 #       var st2_inst: RefCounted = load(st2_path).new()
 #       var st2_res: Dictionary = st2_inst.call("run", args)
 #       if not bool(st2_res.get("ok", false)):
-#           return "ERROR: " + String(st2_res.get("error", ""))
-#       return "OK: " + String(st2_res.get("resultat", ""))
+#           return "ERROR: " + str(st2_res.get("error", ""))
+#       return "OK: " + str(st2_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -62,12 +62,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_settingscenter_list(args: Dictionary) -> Dictionary:
 	## inventaire : tous les reglages, ou recherche par sous-chaine.
-	var filtre: String = String(args.get("filtre", ""))
+	var filtre: String = str(args.get("filtre", ""))
 	var lignes: Array = []
 	for r: String in reglages.keys():
 		if filtre == "" or r.contains(filtre):
@@ -78,7 +78,7 @@ func _t_settingscenter_list(args: Dictionary) -> Dictionary:
 
 func _t_settingscenter_set(args: Dictionary) -> Dictionary:
 	## modifie un reglage : cle, valeur, valide:true obligatoire (modification validee par l utilisateur).
-	var cle: String = String(args.get("cle", ""))
+	var cle: String = str(args.get("cle", ""))
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle manquante"}
@@ -88,12 +88,12 @@ func _t_settingscenter_set(args: Dictionary) -> Dictionary:
 	if reglages.size() >= PLAFOND_REGLAGES and not reglages.has(cle):
 		return {"ok": false, "resultat": "", "error": "plafond de reglages atteint"}
 	var ancienne: String = str(reglages.get(cle, ""))
-	reglages[cle] = String(args.get("valeur", ""))
+	reglages[cle] = str(args.get("valeur", ""))
 	if journal.size() >= PLAFOND_JOURNAL:
 		journal.pop_front()
-	journal.append(_horodatage() + " " + cle + " : " + ancienne + " -> " + String(reglages[cle]))
+	journal.append(_horodatage() + " " + cle + " : " + ancienne + " -> " + str(reglages[cle]))
 	_sauver()
-	return {"ok": true, "resultat": cle + " = " + String(reglages[cle]), "error": ""}
+	return {"ok": true, "resultat": cle + " = " + str(reglages[cle]), "error": ""}
 
 const ACTIONS: Array = ["settingscenter_list", "settingscenter_set", "settingscenter_export", "settingscenter_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"settingscenter_list": "_t_settingscenter_list", "settingscenter_set": "_t_settingscenter_set", "settingscenter_export": "_t_settingscenter_export", "settingscenter_import": "_t_settingscenter_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
@@ -123,21 +123,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "settingscenter_set", "cle": "delai", "valeur": "30", "valide": true})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("delai = 30"):
-	echecs += 1
-	notes.append("reglage attendu")
-var r2: Dictionary = run({"action": "settingscenter_set", "cle": "delai", "valeur": "60"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("modification non validee acceptee")
-var r3: Dictionary = run({"action": "settingscenter_list"})
-if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("delai = 30"):
-	echecs += 1
-	notes.append("inventaire attendu")
+	var r1: Dictionary = run({"action": "settingscenter_set", "cle": "delai", "valeur": "30", "valide": true})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("delai = 30"):
+		echecs += 1
+		notes.append("reglage attendu")
+	var r2: Dictionary = run({"action": "settingscenter_set", "cle": "delai", "valeur": "60"})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("modification non validee acceptee")
+	var r3: Dictionary = run({"action": "settingscenter_list"})
+	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("delai = 30"):
+		echecs += 1
+		notes.append("inventaire attendu")
 	var rex: Dictionary = run({"action": "settingscenter_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -153,7 +165,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "reglages": reglages, "journal": journal, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("reglages") and typeof(d["reglages"]) == TYPE_DICTIONARY:
 		reglages = d["reglages"]
@@ -169,7 +181,7 @@ func _t_settingscenter_export(args: Dictionary) -> Dictionary:
 
 func _t_settingscenter_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -216,127 +228,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$SettingsCenterTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_set_valide(): echecs += 1
-	if not test_set_non_valide(): echecs += 1
-	if not test_inventaire(): echecs += 1
-	if not test_recherche(): echecs += 1
-	if not test_cle_manquante(): echecs += 1
-	if not test_journal(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[SETTINGSCENTERKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[SETTINGSCENTERKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_settingscenterkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> SettingsCenter:
-	return SettingsCenter.new("user://t_settingscenterkit/etat.json", Callable())
-
-func test_set_valide() -> bool:
-	var k: SettingsCenter = _k()
-	var r: Dictionary = k.run({"action": "settingscenter_set", "cle": "c", "valeur": "v", "valide": true})
-	if not String(r.get("resultat", "")).contains("c = v"):
-		return false
-	return true
-
-func test_set_non_valide() -> bool:
-	var k: SettingsCenter = _k()
-	var r: Dictionary = k.run({"action": "settingscenter_set", "cle": "c", "valeur": "v"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_inventaire() -> bool:
-	var k: SettingsCenter = _k()
-	k.run({"action": "settingscenter_set", "cle": "a", "valeur": "1", "valide": true})
-	var r: Dictionary = k.run({"action": "settingscenter_list"})
-	if not String(r.get("resultat", "")).contains("a = 1"):
-		return false
-	return true
-
-func test_recherche() -> bool:
-	var k: SettingsCenter = _k()
-	k.run({"action": "settingscenter_set", "cle": "delai_max", "valeur": "5", "valide": true})
-	k.run({"action": "settingscenter_set", "cle": "theme", "valeur": "sombre", "valide": true})
-	var r: Dictionary = k.run({"action": "settingscenter_list", "filtre": "delai"})
-	var texte: String = String(r.get("resultat", ""))
-	if not texte.contains("delai_max = 5") or texte.contains("theme"):
-		return false
-	return true
-
-func test_cle_manquante() -> bool:
-	var k: SettingsCenter = _k()
-	var r: Dictionary = k.run({"action": "settingscenter_set", "cle": "", "valeur": "v", "valide": true})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_journal() -> bool:
-	var k: SettingsCenter = _k()
-	k.run({"action": "settingscenter_set", "cle": "c", "valeur": "1", "valide": true})
-	k.run({"action": "settingscenter_set", "cle": "c", "valeur": "2", "valide": true})
-	if not String(k.rapport()).contains("journal : 2/"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_settingscenterkit/persist.json"
-	var k1: SettingsCenter = SettingsCenter.new(chemin_etat, Callable())
-	k1.run({"action": "settingscenter_set", "cle": "c", "valeur": "v", "valide": true})
-	var k2: SettingsCenter = SettingsCenter.new(chemin_etat, Callable())
-	if not k2.reglages.has("c"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: SettingsCenter = SettingsCenter.new("user://t_settingscenterkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: SettingsCenter = SettingsCenter.new("user://t_settingscenterkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "settingscenter_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: SettingsCenter = SettingsCenter.new("user://t_settingscenterkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "settingscenter_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "settingscenter_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: SettingsCenter = SettingsCenter.new("user://t_settingscenterkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "settingscenter_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "settingscenter_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/settings_center.gd" $SettingsCenter

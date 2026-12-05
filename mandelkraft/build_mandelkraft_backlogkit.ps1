@@ -42,7 +42,7 @@ func _t_backlog_promote(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "backlog vide : rien a promouvoir"}
 	var index: int = clampi(int(args.get("index", 1)), 1, entrees.size())
 	var idee: Dictionary = entrees[index - 1]
-	var text: String = String(idee.get("texte", "?"))
+	var text: String = str(idee.get("texte", "?"))
 	if config.has("promotions"):
 		var promos: int = int(config["promotions"])
 		promos += 1
@@ -81,7 +81,6 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
-
 func aide() -> String:
 	return "outils : " + ", ".join(["backlog_add", "backlog_list", "backlog_promote", "aide", "reset"])
 
@@ -99,7 +98,7 @@ func run(tool_name: String, args: Dictionary) -> Dictionary:
 func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 	match tool_name:
 		"backlog_add":
-			var txt_backlog_add: String = String(args.get("idee", "idee essai")).strip_edges()
+			var txt_backlog_add: String = str(args.get("idee", "idee essai")).strip_edges()
 			if txt_backlog_add == "":
 				stats["refus"] = int(stats["refus"]) + 1
 				return {"ok": false, "resultat": "", "error": "idee requis"}
@@ -116,7 +115,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -142,9 +141,6 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "BacklogKit v6-66 lot 40 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
-	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
-
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -153,7 +149,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -188,9 +184,12 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
-
 '@
 $BacklogKitTest = @'
+# test backlogkit - banc v6-66
+extends RefCounted
+
+var k2: BacklogKit = BacklogKit.new()
 # test backlogkit - banc v6-66
 extends RefCounted
 
@@ -199,13 +198,13 @@ var k2: BacklogKit = BacklogKit.new()
 func test_backlog_add() -> String:
 	var r: Dictionary = k2.run("backlog_add", {"idee": "idee essai"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec backlog_add"))
+		return str(r.get("error", "echec backlog_add"))
 	return ""
 
 func test_backlog_list() -> String:
 	var r: Dictionary = k2.run("backlog_list", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec backlog_list"))
+		return str(r.get("error", "echec backlog_list"))
 	return ""
 
 func test_backlog_promote() -> String:
@@ -214,37 +213,37 @@ func test_backlog_promote() -> String:
 		return "setup backlog_add;idee=idee essai en echec"
 	var r: Dictionary = k2.run("backlog_promote", {"index": "1"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec backlog_promote"))
+		return str(r.get("error", "echec backlog_promote"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -307,11 +306,6 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
-
-'@
-
-Write-FileUtf8 "addons/mandelkrafter/ai/core/backlog_kit.gd" $BacklogKit
-Write-FileUtf8 "tests/backlogkit_test.gd" $BacklogKitTest
 
 # verification
 $scripts = @($BacklogKit, $BacklogKitTest)
