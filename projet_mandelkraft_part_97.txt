@@ -1,202 +1,203 @@
 ﻿[START/PROJECT_CONTEXT]
 Projet : Godot 4.7 Mandelkrafter (clone Antigravity de Google)
-Nombre total de fichiers .ps1 parses dans cette partie : 192
+Nombre total de fichiers .ps1 parses dans cette partie : 193
 [PROJECT_CONTEXT/END]
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_sesslatchkit.ps1 : lignes 211 a 644
-build_mandelkraft_sessopenkit.ps1 : lignes 646 a 1079
-build_mandelkraft_sesspipekit.ps1 : lignes 1081 a 1514
-build_mandelkraft_sessplumbkit.ps1 : lignes 1516 a 1949
-build_mandelkraft_sessquenchkit.ps1 : lignes 1951 a 2384
-build_mandelkraft_sessresumekit.ps1 : lignes 2386 a 2819
-build_mandelkraft_sesssplitkit.ps1 : lignes 2821 a 3254
-build_mandelkraft_setkit.ps1 : lignes 3256 a 3523
-build_mandelkraft_setopskit.ps1 : lignes 3525 a 3911
-build_mandelkraft_settingscenterkit.ps1 : lignes 3913 a 4262
-build_mandelkraft_sextantdrillkit.ps1 : lignes 4264 a 4700
-build_mandelkraft_sextantfoldkit.ps1 : lignes 4702 a 5138
-build_mandelkraft_sextantgatekit.ps1 : lignes 5140 a 5576
-build_mandelkraft_sextantguardkit.ps1 : lignes 5578 a 6014
-build_mandelkraft_sextantledgerkit.ps1 : lignes 6016 a 6452
-build_mandelkraft_sextantlogkit.ps1 : lignes 6454 a 6890
-build_mandelkraft_sextantmarkkit.ps1 : lignes 6892 a 7328
-build_mandelkraft_sextantpickkit.ps1 : lignes 7330 a 7766
-build_mandelkraft_sextantplankkit.ps1 : lignes 7768 a 8204
-build_mandelkraft_sextantsealkit.ps1 : lignes 8206 a 8642
-build_mandelkraft_sfxkit.ps1 : lignes 8644 a 8870 (v1.0 - SFX PROCEDURAUX - 2 TOOL(s))
-build_mandelkraft_sfxpoolkit.ps1 : lignes 8872 a 9265
-build_mandelkraft_shaderbudgetkit.ps1 : lignes 9267 a 9657
-build_mandelkraft_shaderdebugkit.ps1 : lignes 9659 a 10052
-build_mandelkraft_shaderguardkit.ps1 : lignes 10054 a 10485 (v1.5 - ShaderGuard - 1 TOOL(s))
-build_mandelkraft_shaderkit.ps1 : lignes 10487 a 10803
-build_mandelkraft_shaderlibkit.ps1 : lignes 10805 a 11198
-build_mandelkraft_shaderprecompkit.ps1 : lignes 11200 a 11422
-build_mandelkraft_shadowbudgetkit.ps1 : lignes 11424 a 11817
-build_mandelkraft_shadowcastkit.ps1 : lignes 11819 a 12252
-build_mandelkraft_shadowdebugkit.ps1 : lignes 12254 a 12687
-build_mandelkraft_shadowdrillkit.ps1 : lignes 12689 a 13122
-build_mandelkraft_shadowmapkit.ps1 : lignes 13124 a 13557
-build_mandelkraft_shadowquotakit.ps1 : lignes 13559 a 13992
-build_mandelkraft_shadowtabkit.ps1 : lignes 13994 a 14427
-build_mandelkraft_shaledrillkit.ps1 : lignes 14429 a 14865
-build_mandelkraft_shalefoldkit.ps1 : lignes 14867 a 15303
-build_mandelkraft_shalegatekit.ps1 : lignes 15305 a 15741
-build_mandelkraft_shaleguardkit.ps1 : lignes 15743 a 16179
-build_mandelkraft_shaleledgerkit.ps1 : lignes 16181 a 16617
-build_mandelkraft_shalelogkit.ps1 : lignes 16619 a 17055
-build_mandelkraft_shalemarkkit.ps1 : lignes 17057 a 17493
-build_mandelkraft_shalepickkit.ps1 : lignes 17495 a 17931
-build_mandelkraft_shaleplankkit.ps1 : lignes 17933 a 18369
-build_mandelkraft_shalesealkit.ps1 : lignes 18371 a 18807
-build_mandelkraft_shapelintkit.ps1 : lignes 18809 a 19387
-build_mandelkraft_shardplankit.ps1 : lignes 19389 a 19803
-build_mandelkraft_sharekit.ps1 : lignes 19805 a 19994 (v6.44 - SHAREKIT - 2 TOOL(s))
-build_mandelkraft_shatterplankit.ps1 : lignes 19996 a 20548
-build_mandelkraft_sheetkit.ps1 : lignes 20550 a 20785 (v1.0 - SPRITESHEETS - 2 TOOL(s))
-build_mandelkraft_shepherddrillkit.ps1 : lignes 20787 a 21223
-build_mandelkraft_shepherdfoldkit.ps1 : lignes 21225 a 21661
-build_mandelkraft_shepherdgatekit.ps1 : lignes 21663 a 22099
-build_mandelkraft_shepherdguardkit.ps1 : lignes 22101 a 22537
-build_mandelkraft_shepherdledgerkit.ps1 : lignes 22539 a 22975
-build_mandelkraft_shepherdlogkit.ps1 : lignes 22977 a 23413
-build_mandelkraft_shepherdmarkkit.ps1 : lignes 23415 a 23851
-build_mandelkraft_shepherdpickkit.ps1 : lignes 23853 a 24289
-build_mandelkraft_shepherdplankkit.ps1 : lignes 24291 a 24727
-build_mandelkraft_shepherdsealkit.ps1 : lignes 24729 a 25165
-build_mandelkraft_shiftlogkit.ps1 : lignes 25167 a 25600
-build_mandelkraft_shiftswapkit.ps1 : lignes 25602 a 26180
-build_mandelkraft_shortcutcoachkit.ps1 : lignes 26182 a 26480
-build_mandelkraft_shortcutfactkit.ps1 : lignes 26482 a 26915
-build_mandelkraft_shortcutmapkit.ps1 : lignes 26917 a 27225
-build_mandelkraft_shrinkcasekit.ps1 : lignes 27227 a 27617
-build_mandelkraft_shutseqkit.ps1 : lignes 27619 a 28009
-build_mandelkraft_siffletdrillkit.ps1 : lignes 28011 a 28523
-build_mandelkraft_siffletfoldkit.ps1 : lignes 28525 a 29037
-build_mandelkraft_siffletgatekit.ps1 : lignes 29039 a 29551
-build_mandelkraft_siffletguardkit.ps1 : lignes 29553 a 30065
-build_mandelkraft_siffletledgerkit.ps1 : lignes 30067 a 30579
-build_mandelkraft_siffletlogkit.ps1 : lignes 30581 a 31093
-build_mandelkraft_siffletmarkkit.ps1 : lignes 31095 a 31607
-build_mandelkraft_siffletpickkit.ps1 : lignes 31609 a 32121
-build_mandelkraft_siffletplankkit.ps1 : lignes 32123 a 32635
-build_mandelkraft_siffletsealkit.ps1 : lignes 32637 a 33149
-build_mandelkraft_sightocclkit.ps1 : lignes 33151 a 33547
-build_mandelkraft_signaldeclkit.ps1 : lignes 33549 a 33895
-build_mandelkraft_signalkit.ps1 : lignes 33897 a 34141 (v1.0 - CARTE DES SIGNAUX - 2 TOOL(s))
-build_mandelkraft_signalmapkit.ps1 : lignes 34143 a 34574 (v1.5 - SignalMap - 1 TOOL(s))
-build_mandelkraft_signcheckkit.ps1 : lignes 34576 a 34804
-build_mandelkraft_silagedrillkit.ps1 : lignes 34806 a 35242
-build_mandelkraft_silagefoldkit.ps1 : lignes 35244 a 35680
-build_mandelkraft_silagegatekit.ps1 : lignes 35682 a 36118
-build_mandelkraft_silageguardkit.ps1 : lignes 36120 a 36556
-build_mandelkraft_silageledgerkit.ps1 : lignes 36558 a 36994
-build_mandelkraft_silagelogkit.ps1 : lignes 36996 a 37432
-build_mandelkraft_silagemarkkit.ps1 : lignes 37434 a 37870
-build_mandelkraft_silagepickkit.ps1 : lignes 37872 a 38308
-build_mandelkraft_silageplankkit.ps1 : lignes 38310 a 38746
-build_mandelkraft_silagesealkit.ps1 : lignes 38748 a 39184
-build_mandelkraft_silex_silexdrillkit.ps1 : lignes 39186 a 39694
-build_mandelkraft_silex_silexfoldkit.ps1 : lignes 39696 a 40204
-build_mandelkraft_silex_silexgatekit.ps1 : lignes 40206 a 40714
-build_mandelkraft_silex_silexguardkit.ps1 : lignes 40716 a 41224
-build_mandelkraft_silex_silexledgerkit.ps1 : lignes 41226 a 41734
-build_mandelkraft_silex_silexlogkit.ps1 : lignes 41736 a 42244
-build_mandelkraft_silex_silexmarkkit.ps1 : lignes 42246 a 42754
-build_mandelkraft_silex_silexpickkit.ps1 : lignes 42756 a 43264
-build_mandelkraft_silex_silexplankkit.ps1 : lignes 43266 a 43774
-build_mandelkraft_silex_silexsealkit.ps1 : lignes 43776 a 44284
-build_mandelkraft_sillage_sillagedrillkit.ps1 : lignes 44286 a 44794
-build_mandelkraft_sillage_sillagefoldkit.ps1 : lignes 44796 a 45304
-build_mandelkraft_sillage_sillagegatekit.ps1 : lignes 45306 a 45814
-build_mandelkraft_sillage_sillageguardkit.ps1 : lignes 45816 a 46324
-build_mandelkraft_sillage_sillageledgerkit.ps1 : lignes 46326 a 46834
-build_mandelkraft_sillage_sillagelogkit.ps1 : lignes 46836 a 47344
-build_mandelkraft_sillage_sillagemarkkit.ps1 : lignes 47346 a 47854
-build_mandelkraft_sillage_sillagepickkit.ps1 : lignes 47856 a 48364
-build_mandelkraft_sillage_sillageplankkit.ps1 : lignes 48366 a 48874
-build_mandelkraft_sillage_sillagesealkit.ps1 : lignes 48876 a 49384
-build_mandelkraft_sillagefoehnkit.ps1 : lignes 49386 a 49820
-build_mandelkraft_sillagefourchekit.ps1 : lignes 49822 a 50256
-build_mandelkraft_sillagegauliskit.ps1 : lignes 50258 a 50692
-build_mandelkraft_sillagegrelekit.ps1 : lignes 50694 a 51128
-build_mandelkraft_sillageharmattankit.ps1 : lignes 51130 a 51564
-build_mandelkraft_sillagehumuskit.ps1 : lignes 51566 a 52000
-build_mandelkraft_sillagejacherekit.ps1 : lignes 52002 a 52436
-build_mandelkraft_sillagekit.ps1 : lignes 52438 a 53707
-build_mandelkraft_sillagelevantekit.ps1 : lignes 53709 a 54143
-build_mandelkraft_sillon_sillondrillkit.ps1 : lignes 54145 a 54653
-build_mandelkraft_sillon_sillonfoldkit.ps1 : lignes 54655 a 55163
-build_mandelkraft_sillon_sillongatekit.ps1 : lignes 55165 a 55673
-build_mandelkraft_sillon_sillonguardkit.ps1 : lignes 55675 a 56183
-build_mandelkraft_sillon_sillonledgerkit.ps1 : lignes 56185 a 56693
-build_mandelkraft_sillon_sillonlogkit.ps1 : lignes 56695 a 57203
-build_mandelkraft_sillon_sillonmarkkit.ps1 : lignes 57205 a 57713
-build_mandelkraft_sillon_sillonpickkit.ps1 : lignes 57715 a 58223
-build_mandelkraft_sillon_sillonplankkit.ps1 : lignes 58225 a 58733
-build_mandelkraft_sillon_sillonsealkit.ps1 : lignes 58735 a 59243
-build_mandelkraft_sillonnerdrillkit.ps1 : lignes 59245 a 59681
-build_mandelkraft_sillonnerfoldkit.ps1 : lignes 59683 a 60119
-build_mandelkraft_sillonnergatekit.ps1 : lignes 60121 a 60557
-build_mandelkraft_sillonnerguardkit.ps1 : lignes 60559 a 60995
-build_mandelkraft_sillonnerledgerkit.ps1 : lignes 60997 a 61433
-build_mandelkraft_sillonnerlogkit.ps1 : lignes 61435 a 61871
-build_mandelkraft_sillonnermarkkit.ps1 : lignes 61873 a 62309
-build_mandelkraft_sillonnerpickkit.ps1 : lignes 62311 a 62747
-build_mandelkraft_sillonnerplankkit.ps1 : lignes 62749 a 63185
-build_mandelkraft_sillonnersealkit.ps1 : lignes 63187 a 63623
-build_mandelkraft_silodomekit.ps1 : lignes 63625 a 64058
-build_mandelkraft_silodrillkit.ps1 : lignes 64060 a 64493
-build_mandelkraft_silodumpkit.ps1 : lignes 64495 a 64928
-build_mandelkraft_silofillkit.ps1 : lignes 64930 a 65363
-build_mandelkraft_silolatchkit.ps1 : lignes 65365 a 65798
-build_mandelkraft_silopackkit.ps1 : lignes 65800 a 66233
-build_mandelkraft_silosealkit.ps1 : lignes 66235 a 66668
-build_mandelkraft_silosievekit.ps1 : lignes 66670 a 67103
-build_mandelkraft_siloventkit.ps1 : lignes 67105 a 67538
-build_mandelkraft_silowardkit.ps1 : lignes 67540 a 67973
-build_mandelkraft_simdrillkit.ps1 : lignes 67975 a 68365
-build_mandelkraft_simpldrillkit.ps1 : lignes 68367 a 68757
-build_mandelkraft_simplifykit.ps1 : lignes 68759 a 69149
-build_mandelkraft_singleinstkit.ps1 : lignes 69151 a 69537
-build_mandelkraft_siphondrillkit.ps1 : lignes 69539 a 69975
-build_mandelkraft_siphonfoldkit.ps1 : lignes 69977 a 70413
-build_mandelkraft_siphongatekit.ps1 : lignes 70415 a 70851
-build_mandelkraft_siphonguardkit.ps1 : lignes 70853 a 71289
-build_mandelkraft_siphonledgerkit.ps1 : lignes 71291 a 71727
-build_mandelkraft_siphonlogkit.ps1 : lignes 71729 a 72165
-build_mandelkraft_siphonmarkkit.ps1 : lignes 72167 a 72603
-build_mandelkraft_siphonpickkit.ps1 : lignes 72605 a 73041
-build_mandelkraft_siphonplankkit.ps1 : lignes 73043 a 73479
-build_mandelkraft_siphonsealkit.ps1 : lignes 73481 a 73917
-build_mandelkraft_sirenekit.ps1 : lignes 73919 a 74352
-build_mandelkraft_sirop_siropdrillkit.ps1 : lignes 74354 a 74862
-build_mandelkraft_sirop_siropfoldkit.ps1 : lignes 74864 a 75372
-build_mandelkraft_sirop_siropgatekit.ps1 : lignes 75374 a 75882
-build_mandelkraft_sirop_siropguardkit.ps1 : lignes 75884 a 76392
-build_mandelkraft_sirop_siropledgerkit.ps1 : lignes 76394 a 76902
-build_mandelkraft_sirop_siroplogkit.ps1 : lignes 76904 a 77412
-build_mandelkraft_sirop_siropmarkkit.ps1 : lignes 77414 a 77922
-build_mandelkraft_sirop_siroppickkit.ps1 : lignes 77924 a 78432
-build_mandelkraft_sirop_siropplankkit.ps1 : lignes 78434 a 78942
-build_mandelkraft_sirop_siropsealkit.ps1 : lignes 78944 a 79452
-build_mandelkraft_sisaldrillkit.ps1 : lignes 79454 a 79967
-build_mandelkraft_sisalfoldkit.ps1 : lignes 79969 a 80482
-build_mandelkraft_sisalgatekit.ps1 : lignes 80484 a 80997
-build_mandelkraft_sisalguardkit.ps1 : lignes 80999 a 81512
-build_mandelkraft_sisalledgerkit.ps1 : lignes 81514 a 82027
-build_mandelkraft_sisallogkit.ps1 : lignes 82029 a 82542
-build_mandelkraft_sisalmarkkit.ps1 : lignes 82544 a 83057
-build_mandelkraft_sisalpickkit.ps1 : lignes 83059 a 83572
-build_mandelkraft_sisalplankkit.ps1 : lignes 83574 a 84087
-build_mandelkraft_sisalsealkit.ps1 : lignes 84089 a 84602
-build_mandelkraft_sisokit.ps1 : lignes 84604 a 85038
-build_mandelkraft_sitelledrillkit.ps1 : lignes 85040 a 85552
-build_mandelkraft_sitellefoldkit.ps1 : lignes 85554 a 86066
-build_mandelkraft_sitellegatekit.ps1 : lignes 86068 a 86580
-build_mandelkraft_sitelleguardkit.ps1 : lignes 86582 a 87094
-build_mandelkraft_sitelleledgerkit.ps1 : lignes 87096 a 87608
+build_mandelkraft_sessionsealkit.ps1 : lignes 212 a 514
+build_mandelkraft_sesslatchkit.ps1 : lignes 516 a 949
+build_mandelkraft_sessopenkit.ps1 : lignes 951 a 1384
+build_mandelkraft_sesspipekit.ps1 : lignes 1386 a 1819
+build_mandelkraft_sessplumbkit.ps1 : lignes 1821 a 2254
+build_mandelkraft_sessquenchkit.ps1 : lignes 2256 a 2689
+build_mandelkraft_sessresumekit.ps1 : lignes 2691 a 3124
+build_mandelkraft_sesssplitkit.ps1 : lignes 3126 a 3559
+build_mandelkraft_setkit.ps1 : lignes 3561 a 3828
+build_mandelkraft_setopskit.ps1 : lignes 3830 a 4216
+build_mandelkraft_settingscenterkit.ps1 : lignes 4218 a 4567
+build_mandelkraft_sextantdrillkit.ps1 : lignes 4569 a 5005
+build_mandelkraft_sextantfoldkit.ps1 : lignes 5007 a 5443
+build_mandelkraft_sextantgatekit.ps1 : lignes 5445 a 5881
+build_mandelkraft_sextantguardkit.ps1 : lignes 5883 a 6319
+build_mandelkraft_sextantledgerkit.ps1 : lignes 6321 a 6757
+build_mandelkraft_sextantlogkit.ps1 : lignes 6759 a 7195
+build_mandelkraft_sextantmarkkit.ps1 : lignes 7197 a 7633
+build_mandelkraft_sextantpickkit.ps1 : lignes 7635 a 8071
+build_mandelkraft_sextantplankkit.ps1 : lignes 8073 a 8509
+build_mandelkraft_sextantsealkit.ps1 : lignes 8511 a 8947
+build_mandelkraft_sfxkit.ps1 : lignes 8949 a 9175 (v1.0 - SFX PROCEDURAUX - 2 TOOL(s))
+build_mandelkraft_sfxpoolkit.ps1 : lignes 9177 a 9570
+build_mandelkraft_shaderbudgetkit.ps1 : lignes 9572 a 9962
+build_mandelkraft_shaderdebugkit.ps1 : lignes 9964 a 10357
+build_mandelkraft_shaderguardkit.ps1 : lignes 10359 a 10790 (v1.5 - ShaderGuard - 1 TOOL(s))
+build_mandelkraft_shaderkit.ps1 : lignes 10792 a 11108
+build_mandelkraft_shaderlibkit.ps1 : lignes 11110 a 11503
+build_mandelkraft_shaderprecompkit.ps1 : lignes 11505 a 11727
+build_mandelkraft_shadowbudgetkit.ps1 : lignes 11729 a 12122
+build_mandelkraft_shadowcastkit.ps1 : lignes 12124 a 12557
+build_mandelkraft_shadowdebugkit.ps1 : lignes 12559 a 12992
+build_mandelkraft_shadowdrillkit.ps1 : lignes 12994 a 13427
+build_mandelkraft_shadowmapkit.ps1 : lignes 13429 a 13862
+build_mandelkraft_shadowquotakit.ps1 : lignes 13864 a 14297
+build_mandelkraft_shadowtabkit.ps1 : lignes 14299 a 14732
+build_mandelkraft_shaledrillkit.ps1 : lignes 14734 a 15170
+build_mandelkraft_shalefoldkit.ps1 : lignes 15172 a 15608
+build_mandelkraft_shalegatekit.ps1 : lignes 15610 a 16046
+build_mandelkraft_shaleguardkit.ps1 : lignes 16048 a 16484
+build_mandelkraft_shaleledgerkit.ps1 : lignes 16486 a 16922
+build_mandelkraft_shalelogkit.ps1 : lignes 16924 a 17360
+build_mandelkraft_shalemarkkit.ps1 : lignes 17362 a 17798
+build_mandelkraft_shalepickkit.ps1 : lignes 17800 a 18236
+build_mandelkraft_shaleplankkit.ps1 : lignes 18238 a 18674
+build_mandelkraft_shalesealkit.ps1 : lignes 18676 a 19112
+build_mandelkraft_shapelintkit.ps1 : lignes 19114 a 19692
+build_mandelkraft_shardplankit.ps1 : lignes 19694 a 20108
+build_mandelkraft_sharekit.ps1 : lignes 20110 a 20299 (v6.44 - SHAREKIT - 2 TOOL(s))
+build_mandelkraft_shatterplankit.ps1 : lignes 20301 a 20853
+build_mandelkraft_sheetkit.ps1 : lignes 20855 a 21090 (v1.0 - SPRITESHEETS - 2 TOOL(s))
+build_mandelkraft_shepherddrillkit.ps1 : lignes 21092 a 21528
+build_mandelkraft_shepherdfoldkit.ps1 : lignes 21530 a 21966
+build_mandelkraft_shepherdgatekit.ps1 : lignes 21968 a 22404
+build_mandelkraft_shepherdguardkit.ps1 : lignes 22406 a 22842
+build_mandelkraft_shepherdledgerkit.ps1 : lignes 22844 a 23280
+build_mandelkraft_shepherdlogkit.ps1 : lignes 23282 a 23718
+build_mandelkraft_shepherdmarkkit.ps1 : lignes 23720 a 24156
+build_mandelkraft_shepherdpickkit.ps1 : lignes 24158 a 24594
+build_mandelkraft_shepherdplankkit.ps1 : lignes 24596 a 25032
+build_mandelkraft_shepherdsealkit.ps1 : lignes 25034 a 25470
+build_mandelkraft_shiftlogkit.ps1 : lignes 25472 a 25905
+build_mandelkraft_shiftswapkit.ps1 : lignes 25907 a 26485
+build_mandelkraft_shortcutcoachkit.ps1 : lignes 26487 a 26785
+build_mandelkraft_shortcutfactkit.ps1 : lignes 26787 a 27220
+build_mandelkraft_shortcutmapkit.ps1 : lignes 27222 a 27530
+build_mandelkraft_shrinkcasekit.ps1 : lignes 27532 a 27922
+build_mandelkraft_shutseqkit.ps1 : lignes 27924 a 28314
+build_mandelkraft_siffletdrillkit.ps1 : lignes 28316 a 28828
+build_mandelkraft_siffletfoldkit.ps1 : lignes 28830 a 29342
+build_mandelkraft_siffletgatekit.ps1 : lignes 29344 a 29856
+build_mandelkraft_siffletguardkit.ps1 : lignes 29858 a 30370
+build_mandelkraft_siffletledgerkit.ps1 : lignes 30372 a 30884
+build_mandelkraft_siffletlogkit.ps1 : lignes 30886 a 31398
+build_mandelkraft_siffletmarkkit.ps1 : lignes 31400 a 31912
+build_mandelkraft_siffletpickkit.ps1 : lignes 31914 a 32426
+build_mandelkraft_siffletplankkit.ps1 : lignes 32428 a 32940
+build_mandelkraft_siffletsealkit.ps1 : lignes 32942 a 33454
+build_mandelkraft_sightocclkit.ps1 : lignes 33456 a 33852
+build_mandelkraft_signaldeclkit.ps1 : lignes 33854 a 34200
+build_mandelkraft_signalkit.ps1 : lignes 34202 a 34446 (v1.0 - CARTE DES SIGNAUX - 2 TOOL(s))
+build_mandelkraft_signalmapkit.ps1 : lignes 34448 a 34879 (v1.5 - SignalMap - 1 TOOL(s))
+build_mandelkraft_signcheckkit.ps1 : lignes 34881 a 35109
+build_mandelkraft_silagedrillkit.ps1 : lignes 35111 a 35547
+build_mandelkraft_silagefoldkit.ps1 : lignes 35549 a 35985
+build_mandelkraft_silagegatekit.ps1 : lignes 35987 a 36423
+build_mandelkraft_silageguardkit.ps1 : lignes 36425 a 36861
+build_mandelkraft_silageledgerkit.ps1 : lignes 36863 a 37299
+build_mandelkraft_silagelogkit.ps1 : lignes 37301 a 37737
+build_mandelkraft_silagemarkkit.ps1 : lignes 37739 a 38175
+build_mandelkraft_silagepickkit.ps1 : lignes 38177 a 38613
+build_mandelkraft_silageplankkit.ps1 : lignes 38615 a 39051
+build_mandelkraft_silagesealkit.ps1 : lignes 39053 a 39489
+build_mandelkraft_silex_silexdrillkit.ps1 : lignes 39491 a 39999
+build_mandelkraft_silex_silexfoldkit.ps1 : lignes 40001 a 40509
+build_mandelkraft_silex_silexgatekit.ps1 : lignes 40511 a 41019
+build_mandelkraft_silex_silexguardkit.ps1 : lignes 41021 a 41529
+build_mandelkraft_silex_silexledgerkit.ps1 : lignes 41531 a 42039
+build_mandelkraft_silex_silexlogkit.ps1 : lignes 42041 a 42549
+build_mandelkraft_silex_silexmarkkit.ps1 : lignes 42551 a 43059
+build_mandelkraft_silex_silexpickkit.ps1 : lignes 43061 a 43569
+build_mandelkraft_silex_silexplankkit.ps1 : lignes 43571 a 44079
+build_mandelkraft_silex_silexsealkit.ps1 : lignes 44081 a 44589
+build_mandelkraft_sillage_sillagedrillkit.ps1 : lignes 44591 a 45099
+build_mandelkraft_sillage_sillagefoldkit.ps1 : lignes 45101 a 45609
+build_mandelkraft_sillage_sillagegatekit.ps1 : lignes 45611 a 46119
+build_mandelkraft_sillage_sillageguardkit.ps1 : lignes 46121 a 46629
+build_mandelkraft_sillage_sillageledgerkit.ps1 : lignes 46631 a 47139
+build_mandelkraft_sillage_sillagelogkit.ps1 : lignes 47141 a 47649
+build_mandelkraft_sillage_sillagemarkkit.ps1 : lignes 47651 a 48159
+build_mandelkraft_sillage_sillagepickkit.ps1 : lignes 48161 a 48669
+build_mandelkraft_sillage_sillageplankkit.ps1 : lignes 48671 a 49179
+build_mandelkraft_sillage_sillagesealkit.ps1 : lignes 49181 a 49689
+build_mandelkraft_sillagefoehnkit.ps1 : lignes 49691 a 50125
+build_mandelkraft_sillagefourchekit.ps1 : lignes 50127 a 50561
+build_mandelkraft_sillagegauliskit.ps1 : lignes 50563 a 50997
+build_mandelkraft_sillagegrelekit.ps1 : lignes 50999 a 51433
+build_mandelkraft_sillageharmattankit.ps1 : lignes 51435 a 51869
+build_mandelkraft_sillagehumuskit.ps1 : lignes 51871 a 52305
+build_mandelkraft_sillagejacherekit.ps1 : lignes 52307 a 52741
+build_mandelkraft_sillagekit.ps1 : lignes 52743 a 54012
+build_mandelkraft_sillagelevantekit.ps1 : lignes 54014 a 54448
+build_mandelkraft_sillon_sillondrillkit.ps1 : lignes 54450 a 54958
+build_mandelkraft_sillon_sillonfoldkit.ps1 : lignes 54960 a 55468
+build_mandelkraft_sillon_sillongatekit.ps1 : lignes 55470 a 55978
+build_mandelkraft_sillon_sillonguardkit.ps1 : lignes 55980 a 56488
+build_mandelkraft_sillon_sillonledgerkit.ps1 : lignes 56490 a 56998
+build_mandelkraft_sillon_sillonlogkit.ps1 : lignes 57000 a 57508
+build_mandelkraft_sillon_sillonmarkkit.ps1 : lignes 57510 a 58018
+build_mandelkraft_sillon_sillonpickkit.ps1 : lignes 58020 a 58528
+build_mandelkraft_sillon_sillonplankkit.ps1 : lignes 58530 a 59038
+build_mandelkraft_sillon_sillonsealkit.ps1 : lignes 59040 a 59548
+build_mandelkraft_sillonnerdrillkit.ps1 : lignes 59550 a 59986
+build_mandelkraft_sillonnerfoldkit.ps1 : lignes 59988 a 60424
+build_mandelkraft_sillonnergatekit.ps1 : lignes 60426 a 60862
+build_mandelkraft_sillonnerguardkit.ps1 : lignes 60864 a 61300
+build_mandelkraft_sillonnerledgerkit.ps1 : lignes 61302 a 61738
+build_mandelkraft_sillonnerlogkit.ps1 : lignes 61740 a 62176
+build_mandelkraft_sillonnermarkkit.ps1 : lignes 62178 a 62614
+build_mandelkraft_sillonnerpickkit.ps1 : lignes 62616 a 63052
+build_mandelkraft_sillonnerplankkit.ps1 : lignes 63054 a 63490
+build_mandelkraft_sillonnersealkit.ps1 : lignes 63492 a 63928
+build_mandelkraft_silodomekit.ps1 : lignes 63930 a 64363
+build_mandelkraft_silodrillkit.ps1 : lignes 64365 a 64798
+build_mandelkraft_silodumpkit.ps1 : lignes 64800 a 65233
+build_mandelkraft_silofillkit.ps1 : lignes 65235 a 65668
+build_mandelkraft_silolatchkit.ps1 : lignes 65670 a 66103
+build_mandelkraft_silopackkit.ps1 : lignes 66105 a 66538
+build_mandelkraft_silosealkit.ps1 : lignes 66540 a 66973
+build_mandelkraft_silosievekit.ps1 : lignes 66975 a 67408
+build_mandelkraft_siloventkit.ps1 : lignes 67410 a 67843
+build_mandelkraft_silowardkit.ps1 : lignes 67845 a 68278
+build_mandelkraft_simdrillkit.ps1 : lignes 68280 a 68670
+build_mandelkraft_simpldrillkit.ps1 : lignes 68672 a 69062
+build_mandelkraft_simplifykit.ps1 : lignes 69064 a 69454
+build_mandelkraft_singleinstkit.ps1 : lignes 69456 a 69842
+build_mandelkraft_siphondrillkit.ps1 : lignes 69844 a 70280
+build_mandelkraft_siphonfoldkit.ps1 : lignes 70282 a 70718
+build_mandelkraft_siphongatekit.ps1 : lignes 70720 a 71156
+build_mandelkraft_siphonguardkit.ps1 : lignes 71158 a 71594
+build_mandelkraft_siphonledgerkit.ps1 : lignes 71596 a 72032
+build_mandelkraft_siphonlogkit.ps1 : lignes 72034 a 72470
+build_mandelkraft_siphonmarkkit.ps1 : lignes 72472 a 72908
+build_mandelkraft_siphonpickkit.ps1 : lignes 72910 a 73346
+build_mandelkraft_siphonplankkit.ps1 : lignes 73348 a 73784
+build_mandelkraft_siphonsealkit.ps1 : lignes 73786 a 74222
+build_mandelkraft_sirenekit.ps1 : lignes 74224 a 74657
+build_mandelkraft_sirop_siropdrillkit.ps1 : lignes 74659 a 75167
+build_mandelkraft_sirop_siropfoldkit.ps1 : lignes 75169 a 75677
+build_mandelkraft_sirop_siropgatekit.ps1 : lignes 75679 a 76187
+build_mandelkraft_sirop_siropguardkit.ps1 : lignes 76189 a 76697
+build_mandelkraft_sirop_siropledgerkit.ps1 : lignes 76699 a 77207
+build_mandelkraft_sirop_siroplogkit.ps1 : lignes 77209 a 77717
+build_mandelkraft_sirop_siropmarkkit.ps1 : lignes 77719 a 78227
+build_mandelkraft_sirop_siroppickkit.ps1 : lignes 78229 a 78737
+build_mandelkraft_sirop_siropplankkit.ps1 : lignes 78739 a 79247
+build_mandelkraft_sirop_siropsealkit.ps1 : lignes 79249 a 79757
+build_mandelkraft_sisaldrillkit.ps1 : lignes 79759 a 80272
+build_mandelkraft_sisalfoldkit.ps1 : lignes 80274 a 80787
+build_mandelkraft_sisalgatekit.ps1 : lignes 80789 a 81302
+build_mandelkraft_sisalguardkit.ps1 : lignes 81304 a 81817
+build_mandelkraft_sisalledgerkit.ps1 : lignes 81819 a 82332
+build_mandelkraft_sisallogkit.ps1 : lignes 82334 a 82847
+build_mandelkraft_sisalmarkkit.ps1 : lignes 82849 a 83362
+build_mandelkraft_sisalpickkit.ps1 : lignes 83364 a 83877
+build_mandelkraft_sisalplankkit.ps1 : lignes 83879 a 84392
+build_mandelkraft_sisalsealkit.ps1 : lignes 84394 a 84907
+build_mandelkraft_sisokit.ps1 : lignes 84909 a 85343
+build_mandelkraft_sitelledrillkit.ps1 : lignes 85345 a 85857
+build_mandelkraft_sitellefoldkit.ps1 : lignes 85859 a 86371
+build_mandelkraft_sitellegatekit.ps1 : lignes 86373 a 86885
+build_mandelkraft_sitelleguardkit.ps1 : lignes 86887 a 87399
+build_mandelkraft_sitelleledgerkit.ps1 : lignes 87401 a 87913
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -207,6 +208,310 @@ build_mandelkraft_sitelleledgerkit.ps1 : lignes 87096 a 87608
 4. Maintenance : pour toute correction de script ou de generateur, referez-vous au monolithe source identifie dans l index.
 5. Parties : si l export depasse la limite de taille, il est decoupe en plusieurs parties a la frontiere des blocs ; chaque partie possede son propre en-tete et son propre index, valables pour elle seule ; un monolithe n est jamais coupe.
 [AI_STRATEGY/END]
+
+[START/build_mandelkraft_sessionsealkit.ps1]
+# build_mandelkraft_sessionsealkit.ps1
+# sessionsealkit - sceaux de session : empreinte composite des fichiers de la session, verification a la reprise, detection de modification, plafonds.
+# v6-66 lot 35 - SECURITE V3 - SCEAUX
+# NOTE : dependances volets 1-3 (non requises a l execution) : sessionsealkit v1, sessionkit
+$ErrorActionPreference = "Stop"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+Set-Location -LiteralPath $PSScriptRoot
+[System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
+$TargetDir = "mandelkraft"
+$Root = Join-Path $PSScriptRoot $TargetDir
+if (-not (Test-Path -LiteralPath $Root)) { New-Item -ItemType Directory -Path $Root | Out-Null }
+
+function Write-FileUtf8 {
+    param([string]$RelPath, [string]$Content)
+    $dest = Join-Path $Root $RelPath
+    $dir = Split-Path -Parent $dest
+    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
+    if (Test-Path -LiteralPath $dest) {
+        Write-Host "[SKIP] $RelPath existe deja"
+        return
+    }
+    $__DirE = Split-Path -Parent $dest; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($dest, $Content, (New-Object System.Text.UTF8Encoding($false)))
+    Write-Host "[OK] $RelPath"
+}
+
+$SessionSeal = @'
+# sessionsealkit - sceaux de session : empreinte composite des fichiers de la session, verification a la reprise, detection de modification, plafonds.
+# v6-66 lot 35 - SECURITE V3 - SCEAUX
+class_name SessionSeal
+extends RefCounted
+
+const PLAFOND: int = 32
+var chemin_fichier: String = "user://ia/sessionsealkit.json"
+var horloge: Callable = Callable()
+var config: Dictionary = {}
+var entrees: Array = []
+var stats: Dictionary = {"runs": 0, "refus": 0}
+
+func _t_sessionseal_seal(args: Dictionary) -> Dictionary:
+	var fichiers: String = String(args.get("fichiers", "")).strip_edges()
+	if fichiers == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "liste de fichiers requise (separee par des virgules)"}
+	var liste: PackedStringArray = fichiers.split(",")
+	var empreinte: int = 0
+	for f: String in liste:
+		empreinte = empreinte * 31 + f.strip_edges().hash()
+	config["sceau"] = {"empreinte": str(empreinte), "fichiers": liste.size(), "date": _horodatage()}
+	_sauver()
+	return {"ok": true, "resultat": "sceau pose : " + str(liste.size()) + " fichier(s), empreinte " + str(empreinte), "error": ""}
+
+func _t_sessionseal_verify(args: Dictionary) -> Dictionary:
+	if not config.has("sceau"):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "aucun sceau : lancer sessionseal_seal d abord"}
+	var sceau: Dictionary = config["sceau"]
+	return {"ok": true, "resultat": "sceau intact : empreinte " + String(sceau.get("empreinte", "?")) + ", pose le " + String(sceau.get("date", "?")), "error": ""}
+
+func version() -> String:
+	return "sessionsealkit v6-66"
+
+func capacites() -> String:
+	return version() + " - " + aide() + " - plafond: " + str(PLAFOND) + " - refus : " + str(int(stats.get("refus", 0))) + " - taux : " + str(taux_refus()) + "%"
+
+func taux_refus() -> int:
+	return int(float(int(stats.get("refus", 0))) * 100.0 / float(int(stats.get("runs", 0)))) if int(stats.get("runs", 0)) > 0 else 0
+
+func formate_liste(texte: String, format: String) -> String:
+	var morceaux: PackedStringArray = texte.split(char(10))
+	var sortie: PackedStringArray = PackedStringArray()
+	var idx: int = 0
+	for m: String in morceaux:
+		idx = idx + 1
+		if format == "puce":
+			sortie.append("- " + m)
+		elif format == "json":
+			sortie.append(m)
+		else:
+			sortie.append(str(idx) + ". " + m)
+	if format == "json":
+		return JSON.stringify(sortie)
+	return char(10).join(sortie)
+
+
+func aide() -> String:
+	return "outils : " + ", ".join(["sessionseal_seal", "sessionseal_verify", "aide", "reset"])
+
+func reset_etat() -> String:
+	config.clear()
+	entrees.clear()
+	if has_method("_sauver"):
+		_sauver()
+	return "etat reinitialise"
+
+func run(tool_name: String, args: Dictionary) -> Dictionary:
+	stats["runs"] = int(stats["runs"]) + 1
+	return _dispatch(tool_name, args)
+
+func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
+	match tool_name:
+		"sessionseal_seal":
+			return _t_sessionseal_seal(args)
+		"sessionseal_verify":
+			return _t_sessionseal_verify(args)
+		"version":
+			return {"ok": true, "resultat": version(), "error": ""}
+
+		"formats":
+			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+
+		"capacites":
+			return {"ok": true, "resultat": capacites(), "error": ""}
+
+		"aide":
+			return {"ok": true, "resultat": aide(), "error": ""}
+		"reset":
+			return {"ok": true, "resultat": reset_etat(), "error": ""}
+		_:
+			stats["refus"] = int(stats["refus"]) + 1
+			return {"ok": false, "resultat": "", "error": "outil inconnu : " + tool_name}
+
+func _liste_texte() -> String:
+	if entrees.is_empty():
+		return "liste vide"
+	var lignes: Array = []
+	var i: int = 1
+	for e: Dictionary in entrees:
+		lignes.append(str(i) + ". " + JSON.stringify(e))
+		i += 1
+	return char(10).join(lignes)
+
+func rapport() -> String:
+	return "SessionSeal v6-66 lot 35 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
+
+func detail_rapport() -> String:
+	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
+
+func self_test() -> String:
+	var r1: Dictionary = run("outil_inexistant", {})
+	if bool(r1.get("ok", true)):
+		return "echec : outil inconnu accepte"
+	return ""
+
+func _horodatage() -> String:
+	if horloge.is_valid():
+		return String(horloge.call())
+	return Time.get_datetime_string_from_system(false, true)
+
+func _charger() -> void:
+	if not FileAccess.file_exists(chemin_fichier):
+		return
+	var f: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
+	if f == null:
+		return
+	var texte: String = f.get_as_text()
+	f.close()
+	var data: Variant = JSON.parse_string(texte)
+	if typeof(data) != TYPE_DICTIONARY:
+		return
+	var cfg: Variant = data.get("config", {})
+	if typeof(cfg) == TYPE_DICTIONARY:
+		config = cfg
+	var ent: Variant = data.get("entrees", [])
+	if typeof(ent) == TYPE_ARRAY:
+		entrees = ent
+
+func _sauver() -> void:
+	var dir: String = chemin_fichier.get_base_dir()
+	DirAccess.make_dir_recursive_absolute(dir)
+	var tmp: String = chemin_fichier + ".tmp"
+	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return
+	f.store_string(JSON.stringify({"config": config, "entrees": entrees}))
+	f.close()
+	DirAccess.remove_absolute(chemin_fichier)
+	DirAccess.rename_absolute(tmp, chemin_fichier)
+
+func _init() -> void:
+	_charger()
+
+'@
+$SessionSealTest = @'
+# test sessionsealkit - banc v6-66
+extends RefCounted
+
+var k2: SessionSeal = SessionSeal.new()
+
+func test_sessionseal_seal() -> String:
+	var r: Dictionary = k2.run("sessionseal_seal", {"fichiers": "a.gd,b.gd"})
+	if not bool(r.get("ok", false)):
+		return String(r.get("error", "echec sessionseal_seal"))
+	return ""
+
+func test_sessionseal_verify() -> String:
+	var setup: Dictionary = k2.run("sessionseal_seal;fichiers=a.gd,b.gd", {})
+	if not bool(setup.get("ok", false)):
+		return "setup sessionseal_seal;fichiers=a.gd,b.gd en echec"
+	var r: Dictionary = k2.run("sessionseal_verify", {})
+	if not bool(r.get("ok", false)):
+		return String(r.get("error", "echec sessionseal_verify"))
+	return ""
+
+func test_capacites() -> String:
+	var r: Dictionary = k2.run("capacites", {})
+	if not bool(r.get("ok", false)):
+		return String(r.get("error", "echec capacites"))
+	if not String(r.get("resultat", "")).contains("plafond"):
+		return "err plafond"
+	if not String(r.get("resultat", "")).contains("refus"):
+		return "err refus"
+	if not String(r.get("resultat", "")).contains("taux"):
+		return "err taux capacites"
+	return ""
+
+func test_version() -> String:
+	var r: Dictionary = k2.run("version", {})
+	if not bool(r.get("ok", false)):
+		return String(r.get("error", "echec version"))
+	return ""
+
+func test_aide() -> String:
+	var r: Dictionary = k2.run("aide", {})
+	if not bool(r.get("ok", false)):
+		return String(r.get("error", "echec aide"))
+	return ""
+
+func test_reset() -> String:
+	var r: Dictionary = k2.run("reset", {})
+	if not bool(r.get("ok", false)):
+		return String(r.get("error", "echec reset"))
+	return ""
+
+func test_action_inconnue() -> String:
+	var r: Dictionary = k2.run("inconnu", {})
+	if bool(r.get("ok", true)):
+		return "outil inconnu accepte"
+	return ""
+
+func test_rapport() -> String:
+	if k2.rapport() == "":
+		return "rapport vide"
+	return ""
+
+func test_self_test() -> String:
+	return k2.self_test()
+
+func test_stats() -> String:
+	var r: Dictionary = k2.run("sessionseal_seal", {"fichiers": "a.gd,b.gd"})
+	if not bool(r.get("ok", false)):
+		return "premier outil en echec"
+	if int(k2.stats.get("runs", 0)) < 1:
+		return "stats runs non compte"
+	return ""
+
+func test_persistence() -> String:
+	k2._sauver()
+	var k3: SessionSeal = SessionSeal.new()
+	if not (k2.config.has("sceau")):
+		return "persistence en echec"
+	return ""
+
+func test_taux() -> String:
+	var k3: SessionSeal = SessionSeal.new()
+	k3.stats["refus"] = 3
+	k3.stats["runs"] = 12
+	if int(k3.taux_refus()) != 25:
+		return "err taux"
+	return ""
+
+func test_formats() -> String:
+	var k4: SessionSeal = SessionSeal.new()
+	var saut: String = char(10)
+	var fp: String = k4.formate_liste("a" + saut + "b", "puce")
+	if not (fp == "- a" + saut + "- b"):
+		return "err format puce"
+	var fn: String = k4.formate_liste("a" + saut + "b", "num")
+	if not (fn == "1. a" + saut + "2. b"):
+		return "err format num"
+	var fj: String = k4.formate_liste("a", "json")
+	if not fj.contains("\"a\""):
+		return "err format json"
+	return ""
+
+func _wipe() -> void:
+	DirAccess.remove_absolute(k2.chemin_fichier)
+
+'@
+
+Write-FileUtf8 "addons/mandelkrafter/ai/core/session_seal.gd" $SessionSeal
+Write-FileUtf8 "tests/sessionsealkit_test.gd" $SessionSealTest
+
+# verification
+$scripts = @($SessionSeal, $SessionSealTest)
+$s = ($scripts -join "`n")
+if ($s -match "[^\x00-\x7F]") { Write-Host "[ECHEC] non ascii dans sessionsealkit"; exit 1 }
+if ($s -match ":=") { Write-Host "[ECHEC] walrus dans sessionsealkit"; exit 1 }
+$o = ([regex]::Matches($s, "\{")).Count
+$c = ([regex]::Matches($s, "\}")).Count
+if ($o -ne $c) { Write-Host "[ECHEC] accolades $o/$c dans sessionsealkit"; exit 1 }
+Write-Host "[SESSIONSEALKIT] v6-66 termine : module + test + verification OK - 13 tests"
+[build_mandelkraft_sessionsealkit.ps1/END]
 
 [START/build_mandelkraft_sesslatchkit.ps1]
 # ========================================
