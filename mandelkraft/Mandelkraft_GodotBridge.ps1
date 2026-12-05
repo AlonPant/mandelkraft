@@ -1,3 +1,13 @@
+# Mandelkraft_GodotBridge.ps1 (v2)
+# Pont HTTP local entre l IDE et Godot : ecoute sur 127.0.0.1 et localhost
+# uniquement (jamais d adresse externe, regle du depot).
+# Routes : /health (statut + version + compteur + horodatage UTC), /ping
+# (pong), /stop (arret propre), 404 sinon.
+# v2 : demarrage en echec (port occupe) arrete proprement avec exit 1 au lieu
+#      d une pile brute, requetes malformees repondent 400 sans compter comme
+#      un echec consecutif, prefixe localhost ajoute (repli automatique sur
+#      127.0.0.1 seul si la reservation manque), JSON ecrit directement, et
+#      version exposee dans /health. Revue : rapports_agents/revue_godot_bridge.md
 param(
     [int]$Port = 8765,
     [int]$MaxConsecutiveFailures = 10
@@ -5,36 +15,60 @@ param(
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
-$Ob = [char]123
-$Cb = [char]125
-$Listener = $null
 $RequestCount = 0
 $ConsecutiveFailures = 0
 $Actif = $true
+$Version = "v2"
 
+$Listener = [System.Net.HttpListener]::new()
+$Listener.Prefixes.Add("http://127.0.0.1:$Port/")
 try {
+    $Listener.Prefixes.Add("http://localhost:$Port/")
+    $Listener.Start()
+} catch {
+    # le prefixe localhost peut manquer de reservation : retenter avec
+    # 127.0.0.1 seul avant d abandonner
+    $Listener.Close()
     $Listener = [System.Net.HttpListener]::new()
     $Listener.Prefixes.Add("http://127.0.0.1:$Port/")
-    $Listener.Start()
-    Write-Host "[PONT] mandelkraft godot bridge en ecoute sur 127.0.0.1:$Port" -ForegroundColor Green
+    try {
+        $Listener.Start()
+        Write-Host "[PONT] localhost indisponible : pont limite a 127.0.0.1." -ForegroundColor Yellow
+    } catch {
+        Write-Host "[PONT] demarrage impossible : $($_.Exception.Message)" -ForegroundColor Red
+        Write-Host "[PONT] le port $Port est peut-etre deja occupe : arret." -ForegroundColor Red
+        try { $Listener.Close() } catch { }
+        exit 1
+    }
+}
+Write-Host "[PONT] mandelkraft godot bridge $Version en ecoute sur 127.0.0.1:$Port" -ForegroundColor Green
+
+try {
     while ($Actif) {
         try {
             $Ctx = $Listener.GetContext()
+            $Url = $Ctx.Request.Url
+            if ($null -eq $Url) {
+                $Ctx.Response.StatusCode = 400
+                $Ctx.Response.ContentLength64 = 0
+                $Ctx.Response.OutputStream.Close()
+                continue
+            }
             $RequestCount++
-            $Route = $Ctx.Request.Url.AbsolutePath
+            $Route = $Url.AbsolutePath
             $Corps = ""
             $Code = 200
             if ($Route -eq "/health") {
                 $Horodatage = [DateTime]::UtcNow.ToString("o")
-                $Corps = $Ob + '"status":"ok","service":"mandelkraft_bridge","requests":' + $RequestCount + ',"utc":"' + $Horodatage + '"' + $Cb
+                $Corps = '{"status":"ok","service":"mandelkraft_bridge","version":"' + $Version + '","requests":' + $RequestCount + ',"utc":"' + $Horodatage + '"}'
             } elseif ($Route -eq "/ping") {
-                $Corps = $Ob + '"reponse":"pong"' + $Cb
+                $Corps = '{"reponse":"pong"}'
             } elseif ($Route -eq "/stop") {
-                $Corps = $Ob + '"reponse":"arret"' + $Cb
+                $Corps = '{"reponse":"arret"}'
                 $Actif = $false
             } else {
                 $Code = 404
-                $Corps = $Ob + '"erreur":"route inconnue"' + $Cb
+                $Corps = '{"erreur":"route inconnue"}'
             }
             $Octets = [System.Text.Encoding]::UTF8.GetBytes($Corps)
             $Ctx.Response.StatusCode = $Code

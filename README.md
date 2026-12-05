@@ -38,7 +38,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File _valider_mandelkraft.ps1 -KitDir m
 
 Resultat attendu : `VALIDATION REUSSIE : 0 erreur, 0 avertissement(s)` (code de sortie 0). Le workflow GitHub Actions `Validation corpus` relance la garde de coherence (Python) et le harnais complet (PowerShell) a chaque push et pull request.
 
-La CI enchaine deux gardes Python complementaires : `ci/valider_corpus.py` (structure : parties contigues, blocs fermes, index global, ensembles parts/index/kit) puis `ci/valider_roundtrip.py` (contenu : chaque bloc `[START/x]` des parties strictement identique au monolithe `mandelkraft/x`, normalisation BOM/CRLF comprise).
+La CI enchaine deux gardes Python complementaires : `ci/valider_corpus.py` (structure : parties contigues, blocs fermes, index global, ensembles parts/index/kit) puis `ci/valider_roundtrip.py` (contenu : chaque bloc `[START/x]` des parties strictement identique au monolithe `mandelkraft/x`, normalisation BOM/CRLF comprise). Elle ajoute une garde statique du projet Godot (`ci/valider_projet.py`, mode souple : autoloads, scene principale, references `res://` cassees, `class_name` dupliques, fichiers de test sans `test_*` ; basculez en `--strict` quand le lot connu est solde, voir `rapports_agents/audit_banc_main.md`).
 
 ## Conventions du corpus (standard r3)
 
@@ -142,6 +142,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_comptes_ia.ps
 Les parts `projet_mandelkraft_part_1.txt` a `part_111.txt` sont la fusion compactee des monolithes du dossier `mandelkraft/` (format `[START/nom.ps1]` ... `[nom.ps1/END]`, limite 3.8 Mo par partie, aucun bloc coupe). L'index `projet_mandelkraft_index_global.txt` liste les 20410 monolithes `build_mandelkraft_*.ps1` avec leur partie, leurs plages de lignes et leur taille.
 
 - Les 111 parts sont regenerees par une fusion globale v3.4 (ordre trie, en-tete + INDEX_SUMMARY + AI_STRATEGY dans chaque partie, plages calculees par la formule `19 + n` du fusionneur, copies de contenu exclues, verification finale round-trip des plages).
-- Chaque bloc de part est identique ligne a ligne au monolithe source `mandelkraft/` (20 234/20 234).
+- Chaque bloc de part est identique ligne a ligne au monolithe source `mandelkraft/` (20 410/20 410).
 - Les 4 scripts non-monolithes du dossier (`Mandelkraft_Environment.ps1`, `Mandelkraft_GodotBridge.ps1`, `Mandelkraft_Orchestrator.ps1`, `_install_mandelkraft.ps1`) restent hors parts, conformement au glob `build_mandelkraft_*.ps1` du fusionneur et du validateur.
 
