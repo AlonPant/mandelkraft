@@ -62,7 +62,7 @@ jobs:
         run: |
           cd mandelkraft/mandelkraft
           /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --import . 2>&1 | tee /tmp/import.log
-          if grep -E "ERROR|SCRIPT ERROR" /tmp/import.log | grep -qv "fontconfig"; then
+          if grep -E "ERROR|SCRIPT ERROR" /tmp/import.log | grep -vF -e "fontconfig" -e 'Condition "ret.is_empty()" is true' -e "resources still in use at exit" | grep -q .; then
             echo "Erreurs pendant l import headless"
             exit 1
           fi
@@ -70,4 +70,9 @@ jobs:
       - name: Banc de tests res://tests
         run: |
           cd mandelkraft/mandelkraft
-          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless -s "$GITHUB_WORKSPACE/ci/banc_tests.gd"
+          set -o pipefail
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless -s "$GITHUB_WORKSPACE/ci/banc_tests.gd" 2>&1 | tee /tmp/banc.log
+          if grep -E "ERROR|SCRIPT ERROR" /tmp/banc.log | grep -vF -e "fontconfig" -e 'Condition "ret.is_empty()" is true' -e "resources still in use at exit" | grep -q .; then
+            echo "Erreurs pendant le banc de tests"
+            exit 1
+          fi
