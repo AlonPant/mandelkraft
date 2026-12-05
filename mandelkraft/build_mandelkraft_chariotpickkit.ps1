@@ -328,7 +328,7 @@ func self_test() -> Dictionary:
 # note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
 # test chariotpick_plan : ok attendu, resultat complet
 func test_chariotpick_plan() -> bool:
-	var out := run({"methode": "chariotpick_plan", "probe": "probe alpha", "boucle": 4})
+	var out = run({"methode": "chariotpick_plan", "probe": "probe alpha", "boucle": 4})
 	if not bool(out.get("ok", false)):
 		return false
 	return out.has("resultat")

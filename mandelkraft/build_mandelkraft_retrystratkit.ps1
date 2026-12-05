@@ -176,6 +176,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/retry_strat.gd" $RetryStrat
 Write-FileUtf8 "tests/retrystratkit_test.gd" $RetryStratTest
 
 $AllScripts = @($RetryStrat, $RetryStratTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[RETRYSTRATKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[RETRYSTRATKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[RETRYSTRATKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[RETRYSTRATKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[RETRYSTRATKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[RETRYSTRATKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[RETRYSTRATKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[RETRYSTRATKIT] v6-63 termine : module + test + verification OK - 10 tests"

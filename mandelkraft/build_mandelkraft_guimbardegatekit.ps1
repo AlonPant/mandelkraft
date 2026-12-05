@@ -328,7 +328,7 @@ func self_test() -> Dictionary:
 # note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
 # test guimbardegate_sync : ok attendu, resultat complet
 func test_guimbardegate_sync() -> bool:
-	var out := run({"methode": "guimbardegate_sync", "probe": "probe alpha", "boucle": 4})
+	var out = run({"methode": "guimbardegate_sync", "probe": "probe alpha", "boucle": 4})
 	if not bool(out.get("ok", false)):
 		return false
 	return out.has("resultat")

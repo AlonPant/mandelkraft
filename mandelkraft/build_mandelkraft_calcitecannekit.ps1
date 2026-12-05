@@ -20,7 +20,7 @@ function Write-FileUtf8Kraft {
 	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
 }
 
-$racineProjet = (Get-Item $PSScriptRoot).Parent.FullName
+$racineProjet = Join-Path $PSScriptRoot "mandelkraft"
 $cheminGd = "ia/canne/calcitecanne.gd"
 $dossierGd = Split-Path (Join-Path $racineProjet $cheminGd) -Parent
 if (-not (Test-Path $dossierGd)) { New-Item -ItemType Directory -Force -Path $dossierGd | Out-Null }

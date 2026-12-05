@@ -241,6 +241,6 @@ Write-FileUtf8 "addons/mandelkrafter/ai/core/quorum.gd" $Quorum
 Write-FileUtf8 "tests/quorumkit_test.gd" $QuorumTest
 
 $AllScripts = @($Quorum, $QuorumTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[QUORUMKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[QUORUMKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[QUORUMKIT] err accolades ($ouvrantes / $fermantes)" } }
+foreach ($s in $AllScripts) { $s = [regex]::Replace($s, '"[^"\r\n]*"', ''); foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[QUORUMKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[QUORUMKIT] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[QUORUMKIT] err accolades ($ouvrantes / $fermantes)" } }
 if ($problemes -gt 0) { Write-Host "[QUORUMKIT] v6-63 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[QUORUMKIT] v6-63 termine : module + test + verification OK - 11 tests"

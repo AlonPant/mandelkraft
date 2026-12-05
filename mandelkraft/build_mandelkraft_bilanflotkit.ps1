@@ -13,7 +13,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $NomMono = 'build_mandelkraft_bilanflotkit'
 $NomFichierGD = 'bilanflot.gd'
-$CheminGD = Join-Path $Repertoire 'flot des 2900 kit : reconstruction de la liste de livres depuis les registres'
+$CheminGD = Join-Path $Repertoire 'flot des 2900 kits'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('bilanflot.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
