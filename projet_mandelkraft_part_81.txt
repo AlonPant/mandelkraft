@@ -21361,7 +21361,7 @@ Write-Host "livraison : addons/mandelkrafter/ai/kits/pagode/pagodeseal.gd + docs
 #        if not bool(pe_res.get("ok", false)):
 #            return "ERROR: " + String(pe_res.get("error", ""))
 #        return "OK: " + String(pe_res.get("resultat", ""))
-#    "palette_export": (même pattern avec addons/mandelkrafter/ai/tools/palette_export.gd)
+#    "palette_export": (meme pattern avec addons/mandelkrafter/ai/tools/palette_export.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_paletkit-v1-0"
@@ -33597,7 +33597,7 @@ Write-Host ("verification OK - 2 fichiers - kit 25539 lot 2554 volet 256 : " + $
 [START/build_mandelkraft_palier_palierguardkit.ps1]
 # Mandelkraft - volet 256 - kit 25534/26000 - lot 2554
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Paliers de meunerie : sentinelle a seuils avec reprise mesuree pour la famille palier, acteur direct du volet 256.
 # CheminGD : ia/palier/palierguard.gd
 # TOOLs : palierguard_run, palierguard_report
 Set-StrictMode -Version Latest
@@ -33623,7 +33623,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/palierguard.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Paliers de meunerie : sentinelle a seuils avec reprise mesuree pour la famille palier, acteur direct du volet 256.
 # kit 25534 / palierguardkit - volet 256 / lot 2554 - version 26533
 const LOT_KIT: String = "2554"
 const VOLET_KIT: String = "256"
@@ -66961,7 +66961,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15038 lot 1504 volet 151 : " + $
 #        if not bool(ls_res.get("ok", false)):
 #            return "ERROR: " + String(ls_res.get("error", ""))
 #        return "OK: " + String(ls_res.get("resultat", ""))
-#    "layout_diff": (même pattern avec addons/mandelkrafter/ai/tools/layout_diff.gd)
+#    "layout_diff": (meme pattern avec addons/mandelkrafter/ai/tools/layout_diff.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_panelayoutkit-v1-1"

@@ -1,6 +1,6 @@
 # Mandelkraft - volet 269 - kit 26815/27000 - lot 2682
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Topiaires de buis : marqueur et recherche rapide par empreinte pour la famille topiaire, acteur direct du volet 269.
 # CheminGD : ia/topiaire/topiairemark.gd
 # TOOLs : topiairemark_run, topiairemark_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/topiairemark.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Topiaires de buis : marqueur et recherche rapide par empreinte pour la famille topiaire, acteur direct du volet 269.
 # kit 26815 / topiairemarkkit - volet 269 / lot 2682 - version 27814
 const LOT_KIT: String = "2682"
 const VOLET_KIT: String = "269"

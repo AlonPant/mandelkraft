@@ -1,6 +1,6 @@
 # Mandelkraft - volet 266 - kit 26530/27000 - lot 2653
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Taloches de macon : porte d acces avec erreurs explicites et reprise a la barre pour la famille taloche, acteur direct du volet 266.
 # CheminGD : ia/taloche/talochegate.gd
 # TOOLs : talochegate_run, talochegate_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/talochegate.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Taloches de macon : porte d acces avec erreurs explicites et reprise a la barre pour la famille taloche, acteur direct du volet 266.
 # kit 26530 / talochegatekit - volet 266 / lot 2653 - version 27529
 const LOT_KIT: String = "2653"
 const VOLET_KIT: String = "266"

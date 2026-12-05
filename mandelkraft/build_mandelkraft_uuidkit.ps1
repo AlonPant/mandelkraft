@@ -20,7 +20,7 @@
 #        if not bool(ug_res.get("ok", false)):
 #            return "ERROR: " + String(ug_res.get("error", ""))
 #        return "OK: " + String(ug_res.get("resultat", ""))
-#    "id_codec": (même pattern avec addons/mandelkrafter/ai/tools/id_codec.gd)
+#    "id_codec": (meme pattern avec addons/mandelkrafter/ai/tools/id_codec.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_uuidkit-v3-0"

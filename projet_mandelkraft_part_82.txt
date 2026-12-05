@@ -24762,7 +24762,7 @@ Write-Host "monolithe passifloresealkit termine : passifloresealkit r3 11964 (ki
 #        if not bool(pg_res.get("ok", false)):
 #            return "ERROR: " + String(pg_res.get("error", ""))
 #        return "OK: " + String(pg_res.get("resultat", ""))
-#    "pass_audit": (même pattern avec addons/mandelkrafter/ai/tools/secret_audit.gd)
+#    "pass_audit": (meme pattern avec addons/mandelkrafter/ai/tools/secret_audit.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_passkit-v3-0"
@@ -46894,7 +46894,7 @@ Write-Host "monolithe patinsealkit termine : patinsealkit r3 12937 (kit 11938, l
 [START/build_mandelkraft_patio_patiodrillkit.ps1]
 # Mandelkraft - volet 256 - kit 25545/26000 - lot 2555
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Patios de cloitre : exercice complet de bout en bout avec rapport pour la famille patio, acteur direct du volet 256.
 # CheminGD : ia/patio/patiodrill.gd
 # TOOLs : patiodrill_run, patiodrill_report
 Set-StrictMode -Version Latest
@@ -46920,7 +46920,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/patiodrill.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Patios de cloitre : exercice complet de bout en bout avec rapport pour la famille patio, acteur direct du volet 256.
 # kit 25545 / patiodrillkit - volet 256 / lot 2555 - version 26544
 const LOT_KIT: String = "2555"
 const VOLET_KIT: String = "256"

@@ -87244,7 +87244,7 @@ Write-Host ("verification OK - 2 fichiers - kit 15656 lot 1566 volet 157 : " + $
 #        if not bool(me_res.get("ok", false)):
 #            return "ERROR: " + String(me_res.get("error", ""))
 #        return "OK: " + String(me_res.get("resultat", ""))
-#    "morse_decode": (même pattern avec addons/mandelkrafter/ai/tools/morse_decode.gd)
+#    "morse_decode": (meme pattern avec addons/mandelkrafter/ai/tools/morse_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_morsekit-v1-0"

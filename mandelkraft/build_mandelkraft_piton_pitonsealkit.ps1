@@ -1,6 +1,6 @@
 # Mandelkraft - volet 257 - kit 25601/26000 - lot 2561
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Pitons de varape : registre canonique signe pour la famille piton, acteur direct du volet 257.
 # CheminGD : ia/piton/pitonseal.gd
 # TOOLs : pitonseal_run, pitonseal_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/pitonseal.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Pitons de varape : registre canonique signe pour la famille piton, acteur direct du volet 257.
 # kit 25601 / pitonsealkit - volet 257 / lot 2561 - version 26600
 const LOT_KIT: String = "2561"
 const VOLET_KIT: String = "257"

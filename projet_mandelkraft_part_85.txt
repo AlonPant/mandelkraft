@@ -24295,7 +24295,7 @@ Write-Host ("verification OK - 2 fichiers - kit 25610 lot 2561 volet 257 : " + $
 [START/build_mandelkraft_piton_pitonsealkit.ps1]
 # Mandelkraft - volet 257 - kit 25601/26000 - lot 2561
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Pitons de varape : registre canonique signe pour la famille piton, acteur direct du volet 257.
 # CheminGD : ia/piton/pitonseal.gd
 # TOOLs : pitonseal_run, pitonseal_report
 Set-StrictMode -Version Latest
@@ -24321,7 +24321,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/pitonseal.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Pitons de varape : registre canonique signe pour la famille piton, acteur direct du volet 257.
 # kit 25601 / pitonsealkit - volet 257 / lot 2561 - version 26600
 const LOT_KIT: String = "2561"
 const VOLET_KIT: String = "257"
@@ -86178,7 +86178,7 @@ Write-Host ("verification OK - 2 fichiers - kit 25627 lot 2563 volet 257 : " + $
 [START/build_mandelkraft_pointe_pointefoldkit.ps1]
 # Mandelkraft - volet 257 - kit 25623/26000 - lot 2563
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Pointes de clocher : pliage de cas identiques avec consommation pour la famille pointe, acteur direct du volet 257.
 # CheminGD : ia/pointe/pointefold.gd
 # TOOLs : pointefold_run, pointefold_report
 Set-StrictMode -Version Latest
@@ -86204,7 +86204,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/pointefold.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Pointes de clocher : pliage de cas identiques avec consommation pour la famille pointe, acteur direct du volet 257.
 # kit 25623 / pointefoldkit - volet 257 / lot 2563 - version 26622
 const LOT_KIT: String = "2563"
 const VOLET_KIT: String = "257"

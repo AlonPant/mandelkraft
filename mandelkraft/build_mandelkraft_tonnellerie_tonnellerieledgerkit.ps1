@@ -1,6 +1,6 @@
 # Mandelkraft - volet 269 - kit 26808/27000 - lot 2681
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Tonnelleries de douelle : etat des evenements horodate pour la famille tonnellerie, acteur direct du volet 269.
 # CheminGD : ia/tonnellerie/tonnellerieledger.gd
 # TOOLs : tonnellerieledger_run, tonnellerieledger_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/tonnellerieledger.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Tonnelleries de douelle : etat des evenements horodate pour la famille tonnellerie, acteur direct du volet 269.
 # kit 26808 / tonnellerieledgerkit - volet 269 / lot 2681 - version 27807
 const LOT_KIT: String = "2681"
 const VOLET_KIT: String = "269"

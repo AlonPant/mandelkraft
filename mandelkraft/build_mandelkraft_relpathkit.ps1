@@ -18,7 +18,7 @@
 #        if not bool(rp_res.get("ok", false)):
 #            return "ERROR: " + String(rp_res.get("error", ""))
 #        return "OK: " + String(rp_res.get("resultat", ""))
-#    "rel_join": (même pattern avec addons/mandelkrafter/ai/tools/rel_join.gd)
+#    "rel_join": (meme pattern avec addons/mandelkrafter/ai/tools/rel_join.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_relpathkit-v1-0"

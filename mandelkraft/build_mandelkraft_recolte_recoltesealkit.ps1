@@ -1,6 +1,6 @@
 # Mandelkraft - volet 261 - kit 26001/27000 - lot 2601
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Recoltes de vendange : registre canonique signe pour la famille recolte, acteur direct du volet 261.
 # CheminGD : ia/recolte/recolteseal.gd
 # TOOLs : recolteseal_run, recolteseal_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/recolteseal.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Recoltes de vendange : registre canonique signe pour la famille recolte, acteur direct du volet 261.
 # kit 26001 / recoltesealkit - volet 261 / lot 2601 - version 27000
 const LOT_KIT: String = "2601"
 const VOLET_KIT: String = "261"

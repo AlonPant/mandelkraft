@@ -1,6 +1,6 @@
 # Mandelkraft - volet 260 - kit 25930/26000 - lot 2593
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Rabots de menuisier : porte d acces avec erreurs explicites et reprise a la barre pour la famille rabot, acteur direct du volet 260.
 # CheminGD : ia/rabot/rabotgate.gd
 # TOOLs : rabotgate_run, rabotgate_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/rabotgate.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Rabots de menuisier : porte d acces avec erreurs explicites et reprise a la barre pour la famille rabot, acteur direct du volet 260.
 # kit 25930 / rabotgatekit - volet 260 / lot 2593 - version 26929
 const LOT_KIT: String = "2593"
 const VOLET_KIT: String = "260"

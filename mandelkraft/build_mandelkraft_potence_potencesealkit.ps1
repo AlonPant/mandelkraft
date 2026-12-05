@@ -1,6 +1,6 @@
 # Mandelkraft - volet 258 - kit 25701/26000 - lot 2571
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Potences de bras : registre canonique signe pour la famille potence, acteur direct du volet 258.
 # CheminGD : ia/potence/potenceseal.gd
 # TOOLs : potenceseal_run, potenceseal_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/potenceseal.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Potences de bras : registre canonique signe pour la famille potence, acteur direct du volet 258.
 # kit 25701 / potencesealkit - volet 258 / lot 2571 - version 26700
 const LOT_KIT: String = "2571"
 const VOLET_KIT: String = "258"

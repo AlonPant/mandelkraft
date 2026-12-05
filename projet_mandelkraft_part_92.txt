@@ -13240,7 +13240,7 @@ Write-Host ("verification OK - 2 fichiers - kit 26013 lot 2602 volet 261 : " + $
 [START/build_mandelkraft_refuge_refugeplankkit.ps1]
 # Mandelkraft - volet 261 - kit 26019/27000 - lot 2602
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Refuges de verdure : cadre de resultats planifies et revus pour la famille refuge, acteur direct du volet 261.
 # CheminGD : ia/refuge/refugeplank.gd
 # TOOLs : refugeplank_run, refugeplank_report
 Set-StrictMode -Version Latest
@@ -13266,7 +13266,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/refugeplank.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Refuges de verdure : cadre de resultats planifies et revus pour la famille refuge, acteur direct du volet 261.
 # kit 26019 / refugeplankkit - volet 261 / lot 2602 - version 27018
 const LOT_KIT: String = "2602"
 const VOLET_KIT: String = "261"
@@ -15532,7 +15532,7 @@ exit 0
 #        if not bool(rt_res.get("ok", false)):
 #            return "ERROR: " + String(rt_res.get("error", ""))
 #        return "OK: " + String(rt_res.get("resultat", ""))
-#    "regex_split": (même pattern avec addons/mandelkrafter/ai/tools/regex_split.gd)
+#    "regex_split": (meme pattern avec addons/mandelkrafter/ai/tools/regex_split.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_regextest-v1-0"
@@ -32257,7 +32257,7 @@ exit 0
 #        if not bool(rp_res.get("ok", false)):
 #            return "ERROR: " + String(rp_res.get("error", ""))
 #        return "OK: " + String(rp_res.get("resultat", ""))
-#    "rel_join": (même pattern avec addons/mandelkrafter/ai/tools/rel_join.gd)
+#    "rel_join": (meme pattern avec addons/mandelkrafter/ai/tools/rel_join.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_relpathkit-v1-0"
@@ -36524,7 +36524,7 @@ Write-Host ("verification OK - 2 fichiers - kit 26031 lot 2604 volet 261 : " + $
 [START/build_mandelkraft_remorque_remorqueplankkit.ps1]
 # Mandelkraft - volet 261 - kit 26037/27000 - lot 2604
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Remorques de port : cadre de resultats planifies et revus pour la famille remorque, acteur direct du volet 261.
 # CheminGD : ia/remorque/remorqueplank.gd
 # TOOLs : remorqueplank_run, remorqueplank_report
 Set-StrictMode -Version Latest
@@ -36550,7 +36550,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/remorqueplank.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Remorques de port : cadre de resultats planifies et revus pour la famille remorque, acteur direct du volet 261.
 # kit 26037 / remorqueplankkit - volet 261 / lot 2604 - version 27036
 const LOT_KIT: String = "2604"
 const VOLET_KIT: String = "261"

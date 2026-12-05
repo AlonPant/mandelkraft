@@ -17,7 +17,7 @@
 #        if not bool(ss_res.get("ok", false)):
 #            return "ERROR: " + String(ss_res.get("error", ""))
 #        return "OK: " + String(ss_res.get("resultat", ""))
-#    "signal_graph": (même pattern avec addons/mandelkrafter/ai/tools/signal_graph.gd)
+#    "signal_graph": (meme pattern avec addons/mandelkrafter/ai/tools/signal_graph.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_signalkit-v1-0"

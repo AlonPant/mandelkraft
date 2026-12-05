@@ -18,7 +18,7 @@
 #        if not bool(tw_res.get("ok", false)):
 #            return "ERROR: " + String(tw_res.get("error", ""))
 #        return "OK: " + String(tw_res.get("resultat", ""))
-#    "text_ellip": (même pattern avec addons/mandelkrafter/ai/tools/text_ellip.gd)
+#    "text_ellip": (meme pattern avec addons/mandelkrafter/ai/tools/text_ellip.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_textkit-v1-0"

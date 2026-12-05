@@ -1,6 +1,6 @@
 # Mandelkraft - volet 263 - kit 26201/27000 - lot 2621
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Saucieres de buffet : registre canonique signe pour la famille sauciere, acteur direct du volet 263.
 # CheminGD : ia/sauciere/sauciereseal.gd
 # TOOLs : sauciereseal_run, sauciereseal_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/sauciereseal.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Saucieres de buffet : registre canonique signe pour la famille sauciere, acteur direct du volet 263.
 # kit 26201 / saucieresealkit - volet 263 / lot 2621 - version 27200
 const LOT_KIT: String = "2621"
 const VOLET_KIT: String = "263"

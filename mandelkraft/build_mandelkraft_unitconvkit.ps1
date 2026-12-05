@@ -20,7 +20,7 @@
 #        if not bool(uc_res.get("ok", false)):
 #            return "ERROR: " + String(uc_res.get("error", ""))
 #        return "OK: " + String(uc_res.get("resultat", ""))
-#    "humanize": (même pattern avec addons/mandelkrafter/ai/tools/humanize.gd)
+#    "humanize": (meme pattern avec addons/mandelkrafter/ai/tools/humanize.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_unitconvkit-v3-0"

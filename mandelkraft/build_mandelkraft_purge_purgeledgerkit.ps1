@@ -1,6 +1,6 @@
 # Mandelkraft - volet 259 - kit 25844/26000 - lot 2585
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Purges de chaudiere : etat des evenements horodate pour la famille purge, acteur direct du volet 259.
 # CheminGD : ia/purge/purgeledger.gd
 # TOOLs : purgeledger_run, purgeledger_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/purgeledger.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Purges de chaudiere : etat des evenements horodate pour la famille purge, acteur direct du volet 259.
 # kit 25844 / purgeledgerkit - volet 259 / lot 2585 - version 26843
 const LOT_KIT: String = "2585"
 const VOLET_KIT: String = "259"

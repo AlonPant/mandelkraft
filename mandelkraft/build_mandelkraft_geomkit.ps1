@@ -18,7 +18,7 @@
 #        if not bool(br_res.get("ok", false)):
 #            return "ERROR: " + String(br_res.get("error", ""))
 #        return "OK: " + String(br_res.get("resultat", ""))
-#    "polygon_area": (même pattern avec addons/mandelkrafter/ai/tools/polygon_area.gd)
+#    "polygon_area": (meme pattern avec addons/mandelkrafter/ai/tools/polygon_area.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_geomkit-v1-0"

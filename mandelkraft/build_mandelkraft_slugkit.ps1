@@ -19,7 +19,7 @@
 #        if not bool(sl_res.get("ok", false)):
 #            return "ERROR: " + String(sl_res.get("error", ""))
 #        return "OK: " + String(sl_res.get("resultat", ""))
-#    "safe_name": (même pattern avec addons/mandelkrafter/ai/tools/safe_name.gd)
+#    "safe_name": (meme pattern avec addons/mandelkrafter/ai/tools/safe_name.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_slugkit-v3-0"

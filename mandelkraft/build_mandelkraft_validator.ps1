@@ -16,7 +16,7 @@
 #  TOOL validate_project deja dispatche par agentcorekit v6.9 (interface
 #  amont inchangee ; champs supplementaires ignores par l ancien dispatch).
 #  BRANCHES DISPATCH pour les nouveautes (a coller dans _execute_tool) :
-#    "dep_check": (même pattern avec addons/mandelkrafter/ai/tools/dep_check.gd)
+#    "dep_check": (meme pattern avec addons/mandelkrafter/ai/tools/dep_check.gd)
 #    "module_test_all": (snippet complet dans la section Integration)
 #  RE-COPIER ce monolithe.
 # ============================================================================

@@ -15,7 +15,7 @@
 #        if not bool(ue_res.get("ok", false)):
 #            return "ERROR: " + String(ue_res.get("error", ""))
 #        return "OK: " + String(ue_res.get("resultat", ""))
-#    "url_parse": (même pattern avec addons/mandelkrafter/ai/tools/url_parse.gd)
+#    "url_parse": (meme pattern avec addons/mandelkrafter/ai/tools/url_parse.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_urlkit-v1-0"

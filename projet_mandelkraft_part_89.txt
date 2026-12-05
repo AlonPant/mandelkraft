@@ -84275,7 +84275,7 @@ Write-Host ("verification OK - 2 fichiers - kit 25913 lot 2592 volet 260 : " + $
 [START/build_mandelkraft_quille_quilleplankkit.ps1]
 # Mandelkraft - volet 260 - kit 25919/26000 - lot 2592
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Quilles de guindeau : cadre de resultats planifies et revus pour la famille quille, acteur direct du volet 260.
 # CheminGD : ia/quille/quilleplank.gd
 # TOOLs : quilleplank_run, quilleplank_report
 Set-StrictMode -Version Latest
@@ -84301,7 +84301,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/quilleplank.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Quilles de guindeau : cadre de resultats planifies et revus pour la famille quille, acteur direct du volet 260.
 # kit 25919 / quilleplankkit - volet 260 / lot 2592 - version 26918
 const LOT_KIT: String = "2592"
 const VOLET_KIT: String = "260"

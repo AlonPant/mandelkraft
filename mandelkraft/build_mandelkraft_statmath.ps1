@@ -23,7 +23,7 @@
 #        if not bool(sb_res.get("ok", false)):
 #            return "ERROR: " + String(sb_res.get("error", ""))
 #        return "OK: " + String(sb_res.get("resultat", ""))
-#    "stats_buckets": (même pattern avec addons/mandelkrafter/ai/tools/stats_buckets.gd)
+#    "stats_buckets": (meme pattern avec addons/mandelkrafter/ai/tools/stats_buckets.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_statmath-v1-1"
