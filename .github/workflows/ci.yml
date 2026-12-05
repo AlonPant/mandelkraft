@@ -76,3 +76,40 @@ jobs:
             echo "Erreurs pendant le banc de tests"
             exit 1
           fi
+
+  outils_powershell:
+    name: Syntaxe des outils PowerShell (racine + kit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Recuperer le depot (clone, format sha256 auto-detecte)
+        env:
+          JETON: ${{ github.token }}
+          REF: ${{ github.event.pull_request.head.ref || github.ref }}
+        run: |
+          BRANCHE="${REF#refs/heads/}"
+          git clone --depth 1 --branch "$BRANCHE" "https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git" .
+
+      - name: Analyser la syntaxe des outils PowerShell
+        shell: pwsh
+        run: |
+          $Erreur = 0
+          $Scripts = @(Get-ChildItem -File -Filter "_*.ps1") + @(Get-ChildItem -File -Path "mandelkraft" -Filter "*.ps1" | Where-Object { $_.Name -notlike "build_*" })
+          $Scripts = @($Scripts | Sort-Object FullName -Unique)
+          foreach ($S in $Scripts) {
+              $Tokens = $null
+              $Erreurs = $null
+              [System.Management.Automation.Language.Parser]::ParseFile($S.FullName, [ref]$Tokens, [ref]$Erreurs) | Out-Null
+              if ($Erreurs -and @($Erreurs).Count -gt 0) {
+                  foreach ($E in $Erreurs) {
+                      Write-Host ("SYNTAXE KO : {0} (ligne {1}) : {2}" -f $S.FullName, $E.Extent.StartLineNumber, $E.Message)
+                  }
+                  $Erreur = 1
+              } else {
+                  Write-Host ("SYNTAXE OK : {0}" -f $S.FullName)
+              }
+          }
+          if ($Erreur -ne 0) {
+              Write-Host "Erreurs de syntaxe PowerShell detectees."
+              exit 1
+          }
