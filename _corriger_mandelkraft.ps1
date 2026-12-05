@@ -1,5 +1,5 @@
 # =====================================================================
-# _corriger_mandelkraft.ps1 - v2.0
+# _corriger_mandelkraft.ps1 - v2.1
 # Correctif automatique du corpus Mandelkraft (monolithes extraits).
 # Cible : Godot 4.7, GDScript strict, ASCII pur, tabulations.
 #
@@ -22,6 +22,19 @@
 #     "@M2@(...) -> Dictionary" est remplacee quel que soit son signalement ;
 #   - sauvegarde .bak avant chaque modification (une seule, conservee) ;
 #   - journal : _mandelkraft_correctif_journal.txt dans $KitDir.
+#
+# NOUVEAUTES v2.1 :
+#   - IDEMPOTENCE INTER-VERSIONS : le marqueur de phase A est desormais
+#     recherche par prefixe (MANDELKRAFT-CORRECTIF-V) ; un kit deja
+#     repare par v2.0 est reconnu et passe sans erreur par v2.1 ;
+#   - -Forcer sur un kit deja repare : phase A passe avec un message
+#     clair (payloads deja extraits, reapplication impossible) au lieu
+#     d une erreur bloquante config_version introuvable ;
+#   - ECRITURE CONDITIONNELLE en phase B : un kit sans motif a corriger
+#     n est plus reecrit (fichier intact, horodatage preserve) ;
+#   - fin de fausse alarme : le message « aucun clampi corrige » ne
+#     sort que si le motif est reellement encore present ;
+#   - resume final : nombre de fichiers reellement modifies.
 #
 # CORRECTIFS APPLIQUES (meme contenu que la v1.0, complete) :
 #   Phase A - build_mandelkraft_base.ps1
@@ -59,9 +72,9 @@
 #             -Forcer   (reapplique la phase A meme si marqueur present)
 #
 # ORDRE D USAGE CONSEILLE :
-#   1. _mandelkraft_extractor.ps1 v2.8  (extrait les monolithes)
-#   2. _corriger_mandelkraft.ps1 v2.0   (ce script : corrige le kit)
-#   3. _install_mandelkraft.ps1 v2.4    (chaine le socle + monolithes)
+#   1. _mandelkraft_extractor.ps1 v3.0  (extrait les monolithes)
+#   2. _corriger_mandelkraft.ps1 v2.1   (ce script : corrige le kit)
+#   3. _install_mandelkraft.ps1 v2.6    (chaine le socle + monolithes)
 #
 # CODES DE SORTIE : 0 = OK, 1 = defaut bloquant, 2 = prerequis manquant.
 # Journal : _mandelkraft_correctif_journal.txt dans $KitDir.
@@ -72,9 +85,11 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$VersionCorrectif = "2.0"
-$Marqueur = "MANDELKRAFT-CORRECTIF-V2.0"
+$VersionCorrectif = "2.1"
+$Marqueur = "MANDELKRAFT-CORRECTIF-V2.1"
+$PrefixeMarqueur = "MANDELKRAFT-CORRECTIF-V"
 $Problemes = 0
+$Modifies = 0
 
 if (-not (Test-Path -LiteralPath $KitDir)) {
 	Write-Host "[CORRECTIF] dossier introuvable : $KitDir"
@@ -123,7 +138,7 @@ function Reparer-Base {
 	$lignes = Lire-Lignes $chemin
 	$dejaFait = $false
 	for ($i = 0; $i -lt $lignes.Count; $i++) {
-		if ($lignes[$i].Contains($Marqueur)) { $dejaFait = $true; break }
+		if ($lignes[$i].Contains($PrefixeMarqueur)) { $dejaFait = $true; break }
 	}
 	if ($dejaFait -and -not $Forcer) {
 		Write-Journal "[A] base.ps1 deja corrige (marqueur present) ; payloads deja deplaces, passe sans reexecution"
@@ -179,6 +194,10 @@ function Reparer-Base {
 		if ($segment[$i].Trim() -eq "config_version=5") { $iCfg = $i; break }
 	}
 	if ($iCfg -lt 0) {
+		if ($dejaFait) {
+			Write-Journal "[A] payloads deja extraits lors d un correctif anterieur : base deja reparee, phase A passee sans erreur"
+			return
+		}
 		Write-Journal "[A] ERREUR : config_version=5 introuvable dans MetierBase"
 		$script:Problemes += 1
 		return
@@ -347,6 +366,7 @@ class MetierBase4:
 
 	Sauver-Copie $chemin
 	Ecrire-Lignes $chemin $nouvelleFinale
+	$script:Modifies += 1
 	Write-Journal "[A] base.ps1 repare : classes MetierBase validees, payloads deplaces en fichiers, verifications du kit conservees"
 }
 
@@ -383,11 +403,20 @@ function Reparer-Kits-Arguments {
 			if ($lignes[$i].Contains($avant2)) { $lignes[$i] = $lignes[$i].Replace($avant2, $apres2); $n2 += 1 }
 			if ($lignes[$i].Contains($avant3)) { $lignes[$i] = $lignes[$i].Replace($avant3, $apres3); $n3 += 1 }
 		}
-		if ($n1 -gt 0 -or $n2 -gt 0 -or $n3 -gt 0) { Sauver-Copie $chemin }
-		Ecrire-Lignes $chemin $lignes
-		Write-Journal ("[B] {0} : clampi corriges {1}, cles config corrigees {2}, resultats corriges {3}" -f $kit.Fichier, $n1, $n2, $n3)
-		if ($n1 -eq 0) {
-			Write-Journal ("[B] attention : {0} aucun clampi corrige (deja corrige ou absent)" -f $kit.Fichier)
+		if ($n1 -gt 0 -or $n2 -gt 0 -or $n3 -gt 0) {
+			Sauver-Copie $chemin
+			Ecrire-Lignes $chemin $lignes
+			$script:Modifies += 1
+			Write-Journal ("[B] {0} : clampi corriges {1}, cles config corrigees {2}, resultats corriges {3}" -f $kit.Fichier, $n1, $n2, $n3)
+		}
+		else {
+			$brut = [System.IO.File]::ReadAllText($chemin)
+			if ($brut.Contains($avant1) -or $brut.Contains($avant2) -or $brut.Contains($avant3)) {
+				Write-Journal ("[B] attention : {0} motif encore present mais aucun remplacement effectue" -f $kit.Fichier)
+			}
+			else {
+				Write-Journal ("[B] {0} : aucun motif a corriger (deja corrige ou absent), fichier intact" -f $kit.Fichier)
+			}
 		}
 	}
 	# backlogkit et todokit : cle validee par separateur point-virgule du protocole
@@ -412,9 +441,15 @@ function Reparer-Kits-Arguments {
 			if ($lignes[$i].Contains($avant1)) { $lignes[$i] = $lignes[$i].Replace($avant1, $apres1); $n1 += 1 }
 			if ($lignes[$i].Contains($avant2)) { $lignes[$i] = $lignes[$i].Replace($avant2, $apres2); $n2 += 1 }
 		}
-		if ($n1 -gt 0 -or $n2 -gt 0) { Sauver-Copie $chemin }
-		Ecrire-Lignes $chemin $lignes
-		Write-Journal ("[B] {0} : args.get corriges {1}, messages corriges {2}" -f $p.Fichier, $n1, $n2)
+		if ($n1 -gt 0 -or $n2 -gt 0) {
+			Sauver-Copie $chemin
+			Ecrire-Lignes $chemin $lignes
+			$script:Modifies += 1
+			Write-Journal ("[B] {0} : args.get corriges {1}, messages corriges {2}" -f $p.Fichier, $n1, $n2)
+		}
+		else {
+			Write-Journal ("[B] {0} : aucun motif a corriger (deja corrige ou absent), fichier intact" -f $p.Fichier)
+		}
 	}
 }
 
@@ -490,6 +525,7 @@ function Reparer-Kits-Gabarit {
 		if ($nM1 -ge 1 -and $nM2 -ge 1 -and $nAide -ge 1 -and $nRole -ge 1) {
 			Sauver-Copie $chemin
 			Ecrire-Lignes $chemin $lignes
+			$script:Modifies += 1
 			$corriges += 1
 			Write-Journal ("[C] {0} : jetons remplaces (M1={1}, M2={2})" -f $f.Name, $m1, $m2)
 		}
@@ -539,6 +575,7 @@ function Normaliser-Walrus {
 		if ($modifie) {
 			Sauver-Copie $chemin
 			Ecrire-Lignes $chemin $lignes
+			$script:Modifies += 1
 		}
 		$totalConv += $conv
 		$totalReste += $reste
@@ -558,7 +595,7 @@ Reparer-Kits-Arguments
 Reparer-Kits-Gabarit
 Normaliser-Walrus
 
-Write-Journal "=== fin correctif : $Problemes probleme(s) bloquant(s) ==="
+Write-Journal "=== fin correctif : $Problemes probleme(s) bloquant(s), $Modifies fichier(s) reellement modifie(s) ==="
 [System.IO.File]::WriteAllLines($CheminJournal, $Journal, (New-Object System.Text.UTF8Encoding($false)))
 if ($Problemes -gt 0) {
 	Write-Host "[CORRECTIF] termine avec $Problemes probleme(s) : voir _mandelkraft_correctif_journal.txt"

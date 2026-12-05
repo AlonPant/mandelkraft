@@ -31,6 +31,9 @@ jobs:
       - name: Valider la coherence du corpus
         run: python3 ci/valider_corpus.py --racine .
 
+      - name: Valider le round-trip contenu parts / kit
+        run: python3 ci/valider_roundtrip.py --racine .
+
       - name: Balayer les secrets
         run: python3 ci/balayer_secrets.py --racine .
 
