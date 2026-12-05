@@ -16,9 +16,9 @@
 #        var me: RefCounted = load(me_path).new()
 #        var me_res: Dictionary = me.call("run", args)
 #        if not bool(me_res.get("ok", false)):
-#            return "ERROR: " + String(me_res.get("error", ""))
-#        return "OK: " + String(me_res.get("resultat", ""))
-#    "morse_decode": (meme pattern avec addons/mandelkrafter/ai/tools/morse_decode.gd)
+#            return "ERROR: " + str(me_res.get("error", ""))
+#        return "OK: " + str(me_res.get("resultat", ""))
+#    "morse_decode": (même pattern avec addons/mandelkrafter/ai/tools/morse_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_morsekit-v1-0"
@@ -75,7 +75,7 @@ const TABLE: Dictionary = {
 }
 
 func run(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", "")).to_upper()
+	var texte: String = str(args.get("texte", "")).to_upper()
 	if texte == "":
 		return {"ok": false, "error": "argument texte requis"}
 	if texte.length() > PLAFOND:
@@ -85,9 +85,9 @@ func run(args: Dictionary) -> Dictionary:
 	var ignores: int = 0
 	for mot in mots:
 		var lettres: PackedStringArray = PackedStringArray()
-		for c in String(mot):
-			if TABLE.has(String(c)):
-				lettres.append(String(TABLE[String(c)]))
+		for c in str(mot):
+			if TABLE.has(str(c)):
+				lettres.append(str(TABLE[str(c)]))
 			else:
 				ignores += 1
 		if not lettres.is_empty():
@@ -101,11 +101,11 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"texte": "SOS"})
-	if String(r.get("morse", "")) != "... --- ...":
+	if str(r.get("morse", "")) != "... --- ...":
 		echecs += 1
-		notes.append("SOS : attendu '... --- ...', obtenu '" + String(r.get("morse", "")) + "'")
+		notes.append("SOS : attendu '... --- ...', obtenu '" + str(r.get("morse", "")) + "'")
 	var r2: Dictionary = run({"texte": "AB CD"})
-	if String(r2.get("morse", "")) != ".- -... / -.-. -..":
+	if str(r2.get("morse", "")) != ".- -... / -.-. -..":
 		echecs += 1
 		notes.append("mots : separateur incorrect")
 	var r3: Dictionary = run({"texte": "a!"})
@@ -119,7 +119,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/morse_encode.gd" $MorseEncode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/morse_encode.gd" $MorseEncode
 
 # 2. morse_decode.gd : TOOL morse_decode (compagnon)
 # ---------------------------------------------------------------------------
@@ -140,7 +140,7 @@ const TABLE: Dictionary = {
 }
 
 func run(args: Dictionary) -> Dictionary:
-	var morse: String = String(args.get("morse", "")).strip_edges()
+	var morse: String = str(args.get("morse", "")).strip_edges()
 	if morse == "":
 		return {"ok": false, "error": "argument morse requis"}
 	if morse.length() > PLAFOND:
@@ -150,9 +150,9 @@ func run(args: Dictionary) -> Dictionary:
 	var ignores: int = 0
 	for mot in mots:
 		var mot_sortie: String = ""
-		for lettre in String(mot).split(" ", false):
-			if TABLE.has(String(lettre)):
-				mot_sortie += String(TABLE[String(lettre)])
+		for lettre in str(mot).split(" ", false):
+			if TABLE.has(str(lettre)):
+				mot_sortie += str(TABLE[str(lettre)])
 			else:
 				ignores += 1
 		if mot_sortie != "":
@@ -166,13 +166,13 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"morse": "... --- ..."})
-	if String(r.get("texte", "")) != "SOS":
+	if str(r.get("texte", "")) != "SOS":
 		echecs += 1
-		notes.append("SOS : attendu, obtenu " + String(r.get("texte", "")))
+		notes.append("SOS : attendu, obtenu " + str(r.get("texte", "")))
 	var r2: Dictionary = run({"morse": ".- -... / -.-. -.."})
-	if String(r2.get("texte", "")) != "AB CD":
+	if str(r2.get("texte", "")) != "AB CD":
 		echecs += 1
-		notes.append("mots : attendu AB CD, obtenu " + String(r2.get("texte", "")))
+		notes.append("mots : attendu AB CD, obtenu " + str(r2.get("texte", "")))
 	var r3: Dictionary = run({"morse": "...... X"})
 	if int(r3.get("ignores", -1)) != 2:
 		echecs += 1
@@ -184,6 +184,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/morse_decode.gd" $MorseDecode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/morse_decode.gd" $MorseDecode
 
 Write-Host "[MORSEKIT] termine." -ForegroundColor Cyan

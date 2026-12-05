@@ -249,27 +249,27 @@ func run(entree: Dictionary) -> Dictionary:
 	var action: String = "kimonoledger_run"
 	if entree.has("action"):
 		action = str(entree["action"])
-	if action == "kimonoledger_run"
+	if action == "kimonoledger_run":
 		return _h_kimonoledger_run(entree)
-	if action == "kimonoledger_report"
+	if action == "kimonoledger_report":
 		return _h_kimonoledger_report(entree)
-	if action == "statistiques"
+	if action == "statistiques":
 		return statistiques()
-	if action == "paliers"
+	if action == "paliers":
 		return paliers()
-	if action == "calibrage"
+	if action == "calibrage":
 		return calibrage()
-	if action == "export_etat"
+	if action == "export_etat":
 		return export_etat()
-	if action == "recherche"
+	if action == "recherche":
 		return {"touches": recherche_motif(str(entree.get("motif", "")))}
-	if action == "journal"
+	if action == "journal":
 		return {"journal": journal.duplicate()}
-	if action == "configurer"
+	if action == "configurer":
 		return configurer(entree)
-	if action == "aide"
+	if action == "aide":
 		return {"texte": aide()}
-	if action == "reset"
+	if action == "reset":
 		return reset()
 	journaliser("action inconnue : " + action)
 	return {"erreur": "action inconnue", "action": action}

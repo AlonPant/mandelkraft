@@ -39,7 +39,7 @@ var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_responsive_set(args: Dictionary) -> Dictionary:
 	var largeur: int = clampi(int(args.get("largeur", 800)), 200, 4096)
-	var disposition: String = String(args.get("disposition", "")).strip_edges()
+	var disposition: String = str(args.get("disposition", "")).strip_edges()
 	if disposition == "":
 		if largeur < 600:
 			disposition = "compacte"
@@ -56,7 +56,7 @@ func _t_responsive_set(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "disposition : " + disposition + " (largeur " + str(largeur) + " px)", "error": ""}
 
 func detail_rapport() -> String:
-	return "disposition : " + String(config.get("disposition", "normale")) + ", largeur : " + str(int(config.get("largeur", 800))) + " px"
+	return "disposition : " + str(config.get("disposition", "normale")) + ", largeur : " + str(int(config.get("largeur", 800))) + " px"
 
 func version() -> String:
 	return "responsivekit v6-66"
@@ -83,7 +83,6 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
-
 func aide() -> String:
 	return "outils : " + ", ".join(["responsive_set", "responsive_status", "aide", "reset"])
 
@@ -108,7 +107,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -134,9 +133,6 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "Responsive v6-66 lot 37 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
-	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
-
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -145,7 +141,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -180,9 +176,12 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
-
 '@
 $ResponsiveTest = @'
+# test responsivekit - banc v6-66
+extends RefCounted
+
+var k2: Responsive = Responsive.new()
 # test responsivekit - banc v6-66
 extends RefCounted
 
@@ -191,43 +190,43 @@ var k2: Responsive = Responsive.new()
 func test_responsive_set() -> String:
 	var r: Dictionary = k2.run("responsive_set", {"largeur": "800"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec responsive_set"))
+		return str(r.get("error", "echec responsive_set"))
 	return ""
 
 func test_responsive_status() -> String:
 	var r: Dictionary = k2.run("responsive_status", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec responsive_status"))
+		return str(r.get("error", "echec responsive_status"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -283,11 +282,6 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
-
-'@
-
-Write-FileUtf8 "addons/mandelkrafter/ai/ui/responsive.gd" $Responsive
-Write-FileUtf8 "tests/responsivekit_test.gd" $ResponsiveTest
 
 # verification
 $scripts = @($Responsive, $ResponsiveTest)

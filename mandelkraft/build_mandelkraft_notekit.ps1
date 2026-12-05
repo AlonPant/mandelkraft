@@ -18,9 +18,9 @@
 #        var nf: RefCounted = load(nf_path).new()
 #        var nf_res: Dictionary = nf.call("run", args)
 #        if not bool(nf_res.get("ok", false)):
-#            return "ERROR: " + String(nf_res.get("error", ""))
-#        return "OK: " + String(nf_res.get("resultat", ""))
-#    "scale_gen": (meme pattern avec addons/mandelkrafter/ai/tools/scale_gen.gd)
+#            return "ERROR: " + str(nf_res.get("error", ""))
+#        return "OK: " + str(nf_res.get("resultat", ""))
+#    "scale_gen": (même pattern avec addons/mandelkrafter/ai/tools/scale_gen.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_notekit-v1-0"
@@ -93,7 +93,7 @@ func _index(note: String) -> Dictionary:
 	return {"index": octave * 12 + int(DEMI_TONS[lettre]) + alt, "octave": octave, "lettre": lettre, "alt": alt}
 
 func run(args: Dictionary) -> Dictionary:
-	var note: String = String(args.get("note", ""))
+	var note: String = str(args.get("note", ""))
 	var diapason: float = clampf(float(args.get("diapason", 440.0)), 415.0, 465.0)
 	if note == "":
 		return {"ok": false, "error": "argument note requis (ex : A4, C#3, Eb2)"}
@@ -113,7 +113,7 @@ func self_test() -> Dictionary:
 	var r: Dictionary = run({"note": "A4"})
 	if float(r.get("freq", 0.0)) != 440.0:
 		echecs += 1
-		notes.append("A4 : attendu 440, obtenu " + String(r.get("freq", "")))
+		notes.append("A4 : attendu 440, obtenu " + str(r.get("freq", "")))
 	var r2: Dictionary = run({"note": "A5"})
 	if float(r2.get("freq", 0.0)) != 880.0:
 		echecs += 1
@@ -129,7 +129,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/note_freq.gd" $NoteFreq
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/note_freq.gd" $NoteFreq
 
 # 2. scale_gen.gd : TOOL scale_gen (compagnon)
 # ---------------------------------------------------------------------------
@@ -154,8 +154,8 @@ const MODES: Dictionary = {
 }
 
 func run(args: Dictionary) -> Dictionary:
-	var tonique: String = String(args.get("tonique", "C")).strip_edges()
-	var mode: String = String(args.get("mode", "majeur"))
+	var tonique: String = str(args.get("tonique", "C")).strip_edges()
+	var mode: String = str(args.get("mode", "majeur"))
 	var diapason: float = clampf(float(args.get("diapason", 440.0)), 415.0, 465.0)
 	if not MODES.has(mode):
 		return {"ok": false, "error": "mode inconnu : " + mode + " (majeur, mineur, harmonique, dorien, phrygien, lydien, mixolydien, locrien)"}
@@ -172,7 +172,7 @@ func run(args: Dictionary) -> Dictionary:
 	freqs.append(float(r0.get("freq", 0.0)))
 	for p in pas:
 		index += int(p)
-		var nom: String = String(NOMS[index % 12])
+		var nom: String = str(NOMS[index % 12])
 		var octave: int = index / 12
 		noms.append(nom + str(octave))
 		var ri: Dictionary = (nf as Object).call("run", {"note": nom + str(octave), "diapason": diapason})
@@ -184,12 +184,12 @@ func self_test() -> Dictionary:
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"tonique": "C", "mode": "majeur"})
 	var noms: Array = r.get("noms", []) as Array
-	if noms.size() != 8 or String(noms[0]) != "C4" or String(noms[4]) != "G4" or String(noms[7]) != "C5":
+	if noms.size() != 8 or str(noms[0]) != "C4" or str(noms[4]) != "G4" or str(noms[7]) != "C5":
 		echecs += 1
 		notes.append("majeur de C : sequence incorrecte")
 	var r2: Dictionary = run({"tonique": "A", "mode": "mineur"})
 	var noms2: Array = r2.get("noms", []) as Array
-	if String(noms2[2]) != "C5" or String(noms2[6]) != "G5":
+	if str(noms2[2]) != "C5" or str(noms2[6]) != "G5":
 		echecs += 1
 		notes.append("mineur de A : sequence incorrecte")
 	var e1: Dictionary = run({"tonique": "C", "mode": "blues"})
@@ -199,6 +199,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/scale_gen.gd" $ScaleGen
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/scale_gen.gd" $ScaleGen
 
 Write-Host "[NOTEKIT] termine." -ForegroundColor Cyan

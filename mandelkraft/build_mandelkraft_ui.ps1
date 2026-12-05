@@ -536,7 +536,7 @@ func _setup_theme() -> void:
 		return
 	var prefs_kit: RefCounted = load(pk_path).new()
 	var prefs: Dictionary = prefs_kit.call("load_prefs")
-	var nom_theme: String = String(prefs.get("theme", "sombre"))
+	var nom_theme: String = str(prefs.get("theme", "sombre"))
 	var r_th: Dictionary = tm.call("apply", self, nom_theme)
 	if bool(r_th.get("ok", false)):
 		_log("[theme] theme " + nom_theme + " applique au demarrage.")
@@ -724,7 +724,7 @@ func _build_ui() -> void:
 	root.add_child(row2)
 	model_opt = OptionButton.new()
 	model_opt.tooltip_text = "modele actif (les noms gemini-... partent en cloud)"
-	model_opt.item_selected.connect(func(idx): _apply_model(String(models[idx])))
+	model_opt.item_selected.connect(func(idx): _apply_model(str(models[idx])))
 	row2.add_child(model_opt)
 	prompt_edit = LineEdit.new()
 	prompt_edit.placeholder_text = "objectif de tache, ou /mission, /tests, /ws, /symbols, /deps, /rename, /saga, /export, /model, /turns, /files, /ollama, /graph, /perf, /img, /diffview, /debug, /spell, /prefs, /patchvis, /plan, /snip, /hist, /store, /undo, /redo, /watch, /detach, /tour, /memhyg, /scaffold, /validate, /net, /sem, /find, /session, /heavy, /vec, /boot, /telem, /assets, /proof, /heart, /prompts, /tools, /vault, /bench, /theme, /doc, /purge, /iso, /webhook, /lint, /tokens, /vram, /models, /ast, /history, /csv, /quota, /marks, /metrics, /schema, /fsm, /build, /imports, /crash, /env, /pack, /rollback, /shaders, /accounts, /notif, /keys, /fmt, /docgen, /clip, /changelog, /mermaid, /backoff, /backup, /dirdiff, /journal, /stats, /tpl, /grep, /todo, /loc, /quick, /alias, /recent, /calc, /json, /b64, /time, /color, /pass, /unit, /wc, /slug, /rand, /hex, /uuid, /table, /semver, /md, /path, /cron, /num, /uniq, /helpdoc, /tooltip, /testrep, /enet, /chunk, /sandbox, /locks, /ctx, /ttsq, /pointer, /auth, /binds, /plugins, /updates, /mbench, /macro, /share, /logview, /focus, /onboard, /stop"
@@ -780,7 +780,7 @@ func _ensure_tab(nom: String) -> void:
 	if bool(lazy_built.get(nom, false)):
 		return
 	lazy_built[nom] = true
-	var methode: String = String(LAZY_TABS[nom])
+	var methode: String = str(LAZY_TABS[nom])
 	if has_method(methode):
 		call(methode)
 
@@ -920,8 +920,8 @@ func _build_export_tab() -> void:
 	for p in presets:
 		var pd: Dictionary = p
 		var b: Button = Button.new()
-		b.text = String(pd["label"])
-		b.pressed.connect(_on_export_pressed.bind(String(pd["slug"])))
+		b.text = str(pd["label"])
+		b.pressed.connect(_on_export_pressed.bind(str(pd["slug"])))
 		row.add_child(b)
 	var hint: Label = Label.new()
 	hint.text = "le preset projet source empaquette l integralite du projet en zip independant ouvrable dans godot."
@@ -1012,7 +1012,7 @@ func _build_memory_tab() -> void:
 	right.add_child(cpsave_btn)
 	var mem_node: Node = get_node_or_null("/root/AIMemoryStore")
 	if mem_node != null:
-		ctx_edit.text = String(mem_node.get_permanent_context())
+		ctx_edit.text = str(mem_node.get_permanent_context())
 	_refresh_memories()
 
 # =====================================================================
@@ -1024,13 +1024,13 @@ func _connect_autoloads() -> void:
 	var ocl: Node = get_node("/root/OllamaClient")
 	mgr.task_started.connect(_on_task_started)
 	mgr.task_step_updated.connect(_on_step)
-	mgr.tool_executed.connect(func(_id, tool, res): _log("outil " + String(tool) + " -> " + String(res).substr(0, 200)))
+	mgr.tool_executed.connect(func(_id, tool, res): _log("outil " + str(tool) + " -> " + str(res).substr(0, 200)))
 	mgr.task_finished.connect(_on_task_finished)
 	ocl.models_listed.connect(_on_models)
 	ocl.state_changed.connect(_on_state)
 	ocl.token_received.connect(_on_token)
 	var exp: Node = get_node("/root/ExportManager")
-	exp.export_finished.connect(func(preset, ok, out): _log("[export] " + String(preset) + ("" if bool(ok) else " : ECHEC") + "\n" + String(out).substr(0, 800)))
+	exp.export_finished.connect(func(preset, ok, out): _log("[export] " + str(preset) + ("" if bool(ok) else " : ECHEC") + "\n" + str(out).substr(0, 800)))
 	var mc: Node = get_node_or_null("/root/MissionControl")
 	if mc != null:
 		mc.mission_started.connect(_on_mission_started)
@@ -1081,11 +1081,11 @@ func _on_models(names: PackedStringArray) -> void:
 	models = names
 	model_opt.clear()
 	for n in names:
-		model_opt.add_item(String(n))
+		model_opt.add_item(str(n))
 	if names.size() > 0:
 		var mgr: Node = get_node("/root/AIAgentManager")
-		if String(mgr.get("model")) == "":
-			_apply_model(String(names[0]))
+		if str(mgr.get("model")) == "":
+			_apply_model(str(names[0]))
 
 func _on_state(alive: bool, detail: String) -> void:
 	if alive:
@@ -1115,8 +1115,8 @@ func _scan() -> void:
 	_files = PackedStringArray()
 	_collect("res://", 0)
 	for f in _files:
-		file_list.add_item(String(f))
-		file_list.set_item_metadata(file_list.item_count - 1, String(f))
+		file_list.add_item(str(f))
+		file_list.set_item_metadata(file_list.item_count - 1, str(f))
 
 func _collect(dir_path: String, depth: int) -> void:
 	if depth > SCAN_DEPTH:
@@ -1132,10 +1132,10 @@ func _collect(dir_path: String, depth: int) -> void:
 			entries.append({"n": file_name, "d": dir.current_is_dir()})
 		file_name = dir.get_next()
 	dir.list_dir_end()
-	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a["n"]) < String(b["n"]))
+	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a["n"]) < str(b["n"]))
 	for e in entries:
 		var ed: Dictionary = e
-		var full: String = dir_path.path_join(String(ed["n"]))
+		var full: String = dir_path.path_join(str(ed["n"]))
 		if bool(ed["d"]):
 			_collect(full, depth + 1)
 		else:
@@ -1145,7 +1145,7 @@ func _on_file_picked(idx: int) -> void:
 	var meta: Variant = file_list.get_item_metadata(idx)
 	if typeof(meta) != TYPE_STRING:
 		return
-	var path: String = String(meta)
+	var path: String = str(meta)
 	var content: String = AICmd.read_file(path)
 	if content.begins_with("ERROR"):
 		code_status.text = content
@@ -1202,7 +1202,7 @@ func _open_diffview_fenetre() -> void:
 	if bool(dv_res.get("ok", false)):
 		_log("[diffview] " + str(dv_res.get("common", 0)) + " ligne(s) commune(s), +" + str(dv_res.get("added", 0)) + " ajout(s), -" + str(dv_res.get("removed", 0)) + " suppression(s)")
 	else:
-		_log("[diffview] ERROR: " + String(dv_res.get("error", "")))
+		_log("[diffview] ERROR: " + str(dv_res.get("error", "")))
 
 func _update_diff() -> void:
 	diff_left.text = _original_text
@@ -1224,7 +1224,7 @@ func _update_diff() -> void:
 		var ajouts: int = int(st.get("ajouts", 0))
 		var suppressions: int = int(st.get("suppressions", 0))
 		changed = ajouts + suppressions
-		var unified: String = String(engine.call("unified", _original_text, code_edit.text, code_path, 3))
+		var unified: String = str(engine.call("unified", _original_text, code_edit.text, code_path, 3))
 		_log("[diff unifie] " + str(ajouts) + " ajout(s), " + str(suppressions) + " suppression(s).")
 		_log(unified.substr(0, 1500))
 	code_status.text = "differences : " + str(changed) + " ligne(s) modifiee(s) sur " + str(total) + " (" + code_path + ")"
@@ -1236,7 +1236,7 @@ func _make_highlighter() -> CodeHighlighter:
 	h.symbol_color = ACCENT
 	var kws: PackedStringArray = PackedStringArray(["func", "var", "const", "if", "elif", "else", "for", "while", "return", "extends", "class_name", "signal", "match", "static", "enum", "await", "not", "and", "or", "in", "is", "true", "false", "null", "self", "super", "pass", "break", "continue"])
 	for k in kws:
-		h.add_keyword_color(String(k), ACCENT)
+		h.add_keyword_color(str(k), ACCENT)
 	h.add_color_region("\"", "\"", Color(0.75, 0.9, 0.6), false)
 	h.add_color_region("#", "", Color(0.45, 0.5, 0.55), true)
 	return h
@@ -1252,7 +1252,7 @@ func _setup_perf() -> void:
 	perf = perf_script.new()
 	add_child(perf)
 	perf.connect("perf_event", _on_perf_event)
-	_log(String(perf.call("set_mode", "equilibre")))
+	_log(str(perf.call("set_mode", "equilibre")))
 
 func _on_perf_event(msg: String) -> void:
 	_log("[perf] " + msg)
@@ -1283,7 +1283,7 @@ func _show_image_preview(img_path: String) -> void:
 func _on_menu_outils(idx: int) -> void:
 	## menu Outils : relance une commande existante via la barre de commande.
 	var cmd_by_idx: Dictionary = {1: "/tests", 2: "/graph", 3: "/perf", 4: "/img", 5: "/debug", 6: "/spell", 7: "/prefs", 8: "/patchvis", 9: "/plan", 10: "/snip", 11: "/hist", 12: "/store", 13: "/undo", 14: "/redo", 15: "/watch", 16: "/tour", 17: "/memhyg", 18: "/scaffold", 19: "/validate", 20: "/net", 21: "/sem", 22: "/find", 23: "/session", 24: "/heavy", 25: "/vec", 26: "/boot", 27: "/telem", 28: "/assets", 29: "/proof", 30: "/heart", 31: "/prompts", 32: "/tools", 33: "/vault", 34: "/bench", 35: "/theme", 36: "/doc", 37: "/purge", 38: "/iso", 39: "/webhook", 40: "/lint", 41: "/tokens", 42: "/vram", 43: "/models", 44: "/ast", 45: "/history", 46: "/csv", 47: "/quota", 48: "/marks", 49: "/metrics", 50: "/schema", 51: "/fsm", 52: "/build", 53: "/imports", 54: "/crash", 55: "/env", 56: "/pack", 57: "/rollback", 58: "/shaders", 59: "/accounts", 60: "/notif", 61: "/keys", 62: "/fmt", 63: "/docgen", 64: "/clip", 65: "/changelog", 66: "/mermaid", 67: "/backoff", 68: "/backup", 69: "/dirdiff", 70: "/journal", 71: "/stats", 72: "/tpl", 73: "/grep", 74: "/todo", 75: "/loc", 76: "/quick", 77: "/alias", 78: "/recent", 79: "/calc", 80: "/json", 81: "/b64", 82: "/time", 83: "/color", 84: "/pass", 85: "/unit", 86: "/wc", 87: "/slug", 88: "/rand", 89: "/hex", 90: "/uuid", 91: "/table", 92: "/semver", 93: "/md", 94: "/path", 95: "/cron", 96: "/num", 97: "/uniq", 98: "/helpdoc", 99: "/tooltip", 100: "/testrep", 101: "/enet", 102: "/chunk", 103: "/sandbox", 104: "/locks", 105: "/ctx", 106: "/ttsq", 107: "/pointer", 108: "/auth", 109: "/binds", 110: "/plugins", 111: "/updates", 112: "/mbench", 113: "/macro", 114: "/share", 115: "/logview", 116: "/focus", 117: "/onboard"}
-	var cmd: String = String(cmd_by_idx.get(idx, ""))
+	var cmd: String = str(cmd_by_idx.get(idx, ""))
 	if cmd == "":
 		return
 	prompt_edit.text = cmd
@@ -1332,12 +1332,12 @@ func _on_prompt_input(event: InputEvent) -> void:
 			hist_nav = true
 			hist_draft = prompt_edit.text
 			cmd_hist.call("nav_start", hist_draft)
-		var p: String = String(cmd_hist.call("prev"))
+		var p: String = str(cmd_hist.call("prev"))
 		if p != "":
 			prompt_edit.text = p
 			prompt_edit.caret_column = prompt_edit.text.length()
 	elif key.keycode == KEY_DOWN and hist_nav:
-		var nxt: String = String(cmd_hist.call("next"))
+		var nxt: String = str(cmd_hist.call("next"))
 		prompt_edit.text = nxt
 		prompt_edit.caret_column = prompt_edit.text.length()
 		if not bool(cmd_hist.call("is_navigating")):
@@ -1352,7 +1352,7 @@ func _on_prompt_input(event: InputEvent) -> void:
 		elif cmd_hist != null:
 			sugg = cmd_hist.call("complete", prompt_edit.text)
 		if sugg.size() > 0:
-			prompt_edit.text = String(sugg[0])
+			prompt_edit.text = str(sugg[0])
 			prompt_edit.caret_column = prompt_edit.text.length()
 
 # =====================================================================
@@ -1397,7 +1397,7 @@ func _on_watch_tick() -> void:
 	watch_snap = code_watch.call("snapshot", "res://")
 	var rep: String = "[watch] " + str(ch.size()) + " changement(s) detecte(s) :"
 	for c in ch:
-		rep += "\n- " + String(c)
+		rep += "\n- " + str(c)
 	_log(rep)
 
 func _on_dock_close(w: Window) -> void:
@@ -1454,7 +1454,7 @@ func _boot_check_session() -> String:
 	## point de controle horodate du demarrage (SessionManager si present).
 	if boot == null:
 		return "bootstrap absent"
-	var stamp: String = String(boot.call("checkpoint", "demarrage IDE"))
+	var stamp: String = str(boot.call("checkpoint", "demarrage IDE"))
 	if stamp.contains("(checkpoint refuse)"):
 		return "checkpoint refuse par le gestionnaire de session"
 	return ""
@@ -1512,7 +1512,7 @@ func _save_session_on_exit() -> void:
 	var onglet: String = ""
 	var cur: Node = tabs.get_current_tab_control()
 	if cur != null:
-		onglet = String(cur.name)
+		onglet = str(cur.name)
 	var etat: Dictionary = {"fermeture": Time.get_datetime_string_from_system(false, true), "onglet": onglet, "version": 611}
 	sm.call("save_session", etat)
 
@@ -1531,8 +1531,8 @@ func _setup_prefs() -> void:
 	var mgr: Node = get_node("/root/AIAgentManager")
 	mgr.call("set_max_turns", int(current.get("tours_defaut", 60)))
 	if perf != null:
-		perf.call("set_mode", String(current.get("mode_perf", "equilibre")))
-	_log("[prefs] preferences chargees (police " + str(int(current.get("taille_police", 14))) + ", tours " + str(int(current.get("tours_defaut", 60))) + ", perf " + String(current.get("mode_perf", "equilibre")) + ").")
+		perf.call("set_mode", str(current.get("mode_perf", "equilibre")))
+	_log("[prefs] preferences chargees (police " + str(int(current.get("taille_police", 14))) + ", tours " + str(int(current.get("tours_defaut", 60))) + ", perf " + str(current.get("mode_perf", "equilibre")) + ").")
 
 func _open_prefs_panel() -> void:
 	## panneau de preferences (fenetre integree) : police, tours, mode
@@ -1574,7 +1574,7 @@ func _open_prefs_panel() -> void:
 	perf_opt.add_item("equilibre")
 	perf_opt.add_item("performance")
 	var modes: PackedStringArray = PackedStringArray(["eco", "equilibre", "performance"])
-	var sel: int = modes.find(String(current.get("mode_perf", "equilibre")))
+	var sel: int = modes.find(str(current.get("mode_perf", "equilibre")))
 	if sel >= 0:
 		perf_opt.select(sel)
 	box.add_child(perf_opt)
@@ -1594,15 +1594,15 @@ func _save_prefs(w: Window, font_spin: SpinBox, turns_spin: SpinBox, perf_opt: O
 	if prefs == null:
 		return
 	var modes: PackedStringArray = PackedStringArray(["eco", "equilibre", "performance"])
-	var np: Dictionary = {"taille_police": int(font_spin.value), "tours_defaut": int(turns_spin.value), "mode_perf": String(modes[perf_opt.selected]), "tts_active": bool(tts_check.button_pressed)}
+	var np: Dictionary = {"taille_police": int(font_spin.value), "tours_defaut": int(turns_spin.value), "mode_perf": str(modes[perf_opt.selected]), "tts_active": bool(tts_check.button_pressed)}
 	var sr: Dictionary = prefs.call("save_prefs", np)
 	if not bool(sr.get("ok", false)):
-		_log("[prefs] ERROR: " + String(sr.get("error", "")))
+		_log("[prefs] ERROR: " + str(sr.get("error", "")))
 		return
 	agent_out.add_theme_font_size_override("normal_font_size", int(font_spin.value))
 	get_node("/root/AIAgentManager").call("set_max_turns", int(turns_spin.value))
 	if perf != null:
-		perf.call("set_mode", String(modes[perf_opt.selected]))
+		perf.call("set_mode", str(modes[perf_opt.selected]))
 	_log("[prefs] preferences enregistrees.")
 	w.queue_free()
 
@@ -1624,7 +1624,7 @@ func _on_export_pressed(slug: String) -> void:
 	if exp == null:
 		export_out.append_text("ERROR: export manager absent.\n")
 		return
-	var res: String = String(exp.export_by_slug(slug))
+	var res: String = str(exp.export_by_slug(slug))
 	export_out.append_text(res.substr(0, 3000) + "\n")
 
 # =====================================================================
@@ -1641,7 +1641,7 @@ func _on_mission_pressed() -> void:
 	if mc == null:
 		_log("ERROR: mission control absent.")
 		return
-	_log(String(mc.launch_mission(obj)))
+	_log(str(mc.launch_mission(obj)))
 
 func _on_mission_stop() -> void:
 	var mc: Node = get_node_or_null("/root/MissionControl")
@@ -1702,8 +1702,8 @@ func _refresh_memories() -> void:
 	mem_list.clear()
 	var keys: PackedStringArray = mem.list_memories()
 	for k in keys:
-		mem_list.add_item(String(k))
-		mem_list.set_item_metadata(mem_list.item_count - 1, String(k))
+		mem_list.add_item(str(k))
+		mem_list.set_item_metadata(mem_list.item_count - 1, str(k))
 
 func _on_mem_picked(idx: int) -> void:
 	var mem: Node = get_node_or_null("/root/AIMemoryStore")
@@ -1712,10 +1712,10 @@ func _on_mem_picked(idx: int) -> void:
 	var meta: Variant = mem_list.get_item_metadata(idx)
 	if typeof(meta) != TYPE_STRING:
 		return
-	var key: String = String(meta)
+	var key: String = str(meta)
 	mem_key_edit.text = key
 	var data: Dictionary = mem.load_memory(key)
-	mem_edit.text = String(data.get("texte", ""))
+	mem_edit.text = str(data.get("texte", ""))
 
 func _on_mem_save() -> void:
 	var mem: Node = get_node_or_null("/root/AIMemoryStore")
@@ -1770,20 +1770,20 @@ func _send() -> void:
 	## v6.36 : expansion des alias de commandes avant l envoi (monolithe aliaskit).
 	if ResourceLoader.exists(al_x_path):
 		var al_x: RefCounted = load(al_x_path).new()
-		var al_x_exp: String = String(al_x.call("resolve", txt))
+		var al_x_exp: String = str(al_x.call("resolve", txt))
 		if al_x_exp != txt:
 			txt = al_x_exp
 			agent_out.append_text("[alias] " + txt + "\n")
 	agent_out.append_text("\n[utilisateur] " + txt + "\n")
 	var parts: PackedStringArray = txt.split(" ", false)
-	var cmd: String = String(parts[0]).to_lower()
+	var cmd: String = str(parts[0]).to_lower()
 	match cmd:
 		"/export":
 			if parts.size() > 1:
-				_log("[export] " + String(parts[1]) + " en cours...")
+				_log("[export] " + str(parts[1]) + " en cours...")
 				var exp: Node = get_node_or_null("/root/ExportManager")
 				if exp != null:
-					_log(String(exp.export_by_slug(String(parts[1]))).substr(0, 3000))
+					_log(str(exp.export_by_slug(str(parts[1]))).substr(0, 3000))
 			else:
 				_log("usage : /export <windows|linux|web|macos|project>")
 		"/stop":
@@ -1791,7 +1791,7 @@ func _send() -> void:
 			_log("[systeme] arret demande.")
 		"/model":
 			if parts.size() > 1:
-				_apply_model(String(parts[1]))
+				_apply_model(str(parts[1]))
 			else:
 				_log("usage : /model <nom du modele> (gemini-... pour basculer en cloud) ; /models : liste des modeles Gemini connus")
 		"/models":
@@ -1807,8 +1807,8 @@ func _send() -> void:
 				_log("[models] modeles Gemini connus : " + ", ".join(liste_m))
 				_log("[models] usage : /model <nom> (gemini-... = cloud via le connecteur saga).")
 		"/turns":
-			if parts.size() > 1 and String(parts[1]).is_valid_int():
-				var n: int = int(String(parts[1]))
+			if parts.size() > 1 and str(parts[1]).is_valid_int():
+				var n: int = int(str(parts[1]))
 				get_node("/root/AIAgentManager").call("set_max_turns", n)
 				_log("[systeme] plafond de tours regle sur " + str(n) + ".")
 			else:
@@ -1828,7 +1828,7 @@ func _send() -> void:
 				if mc != null:
 					_ensure_tab("mission")
 					mission_objective.text = mobj
-					_log(String(mc.launch_mission(mobj)))
+					_log(str(mc.launch_mission(mobj)))
 		"/missionstop":
 			var mc2: Node = get_node_or_null("/root/MissionControl")
 			if mc2 != null:
@@ -1848,7 +1848,7 @@ func _send() -> void:
 			if parts.size() > 1:
 				var gc: Node = get_node_or_null("/root/SagaClient")
 				if gc != null:
-					gc.set("api_key", String(parts[1]))
+					gc.set("api_key", str(parts[1]))
 					_log("[systeme] cle saga enregistree. /model gemini-2.0-flash pour basculer l agent dessus.")
 			else:
 				_log("usage : /saga <cle_api> (ou variable d environnement SAGA_API_KEY)")
@@ -1857,22 +1857,22 @@ func _send() -> void:
 			_log(AICmd.run_tests().substr(0, 2000))
 		"/ws":
 			if parts.size() > 1:
-				if String(parts[1]).to_lower() == "off":
+				if str(parts[1]).to_lower() == "off":
 					_log(AICmd.set_workspace(""))
 				else:
-					_log(AICmd.set_workspace(String(parts[1])))
+					_log(AICmd.set_workspace(str(parts[1])))
 			else:
 				_log("usage : /ws <nom> ou /ws off (workspace actif : " + AICmd.active_workspace + ")")
 		"/symbols":
 			if parts.size() > 1:
-				_log(AICmd.list_symbols(String(parts[1])).substr(0, 1500))
+				_log(AICmd.list_symbols(str(parts[1])).substr(0, 1500))
 			else:
 				_log("usage : /symbols res://chemin.gd")
 		"/deps":
 			_log(AICmd.map_deps().substr(0, 2500))
 		"/rename":
 			if parts.size() > 2:
-				_log(AICmd.rename_symbol(String(parts[1]), String(parts[2])).substr(0, 1500))
+				_log(AICmd.rename_symbol(str(parts[1]), str(parts[2])).substr(0, 1500))
 			else:
 				_log("usage : /rename ancien_nom nouveau_nom")
 		"/graph":
@@ -1890,7 +1890,7 @@ func _send() -> void:
 				var vivant: bool = false
 				if graph.has_method("listen_bus"):
 					vivant = bool(graph.call("listen_bus"))
-				var gstat: String = String(graph.call("refresh"))
+				var gstat: String = str(graph.call("refresh"))
 				if vivant:
 					_log("[graphe] " + gstat + " graphe vivant branche sur le bus (missions).")
 				else:
@@ -1901,13 +1901,13 @@ func _send() -> void:
 			if perf == null:
 				_log("[perf] module absent : executez build_mandelkraft_perf.ps1 (valeurs natives conservees, 60 tours).")
 			elif parts.size() < 2:
-				_log(String(perf.call("describe")))
+				_log(str(perf.call("describe")))
 			else:
-				var perf_choice: String = String(parts[1]).to_lower()
+				var perf_choice: String = str(parts[1]).to_lower()
 				if perf_choice == "?" or perf_choice == "aide":
-					_log(String(perf.call("describe")))
+					_log(str(perf.call("describe")))
 				else:
-					_log("[perf] " + String(perf.call("set_mode", perf_choice)))
+					_log("[perf] " + str(perf.call("set_mode", perf_choice)))
 		"/img":
 			var img_mod_path: String = "res://addons/mandelkrafter/ai/tools/image_gen.gd"
 			if not ResourceLoader.exists(img_mod_path):
@@ -1917,10 +1917,10 @@ func _send() -> void:
 				var img_opts: Dictionary = {"path": img_out, "type": "noise", "width": 256, "height": 256, "seed": 0, "palette": "neon"}
 				var ip: int = 1
 				while ip < parts.size():
-					var kv: PackedStringArray = String(parts[ip]).split("=", false)
+					var kv: PackedStringArray = str(parts[ip]).split("=", false)
 					if kv.size() == 2:
-						var img_key: String = String(kv[0]).to_lower()
-						var img_val: String = String(kv[1])
+						var img_key: String = str(kv[0]).to_lower()
+						var img_val: String = str(kv[1])
 						if img_key == "type" or img_key == "palette":
 							img_opts[img_key] = img_val.to_lower()
 						elif img_key == "size":
@@ -1933,10 +1933,10 @@ func _send() -> void:
 				var img_gen: RefCounted = img_script.new()
 				var img_res: Dictionary = img_gen.call("generate", img_opts)
 				if not bool(img_res.get("ok", false)):
-					_log("[img] ERROR: " + String(img_res.get("error", "")))
+					_log("[img] ERROR: " + str(img_res.get("error", "")))
 				else:
-					_log("[img] image generee : " + String(img_res.get("path", "")) + " (" + str(img_res.get("width", 0)) + "x" + str(img_res.get("height", 0)) + ", type " + String(img_res.get("type", "")) + ", graine " + str(img_res.get("seed", 0)) + ")")
-					_show_image_preview(String(img_res.get("path", "")))
+					_log("[img] image generee : " + str(img_res.get("path", "")) + " (" + str(img_res.get("width", 0)) + "x" + str(img_res.get("height", 0)) + ", type " + str(img_res.get("type", "")) + ", graine " + str(img_res.get("seed", 0)) + ")")
+					_show_image_preview(str(img_res.get("path", "")))
 		"/diffview":
 			var dv_path: String = "res://addons/mandelkrafter/ai/ui/diff_view.gd"
 			if parts.size() < 3:
@@ -1944,8 +1944,8 @@ func _send() -> void:
 			elif not ResourceLoader.exists(dv_path):
 				_log("[diffview] module absent : executez build_mandelkraft_diffkit.ps1.")
 			else:
-				var dv_old: String = AICmd.resolve_path(String(parts[1]))
-				var dv_new: String = AICmd.resolve_path(String(parts[2]))
+				var dv_old: String = AICmd.resolve_path(str(parts[1]))
+				var dv_new: String = AICmd.resolve_path(str(parts[2]))
 				var dv_script: GDScript = load(dv_path)
 				var dv: Control = dv_script.new()
 				var dw: Window = Window.new()
@@ -1959,7 +1959,7 @@ func _send() -> void:
 				if bool(dv_res.get("ok", false)):
 					_log("[diffview] " + str(dv_res.get("common", 0)) + " ligne(s) commune(s), +" + str(dv_res.get("added", 0)) + " ajout(s), -" + str(dv_res.get("removed", 0)) + " suppression(s)")
 				else:
-					_log("[diffview] ERROR: " + String(dv_res.get("error", "")))
+					_log("[diffview] ERROR: " + str(dv_res.get("error", "")))
 		"/debug":
 			var dk_path: String = "res://addons/mandelkrafter/ai/tools/debug_kit.gd"
 			if not ResourceLoader.exists(dk_path):
@@ -1976,7 +1976,7 @@ func _send() -> void:
 				else:
 					for p in probs:
 						var pd: Dictionary = p
-						rep += String(pd.get("file", "?")) + " : " + String(pd.get("issues", "")) + "\n"
+						rep += str(pd.get("file", "?")) + " : " + str(pd.get("issues", "")) + "\n"
 				rep += "ram disponible : " + str(int(ram.get("disponible_mo", 0))) + " Mo, fps : " + str(int(ram.get("fps", 0))) + ", pid : " + str(int(ram.get("pid", 0)))
 				_show_text_window("diagnostic", rep)
 				_log("[debug] " + str(int(audit.get("files", 0))) + " script(s) verifie(s), " + str(probs.size()) + " probleme(s).")
@@ -1986,21 +1986,21 @@ func _send() -> void:
 				_log("[spell] module absent : executez build_mandelkraft_i18nkit.ps1.")
 			elif parts.size() < 2:
 				_log("usage : /spell res://fichier.gd | /spell add <mot> | /spell dico")
-			elif String(parts[1]).to_lower() == "add" and parts.size() > 2:
+			elif str(parts[1]).to_lower() == "add" and parts.size() > 2:
 				var sp_add: RefCounted = load(sp_path).new()
-				var add_res: Dictionary = sp_add.call("add_personal", String(parts[2]))
+				var add_res: Dictionary = sp_add.call("add_personal", str(parts[2]))
 				if bool(add_res.get("ok", false)):
-					_log("[spell] mot ajoute au dictionnaire personnel : " + String(add_res.get("mot", "")))
+					_log("[spell] mot ajoute au dictionnaire personnel : " + str(add_res.get("mot", "")))
 				else:
-					_log("[spell] ERROR: " + String(add_res.get("error", "")))
-			elif String(parts[1]).to_lower() == "dico":
+					_log("[spell] ERROR: " + str(add_res.get("error", "")))
+			elif str(parts[1]).to_lower() == "dico":
 				var sp_dico: RefCounted = load(sp_path).new()
-				_log("[spell] " + String(sp_dico.call("perso_summary")))
+				_log("[spell] " + str(sp_dico.call("perso_summary")))
 			else:
 				var sp: RefCounted = load(sp_path).new()
-				var sp_res: Dictionary = sp.call("check_file", AICmd.resolve_path(String(parts[1])))
+				var sp_res: Dictionary = sp.call("check_file", AICmd.resolve_path(str(parts[1])))
 				if not bool(sp_res.get("ok", false)):
-					_log("[spell] ERROR: " + String(sp_res.get("error", "")))
+					_log("[spell] ERROR: " + str(sp_res.get("error", "")))
 				else:
 					var sp_mots: Array = sp_res.get("mots", [])
 					if sp_mots.is_empty():
@@ -2009,11 +2009,11 @@ func _send() -> void:
 						var sp_rep: String = "[spell] " + str(sp_mots.size()) + " mot(s) inconnu(s) :\n"
 						for sm in sp_mots:
 							var smd: Dictionary = sm
-							var sugg: PackedStringArray = sp.call("suggest", String(smd.get("mot", "")), 3)
+							var sugg: PackedStringArray = sp.call("suggest", str(smd.get("mot", "")), 3)
 							var sugg_txt: String = ""
 							for s in sugg:
-								sugg_txt += String(s) + " "
-							sp_rep += "ligne " + str(int(smd.get("ligne", 0))) + " : " + String(smd.get("mot", "")) + " (suggestions : " + sugg_txt + ")\n"
+								sugg_txt += str(s) + " "
+							sp_rep += "ligne " + str(int(smd.get("ligne", 0))) + " : " + str(smd.get("mot", "")) + " (suggestions : " + sugg_txt + ")\n"
 						_show_text_window("orthographe", sp_rep)
 						_log("[spell] " + str(sp_mots.size()) + " mot(s) inconnu(s), details dans la fenetre.")
 		"/prefs":
@@ -2025,13 +2025,13 @@ func _send() -> void:
 				_log("[patchvis] module absent : executez build_mandelkraft_diffkit.ps1.")
 			else:
 				var pv_kit: RefCounted = load("res://addons/mandelkrafter/ai/tools/patch_kit.gd").new()
-				var pv_res: Dictionary = pv_kit.call("preview", AICmd.resolve_path(String(parts[1])), FileAccess.get_file_as_string(AICmd.resolve_path(String(parts[2]))))
+				var pv_res: Dictionary = pv_kit.call("preview", AICmd.resolve_path(str(parts[1])), FileAccess.get_file_as_string(AICmd.resolve_path(str(parts[2]))))
 				if not bool(pv_res.get("ok", false)):
-					_log("[patchvis] ERROR: " + String(pv_res.get("error", "")))
+					_log("[patchvis] ERROR: " + str(pv_res.get("error", "")))
 				else:
 					var pv_tmp: String = AICmd.resolve_path("user://tmp_patch_preview.txt")
 					var wf: FileAccess = FileAccess.open(pv_tmp, FileAccess.WRITE)
-					wf.store_string(String(pv_res.get("texte", "")))
+					wf.store_string(str(pv_res.get("texte", "")))
 					wf.close()
 					var dv_path: String = "res://addons/mandelkrafter/ai/ui/diff_view.gd"
 					if not ResourceLoader.exists(dv_path):
@@ -2045,41 +2045,41 @@ func _send() -> void:
 						pv_dv.set_anchors_preset(Control.PRESET_FULL_RECT)
 						add_child(pw)
 						pw.popup_centered()
-						var pv_view: Dictionary = pv_dv.call("setup", AICmd.resolve_path(String(parts[1])), pv_tmp)
+						var pv_view: Dictionary = pv_dv.call("setup", AICmd.resolve_path(str(parts[1])), pv_tmp)
 						if bool(pv_view.get("ok", false)):
 							_log("[patchvis] +" + str(int(pv_res.get("added", 0))) + " ajout(s), -" + str(int(pv_res.get("removed", 0))) + " suppression(s) - aucune ecriture effectuee (TOOL apply_unified pour appliquer)")
 						else:
-							_log("[patchvis] ERROR: " + String(pv_view.get("error", "")))
+							_log("[patchvis] ERROR: " + str(pv_view.get("error", "")))
 					DirAccess.remove_absolute(pv_tmp)
 		"/plan":
 			var tb_path: String = "res://addons/mandelkrafter/ai/core/task_board.gd"
 			if not ResourceLoader.exists(tb_path):
 				_log("[plan] module absent : executez build_mandelkraft_schedkit.ps1.")
-			elif parts.size() >= 3 and String(parts[1]).to_lower() == "add":
+			elif parts.size() >= 3 and str(parts[1]).to_lower() == "add":
 				var tb_add: RefCounted = load(tb_path).new()
 				var add_res: Dictionary = tb_add.call("add_task", txt.substr(txt.find("add") + 4))
 				if bool(add_res.get("ok", false)):
 					_log("[plan] tache ajoutee (" + str(int(add_res.get("total", 0))) + " au total).")
 				else:
-					_log("[plan] ERROR: " + String(add_res.get("error", "")))
-			elif parts.size() >= 3 and String(parts[1]).to_lower() == "done":
+					_log("[plan] ERROR: " + str(add_res.get("error", "")))
+			elif parts.size() >= 3 and str(parts[1]).to_lower() == "done":
 				var tb_done: RefCounted = load(tb_path).new()
 				var done_res: Dictionary = tb_done.call("set_done", int(parts[2]), true)
 				if bool(done_res.get("ok", false)):
-					_log("[plan] " + String(tb_done.call("summary")))
+					_log("[plan] " + str(tb_done.call("summary")))
 				else:
-					_log("[plan] ERROR: " + String(done_res.get("error", "")))
-			elif parts.size() >= 2 and String(parts[1]).to_lower() == "clear":
+					_log("[plan] ERROR: " + str(done_res.get("error", "")))
+			elif parts.size() >= 2 and str(parts[1]).to_lower() == "clear":
 				var tb_clr: RefCounted = load(tb_path).new()
 				var clr_res: Dictionary = tb_clr.call("remove_done")
 				if bool(clr_res.get("ok", false)):
 					_log("[plan] " + str(int(clr_res.get("retirees", 0))) + " tache(s) terminee(s) retiree(s).")
 				else:
-					_log("[plan] ERROR: " + String(clr_res.get("error", "")))
+					_log("[plan] ERROR: " + str(clr_res.get("error", "")))
 			else:
 				var tb: RefCounted = load(tb_path).new()
 				var tl: Dictionary = tb.call("list_tasks")
-				var tl_rep: String = "plan de taches\nobjectif : " + String(tl.get("objectif", "(aucun)")) + "\n"
+				var tl_rep: String = "plan de taches\nobjectif : " + str(tl.get("objectif", "(aucun)")) + "\n"
 				var tidx: int = 0
 				for t in tl.get("taches", []):
 					tidx += 1
@@ -2087,16 +2087,16 @@ func _send() -> void:
 					var tmark: String = "[ ]"
 					if bool(td.get("fait", false)):
 						tmark = "[x]"
-					tl_rep += tmark + " " + str(tidx) + ". " + String(td.get("texte", "")) + "\n"
+					tl_rep += tmark + " " + str(tidx) + ". " + str(td.get("texte", "")) + "\n"
 				if tidx == 0:
 					tl_rep += "(plan vide : l agent depose sa decomposition via TOOL plan_set)"
 				_show_text_window("plan de taches", tl_rep)
-				_log("[plan] " + String(tb.call("summary")))
+				_log("[plan] " + str(tb.call("summary")))
 		"/snip":
 			var sv_path: String = "res://addons/mandelkrafter/ai/tools/snip_vault.gd"
 			if not ResourceLoader.exists(sv_path):
 				_log("[snip] module absent : executez build_mandelkraft_promptkit.ps1.")
-			elif parts.size() >= 3 and String(parts[1]).to_lower() == "search":
+			elif parts.size() >= 3 and str(parts[1]).to_lower() == "search":
 				var sv_s: RefCounted = load(sv_path).new()
 				var s_res: Dictionary = sv_s.call("search", txt.substr(txt.find("search") + 7))
 				if bool(s_res.get("ok", false)):
@@ -2107,23 +2107,23 @@ func _send() -> void:
 						_show_text_window("snippets - recherche", "\n".join(PackedStringArray(found)))
 						_log("[snip] " + str(found.size()) + " resultat(s).")
 				else:
-					_log("[snip] ERROR: " + String(s_res.get("error", "")))
+					_log("[snip] ERROR: " + str(s_res.get("error", "")))
 			elif parts.size() >= 2:
 				var sv_g: RefCounted = load(sv_path).new()
 				var g_res: Dictionary = sv_g.call("get_snippet", txt.substr(txt.find("snip") + 5))
 				if bool(g_res.get("ok", false)):
 					var sn: Dictionary = g_res.get("snippet", {})
-					var sn_rep: String = "[" + String(sn.get("nom", "")) + "] tags : " + ",".join(PackedStringArray(sn.get("tags", []))) + " (" + String(sn.get("date", "")) + ")\n\n" + String(sn.get("code", ""))
-					_show_text_window("snippet : " + String(sn.get("nom", "")), sn_rep)
+					var sn_rep: String = "[" + str(sn.get("nom", "")) + "] tags : " + ",".join(PackedStringArray(sn.get("tags", []))) + " (" + str(sn.get("date", "")) + ")\n\n" + str(sn.get("code", ""))
+					_show_text_window("snippet : " + str(sn.get("nom", "")), sn_rep)
 				else:
-					_log("[snip] ERROR: " + String(g_res.get("error", "")))
+					_log("[snip] ERROR: " + str(g_res.get("error", "")))
 			else:
 				var sv: RefCounted = load(sv_path).new()
 				var sl: Dictionary = sv.call("list_all")
 				var sl_rep: String = "bibliotheque de snippets\n"
 				for it in sl.get("snippets", []):
 					var itd: Dictionary = it
-					sl_rep += "- " + String(itd.get("nom", "")) + " (" + str(int(itd.get("lignes", 0))) + " ligne(s), tags : " + ",".join(PackedStringArray(itd.get("tags", []))) + ")\n"
+					sl_rep += "- " + str(itd.get("nom", "")) + " (" + str(int(itd.get("lignes", 0))) + " ligne(s), tags : " + ",".join(PackedStringArray(itd.get("tags", []))) + ")\n"
 				if sl_rep.ends_with("bibliotheque de snippets\n"):
 					sl_rep += "(coffre vide : TOOL snip_add nom=... tags=... + bloc de code)"
 				_show_text_window("bibliotheque de snippets", sl_rep)
@@ -2131,17 +2131,17 @@ func _send() -> void:
 		"/hist":
 			if cmd_hist == null:
 				_log("[hist] module absent : executez build_mandelkraft_historykit.ps1.")
-			elif parts.size() >= 2 and String(parts[1]).to_lower() == "clear":
+			elif parts.size() >= 2 and str(parts[1]).to_lower() == "clear":
 				var hc_res: Dictionary = cmd_hist.call("clear")
 				if bool(hc_res.get("ok", false)):
 					_log("[hist] " + str(int(hc_res.get("effacees", 0))) + " entree(s) effacee(s).")
 				else:
-					_log("[hist] ERROR: " + String(hc_res.get("error", "")))
+					_log("[hist] ERROR: " + str(hc_res.get("error", "")))
 			else:
 				var h_entries: Array = cmd_hist.call("list_entries")
 				var h_rep: String = "historique des commandes (" + str(h_entries.size()) + " entree(s))\n"
 				for he in h_entries:
-					h_rep += "- " + String(he) + "\n"
+					h_rep += "- " + str(he) + "\n"
 				if h_entries.is_empty():
 					h_rep += "(historique vide)"
 				_show_text_window("historique des commandes", h_rep)
@@ -2154,7 +2154,7 @@ func _send() -> void:
 				var st: Dictionary = cs_node.call("get_state")
 				var s_rep: String = "etat global (" + str(st.size()) + " cle(s))\n"
 				for k in st.keys():
-					s_rep += "- " + String(k) + " = " + str(st[k]) + "\n"
+					s_rep += "- " + str(k) + " = " + str(st[k]) + "\n"
 				if st.is_empty():
 					s_rep += "(etat vide)"
 				_show_text_window("etat global (CoreStore)", s_rep)
@@ -2164,18 +2164,18 @@ func _send() -> void:
 			elif not bool(undo_mgr.call("can_undo")):
 				_log("[undo] rien a annuler.")
 			else:
-				_log("[undo] annule : " + String(undo_mgr.call("undo")))
+				_log("[undo] annule : " + str(undo_mgr.call("undo")))
 		"/redo":
 			if undo_mgr == null:
 				_log("[redo] module absent : executez build_mandelkraft_mandelkraft.ps1.")
 			elif not bool(undo_mgr.call("can_redo")):
 				_log("[redo] rien a retablir.")
 			else:
-				_log("[redo] retabli : " + String(undo_mgr.call("redo")))
+				_log("[redo] retabli : " + str(undo_mgr.call("redo")))
 		"/watch":
 			if code_watch == null:
 				_log("[watch] module absent : executez build_mandelkraft_mandelkraft.ps1.")
-			elif parts.size() >= 2 and String(parts[1]).to_lower() == "off":
+			elif parts.size() >= 2 and str(parts[1]).to_lower() == "off":
 				watch_active = false
 				watch_timer.stop()
 				_log("[watch] surveillance arretree.")
@@ -2225,20 +2225,20 @@ func _send() -> void:
 					_log("[tour] visite guidee lancee (" + str(tg.call("step_count")) + " etapes).")
 				else:
 					tg.queue_free()
-					_log("[tour] ERROR: " + String(setup_res.get("error", "")))
+					_log("[tour] ERROR: " + str(setup_res.get("error", "")))
 		"/boot":
 			if boot == null:
 				_log("[boot] module absent : executez build_mandelkraft_bootkit.ps1.")
 			else:
 				var echecs_boot: int = int(boot.call("run"))
 				_log("[boot] sequence de demarrage : " + str(int(boot.call("step_count"))) + " etapes, " + str(echecs_boot) + " echec(s).")
-				_show_text_window("sequence de demarrage", String(boot.call("get_report")))
+				_show_text_window("sequence de demarrage", str(boot.call("get_report")))
 		"/telem":
 			if tele == null:
 				_log("[telem] module absent : executez build_mandelkraft_telemkit.ps1.")
 			else:
 				tele.call("record", "fps", float(Engine.get_frames_per_second()))
-				_show_text_window("telemetrie", String(tele.call("report")))
+				_show_text_window("telemetrie", str(tele.call("report")))
 				_log("[telem] instantane affiche (" + str(int(tele.call("count", "fps"))) + " echantillon(s) fps).")
 		"/assets":
 			var al_path: String = "res://addons/mandelkrafter/ai/tools/asset_linker.gd"
@@ -2248,12 +2248,12 @@ func _send() -> void:
 				var al: RefCounted = load(al_path).new()
 				var proj_as: String = "projet_courant"
 				if parts.size() > 1:
-					proj_as = String(parts[1])
+					proj_as = str(parts[1])
 				var liste_as: Array = al.call("list_assets", proj_as)
 				var rep_as: String = "actifs de " + proj_as + " (" + str((liste_as as Array).size()) + ") :\n"
 				for e_as in liste_as:
 					var ed_as: Dictionary = e_as
-					rep_as += "- " + String(ed_as.get("nom", "?")) + " -> " + String(ed_as.get("fichier", "?")) + " (empreinte " + String(ed_as.get("empreinte", "")).substr(0, 12) + "...)\n"
+					rep_as += "- " + str(ed_as.get("nom", "?")) + " -> " + str(ed_as.get("fichier", "?")) + " (empreinte " + str(ed_as.get("empreinte", "")).substr(0, 12) + "...)\n"
 				_show_text_window("actifs du workspace", rep_as)
 				_log("[assets] " + str((liste_as as Array).size()) + " actif(s) listes pour " + proj_as + ".")
 		"/proof":
@@ -2270,7 +2270,7 @@ func _send() -> void:
 					var etat_pf: String = "OK"
 					if not bool(e_pf.get("ok", false)):
 						etat_pf = "ECHEC"
-					rep_pf += "- [" + etat_pf + "] " + String(e_pf.get("empreinte", "?")).substr(0, 24) + " (" + String(e_pf.get("date", "?")) + ") " + String(e_pf.get("message", "")) + "\n"
+					rep_pf += "- [" + etat_pf + "] " + str(e_pf.get("empreinte", "?")).substr(0, 24) + " (" + str(e_pf.get("date", "?")) + ") " + str(e_pf.get("message", "")) + "\n"
 					i_pf += 1
 				_show_text_window("boucle de preuve", rep_pf)
 				_log("[proof] " + str(int(s_pf.get("essais", 0))) + " essai(s), " + str(int(s_pf.get("en_alternative", 0))) + " empreinte(s) en alternative.")
@@ -2293,7 +2293,7 @@ func _send() -> void:
 				var rep_pr: String = "bibliotheque de prompts versionnes (" + str((liste_pr as Array).size()) + " role(s)) :\n"
 				for e_pr in liste_pr:
 					var ed_pr: Dictionary = e_pr
-					rep_pr += "- " + String(ed_pr.get("role", "?")) + " v" + str(int(ed_pr.get("version", 0))) + " (" + str(int(ed_pr.get("taille", 0))) + " car, " + String(ed_pr.get("date", "?")) + ")\n"
+					rep_pr += "- " + str(ed_pr.get("role", "?")) + " v" + str(int(ed_pr.get("version", 0))) + " (" + str(int(ed_pr.get("taille", 0))) + " car, " + str(ed_pr.get("date", "?")) + ")\n"
 				_show_text_window("prompts versionnes", rep_pr)
 				_log("[prompts] " + str((liste_pr as Array).size()) + " role(s) versionne(s).")
 		"/tools":
@@ -2302,7 +2302,7 @@ func _send() -> void:
 				_log("[tools] module absent : executez build_mandelkraft_toolregistry.ps1.")
 			else:
 				var tr: RefCounted = load(tr_path).call("shared")
-				_show_text_window("registre des outils", String(tr.call("catalog_for_prompt")))
+				_show_text_window("registre des outils", str(tr.call("catalog_for_prompt")))
 				_log("[tools] catalogue affiche (" + str(int(tr.call("count"))) + " outil(s)).")
 		"/vault":
 			var ck_path: String = "res://addons/mandelkrafter/ai/core/crypto_kit.gd"
@@ -2313,7 +2313,7 @@ func _send() -> void:
 				var noms_vk: Array = ck.call("list_secrets")
 				var rep_vk: String = "coffre chiffre (AES 256, user://ia/vault/) : " + str((noms_vk as Array).size()) + " secret(s)\n"
 				for n_vk in noms_vk:
-					rep_vk += "- " + String(n_vk) + "\n"
+					rep_vk += "- " + str(n_vk) + "\n"
 				rep_vk += "les valeurs ne sont jamais stockees ni affichees en clair."
 				_show_text_window("coffre chiffre", rep_vk)
 				_log("[vault] " + str((noms_vk as Array).size()) + " secret(s) dans le coffre.")
@@ -2324,12 +2324,12 @@ func _send() -> void:
 				var nom_bn: String = parts[1]
 				var r_bn: Dictionary = bench.call("run", nom_bn)
 				if not bool(r_bn.get("ok", false)):
-					_log("[bench] ERROR: " + String(r_bn.get("error", "")))
+					_log("[bench] ERROR: " + str(r_bn.get("error", "")))
 				else:
-					_show_text_window("banc de performances", String(bench.call("report")))
+					_show_text_window("banc de performances", str(bench.call("report")))
 					_log("[bench] " + nom_bn + " : moy " + str(r_bn.get("moy_us", 0.0)) + " us.")
 			else:
-				_show_text_window("banc de performances", String(bench.call("report")))
+				_show_text_window("banc de performances", str(bench.call("report")))
 				_log("[bench] rapport affiche (" + str(int(bench.call("count"))) + " banc(s) enregistre(s)).")
 		"/theme":
 			var tm2_path: String = "res://addons/mandelkrafter/ai/ui/theme_manager.gd"
@@ -2342,7 +2342,7 @@ func _send() -> void:
 				var tm3: RefCounted = load(tm2_path).call("shared")
 				var r_th2: Dictionary = tm3.call("apply", self, parts[1])
 				if not bool(r_th2.get("ok", false)):
-					_log("[theme] ERROR: " + String(r_th2.get("error", "")))
+					_log("[theme] ERROR: " + str(r_th2.get("error", "")))
 				else:
 					var pk2_path: String = "res://addons/mandelkrafter/ai/core/prefs_kit.gd"
 					if ResourceLoader.exists(pk2_path):
@@ -2360,14 +2360,14 @@ func _send() -> void:
 					racine_doc = parts[1]
 				var r_doc: Dictionary = de2.call("extract_dir", racine_doc, 4)
 				if not bool(r_doc.get("ok", false)):
-					_log("[doc] ERROR: " + String(r_doc.get("error", "")))
+					_log("[doc] ERROR: " + str(r_doc.get("error", "")))
 				else:
 					var docs_doc: Dictionary = r_doc.get("docs", {})
 					var rep_doc: String = "documentation extraite : " + str(int(r_doc.get("fichiers", 0))) + " fichier(s)\n"
 					for ch_doc in docs_doc:
 						var dd_doc: Dictionary = docs_doc[ch_doc]
 						var noms_md: Array = dd_doc.get("methodes", [])
-						rep_doc += "- " + String(ch_doc) + " : " + String(dd_doc.get("classe", "(sans classe)")) + ", " + str((noms_md as Array).size()) + " methode(s)\n"
+						rep_doc += "- " + str(ch_doc) + " : " + str(dd_doc.get("classe", "(sans classe)")) + ", " + str((noms_md as Array).size()) + " methode(s)\n"
 					_show_text_window("documentation des scripts", rep_doc)
 					_log("[doc] " + str(int(r_doc.get("fichiers", 0))) + " fichier(s) documente(s).")
 		"/purge":
@@ -2396,9 +2396,9 @@ func _send() -> void:
 				var wg2: RefCounted = load(wg2_path).new()
 				var r_iso: Dictionary = wg2.call("check_write", parts[1], parts[2])
 				if not bool(r_iso.get("ok", false)):
-					_log("[iso] REFUS : " + String(r_iso.get("error", "")))
+					_log("[iso] REFUS : " + str(r_iso.get("error", "")))
 				else:
-					_log("[iso] chemin confine : " + String(r_iso.get("chemin", "")))
+					_log("[iso] chemin confine : " + str(r_iso.get("chemin", "")))
 		"/webhook":
 			var hw3_path: String = "res://addons/mandelkrafter/ai/net/health_webhook.gd"
 			if not ResourceLoader.exists(hw3_path):
@@ -2409,7 +2409,7 @@ func _send() -> void:
 					var events_wh: Array = parts[4].split(",", false)
 					var r_wh: Dictionary = hw3.call("register", parts[2], parts[3], events_wh)
 					if not bool(r_wh.get("ok", false)):
-						_log("[webhook] ERROR: " + String(r_wh.get("error", "")))
+						_log("[webhook] ERROR: " + str(r_wh.get("error", "")))
 					else:
 						_log("[webhook] " + parts[2] + " abonne avec succes.")
 				elif parts.size() >= 3 and parts[1] == "notify":
@@ -2419,7 +2419,7 @@ func _send() -> void:
 					var noms_wh: Array = hw3.call("list_webhooks")
 					var rep_wh: String = "webhooks de sante des deploiements (" + str((noms_wh as Array).size()) + ")\n"
 					for n_wh in noms_wh:
-						rep_wh += "- " + String(n_wh) + "\n"
+						rep_wh += "- " + str(n_wh) + "\n"
 					rep_wh += "usage : /webhook add <nom> <url> <events> | /webhook notify <evenement>"
 					_show_text_window("webhooks de sante", rep_wh)
 					_log("[webhook] " + str((noms_wh as Array).size()) + " webhook(s) enregistre(s).")
@@ -2435,24 +2435,24 @@ func _send() -> void:
 					cible_gl = parts[1]
 				if cible_gl == "":
 					var r_dir_gl: Dictionary = gl2.call("lint_dir", "res://addons/mandelkrafter/ai", 6)
-					_show_text_window("analyse statique addons/mandelkrafter/ai", String(gl2.call("report", r_dir_gl)))
+					_show_text_window("analyse statique addons/mandelkrafter/ai", str(gl2.call("report", r_dir_gl)))
 					_log("[lint] " + str(int(r_dir_gl.get("problemes", 0))) + " probleme(s) sur " + str(int(r_dir_gl.get("fichiers", 0))) + " fichier(s).")
 				else:
 					var chemin_gl2: String = cible_gl
 					if not chemin_gl2.begins_with("res://") and not chemin_gl2.begins_with("user://"):
 						chemin_gl2 = "res://" + chemin_gl2
 					var r_gl2: Dictionary = gl2.call("lint_file", chemin_gl2)
-					_show_text_window("analyse statique : " + chemin_gl2, String(gl2.call("report", r_gl2)))
+					_show_text_window("analyse statique : " + chemin_gl2, str(gl2.call("report", r_gl2)))
 					if bool(r_gl2.get("ok", false)):
 						_log("[lint] " + str((r_gl2.get("problemes", []) as Array).size()) + " probleme(s) dans " + chemin_gl2)
 					else:
-						_log("[lint] ERROR: " + String(r_gl2.get("error", "")))
+						_log("[lint] ERROR: " + str(r_gl2.get("error", "")))
 		"/tokens":
 			## v6.24 : estimation du budget de contexte (monolithe tokenkit).
 			if budget_ctx == null:
 				_log("[tokens] module absent : executez build_mandelkraft_budgetkit.ps1.")
 			elif parts.size() < 2:
-				_show_text_window("budget de contexte", String(budget_ctx.call("report")))
+				_show_text_window("budget de contexte", str(budget_ctx.call("report")))
 			else:
 				var texte_tk2: String = txt.substr(8).strip_edges()
 				var nb_tk2: int = int(budget_ctx.call("estimate_tokens", texte_tk2))
@@ -2471,7 +2471,7 @@ func _send() -> void:
 				vb2.call("register", "qwen2.5-coder:1.5b", 1.5, 4)
 				vb2.call("register", "qwen2.5-coder:3b", 3.0, 4)
 				vb2.call("register", "qwen2.5-coder:7b", 7.0, 8)
-				_show_text_window("budget VRAM des modeles locaux", String(vb2.call("report", 2048)))
+				_show_text_window("budget VRAM des modeles locaux", str(vb2.call("report", 2048)))
 				_log("[vram] estimation pour une carte video de 2 Go (budget 1840 Mo).")
 		"/ast":
 			## v6.25 : analyse structurelle (arbre d indentations) d un script
@@ -2486,7 +2486,7 @@ func _send() -> void:
 				else:
 					var ast_u: RefCounted = load(ast_u_path).new()
 					var r_ast_u: Dictionary = ast_u.call("check_file", cible_ast)
-					_show_text_window("analyse structurelle : " + cible_ast, String(ast_u.call("report", r_ast_u)))
+					_show_text_window("analyse structurelle : " + cible_ast, str(ast_u.call("report", r_ast_u)))
 		"/history":
 			## v6.26 : versions horodatees d un fichier (monolithe historykit).
 			var hk_path: String = "res://addons/mandelkrafter/ai/tools/history_store.gd"
@@ -2516,20 +2516,20 @@ func _send() -> void:
 				_log("usage : /csv <res://chemin/fichier.csv> [delimiteur]")
 			else:
 				var ck_u: RefCounted = load(ck_u_path).new()
-				var ck_f: FileAccess = FileAccess.open(String(parts[1]), FileAccess.READ)
+				var ck_f: FileAccess = FileAccess.open(str(parts[1]), FileAccess.READ)
 				if ck_f == null:
-					_log("[csv] fichier illisible : " + String(parts[1]))
+					_log("[csv] fichier illisible : " + str(parts[1]))
 				else:
 					var ck_delim_u: String = ","
 					if parts.size() > 2:
-						ck_delim_u = String(parts[2])
+						ck_delim_u = str(parts[2])
 					var ck_r_u: Dictionary = ck_u.call("parse", ck_f.get_as_text(), ck_delim_u)
 					ck_f.close()
 					if bool(ck_r_u.get("ok", false)):
 						_log("[csv] " + str(int(ck_r_u.get("nb_lignes", 0))) + " ligne(s) parsees.")
-						_show_text_window("csv : " + String(parts[1]), JSON.stringify(ck_r_u.get("lignes", [])))
+						_show_text_window("csv : " + str(parts[1]), JSON.stringify(ck_r_u.get("lignes", [])))
 					else:
-						_log("[csv] ERROR: " + String(ck_r_u.get("error", "")))
+						_log("[csv] ERROR: " + str(ck_r_u.get("error", "")))
 		"/quota":
 			## v6.26 : quotas d appels fenetre glissante (monolithe quotakit).
 			var ql_u_path: String = "res://addons/mandelkrafter/ai/core/rate_limiter.gd"
@@ -2543,8 +2543,8 @@ func _send() -> void:
 				else:
 					var ql_lignes: Array = []
 					for qc in ql_cats:
-						var qcd: Dictionary = ql_u.call("usage", String(qc))
-						ql_lignes.append(String(qc) + " : minute " + str(int(qcd.get("minute", 0))) + "/" + str(int(qcd.get("max_minute", 0))) + ", heure " + str(int(qcd.get("heure", 0))) + "/" + str(int(qcd.get("max_heure", 0))))
+						var qcd: Dictionary = ql_u.call("usage", str(qc))
+						ql_lignes.append(str(qc) + " : minute " + str(int(qcd.get("minute", 0))) + "/" + str(int(qcd.get("max_minute", 0))) + ", heure " + str(int(qcd.get("heure", 0))) + "/" + str(int(qcd.get("max_heure", 0))))
 					_show_text_window("quotas d appels", "\n".join(ql_lignes))
 		"/marks":
 			## v6.26 : signets annotes (monolithe bookmarkkit).
@@ -2560,7 +2560,7 @@ func _send() -> void:
 					var bm_lignes: Array = []
 					for bi in bm_items:
 						var bid: Dictionary = bi as Dictionary
-						bm_lignes.append(String(bid.get("chemin", "")) + ":" + str(int(bid.get("ligne", 0))) + " - " + String(bid.get("note", "")))
+						bm_lignes.append(str(bid.get("chemin", "")) + ":" + str(int(bid.get("ligne", 0))) + " - " + str(bid.get("note", "")))
 					_show_text_window("signets (" + str(bm_items.size()) + ")", "\n".join(bm_lignes))
 		"/metrics":
 			## v6.26 : metriques d activite de l IDE (monolithe telemkit, fusion v6.33).
@@ -2570,7 +2570,7 @@ func _send() -> void:
 			else:
 				var ms_u: RefCounted = load(ms_u_path).new()
 				ms_u.call("reload")
-				var ms_txt: String = String(ms_u.call("report"))
+				var ms_txt: String = str(ms_u.call("report"))
 				_log("[metrics] " + ms_txt.replace(" ; ", " | "))
 				_show_text_window("metriques d activite", ms_txt)
 		"/schema":
@@ -2580,7 +2580,7 @@ func _send() -> void:
 				_log("[schema] module absent : executez build_mandelkraft_validator.ps1.")
 			else:
 				var sk_u: RefCounted = load(sk_u_path).new()
-				var sk_txt: String = String(sk_u.call("report"))
+				var sk_txt: String = str(sk_u.call("report"))
 				_log("[schema] " + sk_txt.replace(" ; ", " | "))
 				_show_text_window("schemas json", sk_txt)
 		"/fsm":
@@ -2590,13 +2590,13 @@ func _send() -> void:
 				_log("[fsm] module absent : executez build_mandelkraft_missionkit.ps1.")
 			else:
 				var fk_u: RefCounted = load(fk_u_path).new()
-				var fk_txt: String = String(fk_u.call("report"))
+				var fk_txt: String = str(fk_u.call("report"))
 				_log("[fsm] " + fk_txt.replace(" ; ", " | "))
 				var fk_h: Array = fk_u.call("history")
 				var fk_lignes: Array = []
 				for fh in fk_h:
 					var fhd: Dictionary = fh as Dictionary
-					fk_lignes.append(String(fhd.get("de", "")) + " -> " + String(fhd.get("vers", "")) + " (" + String(fhd.get("mission", "")) + ")")
+					fk_lignes.append(str(fhd.get("de", "")) + " -> " + str(fhd.get("vers", "")) + " (" + str(fhd.get("mission", "")) + ")")
 				_show_text_window("etats de mission", fk_txt + "\n" + "\n".join(fk_lignes))
 		"/build":
 			## v6.27 : builds de production headless (monolithe buildkit).
@@ -2607,11 +2607,11 @@ func _send() -> void:
 				var bk_u: RefCounted = load(bk_u_path).new()
 				if parts.size() > 2:
 					_log("[build] build headless en cours (bloquant, quelques minutes)...")
-					var bk_r: Dictionary = bk_u.call("build_release", String(parts[1]), String(parts[2]))
+					var bk_r: Dictionary = bk_u.call("build_release", str(parts[1]), str(parts[2]))
 					if bool(bk_r.get("ok", false)):
-						_log("[build] OK : " + String(bk_r.get("chemin", "")) + " (" + str(int(bk_r.get("octets", 0))) + " octets, " + str(int(bk_r.get("duree_s", 0))) + " s)")
+						_log("[build] OK : " + str(bk_r.get("chemin", "")) + " (" + str(int(bk_r.get("octets", 0))) + " octets, " + str(int(bk_r.get("duree_s", 0))) + " s)")
 					else:
-						_log("[build] ERROR: " + String(bk_r.get("error", "")))
+						_log("[build] ERROR: " + str(bk_r.get("error", "")))
 				else:
 					var bk_lp: Dictionary = bk_u.call("list_presets")
 					if bool(bk_lp.get("ok", false)):
@@ -2622,7 +2622,7 @@ func _send() -> void:
 							_log("[build] presets : " + ", ".join(bk_presets))
 							_log("usage : /build <preset> <fichier_destination>")
 					else:
-						_log("[build] ERROR: " + String(bk_lp.get("error", "")))
+						_log("[build] ERROR: " + str(bk_lp.get("error", "")))
 		"/imports":
 			## v6.27 : cache des metadonnees d importation (monolithe importkit).
 			var ik_u_path: String = "res://addons/mandelkrafter/ai/tools/import_cache.gd"
@@ -2631,7 +2631,7 @@ func _send() -> void:
 			else:
 				var ik_u: RefCounted = load(ik_u_path).new()
 				ik_u.call("reload")
-				var ik_txt: String = String(ik_u.call("report"))
+				var ik_txt: String = str(ik_u.call("report"))
 				_log("[imports] " + ik_txt.replace(" ; ", " | "))
 				var ik_stale: Array = ik_u.call("stale")
 				if ik_stale.is_empty():
@@ -2646,13 +2646,13 @@ func _send() -> void:
 				_log("[crash] module absent : executez build_mandelkraft_crashkit.ps1.")
 			else:
 				var ck2_u: RefCounted = load(ck2_u_path).new()
-				var ck2_txt: String = String(ck2_u.call("report"))
+				var ck2_txt: String = str(ck2_u.call("report"))
 				_log("[crash] " + ck2_txt.replace(" ; ", " | "))
 				var ck2_anos: Array = ck2_u.call("anomalies")
 				var ck2_lignes: Array = [ck2_txt]
 				for ca in ck2_anos:
 					var cad: Dictionary = ca as Dictionary
-					ck2_lignes.append("[" + String(cad.get("type", "")) + "] " + String(cad.get("detail", "")))
+					ck2_lignes.append("[" + str(cad.get("type", "")) + "] " + str(cad.get("detail", "")))
 				_show_text_window("etat critique", "\n".join(ck2_lignes))
 		"/env":
 			## v6.28 : diagnostic d environnement (module debug depuis v6.39).
@@ -2663,7 +2663,7 @@ func _send() -> void:
 				var ec_u: RefCounted = load(ec_u_path).new()
 				_log("[env] diagnostic en cours...")
 				var ec_r: Dictionary = ec_u.call("run_all")
-				var ec_txt: String = String(ec_u.call("report", ec_r))
+				var ec_txt: String = str(ec_u.call("report", ec_r))
 				if not bool(ec_r.get("ok", false)):
 					_log("[env] ERROR: " + str(int(ec_r.get("echecs", 0))) + " verification(s) en echec.")
 				else:
@@ -2678,11 +2678,11 @@ func _send() -> void:
 				_log("[pack] usage : /pack <dossier_source> <archive.zip> <nom_mod>")
 			else:
 				var pk_u: RefCounted = load(pk_u_path).new()
-				var pk_r: Dictionary = pk_u.call("pack", String(parts[1]), String(parts[2]), String(parts[3]))
+				var pk_r: Dictionary = pk_u.call("pack", str(parts[1]), str(parts[2]), str(parts[3]))
 				if bool(pk_r.get("ok", false)):
-					_log("[pack] OK : " + String(parts[2]) + " (" + str(int(pk_r.get("fichiers", 0))) + " fichiers, " + str(int(pk_r.get("octets", 0))) + " octets, integrite verifiee).")
+					_log("[pack] OK : " + str(parts[2]) + " (" + str(int(pk_r.get("fichiers", 0))) + " fichiers, " + str(int(pk_r.get("octets", 0))) + " octets, integrite verifiee).")
 				else:
-					_log("[pack] ERROR: " + String(pk_r.get("error", "")))
+					_log("[pack] ERROR: " + str(pk_r.get("error", "")))
 		"/rollback":
 			## v6.28 : instantanes et retour arriere (monolithe rollbackkit).
 			var rb_u_path: String = "res://addons/mandelkrafter/ai/core/rollback_store.gd"
@@ -2690,7 +2690,7 @@ func _send() -> void:
 				_log("[rollback] module absent : executez build_mandelkraft_rollbackkit.ps1.")
 			else:
 				var rb_u: RefCounted = load(rb_u_path).new()
-				var rb_txt: String = String(rb_u.call("report"))
+				var rb_txt: String = str(rb_u.call("report"))
 				_log("[rollback] " + rb_txt.replace(" ; ", " | "))
 				_log("[rollback] usage agent : TOOL rollback_snapshot chemin=<fichier> AVANT modification, rollback_restore apres 3 essais en echec.")
 				_show_text_window("rollback", rb_txt)
@@ -2703,10 +2703,10 @@ func _send() -> void:
 				var sw_u: RefCounted = load(sw_u_path).new()
 				var sw_r: Dictionary = sw_u.call("warm_sync")
 				if not bool(sw_r.get("ok", false)):
-					_log("[shaders] ERROR: " + String(sw_r.get("error", "")))
+					_log("[shaders] ERROR: " + str(sw_r.get("error", "")))
 				else:
 					_log("[shaders] OK : " + str(int(sw_r.get("charges", 0))) + " shader(s) pre-compile(s).")
-				_show_text_window("shaders", String(sw_u.call("report")))
+				_show_text_window("shaders", str(sw_u.call("report")))
 		"/accounts":
 			## v6.28 : comptes multi-utilisateurs du hub ENet (monolithe netkit).
 			var ac_u_path: String = "res://addons/mandelkrafter/ai/net/account_store.gd"
@@ -2717,7 +2717,7 @@ func _send() -> void:
 				var ac_liste: Array = ac_u.call("list_accounts")
 				var ac_lignes: Array = [str(int(ac_u.call("count"))) + " compte(s) enregistre(s) ; jamais de mot de passe en clair sur disque (sel + empreinte salee)."]
 				for a in ac_liste:
-					ac_lignes.append("- " + String(a))
+					ac_lignes.append("- " + str(a))
 				_log("[accounts] " + str(ac_lignes.size() - 1) + " compte(s) liste(s).")
 				_show_text_window("comptes reseau", "\n".join(ac_lignes))
 		"/notif":
@@ -2727,14 +2727,14 @@ func _send() -> void:
 				_log("[notif] module absent : executez build_mandelkraft_notifykit.ps1.")
 			else:
 				var nt_u: RefCounted = load(nt_u_path).new()
-				var nt_rep: String = String(nt_u.call("report"))
+				var nt_rep: String = str(nt_u.call("report"))
 				_log("[notif] " + nt_rep.replace("\n", " | "))
 				var nt_lignes: Array = [nt_rep]
 				var nt_items: Array = nt_u.call("list")
 				for n in nt_items:
 					var nd: Dictionary = n
 					var lu: String = "lu" if bool(nd.get("lue", false)) else "NON LU"
-					nt_lignes.append("#" + str(int(nd.get("id", 0))) + " [" + String(nd.get("priorite", "")) + "/" + lu + "] " + String(nd.get("titre", "")) + " : " + String(nd.get("detail", "")))
+					nt_lignes.append("#" + str(int(nd.get("id", 0))) + " [" + str(nd.get("priorite", "")) + "/" + lu + "] " + str(nd.get("titre", "")) + " : " + str(nd.get("detail", "")))
 				_show_text_window("notifications", "\n".join(nt_lignes))
 		"/keys":
 			## v6.29 : raccourcis clavier reassignables (monolithe themekit, fusion v6.33).
@@ -2744,15 +2744,15 @@ func _send() -> void:
 			else:
 				var kb_u: RefCounted = load(kb_u_path).new()
 				if parts.size() >= 3:
-					var kb_r: Dictionary = kb_u.call("bind", String(parts[1]).to_lower(), String(parts[2]))
+					var kb_r: Dictionary = kb_u.call("bind", str(parts[1]).to_lower(), str(parts[2]))
 					if bool(kb_r.get("ok", false)):
-						_log("[keys] " + String(parts[1]).to_lower() + " = " + String(kb_r.get("raccourci", "")) + " affecte.")
+						_log("[keys] " + str(parts[1]).to_lower() + " = " + str(kb_r.get("raccourci", "")) + " affecte.")
 					else:
-						_log("[keys] ERROR: " + String(kb_r.get("error", "")))
-					var kb_rep2: String = String(kb_u.call("report"))
+						_log("[keys] ERROR: " + str(kb_r.get("error", "")))
+					var kb_rep2: String = str(kb_u.call("report"))
 					_show_text_window("raccourcis clavier", kb_rep2)
 				else:
-					var kb_rep: String = String(kb_u.call("report"))
+					var kb_rep: String = str(kb_u.call("report"))
 					_log("[keys] " + kb_rep.replace("\n", " | "))
 					_show_text_window("raccourcis clavier", kb_rep + "\n\nreassigner : /keys <action> <raccourci> (ex : /keys exporter Ctrl+Alt+E) ; un raccourci ne peut servir qu une seule action (conflit refuse).")
 		"/fmt":
@@ -2764,18 +2764,18 @@ func _send() -> void:
 				_log("usage : /fmt <fichier.gd> (formate le fichier : indentation en tabulations, fins de ligne, lignes vides, fin de fichier) ; /fmt dir <dossier> pour un dossier complet")
 			else:
 				var fm_u: RefCounted = load(fm_u_path).new()
-				if String(parts[1]) == "dir":
+				if str(parts[1]) == "dir":
 					var cible_dir: String = "res://addons/mandelkrafter"
 					if parts.size() > 2:
-						cible_dir = String(parts[2])
+						cible_dir = str(parts[2])
 					var rd: Dictionary = fm_u.call("format_dir", cible_dir, 4)
-					_log("[fmt] " + String(fm_u.call("report", rd)))
+					_log("[fmt] " + str(fm_u.call("report", rd)))
 				else:
-					var rf: Dictionary = fm_u.call("format_file", String(parts[1]))
+					var rf: Dictionary = fm_u.call("format_file", str(parts[1]))
 					if bool(rf.get("ok", false)):
-						_log("[fmt] " + String(fm_u.call("report", rf)))
+						_log("[fmt] " + str(fm_u.call("report", rf)))
 					else:
-						_log("[fmt] ERROR: " + String(rf.get("error", "")))
+						_log("[fmt] ERROR: " + str(rf.get("error", "")))
 		"/docgen":
 			## v6.30 : documentation generee (monolithe docgenkit).
 			var dg_u_path: String = "res://addons/mandelkrafter/ai/tools/doc_gen.gd"
@@ -2785,12 +2785,12 @@ func _send() -> void:
 				var dg_u: RefCounted = load(dg_u_path).new()
 				var racine_dg: String = "res://addons/mandelkrafter"
 				if parts.size() > 1:
-					racine_dg = String(parts[1])
+					racine_dg = str(parts[1])
 				var rg: Dictionary = dg_u.call("generate", racine_dg, "res://docs/api.md")
 				if bool(rg.get("ok", false)):
-					_log("[docgen] " + String(dg_u.call("report", rg)))
+					_log("[docgen] " + str(dg_u.call("report", rg)))
 				else:
-					_log("[docgen] ERROR: " + String(rg.get("error", "")))
+					_log("[docgen] ERROR: " + str(rg.get("error", "")))
 		"/clip":
 			## v6.30 : presse-papiers partage (monolithe clipkit).
 			var cl_u_path: String = "res://addons/mandelkrafter/ai/core/clipboard_store.gd"
@@ -2798,14 +2798,14 @@ func _send() -> void:
 				_log("[clip] module absent : executez build_mandelkraft_clipkit.ps1.")
 			else:
 				var cl_u: RefCounted = load(cl_u_path).new()
-				var cl_lignes: Array = [String(cl_u.call("report"))]
+				var cl_lignes: Array = [str(cl_u.call("report"))]
 				var cl_items: Array = cl_u.call("list", 20)
 				for e in cl_items:
 					var ed: Dictionary = e
 					var marque: String = ""
 					if bool(ed.get("tronque", false)):
 						marque = " [tronque]"
-					cl_lignes.append("#" + str(int(ed.get("id", 0))) + marque + " " + String(ed.get("texte", "")).substr(0, 160).replace("\n", " / "))
+					cl_lignes.append("#" + str(int(ed.get("id", 0))) + marque + " " + str(ed.get("texte", "")).substr(0, 160).replace("\n", " / "))
 				_log("[clip] " + str(cl_items.size()) + " bloc(s) recents affiches.")
 				_show_text_window("presse-papiers", "\n".join(cl_lignes))
 		"/changelog":
@@ -2816,14 +2816,14 @@ func _send() -> void:
 			else:
 				var cg_u: RefCounted = load(cg_u_path).new()
 				cg_u.call("load")
-				var cg_lignes: Array = [String(cg_u.call("report"))]
+				var cg_lignes: Array = [str(cg_u.call("report"))]
 				var cg_items: Array = cg_u.call("list", "")
 				var cg_n: int = 0
 				for e in cg_items:
 					if cg_n >= 20:
 						break
 					var ed: Dictionary = e
-					cg_lignes.append("[" + String(ed.get("version", "")) + "] " + String(ed.get("date", "")) + " " + String(ed.get("titre", "")))
+					cg_lignes.append("[" + str(ed.get("version", "")) + "] " + str(ed.get("date", "")) + " " + str(ed.get("titre", "")))
 					cg_n += 1
 				_log("[changelog] " + str(cg_items.size()) + " entree(s) affichees.")
 				_show_text_window("journal des livraisons", "\n".join(cg_lignes))
@@ -2835,8 +2835,8 @@ func _send() -> void:
 			else:
 				var me_u: RefCounted = load(me_u_path).new()
 				var me_r: Dictionary = me_u.call("from_bilan", {"total": 0, "passes": 0, "echecs": 0})
-				_log("[mermaid] " + String(me_u.call("report", 3, 2)) + " : export vide affiche, TOOL mermaid_export pour un graphe complet.")
-				_show_text_window("export mermaid", String(me_r.get("mermaid", "")))
+				_log("[mermaid] " + str(me_u.call("report", 3, 2)) + " : export vide affiche, TOOL mermaid_export pour un graphe complet.")
+				_show_text_window("export mermaid", str(me_r.get("mermaid", "")))
 		"/backoff":
 			## v6.31 : replis exponentiels (monolithe routerkit, fusion v6.33).
 			var bk_u_path: String = "res://addons/mandelkrafter/ai/net/backoff_policy.gd"
@@ -2845,7 +2845,7 @@ func _send() -> void:
 			else:
 				var bk_u: RefCounted = load(bk_u_path).new()
 				var bk_plan: Array = bk_u.call("plan", 6, 500, 30000)
-				var bk_txt: Array = [String(bk_u.call("report", 6, 500, 30000))]
+				var bk_txt: Array = [str(bk_u.call("report", 6, 500, 30000))]
 				var bk_ligne: String = ""
 				for d in bk_plan:
 					bk_ligne = bk_ligne + str(int(d)) + " ms ; "
@@ -2863,27 +2863,27 @@ func _send() -> void:
 				var bkp_nom: String = "mandelkrafter"
 				if parts.size() >= 2 and parts[1] == "list":
 					if parts.size() >= 3:
-						bkp_nom = String(parts[2])
+						bkp_nom = str(parts[2])
 					var bkp_liste: Array = bkp.call("list", bkp_nom)
 					if bkp_liste.is_empty():
 						_log("[backup] aucune sauvegarde pour " + bkp_nom + ".")
 					else:
 						_show_text_window("sauvegardes de " + bkp_nom, "\n".join(PackedStringArray(bkp_liste)))
 				elif parts.size() >= 4 and parts[1] == "restore":
-					var bkp_r: Dictionary = bkp.call("restore", bkp_nom, String(parts[2]), String(parts[3]))
+					var bkp_r: Dictionary = bkp.call("restore", bkp_nom, str(parts[2]), str(parts[3]))
 					if bool(bkp_r.get("ok", false)):
-						_log("[backup] snapshot " + String(parts[2]) + " restaure vers " + String(parts[3]) + ".")
+						_log("[backup] snapshot " + str(parts[2]) + " restaure vers " + str(parts[3]) + ".")
 					else:
-						_log("[backup] ERROR: " + String(bkp_r.get("error", "")))
+						_log("[backup] ERROR: " + str(bkp_r.get("error", "")))
 				else:
 					var bkp_dossier: String = "res://"
 					if parts.size() >= 2:
-						bkp_dossier = String(parts[1])
+						bkp_dossier = str(parts[1])
 					var bkp_s: Dictionary = bkp.call("snapshot", bkp_dossier, bkp_nom)
 					if bool(bkp_s.get("ok", false)):
-						_log("[backup] snapshot " + String(bkp_s.get("stamp", "")) + " cree (" + str(int(bkp_s.get("fichiers", 0))) + " fichiers).")
+						_log("[backup] snapshot " + str(bkp_s.get("stamp", "")) + " cree (" + str(int(bkp_s.get("fichiers", 0))) + " fichiers).")
 					else:
-						_log("[backup] ERROR: " + String(bkp_s.get("error", "")))
+						_log("[backup] ERROR: " + str(bkp_s.get("error", "")))
 		"/dirdiff":
 			## v6.35 : comparaison de deux arborescences (monolithe dirkit).
 			var dd_u_path: String = "res://addons/mandelkrafter/ai/tools/dir_compare.gd"
@@ -2893,12 +2893,12 @@ func _send() -> void:
 				_log("usage : /dirdiff <chemin_a> <chemin_b>")
 			else:
 				var dd_u: RefCounted = load(dd_u_path).new()
-				var dd_res: Dictionary = dd_u.call("compare", String(parts[1]), String(parts[2]))
+				var dd_res: Dictionary = dd_u.call("compare", str(parts[1]), str(parts[2]))
 				if bool(dd_res.get("ok", false)):
-					_show_text_window("comparaison " + String(parts[1]) + " / " + String(parts[2]), String(dd_u.call("report", dd_res)))
+					_show_text_window("comparaison " + str(parts[1]) + " / " + str(parts[2]), str(dd_u.call("report", dd_res)))
 					_log("[dirdiff] comparaison terminee.")
 				else:
-					_log("[dirdiff] ERROR: " + String(dd_res.get("error", "")))
+					_log("[dirdiff] ERROR: " + str(dd_res.get("error", "")))
 		"/journal":
 			## v6.35 : journal de bord horodate avec tags (monolithe journalkit).
 			var jr_path: String = "res://addons/mandelkrafter/ai/core/journal_store.gd"
@@ -2911,22 +2911,22 @@ func _send() -> void:
 					if bool(jr_r.get("ok", false)):
 						_log("[journal] entree #" + str(int(jr_r.get("id", 0))) + " journalisee.")
 					else:
-						_log("[journal] ERROR: " + String(jr_r.get("error", "")))
+						_log("[journal] ERROR: " + str(jr_r.get("error", "")))
 				else:
 					var jr_vue: Array = []
 					var jr_titre: String = "journal (10 dernieres entrees)"
 					if parts.size() >= 3 and parts[1] == "tag":
-						jr_vue = jr.call("by_tag", String(parts[2]))
-						jr_titre = "journal tag " + String(parts[2])
+						jr_vue = jr.call("by_tag", str(parts[2]))
+						jr_titre = "journal tag " + str(parts[2])
 					elif parts.size() >= 3 and parts[1] == "chercher":
-						jr_vue = jr.call("search", String(parts[2]))
-						jr_titre = "journal recherche " + String(parts[2])
+						jr_vue = jr.call("search", str(parts[2]))
+						jr_titre = "journal recherche " + str(parts[2])
 					else:
 						jr_vue = jr.call("list", 10)
 					var jr_txt: Array = []
 					for jr_ent in jr_vue:
 						var jr_e: Dictionary = jr_ent
-						jr_txt.append("#" + str(int(jr_e.get("id", 0))) + " " + String(jr_e.get("texte", "")))
+						jr_txt.append("#" + str(int(jr_e.get("id", 0))) + " " + str(jr_e.get("texte", "")))
 					if jr_txt.is_empty():
 						_log("[journal] aucune entree.")
 					else:
@@ -2939,16 +2939,16 @@ func _send() -> void:
 			else:
 				var st: RefCounted = load(st_path).new()
 				if parts.size() >= 4 and parts[1] == "rec":
-					var st_r: Dictionary = st.call("record", String(parts[2]), float(String(parts[3])))
+					var st_r: Dictionary = st.call("record", str(parts[2]), float(str(parts[3])))
 					if bool(st_r.get("ok", false)):
-						_log("[stats] mesure " + String(parts[2]) + " = " + String(parts[3]) + " enregistree.")
+						_log("[stats] mesure " + str(parts[2]) + " = " + str(parts[3]) + " enregistree.")
 					else:
-						_log("[stats] ERROR: " + String(st_r.get("error", "")))
+						_log("[stats] ERROR: " + str(st_r.get("error", "")))
 				else:
 					var st_cle: String = ""
 					if parts.size() >= 2:
-						st_cle = String(parts[1])
-					_show_text_window("statistiques", String(st.call("report", st_cle)))
+						st_cle = str(parts[1])
+					_show_text_window("statistiques", str(st.call("report", st_cle)))
 					_log("[stats] rapport affiche.")
 		"/tpl":
 			## v6.35 : gabarits a variables (monolithe templatekit).
@@ -2967,15 +2967,15 @@ func _send() -> void:
 					var tp_dico: Dictionary = {}
 					if parts.size() >= 3:
 						for tp_paire in " ".join(parts.slice(2)).split(";", false):
-							var tp_kv: PackedStringArray = String(tp_paire).split("=", true, 1)
+							var tp_kv: PackedStringArray = str(tp_paire).split("=", true, 1)
 							if tp_kv.size() == 2:
 								tp_dico[tp_kv[0]] = tp_kv[1]
-					var tp_r: Dictionary = tp.call("render", String(parts[1]), tp_dico)
+					var tp_r: Dictionary = tp.call("render", str(parts[1]), tp_dico)
 					if bool(tp_r.get("ok", false)):
-						_show_text_window("gabarit " + String(parts[1]), String(tp_r.get("texte", "")))
+						_show_text_window("gabarit " + str(parts[1]), str(tp_r.get("texte", "")))
 						_log("[tpl] rendu affiche.")
 					else:
-						_log("[tpl] ERROR: " + String(tp_r.get("error", "")))
+						_log("[tpl] ERROR: " + str(tp_r.get("error", "")))
 		"/grep":
 			## v6.36 : recherche regex multi-fichiers (monolithe grepkit).
 			var gr_u_path: String = "res://addons/mandelkrafter/ai/tools/grep_engine.gd"
@@ -2987,13 +2987,13 @@ func _send() -> void:
 				var gr_u: RefCounted = load(gr_u_path).new()
 				var gr_u_dossier: String = "res://"
 				if parts.size() >= 3:
-					gr_u_dossier = String(parts[2])
-				var gr_u_r: Dictionary = gr_u.call("search", String(parts[1]), gr_u_dossier, false)
+					gr_u_dossier = str(parts[2])
+				var gr_u_r: Dictionary = gr_u.call("search", str(parts[1]), gr_u_dossier, false)
 				if bool(gr_u_r.get("ok", false)):
-					_show_text_window("recherche " + String(parts[1]), String(gr_u.call("report", gr_u_r)))
+					_show_text_window("recherche " + str(parts[1]), str(gr_u.call("report", gr_u_r)))
 					_log("[grep] " + str(int(gr_u_r.get("total", 0))) + " correspondance(s).")
 				else:
-					_log("[grep] ERROR: " + String(gr_u_r.get("error", "")))
+					_log("[grep] ERROR: " + str(gr_u_r.get("error", "")))
 		"/todo":
 			## v6.36 : marqueurs de travail en attente (monolithe todokit).
 			var td_u_path: String = "res://addons/mandelkrafter/ai/tools/todo_scanner.gd"
@@ -3003,13 +3003,13 @@ func _send() -> void:
 				var td_u: RefCounted = load(td_u_path).new()
 				var td_u_marque: String = ""
 				if parts.size() >= 2:
-					td_u_marque = String(parts[1]).to_upper()
+					td_u_marque = str(parts[1]).to_upper()
 				var td_u_r: Dictionary = td_u.call("scan", "res://", td_u_marque)
 				if bool(td_u_r.get("ok", false)):
-					_show_text_window("marqueurs de travail", String(td_u.call("report", td_u_r)))
+					_show_text_window("marqueurs de travail", str(td_u.call("report", td_u_r)))
 					_log("[todo] " + str(int(td_u_r.get("total", 0))) + " marqueur(s).")
 				else:
-					_log("[todo] ERROR: " + String(td_u_r.get("error", "")))
+					_log("[todo] ERROR: " + str(td_u_r.get("error", "")))
 		"/loc":
 			## v6.36 : statistiques de lignes de code (monolithe loccountkit).
 			var lc_u_path: String = "res://addons/mandelkrafter/ai/tools/loc_counter.gd"
@@ -3019,13 +3019,13 @@ func _send() -> void:
 				var lc_u: RefCounted = load(lc_u_path).new()
 				var lc_u_dossier: String = "res://"
 				if parts.size() >= 2:
-					lc_u_dossier = String(parts[1])
+					lc_u_dossier = str(parts[1])
 				var lc_u_r: Dictionary = lc_u.call("count", lc_u_dossier)
 				if bool(lc_u_r.get("ok", false)):
-					_show_text_window("statistiques de code", String(lc_u.call("report", lc_u_r)))
+					_show_text_window("statistiques de code", str(lc_u.call("report", lc_u_r)))
 					_log("[loc] " + str(int(lc_u_r.get("total", 0))) + " lignes dans " + str(int(lc_u_r.get("fichiers", 0))) + " fichier(s).")
 				else:
-					_log("[loc] ERROR: " + String(lc_u_r.get("error", "")))
+					_log("[loc] ERROR: " + str(lc_u_r.get("error", "")))
 		"/quick":
 			## v6.36 : ouverture rapide par fragment de nom (monolithe quickopenkit).
 			var qk_u_path: String = "res://addons/mandelkrafter/ai/tools/quick_open.gd"
@@ -3037,17 +3037,17 @@ func _send() -> void:
 				var qk_u: RefCounted = load(qk_u_path).new()
 				var qk_u_dossier: String = "res://"
 				if parts.size() >= 3:
-					qk_u_dossier = String(parts[2])
+					qk_u_dossier = str(parts[2])
 				var qk_u_ix: Dictionary = qk_u.call("index", qk_u_dossier)
 				if not bool(qk_u_ix.get("ok", false)):
-					_log("[quick] ERROR: " + String(qk_u_ix.get("error", "")))
+					_log("[quick] ERROR: " + str(qk_u_ix.get("error", "")))
 				else:
-					var qk_u_r: Dictionary = qk_u.call("find", String(parts[1]))
+					var qk_u_r: Dictionary = qk_u.call("find", str(parts[1]))
 					if bool(qk_u_r.get("ok", false)):
-						_show_text_window("ouverture rapide", String(qk_u.call("report", qk_u_r)))
+						_show_text_window("ouverture rapide", str(qk_u.call("report", qk_u_r)))
 						_log("[quick] " + str(int(qk_u_r.get("resultats", []).size())) + " chemin(s) proposes.")
 					else:
-						_log("[quick] ERROR: " + String(qk_u_r.get("error", "")))
+						_log("[quick] ERROR: " + str(qk_u_r.get("error", "")))
 		"/alias":
 			## v6.36 : alias de commandes (monolithe aliaskit).
 			var al_u_path: String = "res://addons/mandelkrafter/ai/core/alias_store.gd"
@@ -3056,14 +3056,14 @@ func _send() -> void:
 			elif parts.size() >= 3:
 				var al_u: RefCounted = load(al_u_path).new()
 				var al_u_exp: String = " ".join(parts.slice(2))
-				var al_u_r: Dictionary = al_u.call("set_alias", String(parts[1]), al_u_exp)
+				var al_u_r: Dictionary = al_u.call("set_alias", str(parts[1]), al_u_exp)
 				if bool(al_u_r.get("ok", false)):
-					_log("[alias] " + String(parts[1]) + " -> " + al_u_exp + ".")
+					_log("[alias] " + str(parts[1]) + " -> " + al_u_exp + ".")
 				else:
-					_log("[alias] ERROR: " + String(al_u_r.get("error", "")))
+					_log("[alias] ERROR: " + str(al_u_r.get("error", "")))
 			else:
 				var al_u2: RefCounted = load(al_u_path).new()
-				_show_text_window("alias de commandes", String(al_u2.call("report")))
+				_show_text_window("alias de commandes", str(al_u2.call("report")))
 				_log("[alias] " + str(int(al_u2.call("count"))) + " alias ; definition : /alias <nom> <expansion...>")
 		"/recent":
 			## v6.37 : fichiers recemment ouverts (module historykit depuis v6.39).
@@ -3073,7 +3073,7 @@ func _send() -> void:
 			else:
 				var rc_u: RefCounted = load(rc_u_path).new()
 				rc_u.call("load_store")
-				_show_text_window("fichiers recents", String(rc_u.call("report")))
+				_show_text_window("fichiers recents", str(rc_u.call("report")))
 				_log("[recent] " + str(int(rc_u.call("count"))) + " fichier(s) recent(s).")
 		"/calc":
 			## v6.37 : calculatrice sure (monolithe calcit).
@@ -3086,9 +3086,9 @@ func _send() -> void:
 				var cc_u: RefCounted = load(cc_u_path).new()
 				var cc_u_r: Dictionary = cc_u.call("evaluate", " ".join(parts.slice(1)))
 				if bool(cc_u_r.get("ok", false)):
-					_log("[calc] " + " ".join(parts.slice(1)) + " = " + String(cc_u.call("expr_formate", float(cc_u_r.get("valeur", 0.0)))))
+					_log("[calc] " + " ".join(parts.slice(1)) + " = " + str(cc_u.call("expr_formate", float(cc_u_r.get("valeur", 0.0)))))
 				else:
-					_log("[calc] ERROR: " + String(cc_u_r.get("error", "")))
+					_log("[calc] ERROR: " + str(cc_u_r.get("error", "")))
 		"/json":
 			## v6.37 : lecture pointee de JSON (monolithe jsonpathkit).
 			var jp_u_path: String = "res://addons/mandelkrafter/ai/tools/json_path.gd"
@@ -3098,15 +3098,15 @@ func _send() -> void:
 				_log("usage : /json <fichier> <chemin.pointe> (exemples : /json res://addons/mandelkrafter/plugin.cfg application)")
 			else:
 				var jp_u: RefCounted = load(jp_u_path).new()
-				var jp_u_p: Dictionary = jp_u.call("parse", String(parts[1]))
+				var jp_u_p: Dictionary = jp_u.call("parse", str(parts[1]))
 				if not bool(jp_u_p.get("ok", false)):
-					_log("[json] ERROR: " + String(jp_u_p.get("error", "")))
+					_log("[json] ERROR: " + str(jp_u_p.get("error", "")))
 				else:
-					var jp_u_r: Dictionary = jp_u.call("get_valeur", jp_u_p.get("data"), String(parts[2]))
+					var jp_u_r: Dictionary = jp_u.call("get_valeur", jp_u_p.get("data"), str(parts[2]))
 					if bool(jp_u_r.get("ok", false)):
-						_log("[json] " + String(parts[2]) + " = " + JSON.stringify(jp_u_r.get("valeur")))
+						_log("[json] " + str(parts[2]) + " = " + JSON.stringify(jp_u_r.get("valeur")))
 					else:
-						_log("[json] ERROR: " + String(jp_u_r.get("error", "")))
+						_log("[json] ERROR: " + str(jp_u_r.get("error", "")))
 		"/b64":
 			## v6.37 : encodage et decodage base64 (module cryptkit depuis v6.39).
 			var b6_u_path: String = "res://addons/mandelkrafter/ai/tools/b64_tool.gd"
@@ -3116,19 +3116,19 @@ func _send() -> void:
 				_log("usage : /b64 enc <texte...> | /b64 dec <base64>")
 			else:
 				var b6_u: RefCounted = load(b6_u_path).new()
-				var b6_u_sens: String = String(parts[1]).to_lower()
+				var b6_u_sens: String = str(parts[1]).to_lower()
 				if b6_u_sens == "enc":
 					var b6_u_r: Dictionary = b6_u.call("encode_texte", " ".join(parts.slice(2)))
 					if bool(b6_u_r.get("ok", false)):
-						_log("[b64] " + String(b6_u_r.get("texte", "")))
+						_log("[b64] " + str(b6_u_r.get("texte", "")))
 					else:
-						_log("[b64] ERROR: " + String(b6_u_r.get("error", "")))
+						_log("[b64] ERROR: " + str(b6_u_r.get("error", "")))
 				elif b6_u_sens == "dec":
 					var b6_u2: Dictionary = b6_u.call("decode_texte", " ".join(parts.slice(2)))
 					if bool(b6_u2.get("ok", false)):
-						_log("[b64] " + String(b6_u2.get("texte", "")))
+						_log("[b64] " + str(b6_u2.get("texte", "")))
 					else:
-						_log("[b64] ERROR: " + String(b6_u2.get("error", "")))
+						_log("[b64] ERROR: " + str(b6_u2.get("error", "")))
 				else:
 					_log("usage : /b64 enc <texte...> | /b64 dec <base64>")
 		"/time":
@@ -3136,7 +3136,7 @@ func _send() -> void:
 			var tt_u_path: String = "res://addons/mandelkrafter/ai/core/time_tracker.gd"
 			if not ResourceLoader.exists(tt_u_path):
 				_log("[time] module absent : executez build_mandelkraft_schedkit.ps1, fusion v6.39.")
-			elif parts.size() >= 2 and String(parts[1]).to_lower() == "stop":
+			elif parts.size() >= 2 and str(parts[1]).to_lower() == "stop":
 				var tt_u: RefCounted = load(tt_u_path).new()
 				tt_u.call("load_store")
 				var tt_u_s: Dictionary = tt_u.call("stop")
@@ -3144,7 +3144,7 @@ func _send() -> void:
 					_log("[time] aucune session active.")
 				else:
 					tt_u.call("save_store")
-					_log("[time] session close : " + String(tt_u_s.get("tache", "")) + " (" + str(int(tt_u_s.get("fin", 0)) - int(tt_u_s.get("debut", 0))) + " s).")
+					_log("[time] session close : " + str(tt_u_s.get("tache", "")) + " (" + str(int(tt_u_s.get("fin", 0)) - int(tt_u_s.get("debut", 0))) + " s).")
 			elif parts.size() >= 2:
 				var tt_u2: RefCounted = load(tt_u_path).new()
 				tt_u2.call("load_store")
@@ -3156,7 +3156,7 @@ func _send() -> void:
 			else:
 				var tt_u3: RefCounted = load(tt_u_path).new()
 				tt_u3.call("load_store")
-				_show_text_window("temps passe par tache", String(tt_u3.call("report")))
+				_show_text_window("temps passe par tache", str(tt_u3.call("report")))
 		"/color":
 			## v6.38 : contraste et lisibilite de couleurs (monolithe colorkit).
 			var cl_u_path: String = "res://addons/mandelkrafter/ai/tools/color_tool.gd"
@@ -3164,7 +3164,7 @@ func _send() -> void:
 				_log("[color] module absent : executez build_mandelkraft_colorkit.ps1.")
 			elif parts.size() >= 3:
 				var cl_u: RefCounted = load(cl_u_path).new()
-				_log(String(cl_u.call("report", String(parts[1]), String(parts[2]))))
+				_log(str(cl_u.call("report", str(parts[1]), str(parts[2]))))
 			else:
 				_log("[color] usage : /color <hex_a> <hex_b> (exemple : /color #ffffff #1a1a2e).")
 		"/pass":
@@ -3180,9 +3180,9 @@ func _send() -> void:
 				var pg_u_graine: int = int(Time.get_unix_time_from_system())
 				var pg_u_r: Dictionary = pg_u.call("generate", pg_u_graine, pg_u_long)
 				if bool(pg_u_r.get("ok", false)):
-					_log("[pass] " + String(pg_u.call("report", pg_u_r)))
+					_log("[pass] " + str(pg_u.call("report", pg_u_r)))
 				else:
-					_log("[pass] ERREUR : " + String(pg_u_r.get("error", "")))
+					_log("[pass] ERREUR : " + str(pg_u_r.get("error", "")))
 		"/unit":
 			## v6.38 : conversions d unites (monolithe unitconvkit).
 			var uc_u_path: String = "res://addons/mandelkrafter/ai/tools/unit_conv.gd"
@@ -3190,8 +3190,8 @@ func _send() -> void:
 				_log("[unit] module absent : executez build_mandelkraft_unitconvkit.ps1.")
 			elif parts.size() >= 4:
 				var uc_u: RefCounted = load(uc_u_path).new()
-				var uc_u_r: Dictionary = uc_u.call("convert", float(parts[1]), String(parts[2]), String(parts[3]))
-				_log(String(uc_u.call("report", uc_u_r, String(parts[2]), String(parts[3]))))
+				var uc_u_r: Dictionary = uc_u.call("convert", float(parts[1]), str(parts[2]), str(parts[3]))
+				_log(str(uc_u.call("report", uc_u_r, str(parts[2]), str(parts[3]))))
 			else:
 				_log("[unit] usage : /unit <valeur> <de> <vers> (exemple : /unit 2048 o Ko).")
 		"/wc":
@@ -3201,8 +3201,8 @@ func _send() -> void:
 				_log("[wc] module absent : executez build_mandelkraft_wordcountkit.ps1.")
 			elif parts.size() >= 2:
 				var wc_u: RefCounted = load(wc_u_path).new()
-				var wc_u_r: Dictionary = wc_u.call("count_fichier", String(parts[1]))
-				_log(String(wc_u.call("report", wc_u_r)))
+				var wc_u_r: Dictionary = wc_u.call("count_fichier", str(parts[1]))
+				_log(str(wc_u.call("report", wc_u_r)))
 			else:
 				_log("[wc] usage : /wc <fichier>.")
 		"/slug":
@@ -3213,7 +3213,7 @@ func _send() -> void:
 			elif parts.size() >= 2:
 				var sl_u: RefCounted = load(sl_u_path).new()
 				var sl_u_r: Dictionary = sl_u.call("slugify", " ".join(parts.slice(1)))
-				_log(String(sl_u.call("report", sl_u_r)))
+				_log(str(sl_u.call("report", sl_u_r)))
 			else:
 				_log("[slug] usage : /slug <texte>.")
 		"/rand":
@@ -3221,7 +3221,7 @@ func _send() -> void:
 			var rd_u_path: String = "res://addons/mandelkrafter/ai/tools/rand_tool.gd"
 			if not ResourceLoader.exists(rd_u_path):
 				_log("[rand] module absent : executez build_mandelkraft_randkit.ps1.")
-			elif parts.size() >= 2 and String(parts[1]).to_lower() == "melange":
+			elif parts.size() >= 2 and str(parts[1]).to_lower() == "melange":
 				var rd_u: RefCounted = load(rd_u_path).new()
 				var rd_u_m: Array = rd_u.call("melange", int(Time.get_unix_time_from_system()), ["a", "b", "c", "d", "e", "f", "g", "h"])
 				_log("[rand] melange : " + str(rd_u_m))
@@ -3234,7 +3234,7 @@ func _send() -> void:
 					rd_u_mini = int(parts[1])
 					rd_u_maxi = int(parts[2])
 				var rd_u_r: Dictionary = rd_u2.call("int_borne", rd_u_g, rd_u_mini, rd_u_maxi)
-				_log("[rand] " + String(rd_u2.call("report", rd_u_r)) + " (graine " + str(rd_u_g) + ").")
+				_log("[rand] " + str(rd_u2.call("report", rd_u_r)) + " (graine " + str(rd_u_g) + ").")
 		"/hex":
 			## v6.39 : dump hexadecimal (monolithe hexkit).
 			var hx_u_path: String = "res://addons/mandelkrafter/ai/tools/hex_tool.gd"
@@ -3243,7 +3243,7 @@ func _send() -> void:
 			elif parts.size() >= 2:
 				var hx_u: RefCounted = load(hx_u_path).new()
 				var hx_u_r: Dictionary = hx_u.call("dump_hex", " ".join(parts.slice(1)))
-				_log(String(hx_u.call("report", hx_u_r)))
+				_log(str(hx_u.call("report", hx_u_r)))
 			else:
 				_log("[hex] usage : /hex <texte>.")
 		"/uuid":
@@ -3258,9 +3258,9 @@ func _send() -> void:
 					uu_u_lot = clampi(int(parts[1]), 1, 64)
 				if uu_u_lot > 1:
 					var uu_u_r: Dictionary = uu_u.call("genere_lot", int(Time.get_unix_time_from_system()), uu_u_lot)
-					_log(String(uu_u.call("report", uu_u_r)))
+					_log(str(uu_u.call("report", uu_u_r)))
 				else:
-					_log("[uuid] " + String(uu_u.call("genere", int(Time.get_unix_time_from_system()))))
+					_log("[uuid] " + str(uu_u.call("genere", int(Time.get_unix_time_from_system()))))
 		"/table":
 			## v6.39 : tableaux texte (monolithe tablekit).
 			var tb_u_path: String = "res://addons/mandelkrafter/ai/tools/table_tool.gd"
@@ -3268,13 +3268,13 @@ func _send() -> void:
 				_log("[table] module absent : executez build_mandelkraft_tablekit.ps1.")
 			elif parts.size() >= 2:
 				var tb_u: RefCounted = load(tb_u_path).new()
-				var tb_u_cols: PackedStringArray = String(parts[1]).split(",", false)
+				var tb_u_cols: PackedStringArray = str(parts[1]).split(",", false)
 				var tb_u_rows: Array = []
 				if parts.size() >= 3:
 					for ligne_u: String in " ".join(parts.slice(2)).split(";", false):
 						tb_u_rows.append(ligne_u.split("|", false))
 				var tb_u_r: Dictionary = tb_u.call("render", tb_u_cols, tb_u_rows)
-				_show_text_window("tableau", String(tb_u.call("report", tb_u_r)))
+				_show_text_window("tableau", str(tb_u.call("report", tb_u_r)))
 			else:
 				_log("[table] usage : /table col1,col2 val1a|val1b;val2a|val2b.")
 		"/semver":
@@ -3284,14 +3284,14 @@ func _send() -> void:
 				_log("[semver] module absent : executez build_mandelkraft_semverkit.ps1.")
 			elif parts.size() >= 3:
 				var sv_u: RefCounted = load(sv_u_path).new()
-				var sv_u_r: Dictionary = sv_u.call("compare", String(parts[1]), String(parts[2]))
-				_log("[semver] " + String(parts[1]) + " " + String(sv_u.call("report", sv_u_r)).replace("semver : comparaison ", "est ") + " a " + String(parts[2]))
+				var sv_u_r: Dictionary = sv_u.call("compare", str(parts[1]), str(parts[2]))
+				_log("[semver] " + str(parts[1]) + " " + str(sv_u.call("report", sv_u_r)).replace("semver : comparaison ", "est ") + " a " + str(parts[2]))
 			elif parts.size() >= 2:
 				var sv_u2: RefCounted = load(sv_u_path).new()
-				if bool(sv_u2.call("est_valide", String(parts[1]))):
-					_log("[semver] " + String(parts[1]) + " : version valide.")
+				if bool(sv_u2.call("est_valide", str(parts[1]))):
+					_log("[semver] " + str(parts[1]) + " : version valide.")
 				else:
-					_log("[semver] " + String(parts[1]) + " : version INVALIDE.")
+					_log("[semver] " + str(parts[1]) + " : version INVALIDE.")
 			else:
 				_log("[semver] usage : /semver <a> <b> ou /semver <version>.")
 		"/md":
@@ -3306,9 +3306,9 @@ func _send() -> void:
 				var md_u: RefCounted = load(md_u_path).new()
 				var md_u_r: Dictionary = md_u.call("render", md_u_txt)
 				if not bool(md_u_r.get("ok", false)):
-					_log("[md] ERROR: " + String(md_u_r.get("error", "")))
+					_log("[md] ERROR: " + str(md_u_r.get("error", "")))
 				else:
-					_show_text_window("markdown", String(md_u_r.get("out", "")))
+					_show_text_window("markdown", str(md_u_r.get("out", "")))
 		"/path":
 			## v6.40 : normalisation de chemin (monolithe pathkit).
 			var pt_u_path: String = "res://addons/mandelkrafter/ai/tools/path_tool.gd"
@@ -3318,9 +3318,9 @@ func _send() -> void:
 				_log("[path] module absent : executez build_mandelkraft_pathkit.ps1.")
 			else:
 				var pt_u: RefCounted = load(pt_u_path).new()
-				var pt_u_base: String = String(parts[2]) if parts.size() >= 3 else "res://"
-				var pt_u_r: Dictionary = pt_u.call("norm", String(parts[1]), pt_u_base)
-				_log("[path] " + String(pt_u.call("report", pt_u_r)))
+				var pt_u_base: String = str(parts[2]) if parts.size() >= 3 else "res://"
+				var pt_u_r: Dictionary = pt_u.call("norm", str(parts[1]), pt_u_base)
+				_log("[path] " + str(pt_u.call("report", pt_u_r)))
 		"/cron":
 			## v6.40 : prochaines occurrences crontab (monolithe cronkit).
 			var cr_u_path: String = "res://addons/mandelkrafter/ai/tools/cron_tool.gd"
@@ -3331,11 +3331,11 @@ func _send() -> void:
 			else:
 				var cr_u: RefCounted = load(cr_u_path).new()
 				var cr_u_nb: int = int(parts[2]) if parts.size() >= 3 else 3
-				var cr_u_r: Dictionary = cr_u.call("prochaines", String(parts[1]), cr_u_nb)
+				var cr_u_r: Dictionary = cr_u.call("prochaines", str(parts[1]), cr_u_nb)
 				if not bool(cr_u_r.get("ok", false)):
-					_log("[cron] ERROR: " + String(cr_u_r.get("error", "")))
+					_log("[cron] ERROR: " + str(cr_u_r.get("error", "")))
 				else:
-					_log("[cron] " + String(cr_u.call("report", cr_u_r)))
+					_log("[cron] " + str(cr_u.call("report", cr_u_r)))
 		"/num":
 			## v6.40 : formatage de nombres (monolithe numkit).
 			var nm_u_path: String = "res://addons/mandelkrafter/ai/tools/num_tool.gd"
@@ -3346,11 +3346,11 @@ func _send() -> void:
 			else:
 				var nm_u: RefCounted = load(nm_u_path).new()
 				var nm_u_dec: int = int(parts[3]) if parts.size() >= 4 else 2
-				var nm_u_r: Dictionary = nm_u.call("format", String(parts[1]), String(parts[2]), nm_u_dec)
+				var nm_u_r: Dictionary = nm_u.call("format", str(parts[1]), str(parts[2]), nm_u_dec)
 				if not bool(nm_u_r.get("ok", false)):
-					_log("[num] ERROR: " + String(nm_u_r.get("error", "")))
+					_log("[num] ERROR: " + str(nm_u_r.get("error", "")))
 				else:
-					_log("[num] " + String(nm_u.call("report", nm_u_r)))
+					_log("[num] " + str(nm_u.call("report", nm_u_r)))
 		"/uniq":
 			## v6.40 : dedoublonnage de lignes (monolithe uniqkit).
 			var uq_u_path: String = "res://addons/mandelkrafter/ai/tools/uniq_tool.gd"
@@ -3360,12 +3360,12 @@ func _send() -> void:
 				_log("[uniq] module absent : executez build_mandelkraft_uniqkit.ps1.")
 			else:
 				var uq_u: RefCounted = load(uq_u_path).new()
-				var uq_u_txt: String = String(parts[1]).replace("\\n", "\n")
-				var uq_u_casse: bool = parts.size() >= 3 and String(parts[2]) == "1"
-				var uq_u_tri: bool = parts.size() >= 4 and String(parts[3]) == "1"
+				var uq_u_txt: String = str(parts[1]).replace("\\n", "\n")
+				var uq_u_casse: bool = parts.size() >= 3 and str(parts[2]) == "1"
+				var uq_u_tri: bool = parts.size() >= 4 and str(parts[3]) == "1"
 				var uq_u_r: Dictionary = uq_u.call("dedoublonne", uq_u_txt, uq_u_casse, false, uq_u_tri)
 				if not bool(uq_u_r.get("ok", false)):
-					_log("[uniq] ERROR: " + String(uq_u_r.get("error", "")))
+					_log("[uniq] ERROR: " + str(uq_u_r.get("error", "")))
 				else:
 					_show_text_window("dedoublonnage", str(uq_u_r.get("lignes", [])))
 		"/helpdoc":
@@ -3374,23 +3374,23 @@ func _send() -> void:
 			if hd_doc == null:
 				_log("[helpdoc] autoload absent : executez build_mandelkraft_helpdockit.ps1.")
 			elif parts.size() >= 4 and parts[1] == "add":
-				_log("[helpdoc] " + String(hd_doc.call("ajouter", parts[2], " ".join(parts.slice(3)))))
+				_log("[helpdoc] " + str(hd_doc.call("ajouter", parts[2], " ".join(parts.slice(3)))))
 			elif parts.size() >= 2:
-				_show_text_window("aide : " + parts[1], String(hd_doc.call("voir", parts[1])))
+				_show_text_window("aide : " + parts[1], str(hd_doc.call("voir", parts[1])))
 			else:
-				_show_text_window("aide vivante", String(hd_doc.call("summary")))
+				_show_text_window("aide vivante", str(hd_doc.call("summary")))
 		"/tooltip":
 			## v6.41 : infobulles localisees (autoload TooltipDoc, monolithe tooltipkit).
 			var tt_doc: Node = get_node_or_null("/root/TooltipDoc")
 			if tt_doc == null:
 				_log("[tooltip] autoload absent : executez build_mandelkraft_tooltipkit.ps1.")
 			elif parts.size() >= 4:
-				_log("[tooltip] " + String(tt_doc.call("definir", parts[1], parts[2], parts[3])))
+				_log("[tooltip] " + str(tt_doc.call("definir", parts[1], parts[2], parts[3])))
 			elif parts.size() >= 2 and parts[1] == "apply":
 				var tt_rac: Node = get_node_or_null("/root/Main")
 				_log("[tooltip] " + str(tt_doc.call("appliquer", tt_rac)) + " infobulle(s) appliquee(s).")
 			else:
-				_log("[tooltip] " + String(tt_doc.call("summary")))
+				_log("[tooltip] " + str(tt_doc.call("summary")))
 		"/testrep":
 			## v6.41 : verdict du banc headless (monolithe testreportkit).
 			var trp_path: String = "res://addons/mandelkrafter/ai/tools/test_report.gd"
@@ -3402,16 +3402,16 @@ func _send() -> void:
 				var trp_mod: RefCounted = load(trp_path).new()
 				var trp_r: Dictionary = trp_mod.call("parse", " ".join(parts.slice(1)))
 				trp_mod.call("enregistrer", "ui_courant", bool(trp_r.get("ok", false)))
-				_log(String(trp_mod.call("verdict_texte", trp_r)))
+				_log(str(trp_mod.call("verdict_texte", trp_r)))
 		"/enet":
 			## v6.41 : hub reseau ENet (autoload EnetHub, monolithe enethubkit).
 			var eh_hub: Node = get_node_or_null("/root/EnetHub")
 			if eh_hub == null:
 				_log("[enet] autoload absent : executez build_mandelkraft_enethubkit.ps1.")
 			elif parts.size() >= 3 and parts[1] == "server":
-				_log("[enet] " + String(eh_hub.call("demarrer_serveur", int(parts[2]), {})))
+				_log("[enet] " + str(eh_hub.call("demarrer_serveur", int(parts[2]), {})))
 			elif parts.size() >= 3 and parts[1] == "client":
-				_log("[enet] " + String(eh_hub.call("demarrer_client", parts[2], 8080)))
+				_log("[enet] " + str(eh_hub.call("demarrer_client", parts[2], 8080)))
 			elif parts.size() >= 2 and parts[1] == "stop":
 				eh_hub.call("arreter")
 				_log("[enet] hub arrete.")
@@ -3433,7 +3433,7 @@ func _send() -> void:
 					var ck_d: Variant = JSON.parse_string(" ".join(parts.slice(2)))
 					if ck_d is Array:
 						var ck_r: Dictionary = ck_mod.call("reassemble", ck_d)
-						_log(String(ck_mod.call("report", ck_r)))
+						_log(str(ck_mod.call("report", ck_r)))
 					else:
 						_log("[chunk] ERROR: tableau JSON attendu.")
 				else:
@@ -3448,9 +3448,9 @@ func _send() -> void:
 			else:
 				var sb_u: RefCounted = load(sb_u_path).new()
 				if parts.size() >= 3:
-					_log(String(sb_u.call("report", sb_u.call("verifie_mission", parts[1], parts[2]))))
+					_log(str(sb_u.call("report", sb_u.call("verifie_mission", parts[1], parts[2]))))
 				else:
-					_log(String(sb_u.call("report", sb_u.call("verifie", parts[1]))))
+					_log(str(sb_u.call("report", sb_u.call("verifie", parts[1]))))
 		"/locks":
 			## v6.42 : verrous d ecriture (monolithe writelockkit).
 			var lk_u_path: String = "res://addons/mandelkrafter/ai/core/write_lock.gd"
@@ -3458,7 +3458,7 @@ func _send() -> void:
 				_log("[locks] module absent : executez build_mandelkraft_writelockkit.ps1.")
 			else:
 				var lk_u: RefCounted = load(lk_u_path).new()
-				_log("[locks] " + String(lk_u.call("summary")))
+				_log("[locks] " + str(lk_u.call("summary")))
 		"/ctx":
 			## v6.42 : anti-derive (monolithe contextkit).
 			var cc_u_path: String = "res://addons/mandelkrafter/ai/tools/context_compactor.gd"
@@ -3468,7 +3468,7 @@ func _send() -> void:
 				_log("[ctx] module absent : executez build_mandelkraft_contextkit.ps1.")
 			else:
 				var cc_u: RefCounted = load(cc_u_path).new()
-				_show_text_window("contexte compacte", String(cc_u.call("report", cc_u.call("compacte", " ".join(parts.slice(1)), []))))
+				_show_text_window("contexte compacte", str(cc_u.call("report", cc_u.call("compacte", " ".join(parts.slice(1)), []))))
 		"/ttsq":
 			## v6.42 : file vocale (monolithe ttsqueuekit).
 			var tq_u_path: String = "res://addons/mandelkrafter/ai/tools/tts_queue.gd"
@@ -3479,7 +3479,7 @@ func _send() -> void:
 				_log("[ttsq] " + str(tq_u.call("purger")) + " segment(s) purge(s).")
 			elif parts.size() >= 2:
 				var tq_u2: RefCounted = load(tq_u_path).new()
-				_log("[ttsq] " + String(tq_u2.call("pousser", " ".join(parts.slice(1)))))
+				_log("[ttsq] " + str(tq_u2.call("pousser", " ".join(parts.slice(1)))))
 			else:
 				_log("[ttsq] usage : /ttsq <segment> | /ttsq purge.")
 		"/pointer":
@@ -3497,11 +3497,11 @@ func _send() -> void:
 			elif parts.size() >= 3 and parts[1] == "definir":
 				var au_u: RefCounted = load(au_u_path).new()
 				var au_ur: Dictionary = au_u.call("definir_pin", parts[2])
-				_log("[auth] " + String(au_ur.get("erreur", "")))
+				_log("[auth] " + str(au_ur.get("erreur", "")))
 			elif parts.size() >= 3 and parts[1] == "verifier":
 				var au_u2: RefCounted = load(au_u_path).new()
 				var au_ur2: Dictionary = au_u2.call("verifier_pin", parts[2], Time.get_ticks_msec())
-				_log("[auth] " + String(au_ur2.get("erreur", "")))
+				_log("[auth] " + str(au_ur2.get("erreur", "")))
 			else:
 				_log("[auth] usage : /auth definir <pin> | /auth verifier <pin> | /auth etat.")
 		"/binds":
@@ -3512,10 +3512,10 @@ func _send() -> void:
 			elif parts.size() >= 4 and parts[1] == "definir":
 				var kb_u: RefCounted = load(kb_u_path).new()
 				var kb_ur: Dictionary = kb_u.call("definir", parts[2], parts[3])
-				_log("[binds] " + String(kb_ur.get("erreur", "")))
+				_log("[binds] " + str(kb_ur.get("erreur", "")))
 			else:
 				var kb_u2: RefCounted = load(kb_u_path).new()
-				_log("[binds] " + String(kb_u2.call("rapport")))
+				_log("[binds] " + str(kb_u2.call("rapport")))
 		"/plugins":
 			## v6.43 : plugins (monolithe pluginkit).
 			var pl_u_path: String = "res://addons/mandelkrafter/ai/core/plugin_loader.gd"
@@ -3524,10 +3524,10 @@ func _send() -> void:
 			elif parts.size() >= 4 and parts[1] == "activer":
 				var pl_u: RefCounted = load(pl_u_path).new()
 				var pl_ur: Dictionary = pl_u.call("activer", parts[2], parts[3] == "on")
-				_log("[plugins] " + String(pl_ur.get("erreur", "")))
+				_log("[plugins] " + str(pl_ur.get("erreur", "")))
 			else:
 				var pl_u2: RefCounted = load(pl_u_path).new()
-				_log("[plugins] " + String(pl_u2.call("rapport")))
+				_log("[plugins] " + str(pl_u2.call("rapport")))
 		"/updates":
 			## v6.43 : detection d obsolescence (monolithe updatekit).
 			var up_u_path: String = "res://addons/mandelkrafter/ai/tools/update_checker.gd"
@@ -3535,7 +3535,7 @@ func _send() -> void:
 				_log("[updates] module absent : executez build_mandelkraft_updatekit.ps1.")
 			else:
 				var up_u: RefCounted = load(up_u_path).new()
-				_log("[updates] " + String(up_u.call("rapport")))
+				_log("[updates] " + str(up_u.call("rapport")))
 		"/mbench":
 			## v6.43 : banc de generation (monolithe modelbenchkit).
 			var mb_u_path: String = "res://addons/mandelkrafter/ai/tools/model_bench.gd"
@@ -3547,7 +3547,7 @@ func _send() -> void:
 				_log("[mbench] historique purge.")
 			else:
 				var mb_u2: RefCounted = load(mb_u_path).new()
-				_log("[mbench] " + String(mb_u2.call("rapport")))
+				_log("[mbench] " + str(mb_u2.call("rapport")))
 		"/macro":
 			## v6.44 : macros de commandes (monolithe macrokit).
 			var mc_u_path: String = "res://addons/mandelkrafter/ai/tools/macro_store.gd"
@@ -3564,7 +3564,7 @@ func _send() -> void:
 						_log("[macro] > " + p)
 			else:
 				var mc_u2: RefCounted = load(mc_u_path).new()
-				_log("[macro] " + String(mc_u2.call("rapport")))
+				_log("[macro] " + str(mc_u2.call("rapport")))
 		"/share":
 			## v6.44 : paquets de configuration (monolithe sharekit).
 			var sh_u_path: String = "res://addons/mandelkrafter/ai/tools/share_pack.gd"
@@ -3573,10 +3573,10 @@ func _send() -> void:
 			elif parts.size() >= 3 and parts[1] == "verifier":
 				var sh_u: RefCounted = load(sh_u_path).new()
 				var sh_ur: Dictionary = sh_u.call("verifier", parts[2])
-				_log("[share] " + String(sh_ur.get("erreur", "")))
+				_log("[share] " + str(sh_ur.get("erreur", "")))
 			else:
 				var sh_u2: RefCounted = load(sh_u_path).new()
-				_log("[share] " + String(sh_u2.call("rapport")))
+				_log("[share] " + str(sh_u2.call("rapport")))
 		"/logview":
 			## v6.44 : visionneuse de journal (monolithe logviewkit).
 			var lv_u_path: String = "res://addons/mandelkrafter/ai/tools/log_viewer.gd"
@@ -3593,7 +3593,7 @@ func _send() -> void:
 					_log("[logview] " + l)
 			else:
 				var lv_u3: RefCounted = load(lv_u_path).new()
-				_log("[logview] " + String(lv_u3.call("rapport")))
+				_log("[logview] " + str(lv_u3.call("rapport")))
 		"/focus":
 			## v6.44 : mode concentration (monolithe focuskit).
 			var fc_u_path: String = "res://addons/mandelkrafter/ai/core/focus_mode.gd"
@@ -3602,14 +3602,14 @@ func _send() -> void:
 			elif parts.size() >= 2 and parts[1] == "off":
 				var fc_u: RefCounted = load(fc_u_path).new()
 				var fc_ur: Dictionary = fc_u.call("desactiver", Time.get_ticks_msec())
-				_log("[focus] " + String(fc_ur.get("erreur", "")))
+				_log("[focus] " + str(fc_ur.get("erreur", "")))
 			elif parts.size() >= 2:
 				var fc_u2: RefCounted = load(fc_u_path).new()
 				var fc_ur2: Dictionary = fc_u2.call("activer", int(parts[1]), Time.get_ticks_msec())
-				_log("[focus] " + String(fc_ur2.get("erreur", "")))
+				_log("[focus] " + str(fc_ur2.get("erreur", "")))
 			else:
 				var fc_u3: RefCounted = load(fc_u_path).new()
-				_log("[focus] " + String(fc_u3.call("rapport")))
+				_log("[focus] " + str(fc_u3.call("rapport")))
 		"/onboard":
 			## v6.44 : parcours de premier demarrage (monolithe onboardkit).
 			var ob_u_path: String = "res://addons/mandelkrafter/ai/tools/onboarding.gd"
@@ -3618,10 +3618,10 @@ func _send() -> void:
 			elif parts.size() >= 3 and parts[1] == "cocher":
 				var ob_u: RefCounted = load(ob_u_path).new()
 				var ob_ur: Dictionary = ob_u.call("cocher", " ".join(parts.slice(2)), true)
-				_log("[onboard] " + String(ob_ur.get("erreur", "")))
+				_log("[onboard] " + str(ob_ur.get("erreur", "")))
 			else:
 				var ob_u2: RefCounted = load(ob_u_path).new()
-				_log("[onboard] " + String(ob_u2.call("rapport")))
+				_log("[onboard] " + str(ob_u2.call("rapport")))
 		"/memhyg":
 			var mh_path: String = "res://addons/mandelkrafter/ai/core/mem_hygiene.gd"
 			if not ResourceLoader.exists(mh_path):
@@ -3632,8 +3632,8 @@ func _send() -> void:
 				if not bool(fp.get("ok", false)):
 					_log("[memhyg] ERROR: passage complet en echec.")
 				else:
-					_show_text_window("hygiene memoire", String(fp.get("resume", "")))
-					_log("[memhyg] " + String(fp.get("resume", "")).replace("\n", " | "))
+					_show_text_window("hygiene memoire", str(fp.get("resume", "")))
+					_log("[memhyg] " + str(fp.get("resume", "")).replace("\n", " | "))
 		"/scaffold":
 			var sc_path: String = "res://addons/mandelkrafter/ai/tools/scaffold_gen.gd"
 			if not ResourceLoader.exists(sc_path):
@@ -3644,12 +3644,12 @@ func _send() -> void:
 				var sg: RefCounted = load(sc_path).new()
 				var sc_dir: String = "res://scripts/"
 				if parts.size() > 3:
-					sc_dir = String(parts[3])
-				var sc_res: Dictionary = sg.call("generate", String(parts[1]).to_lower(), String(parts[2]), sc_dir)
+					sc_dir = str(parts[3])
+				var sc_res: Dictionary = sg.call("generate", str(parts[1]).to_lower(), str(parts[2]), sc_dir)
 				if bool(sc_res.get("ok", false)):
-					_log("[scaffold] genere : " + String(sc_res.get("path", "")) + " (" + str(int(sc_res.get("lignes", 0))) + " lignes, verification syntaxique OK).")
+					_log("[scaffold] genere : " + str(sc_res.get("path", "")) + " (" + str(int(sc_res.get("lignes", 0))) + " lignes, verification syntaxique OK).")
 				else:
-					_log("[scaffold] ERROR: " + String(sc_res.get("error", "")))
+					_log("[scaffold] ERROR: " + str(sc_res.get("error", "")))
 		"/validate":
 			var pv_path: String = "res://addons/mandelkrafter/ai/tools/project_validator.gd"
 			if not ResourceLoader.exists(pv_path):
@@ -3665,7 +3665,7 @@ func _send() -> void:
 				else:
 					for vp in vprobs:
 						var vpd: Dictionary = vp
-						vrep += "- " + String(vpd.get("file", "?")) + " : " + String(vpd.get("issue", "")) + "\n"
+						vrep += "- " + str(vpd.get("file", "?")) + " : " + str(vpd.get("issue", "")) + "\n"
 				_show_text_window("validation du projet", vrep)
 				_log("[validate] " + str(vprobs.size()) + " probleme(s) sur " + str(int(vres.get("verifications", 0))) + " verification(s).")
 		"/net":
@@ -3675,7 +3675,7 @@ func _send() -> void:
 			elif parts.size() < 2:
 				_log("usage : /net server <jeton> | /net join <jeton> | /net get res://chemin | /net off")
 			else:
-				var sub: String = String(parts[1]).to_lower()
+				var sub: String = str(parts[1]).to_lower()
 				if sub == "off":
 					if net_peer == null:
 						_log("[net] aucun reseau actif.")
@@ -3689,30 +3689,30 @@ func _send() -> void:
 					if net_peer == null:
 						_log("[net] module absent : executez build_mandelkraft_netkit.ps1.")
 					else:
-						var sr: Dictionary = net_peer.call("start_server", String(parts[2]))
+						var sr: Dictionary = net_peer.call("start_server", str(parts[2]))
 						if bool(sr.get("ok", false)):
 							_log("[net] serveur en ecoute sur le port " + str(int(sr.get("port", 8080))) + " (auth par jeton).")
 						else:
-							_log("[net] ERROR: " + String(sr.get("error", "")))
+							_log("[net] ERROR: " + str(sr.get("error", "")))
 				elif sub == "join" and parts.size() > 2:
 					_ensure_net_peer()
 					if net_peer == null:
 						_log("[net] module absent : executez build_mandelkraft_netkit.ps1.")
 					else:
-						var jr: Dictionary = net_peer.call("connect_client", String(parts[2]))
+						var jr: Dictionary = net_peer.call("connect_client", str(parts[2]))
 						if bool(jr.get("ok", false)):
 							_log("[net] connexion au serveur 127.0.0.1 (auth par jeton).")
 						else:
-							_log("[net] ERROR: " + String(jr.get("error", "")))
+							_log("[net] ERROR: " + str(jr.get("error", "")))
 				elif sub == "get" and parts.size() > 2:
 					if net_peer == null:
 						_log("[net] ERROR: non connecte (/net join <jeton> d abord).")
 					else:
-						var gr: Dictionary = net_peer.call("request_file", String(parts[2]))
+						var gr: Dictionary = net_peer.call("request_file", str(parts[2]))
 						if bool(gr.get("ok", false)):
-							_log("[net] fichier demande : " + String(parts[2]) + " (reception par blocs dans user://net_inbox/).")
+							_log("[net] fichier demande : " + str(parts[2]) + " (reception par blocs dans user://net_inbox/).")
 						else:
-							_log("[net] ERROR: " + String(gr.get("error", "")))
+							_log("[net] ERROR: " + str(gr.get("error", "")))
 				else:
 					_log("usage : /net server <jeton> | /net join <jeton> | /net get res://chemin | /net off")
 		"/sem":
@@ -3726,16 +3726,16 @@ func _send() -> void:
 				var si: RefCounted = load(si_path).new()
 				var ix: Dictionary = si.call("index_dir", "res://", false)
 				if not bool(ix.get("ok", false)):
-					_log("[sem] ERROR: " + String(ix.get("erreur", "")))
+					_log("[sem] ERROR: " + str(ix.get("erreur", "")))
 				else:
 					var hits: Array = si.call("search", txt.substr(4).strip_edges(), 8)
 					if (hits as Array).is_empty():
-						_log("[sem] aucun resultat. " + String(si.call("summary")))
+						_log("[sem] aucun resultat. " + str(si.call("summary")))
 					else:
-						var sem_rep: String = "recherche semantique : " + String(si.call("summary")) + "\n"
+						var sem_rep: String = "recherche semantique : " + str(si.call("summary")) + "\n"
 						for h in hits:
 							var hd: Dictionary = h
-							sem_rep += "- " + String(hd.get("file", "?")) + " :: " + String(hd.get("func", "?")) + " (ligne " + str(int(hd.get("ligne", 0))) + ", score " + str(hd.get("score", 0.0)) + ")\n  " + String(hd.get("extrait", "")) + "\n"
+							sem_rep += "- " + str(hd.get("file", "?")) + " :: " + str(hd.get("func", "?")) + " (ligne " + str(int(hd.get("ligne", 0))) + ", score " + str(hd.get("score", 0.0)) + ")\n  " + str(hd.get("extrait", "")) + "\n"
 						_show_text_window("recherche semantique", sem_rep)
 						_log("[sem] " + str((hits as Array).size()) + " resultat(s), details dans la fenetre.")
 		"/find":
@@ -3753,7 +3753,7 @@ func _send() -> void:
 					var frep: String = "commandes correspondantes :\n"
 					for hf in hits_f:
 						var hfd: Dictionary = hf
-						frep += "- " + String(hfd.get("cmd", "?")) + " (score " + str(hfd.get("score", 0.0)) + ")\n"
+						frep += "- " + str(hfd.get("cmd", "?")) + " (score " + str(hfd.get("score", 0.0)) + ")\n"
 					_show_text_window("recherche de commandes", frep)
 					_log("[find] " + str((hits_f as Array).size()) + " commande(s), details dans la fenetre.")
 		"/session":
@@ -3764,25 +3764,25 @@ func _send() -> void:
 				_log("usage : /session save | /session load | /session list | /session restore <n>")
 			else:
 				var sm: RefCounted = load(sm_path).new()
-				var sub_s: String = String(parts[1]).to_lower()
+				var sub_s: String = str(parts[1]).to_lower()
 				if sub_s == "save":
 					var onglet: String = ""
 					var cur_s: Node = tabs.get_current_tab_control()
 					if cur_s != null:
-						onglet = String(cur_s.name)
+						onglet = str(cur_s.name)
 					var etat: Dictionary = {"commande": txt, "onglet": onglet, "horodatage": Time.get_datetime_string_from_system(false, true)}
 					var sres: Dictionary = sm.call("save_session", etat)
 					if bool(sres.get("ok", false)):
 						_log("[session] etat sauvegarde dans user://session_state.json.")
 					else:
-						_log("[session] ERROR: " + String(sres.get("error", "")))
+						_log("[session] ERROR: " + str(sres.get("error", "")))
 				elif sub_s == "load":
 					var lres: Dictionary = sm.call("load_session")
 					if not bool(lres.get("ok", false)):
-						_log("[session] ERROR: " + String(lres.get("error", "")))
+						_log("[session] ERROR: " + str(lres.get("error", "")))
 					else:
 						_show_text_window("session restauree", JSON.stringify(lres.get("data", {}), "  "))
-						_log("[session] " + String(lres.get("error", "session chargee.")))
+						_log("[session] " + str(lres.get("error", "session chargee.")))
 				elif sub_s == "list":
 					var lst_s: Array = sm.call("list_checkpoints")
 					if (lst_s as Array).is_empty():
@@ -3791,13 +3791,13 @@ func _send() -> void:
 						var crep: String = "points de reprise :\n"
 						for ce in lst_s:
 							var ced: Dictionary = ce
-							crep += "- [" + str(int(ced.get("index", 0))) + "] " + String(ced.get("label", "?")) + " (" + String(ced.get("horodatage", "?")) + ")\n"
+							crep += "- [" + str(int(ced.get("index", 0))) + "] " + str(ced.get("label", "?")) + " (" + str(ced.get("horodatage", "?")) + ")\n"
 						_show_text_window("points de reprise", crep)
 						_log("[session] " + str((lst_s as Array).size()) + " point(s) de reprise.")
 				elif sub_s == "restore" and parts.size() > 2:
 					var rres: Dictionary = sm.call("restore_checkpoint", int(parts[2]))
 					if not bool(rres.get("ok", false)):
-						_log("[session] ERROR: " + String(rres.get("error", "")))
+						_log("[session] ERROR: " + str(rres.get("error", "")))
 					else:
 						_show_text_window("point de reprise " + parts[2], JSON.stringify(rres.get("etat", {}), "  "))
 						_log("[session] point de reprise " + parts[2] + " restaure (fenetre de details).")
@@ -3812,12 +3812,12 @@ func _send() -> void:
 				var hr: RefCounted = hrs.call("shared")
 				var polled: int = int(hr.call("poll"))
 				var hres: Array = hr.call("results")
-				var hrep: String = "etat du pool de travaux lourds :\n" + String(hr.call("stats")) + "\nnouveaux resultats : " + str(polled) + "\n"
+				var hrep: String = "etat du pool de travaux lourds :\n" + str(hr.call("stats")) + "\nnouveaux resultats : " + str(polled) + "\n"
 				for he in hres:
 					var hed: Dictionary = he
-					hrep += "- [" + String(hed.get("tag", "?")) + " #" + str(int(hed.get("id", 0))) + "] " + JSON.stringify(hed.get("result", "")) + "\n"
+					hrep += "- [" + str(hed.get("tag", "?")) + " #" + str(int(hed.get("id", 0))) + "] " + JSON.stringify(hed.get("result", "")) + "\n"
 				_show_text_window("travaux lourds", hrep)
-				_log("[heavy] " + String(hr.call("stats")))
+				_log("[heavy] " + str(hr.call("stats")))
 		"/vec":
 			var vi_path: String = "res://addons/mandelkrafter/ai/core/vec_index.gd"
 			if not ResourceLoader.exists(vi_path):
@@ -3834,10 +3834,10 @@ func _send() -> void:
 					if (vhits as Array).is_empty():
 						_log("[vec] aucun document similaire (" + str(int(vi.call("count"))) + " document(s) indexes).")
 					else:
-						var vrep: String = "documents similaires (" + String(vl.get("error", "index charge")) + ") :\n"
+						var vrep: String = "documents similaires (" + str(vl.get("error", "index charge")) + ") :\n"
 						for vh in vhits:
 							var vhd: Dictionary = vh
-							vrep += "- " + String(vhd.get("id", "?")) + " (similarite " + str(vhd.get("score", 0.0)) + ")\n  " + String(vhd.get("extrait", "")) + "\n"
+							vrep += "- " + str(vhd.get("id", "?")) + " (similarite " + str(vhd.get("score", 0.0)) + ")\n  " + str(vhd.get("extrait", "")) + "\n"
 						_show_text_window("index vectoriel", vrep)
 						_log("[vec] " + str((vhits as Array).size()) + " document(s), details dans la fenetre.")
 		_:
@@ -3861,7 +3861,7 @@ func _log(msg: String) -> void:
 #     qu un chargeur minimal qui instancie l addon. tous les autres
 #     modules du projet vivent dans addons/mandelkrafter/ai/...
 # ---------------------------------------------------------------------------
-$AddonDir = "$TargetDir/addons/mandelkrafter"
+$AddonDir = "addons/mandelkrafter"
 if (-not (Test-Path -LiteralPath $AddonDir)) {
     New-Item -ItemType Directory -Path $AddonDir -Force | Out-Null
 }
@@ -3976,7 +3976,7 @@ func count() -> int:
 func clear_prefs() -> void:
 	_valeurs.clear()
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/ui_prefs.gd" $UiPrefs
+Write-FileUtf8 "addons/mandelkrafter/ai/ui/ui_prefs.gd" $UiPrefs
 
 # ---------------------------------------------------------------------------
 # 3. ui_prefs_test.gd : 7 tests headless
@@ -4018,7 +4018,7 @@ func test_set_get_typees() -> String:
 	up.call("set_pref", "largeur", 1280)
 	up.call("set_pref", "zoom", 1.5)
 	up.call("set_pref", "accords", true)
-	if String(up.call("get_pref", "panneau", "")) != "memoire":
+	if str(up.call("get_pref", "panneau", "")) != "memoire":
 		return "valeur String attendue"
 	if int(up.call("get_pref", "largeur", 0)) != 1280:
 		return "valeur int attendue"
@@ -4050,7 +4050,7 @@ func test_type_invalide() -> String:
 func test_defaut() -> String:
 	_wipe()
 	var up: RefCounted = _up()
-	if String(up.call("get_pref", "inconnue", "defaut")) != "defaut":
+	if str(up.call("get_pref", "inconnue", "defaut")) != "defaut":
 		return "la valeur par defaut devrait etre rendue pour une cle inconnue"
 	return ""
 
@@ -4061,14 +4061,14 @@ func test_sauver_charger() -> String:
 	up.call("set_pref", "largeur", 800)
 	var s: Dictionary = up.call("save_prefs")
 	if not bool(s.get("ok", false)):
-		return "sauvegarde refusee : " + String(s.get("error", ""))
+		return "sauvegarde refusee : " + str(s.get("error", ""))
 	if int(s.get("cles", -1)) != 2:
 		return "2 cles attendues a la sauvegarde"
 	var up2: RefCounted = _up()
 	var l: Dictionary = up2.call("load_prefs")
 	if not bool(l.get("ok", false)):
-		return "chargement refuse : " + String(l.get("error", ""))
-	if String(up2.call("get_pref", "panneau", "")) != "tests":
+		return "chargement refuse : " + str(l.get("error", ""))
+	if str(up2.call("get_pref", "panneau", "")) != "tests":
 		return "la preference devrait survivre au cycle sauver/charger"
 	if int(up2.call("get_pref", "largeur", 0)) != 800:
 		return "la preference entiere devrait survivre au cycle"
@@ -4087,7 +4087,7 @@ func test_fichier_corrompu() -> String:
 	var l: Dictionary = up.call("load_prefs")
 	if bool(l.get("ok", true)):
 		return "un fichier corrompu devrait echouer"
-	if not String(l.get("error", "")).contains("corrompu"):
+	if not str(l.get("error", "")).contains("corrompu"):
 		return "le message devrait signaler la corruption"
 	return ""
 
@@ -4106,7 +4106,7 @@ func test_plafond() -> String:
 		return "mettre a jour une cle existante devrait rester possible"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/ui_prefs_test.gd" $UiPrefsTest
+Write-FileUtf8 "tests/ui_prefs_test.gd" $UiPrefsTest
 
 # ---------------------------------------------------------------------------
 # 5. ui_toast.gd : messages transitoires (class_name UiToast)
@@ -4144,14 +4144,14 @@ func actifs(maintenant_s: float) -> Array:
 		var expire: float = float(md.get("expire", 0.0))
 		if expire > maintenant_s:
 			(vivants as Array).append(md)
-			(out as Array).append({"texte": String(md.get("texte", "")), "reste_s": expire - maintenant_s})
+			(out as Array).append({"texte": str(md.get("texte", "")), "reste_s": expire - maintenant_s})
 	_messages = vivants
 	return out
 
 func vide() -> bool:
 	return (_messages as Array).is_empty()
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/ui_toast.gd" $UiToast
+Write-FileUtf8 "addons/mandelkrafter/ai/ui/ui_toast.gd" $UiToast
 
 # ---------------------------------------------------------------------------
 # 6. ui_toast_test.gd : 7 tests headless
@@ -4170,7 +4170,7 @@ func test_push_et_actifs() -> String:
 	if a.size() != 1:
 		return "1 message actif attendu"
 	var m: Dictionary = a[0] as Dictionary
-	if String(m.get("texte", "")) != "sauvegarde ok":
+	if str(m.get("texte", "")) != "sauvegarde ok":
 		return "le texte du message devrait etre conserve"
 	if float(m.get("reste_s", 0.0)) < 3.9 or float(m.get("reste_s", 0.0)) > 4.1:
 		return "reste attendu : environ 4 secondes"
@@ -4184,7 +4184,7 @@ func test_expiration_purge() -> String:
 	if a.size() != 1:
 		return "le message expire devrait etre purge"
 	var m: Dictionary = a[0] as Dictionary
-	if String(m.get("texte", "")) != "long":
+	if str(m.get("texte", "")) != "long":
 		return "le message long devrait rester actif"
 	return ""
 
@@ -4200,7 +4200,7 @@ func test_duree_bornee() -> String:
 	if b.size() != 2:
 		return "les deux messages devraient etre actifs"
 	var court: Dictionary = b[1] as Dictionary
-	if String(court.get("texte", "")) != "trop court":
+	if str(court.get("texte", "")) != "trop court":
 		return "le message court devrait etre le dernier"
 	if float(court.get("reste_s", 0.0)) < 0.4 or float(court.get("reste_s", 0.0)) > 0.6:
 		return "la duree devrait etre relevee a DUREE_MIN (reste d environ 0,5 s)"
@@ -4214,7 +4214,7 @@ func test_plafond_evine_ancien() -> String:
 	if a.size() != 5:
 		return "le plafond devrait limiter a 5 messages"
 	var m: Dictionary = a[0] as Dictionary
-	if String(m.get("texte", "")) != "m2":
+	if str(m.get("texte", "")) != "m2":
 		return "les plus anciens devraient etre evines (m2 attendu)"
 	return ""
 
@@ -4241,11 +4241,11 @@ func test_ordre_chronologique() -> String:
 	ut.call("push", "second", 10.0, 1.0)
 	var a: Array = ut.call("actifs", 2.0)
 	var m: Dictionary = a[0] as Dictionary
-	if String(m.get("texte", "")) != "premier":
+	if str(m.get("texte", "")) != "premier":
 		return "l ordre d arrivee devrait etre conserve"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/ui_toast_test.gd" $UiToastTest
+Write-FileUtf8 "tests/ui_toast_test.gd" $UiToastTest
 
 
 # ---------------------------------------------------------------------------

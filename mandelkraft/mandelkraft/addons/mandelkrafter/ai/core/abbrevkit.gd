@@ -160,9 +160,9 @@ var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_abbrev_expand(args: Dictionary) -> Dictionary:
 	var met: MetierAbbrev = MetierAbbrev.new()
+	var a: Dictionary = {"action": "abbrev_expand"}
 	if not a.has("cle"): a["cle"] = "probe"
 	if not a.has("valeur"): a["valeur"] = PROBE
-	var a: Dictionary = {"action": "abbrev_expand"}
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():

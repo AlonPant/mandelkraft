@@ -132,7 +132,7 @@ func vers_dico() -> Dictionary:
 
 func charger_dico(d: Dictionary) -> bool:
 	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
-	if String(d.get("marqueur", "")) != "v6-50":
+	if str(d.get("marqueur", "")) != "v6-50":
 		return false
 	var v: Variant = d.get("_anneau", null)
 	if typeof(v) != TYPE_ARRAY and typeof(v) != TYPE_PACKED_STRING_ARRAY:
@@ -148,14 +148,14 @@ func charger_dico(d: Dictionary) -> bool:
 	_nb = int(d.get("_nb"))
 	_total_ajoutes = int(d.get("_total_ajoutes"))
 	_total_ecartes = int(d.get("_total_ecartes"))
-	_tete = String(d.get("_tete"))
+	_tete = str(d.get("_tete"))
 	return true
 
 func _conv_str(a: Variant) -> PackedStringArray:
 	var r: PackedStringArray = PackedStringArray()
 	r.resize(a.size())
 	for i: int in range(a.size()):
-		r[i] = String(a[i])
+		r[i] = str(a[i])
 	return r
 func rapport() -> String:
 	return "fenetre contexte : " + str(_nb) + "/" + str(_anneau.size()) + " tour(s), " + str(_total_ajoutes) + " ajoute(s), " + str(_total_ecartes) + " ecarte(s)"
@@ -208,7 +208,7 @@ func test_tete_preservee() -> String:
 	w.definir_tete("SYSTEME: regles du projet")
 	w.ajouter("un")
 	var r: Dictionary = w.construire(4096)
-	var f: String = String(r.get("fenetre", ""))
+	var f: String = str(r.get("fenetre", ""))
 	if not f.begins_with("SYSTEME: regles du projet"):
 		return "la tete devrait ouvrir la fenetre"
 	if f.find("un") < 0:
@@ -236,7 +236,7 @@ func test_ordre_chronologique() -> String:
 	w.ajouter("BBB")
 	w.ajouter("CCC")
 	var r: Dictionary = w.construire(4096)
-	var f: String = String(r.get("fenetre", ""))
+	var f: String = str(r.get("fenetre", ""))
 	if f.find("AAA") > f.find("BBB") or f.find("BBB") > f.find("CCC"):
 		return "l ordre chronologique devrait etre retabli"
 	return ""
@@ -255,7 +255,7 @@ func test_reset() -> String:
 	w.reset()
 	if w.tours() != 0:
 		return "apres reset l anneau devrait etre vide"
-	if String(w.rapport()).find("0/4") < 0:
+	if str(w.rapport()).find("0/4") < 0:
 		return "le rapport devrait montrer l anneau vide"
 	return ""
 

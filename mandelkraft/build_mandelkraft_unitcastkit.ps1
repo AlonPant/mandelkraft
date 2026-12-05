@@ -29,7 +29,7 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_unitcast_run(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("items", ITEMS)).strip_edges()
+	var brut: String = str(args.get("items", ITEMS)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "items attendus"}
@@ -43,24 +43,24 @@ func _t_unitcast_run(args: Dictionary) -> Dictionary:
 	var ri: int = 0
 	while ri < morceaux.size():
 		var out: String = ""
-		var parties: PackedStringArray = String(morceaux[ri]).split(" ")
+		var parties: PackedStringArray = str(morceaux[ri]).split(" ")
 		var unity: String = parties[0]
 		var val: int = int(parties[1])
-		out = String(morceaux[ri])
+		out = str(morceaux[ri])
 		if unity == "m" and val >= PAS:
 			out = str(int(float(val) / float(PAS))) + " km " + str(val % PAS) + " m"
 		elif unity == "km":
 			out = str(val * PAS) + " m"
-		conversions.append(String(morceaux[ri]) + " -> " + out)
-		if out != String(morceaux[ri]):
+		conversions.append(str(morceaux[ri]) + " -> " + out)
+		if out != str(morceaux[ri]):
 			nbConv = nbConv + 1
 		else:
 			nbTels = nbTels + 1
-		entrees.append(String(morceaux[ri]) + " -> " + out)
+		entrees.append(str(morceaux[ri]) + " -> " + out)
 		ri += 1
 	return {"ok": true, "resultat": "unitcast_run : " + ", ".join(conversions) + " (" + str(conversions.size()) + " valeur(s))", "error": ""}
 func _t_unitcast_report(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("items", ITEMS)).strip_edges()
+	var brut: String = str(args.get("items", ITEMS)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "items attendus"}
@@ -74,20 +74,20 @@ func _t_unitcast_report(args: Dictionary) -> Dictionary:
 	var ri: int = 0
 	while ri < morceaux.size():
 		var out: String = ""
-		var parties: PackedStringArray = String(morceaux[ri]).split(" ")
+		var parties: PackedStringArray = str(morceaux[ri]).split(" ")
 		var unity: String = parties[0]
 		var val: int = int(parties[1])
-		out = String(morceaux[ri])
+		out = str(morceaux[ri])
 		if unity == "m" and val >= PAS:
 			out = str(int(float(val) / float(PAS))) + " km " + str(val % PAS) + " m"
 		elif unity == "km":
 			out = str(val * PAS) + " m"
-		conversions.append(String(morceaux[ri]) + " -> " + out)
-		if out != String(morceaux[ri]):
+		conversions.append(str(morceaux[ri]) + " -> " + out)
+		if out != str(morceaux[ri]):
 			nbConv = nbConv + 1
 		else:
 			nbTels = nbTels + 1
-		entrees.append(String(morceaux[ri]) + " -> " + out)
+		entrees.append(str(morceaux[ri]) + " -> " + out)
 		ri += 1
 	var lignes: Array = []
 	lignes.append("valeurs : 3")
@@ -97,8 +97,8 @@ func _t_unitcast_report(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "unitcast_report : " + "\n".join(lignes), "error": ""}
 
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
-	var valeur: String = String(args.get("valeur", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
+	var valeur: String = str(args.get("valeur", "")).strip_edges()
 	if cle == "" or valeur == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle et valeur requises"}
@@ -115,7 +115,7 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < total:
-		lignes.append(String(journal[i]).split(" ", true, 1)[1])
+		lignes.append(str(journal[i]).split(" ", true, 1)[1])
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(total) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
@@ -125,17 +125,17 @@ func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "chemin": chemin, "config": config, "stats": stats, "entrees": entrees.size(), "journal": journal.size()}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges().to_lower()
+	var motif: String = str(args.get("motif", "")).strip_edges().to_lower()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "motif requis"}
 	var trouves: Array = []
 	for e: String in entrees:
-		if String(e).to_lower().contains(motif):
-			trouves.append("entree : " + String(e))
+		if str(e).to_lower().contains(motif):
+			trouves.append("entree : " + str(e))
 	for j: String in journal:
-		if String(j).to_lower().contains(motif):
-			trouves.append("evenement : " + String(j).split(" ", true, 1)[1])
+		if str(j).to_lower().contains(motif):
+			trouves.append("evenement : " + str(j).split(" ", true, 1)[1])
 	var suite: String = ""
 	if trouves.size() > 0:
 		suite = "\n" + "\n".join(trouves)
@@ -173,8 +173,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : unitcast_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : unitcast_report refuse"}
-	var va: String = String(ra.get("resultat", ""))
-	var vb: String = String(rb.get("resultat", ""))
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -183,7 +183,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("items", ITEMS)).strip_edges()
+	var brut: String = str(args.get("items", ITEMS)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "items attendus"}
@@ -197,7 +197,7 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var plusCourt: String = ""
 	while cg < morceaux.size():
-		var tok: String = String(morceaux[cg])
+		var tok: String = str(morceaux[cg])
 		if tok == "":
 			totalVides = totalVides + 1
 		else:
@@ -208,7 +208,7 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 			var ws: PackedStringArray = tok.split(" ")
 			var wi: int = 0
 			while wi < ws.size():
-				if String(ws[wi]) != "":
+				if str(ws[wi]) != "":
 					totalMots = totalMots + 1
 				wi += 1
 		cg += 1
@@ -253,11 +253,12 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -283,7 +284,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -295,15 +296,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "unitcast_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
@@ -312,77 +313,76 @@ func self_test() -> String:
 	return ""
 '@
 
-$UnitCastTest = @'
 extends RefCounted
 func test_unitcast_run() -> String:
 	var k: UnitCast = UnitCast.new()
 	var r: Dictionary = k.run({"action": "unitcast_run"})
-	if not bool(r.get("ok", false)): return "unitcast_run : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("(3 valeur(s))"):
-		return "unitcast_run : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("->"):
-		return "unitcast_run : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "unitcast_run : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("(3 valeur(s))"):
+		return "unitcast_run : resultat inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("->"):
+		return "unitcast_run : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_unitcast_report() -> String:
 	var k: UnitCast = UnitCast.new()
 	var r: Dictionary = k.run({"action": "unitcast_report"})
-	if not bool(r.get("ok", false)): return "unitcast_report : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("converties : 2"):
-		return "unitcast_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("tel quel : 1"):
-		return "unitcast_report : resultat inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("total : 3 nombre(s)"):
-		return "unitcast_report : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "unitcast_report : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("converties : 2"):
+		return "unitcast_report : resultat inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("tel quel : 1"):
+		return "unitcast_report : resultat inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("total : 3 nombre(s)"):
+		return "unitcast_report : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: UnitCast = UnitCast.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
-	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("mode = strict"):
-		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
 	var k: UnitCast = UnitCast.new()
 	k.run({"action": "unitcast_run"})
 	var r: Dictionary = k.run({"action": "journal"})
-	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("evenement"):
-		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
 	var k: UnitCast = UnitCast.new()
 	k.run({"action": "unitcast_run"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v18b-2782"):
-		return "export_etat sans version : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v18b-2782"):
+		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_recherche() -> String:
 	var k: UnitCast = UnitCast.new()
 	k.run({"action": "unitcast_run"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "unitcast_run"})
-	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("unitcast_run"):
-		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("unitcast_run"):
+		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	var rf: Dictionary = k.run({"action": "action_inexistante"})
 	var rj: Dictionary = k.run({"action": "recherche", "motif": "refus"})
-	if not bool(rj.get("ok", false)): return "recherche : " + String(rj.get("error", ""))
-	if not String(rj.get("resultat", "")).contains("refus action_inexistante"):
-		return "recherche : refus non journalise : " + String(rj.get("resultat", ""))
+	if not bool(rj.get("ok", false)): return "recherche : " + str(rj.get("error", ""))
+	if not str(rj.get("resultat", "")).contains("refus action_inexistante"):
+		return "recherche : refus non journalise : " + str(rj.get("resultat", ""))
 	return ""
 func test_version() -> String:
 	var k: UnitCast = UnitCast.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("v18b-2782"):
-		return "version inattendue : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("v18b-2782"):
+		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
 	var k: UnitCast = UnitCast.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["unitcast_run", "unitcast_report", "configurer", "journal", "export_etat", "recherche"]:
-		if not String(r.get("resultat", "")).contains(outil):
+		if not str(r.get("resultat", "")).contains(outil):
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
@@ -393,8 +393,8 @@ func test_reset() -> String:
 	if t != "etat reinitialise":
 		return "reset : " + t
 	var ex: Dictionary = k.run({"action": "export_etat"})
-	if not bool(ex.get("ok", false)): return "reset : export : " + String(ex.get("error", ""))
-	if String(ex.get("resultat", "")).contains("cle_test"): return "reset : cle_test encore presente"
+	if not bool(ex.get("ok", false)): return "reset : export : " + str(ex.get("error", ""))
+	if str(ex.get("resultat", "")).contains("cle_test"): return "reset : cle_test encore presente"
 	return ""
 func test_action_inconnue() -> String:
 	var k: UnitCast = UnitCast.new()
@@ -424,62 +424,62 @@ func test_determinisme() -> String:
 	var r2: Dictionary = k2.run({"action": "unitcast_run"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
-	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
 	var k: UnitCast = UnitCast.new()
 	k.run({"action": "unitcast_run"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
 func test_statistiques() -> String:
 	var k: UnitCast = UnitCast.new()
 	var r: Dictionary = k.run({"action": "statistiques"})
-	if not bool(r.get("ok", false)): return "statistiques : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("actions : 0"):
-		return "statistiques : compteur inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("taux de reussite : 0 %"):
-		return "statistiques : taux inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "statistiques : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("actions : 0"):
+		return "statistiques : compteur inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("taux de reussite : 0 %"):
+		return "statistiques : taux inattendu : " + str(r.get("resultat", ""))
 	var k2: UnitCast = UnitCast.new()
 	k2.run({"action": "unitcast_run"})
 	var rk: Dictionary = k2.run({"action": "statistiques"})
-	if not bool(rk.get("ok", false)): return "statistiques : " + String(rk.get("error", ""))
-	if not String(rk.get("resultat", "")).contains("actions : 1"):
-		return "statistiques : compteur actions inattendu : " + String(rk.get("resultat", ""))
+	if not bool(rk.get("ok", false)): return "statistiques : " + str(rk.get("error", ""))
+	if not str(rk.get("resultat", "")).contains("actions : 1"):
+		return "statistiques : compteur actions inattendu : " + str(rk.get("resultat", ""))
 	return ""
 func test_paliers() -> String:
 	var k: UnitCast = UnitCast.new()
 	var r: Dictionary = k.run({"action": "paliers"})
-	if not bool(r.get("ok", false)): return "paliers : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("plafond : 128"):
-		return "paliers : plafond absent : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("cible : 1"):
-		return "paliers : cible absente : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "paliers : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("plafond : 128"):
+		return "paliers : plafond absent : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("cible : 1"):
+		return "paliers : cible absente : " + str(r.get("resultat", ""))
 	return ""
 func test_audit() -> String:
 	var k: UnitCast = UnitCast.new()
 	var r: Dictionary = k.run({"action": "audit"})
-	if not bool(r.get("ok", false)): return "audit : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("tout conforme"):
-		return "audit : verifications incompletes : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("caracteres"):
-		return "audit : caracteres absent : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "audit : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("tout conforme"):
+		return "audit : verifications incompletes : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("caracteres"):
+		return "audit : caracteres absent : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage() -> String:
 	var k: UnitCast = UnitCast.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
-	if not bool(r.get("ok", false)): return "calibrage : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("items : 3"):
-		return "calibrage : items inattendus : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("mots : 6"):
-		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus long : m 1500"):
-		return "calibrage : plus long inattendu : " + String(r.get("resultat", ""))
-	if not String(r.get("resultat", "")).contains("plus court : km 3"):
-		return "calibrage : plus court inattendu : " + String(r.get("resultat", ""))
+	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("items : 3"):
+		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("mots : 6"):
+		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("plus long : m 1500"):
+		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("plus court : km 3"):
+		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
 	var k: UnitCast = UnitCast.new()
@@ -491,17 +491,17 @@ func test_actions_complete() -> String:
 	for a: String in ["unitcast_run", "unitcast_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
 		if not bool(r.get("ok", false)):
-			return "actions : " + a + " refusee : " + String(r.get("error", ""))
+			return "actions : " + a + " refusee : " + str(r.get("error", ""))
 	return ""
 func test_export_json() -> String:
 	var k: UnitCast = UnitCast.new()
 	k.run({"action": "unitcast_run"})
 	var r: Dictionary = k.run({"action": "export_etat"})
-	if not bool(r.get("ok", false)): return "export_json : " + String(r.get("error", ""))
-	if not String(r.get("resultat", "")).contains("\"version\""):
+	if not bool(r.get("ok", false)): return "export_json : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("\"version\""):
 		return "export_json : cle version absente"
-	if not String(r.get("resultat", "")).contains("\"actions\":1"):
-		return "export_json : compteur actions absent : " + String(r.get("resultat", ""))
+	if not str(r.get("resultat", "")).contains("\"actions\":1"):
+		return "export_json : compteur actions absent : " + str(r.get("resultat", ""))
 	return ""
 func test_journal_borne() -> String:
 	var k: UnitCast = UnitCast.new()
@@ -535,6 +535,8 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
+	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/tools/fmt/unit_cast.gd" $UnitCast

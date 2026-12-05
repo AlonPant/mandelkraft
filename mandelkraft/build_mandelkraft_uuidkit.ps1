@@ -18,9 +18,9 @@
 #        var ug: RefCounted = load(ug_path).new()
 #        var ug_res: Dictionary = ug.call("run", args)
 #        if not bool(ug_res.get("ok", false)):
-#            return "ERROR: " + String(ug_res.get("error", ""))
-#        return "OK: " + String(ug_res.get("resultat", ""))
-#    "id_codec": (meme pattern avec addons/mandelkrafter/ai/tools/id_codec.gd)
+#            return "ERROR: " + str(ug_res.get("error", ""))
+#        return "OK: " + str(ug_res.get("resultat", ""))
+#    "id_codec": (même pattern avec addons/mandelkrafter/ai/tools/id_codec.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_uuidkit-v3-0"
@@ -69,9 +69,9 @@ const ALPHABET32: String = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 const ALPHABET64: String = "-_0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 func run(args: Dictionary) -> Dictionary:
-	var format: String = String(args.get("format", "v4"))
+	var format: String = str(args.get("format", "v4"))
 	var n: int = clampi(int(args.get("n", 1)), 1, 256)
-	var maj: bool = String(args.get("casse", "min")).to_lower().begins_with("maj")
+	var maj: bool = str(args.get("casse", "min")).to_lower().begins_with("maj")
 	var crypto: Crypto = Crypto.new()
 	var ids: PackedStringArray = PackedStringArray()
 	for _i in range(n):
@@ -144,17 +144,17 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var v4_res: Dictionary = run({"format": "v4", "n": 1})
-	var u4: String = String((v4_res.get("uuids", []) as Array)[0]) if not (v4_res.get("uuids", []) as Array).is_empty() else ""
+	var u4: String = str((v4_res.get("uuids", []) as Array)[0]) if not (v4_res.get("uuids", []) as Array).is_empty() else ""
 	if not _est_uuid(u4, "4"):
 		echecs += 1
 		notes.append("v4 : format invalide")
 	var v7_res: Dictionary = run({"format": "v7", "n": 1})
-	var u7: String = String((v7_res.get("uuids", []) as Array)[0]) if not (v7_res.get("uuids", []) as Array).is_empty() else ""
+	var u7: String = str((v7_res.get("uuids", []) as Array)[0]) if not (v7_res.get("uuids", []) as Array).is_empty() else ""
 	if not _est_uuid(u7, "7"):
 		echecs += 1
 		notes.append("v7 : format invalide")
 	var ul_res: Dictionary = run({"format": "ulid", "n": 1})
-	var ul: String = String((ul_res.get("uuids", []) as Array)[0]) if not (ul_res.get("uuids", []) as Array).is_empty() else ""
+	var ul: String = str((ul_res.get("uuids", []) as Array)[0]) if not (ul_res.get("uuids", []) as Array).is_empty() else ""
 	if ul.length() != 26:
 		echecs += 1
 		notes.append("ulid : longueur != 26")
@@ -165,19 +165,19 @@ func self_test() -> Dictionary:
 				notes.append("ulid : caractere hors alphabet Crockford")
 				break
 	var co_res: Dictionary = run({"format": "court", "n": 1, "longueur": 16})
-	var co: String = String((co_res.get("uuids", []) as Array)[0]) if not (co_res.get("uuids", []) as Array).is_empty() else ""
+	var co: String = str((co_res.get("uuids", []) as Array)[0]) if not (co_res.get("uuids", []) as Array).is_empty() else ""
 	if co.length() != 16:
 		echecs += 1
 		notes.append("court : longueur non respectee")
 	var lot: Dictionary = run({"format": "v4", "n": 50})
 	var uniques: Dictionary = {}
 	for id_v in lot.get("uuids", []):
-		uniques[String(id_v)] = true
+		uniques[str(id_v)] = true
 	if uniques.size() != 50:
 		echecs += 1
 		notes.append("v4 : collision dans un lot de 50")
 	var maj_res: Dictionary = run({"format": "v4", "n": 1, "casse": "maj"})
-	var um: String = String((maj_res.get("uuids", []) as Array)[0]) if not (maj_res.get("uuids", []) as Array).is_empty() else ""
+	var um: String = str((maj_res.get("uuids", []) as Array)[0]) if not (maj_res.get("uuids", []) as Array).is_empty() else ""
 	if um != um.to_upper():
 		echecs += 1
 		notes.append("casse maj non respectee")
@@ -188,7 +188,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 7, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(7 - echecs) + "/7 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/uuid_gen.gd" $UuidGen
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/uuid_gen.gd" $UuidGen
 
 # 2. id_codec.gd : TOOL id_codec (compagnon v3.0)
 # ---------------------------------------------------------------------------
@@ -237,8 +237,8 @@ func _date_iso(ms: int) -> String:
 	return "%04d-%02d-%02d %02d:%02d:%02d UTC" % [int(d["year"]), int(d["month"]), int(d["day"]), int(d["hour"]), int(d["minute"]), int(d["second"])]
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "valide"))
-	var id_a: String = String(args.get("id", "")).strip_edges()
+	var action: String = str(args.get("action", "valide"))
+	var id_a: String = str(args.get("id", "")).strip_edges()
 	match action:
 		"valide":
 			if id_a == "":
@@ -257,7 +257,7 @@ func run(args: Dictionary) -> Dictionary:
 			var date: String = _date_iso(ms)
 			return {"ok": true, "ms": ms, "date": date, "resultat": date}
 		"ordre":
-			var id_b: String = String(args.get("autre", args.get("b", ""))).strip_edges()
+			var id_b: String = str(args.get("autre", args.get("b", ""))).strip_edges()
 			var ms_a: int = _horodatage_ms(id_a)
 			var ms_b: int = _horodatage_ms(id_b)
 			if ms_a < 0 or ms_b < 0:
@@ -274,7 +274,7 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r1: Dictionary = run({"action": "valide", "id": "123e4567-e89b-42d3-a456-426614174000"})
-	if not bool(r1.get("ok", false)) or String(r1.get("type", "")) != "uuid_v4":
+	if not bool(r1.get("ok", false)) or str(r1.get("type", "")) != "uuid_v4":
 		echecs += 1
 		notes.append("valide : uuid v4 bien forme refuse")
 	var v7: String = "018f3c2e-7a1b-7abc-9abc-123456789abc"
@@ -284,7 +284,7 @@ func self_test() -> Dictionary:
 		notes.append("horodatage : ms du uuid v7 incorrects")
 	var ulid: String = "01ARZ3NDEKTSV4RRFFQ69G5FAV"
 	var r3: Dictionary = run({"action": "horodatage", "id": ulid})
-	if not bool(r3.get("ok", false)) or String(r3.get("date", "")).length() != 20:
+	if not bool(r3.get("ok", false)) or str(r3.get("date", "")).length() != 20:
 		echecs += 1
 		notes.append("horodatage : date ulid absente ou mal formatee")
 	var r4: Dictionary = run({"action": "horodatage", "id": "123e4567-e89b-42d3-a456-426614174000"})
@@ -292,7 +292,7 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("horodatage : uuid v4 (sans horodatage) accepte")
 	var r5: Dictionary = run({"action": "ordre", "id": "017fffff-ffff-7abc-9abc-123456789abc", "autre": v7})
-	if not bool(r5.get("ok", false)) or not String(r5.get("resultat", "")).begins_with("017fffff"):
+	if not bool(r5.get("ok", false)) or not str(r5.get("resultat", "")).begins_with("017fffff"):
 		echecs += 1
 		notes.append("ordre : anterieur mal identifie")
 	var r6: Dictionary = run({"action": "valide", "id": "pas-un-id"})
@@ -302,6 +302,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/id_codec.gd" $IdCodec
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/id_codec.gd" $IdCodec
 
 Write-Host "[UUIDKIT] termine." -ForegroundColor Cyan

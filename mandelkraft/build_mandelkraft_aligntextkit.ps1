@@ -343,6 +343,7 @@ func self_test() -> Dictionary:
 
 $test = @'
 
+
 extends SceneTree
 
 # Harnais headless pour AlignText (8 tests). Sans class_name. Sans reseau.
@@ -407,7 +408,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-'@
+
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/align_text.gd" $core
 Write-FileUtf8 "tests/aligntextkit_test.gd" $test

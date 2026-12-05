@@ -336,6 +336,7 @@ func self_test() -> Dictionary:
 
 $test = @'
 
+
 extends SceneTree
 
 # Harnais headless pour Synchro (8 tests). Sans class_name. Sans reseau.
@@ -400,7 +401,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-'@
+
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/synchro.gd" $core
 Write-FileUtf8 "tests/synchrokit_test.gd" $test

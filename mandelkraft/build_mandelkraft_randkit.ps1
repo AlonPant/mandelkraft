@@ -17,9 +17,9 @@
 #        var rg: RefCounted = load(rg_path).new()
 #        var rg_res: Dictionary = rg.call("run", args)
 #        if not bool(rg_res.get("ok", false)):
-#            return "ERROR: " + String(rg_res.get("error", ""))
-#        return "OK: " + String(rg_res.get("resultat", ""))
-#    "dice_roll": (meme pattern avec addons/mandelkrafter/ai/tools/dice_roller.gd)
+#            return "ERROR: " + str(rg_res.get("error", ""))
+#        return "OK: " + str(rg_res.get("resultat", ""))
+#    "dice_roll": (même pattern avec addons/mandelkrafter/ai/tools/dice_roller.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_randkit-v3-0"
@@ -71,7 +71,7 @@ const HEXA: String = "0123456789abcdef"
 func _options_de(args: Dictionary) -> Array:
 	var opts: Variant = args.get("options", [])
 	if opts is String:
-		var parts: PackedStringArray = String(opts).split(",", false)
+		var parts: PackedStringArray = str(opts).split(",", false)
 		var out: Array = []
 		for p in parts:
 			out.append(p)
@@ -85,7 +85,7 @@ func _joindre(vals: Array) -> String:
 	return txt.substr(0, maxi(0, txt.length() - 2))
 
 func run(args: Dictionary) -> Dictionary:
-	var kind: String = String(args.get("kind", args.get("type", "int")))
+	var kind: String = str(args.get("kind", args.get("type", "int")))
 	var n: int = clampi(int(args.get("n", 1)), 1, 256)
 	var graine: int = int(args.get("seed", -1))
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -127,9 +127,9 @@ func run(args: Dictionary) -> Dictionary:
 					var idx: int = 0
 					while idx < cumuls.size() - 1 and t > int(cumuls[idx]):
 						idx += 1
-					vals.append(String(opts[idx]))
+					vals.append(str(opts[idx]))
 				else:
-					vals.append(String(opts[rng.randi_range(0, opts.size() - 1)]))
+					vals.append(str(opts[rng.randi_range(0, opts.size() - 1)]))
 		"tirage":
 			var opts2: Array = _options_de(args)
 			if (opts2 as Array).is_empty():
@@ -188,7 +188,7 @@ func self_test() -> Dictionary:
 	var notes: PackedStringArray = PackedStringArray()
 	var a1: Dictionary = run({"kind": "int", "min": 0, "max": 1000, "n": 10, "seed": 42})
 	var a2: Dictionary = run({"kind": "int", "min": 0, "max": 1000, "n": 10, "seed": 42})
-	if String(a1.get("resultat", "x")) != String(a2.get("resultat", "y")):
+	if str(a1.get("resultat", "x")) != str(a2.get("resultat", "y")):
 		echecs += 1
 		notes.append("determinisme : meme graine, resultats differents")
 	var dans_bornes: bool = true
@@ -221,7 +221,7 @@ func self_test() -> Dictionary:
 	var h1: Dictionary = run({"kind": "hex", "longueur": 12, "n": 5, "seed": 1})
 	var ok_hex: bool = true
 	for s_v in h1.get("valeurs", []):
-		var s: String = String(s_v)
+		var s: String = str(s_v)
 		if s.length() != 12:
 			ok_hex = false
 		for ch in s:
@@ -233,7 +233,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 7, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(7 - echecs) + "/7 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/rand_gen.gd" $RandGen
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/rand_gen.gd" $RandGen
 
 # 2. dice_roller.gd : TOOL dice_roll (compagnon v3.0)
 # ---------------------------------------------------------------------------
@@ -245,7 +245,7 @@ extends RefCounted
 ## ascii pur, typage strict.
 
 func run(args: Dictionary) -> Dictionary:
-	var notation: String = String(args.get("notation", args.get("des", ""))).strip_edges().to_lower().replace(" ", "")
+	var notation: String = str(args.get("notation", args.get("des", ""))).strip_edges().to_lower().replace(" ", "")
 	if notation == "":
 		notation = "1d6"
 	var graine: int = int(args.get("seed", -1))
@@ -335,6 +335,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/dice_roller.gd" $DiceRoller
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/dice_roller.gd" $DiceRoller
 
 Write-Host "[RANDKIT] termine." -ForegroundColor Cyan

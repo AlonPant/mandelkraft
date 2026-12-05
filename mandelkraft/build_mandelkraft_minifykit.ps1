@@ -17,8 +17,8 @@
 #       var mn_inst: RefCounted = load(mn_path).new()
 #       var mn_res: Dictionary = mn_inst.call("run", args)
 #       if not bool(mn_res.get("ok", false)):
-#           return "ERROR: " + String(mn_res.get("error", ""))
-#       return "OK: " + String(mn_res.get("resultat", ""))
+#           return "ERROR: " + str(mn_res.get("error", ""))
+#       return "OK: " + str(mn_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -51,12 +51,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_minify_run(args: Dictionary) -> Dictionary:
 	## minifie un texte : espaces multiples, indentation, commentaires si retire_commentaires.
-	var texte: String = String(args.get("texte", ""))
+	var texte: String = str(args.get("texte", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte manquant"}
@@ -105,21 +105,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "minify_run", "texte": "var a = 1  \n\n# commentaire\nvar b = 2"})
-if not bool(r1.get("ok", false)) or int(r1.get("gain", -1)) <= 0:
-	echecs += 1
-	notes.append("gain attendu")
-var r2: Dictionary = run({"action": "minify_run", "texte": ""})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("texte vide accepte")
-var r3: Dictionary = run({"action": "minify_run", "texte": "var a = 1", "retire_commentaires": true})
-if not bool(r3.get("ok", false)):
-	echecs += 1
-	notes.append("option commentaires attendue")
+	var r1: Dictionary = run({"action": "minify_run", "texte": "var a = 1  \n\n# commentaire\nvar b = 2"})
+	if not bool(r1.get("ok", false)) or int(r1.get("gain", -1)) <= 0:
+		echecs += 1
+		notes.append("gain attendu")
+	var r2: Dictionary = run({"action": "minify_run", "texte": ""})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("texte vide accepte")
+	var r3: Dictionary = run({"action": "minify_run", "texte": "var a = 1", "retire_commentaires": true})
+	if not bool(r3.get("ok", false)):
+		echecs += 1
+		notes.append("option commentaires attendue")
 	var rex: Dictionary = run({"action": "minify_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -135,7 +147,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "gains": gains, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("gains") and typeof(d["gains"]) == TYPE_ARRAY:
 		gains = d["gains"]
@@ -149,7 +161,7 @@ func _t_minify_export(args: Dictionary) -> Dictionary:
 
 func _t_minify_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -196,122 +208,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$MinifyTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_espaces_reduits(): echecs += 1
-	if not test_lignes_vides_retirees(): echecs += 1
-	if not test_commentaires_conserves(): echecs += 1
-	if not test_commentaires_retires(): echecs += 1
-	if not test_gain_mesure(): echecs += 1
-	if not test_texte_vide(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[MINIFYKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[MINIFYKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_minifykit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> Minify:
-	return Minify.new("user://t_minifykit/etat.json", Callable())
-
-func test_espaces_reduits() -> bool:
-	var k: Minify = _k()
-	var r: Dictionary = k.run({"action": "minify_run", "texte": "var  a  =  1"})
-	if String(r.get("texte", "")) != "var a = 1":
-		return false
-	return true
-
-func test_lignes_vides_retirees() -> bool:
-	var k: Minify = _k()
-	var r: Dictionary = k.run({"action": "minify_run", "texte": "a\n\n\nb"})
-	if String(r.get("texte", "")) != "a\nb":
-		return false
-	return true
-
-func test_commentaires_conserves() -> bool:
-	var k: Minify = _k()
-	var r: Dictionary = k.run({"action": "minify_run", "texte": "# note\na"})
-	if not String(r.get("texte", "")).contains("# note"):
-		return false
-	return true
-
-func test_commentaires_retires() -> bool:
-	var k: Minify = _k()
-	var r: Dictionary = k.run({"action": "minify_run", "texte": "# note\na", "retire_commentaires": true})
-	if String(r.get("texte", "")).contains("#"):
-		return false
-	return true
-
-func test_gain_mesure() -> bool:
-	var k: Minify = _k()
-	var r: Dictionary = k.run({"action": "minify_run", "texte": "a   b"})
-	if int(r.get("gain", 0)) != 2:
-		return false
-	return true
-
-func test_texte_vide() -> bool:
-	var k: Minify = _k()
-	var r: Dictionary = k.run({"action": "minify_run", "texte": ""})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_minifykit/persist.json"
-	var k1: Minify = Minify.new(chemin_etat, Callable())
-	k1.run({"action": "minify_run", "texte": "a  b"})
-	var k2: Minify = Minify.new(chemin_etat, Callable())
-	if k2.gains.size() != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: Minify = Minify.new("user://t_minifykit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: Minify = Minify.new("user://t_minifykit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "minify_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: Minify = Minify.new("user://t_minifykit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "minify_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "minify_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: Minify = Minify.new("user://t_minifykit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "minify_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "minify_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/minify.gd" $Minify

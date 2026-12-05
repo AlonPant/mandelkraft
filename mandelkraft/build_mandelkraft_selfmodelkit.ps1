@@ -38,8 +38,8 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_selfmodel_declare(args: Dictionary) -> Dictionary:
-	var tache: String = String(args.get("tache", "")).strip_edges()
-	var portee: String = String(args.get("portee", "capable")).strip_edges()
+	var tache: String = str(args.get("tache", "")).strip_edges()
+	var portee: String = str(args.get("portee", "capable")).strip_edges()
 	if tache == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tache requise"}
@@ -53,14 +53,14 @@ func _t_selfmodel_declare(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "tache declaree : " + tache + " (" + portee + ")", "error": ""}
 
 func _t_selfmodel_can(args: Dictionary) -> Dictionary:
-	var tache: String = String(args.get("tache", "")).strip_edges()
+	var tache: String = str(args.get("tache", "")).strip_edges()
 	if tache == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "tache requise"}
 	var capacites: Dictionary = config.get("capacites", {})
 	if not capacites.has(tache):
 		return {"ok": true, "resultat": "refus motive : tache hors capacite declaree (" + tache + ")", "error": ""}
-	var portee: String = String(capacites[tache])
+	var portee: String = str(capacites[tache])
 	if portee == "hors_portee":
 		return {"ok": true, "resultat": "refus motive : tache declaree hors de portee (" + tache + ")", "error": ""}
 	return {"ok": true, "resultat": "tache dans les capacites (" + tache + " : " + portee + ")", "error": ""}
@@ -94,7 +94,6 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
-
 func aide() -> String:
 	return "outils : " + ", ".join(["selfmodel_declare", "selfmodel_can", "aide", "reset"])
 
@@ -119,7 +118,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -145,9 +144,6 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "SelfModel v6-66 lot 32 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
-	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
-
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -156,7 +152,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -191,9 +187,12 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
-
 '@
 $SelfModelTest = @'
+# test selfmodelkit - banc v6-66
+extends RefCounted
+
+var k2: SelfModel = SelfModel.new()
 # test selfmodelkit - banc v6-66
 extends RefCounted
 
@@ -202,7 +201,7 @@ var k2: SelfModel = SelfModel.new()
 func test_selfmodel_declare() -> String:
 	var r: Dictionary = k2.run("selfmodel_declare", {"tache": "exporter", "portee": "capable"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec selfmodel_declare"))
+		return str(r.get("error", "echec selfmodel_declare"))
 	return ""
 
 func test_selfmodel_can() -> String:
@@ -211,37 +210,37 @@ func test_selfmodel_can() -> String:
 		return "setup selfmodel_declare;tache=exporter;portee=capable en echec"
 	var r: Dictionary = k2.run("selfmodel_can", {"tache": "exporter"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec selfmodel_can"))
+		return str(r.get("error", "echec selfmodel_can"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -297,11 +296,6 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
-
-'@
-
-Write-FileUtf8 "addons/mandelkrafter/ai/core/self_model.gd" $SelfModel
-Write-FileUtf8 "tests/selfmodelkit_test.gd" $SelfModelTest
 
 # verification
 $scripts = @($SelfModel, $SelfModelTest)

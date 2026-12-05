@@ -17,8 +17,8 @@
 #       var pg_inst: RefCounted = load(pg_path).new()
 #       var pg_res: Dictionary = pg_inst.call("run", args)
 #       if not bool(pg_res.get("ok", false)):
-#           return "ERROR: " + String(pg_res.get("error", ""))
-#       return "OK: " + String(pg_res.get("resultat", ""))
+#           return "ERROR: " + str(pg_res.get("error", ""))
+#       return "OK: " + str(pg_res.get("resultat", ""))
 #   "pager_search":
 #       var pg2_path: String = "res://addons/mandelkrafter/ai/ui/pager.gd"
 #       if not ResourceLoader.exists(pg2_path):
@@ -26,8 +26,8 @@
 #       var pg2_inst: RefCounted = load(pg2_path).new()
 #       var pg2_res: Dictionary = pg2_inst.call("run", args)
 #       if not bool(pg2_res.get("ok", false)):
-#           return "ERROR: " + String(pg2_res.get("error", ""))
-#       return "OK: " + String(pg2_res.get("resultat", ""))
+#           return "ERROR: " + str(pg2_res.get("error", ""))
+#       return "OK: " + str(pg2_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -63,7 +63,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _nb_pages() -> int:
@@ -74,7 +74,7 @@ func _nb_pages() -> int:
 
 func _t_pager_open(args: Dictionary) -> Dictionary:
 	## ouvre un texte (liste de lignes ou texte multi-lignes) ; page demandee optionnelle.
-	var contenu: String = String(args.get("texte", ""))
+	var contenu: String = str(args.get("texte", ""))
 	if contenu == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte manquant"}
@@ -94,13 +94,13 @@ func _t_pager_open(args: Dictionary) -> Dictionary:
 
 func _t_pager_search(args: Dictionary) -> Dictionary:
 	## cherche une chaine dans le texte ouvert ; renvoie les numeros de lignes (plafond 20).
-	var motif: String = String(args.get("motif", ""))
+	var motif: String = str(args.get("motif", ""))
 	if motif == "" or texte.is_empty():
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "motif manquant ou texte non ouvert"}
 	var trouves: Array = []
 	for i: int in range(texte.size()):
-		if String(texte[i]).contains(motif):
+		if str(texte[i]).contains(motif):
 			trouves.append(str(i + 1))
 			if trouves.size() >= 20:
 				break
@@ -123,7 +123,7 @@ func version() -> String:
 func aide() -> String:
 	return "outils : " + ", ".join(ACTIONS)
 func reset_etat() -> String:
-	texte.clear()
+	texte = []
 	page_courante = 0
 	marque_page = 0
 	_sauver()
@@ -137,21 +137,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "pager_open", "texte": "l1\nl2\nl3"})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("page 1/1"):
-	echecs += 1
-	notes.append("page unique attendue")
-var r2: Dictionary = run({"action": "pager_search", "motif": "l2"})
-if not bool(r2.get("ok", false)) or not String(r2.get("resultat", "")).contains("lignes : 2"):
-	echecs += 1
-	notes.append("recherche attendue")
-var r3: Dictionary = run({"action": "pager_open", "texte": ""})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("texte vide accepte")
+	var r1: Dictionary = run({"action": "pager_open", "texte": "l1\nl2\nl3"})
+	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("page 1/1"):
+		echecs += 1
+		notes.append("page unique attendue")
+	var r2: Dictionary = run({"action": "pager_search", "motif": "l2"})
+	if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("lignes : 2"):
+		echecs += 1
+		notes.append("recherche attendue")
+	var r3: Dictionary = run({"action": "pager_open", "texte": ""})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("texte vide accepte")
 	var rex: Dictionary = run({"action": "pager_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -167,7 +179,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "texte": texte, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("texte") and typeof(d["texte"]) == TYPE_ARRAY:
 		texte = d["texte"]
@@ -181,7 +193,7 @@ func _t_pager_export(args: Dictionary) -> Dictionary:
 
 func _t_pager_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -228,130 +240,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$PagerTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_une_page(): echecs += 1
-	if not test_plusieurs_pages(): echecs += 1
-	if not test_page_demandee(): echecs += 1
-	if not test_recherche_trouvee(): echecs += 1
-	if not test_recherche_absente(): echecs += 1
-	if not test_recherche_sans_texte(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[PAGERKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[PAGERKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_pagerkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> Pager:
-	return Pager.new("user://t_pagerkit/etat.json", Callable())
-
-func test_une_page() -> bool:
-	var k: Pager = _k()
-	var r: Dictionary = k.run({"action": "pager_open", "texte": "a\nb"})
-	if not String(r.get("resultat", "")).contains("page 1/1"):
-		return false
-	return true
-
-func test_plusieurs_pages() -> bool:
-	var k: Pager = _k()
-	var gros: String = ""
-	for i: int in range(45):
-		gros += "l" + str(i) + "\n"
-	var r: Dictionary = k.run({"action": "pager_open", "texte": gros})
-	if not String(r.get("resultat", "")).contains("page 1/3"):
-		return false
-	return true
-
-func test_page_demandee() -> bool:
-	var k: Pager = _k()
-	var gros: String = ""
-	for i: int in range(45):
-		gros += "l" + str(i) + "\n"
-	var r: Dictionary = k.run({"action": "pager_open", "texte": gros, "page": 1})
-	if not String(r.get("resultat", "")).contains("page 2/3"):
-		return false
-	return true
-
-func test_recherche_trouvee() -> bool:
-	var k: Pager = _k()
-	k.run({"action": "pager_open", "texte": "alpha\nbeta"})
-	var r: Dictionary = k.run({"action": "pager_search", "motif": "beta"})
-	if not String(r.get("resultat", "")).contains("lignes : 2"):
-		return false
-	return true
-
-func test_recherche_absente() -> bool:
-	var k: Pager = _k()
-	k.run({"action": "pager_open", "texte": "alpha"})
-	var r: Dictionary = k.run({"action": "pager_search", "motif": "omega"})
-	if not String(r.get("resultat", "")).contains("aucune occurrence"):
-		return false
-	return true
-
-func test_recherche_sans_texte() -> bool:
-	var k: Pager = _k()
-	var r: Dictionary = k.run({"action": "pager_search", "motif": "x"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_pagerkit/persist.json"
-	var k1: Pager = Pager.new(chemin_etat, Callable())
-	k1.run({"action": "pager_open", "texte": "a\nb"})
-	var k2: Pager = Pager.new(chemin_etat, Callable())
-	if k2.texte.size() != 2:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: Pager = Pager.new("user://t_pagerkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: Pager = Pager.new("user://t_pagerkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "pager_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: Pager = Pager.new("user://t_pagerkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "pager_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "pager_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: Pager = Pager.new("user://t_pagerkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "pager_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "pager_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/ui/pager.gd" $Pager

@@ -17,9 +17,9 @@
 #        var sl: RefCounted = load(sl_path).new()
 #        var sl_res: Dictionary = sl.call("run", args)
 #        if not bool(sl_res.get("ok", false)):
-#            return "ERROR: " + String(sl_res.get("error", ""))
-#        return "OK: " + String(sl_res.get("resultat", ""))
-#    "safe_name": (meme pattern avec addons/mandelkrafter/ai/tools/safe_name.gd)
+#            return "ERROR: " + str(sl_res.get("error", ""))
+#        return "OK: " + str(sl_res.get("resultat", ""))
+#    "safe_name": (même pattern avec addons/mandelkrafter/ai/tools/safe_name.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_slugkit-v3-0"
@@ -88,8 +88,8 @@ func _sans_accent(texte: String) -> String:
 		var code: int = c.unicode_at(0)
 		var remplace: bool = false
 		for cle in SRC_CODES.keys():
-			if int(SRC_CODES[String(cle)]) == code:
-				res += String(DST_CODES[String(cle)])
+			if int(SRC_CODES[str(cle)]) == code:
+				res += str(DST_CODES[str(cle)])
 				remplace = true
 				break
 		if not remplace:
@@ -97,10 +97,10 @@ func _sans_accent(texte: String) -> String:
 	return res
 
 func run(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", args.get("s", "")))
+	var texte: String = str(args.get("texte", args.get("s", "")))
 	if texte == "":
 		return {"ok": false, "error": "argument texte manquant"}
-	var separateur: String = String(args.get("separateur", "-"))
+	var separateur: String = str(args.get("separateur", "-"))
 	if separateur == "":
 		separateur = "-"
 	var longueur_max: int = int(args.get("longueur_max", 80))
@@ -135,23 +135,23 @@ func self_test() -> Dictionary:
 	var a_grave: String = String.chr(224)
 	var c_cedille: String = String.chr(231)
 	var s1: Dictionary = run({"texte": "Bonjour le Monde !"})
-	if String(s1.get("slug", "")) != "bonjour-le-monde":
+	if str(s1.get("slug", "")) != "bonjour-le-monde":
 		echecs += 1
 		notes.append("slug simple : bonjour-le-monde attendu")
 	var s2: Dictionary = run({"texte": "Caf" + e_accent + " " + a_grave + " cr" + e_accent + "me"})
-	if String(s2.get("slug", "")) != "cafe-a-creme":
+	if str(s2.get("slug", "")) != "cafe-a-creme":
 		echecs += 1
 		notes.append("accents : cafe-a-creme attendu")
 	var s3: Dictionary = run({"texte": "Gar" + c_cedille + "on 2024", "separateur": "_"})
-	if String(s3.get("slug", "")) != "garcon_2024":
+	if str(s3.get("slug", "")) != "garcon_2024":
 		echecs += 1
 		notes.append("separateur _ : garcon_2024 attendu")
 	var s4: Dictionary = run({"texte": "A".repeat(100), "longueur_max": 20})
-	if String(s4.get("slug", "")).length() != 20:
+	if str(s4.get("slug", "")).length() != 20:
 		echecs += 1
 		notes.append("longueur_max : 20 caracteres attendus")
 	var s5: Dictionary = run({"texte": "--multi   traits--"})
-	if String(s5.get("slug", "")) != "multi-traits":
+	if str(s5.get("slug", "")) != "multi-traits":
 		echecs += 1
 		notes.append("tirets : multi-traits attendu")
 	var e1: Dictionary = run({})
@@ -161,7 +161,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/slugify.gd" $Slugify
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/slugify.gd" $Slugify
 
 # 2. safe_name.gd : TOOL safe_name (compagnon v3.0)
 # ---------------------------------------------------------------------------
@@ -190,8 +190,8 @@ func _nettoyer_base(nom: String) -> String:
 	return res
 
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "nettoyer"))
-	var nom: String = String(args.get("nom", args.get("fichier", "")))
+	var action: String = str(args.get("action", "nettoyer"))
+	var nom: String = str(args.get("nom", args.get("fichier", "")))
 	if nom == "":
 		return {"ok": false, "error": "argument nom manquant"}
 	var nom_net: String = _nettoyer_base(nom)
@@ -203,7 +203,7 @@ func run(args: Dictionary) -> Dictionary:
 				nom_net = noyau + "." + extension
 			return {"ok": true, "nom": nom_net, "resultat": nom_net}
 		"unique":
-			var repertoire: String = String(args.get("repertoire", ""))
+			var repertoire: String = str(args.get("repertoire", ""))
 			if repertoire == "":
 				return {"ok": false, "error": "argument repertoire manquant pour action unique"}
 			var dir: DirAccess = DirAccess.open(repertoire)
@@ -226,15 +226,15 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var n1: Dictionary = run({"nom": "mon fichier (final).gd"})
-	if String(n1.get("nom", "")) != "mon fichier (final).gd":
+	if str(n1.get("nom", "")) != "mon fichier (final).gd":
 		echecs += 1
 		notes.append("nom valide modifie a tort")
 	var n2: Dictionary = run({"nom": "rapport: v2?.txt"})
-	if String(n2.get("nom", "")) != "rapport_ v2_.txt":
+	if str(n2.get("nom", "")) != "rapport_ v2_.txt":
 		echecs += 1
 		notes.append("caracteres interdits : rapport_ v2_.txt attendu")
 	var n3: Dictionary = run({"nom": "sans_extension"})
-	if String(n3.get("nom", "")) != "sans_extension":
+	if str(n3.get("nom", "")) != "sans_extension":
 		echecs += 1
 		notes.append("nom sans extension modifie")
 	var rep_t: String = "user://zk_safe_name"
@@ -245,11 +245,11 @@ func self_test() -> Dictionary:
 		fa.store_string("x")
 		fa.close()
 	var u1: Dictionary = run({"action": "unique", "nom": "doc.txt", "repertoire": rep_t})
-	if String(u1.get("nom", "")) != "doc_2.txt":
+	if str(u1.get("nom", "")) != "doc_2.txt":
 		echecs += 1
 		notes.append("unique : doc_2.txt attendu")
 	var u2: Dictionary = run({"action": "unique", "nom": "autre.txt", "repertoire": rep_t})
-	if String(u2.get("nom", "")) != "autre.txt":
+	if str(u2.get("nom", "")) != "autre.txt":
 		echecs += 1
 		notes.append("unique : nom libre conserve")
 	DirAccess.remove_absolute(f1)
@@ -261,6 +261,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/safe_name.gd" $SafeName
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/safe_name.gd" $SafeName
 
 Write-Host "[SLUGKIT] termine." -ForegroundColor Cyan

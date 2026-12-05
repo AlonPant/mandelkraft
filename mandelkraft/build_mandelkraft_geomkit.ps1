@@ -16,9 +16,9 @@
 #        var br: RefCounted = load(br_path).new()
 #        var br_res: Dictionary = br.call("run", args)
 #        if not bool(br_res.get("ok", false)):
-#            return "ERROR: " + String(br_res.get("error", ""))
-#        return "OK: " + String(br_res.get("resultat", ""))
-#    "polygon_area": (meme pattern avec addons/mandelkrafter/ai/tools/polygon_area.gd)
+#            return "ERROR: " + str(br_res.get("error", ""))
+#        return "OK: " + str(br_res.get("resultat", ""))
+#    "polygon_area": (même pattern avec addons/mandelkrafter/ai/tools/polygon_area.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_geomkit-v1-0"
@@ -117,7 +117,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/bresenham.gd" $Bresenham
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/bresenham.gd" $Bresenham
 
 # 2. polygon_area.gd : TOOL polygon_area (compagnon)
 # ---------------------------------------------------------------------------
@@ -188,6 +188,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/polygon_area.gd" $PolygonArea
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/polygon_area.gd" $PolygonArea
 
 Write-Host "[GEOMKIT] termine." -ForegroundColor Cyan

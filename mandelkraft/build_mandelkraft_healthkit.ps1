@@ -110,7 +110,7 @@ func report() -> String:
 	out += "fps : " + str(int(check.get("fps", 0))) + "\n"
 	out += "pid : " + str(int(check.get("pid", 0))) + ", marche depuis " + str(int(check.get("uptime_s", 0))) + " s\n"
 	out += "objets : " + str(int(check.get("objets", 0))) + ", noeuds : " + str(int(check.get("noeuds", 0))) + ", orphelins : " + str(int(check.get("orphelins", 0))) + "\n"
-	out += "client ollama : " + String(check.get("ollama", "inconnu")) + "\n"
+	out += "client ollama : " + str(check.get("ollama", "inconnu")) + "\n"
 	out += "verdict : " + verdict(check)
 	return out
 
@@ -185,11 +185,11 @@ func _journalise(entree: Dictionary) -> void:
 		return
 	var lk: RefCounted = load(lk_path).new()
 	var niveau: String = "info"
-	if String(entree.get("verdict", "OK")) != "OK":
+	if str(entree.get("verdict", "OK")) != "OK":
 		niveau = "warning"
-	lk.call("write", niveau, "sante : " + String(entree.get("verdict", "OK")) + " (" + str(int((entree.get("check", {}) as Dictionary).get("ram_mo", 0))) + " Mo libres)")
+	lk.call("write", niveau, "sante : " + str(entree.get("verdict", "OK")) + " (" + str(int((entree.get("check", {}) as Dictionary).get("ram_mo", 0))) + " Mo libres)")
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/health_kit.gd" $HealthKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/health_kit.gd" $HealthKit
 
 # ---------------------------------------------------------------------------
 # 2. test_health_kit.gd : 7 tests headless
@@ -220,24 +220,24 @@ func test_structure() -> String:
 	var i: int = 0
 	while i < cles.size():
 		if not check.has(cles[i]):
-			return "l instantane devrait contenir la cle " + String(cles[i])
+			return "l instantane devrait contenir la cle " + str(cles[i])
 		i += 1
 	if int(check.get("pid", 0)) <= 0:
 		return "le pid du processus devrait etre positif"
-	if String(check.get("ollama", "")) == "":
+	if str(check.get("ollama", "")) == "":
 		return "l etat du client ollama devrait etre renseigne"
 	k.call("clear")
 	return ""
 
 func test_verdict() -> String:
 	var k: RefCounted = _make_kit()
-	if String(k.call("verdict", {"ram_mo": 4096, "orphelins": 0})) != "OK":
+	if str(k.call("verdict", {"ram_mo": 4096, "orphelins": 0})) != "OK":
 		return "4 Go libres sans orphelin devrait etre OK"
-	if not String(k.call("verdict", {"ram_mo": 512, "orphelins": 0})).contains("ALERTE"):
+	if not str(k.call("verdict", {"ram_mo": 512, "orphelins": 0})).contains("ALERTE"):
 		return "512 Mo libres devrait declencher une alerte"
-	if not String(k.call("verdict", {"ram_mo": 4096, "orphelins": 2})).contains("orphelin"):
+	if not str(k.call("verdict", {"ram_mo": 4096, "orphelins": 2})).contains("orphelin"):
 		return "des noeuds orphelins devraient declencher une alerte"
-	if String(k.call("verdict", {})) == "":
+	if str(k.call("verdict", {})) == "":
 		return "un instantane vide devrait rendre un verdict non vide"
 	k.call("clear")
 	return ""
@@ -250,9 +250,9 @@ func test_snapshot_et_history() -> String:
 	if hist.size() != 2:
 		return "l historique devrait contenir 2 instantanes"
 	var e: Dictionary = hist[0]
-	if String(e.get("date", "")) == "":
+	if str(e.get("date", "")) == "":
 		return "chaque instantane devrait etre horodate"
-	if String(e.get("verdict", "")) == "":
+	if str(e.get("verdict", "")) == "":
 		return "chaque instantane devrait porter un verdict"
 	if not FileAccess.file_exists(TMP_HIST):
 		return "l historique devrait etre persiste sur disque"
@@ -285,7 +285,7 @@ func test_purge() -> String:
 
 func test_rapport_lisible() -> String:
 	var k: RefCounted = _make_kit()
-	var rep: String = String(k.call("report"))
+	var rep: String = str(k.call("report"))
 	if not rep.contains("ram"):
 		return "le rapport devrait mentionner la ram"
 	if not rep.contains("verdict"):
@@ -305,7 +305,7 @@ func test_valeurs_reelles() -> String:
 	k.call("clear")
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/test_health_kit.gd" $TestHealth
+Write-FileUtf8 "tests/test_health_kit.gd" $TestHealth
 
 # 1. notification_center.gd : notifications priorisees (class_name NotificationCenter)
 # ---------------------------------------------------------------------------
@@ -362,7 +362,7 @@ func notify(titre: String, detail: String, priorite: String = "info", categorie:
 	var d: String = detail.substr(0, DETAIL_MAX)
 	if not _notifs.is_empty():
 		var derniere: Dictionary = _notifs[_notifs.size() - 1] as Dictionary
-		if not bool(derniere.get("lue", true)) and String(derniere.get("titre", "")) == titre.strip_edges() and String(derniere.get("detail", "")) == d and String(derniere.get("categorie", "")) == categorie:
+		if not bool(derniere.get("lue", true)) and str(derniere.get("titre", "")) == titre.strip_edges() and str(derniere.get("detail", "")) == d and str(derniere.get("categorie", "")) == categorie:
 			derniere["horodatage"] = _now()
 			derniere["priorite"] = priorite
 			out["ok"] = true
@@ -426,9 +426,9 @@ func list(categorie: String = "", priorite: String = "", lues_seules: bool = fal
 	while i > 0:
 		i -= 1
 		var d: Dictionary = (_notifs[i] as Dictionary).duplicate()
-		if categorie != "" and String(d.get("categorie", "")) != categorie:
+		if categorie != "" and str(d.get("categorie", "")) != categorie:
 			continue
-		if priorite != "" and String(d.get("priorite", "")) != priorite:
+		if priorite != "" and str(d.get("priorite", "")) != priorite:
 			continue
 		if lues_seules and not bool(d.get("lue", false)):
 			continue
@@ -444,7 +444,7 @@ func search(mot: String) -> Array:
 	while i > 0:
 		i -= 1
 		var d: Dictionary = (_notifs[i] as Dictionary).duplicate()
-		var texte: String = (String(d.get("titre", "")) + " " + String(d.get("detail", ""))).to_lower()
+		var texte: String = (str(d.get("titre", "")) + " " + str(d.get("detail", ""))).to_lower()
 		if texte.contains(m):
 			out.append(d)
 	return out
@@ -453,7 +453,7 @@ func categories() -> Array:
 	var vu: Dictionary = {}
 	for x in _notifs:
 		var d: Dictionary = x as Dictionary
-		vu[String(d.get("categorie", ""))] = true
+		vu[str(d.get("categorie", ""))] = true
 	var out: Array = vu.keys()
 	out.sort()
 	return out
@@ -462,7 +462,7 @@ func compteurs() -> Dictionary:
 	var out: Dictionary = {"info": 0, "avertissement": 0, "erreur": 0}
 	for x in _notifs:
 		var d: Dictionary = x as Dictionary
-		var p: String = String(d.get("priorite", "info"))
+		var p: String = str(d.get("priorite", "info"))
 		if out.has(p):
 			out[p] = int(out[p]) + 1
 	return out
@@ -477,7 +477,7 @@ func report() -> String:
 	var c: Dictionary = compteurs()
 	return "notifications : " + str(_notifs.size()) + " (" + str(non_lues()) + " non lue(s)) ; info " + str(int(c.get("info", 0))) + ", avertissement " + str(int(c.get("avertissement", 0))) + ", erreur " + str(int(c.get("erreur", 0))) + " ; categories : " + ", ".join(categories())
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/notification_center.gd" $NotificationCenter
+Write-FileUtf8 "addons/mandelkrafter/ai/core/notification_center.gd" $NotificationCenter
 
 # ---------------------------------------------------------------------------
 # 2. notification_center_test.gd : 8 tests headless
@@ -502,7 +502,7 @@ func test_notify_et_non_lues() -> String:
 	var n: RefCounted = _nc()
 	var r: Dictionary = n.call("notify", "build termine", "export ok en 42 s", "info", "build")
 	if not bool(r.get("ok", false)):
-		return "notify refuse : " + String(r.get("error", ""))
+		return "notify refuse : " + str(r.get("error", ""))
 	if int(r.get("id", 0)) != 1:
 		return "le premier identifiant devrait valoir 1"
 	if int(n.call("non_lues")) != 1:
@@ -547,7 +547,7 @@ func test_detail_tronque() -> String:
 	n.call("notify", "titre", long)
 	var l: Array = n.call("list")
 	var d: Dictionary = l[0] as Dictionary
-	if String(d.get("detail", "")).length() != 200:
+	if str(d.get("detail", "")).length() != 200:
 		return "le detail devrait etre tronque a 200 caracteres"
 	return ""
 
@@ -575,7 +575,7 @@ func test_list_filtres() -> String:
 	if tout.size() != 3:
 		return "3 notifications attendues"
 	var premier: Dictionary = tout[0] as Dictionary
-	if String(premier.get("titre", "")) != "trois":
+	if str(premier.get("titre", "")) != "trois":
 		return "list devrait commencer par la plus recente"
 	var crash: Array = n.call("list", "crash")
 	if crash.size() != 2:
@@ -597,7 +597,7 @@ func test_search_et_categories() -> String:
 	if n.call("search", "inexistant").size() != 0:
 		return "aucun resultat attendu pour un mot absent"
 	var cats: Array = n.call("categories")
-	if cats.size() != 2 or String(cats[0]) != "build":
+	if cats.size() != 2 or str(cats[0]) != "build":
 		return "categories devrait etre triee et dedupliquee"
 	return ""
 
@@ -611,19 +611,19 @@ func test_plafond_et_report() -> String:
 		return "le plafond de 128 devrait tenir, obtenu : " + str(int(n.call("count")))
 	var tout: Array = n.call("list")
 	var premier: Dictionary = tout[0] as Dictionary
-	if String(premier.get("titre", "")) != "n134":
+	if str(premier.get("titre", "")) != "n134":
 		return "les plus anciennes devraient avoir ete evincees"
 	if not bool(n.call("remove", int(premier.get("id", 0)))):
 		return "remove devrait reussir"
 	n.call("clear")
 	if int(n.call("count")) != 0:
 		return "clear devrait vider la file"
-	var rep: String = String(n.call("report"))
+	var rep: String = str(n.call("report"))
 	if not rep.contains("notifications : 0"):
 		return "le report devrait refleter la file vide"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/notification_center_test.gd" $NotificationCenterTest
+Write-FileUtf8 "tests/notification_center_test.gd" $NotificationCenterTest
 # ---------------------------------------------------------------------------
 # 3. health_webhook.gd : webhooks de sante (class_name HealthWebhooks)
 # ---------------------------------------------------------------------------
@@ -682,7 +682,7 @@ func register(nom: String, url: String, events: Array) -> Dictionary:
 		return out
 	var abonnements: Array = []
 	for e in events:
-		var ev: String = String(e)
+		var ev: String = str(e)
 		if not (EVENTS as Array).has(ev):
 			out["error"] = "evenement inconnu : " + ev
 			return out
@@ -701,7 +701,7 @@ func unregister(nom: String) -> bool:
 func list_webhooks() -> Array:
 	var out: Array = []
 	for k in _hooks:
-		out.append(String(k))
+		out.append(str(k))
 	out.sort()
 	return out
 
@@ -710,7 +710,7 @@ func subscribed(evenement: String) -> Array:
 	for k in _hooks:
 		var h: Dictionary = _hooks[k]
 		if (h.get("events", []) as Array).has(evenement):
-			out.append(String(k))
+			out.append(str(k))
 	out.sort()
 	return out
 
@@ -721,7 +721,7 @@ func notify(evenement: String, donnees: Variant) -> Array:
 	var resultats: Array = []
 	for nom in subscribed(evenement):
 		var h: Dictionary = _hooks[nom]
-		var url: String = String(h.get("url", ""))
+		var url: String = str(h.get("url", ""))
 		var corps: String = JSON.stringify(build_payload(evenement, donnees))
 		var entree: Dictionary = {"nom": nom, "url": url, "evenement": evenement, "ok": false, "erreur": ""}
 		if sender.is_valid():
@@ -729,7 +729,7 @@ func notify(evenement: String, donnees: Variant) -> Array:
 			if r is Dictionary:
 				var rd: Dictionary = r
 				entree["ok"] = bool(rd.get("ok", false))
-				entree["erreur"] = String(rd.get("error", ""))
+				entree["erreur"] = str(rd.get("error", ""))
 			else:
 				entree["ok"] = bool(r)
 		else:
@@ -756,7 +756,7 @@ func clear_history() -> void:
 func stats() -> Dictionary:
 	return {"webhooks": _hooks.size(), "decisions": _history.size(), "en_file": _out.size()}
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/health_webhook.gd" $HealthWebhook
+Write-FileUtf8 "addons/mandelkrafter/ai/net/health_webhook.gd" $HealthWebhook
 
 # ---------------------------------------------------------------------------
 # 4. tests/health_webhook_test.gd : 8 tests headless (sender injectable).
@@ -779,9 +779,9 @@ func test_register_et_liste() -> String:
 	var h: RefCounted = _hw()
 	var r: Dictionary = h.call("register", "surveillance", "https://exemple.local/hook", ["deploy", "health"])
 	if not bool(r.get("ok", false)):
-		return "enregistrement attendu ok : " + String(r.get("error", ""))
+		return "enregistrement attendu ok : " + str(r.get("error", ""))
 	var noms: Array = h.call("list_webhooks")
-	if (noms as Array).size() != 1 or String(noms[0]) != "surveillance":
+	if (noms as Array).size() != 1 or str(noms[0]) != "surveillance":
 		return "liste de webhooks attendue : surveillance"
 	return ""
 
@@ -811,7 +811,7 @@ func test_plafond_webhooks() -> String:
 	while i < 8:
 		var r: Dictionary = h.call("register", "hook_" + str(i), "https://exemple.local/" + str(i), ["deploy"])
 		if not bool(r.get("ok", false)):
-			return "les 8 premiers webhooks devraient passer : " + String(r.get("error", ""))
+			return "les 8 premiers webhooks devraient passer : " + str(r.get("error", ""))
 		i += 1
 	var trop: Dictionary = h.call("register", "hook_en_trop", "https://exemple.local/x", ["deploy"])
 	if bool(trop.get("ok", true)):
@@ -830,7 +830,7 @@ func test_subscribed() -> String:
 	if (dep as Array).size() != 2:
 		return "2 webhooks abonnes a deploy attendus"
 	var hea: Array = h.call("subscribed", "health")
-	if (hea as Array).size() != 1 or String(hea[0]) != "sante_hook":
+	if (hea as Array).size() != 1 or str(hea[0]) != "sante_hook":
 		return "sante_hook seul attendu sur health"
 	if not (h.call("subscribed", "crash") as Array).is_empty():
 		return "aucun abonne a crash attendu"
@@ -839,14 +839,14 @@ func test_subscribed() -> String:
 func test_build_payload() -> String:
 	var h: RefCounted = _hw()
 	var p: Dictionary = h.call("build_payload", "deploy", {"version": "1.2.3"})
-	if String(p.get("evenement", "")) != "deploy":
+	if str(p.get("evenement", "")) != "deploy":
 		return "evenement attendu dans le payload"
-	if String(p.get("source", "")) != "mandelkraft":
+	if str(p.get("source", "")) != "mandelkraft":
 		return "source mandelkraft attendue"
-	if String(p.get("horodatage", "")).is_empty():
+	if str(p.get("horodatage", "")).is_empty():
 		return "horodatage attendu"
 	var d: Dictionary = p.get("donnees", {})
-	if String(d.get("version", "")) != "1.2.3":
+	if str(d.get("version", "")) != "1.2.3":
 		return "donnees transmises attendues"
 	return ""
 
@@ -860,7 +860,7 @@ func test_notify_sender() -> String:
 	var e: Dictionary = res[0]
 	if not bool(e.get("ok", false)):
 		return "le sender injectable devrait avoir ete appele"
-	if (_urls_recues as Array).size() != 1 or String(_urls_recues[0]) != "https://exemple.local/d":
+	if (_urls_recues as Array).size() != 1 or str(_urls_recues[0]) != "https://exemple.local/d":
 		return "l url du webhook abonne devrait etre appelee"
 	if (h.call("notify", "health", {}) as Array).size() != 0:
 		return "aucune notification attendue sans abonne a health"
@@ -874,9 +874,9 @@ func test_file_sortante() -> String:
 	if (file as Array).size() != 1:
 		return "1 corps en file sortante attendu"
 	var e: Dictionary = file[0]
-	if String(e.get("url", "")) != "https://exemple.local/d":
+	if str(e.get("url", "")) != "https://exemple.local/d":
 		return "l url devrait accompagner le corps en file"
-	if String(e.get("corps", "")).find("deploy") < 0:
+	if str(e.get("corps", "")).find("deploy") < 0:
 		return "le corps JSON devrait contenir l evenement"
 	if not (h.call("take_outgoing") as Array).is_empty():
 		return "la file devrait etre videe apres take_outgoing"
@@ -899,7 +899,7 @@ func test_history_et_stats() -> String:
 		return "l historique devrait etre vide apres clear_history"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/health_webhook_test.gd" $HealthWebhookTest
+Write-FileUtf8 "tests/health_webhook_test.gd" $HealthWebhookTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe

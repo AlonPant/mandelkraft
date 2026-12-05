@@ -346,6 +346,7 @@ func self_test() -> Dictionary:
 
 $test = @'
 
+
 extends SceneTree
 
 # Harnais headless pour Dice (8 tests). Sans class_name. Sans reseau.
@@ -410,7 +411,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-'@
+
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/dice.gd" $core
 Write-FileUtf8 "tests/dicekit_test.gd" $test

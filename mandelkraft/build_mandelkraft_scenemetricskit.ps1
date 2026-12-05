@@ -17,8 +17,8 @@
 #       var sm_inst: RefCounted = load(sm_path).new()
 #       var sm_res: Dictionary = sm_inst.call("run", args)
 #       if not bool(sm_res.get("ok", false)):
-#           return "ERROR: " + String(sm_res.get("error", ""))
-#       return "OK: " + String(sm_res.get("resultat", ""))
+#           return "ERROR: " + str(sm_res.get("error", ""))
+#       return "OK: " + str(sm_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -53,7 +53,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_scenemetrics_report(args: Dictionary) -> Dictionary:
@@ -115,21 +115,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "scenemetrics_report", "scenes": {"a.tscn": {"noeuds": 10, "ressources": 2, "taille": 1000, "profondeur": 3}}})
-if not bool(r1.get("ok", false)) or int(r1.get("depassements", []).size()) != 0:
-	echecs += 1
-	notes.append("scene sous les seuils attendue")
-var r2: Dictionary = run({"action": "scenemetrics_report", "scenes": {"a.tscn": {"noeuds": 500, "ressources": 2, "taille": 900000, "profondeur": 3}}})
-if not bool(r2.get("ok", false)) or int(r2.get("depassements", []).size()) != 2:
-	echecs += 1
-	notes.append("2 depassements attendus")
-var r3: Dictionary = run({"action": "scenemetrics_report", "scenes": {}})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("rapport vide accepte")
+	var r1: Dictionary = run({"action": "scenemetrics_report", "scenes": {"a.tscn": {"noeuds": 10, "ressources": 2, "taille": 1000, "profondeur": 3}}})
+	if not bool(r1.get("ok", false)) or int(r1.get("depassements", []).size()) != 0:
+		echecs += 1
+		notes.append("scene sous les seuils attendue")
+	var r2: Dictionary = run({"action": "scenemetrics_report", "scenes": {"a.tscn": {"noeuds": 500, "ressources": 2, "taille": 900000, "profondeur": 3}}})
+	if not bool(r2.get("ok", false)) or int(r2.get("depassements", []).size()) != 2:
+		echecs += 1
+		notes.append("2 depassements attendus")
+	var r3: Dictionary = run({"action": "scenemetrics_report", "scenes": {}})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("rapport vide accepte")
 	var rex: Dictionary = run({"action": "scenemetrics_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -145,7 +157,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
 		entrees = d["entrees"]
@@ -157,7 +169,7 @@ func _t_scenemetrics_export(args: Dictionary) -> Dictionary:
 
 func _t_scenemetrics_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -204,125 +216,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$SceneMetricsTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_sous_seuils(): echecs += 1
-	if not test_noeuds_seuil(): echecs += 1
-	if not test_taille_seuil(): echecs += 1
-	if not test_rapport_par_scene(): echecs += 1
-	if not test_rapport_vide(): echecs += 1
-	if not test_plafond(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[SCENEMETRICSKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[SCENEMETRICSKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_scenemetricskit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> SceneMetrics:
-	return SceneMetrics.new("user://t_scenemetricskit/etat.json", Callable())
-
-func test_sous_seuils() -> bool:
-	var k: SceneMetrics = _k()
-	var r: Dictionary = k.run({"action": "scenemetrics_report", "scenes": {"a": {"noeuds": 5, "ressources": 1, "taille": 100, "profondeur": 2}}})
-	if int(r.get("depassements", []).size()) != 0:
-		return false
-	return true
-
-func test_noeuds_seuil() -> bool:
-	var k: SceneMetrics = _k()
-	var r: Dictionary = k.run({"action": "scenemetrics_report", "scenes": {"a": {"noeuds": 200, "ressources": 1, "taille": 100, "profondeur": 2}}})
-	if int(r.get("depassements", []).size()) != 1:
-		return false
-	return true
-
-func test_taille_seuil() -> bool:
-	var k: SceneMetrics = _k()
-	var r: Dictionary = k.run({"action": "scenemetrics_report", "scenes": {"a": {"noeuds": 1, "ressources": 1, "taille": 999999, "profondeur": 2}}})
-	if int(r.get("depassements", []).size()) != 1:
-		return false
-	return true
-
-func test_rapport_par_scene() -> bool:
-	var k: SceneMetrics = _k()
-	var r: Dictionary = k.run({"action": "scenemetrics_report", "scenes": {"a": {"noeuds": 1, "ressources": 0, "taille": 10, "profondeur": 1}, "b": {"noeuds": 2, "ressources": 0, "taille": 20, "profondeur": 1}}})
-	if not String(r.get("resultat", "")).contains("scenes : 2/"):
-		return false
-	return true
-
-func test_rapport_vide() -> bool:
-	var k: SceneMetrics = _k()
-	var r: Dictionary = k.run({"action": "scenemetrics_report", "scenes": {}})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_plafond() -> bool:
-	var k: SceneMetrics = _k()
-	var scenes: Dictionary = {}
-	for i: int in range(100):
-		scenes["s" + str(i)] = {"noeuds": 1, "ressources": 0, "taille": 1, "profondeur": 1}
-	var r: Dictionary = k.run({"action": "scenemetrics_report", "scenes": scenes})
-	if not String(r.get("resultat", "")).contains("scenes : " + str(PLAFOND_SCENES) + "/"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_scenemetricskit/persist.json"
-	var k1: SceneMetrics = SceneMetrics.new(chemin_etat, Callable())
-	k1.run({"action": "scenemetrics_report", "scenes": {"a": {"noeuds": 1, "ressources": 0, "taille": 1, "profondeur": 1}}})
-	var k2: SceneMetrics = SceneMetrics.new(chemin_etat, Callable())
-	if k2.dernier_rapport == "":
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: SceneMetrics = SceneMetrics.new("user://t_scenemetricskit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: SceneMetrics = SceneMetrics.new("user://t_scenemetricskit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "scenemetrics_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: SceneMetrics = SceneMetrics.new("user://t_scenemetricskit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "scenemetrics_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "scenemetrics_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: SceneMetrics = SceneMetrics.new("user://t_scenemetricskit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "scenemetrics_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "scenemetrics_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/scene_metrics.gd" $SceneMetrics

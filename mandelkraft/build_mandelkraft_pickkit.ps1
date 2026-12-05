@@ -17,8 +17,8 @@
 #        var wp: RefCounted = load(wp_path).new()
 #        var wp_res: Dictionary = wp.call("run", args)
 #        if not bool(wp_res.get("ok", false)):
-#            return "ERROR: " + String(wp_res.get("error", ""))
-#        return "OK: " + String(wp_res.get("resultat", ""))
+#            return "ERROR: " + str(wp_res.get("error", ""))
+#        return "OK: " + str(wp_res.get("resultat", ""))
 #    "weighted_sample": (meme pattern avec addons/mandelkrafter/ai/tools/weighted_sample.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -99,8 +99,8 @@ func run(args: Dictionary) -> Dictionary:
 	for i in range(cles_a.size()):
 		cumul += int(poids_a[i])
 		if objectif < cumul:
-			return {"ok": true, "choix": String(str(cles_a[i])), "resultat": str(cles_a[i]) + " (poids " + str(poids_a[i]) + "/" + str(total) + ")"}
-	return {"ok": true, "choix": String(str(cles_a[cles_a.size() - 1])), "resultat": str(cles_a[cles_a.size() - 1])}
+			return {"ok": true, "choix": str(str(cles_a[i])), "resultat": str(cles_a[i]) + " (poids " + str(poids_a[i]) + "/" + str(total) + ")"}
+	return {"ok": true, "choix": str(str(cles_a[cles_a.size() - 1])), "resultat": str(cles_a[cles_a.size() - 1])}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0
@@ -110,7 +110,7 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("pick : echec")
 	var r2: Dictionary = run({"cles": ["a"], "poids": [7], "graine": 99})
-	if String(r2.get("choix", "")) != "a":
+	if str(r2.get("choix", "")) != "a":
 		echecs += 1
 		notes.append("element unique : doit toujours etre choisi")
 	var e1: Dictionary = run({"cles": ["a"], "poids": [0]})
@@ -124,7 +124,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/weighted_pick.gd" $WeightedPick
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/weighted_pick.gd" $WeightedPick
 
 # 2. weighted_sample.gd : TOOL weighted_sample (compagnon)
 # ---------------------------------------------------------------------------
@@ -169,7 +169,7 @@ func run(args: Dictionary) -> Dictionary:
 		for i in range(restants.size()):
 			cumul += int((restants[i] as Dictionary)["poids"])
 			if objectif < cumul:
-				tirage.append(String((restants[i] as Dictionary)["cle"]))
+				tirage.append(str((restants[i] as Dictionary)["cle"]))
 				restants.remove_at(i)
 				break
 	return {"ok": true, "tirage": tirage, "resultat": str(tirage.size()) + " tire(s) : " + ", ".join(PackedStringArray(tirage))}
@@ -185,10 +185,10 @@ func self_test() -> Dictionary:
 	else:
 		var vus: Dictionary = {}
 		for e in t:
-			if vus.has(String(e)):
+			if vus.has(str(e)):
 				echecs += 1
-				notes.append("doublon dans le tirage : " + String(e))
-			vus[String(e)] = true
+				notes.append("doublon dans le tirage : " + str(e))
+			vus[str(e)] = true
 	var r2: Dictionary = run({"cles": ["a", "b", "c"], "poids": [9, 1, 1], "n": 1, "graine": 2})
 	if not bool(r2.get("ok", false)):
 		echecs += 1
@@ -200,6 +200,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/weighted_sample.gd" $WeightedSample
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/weighted_sample.gd" $WeightedSample
 
 Write-Host "[PICKKIT] termine." -ForegroundColor Cyan

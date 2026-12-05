@@ -203,7 +203,7 @@ func _initialize() -> void:
 		["temps_zero", _verifier_temps_zero],
 		["avance", _verifier_avance],
 		["minuteur_expire", _verifier_minuteur_expire],
-		["minuteur_pas_encore", _verifier_minuteur_pas_encore],
+		["minuteur_pas_encore", _verifier_minuteurs_pas_encore],
 		["annule", _verifier_annule],
 		["minuteurs_dupliques", _verifier_minuteurs_dupliques],
 		["expirees", _verifier_expirees],

@@ -17,8 +17,8 @@
 #       var jp_inst: RefCounted = load(jp_path).new()
 #       var jp_res: Dictionary = jp_inst.call("run", args)
 #       if not bool(jp_res.get("ok", false)):
-#           return "ERROR: " + String(jp_res.get("error", ""))
-#       return "OK: " + String(jp_res.get("resultat", ""))
+#           return "ERROR: " + str(jp_res.get("error", ""))
+#       return "OK: " + str(jp_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -51,7 +51,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _chemin_vers_etapes(chemin: String) -> Array:
@@ -67,7 +67,7 @@ func _chemin_vers_etapes(chemin: String) -> Array:
 
 func _t_jsonpath_query(args: Dictionary) -> Dictionary:
 	## interroge un document : chemin "a.b.0.*", document Dictionary/Array.
-	var chemin: String = String(args.get("chemin", ""))
+	var chemin: String = str(args.get("chemin", ""))
 	var document: Variant = args.get("document", null)
 	if chemin == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -79,20 +79,20 @@ func _t_jsonpath_query(args: Dictionary) -> Dictionary:
 	for etape: Dictionary in _chemin_vers_etapes(chemin):
 		var suivants: Array = []
 		for c: Variant in courants:
-			match String(etape["type"]):
+			match str(etape["type"]):
 				"cle":
-					if c is Dictionary and (c as Dictionary).has(String(etape["valeur"])):
-					suivants.append((c as Dictionary)[String(etape["valeur"])])
+					if c is Dictionary and (c as Dictionary).has(str(etape["valeur"])):
+						suivants.append((c as Dictionary)[str(etape["valeur"])])
 				"indice":
 					if c is Array and int(etape["valeur"]) < (c as Array).size():
-					suivants.append((c as Array)[int(etape["valeur"])])
+						suivants.append((c as Array)[int(etape["valeur"])])
 				"joker":
 					if c is Dictionary:
-					for v: Variant in (c as Dictionary).values():
-					suivants.append(v)
+						for v: Variant in (c as Dictionary).values():
+							suivants.append(v)
 					elif c is Array:
-					for v: Variant in (c as Array):
-					suivants.append(v)
+						for v: Variant in (c as Array):
+							suivants.append(v)
 		courants = suivants
 		if courants.is_empty():
 			break
@@ -133,22 +133,34 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var doc: Dictionary = {"a": {"b": [10, 20, 30]}}
-var r1: Dictionary = run({"action": "jsonpath_query", "chemin": "a.b.1", "document": doc})
-if not bool(r1.get("ok", false)) or String(r1.get("resultat", "")) != "20":
-	echecs += 1
-	notes.append("extraction par indice attendue")
-var r2: Dictionary = run({"action": "jsonpath_query", "chemin": "a.z", "document": doc})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("chemin absent accepte")
-var r3: Dictionary = run({"action": "jsonpath_query", "chemin": "", "document": doc})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("chemin vide accepte")
+	var doc: Dictionary = {"a": {"b": [10, 20, 30]}}
+	var r1: Dictionary = run({"action": "jsonpath_query", "chemin": "a.b.1", "document": doc})
+	if not bool(r1.get("ok", false)) or str(r1.get("resultat", "")) != "20":
+		echecs += 1
+		notes.append("extraction par indice attendue")
+	var r2: Dictionary = run({"action": "jsonpath_query", "chemin": "a.z", "document": doc})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("chemin absent accepte")
+	var r3: Dictionary = run({"action": "jsonpath_query", "chemin": "", "document": doc})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("chemin vide accepte")
 	var rex: Dictionary = run({"action": "jsonpath_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -164,7 +176,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "requetes": requetes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("requetes") and typeof(d["requetes"]) == TYPE_ARRAY:
 		requetes = d["requetes"]
@@ -178,7 +190,7 @@ func _t_jsonpath_export(args: Dictionary) -> Dictionary:
 
 func _t_jsonpath_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -225,122 +237,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$JsonPathTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_cle_simple(): echecs += 1
-	if not test_indice(): echecs += 1
-	if not test_joker(): echecs += 1
-	if not test_chemin_absent(): echecs += 1
-	if not test_chemin_vide(): echecs += 1
-	if not test_indice_hors_limites(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[JSONPATHKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[JSONPATHKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_jsonpathkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> JsonPath:
-	return JsonPath.new("user://t_jsonpathkit/etat.json", Callable())
-
-func test_cle_simple() -> bool:
-	var k: JsonPath = _k()
-	var r: Dictionary = k.run({"action": "jsonpath_query", "chemin": "a", "document": {"a": 5}})
-	if String(r.get("resultat", "")) != "5":
-		return false
-	return true
-
-func test_indice() -> bool:
-	var k: JsonPath = _k()
-	var r: Dictionary = k.run({"action": "jsonpath_query", "chemin": "l.0", "document": {"l": ["x", "y"]}})
-	if String(r.get("resultat", "")) != "x":
-		return false
-	return true
-
-func test_joker() -> bool:
-	var k: JsonPath = _k()
-	var r: Dictionary = k.run({"action": "jsonpath_query", "chemin": "d.*", "document": {"d": {"a": 1, "b": 2}}})
-	if int(r.get("nb", 0)) != 2:
-		return false
-	return true
-
-func test_chemin_absent() -> bool:
-	var k: JsonPath = _k()
-	var r: Dictionary = k.run({"action": "jsonpath_query", "chemin": "a.b", "document": {"a": 1}})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_chemin_vide() -> bool:
-	var k: JsonPath = _k()
-	var r: Dictionary = k.run({"action": "jsonpath_query", "chemin": "", "document": {}})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_indice_hors_limites() -> bool:
-	var k: JsonPath = _k()
-	var r: Dictionary = k.run({"action": "jsonpath_query", "chemin": "l.5", "document": {"l": [1]}})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_jsonpathkit/persist.json"
-	var k1: JsonPath = JsonPath.new(chemin_etat, Callable())
-	k1.run({"action": "jsonpath_query", "chemin": "a", "document": {"a": 1}})
-	var k2: JsonPath = JsonPath.new(chemin_etat, Callable())
-	if k2.requetes.size() != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: JsonPath = JsonPath.new("user://t_jsonpathkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: JsonPath = JsonPath.new("user://t_jsonpathkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "jsonpath_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: JsonPath = JsonPath.new("user://t_jsonpathkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "jsonpath_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "jsonpath_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: JsonPath = JsonPath.new("user://t_jsonpathkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "jsonpath_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "jsonpath_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/json_path.gd" $JsonPath

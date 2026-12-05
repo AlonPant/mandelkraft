@@ -21,9 +21,9 @@
 #        var sb: RefCounted = load(sb_path).new()
 #        var sb_res: Dictionary = sb.call("run", args)
 #        if not bool(sb_res.get("ok", false)):
-#            return "ERROR: " + String(sb_res.get("error", ""))
-#        return "OK: " + String(sb_res.get("resultat", ""))
-#    "stats_buckets": (meme pattern avec addons/mandelkrafter/ai/tools/stats_buckets.gd)
+#            return "ERROR: " + str(sb_res.get("error", ""))
+#        return "OK: " + str(sb_res.get("resultat", ""))
+#    "stats_buckets": (même pattern avec addons/mandelkrafter/ai/tools/stats_buckets.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_statmath-v1-1"
@@ -127,7 +127,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/stats_basic.gd" $StatsBasic
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/stats_basic.gd" $StatsBasic
 
 # 2. stats_buckets.gd : TOOL stats_buckets (compagnon)
 # ---------------------------------------------------------------------------
@@ -152,8 +152,8 @@ func run(args: Dictionary) -> Dictionary:
 		if not (v is float) and not (v is int):
 			return {"ok": false, "error": "valeur non numerique : " + str(v)}
 		valeurs.append(float(v))
-	var mini: float = valeurs.min()
-	var maxi: float = valeurs.max()
+	var mini: float = Array(valeurs).min()
+	var maxi: float = Array(valeurs).max()
 	var largeur: float = (maxi - mini) / float(seaux)
 	if largeur <= 0.0:
 		largeur = 1.0
@@ -164,7 +164,7 @@ func run(args: Dictionary) -> Dictionary:
 		if index >= seaux:
 			index = seaux - 1
 		comptes[index] += 1
-	var maximum_compte: int = comptes.max()
+	var maximum_compte: int = Array(comptes).max()
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append("histogramme : " + str(valeurs.size()) + " valeur(s), " + str(seaux) + " seaux, bornes [" + str(snappedf(mini, 0.001)) + " ; " + str(snappedf(maxi, 0.001)) + "]")
 	for i in range(seaux):
@@ -197,6 +197,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/stats_buckets.gd" $StatsBuckets
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/stats_buckets.gd" $StatsBuckets
 
 Write-Host "[STATMATH] termine." -ForegroundColor Cyan

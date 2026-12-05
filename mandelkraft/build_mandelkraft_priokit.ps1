@@ -165,7 +165,7 @@ func vers_liste() -> Array:
 func stats() -> Dictionary:
 	return {"taille": _tas.size(), "plafond": PLAFOND_MAX, "mode": _mode, "refus": _refus, "version": VERSION}
 func prioqueue_ops(arguments: Dictionary) -> Dictionary:
-	var operation: String = String(arguments.get("operation", ""))
+	var operation: String = str(arguments.get("operation", ""))
 	if operation == "push": return {"ok": push(arguments.get("valeur", null), int(arguments.get("priorite", 0)))}
 	if operation == "pop": return {"ok": true, "resultat": pop()}
 	if operation == "maj": return {"ok": maj(arguments.get("valeur", null), int(arguments.get("priorite", 0)))}
@@ -181,7 +181,7 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["push", "pop", "maj", "contient", "taille", "est_vide", "regarder", "vers_liste", "set_comparateur", "stats", "aide", "version", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"taille": taille, "est_vide": est_vide, "regarder": regarder, "vers_liste": vers_liste, "stats": stats, "aide": aide, "version": version, "self_test": self_test}
@@ -190,7 +190,7 @@ func run(action: String, args: Dictionary = {}):
 	if action == "pop": return pop()
 	if action == "maj": return maj(args.get("valeur", null), int(args.get("priorite", 0)))
 	if action == "contient": return contient(args.get("valeur", null))
-	if action == "set_comparateur": return set_comparateur(String(args.get("mode", "min")))
+	if action == "set_comparateur": return set_comparateur(str(args.get("mode", "min")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -206,8 +206,8 @@ func self_test() -> bool:
 func test_push_pop() -> bool:
 	var frache = get_script().new()
 	var ok: bool = frache.est_vide() and frache.pop() == null and frache.regarder() == null
-	ok = ok and frache.push("a", 5) and frache.push("b", 1) and frache.taille() == 2 and String(frache.regarder()) == "b"
-	return ok and String(frache.pop()) == "b" and String(frache.pop()) == "a" and frache.est_vide()
+	ok = ok and frache.push("a", 5) and frache.push("b", 1) and frache.taille() == 2 and str(frache.regarder()) == "b"
+	return ok and str(frache.pop()) == "b" and str(frache.pop()) == "a" and frache.est_vide()
 func test_ordre_min() -> bool:
 	var frache = get_script().new()
 	for couple in [[9, "i"], [3, "c"], [7, "g"], [1, "a"], [5, "e"]]:
@@ -223,13 +223,13 @@ func test_comparateur_max() -> bool:
 	frache.push("a", 1)
 	frache.push("b", 9)
 	frache.push("c", 5)
-	var ok: bool = String(frache.regarder()) == "b" and frache.vers_liste() == ["b", "c", "a"]
-	return ok and not frache.set_comparateur("zip") and String(frache.stats()["mode"]) == "max"
+	var ok: bool = str(frache.regarder()) == "b" and frache.vers_liste() == ["b", "c", "a"]
+	return ok and not frache.set_comparateur("zip") and str(frache.stats()["mode"]) == "max"
 func test_maj_prio() -> bool:
 	var frache = get_script().new()
 	frache.push("a", 5)
 	frache.push("b", 2)
-	var ok: bool = frache.maj("a", 1) and String(frache.regarder()) == "a" and frache.maj("a", 8) and String(frache.regarder()) == "b"
+	var ok: bool = frache.maj("a", 1) and str(frache.regarder()) == "a" and frache.maj("a", 8) and str(frache.regarder()) == "b"
 	return ok and not frache.maj("inconnu", 1) and frache.contient("b") and not frache.contient("inconnu")
 func test_plafond() -> bool:
 	var frache = get_script().new()
@@ -256,7 +256,7 @@ func test_run() -> bool:
 	var frache = get_script().new()
 	var p: Dictionary = frache.run("prioqueue_ops", {"operation": "push", "valeur": "x", "priorite": 3})
 	var o: Dictionary = frache.run("prioqueue_ops", {"operation": "pop"})
-	var ok: bool = bool(p["ok"]) and bool(o["ok"]) and String(o["resultat"]) == "x"
+	var ok: bool = bool(p["ok"]) and bool(o["ok"]) and str(o["resultat"]) == "x"
 	var inconnu: Dictionary = frache.run("prioqueue_ops", {"operation": "zzz"})
 	ok = ok and not bool(inconnu["ok"]) and frache.run("version", {}) == "6.0" and frache.actions_disponibles().has("prioqueue_ops") and not frache.aide().is_empty()
 	return ok and frache.run("inconnu", {}) == null

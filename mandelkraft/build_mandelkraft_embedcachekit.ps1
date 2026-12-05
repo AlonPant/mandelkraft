@@ -37,7 +37,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_embedcache_get(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", "")).strip_edges()
+	var texte: String = str(args.get("texte", "")).strip_edges()
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "texte requis"}
@@ -46,12 +46,12 @@ func _t_embedcache_get(args: Dictionary) -> Dictionary:
 	if cache.has(empreinte):
 		config["hits"] = int(config.get("hits", 0)) + 1
 		_sauver()
-		return {"ok": true, "resultat": "vecteur en cache (" + empreinte + ") : " + String(cache[empreinte]), "error": ""}
+		return {"ok": true, "resultat": "vecteur en cache (" + empreinte + ") : " + str(cache[empreinte]), "error": ""}
 	var h: int = texte.hash()
 	var vecteur: String = "[" + str(absi(h) % 97) + ", " + str(absi(h) % 89) + ", " + str(absi(h) % 83) + ", " + str(absi(h) % 79) + "]"
 	if cache.size() >= PLAFOND:
 		var anciennes: Array = cache.keys()
-		cache.erase(String(anciennes[0]))
+		cache.erase(str(anciennes[0]))
 	cache[empreinte] = vecteur
 	config["cache"] = cache
 	config["misses"] = int(config.get("misses", 0)) + 1
@@ -87,7 +87,6 @@ func formate_liste(texte: String, format: String) -> String:
 		return JSON.stringify(sortie)
 	return char(10).join(sortie)
 
-
 func aide() -> String:
 	return "outils : " + ", ".join(["embedcache_get", "embedcache_stats", "aide", "reset"])
 
@@ -112,7 +111,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -138,9 +137,6 @@ func _liste_texte() -> String:
 func rapport() -> String:
 	return "EmbedCache v6-66 lot 34 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
 
-func detail_rapport() -> String:
-	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
-
 func self_test() -> String:
 	var r1: Dictionary = run("outil_inexistant", {})
 	if bool(r1.get("ok", true)):
@@ -149,7 +145,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -184,9 +180,12 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
-
 '@
 $EmbedCacheTest = @'
+# test embedcachekit - banc v6-66
+extends RefCounted
+
+var k2: EmbedCache = EmbedCache.new()
 # test embedcachekit - banc v6-66
 extends RefCounted
 
@@ -195,43 +194,43 @@ var k2: EmbedCache = EmbedCache.new()
 func test_embedcache_get() -> String:
 	var r: Dictionary = k2.run("embedcache_get", {"texte": "bonjour"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec embedcache_get"))
+		return str(r.get("error", "echec embedcache_get"))
 	return ""
 
 func test_embedcache_stats() -> String:
 	var r: Dictionary = k2.run("embedcache_stats", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec embedcache_stats"))
+		return str(r.get("error", "echec embedcache_stats"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -287,11 +286,6 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
-
-'@
-
-Write-FileUtf8 "addons/mandelkrafter/ai/core/embed_cache.gd" $EmbedCache
-Write-FileUtf8 "tests/embedcachekit_test.gd" $EmbedCacheTest
 
 # verification
 $scripts = @($EmbedCache, $EmbedCacheTest)

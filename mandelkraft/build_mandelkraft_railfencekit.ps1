@@ -15,8 +15,8 @@
 #        var re: RefCounted = load(re_path).new()
 #        var re_res: Dictionary = re.call("run", args)
 #        if not bool(re_res.get("ok", false)):
-#            return "ERROR: " + String(re_res.get("error", ""))
-#        return "OK: " + String(re_res.get("resultat", ""))
+#            return "ERROR: " + str(re_res.get("error", ""))
+#        return "OK: " + str(re_res.get("resultat", ""))
 #    "railfence_decode": (meme pattern avec addons/mandelkrafter/ai/tools/railfence_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -76,7 +76,7 @@ func _rail_de(i: int, rails: int) -> int:
 	return cycle - pos
 
 func run(args: Dictionary) -> Dictionary:
-	var texte: String = String(args.get("texte", ""))
+	var texte: String = str(args.get("texte", ""))
 	var rails: int = int(args.get("rails", 3))
 	if texte == "":
 		return {"ok": false, "error": "argument texte requis"}
@@ -91,7 +91,7 @@ func run(args: Dictionary) -> Dictionary:
 		lignes.append("")
 	for i in range(texte.length()):
 		var r: int = _rail_de(i, rails)
-		lignes[r] = String(lignes[r]) + texte[i]
+		lignes[r] = str(lignes[r]) + texte[i]
 	var encode: String = "".join(PackedStringArray(lignes))
 	return {"ok": true, "encode": encode, "resultat": encode}
 
@@ -99,11 +99,11 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"texte": "WEAREDISCOVEREDFLEEATONCE", "rails": 3})
-	if String(r.get("encode", "")) != "WECRLTEERDSOEEFEAOCAIVDEN":
+	if str(r.get("encode", "")) != "WECRLTEERDSOEEFEAOCAIVDEN":
 		echecs += 1
-		notes.append("exemple canonique : attendu WECRLTEERDSOEEFEAOCAIVDEN, obtenu " + String(r.get("encode", "")))
+		notes.append("exemple canonique : attendu WECRLTEERDSOEEFEAOCAIVDEN, obtenu " + str(r.get("encode", "")))
 	var r2: Dictionary = run({"texte": "AB", "rails": 2})
-	if String(r2.get("encode", "")) != "AB":
+	if str(r2.get("encode", "")) != "AB":
 		echecs += 1
 		notes.append("2 caracteres, 2 rails : attendu AB")
 	var e1: Dictionary = run({"texte": "abc", "rails": 1})
@@ -113,7 +113,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/railfence_encode.gd" $RailfenceEncode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/railfence_encode.gd" $RailfenceEncode
 
 # 2. railfence_decode.gd : TOOL railfence_decode (compagnon)
 # ---------------------------------------------------------------------------
@@ -136,7 +136,7 @@ func _rail_de(i: int, rails: int) -> int:
 	return cycle - pos
 
 func run(args: Dictionary) -> Dictionary:
-	var encode: String = String(args.get("encode", ""))
+	var encode: String = str(args.get("encode", ""))
 	var rails: int = int(args.get("rails", 3))
 	if encode == "":
 		return {"ok": false, "error": "argument encode requis"}
@@ -161,13 +161,13 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"encode": "WECRLTEERDSOEEFEAOCAIVDEN", "rails": 3})
-	if String(r.get("texte", "")) != "WEAREDISCOVEREDFLEEATONCE":
+	if str(r.get("texte", "")) != "WEAREDISCOVEREDFLEEATONCE":
 		echecs += 1
-		notes.append("dechiffrement canonique echoue : " + String(r.get("texte", "")))
+		notes.append("dechiffrement canonique echoue : " + str(r.get("texte", "")))
 	var encodeur: RefCounted = load("res://addons/mandelkrafter/ai/tools/railfence_encode.gd").new()
 	var re: Dictionary = (encodeur as Object).call("run", {"texte": "attaque a l aube", "rails": 4})
-	var rd: Dictionary = run({"encode": String(re.get("encode", "")), "rails": 4})
-	if String(rd.get("texte", "")) != "attaque a l aube":
+	var rd: Dictionary = run({"encode": str(re.get("encode", "")), "rails": 4})
+	if str(rd.get("texte", "")) != "attaque a l aube":
 		echecs += 1
 		notes.append("aller-retour 4 rails echoue")
 	var e1: Dictionary = run({"encode": "abc", "rails": 25})
@@ -177,6 +177,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/railfence_decode.gd" $RailfenceDecode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/railfence_decode.gd" $RailfenceDecode
 
 Write-Host "[RAILFENCEKIT] termine." -ForegroundColor Cyan

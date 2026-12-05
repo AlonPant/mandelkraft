@@ -136,7 +136,7 @@ func vers_dico() -> Dictionary:
 
 func charger_dico(d: Dictionary) -> bool:
 	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
-	if String(d.get("marqueur", "")) != "v6-50":
+	if str(d.get("marqueur", "")) != "v6-50":
 		return false
 	var tc: Variant = d.get("taille_cellule", null)
 	if typeof(tc) != TYPE_FLOAT and typeof(tc) != TYPE_INT:
@@ -274,7 +274,7 @@ func test_saturation_et_rapport() -> String:
 			poses += 1
 	if poses != 4:
 		return "la capacite 4 devrait saturer a 4 entites"
-	if String(g.rapport()).find("4 entite") < 0:
+	if str(g.rapport()).find("4 entite") < 0:
 		return "le rapport devrait afficher 4 entites"
 	return ""
 '@

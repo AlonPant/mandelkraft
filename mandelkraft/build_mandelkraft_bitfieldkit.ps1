@@ -69,6 +69,7 @@ const CLASSE: String = "BitFieldKit"
 const VERSION: String = "1.5"
 const PLAFOND_ENTREES: int = 40
 const PLAFOND_CHAMP: int = 120
+const PLAFOND_BITS: int = 120
 const CHEMIN: String = "user://mandelkraft/bitfieldkit.json"
 
 var _entrees: Array = []
