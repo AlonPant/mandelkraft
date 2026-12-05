@@ -15,6 +15,7 @@ TTSService="*res://servers/tts/tts_service.gd"
 ExportManager="*res://servers/export/export_manager.gd"
 AIAgentManager="*res://servers/agent/ai_agent_manager.gd"
 MissionControl="*res://servers/agent/mission_control.gd"
+EnetHub="*res://addons/mandelkrafter/ai/core/enet_hub.gd"
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720

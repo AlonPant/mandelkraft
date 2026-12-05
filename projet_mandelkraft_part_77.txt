@@ -68814,7 +68814,7 @@ func assemble(parts: Dictionary, total: int, expected_hash: String) -> Dictionar
 		out["error"] = "total de fragments invalide"
 		return out
 	if parts.size() != total:
-		out["error"] = "fragments incomplets (" + str(parts.size()) + "/" + str(total) + ")"
+		out["error"] = "fragments manquants (" + str(parts.size()) + "/" + str(total) + ")"
 		return out
 	var all: PackedByteArray = PackedByteArray()
 	var i: int = 0
