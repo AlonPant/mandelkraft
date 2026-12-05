@@ -1,4 +1,5 @@
 # ============================================================================
+#  v6.53 : correction : patch project.godot : autoload EnetHub insere avec guillemets (la forme non quettee casse le parseur Godot) ; ancre elargie a la forme quotee de MissionControl (l ancre stricte ne matchait plus rien).
 #  v6.52 : correction : EnetHub : _on_serveur_perdu() connectee mais non declaree ; remise a zero complete ajoutee.
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -761,7 +762,7 @@ Write-Host "[NETKIT] Module pret v6.31 (net_chunker + net_peer + 5 tests ; port 
 #   - tests/enet_hub_test.gd : 8 tests headless (sans reseau reel : machine
 #     a etats testee par methodes pures).
 #   - patch idempotent project.godot : autoload EnetHub ajoute apres
-#     MissionControl si absent.
+#     MissionControl si absent, avec guillemets (syntaxe Godot valide).
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
@@ -989,7 +990,7 @@ $ProjPath = "$TargetDir/project.godot"
 if (Test-Path -LiteralPath $ProjPath) {
     $Proj = [System.IO.File]::ReadAllText($ProjPath)
     if ($Proj -notmatch "EnetHub") {
-        $Proj = $Proj -replace "(MissionControl=\*res://[^\r\n]+)", "`$1`r`nEnetHub=*res://addons/mandelkrafter/ai/core/enet_hub.gd"
+        $Proj = $Proj -replace "(MissionControl=[^\r\n]+)", "`$1`r`nEnetHub=`"*res://addons/mandelkrafter/ai/core/enet_hub.gd`""
         $__DirE = Split-Path -Parent $ProjPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Proj -and -not $Proj.EndsWith("`n")) { $Proj = $Proj + "`n" }; [System.IO.File]::WriteAllText($ProjPath, $Proj, $Utf8NoBom)
         Write-Host "autoload EnetHub ajoute a project.godot" -ForegroundColor Green
     } else {
