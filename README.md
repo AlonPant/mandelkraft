@@ -4,7 +4,7 @@ Clone local d'Antigravity sous Godot 4.7. Monolithes PowerShell generant du GDSc
 Standard r3 : 25 tests par monolithe (6 base + 19 extension), garde D1 triple, ascii pur, sans walrus, sans pop_front, pop_at(0), String.chr.
 Nommage : `build_mandelkraft_<famille>_<nomkit>.ps1`. Marqueurs miroir : `[START/build_X.ps1]` / `[build_X.ps1/END]`.
 
-[![Validation Mandelkraft](https://github.com/AlonPant/mandelkraft/actions/workflows/validation.yml/badge.svg)](https://github.com/AlonPant/mandelkraft/actions/workflows/validation.yml)
+[![Validation corpus](https://github.com/AlonPant/mandelkraft/actions/workflows/ci.yml/badge.svg)](https://github.com/AlonPant/mandelkraft/actions/workflows/ci.yml)
 
 ## Architecture
 
@@ -30,7 +30,7 @@ Banniere attendue en fin d'installation : `INSTALL TERMINEE : N reussi(s) / N ex
 pwsh -NoProfile -ExecutionPolicy Bypass -File _valider_mandelkraft.ps1 -KitDir mandelkraft
 ```
 
-Resultat attendu : `VALIDATION REUSSIE : 0 erreur, 0 avertissement(s)` (code de sortie 0). Le workflow GitHub Actions `Validation Mandelkraft` relance le harnais a chaque push et pull request.
+Resultat attendu : `VALIDATION REUSSIE : 0 erreur, 0 avertissement(s)` (code de sortie 0). Le workflow GitHub Actions `Validation corpus` relance la garde de coherence (Python) et le harnais complet (PowerShell) a chaque push et pull request.
 
 ## Conventions du corpus (standard r3)
 
