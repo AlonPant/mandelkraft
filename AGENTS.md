@@ -7,7 +7,7 @@ synchronisee avec le corpus et passe la CI du premier coup.
 ## Le projet en 30 secondes
 
 - `mandelkraft/` contient les **monolithes** `build_mandelkraft_*.ps1` : un script
-  auto-suffisant par kit (20 366 monolithes, 111 parts). C'est la **source de verite**.
+  auto-suffisant par kit (20 410 monolithes, 111 parts). C'est la **source de verite**.
 - `projet_mandelkraft_part_1.txt` a `part_111.txt` sont la **fusion v3.4** des
   monolithes (blocs `[START/nom.ps1]` ... `[nom.ps1/END]`, limite 3.8 Mo, aucun bloc
   coupe). `projet_mandelkraft_index_global.txt` indexe chaque bloc (partie, plages, taille).
