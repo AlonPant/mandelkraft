@@ -1,0 +1,10 @@
+kit=13095
+ver=14094
+den=14000
+lot=1310.4
+volet=131
+nomkit=lauzepickkit
+gdb=lauzepick
+cls=LAUZEPICKKIT
+chemin=$CheminGd
+resume=metier lauzepick : Lauzes de tuilerie : echantillonneur selectif pondere pour la famille lauze, acteur direct du volet 131.

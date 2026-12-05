@@ -1,0 +1,10 @@
+kit=13951
+ver=14950
+den=14000
+lot=1396
+volet=140
+nomkit=podzolmarkkit
+gdb=podzolmark
+cls=PODZOLMARKKIT
+chemin=$CheminGd
+resume=metier podzolmark : Podzols de tablier : marqueur et recherche rapide par empreinte pour la famille podzol, acteur direct du volet 140.

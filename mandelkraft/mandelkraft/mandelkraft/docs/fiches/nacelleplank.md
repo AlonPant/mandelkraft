@@ -1,0 +1,10 @@
+kit=13764
+ver=14763
+den=14000
+lot=1377.3
+volet=138
+nomkit=nacelleplankkit
+gdb=nacelleplank
+cls=NACELLEPLANKKIT
+chemin=$CheminGd
+resume=metier nacelleplank : Nacelles de pivert : cadre de resultats planifies et revus pour la famille nacelle, acteur direct du volet 138.

@@ -1,0 +1,10 @@
+kit=13571
+ver=14570
+den=14000
+lot=1358
+volet=136
+nomkit=ibisledgerkit
+gdb=ibisledger
+cls=IBISLEDGERKIT
+chemin=$CheminGd
+resume=metier ibisledger : Ibis de marbre : etat des evenements horodate pour la famille ibis, acteur direct du volet 136.

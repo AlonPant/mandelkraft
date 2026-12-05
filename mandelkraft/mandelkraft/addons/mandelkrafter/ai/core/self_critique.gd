@@ -1,0 +1,213 @@
+# addons/mandelkrafter/ai/core/self_critique.gd - classe SelfCritique - Kit 426 selfcritiquekit - lot 43 - IA V5 - v1-2
+# grille de critique : criteres avec mot-cle attendu et gravite, application aux livrables, journal.
+class_name SelfCritique
+extends RefCounted
+
+const MARQUEUR: String = "selfcritiquekit-v1-2"
+
+const PLAFOND_CRITERES: int = 32
+const PLAFOND_JOURNAL: int = 64
+
+var chemin_fichier: String = "user://ia/selfcritiquekit.json"
+var horloge: Callable = Callable()
+var config: Dictionary = {}
+var entrees: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
+var criteres: Dictionary = {}
+var journal: Array = []
+
+func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
+	if chemin_surcharge != "":
+		chemin_fichier = chemin_surcharge
+	if horloge_surchargee.is_valid():
+		horloge = horloge_surchargee
+	_charger()
+
+func _horodatage() -> String:
+	if horloge.is_valid():
+		return String(horloge.call())
+	return Time.get_datetime_string_from_system(false, true)
+
+func _t_selfcritique_define(args: Dictionary) -> Dictionary:
+	## declare un critere de critique : nom + mot-cle attendu + gravite (mineur ou majeur).
+	var critere: String = String(args.get("critere", "")).strip_edges()
+	var motcle: String = String(args.get("motcle", "")).strip_edges()
+	var gravite: String = String(args.get("gravite", "mineur")).strip_edges()
+	if critere == "" or motcle == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "critere et motcle requis"}
+	if gravite != "mineur" and gravite != "majeur":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "gravite inconnue : " + gravite + " (mineur ou majeur)"}
+	if criteres.size() >= PLAFOND_CRITERES and not criteres.has(critere):
+		return {"ok": false, "resultat": "", "error": "plafond criteres atteint"}
+	criteres[critere] = {"motcle": motcle, "gravite": gravite}
+	_sauver()
+	return {"ok": true, "resultat": "critere " + critere + " declare (" + gravite + ")", "error": ""}
+
+func _t_selfcritique_run(args: Dictionary) -> Dictionary:
+	## applique la grille a un livrable : liste les criteres non satisfaits et les actions proposees.
+	var livrable: String = String(args.get("livrable", ""))
+	if livrable == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "livrable manquant"}
+	if criteres.is_empty():
+		return {"ok": true, "resultat": "aucun critere declare", "error": ""}
+	var problemes: Array = []
+	var cles: Array = criteres.keys()
+	cles.sort()
+	for c: String in cles:
+		var cr: Dictionary = criteres[c] as Dictionary
+		if not livrable.contains(String(cr.get("motcle", ""))):
+			problemes.append(c + " (" + String(cr.get("gravite", "mineur")) + ")")
+	if journal.size() >= PLAFOND_JOURNAL:
+		journal.pop_front()
+	journal.append({"problemes": problemes.size(), "horodatage": _horodatage()})
+	_sauver()
+	if problemes.is_empty():
+		return {"ok": true, "resultat": "livrable conforme : tous les criteres satisfaits", "error": "", "problemes": problemes}
+	var actions: Array = []
+	for p: String in problemes:
+		actions.append("action proposee : completer " + p.split(" ")[0])
+	var texte: String = "problemes : " + ", ".join(problemes) + "\n" + "\n".join(actions)
+	return {"ok": true, "resultat": texte, "error": "", "problemes": problemes}
+
+func _t_selfcritique_report(args: Dictionary) -> Dictionary:
+	## rapport : criteres declares et journal des critiques.
+	var lignes: Array = []
+	lignes.append("criteres : " + str(criteres.size()))
+	var majeurs: int = 0
+	var cles: Array = criteres.keys()
+	cles.sort()
+	for c: String in cles:
+		var cr: Dictionary = criteres[c] as Dictionary
+		if String(cr.get("gravite", "")) == "majeur":
+			majeurs += 1
+	lignes.append("criteres majeurs : " + str(majeurs))
+	var total_problemes: int = 0
+	for j: Dictionary in journal:
+		total_problemes += int(j.get("problemes", 0))
+	lignes.append("critiques journalisees : " + str(journal.size()) + " - problemes cumules : " + str(total_problemes))
+	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
+
+const ACTIONS: Array = ["selfcritique_define", "selfcritique_run", "selfcritique_report", "selfcritique_export", "selfcritique_import", "aide", "reset", "version"]
+const METHODS: Dictionary = {"selfcritique_define": "_t_selfcritique_define", "selfcritique_run": "_t_selfcritique_run", "selfcritique_report": "_t_selfcritique_report", "selfcritique_export": "_t_selfcritique_export", "selfcritique_import": "_t_selfcritique_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+
+func _t_aide(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": aide(), "error": ""}
+func _t_reset_etat(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": reset_etat(), "error": ""}
+func _t_version(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": version(), "error": ""}
+
+func version() -> String:
+	return "selfcritiquekit v1-2"
+func aide() -> String:
+	return "outils : " + ", ".join(ACTIONS)
+func reset_etat() -> String:
+	criteres.clear()
+	journal.clear()
+	_sauver()
+	return "etat reinitialise"
+
+func rapport() -> String:
+	var lignes: Array = []
+	lignes.append("SelfCritique v1-2")
+	lignes.append("criteres : " + str(criteres.size()) + "/" + str(PLAFOND_CRITERES))
+	lignes.append("journal : " + str(journal.size()) + "/" + str(PLAFOND_JOURNAL))
+	lignes.append("stats : " + str(stats))
+	return "\n".join(lignes)
+
+func self_test() -> Dictionary:
+	var echecs: int = 0
+	var notes: PackedStringArray = PackedStringArray()
+var r1: Dictionary = run({"action": "selfcritique_define", "critere": "tests", "motcle": "tests:", "gravite": "majeur"})
+if not bool(r1.get("ok", false)):
+	echecs += 1
+	notes.append("define en echec")
+var r2: Dictionary = run({"action": "selfcritique_define", "critere": "x", "motcle": "y", "gravite": "grave"})
+if bool(r2.get("ok", true)):
+	echecs += 1
+	notes.append("gravite inconnue acceptee")
+var r3: Dictionary = run({"action": "selfcritique_run", "livrable": "tests: ok"})
+if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("conforme"):
+	echecs += 1
+	notes.append("conformite attendue")
+	var rex: Dictionary = run({"action": "selfcritique_export"})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: SelfCritique = SelfCritique.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+
+func vers_dico() -> Dictionary:
+	return {"marqueur": MARQUEUR, "criteres": criteres, "journal": journal, "entrees": entrees}
+
+func charger_dico(d: Dictionary) -> bool:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+		return false
+	if d.has("criteres") and typeof(d["criteres"]) == TYPE_DICTIONARY:
+		criteres = d["criteres"]
+	if d.has("journal") and typeof(d["journal"]) == TYPE_ARRAY:
+		journal = d["journal"]
+	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
+		entrees = d["entrees"]
+	return true
+
+func _t_selfcritique_export(args: Dictionary) -> Dictionary:
+	## produit un instantane JSON de l etat complet du kit.
+	return {"ok": true, "resultat": JSON.stringify(vers_dico()), "error": "", "instantane": vers_dico()}
+
+func _t_selfcritique_import(args: Dictionary) -> Dictionary:
+	## restaure un instantane : refuse le json invalide et le marqueur etranger.
+	var texte: String = String(args.get("instantane", ""))
+	if texte == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "instantane manquant"}
+	var donnees: Variant = JSON.parse_string(texte)
+	if typeof(donnees) != TYPE_DICTIONARY:
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "instantane invalide : json attendu"}
+	if not charger_dico(donnees):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "instantane refuse : marqueur etranger ou types invalides"}
+	_sauver()
+	return {"ok": true, "resultat": "instantane importe", "error": ""}
+
+func _charger() -> void:
+	if chemin_fichier == "":
+		return
+	if not FileAccess.file_exists(chemin_fichier):
+		return
+	var f: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
+	if f == null:
+		return
+	var texte: String = f.get_as_text()
+	f.close()
+	var donnees: Variant = JSON.parse_string(texte)
+	if typeof(donnees) != TYPE_DICTIONARY:
+		return
+	var d: Dictionary = donnees
+	charger_dico(d)
+
+func _sauver() -> bool:
+	if chemin_fichier == "":
+		return true
+	var donnees: Dictionary = vers_dico()
+	var texte: String = JSON.stringify(donnees)
+	var dossier: String = chemin_fichier.get_base_dir()
+	if dossier != "" and not DirAccess.dir_exists_absolute(dossier):
+		DirAccess.make_dir_recursive_absolute(dossier)
+	var tmp: String = chemin_fichier + ".tmp"
+	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(texte)
+	f.close()
+	if FileAccess.file_exists(chemin_fichier):
+		DirAccess.remove_absolute(chemin_fichier)
+	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK

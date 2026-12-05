@@ -1,0 +1,10 @@
+kit=13318
+ver=14317
+den=14000
+lot=1332.7
+volet=134
+nomkit=couperosedrillkit
+gdb=couperosedrill
+cls=COUPEROSEDRILLKIT
+chemin=$CheminGd
+resume=metier couperosedrill : Couperoses de cremon : exercice complet de bout en bout avec rapport pour la famille couperose, acteur direct du volet 134.

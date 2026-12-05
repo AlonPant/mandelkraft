@@ -1,0 +1,10 @@
+kit=13993
+ver=14992
+den=14000
+lot=1400.2
+volet=140
+nomkit=pyritegatekit
+gdb=pyritegate
+cls=PYRITEGATEKIT
+chemin=$CheminGd
+resume=metier pyritegate : Pyrites de tertre : porte d acces avec erreurs explicites et reprise a la barre pour la famille pyrite, acteur direct du volet 140.

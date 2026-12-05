@@ -1,0 +1,10 @@
+kit=13169
+ver=14168
+den=14000
+lot=1317.8
+volet=132
+nomkit=barbeaufoldkit
+gdb=barbeaufold
+cls=BARBEAUFOLDKIT
+chemin=$CheminGd
+resume=metier barbeaufold : Barbeaux de braise : pliage de cas identiques avec consommation pour la famille barbeau, acteur direct du volet 132.

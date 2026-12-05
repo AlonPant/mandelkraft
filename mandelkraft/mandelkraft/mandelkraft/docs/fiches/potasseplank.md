@@ -1,0 +1,10 @@
+kit=13973
+ver=14972
+den=14000
+lot=1398.2
+volet=140
+nomkit=potasseplankkit
+gdb=potasseplank
+cls=POTASSEPLANKKIT
+chemin=$CheminGd
+resume=metier potasseplank : Potasses de tasseau : cadre de resultats planifies et revus pour la famille potasse, acteur direct du volet 140.

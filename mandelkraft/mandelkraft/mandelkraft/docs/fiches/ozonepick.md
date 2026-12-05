@@ -1,0 +1,10 @@
+kit=13859
+ver=14858
+den=14000
+lot=1386.8
+volet=139
+nomkit=ozonepickkit
+gdb=ozonepick
+cls=OZONEPICKKIT
+chemin=$CheminGd
+resume=metier ozonepick : Ozones de pupitre : echantillonneur selectif pondere pour la famille ozone, acteur direct du volet 139.

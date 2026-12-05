@@ -1,0 +1,10 @@
+kit=14063
+ver=15062
+den=15000
+lot=1407.2
+volet=141
+nomkit=sarcloirdrillkit
+gdb=sarcloirdrill
+cls=SARCLOIRDRILLKIT
+chemin=$CheminGd
+resume=metier sarcloirdrill : Sarcloirs de trou : exercice complet de bout en bout avec rapport pour la famille sarcloir, acteur direct du volet 141.

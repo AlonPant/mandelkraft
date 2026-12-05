@@ -1,0 +1,10 @@
+kit=13760
+ver=14759
+den=14000
+lot=1376.9
+volet=138
+nomkit=mosaiquefoldkit
+gdb=mosaiquefold
+cls=MOSAIQUEFOLDKIT
+chemin=$CheminGd
+resume=metier mosaiquefold : Mosaiques de pinceau : pliage de cas identiques avec consommation pour la famille mosaique, acteur direct du volet 138.

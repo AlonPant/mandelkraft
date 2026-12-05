@@ -1,0 +1,10 @@
+kit=13960
+ver=14959
+den=14000
+lot=1396.9
+volet=140
+nomkit=podzolfoldkit
+gdb=podzolfold
+cls=PODZOLFOLDKIT
+chemin=$CheminGd
+resume=metier podzolfold : Podzols de tablier : pliage de cas identiques avec consommation pour la famille podzol, acteur direct du volet 140.

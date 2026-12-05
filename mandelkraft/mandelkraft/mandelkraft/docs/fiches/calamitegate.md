@@ -1,0 +1,10 @@
+kit=13211
+ver=14210
+den=14000
+lot=1322
+volet=133
+nomkit=calamitegatekit
+gdb=calamitegate
+cls=CALAMITEGATEKIT
+chemin=$CheminGd
+resume=metier calamitegate : Calamites de chariot : porte d acces avec erreurs explicites et reprise a la barre pour la famille calamite, acteur direct du volet 133.

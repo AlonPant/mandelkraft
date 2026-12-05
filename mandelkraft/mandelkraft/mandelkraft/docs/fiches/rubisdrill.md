@@ -1,0 +1,10 @@
+kit=14036
+ver=15035
+den=15000
+lot=1404.5
+volet=141
+nomkit=rubisdrillkit
+gdb=rubisdrill
+cls=RUBISDRILLKIT
+chemin=$CheminGd
+resume=metier rubisdrill : Rubis de tourneur : exercice complet de bout en bout avec rapport pour la famille rubis, acteur direct du volet 141.

@@ -1,0 +1,10 @@
+kit=13368
+ver=14367
+den=14000
+lot=1337.7
+volet=134
+nomkit=ebenepickkit
+gdb=ebenepick
+cls=EBENEPICKKIT
+chemin=$CheminGd
+resume=metier ebenepick : Ebenes de flambeau : echantillonneur selectif pondere pour la famille ebene, acteur direct du volet 134.

@@ -1,0 +1,10 @@
+kit=13391
+ver=14390
+den=14000
+lot=1340
+volet=134
+nomkit=filigraneplankkit
+gdb=filigraneplank
+cls=FILIGRANEPLANKKIT
+chemin=$CheminGd
+resume=metier filigraneplank : Filigranes de fournaise : cadre de resultats planifies et revus pour la famille filigrane, acteur direct du volet 134.

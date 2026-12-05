@@ -1,0 +1,10 @@
+kit=13025
+ver=14024
+den=14000
+lot=1303.4
+volet=131
+nomkit=indigoguardkit
+gdb=indigoguard
+cls=INDIGOGUARDKIT
+chemin=$CheminGd
+resume=metier indigoguard : Indigos de portail : sentinelle a seuils avec reprise mesuree pour la famille indigo, acteur direct du volet 131.

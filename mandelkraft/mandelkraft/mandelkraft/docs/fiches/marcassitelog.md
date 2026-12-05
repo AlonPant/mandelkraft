@@ -1,0 +1,10 @@
+kit=13703
+ver=14702
+den=14000
+lot=1371.2
+volet=138
+nomkit=marcassitelogkit
+gdb=marcassitelog
+cls=MARCASSITELOGKIT
+chemin=$CheminGd
+resume=metier marcassitelog : Marcassites de parquet : journal avec rotation et lecture rejouable pour la famille marcassite, acteur direct du volet 138.

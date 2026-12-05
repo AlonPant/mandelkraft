@@ -1,0 +1,10 @@
+kit=13217
+ver=14216
+den=14000
+lot=1322.6
+volet=133
+nomkit=calamiteledgerkit
+gdb=calamiteledger
+cls=CALAMITELEDGERKIT
+chemin=$CheminGd
+resume=metier calamiteledger : Calamites de chariot : etat des evenements horodate pour la famille calamite, acteur direct du volet 133.

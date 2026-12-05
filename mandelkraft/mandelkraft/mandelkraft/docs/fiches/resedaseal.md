@@ -1,0 +1,10 @@
+kit=14029
+ver=15028
+den=15000
+lot=1403.8
+volet=141
+nomkit=resedasealkit
+gdb=resedaseal
+cls=RESEDASEALKIT
+chemin=$CheminGd
+resume=metier resedaseal : Resedas de toile : registre canonique signe pour la famille reseda, acteur direct du volet 141.

@@ -1,4 +1,4 @@
-# ai/core/access_map.gd - classe AccessMap - Kit 837 accessmapkit - lot 84 - SECURITE - v9-837
+# addons/mandelkrafter/ai/core/access_map.gd - classe AccessMap - Kit 837 accessmapkit - lot 84 - SECURITE - v9-837
 # # cartographie des acces : matrice declaree (roles, ressources),
 # # detection d acces non prevu, journal des acces, rapport, tout
 # # en local, sans reseau.

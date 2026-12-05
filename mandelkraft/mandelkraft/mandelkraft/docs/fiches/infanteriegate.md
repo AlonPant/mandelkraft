@@ -1,0 +1,10 @@
+kit=13039
+ver=14038
+den=14000
+lot=1304.8
+volet=131
+nomkit=infanteriegatekit
+gdb=infanteriegate
+cls=INFANTERIEGATEKIT
+chemin=$CheminGd
+resume=metier infanteriegate : Infanteries de potence : porte d acces avec erreurs explicites et reprise a la barre pour la famille infanterie, acteur direct du volet 131.

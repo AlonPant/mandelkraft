@@ -1,0 +1,10 @@
+kit=13471
+ver=14470
+den=14000
+lot=1348
+volet=135
+nomkit=girofleledgerkit
+gdb=girofleledger
+cls=GIROFLELEDGERKIT
+chemin=$CheminGd
+resume=metier girofleledger : Girofles de grenaille : etat des evenements horodate pour la famille girofle, acteur direct du volet 135.

@@ -1,0 +1,10 @@
+kit=13221
+ver=14220
+den=14000
+lot=1323
+volet=133
+nomkit=cantallogkit
+gdb=cantallog
+cls=CANTALLOGKIT
+chemin=$CheminGd
+resume=metier cantallog : Cantals de charpente : journal avec rotation et lecture rejouable pour la famille cantal, acteur direct du volet 133.

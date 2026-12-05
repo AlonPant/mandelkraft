@@ -1,0 +1,10 @@
+kit=13741
+ver=14740
+den=14000
+lot=1375
+volet=138
+nomkit=morelfoldkit
+gdb=morelfold
+cls=MORELFOLDKIT
+chemin=$CheminGd
+resume=metier morelfold : Morels de pince : pliage de cas identiques avec consommation pour la famille morel, acteur direct du volet 138.

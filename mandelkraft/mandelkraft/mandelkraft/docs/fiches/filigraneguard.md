@@ -1,0 +1,10 @@
+kit=13398
+ver=14397
+den=14000
+lot=1340.7
+volet=134
+nomkit=filigraneguardkit
+gdb=filigraneguard
+cls=FILIGRANEGUARDKIT
+chemin=$CheminGd
+resume=metier filigraneguard : Filigranes de fournaise : sentinelle a seuils avec reprise mesuree pour la famille filigrane, acteur direct du volet 134.

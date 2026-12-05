@@ -1,0 +1,10 @@
+kit=13721
+ver=14720
+den=14000
+lot=1373
+volet=138
+nomkit=molasselogkit
+gdb=molasselog
+cls=MOLASSELOGKIT
+chemin=$CheminGd
+resume=metier molasselog : Molasses de pelote : journal avec rotation et lecture rejouable pour la famille molasse, acteur direct du volet 138.

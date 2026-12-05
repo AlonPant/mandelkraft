@@ -1,0 +1,10 @@
+kit=13106
+ver=14105
+den=14000
+lot=1311.5
+volet=132
+nomkit=albatremarkkit
+gdb=albatremark
+cls=ALBATREMARKKIT
+chemin=$CheminGd
+resume=metier albatremark : Albatres de bain : marqueur et recherche rapide par empreinte pour la famille albatre, acteur direct du volet 132.

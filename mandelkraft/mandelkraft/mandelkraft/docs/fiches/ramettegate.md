@@ -1,0 +1,10 @@
+kit=14011
+ver=15010
+den=15000
+lot=1402
+volet=141
+nomkit=ramettegatekit
+gdb=ramettegate
+cls=RAMETTEGATEKIT
+chemin=$CheminGd
+resume=metier ramettegate : Ramettes de tiroir : porte d acces avec erreurs explicites et reprise a la barre pour la famille ramette, acteur direct du volet 141.

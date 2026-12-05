@@ -1,0 +1,10 @@
+kit=14047
+ver=15046
+den=15000
+lot=1405.6
+volet=141
+nomkit=saccharosesealkit
+gdb=saccharoseseal
+cls=SACCHAROSESEALKIT
+chemin=$CheminGd
+resume=metier saccharoseseal : Saccharoses de travertin : registre canonique signe pour la famille saccharose, acteur direct du volet 141.

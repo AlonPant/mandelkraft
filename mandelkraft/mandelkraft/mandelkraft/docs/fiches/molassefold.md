@@ -1,0 +1,10 @@
+kit=13723
+ver=14722
+den=14000
+lot=1373.2
+volet=138
+nomkit=molassefoldkit
+gdb=molassefold
+cls=MOLASSEFOLDKIT
+chemin=$CheminGd
+resume=metier molassefold : Molasses de pelote : pliage de cas identiques avec consommation pour la famille molasse, acteur direct du volet 138.

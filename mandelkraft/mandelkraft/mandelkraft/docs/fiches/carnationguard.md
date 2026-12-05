@@ -1,0 +1,10 @@
+kit=13243
+ver=14242
+den=14000
+lot=1325.2
+volet=133
+nomkit=carnationguardkit
+gdb=carnationguard
+cls=CARNATIONGUARDKIT
+chemin=$CheminGd
+resume=metier carnationguard : Carnations de cheminee : sentinelle a seuils avec reprise mesuree pour la famille carnation, acteur direct du volet 133.

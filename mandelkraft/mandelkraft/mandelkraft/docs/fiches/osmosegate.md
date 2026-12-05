@@ -1,0 +1,10 @@
+kit=13848
+ver=14847
+den=14000
+lot=1385.7
+volet=139
+nomkit=osmosegatekit
+gdb=osmosegate
+cls=OSMOSEGATEKIT
+chemin=$CheminGd
+resume=metier osmosegate : Osmoses de presse : porte d acces avec erreurs explicites et reprise a la barre pour la famille osmose, acteur direct du volet 139.

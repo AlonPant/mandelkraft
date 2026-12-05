@@ -1,0 +1,10 @@
+kit=13856
+ver=14855
+den=14000
+lot=1386.5
+volet=139
+nomkit=ozonesealkit
+gdb=ozoneseal
+cls=OZONESEALKIT
+chemin=$CheminGd
+resume=metier ozoneseal : Ozones de pupitre : registre canonique signe pour la famille ozone, acteur direct du volet 139.

@@ -1,0 +1,10 @@
+kit=13465
+ver=14464
+den=14000
+lot=1347.4
+volet=135
+nomkit=gaudriolesealkit
+gdb=gaudrioleseal
+cls=GAUDRIOLESEALKIT
+chemin=$CheminGd
+resume=metier gaudrioleseal : Gaudrioles de greffe : registre canonique signe pour la famille gaudriole, acteur direct du volet 135.

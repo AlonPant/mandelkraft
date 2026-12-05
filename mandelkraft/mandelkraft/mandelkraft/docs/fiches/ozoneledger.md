@@ -1,0 +1,10 @@
+kit=13853
+ver=14852
+den=14000
+lot=1386.2
+volet=139
+nomkit=ozoneledgerkit
+gdb=ozoneledger
+cls=OZONELEDGERKIT
+chemin=$CheminGd
+resume=metier ozoneledger : Ozones de pupitre : etat des evenements horodate pour la famille ozone, acteur direct du volet 139.

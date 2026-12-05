@@ -1,0 +1,10 @@
+kit=13420
+ver=14419
+den=14000
+lot=1342.9
+volet=135
+nomkit=frittesealkit
+gdb=fritteseal
+cls=FRITTESEALKIT
+chemin=$CheminGd
+resume=metier fritteseal : Frittes de gamboge : registre canonique signe pour la famille fritte, acteur direct du volet 135.

@@ -1,0 +1,10 @@
+kit=14041
+ver=15040
+den=15000
+lot=1405
+volet=141
+nomkit=saccharosefoldkit
+gdb=saccharosefold
+cls=SACCHAROSEFOLDKIT
+chemin=$CheminGd
+resume=metier saccharosefold : Saccharoses de travertin : pliage de cas identiques avec consommation pour la famille saccharose, acteur direct du volet 141.

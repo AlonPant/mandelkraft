@@ -1,0 +1,10 @@
+kit=13958
+ver=14957
+den=14000
+lot=1396.7
+volet=140
+nomkit=podzollogkit
+gdb=podzollog
+cls=PODZOLLOGKIT
+chemin=$CheminGd
+resume=metier podzollog : Podzols de tablier : journal avec rotation et lecture rejouable pour la famille podzol, acteur direct du volet 140.

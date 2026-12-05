@@ -1,0 +1,10 @@
+kit=13708
+ver=14707
+den=14000
+lot=1371.7
+volet=138
+nomkit=marcassiteledgerkit
+gdb=marcassiteledger
+cls=MARCASSITELEDGERKIT
+chemin=$CheminGd
+resume=metier marcassiteledger : Marcassites de parquet : etat des evenements horodate pour la famille marcassite, acteur direct du volet 138.

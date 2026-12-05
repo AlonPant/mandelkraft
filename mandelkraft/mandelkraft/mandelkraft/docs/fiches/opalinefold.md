@@ -1,0 +1,10 @@
+kit=13832
+ver=14831
+den=14000
+lot=1384.1
+volet=139
+nomkit=opalinefoldkit
+gdb=opalinefold
+cls=OPALINEFOLDKIT
+chemin=$CheminGd
+resume=metier opalinefold : Opalines de pourpre : pliage de cas identiques avec consommation pour la famille opaline, acteur direct du volet 139.

@@ -1,0 +1,10 @@
+kit=13842
+ver=14841
+den=14000
+lot=1385.1
+volet=139
+nomkit=osmosemarkkit
+gdb=osmosemark
+cls=OSMOSEMARKKIT
+chemin=$CheminGd
+resume=metier osmosemark : Osmoses de presse : marqueur et recherche rapide par empreinte pour la famille osmose, acteur direct du volet 139.

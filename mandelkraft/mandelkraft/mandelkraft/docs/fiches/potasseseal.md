@@ -1,0 +1,10 @@
+kit=13974
+ver=14973
+den=14000
+lot=1398.3
+volet=140
+nomkit=potassesealkit
+gdb=potasseseal
+cls=POTASSESEALKIT
+chemin=$CheminGd
+resume=metier potasseseal : Potasses de tasseau : registre canonique signe pour la famille potasse, acteur direct du volet 140.

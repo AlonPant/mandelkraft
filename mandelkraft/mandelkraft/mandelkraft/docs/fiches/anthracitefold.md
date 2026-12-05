@@ -1,0 +1,10 @@
+kit=13123
+ver=14122
+den=14000
+lot=1313.2
+volet=132
+nomkit=anthracitefoldkit
+gdb=anthracitefold
+cls=ANTHRACITEFOLDKIT
+chemin=$CheminGd
+resume=metier anthracitefold : Anthracites de batteur : pliage de cas identiques avec consommation pour la famille anthracite, acteur direct du volet 132.

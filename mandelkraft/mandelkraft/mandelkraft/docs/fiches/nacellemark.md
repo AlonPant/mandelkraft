@@ -1,0 +1,10 @@
+kit=13770
+ver=14769
+den=14000
+lot=1377.9
+volet=138
+nomkit=nacellemarkkit
+gdb=nacellemark
+cls=NACELLEMARKKIT
+chemin=$CheminGd
+resume=metier nacellemark : Nacelles de pivert : marqueur et recherche rapide par empreinte pour la famille nacelle, acteur direct du volet 138.

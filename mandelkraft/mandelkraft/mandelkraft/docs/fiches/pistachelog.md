@@ -1,0 +1,10 @@
+kit=13940
+ver=14939
+den=14000
+lot=1394.9
+volet=140
+nomkit=pistachelogkit
+gdb=pistachelog
+cls=PISTACHELOGKIT
+chemin=$CheminGd
+resume=metier pistachelog : Pistaches de socle : journal avec rotation et lecture rejouable pour la famille pistache, acteur direct du volet 140.

@@ -1,0 +1,10 @@
+kit=13875
+ver=14874
+den=14000
+lot=1388.4
+volet=139
+nomkit=palombegatekit
+gdb=palombegate
+cls=PALOMBEGATEKIT
+chemin=$CheminGd
+resume=metier palombegate : Palombes de rideau : porte d acces avec erreurs explicites et reprise a la barre pour la famille palombe, acteur direct du volet 139.

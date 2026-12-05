@@ -1,0 +1,10 @@
+kit=13151
+ver=14150
+den=14000
+lot=1316
+volet=132
+nomkit=azuritemarkkit
+gdb=azuritemark
+cls=AZURITEMARKKIT
+chemin=$CheminGd
+resume=metier azuritemark : Azurites de boisseau : marqueur et recherche rapide par empreinte pour la famille azurite, acteur direct du volet 132.

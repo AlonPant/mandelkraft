@@ -1,0 +1,10 @@
+kit=13446
+ver=14445
+den=14000
+lot=1345.5
+volet=135
+nomkit=galbanumplankkit
+gdb=galbanumplank
+cls=GALBANUMPLANKKIT
+chemin=$CheminGd
+resume=metier galbanumplank : Galbanums de gouache : cadre de resultats planifies et revus pour la famille galbanum, acteur direct du volet 135.

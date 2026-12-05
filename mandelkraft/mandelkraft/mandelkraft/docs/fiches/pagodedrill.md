@@ -1,0 +1,10 @@
+kit=13863
+ver=14862
+den=14000
+lot=1387.2
+volet=139
+nomkit=pagodedrillkit
+gdb=pagodedrill
+cls=PAGODEDRILLKIT
+chemin=$CheminGd
+resume=metier pagodedrill : Pagodes de rasoir : exercice complet de bout en bout avec rapport pour la famille pagode, acteur direct du volet 139.

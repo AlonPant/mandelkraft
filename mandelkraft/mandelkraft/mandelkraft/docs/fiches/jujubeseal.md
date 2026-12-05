@@ -1,0 +1,10 @@
+kit=13620
+ver=14619
+den=14000
+lot=1362.9
+volet=137
+nomkit=jujubesealkit
+gdb=jujubeseal
+cls=JUJUBESEALKIT
+chemin=$CheminGd
+resume=metier jujubeseal : Jujubes de mortaise : registre canonique signe pour la famille jujube, acteur direct du volet 137.

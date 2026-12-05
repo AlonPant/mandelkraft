@@ -1,0 +1,10 @@
+kit=13556
+ver=14555
+den=14000
+lot=1356.5
+volet=136
+nomkit=hennesealkit
+gdb=henneseal
+cls=HENNESEALKIT
+chemin=$CheminGd
+resume=metier henneseal : Hennes de manteau : registre canonique signe pour la famille henne, acteur direct du volet 136.

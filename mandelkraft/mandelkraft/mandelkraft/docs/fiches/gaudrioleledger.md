@@ -1,0 +1,10 @@
+kit=13462
+ver=14461
+den=14000
+lot=1347.1
+volet=135
+nomkit=gaudrioleledgerkit
+gdb=gaudrioleledger
+cls=GAUDRIOLELEDGERKIT
+chemin=$CheminGd
+resume=metier gaudrioleledger : Gaudrioles de greffe : etat des evenements horodate pour la famille gaudriole, acteur direct du volet 135.

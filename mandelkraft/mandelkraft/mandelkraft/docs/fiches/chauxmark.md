@@ -1,0 +1,10 @@
+kit=13251
+ver=14250
+den=14000
+lot=1326
+volet=133
+nomkit=chauxmarkkit
+gdb=chauxmark
+cls=CHAUXMARKKIT
+chemin=$CheminGd
+resume=metier chauxmark : Chaux de ciseau : marqueur et recherche rapide par empreinte pour la famille chaux, acteur direct du volet 133.

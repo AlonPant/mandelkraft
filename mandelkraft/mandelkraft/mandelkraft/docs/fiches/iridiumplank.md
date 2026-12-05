@@ -1,0 +1,10 @@
+kit=13591
+ver=14590
+den=14000
+lot=1360
+volet=136
+nomkit=iridiumplankkit
+gdb=iridiumplank
+cls=IRIDIUMPLANKKIT
+chemin=$CheminGd
+resume=metier iridiumplank : Iridiums de molette : cadre de resultats planifies et revus pour la famille iridium, acteur direct du volet 136.

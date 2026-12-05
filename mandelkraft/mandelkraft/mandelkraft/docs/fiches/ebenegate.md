@@ -1,0 +1,10 @@
+kit=13366
+ver=14365
+den=14000
+lot=1337.5
+volet=134
+nomkit=ebenegatekit
+gdb=ebenegate
+cls=EBENEGATEKIT
+chemin=$CheminGd
+resume=metier ebenegate : Ebenes de flambeau : porte d acces avec erreurs explicites et reprise a la barre pour la famille ebene, acteur direct du volet 134.

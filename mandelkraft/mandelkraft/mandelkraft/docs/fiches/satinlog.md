@@ -1,0 +1,10 @@
+kit=14076
+ver=15075
+den=15000
+lot=1408.5
+volet=141
+nomkit=satinlogkit
+gdb=satinlog
+cls=SATINLOGKIT
+chemin=$CheminGd
+resume=metier satinlog : Satins de vase : journal avec rotation et lecture rejouable pour la famille satin, acteur direct du volet 141.

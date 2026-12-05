@@ -1,0 +1,10 @@
+kit=13282
+ver=14281
+den=14000
+lot=1329.1
+volet=133
+nomkit=cobaltplankkit
+gdb=cobaltplank
+cls=COBALTPLANKKIT
+chemin=$CheminGd
+resume=metier cobaltplank : Cobalts de clos : cadre de resultats planifies et revus pour la famille cobalt, acteur direct du volet 133.

@@ -1,0 +1,10 @@
+kit=13659
+ver=14658
+den=14000
+lot=1366.8
+volet=137
+nomkit=limaillepickkit
+gdb=limaillepick
+cls=LIMAILLEPICKKIT
+chemin=$CheminGd
+resume=metier limaillepick : Limailles de niche : echantillonneur selectif pondere pour la famille limaille, acteur direct du volet 137.

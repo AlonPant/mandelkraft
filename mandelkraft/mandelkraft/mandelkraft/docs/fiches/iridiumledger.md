@@ -1,0 +1,10 @@
+kit=13599
+ver=14598
+den=14000
+lot=1360.8
+volet=136
+nomkit=iridiumledgerkit
+gdb=iridiumledger
+cls=IRIDIUMLEDGERKIT
+chemin=$CheminGd
+resume=metier iridiumledger : Iridiums de molette : etat des evenements horodate pour la famille iridium, acteur direct du volet 136.

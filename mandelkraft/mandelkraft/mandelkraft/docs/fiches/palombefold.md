@@ -1,0 +1,10 @@
+kit=13878
+ver=14877
+den=14000
+lot=1388.7
+volet=139
+nomkit=palombefoldkit
+gdb=palombefold
+cls=PALOMBEFOLDKIT
+chemin=$CheminGd
+resume=metier palombefold : Palombes de rideau : pliage de cas identiques avec consommation pour la famille palombe, acteur direct du volet 139.

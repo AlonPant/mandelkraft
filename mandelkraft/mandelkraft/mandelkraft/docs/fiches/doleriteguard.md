@@ -1,0 +1,10 @@
+kit=13352
+ver=14351
+den=14000
+lot=1336.1
+volet=134
+nomkit=doleriteguardkit
+gdb=doleriteguard
+cls=DOLERITEGUARDKIT
+chemin=$CheminGd
+resume=metier doleriteguard : Dolerites de flacon : sentinelle a seuils avec reprise mesuree pour la famille dolerite, acteur direct du volet 134.

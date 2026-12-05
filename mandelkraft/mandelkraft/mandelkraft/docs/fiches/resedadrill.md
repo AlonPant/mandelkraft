@@ -1,0 +1,10 @@
+kit=14027
+ver=15026
+den=15000
+lot=1403.6
+volet=141
+nomkit=resedadrillkit
+gdb=resedadrill
+cls=RESEDADRILLKIT
+chemin=$CheminGd
+resume=metier resedadrill : Resedas de toile : exercice complet de bout en bout avec rapport pour la famille reseda, acteur direct du volet 141.

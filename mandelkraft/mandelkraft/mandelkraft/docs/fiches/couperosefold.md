@@ -1,0 +1,10 @@
+kit=13314
+ver=14313
+den=14000
+lot=1332.3
+volet=134
+nomkit=couperosefoldkit
+gdb=couperosefold
+cls=COUPEROSEFOLDKIT
+chemin=$CheminGd
+resume=metier couperosefold : Couperoses de cremon : pliage de cas identiques avec consommation pour la famille couperose, acteur direct du volet 134.

@@ -1,0 +1,10 @@
+kit=13702
+ver=14701
+den=14000
+lot=1371.1
+volet=138
+nomkit=marcassitegatekit
+gdb=marcassitegate
+cls=MARCASSITEGATEKIT
+chemin=$CheminGd
+resume=metier marcassitegate : Marcassites de parquet : porte d acces avec erreurs explicites et reprise a la barre pour la famille marcassite, acteur direct du volet 138.

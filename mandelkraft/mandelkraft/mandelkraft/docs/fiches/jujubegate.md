@@ -1,0 +1,10 @@
+kit=13611
+ver=14610
+den=14000
+lot=1362
+volet=137
+nomkit=jujubegatekit
+gdb=jujubegate
+cls=JUJUBEGATEKIT
+chemin=$CheminGd
+resume=metier jujubegate : Jujubes de mortaise : porte d acces avec erreurs explicites et reprise a la barre pour la famille jujube, acteur direct du volet 137.

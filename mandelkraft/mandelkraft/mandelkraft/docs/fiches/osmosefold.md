@@ -1,0 +1,10 @@
+kit=13841
+ver=14840
+den=14000
+lot=1385
+volet=139
+nomkit=osmosefoldkit
+gdb=osmosefold
+cls=OSMOSEFOLDKIT
+chemin=$CheminGd
+resume=metier osmosefold : Osmoses de presse : pliage de cas identiques avec consommation pour la famille osmose, acteur direct du volet 139.

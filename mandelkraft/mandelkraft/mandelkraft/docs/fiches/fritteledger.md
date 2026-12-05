@@ -1,0 +1,10 @@
+kit=13417
+ver=14416
+den=14000
+lot=1342.6
+volet=135
+nomkit=fritteledgerkit
+gdb=fritteledger
+cls=FRITTELEDGERKIT
+chemin=$CheminGd
+resume=metier fritteledger : Frittes de gamboge : etat des evenements horodate pour la famille fritte, acteur direct du volet 135.

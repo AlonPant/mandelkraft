@@ -1,0 +1,10 @@
+kit=13795
+ver=14794
+den=14000
+lot=1380.4
+volet=138
+nomkit=nickelpickkit
+gdb=nickelpick
+cls=NICKELPICKKIT
+chemin=$CheminGd
+resume=metier nickelpick : Nickels de pochette : echantillonneur selectif pondere pour la famille nickel, acteur direct du volet 138.

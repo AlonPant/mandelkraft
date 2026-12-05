@@ -1,0 +1,10 @@
+kit=13030
+ver=14029
+den=14000
+lot=1303.9
+volet=131
+nomkit=indigogatekit
+gdb=indigogate
+cls=INDIGOGATEKIT
+chemin=$CheminGd
+resume=metier indigogate : Indigos de portail : porte d acces avec erreurs explicites et reprise a la barre pour la famille indigo, acteur direct du volet 131.

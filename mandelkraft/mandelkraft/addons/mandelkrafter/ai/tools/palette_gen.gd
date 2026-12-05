@@ -1,0 +1,88 @@
+class_name PaletteGen
+extends RefCounted
+const PLAFOND: int = 16
+var chemin_fichier: String = ""
+var horloge: Callable = Callable()
+var config: Dictionary = {}
+var entrees: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
+func _luminance(c: Color) -> float:
+	return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+func _t_palette_make(args: Dictionary) -> Dictionary:
+	var accent_txt: String = String(args.get("accent", "")).strip_edges().to_lower()
+	if accent_txt.length() != 6 or not accent_txt.is_valid_hex_number():
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "accent attendu en hex 6 chiffres : accent=ff6600"}
+	var accent: Color = Color("#" + accent_txt)
+	var claire: Color = accent.lightened(0.4)
+	var sombre: Color = accent.darkened(0.4)
+	var fond: Color = Color(0.1, 0.1, 0.12)
+	var l1: float = _luminance(accent) + 0.05
+	var l2: float = _luminance(fond) + 0.05
+	var ratio: float = maxi(l1, l2) / mini(l1, l2)
+	var verdict: String = "lisible"
+	if ratio < 4.5:
+		verdict = "contraste faible sur fond sombre"
+	return {"ok": true, "resultat": "accent " + accent.to_html(false) + ", claire " + claire.to_html(false) + ", sombre " + sombre.to_html(false) + ", ratio " + str(ratio) + " -> " + verdict, "error": ""}
+func detail_rapport() -> String:
+	return "generation de palettes : accent, claire, sombre, contraste WCAG"
+const ACTIONS: Array = ["palette_make", "aide", "reset", "version", "capacites"]
+const METHODS: Dictionary = {"palette_make": "_t_palette_make", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version", "capacites": "_t_capacites"}
+func _t_aide(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": aide(), "error": ""}
+func _t_reset_etat(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": reset_etat(), "error": ""}
+func _t_version(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": version(), "error": ""}
+func _t_capacites(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": capacites(), "error": ""}
+func version() -> String:
+	return "palettegenkit v6-65"
+func capacites() -> String:
+	return version() + " - " + aide() + " - plafond: " + str(PLAFOND) + " - refus : " + str(int(stats.get("refus", 0)))
+func aide() -> String:
+	return "outils : " + ", ".join(["palette_make", "aide", "reset"])
+func reset_etat() -> String:
+	config.clear()
+	entrees.clear()
+	if has_method("_sauver"):
+		_sauver()
+	return "etat reinitialise"
+func run(args: Dictionary) -> Dictionary:
+	var action: String = String(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(String(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	return r
+func rapport() -> String:
+	var lignes: Array = []
+	lignes.append("PaletteGen v6-65")
+	lignes.append("config : " + str(config))
+	lignes.append("entrees : " + str(entrees.size()) + "/" + str(PLAFOND))
+	lignes.append("stats : " + str(stats))
+	lignes.append(detail_rapport())
+	return "\n".join(lignes)
+func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
+	if horloge_surchargee.is_valid():
+		horloge = horloge_surchargee
+	_charger()
+func _horodatage() -> String:
+	if horloge.is_valid(): return String(horloge.call())
+	return Time.get_datetime_string_from_system(false, true)
+func _charger() -> void:
+	return
+func _sauver() -> bool:
+	return true
+func self_test() -> String:
+	var plan: Array = [[{"accent": "ff6600", "action": "palette_make"}, false]]
+	for p: Array in plan:
+		var a: Dictionary = p[0]
+		var r: Dictionary = run(a)
+		if not bool(r.get("ok", false)) and not bool(p[1]):
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+	var r2: Dictionary = run({"action": "action_inexistante"})
+	if bool(r2.get("ok", true)): return "action inconnue acceptee"
+	return ""

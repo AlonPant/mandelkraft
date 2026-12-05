@@ -1,0 +1,10 @@
+kit=13097
+ver=14096
+den=14000
+lot=1310.6
+volet=131
+nomkit=lauzemarkkit
+gdb=lauzemark
+cls=LAUZEMARKKIT
+chemin=$CheminGd
+resume=metier lauzemark : Lauzes de tuilerie : marqueur et recherche rapide par empreinte pour la famille lauze, acteur direct du volet 131.

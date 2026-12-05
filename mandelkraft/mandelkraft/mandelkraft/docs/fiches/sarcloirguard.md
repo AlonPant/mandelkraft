@@ -1,0 +1,10 @@
+kit=14061
+ver=15060
+den=15000
+lot=1407
+volet=141
+nomkit=sarcloirguardkit
+gdb=sarcloirguard
+cls=SARCLOIRGUARDKIT
+chemin=$CheminGd
+resume=metier sarcloirguard : Sarcloirs de trou : sentinelle a seuils avec reprise mesuree pour la famille sarcloir, acteur direct du volet 141.

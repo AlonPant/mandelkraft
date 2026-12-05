@@ -1,0 +1,10 @@
+kit=13176
+ver=14175
+den=14000
+lot=1318.5
+volet=132
+nomkit=bistrelogkit
+gdb=bistrelog
+cls=BISTRELOGKIT
+chemin=$CheminGd
+resume=metier bistrelog : Bistres de brouette : journal avec rotation et lecture rejouable pour la famille bistre, acteur direct du volet 132.

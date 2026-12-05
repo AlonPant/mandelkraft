@@ -1,0 +1,10 @@
+kit=13705
+ver=14704
+den=14000
+lot=1371.4
+volet=138
+nomkit=marcassitefoldkit
+gdb=marcassitefold
+cls=MARCASSITEFOLDKIT
+chemin=$CheminGd
+resume=metier marcassitefold : Marcassites de parquet : pliage de cas identiques avec consommation pour la famille marcassite, acteur direct du volet 138.

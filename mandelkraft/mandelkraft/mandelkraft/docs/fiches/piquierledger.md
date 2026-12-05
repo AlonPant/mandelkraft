@@ -1,0 +1,10 @@
+kit=13926
+ver=14925
+den=14000
+lot=1393.5
+volet=140
+nomkit=piquierledgerkit
+gdb=piquierledger
+cls=PIQUIERLEDGERKIT
+chemin=$CheminGd
+resume=metier piquierledger : Piquiers de silo : etat des evenements horodate pour la famille piquier, acteur direct du volet 140.

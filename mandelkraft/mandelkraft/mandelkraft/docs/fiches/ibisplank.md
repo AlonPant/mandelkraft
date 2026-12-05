@@ -1,0 +1,10 @@
+kit=13573
+ver=14572
+den=14000
+lot=1358.2
+volet=136
+nomkit=ibisplankkit
+gdb=ibisplank
+cls=IBISPLANKKIT
+chemin=$CheminGd
+resume=metier ibisplank : Ibis de marbre : cadre de resultats planifies et revus pour la famille ibis, acteur direct du volet 136.

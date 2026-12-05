@@ -1,0 +1,10 @@
+kit=13409
+ver=14408
+den=14000
+lot=1341.8
+volet=135
+nomkit=flottagedrillkit
+gdb=flottagedrill
+cls=FLOTTAGEDRILLKIT
+chemin=$CheminGd
+resume=metier flottagedrill : Flottages de fourreau : exercice complet de bout en bout avec rapport pour la famille flottage, acteur direct du volet 135.

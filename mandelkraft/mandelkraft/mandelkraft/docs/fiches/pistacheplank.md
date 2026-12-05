@@ -1,0 +1,10 @@
+kit=13937
+ver=14936
+den=14000
+lot=1394.6
+volet=140
+nomkit=pistacheplankkit
+gdb=pistacheplank
+cls=PISTACHEPLANKKIT
+chemin=$CheminGd
+resume=metier pistacheplank : Pistaches de socle : cadre de resultats planifies et revus pour la famille pistache, acteur direct du volet 140.

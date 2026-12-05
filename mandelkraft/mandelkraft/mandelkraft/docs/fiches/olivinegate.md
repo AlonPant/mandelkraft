@@ -1,0 +1,10 @@
+kit=13811
+ver=14810
+den=14000
+lot=1382
+volet=139
+nomkit=olivinegatekit
+gdb=olivinegate
+cls=OLIVINEGATEKIT
+chemin=$CheminGd
+resume=metier olivinegate : Olivines de poincon : porte d acces avec erreurs explicites et reprise a la barre pour la famille olivine, acteur direct du volet 139.

@@ -1,0 +1,10 @@
+kit=13724
+ver=14723
+den=14000
+lot=1373.3
+volet=138
+nomkit=molassemarkkit
+gdb=molassemark
+cls=MOLASSEMARKKIT
+chemin=$CheminGd
+resume=metier molassemark : Molasses de pelote : marqueur et recherche rapide par empreinte pour la famille molasse, acteur direct du volet 138.

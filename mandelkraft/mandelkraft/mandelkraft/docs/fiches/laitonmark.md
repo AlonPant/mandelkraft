@@ -1,0 +1,10 @@
+kit=13079
+ver=14078
+den=14000
+lot=1308.8
+volet=131
+nomkit=laitonmarkkit
+gdb=laitonmark
+cls=LAITONMARKKIT
+chemin=$CheminGd
+resume=metier laitonmark : Laitons de rocade : marqueur et recherche rapide par empreinte pour la famille laiton, acteur direct du volet 131.

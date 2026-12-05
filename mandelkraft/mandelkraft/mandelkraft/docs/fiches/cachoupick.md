@@ -1,0 +1,10 @@
+kit=13195
+ver=14194
+den=14000
+lot=1320.4
+volet=132
+nomkit=cachoupickkit
+gdb=cachoupick
+cls=CACHOUPICKKIT
+chemin=$CheminGd
+resume=metier cachoupick : Cachous de camaieu : echantillonneur selectif pondere pour la famille cachou, acteur direct du volet 132.

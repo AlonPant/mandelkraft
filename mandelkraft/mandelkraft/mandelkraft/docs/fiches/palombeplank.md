@@ -1,0 +1,10 @@
+kit=13873
+ver=14872
+den=14000
+lot=1388.2
+volet=139
+nomkit=palombeplankkit
+gdb=palombeplank
+cls=PALOMBEPLANKKIT
+chemin=$CheminGd
+resume=metier palombeplank : Palombes de rideau : cadre de resultats planifies et revus pour la famille palombe, acteur direct du volet 139.

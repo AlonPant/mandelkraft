@@ -1,0 +1,10 @@
+kit=13607
+ver=14606
+den=14000
+lot=1361.6
+volet=137
+nomkit=jaisguardkit
+gdb=jaisguard
+cls=JAISGUARDKIT
+chemin=$CheminGd
+resume=metier jaisguard : Jais de moraine : sentinelle a seuils avec reprise mesuree pour la famille jais, acteur direct du volet 137.

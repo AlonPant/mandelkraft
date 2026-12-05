@@ -1,0 +1,10 @@
+kit=14049
+ver=15048
+den=15000
+lot=1405.8
+volet=141
+nomkit=saccharoselogkit
+gdb=saccharoselog
+cls=SACCHAROSELOGKIT
+chemin=$CheminGd
+resume=metier saccharoselog : Saccharoses de travertin : journal avec rotation et lecture rejouable pour la famille saccharose, acteur direct du volet 141.

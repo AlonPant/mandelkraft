@@ -1,0 +1,10 @@
+kit=13436
+ver=14435
+den=14000
+lot=1344.5
+volet=135
+nomkit=gaiacdrillkit
+gdb=gaiacdrill
+cls=GAIACDRILLKIT
+chemin=$CheminGd
+resume=metier gaiacdrill : Gaiacs de glu : exercice complet de bout en bout avec rapport pour la famille gaiac, acteur direct du volet 135.

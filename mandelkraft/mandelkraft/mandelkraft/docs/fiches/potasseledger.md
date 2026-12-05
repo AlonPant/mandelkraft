@@ -1,0 +1,10 @@
+kit=13971
+ver=14970
+den=14000
+lot=1398
+volet=140
+nomkit=potasseledgerkit
+gdb=potasseledger
+cls=POTASSELEDGERKIT
+chemin=$CheminGd
+resume=metier potasseledger : Potasses de tasseau : etat des evenements horodate pour la famille potasse, acteur direct du volet 140.

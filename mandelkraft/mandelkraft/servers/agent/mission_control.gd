@@ -1,4 +1,4 @@
-# servers/agent/mission_control.gd - autoload MissionControl - stub du socle (correctif v2.0)
+# $cle - autoload $nom - stub du socle (correctif v2.0)
 extends Node
 const VERSION_STUB: String = "1.0"
 var actif: bool = true

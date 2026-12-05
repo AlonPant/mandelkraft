@@ -1,0 +1,10 @@
+kit=13408
+ver=14407
+den=14000
+lot=1341.7
+volet=135
+nomkit=flottageledgerkit
+gdb=flottageledger
+cls=FLOTTAGELEDGERKIT
+chemin=$CheminGd
+resume=metier flottageledger : Flottages de fourreau : etat des evenements horodate pour la famille flottage, acteur direct du volet 135.

@@ -1,0 +1,10 @@
+kit=13610
+ver=14609
+den=14000
+lot=1361.9
+volet=137
+nomkit=jaisplankkit
+gdb=jaisplank
+cls=JAISPLANKKIT
+chemin=$CheminGd
+resume=metier jaisplank : Jais de moraine : cadre de resultats planifies et revus pour la famille jais, acteur direct du volet 137.

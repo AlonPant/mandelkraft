@@ -1,0 +1,10 @@
+kit=13158
+ver=14157
+den=14000
+lot=1316.7
+volet=132
+nomkit=azuritelogkit
+gdb=azuritelog
+cls=AZURITELOGKIT
+chemin=$CheminGd
+resume=metier azuritelog : Azurites de boisseau : journal avec rotation et lecture rejouable pour la famille azurite, acteur direct du volet 132.

@@ -1,0 +1,10 @@
+kit=14090
+ver=15089
+den=15000
+lot=1409.9
+volet=141
+nomkit=scarabeeledgerkit
+gdb=scarabeeledger
+cls=SCARABEELEDGERKIT
+chemin=$CheminGd
+resume=metier scarabeeledger : Scarabees de vigne : etat des evenements horodate pour la famille scarabee, acteur direct du volet 141.

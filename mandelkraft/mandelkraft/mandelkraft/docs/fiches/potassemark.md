@@ -1,0 +1,10 @@
+kit=13979
+ver=14978
+den=14000
+lot=1398.8
+volet=140
+nomkit=potassemarkkit
+gdb=potassemark
+cls=POTASSEMARKKIT
+chemin=$CheminGd
+resume=metier potassemark : Potasses de tasseau : marqueur et recherche rapide par empreinte pour la famille potasse, acteur direct du volet 140.
