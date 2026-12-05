@@ -94,6 +94,7 @@ if ($Vides.Count -gt 0) {
     Write-Val "[OK] aucun fichier vide."
 }
 $IndexF = Join-Path $KitDir "projet_mandelkraft_index_global.txt"
+if (-not (Test-Path -LiteralPath $IndexF)) { $IndexF = Join-Path (Split-Path -Parent $KitDir) "projet_mandelkraft_index_global.txt" }
 $NbIndex = 0
 if (Test-Path -LiteralPath $IndexF) {
     $IndexTxt = [System.IO.File]::ReadAllText($IndexF)
@@ -104,6 +105,7 @@ if (Test-Path -LiteralPath $IndexF) {
 }
 $NbBlocs = 0
 $Parts = @(Get-ChildItem -LiteralPath $KitDir -File -Filter "projet_mandelkraft_part_*.txt" -ErrorAction SilentlyContinue | Sort-Object Name)
+if ($Parts.Count -eq 0) { $Parts = @(Get-ChildItem -LiteralPath (Split-Path -Parent $KitDir) -File -Filter "projet_mandelkraft_part_*.txt" -ErrorAction SilentlyContinue | Sort-Object Name) }
 foreach ($p in $Parts) {
     $txt = [System.IO.File]::ReadAllText($p.FullName)
     $NbBlocs += [regex]::Matches($txt, "(?m)^\[START/.+\.ps1\]").Count
@@ -121,14 +123,15 @@ if ($NbIndex -gt 0 -and $NbBlocs -gt 0) {
 # ---------------------------------------------------------------------------
 Write-Val ""
 Write-Val "[2/6] structure des monolithes" "Cyan"
-$RxHs1O = [regex]"(?m)^@'(?=\r?\n)"
+$RxHs1O = [regex]"(?m)(?<=\s)@'(?=\r?\n)"
 $RxHs1F = [regex]"(?m)^'@\r?$"
-$RxHs2O = [regex]'(?m)^@"(?=\r?\n)'
+$RxHs2O = [regex]'(?m)(?<=\s)@"(?=\r?\n)'
 $RxHs2F = [regex]'(?m)^"@\r?$'
 $RxSeg1 = [regex]"(?ms)@'\r?\n(.*?)\r?\n'@"
 $RxSeg2 = [regex]'(?ms)@"\r?\n(.*?)\r?\n"@'
 $RxWalrus = [regex]":="
 $RxWalrusValide = [regex]'^\s*(var|const)\s+[A-Za-z_][A-Za-z0-9_]*\s*(:\s*[A-Za-z_][A-Za-z0-9_<>\[\], .]*)?\s*:='
+$RxChaineGD = [regex]'"[^"]*"'
 $RxNonAscii = [regex]"[^\x00-\x7F]"
 $RxClass = [regex]"(?m)^class_name\s+([A-Za-z0-9_]+)"
 $Classes = @{}
@@ -148,7 +151,7 @@ foreach ($m in $Monos) {
         $c = $seg.Groups[1].Value
         if ($RxNonAscii.IsMatch($c)) { Err "GDScript non ascii dans $($m.Name)" }
         foreach ($l in ($c -split "\r?\n")) {
-            if ($RxWalrus.IsMatch($l) -and -not $RxWalrusValide.IsMatch($l) -and -not $l.TrimStart().StartsWith("#")) {
+            if ($RxWalrus.IsMatch([regex]::Replace($l, $RxChaineGD, '""')) -and -not $RxWalrusValide.IsMatch($l) -and -not $l.TrimStart().StartsWith("#")) {
                 Err "walrus := dans le GDScript de $($m.Name)"
                 break
             }
@@ -158,7 +161,7 @@ foreach ($m in $Monos) {
         $c = $seg.Groups[1].Value
         if ($RxNonAscii.IsMatch($c)) { Err "GDScript non ascii dans $($m.Name)" }
         foreach ($l in ($c -split "\r?\n")) {
-            if ($RxWalrus.IsMatch($l) -and -not $RxWalrusValide.IsMatch($l) -and -not $l.TrimStart().StartsWith("#")) {
+            if ($RxWalrus.IsMatch([regex]::Replace($l, $RxChaineGD, '""')) -and -not $RxWalrusValide.IsMatch($l) -and -not $l.TrimStart().StartsWith("#")) {
                 Err "walrus := dans le GDScript de $($m.Name)"
                 break
             }
