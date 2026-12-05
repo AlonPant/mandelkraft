@@ -19,7 +19,7 @@ previsible, instructions exploitables par les autres agents.
 | #  | Severite | Constat |
 |----|----------|---------|
 | C1 | moyen    | Echec de demarrage non gere : si le port est deja occupe, `$Listener.Start()` leve une exception non captee (try/finally sans catch) ; le processus meurt avec une pile brute et l orchestrateur entre dans une boucle de relances vouees a l echec, bruyantes. |
-| C2 | moyen    | `$Ctx.Request.Url` peut etre `$null` sur une requete malformee ; la NullReferenceException est comptee comme echec consecutif : 10 requetes invalides (client buggé ou scan local) tuent le pont. |
+| C2 | moyen    | `$Ctx.Request.Url` peut etre `$null` sur une requete malformee ; la NullReferenceException est comptee comme echec consecutif : 10 requetes invalides (client bugge ou scan local) tuent le pont. |
 | C3 | faible   | Seul le prefixe `http://127.0.0.1:$Port/` est declare : un client utilisant `localhost:$Port` ouvre une connexion que http.sys n associe a aucun prefixe (comportement incoherent cote client). |
 | C4 | faible   | JSON construit par concatenation avec `[char]123` / `[char]125` : fonctionne, mais illisible et fragile a maintenir ; les accolades n exigent aucun echappement dans les chaines PowerShell. |
 | C5 | faible   | Aucun marqueur de version (ni en-tete de script, ni champ dans `/health`) : impossible de savoir quelle version du pont tourne depuis un diagnostic. |
