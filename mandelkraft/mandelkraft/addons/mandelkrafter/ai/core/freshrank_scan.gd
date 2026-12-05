@@ -8,6 +8,7 @@ extends RefCounted
 
 const PLAFOND_TOP: int = 50
 const DEMI_VIE_DEFAUT: int = 1209600
+const PLAFOND_DEMI_VIE: int = 2592000
 const FACTEUR_PERIME: int = 7
 const STORE_DEFAUT: String = "user://ia/freshrank.json"
 

@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Tepuis de falaise : registre canonique signe pour la famille tepui, acteur direct du volet 268.
 # kit 26701 / tepuisealkit - volet 268 / lot 2671 - version 27700
 const LOT_KIT: String = "2671"
 const VOLET_KIT: String = "268"

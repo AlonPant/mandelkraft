@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Savanes de baobab : porte d acces avec erreurs explicites et reprise a la barre pour la famille savane, acteur direct du volet 263.
 # kit 26230 / savanegatekit - volet 263 / lot 2623 - version 27229
 const LOT_KIT: String = "2623"
 const VOLET_KIT: String = "263"

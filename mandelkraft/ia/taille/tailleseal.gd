@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Tailles de haie : registre canonique signe pour la famille taille, acteur direct du volet 266.
 # kit 26501 / taillesealkit - volet 266 / lot 2651 - version 27500
 const LOT_KIT: String = "2651"
 const VOLET_KIT: String = "266"

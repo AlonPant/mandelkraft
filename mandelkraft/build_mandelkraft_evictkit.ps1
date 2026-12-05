@@ -21,8 +21,8 @@
 #        var ev_p: RefCounted = load(ev_p_path).new()
 #        var ev_p_res: Dictionary = ev_p.call("run", args)
 #        if not bool(ev_p_res.get("ok", false)):
-#            return "ERROR: " + String(ev_p_res.get("error", ""))
-#        return "OK: " + String(ev_p_res.get("resultat", ""))
+#            return "ERROR: " + str(ev_p_res.get("error", ""))
+#        return "OK: " + str(ev_p_res.get("resultat", ""))
 #    "evict_run": (meme pattern avec addons/mandelkrafter/ai/core/evict_run.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -187,7 +187,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/evict_policy.gd" $EvictPolicy
+Write-FileUtf8 "addons/mandelkrafter/ai/core/evict_policy.gd" $EvictPolicy
 
 # 2. evict_run.gd : TOOL evict_run
 # ---------------------------------------------------------------------------
@@ -363,6 +363,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/evict_run.gd" $EvictRun
+Write-FileUtf8 "addons/mandelkrafter/ai/core/evict_run.gd" $EvictRun
 
 Write-Host "[EVICTKIT] termine." -ForegroundColor Cyan

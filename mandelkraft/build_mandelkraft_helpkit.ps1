@@ -208,7 +208,7 @@ func search(mot: String) -> PackedStringArray:
 				break
 	return out
 '@
-Write-FileUtf8 "$TargetDir/servers/agent/help_doc.gd" $HelpDoc
+Write-FileUtf8 "servers/agent/help_doc.gd" $HelpDoc
 
 # ---------------------------------------------------------------------------
 # 2. TooltipDoc (addons/mandelkrafter/ai/ui/tooltip_doc.gd) : autoload, PAS de class_name.
@@ -258,7 +258,7 @@ func apply_tree(root: Node, cles: Dictionary) -> void:
 	for enfant in root.get_children():
 		apply_tree(enfant, cles)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/tooltip_doc.gd" $TooltipDoc
+Write-FileUtf8 "addons/mandelkrafter/ai/ui/tooltip_doc.gd" $TooltipDoc
 
 # ---------------------------------------------------------------------------
 # 3. tests/help_doc_test.gd : 4 tests headless (base isolee nettoyee).
@@ -320,7 +320,7 @@ func test_recherche() -> String:
 		return "la recherche headless devrait trouver au moins un sujet"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/help_doc_test.gd" $HelpDocTest
+Write-FileUtf8 "tests/help_doc_test.gd" $HelpDocTest
 
 # ---------------------------------------------------------------------------
 # 4. tests/tooltip_doc_test.gd : 4 tests headless (localizer injecte).
@@ -372,13 +372,13 @@ func test_apply_controle() -> String:
 		return "l infobulle devrait etre posee sur le controle"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/tooltip_doc_test.gd" $TooltipDocTest
+Write-FileUtf8 "tests/tooltip_doc_test.gd" $TooltipDocTest
 
 # ---------------------------------------------------------------------------
 # 5. Patchs idempotents des autoloads HelpDoc et TooltipDoc (12e et 13e),
 #    ancre sur la ligne CoreStore de project.godot.
 # ---------------------------------------------------------------------------
-$ProjectPath = "$TargetDir/project.godot"
+$ProjectPath = "project.godot"
 if (Test-Path -LiteralPath $ProjectPath) {
     $Cfg = [System.IO.File]::ReadAllText($ProjectPath)
     $Anchor = 'CoreStore="*res://servers/agent/core_store.gd"'
@@ -600,7 +600,7 @@ func _on_finish() -> void:
 	emit_signal("tour_finished")
 	queue_free()
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/tour_guide.gd" $TourGuide
+Write-FileUtf8 "addons/mandelkrafter/ai/ui/tour_guide.gd" $TourGuide
 
 # 7. test headless : tests/test_tour_guide.gd
 # ---------------------------------------------------------------------------
@@ -760,7 +760,7 @@ func test_signal_fin() -> String:
 		return "signal tour_finished non emis"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/test_tour_guide.gd" $TestTour
+Write-FileUtf8 "tests/test_tour_guide.gd" $TestTour
 
 # ---------------------------------------------------------------------------
 
@@ -781,7 +781,6 @@ Write-FileUtf8 "$TargetDir/tests/test_tour_guide.gd" $TestTour
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
 [System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[POINTERKIT] installation du monolithe visite guidee v6.42..." -ForegroundColor Cyan
@@ -868,7 +867,7 @@ func _draw() -> void:
 func summary() -> String:
 	return "tour : etape " + str(index + 1) + " / " + str(etapes.size())
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/tour_pointer.gd" $TourPointer
+Write-FileUtf8 "addons/mandelkrafter/ai/ui/tour_pointer.gd" $TourPointer
 
 $TourPointerTest = @'
 extends RefCounted
@@ -950,7 +949,7 @@ func test_dictionnaires_partiels() -> String:
 		return "etapes partielles : valeurs par defaut attendues"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/tour_pointer_test.gd" $TourPointerTest
+Write-FileUtf8 "tests/tour_pointer_test.gd" $TourPointerTest
 
 # 8. verification du monolithe (HelpDoc + TooltipDoc + TourGuide)
 # ---------------------------------------------------------------------------

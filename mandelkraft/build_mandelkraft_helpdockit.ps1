@@ -134,7 +134,7 @@ func chercher(requete: String, limite: int = 5) -> Array:
 func summary() -> String:
 	return "aide : " + str(entrees.size()) + " entree(s) (" + str(BASE_INTEGREE.size()) + " integrees)"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/help_doc.gd" $HelpDoc
+Write-FileUtf8 "addons/mandelkrafter/ai/core/help_doc.gd" $HelpDoc
 
 $HelpDocTest = @'
 extends RefCounted
@@ -234,10 +234,10 @@ func test_summary() -> String:
 		return "summary : " + s
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/help_doc_dockit_test.gd" $HelpDocTest
+Write-FileUtf8 "tests/help_doc_dockit_test.gd" $HelpDocTest
 
 # patch idempotent project.godot : autoload HelpDoc apres EnetHub
-$ProjPath = "$TargetDir/project.godot"
+$ProjPath = "project.godot"
 if (Test-Path -LiteralPath $ProjPath) {
     $Proj = [System.IO.File]::ReadAllText($ProjPath)
     if ($Proj -notmatch "HelpDoc=") {
@@ -272,7 +272,6 @@ if (Test-Path -LiteralPath $ProjPath) {
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
 [System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[TOOLTIPKIT] installation du monolithe infobulles v6.41..." -ForegroundColor Cyan
@@ -371,7 +370,7 @@ func set_langue(l: String) -> void:
 func summary() -> String:
 	return "tooltips : " + str(entrees.size()) + " entree(s), langue " + langue
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/tooltip_doc.gd" $TooltipDoc
+Write-FileUtf8 "addons/mandelkrafter/ai/core/tooltip_doc.gd" $TooltipDoc
 
 $TooltipDocTest = @'
 extends RefCounted
@@ -470,10 +469,10 @@ func test_langue_invalide() -> String:
 		return "langue invalide : refus attendu"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/tooltip_doc_dockit_test.gd" $TooltipDocTest
+Write-FileUtf8 "tests/tooltip_doc_dockit_test.gd" $TooltipDocTest
 
 # patch idempotent project.godot : autoload TooltipDoc apres HelpDoc
-$ProjPath = "$TargetDir/project.godot"
+$ProjPath = "project.godot"
 if (Test-Path -LiteralPath $ProjPath) {
     $Proj = [System.IO.File]::ReadAllText($ProjPath)
     if ($Proj -notmatch "TooltipDoc=") {

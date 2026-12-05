@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Refuges de verdure : cadre de resultats planifies et revus pour la famille refuge, acteur direct du volet 261.
 # kit 26019 / refugeplankkit - volet 261 / lot 2602 - version 27018
 const LOT_KIT: String = "2602"
 const VOLET_KIT: String = "261"

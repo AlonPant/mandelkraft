@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Ancres de mouillage : registre canonique signe pour la famille ancre, acteur direct du volet 252.
 # kit 25101 / ancresealkit - volet 252 / lot 2511 - version 26100
 const LOT_KIT: String = "2511"
 const VOLET_KIT: String = "252"

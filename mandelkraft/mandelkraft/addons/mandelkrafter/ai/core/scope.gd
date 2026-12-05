@@ -34,7 +34,7 @@ func _prefixes_valides(liste: Array) -> bool:
 			return false
 	return true
 
-func set(dans: Array, hors: Array) -> Dictionary:
+func definir(dans: Array, hors: Array) -> Dictionary:
 	if not _prefixes_valides(dans) or not _prefixes_valides(hors):
 		return {"ok": false, "resultat": {}, "error": "prefixes invalides"}
 	_dans = dans
@@ -77,11 +77,11 @@ func self_test() -> Dictionary:
 	var resultats: Array = []
 	var horloge_factice: Object = _FabriqueHorloge.new(1000.0)
 	var s: ScopeKit = ScopeKit.new(horloge_factice)
-	var v1: Dictionary = s.set(["res://addons/mandelkrafter/"], ["res://addons/mandelkrafter/tmp/"])
+	var v1: Dictionary = s.definir(["res://addons/mandelkrafter/"], ["res://addons/mandelkrafter/tmp/"])
 	resultats.append({"nom": "set_ok", "ok": bool(v1.get("ok", false))})
-	var v2: Dictionary = s.set([""], [])
+	var v2: Dictionary = s.definir([""], [])
 	resultats.append({"nom": "prefixe_invalide_refuse", "ok": not bool(v2.get("ok", true))})
-	var v3: Dictionary = s.set(["res://addons/mandelkrafter/"], [])
+	var v3: Dictionary = s.definir(["res://addons/mandelkrafter/"], [])
 	var c1: Dictionary = s.check("res://addons/mandelkrafter/ai/core/x.gd")
 	var c1_res: Dictionary = c1.get("resultat", {}) as Dictionary
 	resultats.append({"nom": "dans_autorise", "ok": bool(v3.get("ok", false)) and bool(c1_res.get("autorise", false))})

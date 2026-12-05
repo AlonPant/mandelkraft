@@ -16,7 +16,7 @@ func run(args: Dictionary) -> Dictionary:
 	var dest: String = str(args.get("dest", ""))
 	if dest == "":
 		return {"ok": false, "error": "argument dest manquant"}
-	var z: ZipReader = ZipReader.new()
+	var z: ZIPReader = ZIPReader.new()
 	var err: int = z.open(chemin)
 	if err != OK:
 		return {"ok": false, "error": "archive illisible (code " + str(err) + ") : " + chemin}

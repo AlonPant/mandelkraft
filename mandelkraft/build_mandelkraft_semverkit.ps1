@@ -20,8 +20,8 @@
 #        var sv: RefCounted = load(sv_path).new()
 #        var sv_res: Dictionary = sv.call("run", args)
 #        if not bool(sv_res.get("ok", false)):
-#            return "ERROR: " + String(sv_res.get("error", ""))
-#        return "OK: " + String(sv_res.get("resultat", ""))
+#            return "ERROR: " + str(sv_res.get("error", ""))
+#        return "OK: " + str(sv_res.get("resultat", ""))
 #    "version_bump": (même pattern avec addons/mandelkrafter/ai/tools/version_file.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -272,7 +272,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 7, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(7 - echecs) + "/7 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/semver_cmp.gd" $SemverCmp
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/semver_cmp.gd" $SemverCmp
 
 # 2. version_file.gd : TOOL version_bump (compagnon v3.0)
 # ---------------------------------------------------------------------------
@@ -445,6 +445,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/version_file.gd" $VersionFile
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/version_file.gd" $VersionFile
 
 Write-Host "[SEMVERKIT] termine." -ForegroundColor Cyan

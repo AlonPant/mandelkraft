@@ -15,8 +15,8 @@
 #        var re: RefCounted = load(re_path).new()
 #        var re_res: Dictionary = re.call("run", args)
 #        if not bool(re_res.get("ok", false)):
-#            return "ERROR: " + String(re_res.get("error", ""))
-#        return "OK: " + String(re_res.get("resultat", ""))
+#            return "ERROR: " + str(re_res.get("error", ""))
+#        return "OK: " + str(re_res.get("resultat", ""))
 #    "railfence_decode": (meme pattern avec addons/mandelkrafter/ai/tools/railfence_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -113,7 +113,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/railfence_encode.gd" $RailfenceEncode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/railfence_encode.gd" $RailfenceEncode
 
 # 2. railfence_decode.gd : TOOL railfence_decode (compagnon)
 # ---------------------------------------------------------------------------
@@ -177,6 +177,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/railfence_decode.gd" $RailfenceDecode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/railfence_decode.gd" $RailfenceDecode
 
 Write-Host "[RAILFENCEKIT] termine." -ForegroundColor Cyan

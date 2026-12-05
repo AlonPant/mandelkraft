@@ -252,8 +252,8 @@ func manualbleed_run(args: Dictionary = {}) -> Dictionary:
 	etat2["dernier"] = args.duplicate()
 	etat2["verrous"] = verrous.duplicate()
 	ecrit("manualbleed_run", etat2)
-	raport["passage"] = passages
-	raport["verrous"] = verrous
+	rapport["passage"] = passages
+	rapport["verrous"] = verrous
 	rapport["args"] = args.duplicate()
 	rapport["ok"] = verrous.is_empty()
 	return rapport
@@ -391,7 +391,7 @@ func test_run() -> bool:
 	return ok and int(autre.run("charge_etat", {})) >= 1 and autre.lit("disque") == 9 and frache.run("version", {}) == "7.0" and frache.run("purge_expirees", {}) == 0 and frache.run("import_etat", {"texte": "{}"}) == -1
 '@
 $DocMd = @'
-# ManualBleed (manualbleedkit) - kit 2739/2800, volet 28 lot 274, socle v7.0. Resume : fonds perdus du manuel : fonds, debords, trait de coupe
+# ManualBleed (manualbleedkit) - kit 2739/2800, volet 28 lot 274, socle v7.0. Resume : fonds perdus du manuel : fonds, debords, trace de coupe
 - ttl, eviction comptee, cles, FNV-1a, export/import ; self_test 6 points, banc 6 test_*
 '@
 $ContenuGD = $ContenuGD.Replace("`r`n", "`n").Replace("`n", "`r`n")

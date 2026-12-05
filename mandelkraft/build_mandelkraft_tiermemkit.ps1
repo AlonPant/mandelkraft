@@ -21,8 +21,8 @@
 #        var tm_s: RefCounted = load(tm_s_path).new()
 #        var tm_s_res: Dictionary = tm_s.call("run", args)
 #        if not bool(tm_s_res.get("ok", false)):
-#            return "ERROR: " + String(tm_s_res.get("error", ""))
-#        return "OK: " + String(tm_s_res.get("resultat", ""))
+#            return "ERROR: " + str(tm_s_res.get("error", ""))
+#        return "OK: " + str(tm_s_res.get("resultat", ""))
 #    "tiermem_set": (meme pattern avec addons/mandelkrafter/ai/core/tiermem_set.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -231,7 +231,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/tiermem_set.gd" $TiermemSet
+Write-FileUtf8 "addons/mandelkrafter/ai/core/tiermem_set.gd" $TiermemSet
 
 # 2. tiermem_status.gd : TOOL tiermem_status
 # ---------------------------------------------------------------------------
@@ -349,6 +349,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/tiermem_status.gd" $TiermemStatus
+Write-FileUtf8 "addons/mandelkrafter/ai/core/tiermem_status.gd" $TiermemStatus
 
 Write-Host "[TIERMEMKIT] termine." -ForegroundColor Cyan

@@ -387,7 +387,7 @@ quand la tache est terminee et verifiee, reponds uniquement : [FIN].
 attention : un [FIN] envoye sans avoir execute au moins un outil avec
 succes sera refuse et la tache continuera."""
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/servers/agent/tool_protocol.gd" $ToolProtocol
+Write-FileUtf8 "addons/mandelkrafter/servers/agent/tool_protocol.gd" $ToolProtocol
 
 # ---------------------------------------------------------------------------
 # 2. verification du monolithe

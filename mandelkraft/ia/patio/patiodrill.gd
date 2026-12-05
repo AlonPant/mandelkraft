@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Patios de cloitre : exercice complet de bout en bout avec rapport pour la famille patio, acteur direct du volet 256.
 # kit 25545 / patiodrillkit - volet 256 / lot 2555 - version 26544
 const LOT_KIT: String = "2555"
 const VOLET_KIT: String = "256"

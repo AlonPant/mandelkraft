@@ -1,6 +1,6 @@
 # Mandelkraft - volet 252 - kit 25157/26000 - lot 2516
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Beffrois de halle : porte d acces avec erreurs explicites et reprise a la barre pour la famille beffroi, acteur direct du volet 252.
 # CheminGD : ia/beffroi/beffroigate.gd
 # TOOLs : beffroigate_run, beffroigate_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/beffroigate.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Beffrois de halle : porte d acces avec erreurs explicites et reprise a la barre pour la famille beffroi, acteur direct du volet 252.
 # kit 25157 / beffroigatekit - volet 252 / lot 2516 - version 26156
 const LOT_KIT: String = "2516"
 const VOLET_KIT: String = "252"

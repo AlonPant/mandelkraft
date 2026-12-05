@@ -45,7 +45,7 @@ func _jaccard(a: Array, b: Array) -> float:
 		return 0.0
 	return float(communs) / float(union)
 
-func set(question: String, reponse: String) -> Dictionary:
+func definir(question: String, reponse: String) -> Dictionary:
 	if question.length() < 1 or question.length() > 500:
 		return {"ok": false, "resultat": {}, "error": "question invalide"}
 	if reponse.length() < 1 or reponse.length() > 4000:
@@ -55,7 +55,7 @@ func set(question: String, reponse: String) -> Dictionary:
 	_entrees.append({"question": question, "reponse": reponse, "mots": _mots(question)})
 	return {"ok": true, "resultat": {"total": _entrees.size()}, "error": ""}
 
-func get(question: String) -> Dictionary:
+func lire(question: String) -> Dictionary:
 	if question.length() < 1 or question.length() > 500:
 		return {"ok": false, "resultat": {}, "error": "question invalide"}
 	var mots: Array = _mots(question)
@@ -81,7 +81,7 @@ func rapport() -> Dictionary:
 	return {"ok": true, "resultat": {"hits": _hits, "misses": _misses, "taux": taux}, "error": ""}
 
 func aide() -> Array:
-	var methodes: Array = ["set_seuil(s: float) -> Dictionary", "set(question: String, reponse: String) -> Dictionary", "get(question: String) -> Dictionary", "rapport() -> Dictionary", "changelog() -> Array", "meta() -> Dictionary"]
+	var methodes: Array = ["set_seuil(s: float) -> Dictionary", "definir(question: String, reponse: String) -> Dictionary", "lire(question: String) -> Dictionary", "rapport() -> Dictionary", "changelog() -> Array", "meta() -> Dictionary"]
 	return methodes
 
 func changelog() -> Array:
@@ -93,12 +93,12 @@ func meta() -> Dictionary:
 func self_test() -> Dictionary:
 	var resultats: Array = []
 	var c: SemCacheKit = SemCacheKit.new()
-	var v1: Dictionary = c.set("comment compiler le projet", "lancer install_mandelkraft.ps1")
+	var v1: Dictionary = c.definir("comment compiler le projet", "lancer install_mandelkraft.ps1")
 	resultats.append({"nom": "set_ok", "ok": bool(v1.get("ok", false))})
 	var v2: Dictionary = c.set_seuil(0.3)
 	resultats.append({"nom": "seuil_invalide_refuse", "ok": not bool(v2.get("ok", true))})
 	var vide: SemCacheKit = SemCacheKit.new()
-	var v3: Dictionary = vide.get("question quelconque")
+	var v3: Dictionary = vide.lire("question quelconque")
 	var v3_res: Dictionary = v3.get("resultat", {}) as Dictionary
 	resultats.append({"nom": "get_vide_miss", "ok": not bool(v3_res.get("hit", true))})
 	var v4: Dictionary = c.get("comment compiler le projet")
@@ -112,7 +112,7 @@ func self_test() -> Dictionary:
 	resultats.append({"nom": "get_loin_miss", "ok": not bool(v6_res.get("hit", true))})
 	var plein: SemCacheKit = SemCacheKit.new()
 	for i in range(70):
-		plein.set("question " + str(i), "reponse " + str(i))
+		plein.definir("question " + str(i), "reponse " + str(i))
 	var v_evict: Dictionary = plein.get("question 0")
 	var v_evict_res: Dictionary = v_evict.get("resultat", {}) as Dictionary
 	resultats.append({"nom": "evict_fifo", "ok": not bool(v_evict_res.get("hit", true))})

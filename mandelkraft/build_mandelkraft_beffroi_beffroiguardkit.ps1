@@ -1,6 +1,6 @@
 # Mandelkraft - volet 252 - kit 25152/26000 - lot 2516
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Beffrois de halle : sentinelle a seuils avec reprise mesuree pour la famille beffroi, acteur direct du volet 252.
 # CheminGD : ia/beffroi/beffroiguard.gd
 # TOOLs : beffroiguard_run, beffroiguard_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/beffroiguard.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Beffrois de halle : sentinelle a seuils avec reprise mesuree pour la famille beffroi, acteur direct du volet 252.
 # kit 25152 / beffroiguardkit - volet 252 / lot 2516 - version 26151
 const LOT_KIT: String = "2516"
 const VOLET_KIT: String = "252"

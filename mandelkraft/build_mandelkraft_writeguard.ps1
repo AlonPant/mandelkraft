@@ -18,15 +18,15 @@
 #        var wg: RefCounted = load(wg_path).new()
 #        var wg_res: Dictionary = wg.call("run", args)
 #        if not bool(wg_res.get("ok", false)):
-#            return "ERROR: " + String(wg_res.get("error", ""))
-#        return "OK: " + String(wg_res.get("resultat", ""))
+#            return "ERROR: " + str(wg_res.get("error", ""))
+#        return "OK: " + str(wg_res.get("resultat", ""))
 #    "guard_audit": (même pattern avec addons/mandelkrafter/ai/tools/guard_audit.gd)
 #  ET, dans les branches "write_file" et "apply_patch", AVANT le traitement :
 #    var wgv: RefCounted = load("res://addons/mandelkrafter/ai/tools/write_guard.gd").new() if ResourceLoader.exists("res://addons/mandelkrafter/ai/tools/write_guard.gd") else null
 #    if wgv != null:
 #        var wgv_res: Dictionary = wgv.call("verif", path)
 #        if not bool(wgv_res.get("ok", true)):
-#            return "ERROR: ecriture refusee par write_guard : " + String(wgv_res.get("error", ""))
+#            return "ERROR: ecriture refusee par write_guard : " + str(wgv_res.get("error", ""))
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_writeguard-v1-1"
@@ -188,7 +188,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/write_guard.gd" $WriteGuard
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/write_guard.gd" $WriteGuard
 
 # 2. guard_audit.gd : TOOL guard_audit (compagnon)
 # ---------------------------------------------------------------------------
@@ -299,6 +299,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/guard_audit.gd" $GuardAudit
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/guard_audit.gd" $GuardAudit
 
 Write-Host "[WRITEGUARD] termine." -ForegroundColor Cyan

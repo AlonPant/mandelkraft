@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Quilles de guindeau : cadre de resultats planifies et revus pour la famille quille, acteur direct du volet 260.
 # kit 25919 / quilleplankkit - volet 260 / lot 2592 - version 26918
 const LOT_KIT: String = "2592"
 const VOLET_KIT: String = "260"

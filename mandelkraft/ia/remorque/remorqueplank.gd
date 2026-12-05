@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Remorques de port : cadre de resultats planifies et revus pour la famille remorque, acteur direct du volet 261.
 # kit 26037 / remorqueplankkit - volet 261 / lot 2604 - version 27036
 const LOT_KIT: String = "2604"
 const VOLET_KIT: String = "261"

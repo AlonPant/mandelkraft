@@ -26,7 +26,6 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var differences: Dictionary = {}
 var journal: Array = []
-var journal: Array = []
 func _t_evalregress_run(args: Dictionary) -> Dictionary:
 	var avant: String = str(args.get("avant", "")).strip_edges()
 	var apres: String = str(args.get("apres", "")).strip_edges()
@@ -147,6 +146,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -204,6 +204,7 @@ func self_test() -> String:
 '@
 
 $EvalRegressTest = @'
+extends RefCounted
 extends RefCounted
 func test_evalregress_run() -> String:
 	var k: EvalRegress = EvalRegress.new()
@@ -313,7 +314,7 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-'@
+
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/eval_regress.gd" $EvalRegress
 Write-FileUtf8 "tests/evalregresskit_test.gd" $EvalRegressTest

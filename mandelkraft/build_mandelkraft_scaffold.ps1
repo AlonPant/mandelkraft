@@ -210,7 +210,7 @@ func _check_syntax(path: String) -> String:
 		return "OK (verifieur absent)"
 	return str(checker.call("check_script", path))
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/scaffold_gen.gd" $ScaffoldGen
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/scaffold_gen.gd" $ScaffoldGen
 
 # ---------------------------------------------------------------------------
 # 2. test headless : tests/test_scaffold.gd
@@ -305,7 +305,7 @@ func test_contenu_typage_strict() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/test_scaffold.gd" $TestScaffold
+Write-FileUtf8 "tests/test_scaffold.gd" $TestScaffold
 
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_templatekit.ps1 (contenu byte-exact, v6.41) ---
@@ -440,7 +440,7 @@ func _sauver() -> void:
 func report() -> String:
 	return str(_items.size()) + " gabarit(s) (plafond " + str(PLAFOND) + "), fichier : " + chemin_fichier
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/template_store.gd" $TemplateStore
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/template_store.gd" $TemplateStore
 
 # ---------------------------------------------------------------------------
 # 2. tests/template_store_test.gd : 8 tests headless (dossier isole nettoye).
@@ -612,7 +612,7 @@ func test_write_render_et_persistance() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/template_store_test.gd" $TemplateStoreTest
+Write-FileUtf8 "tests/template_store_test.gd" $TemplateStoreTest
 
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_bootkit.ps1 (contenu byte-exact, v6.42) ---
@@ -722,7 +722,7 @@ func checkpoint(label: String) -> String:
 			return stamp + " " + label + " (checkpoint refuse)"
 	return stamp + " " + label
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/bootstrap_manager.gd" $BootstrapManager
+Write-FileUtf8 "addons/mandelkrafter/ai/core/bootstrap_manager.gd" $BootstrapManager
 
 # ---------------------------------------------------------------------------
 # 2. test_boot_kit.gd : 10 tests headless
@@ -873,7 +873,7 @@ func test_checkpoint_sans_session() -> String:
 		return "sans session, checkpoint devrait rendre l horodatage seul"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/test_boot_kit.gd" $TestBoot
+Write-FileUtf8 "tests/test_boot_kit.gd" $TestBoot
 
 # ---------------------------------------------------------------------------
 # 3. verification du monolithe

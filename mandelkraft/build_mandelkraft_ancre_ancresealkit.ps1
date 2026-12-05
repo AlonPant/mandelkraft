@@ -1,6 +1,6 @@
 # Mandelkraft - volet 252 - kit 25101/26000 - lot 2511
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Ancres de mouillage : registre canonique signe pour la famille ancre, acteur direct du volet 252.
 # CheminGD : ia/ancre/ancreseal.gd
 # TOOLs : ancreseal_run, ancreseal_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/ancreseal.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Ancres de mouillage : registre canonique signe pour la famille ancre, acteur direct du volet 252.
 # kit 25101 / ancresealkit - volet 252 / lot 2511 - version 26100
 const LOT_KIT: String = "2511"
 const VOLET_KIT: String = "252"

@@ -17,8 +17,8 @@
 #        var ls: RefCounted = load(ls_path).new()
 #        var ls_res: Dictionary = ls.call("run", args)
 #        if not bool(ls_res.get("ok", false)):
-#            return "ERROR: " + String(ls_res.get("error", ""))
-#        return "OK: " + String(ls_res.get("resultat", ""))
+#            return "ERROR: " + str(ls_res.get("error", ""))
+#        return "OK: " + str(ls_res.get("resultat", ""))
 #    "layout_diff": (même pattern avec addons/mandelkrafter/ai/tools/layout_diff.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -172,7 +172,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/layout_store.gd" $LayoutStore
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/layout_store.gd" $LayoutStore
 
 # 2. layout_diff.gd : TOOL layout_diff (compagnon)
 # ---------------------------------------------------------------------------
@@ -245,6 +245,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/layout_diff.gd" $LayoutDiff
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/layout_diff.gd" $LayoutDiff
 
 Write-Host "[PANELAYOUTKIT] termine." -ForegroundColor Cyan

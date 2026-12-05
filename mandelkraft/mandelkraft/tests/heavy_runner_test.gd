@@ -4,6 +4,64 @@ extends RefCounted
 ## de resultats, stats, diff_job, cache de chargement, pool d objets.
 ## aucun reseau.
 
+class AgentThreadPool:
+	extends RefCounted
+
+	var completed: Array = []
+	var _jobs: Array = []
+	var _ids: int = 0
+	var _lock: Mutex = Mutex.new()
+
+	func submit(callable: Callable, tag: String) -> int:
+		_lock.lock()
+		_ids += 1
+		var identifiant: int = _ids
+		_lock.unlock()
+		var t: Thread = Thread.new()
+		t.start(_travaille.bind({"id": identifiant, "tag": tag, "callable": callable}))
+		_jobs.append(t)
+		return identifiant
+
+	func _travaille(donnees: Dictionary) -> void:
+		var sortie: Variant = (donnees["callable"] as Callable).call()
+		_lock.lock()
+		completed.append({"id": donnees["id"], "tag": donnees["tag"], "result": sortie})
+		_lock.unlock()
+
+	func poll() -> int:
+		_lock.lock()
+		var n: int = completed.size()
+		_lock.unlock()
+		return n
+
+	func clear_completed() -> void:
+		_lock.lock()
+		completed.clear()
+		_lock.unlock()
+		_join_finis()
+
+	func has_pending() -> bool:
+		return not _jobs.is_empty()
+
+	func wait_all(timeout_ms: int = 10000) -> void:
+		var limite: int = Time.get_ticks_msec() + timeout_ms
+		while Time.get_ticks_msec() < limite:
+			_join_finis()
+			if _jobs.is_empty():
+				break
+			OS.delay_msec(10)
+		_join_finis()
+
+	func _join_finis() -> void:
+		var restants: Array = []
+		for t in _jobs:
+			var th: Thread = t as Thread
+			if th.is_alive():
+				restants.append(th)
+			else:
+				th.wait_to_finish()
+		_jobs = restants
+
 const TMP_DIR: String = "user://mk_heavykit_test"
 
 func _rmpath(chemin: String) -> void:

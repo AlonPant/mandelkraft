@@ -16,8 +16,8 @@
 #        var me: RefCounted = load(me_path).new()
 #        var me_res: Dictionary = me.call("run", args)
 #        if not bool(me_res.get("ok", false)):
-#            return "ERROR: " + String(me_res.get("error", ""))
-#        return "OK: " + String(me_res.get("resultat", ""))
+#            return "ERROR: " + str(me_res.get("error", ""))
+#        return "OK: " + str(me_res.get("resultat", ""))
 #    "morse_decode": (même pattern avec addons/mandelkrafter/ai/tools/morse_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -119,7 +119,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/morse_encode.gd" $MorseEncode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/morse_encode.gd" $MorseEncode
 
 # 2. morse_decode.gd : TOOL morse_decode (compagnon)
 # ---------------------------------------------------------------------------
@@ -184,6 +184,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/morse_decode.gd" $MorseDecode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/morse_decode.gd" $MorseDecode
 
 Write-Host "[MORSEKIT] termine." -ForegroundColor Cyan

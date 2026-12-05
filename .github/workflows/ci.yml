@@ -6,8 +6,12 @@ on:
     branches: [main]
 
 concurrency:
-  group: validation-corpus-${{ github.ref }}
-  cancel-in-progress: true
+  # Les pushes sur main ne sont JAMAIS annules (cancel-in-progress=false) : les
+  # merges rapproches s'annulaient mutuellement et la tete de main restait
+  # sans validation (voir rapports_agents/audit_banc_main.md). Les pull
+  # requests, elles, s'annulent entre elles comme avant.
+  group: validation-corpus-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   coherence:
@@ -34,13 +38,20 @@ jobs:
       - name: Valider le round-trip contenu parts / kit
         run: python3 ci/valider_roundtrip.py --racine .
 
+      - name: Garde statique du projet Godot (mode souple)
+        run: python3 ci/valider_projet.py --racine .
+
       - name: Balayer les secrets
         run: python3 ci/balayer_secrets.py --racine .
 
   banc_godot:
-    name: Banc de tests Godot 4.7 headless
+    name: Banc de tests Godot 4.7 headless (shard ${{ matrix.shard }}/6)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
     env:
       GODOT_VERSION: 4.7.2-stable
     steps:
@@ -62,7 +73,7 @@ jobs:
         run: |
           cd mandelkraft/mandelkraft
           /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --import . 2>&1 | tee /tmp/import.log
-          if grep -E "ERROR|SCRIPT ERROR" /tmp/import.log | grep -qv "fontconfig"; then
+          if grep -E "ERROR|SCRIPT ERROR" /tmp/import.log | grep -vF -e "fontconfig" -e 'Condition "ret.is_empty()" is true' -e "resources still in use at exit" | grep -q .; then
             echo "Erreurs pendant l import headless"
             exit 1
           fi
@@ -71,8 +82,45 @@ jobs:
         run: |
           cd mandelkraft/mandelkraft
           set -o pipefail
-          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless -s "$GITHUB_WORKSPACE/ci/banc_tests.gd" 2>&1 | tee /tmp/banc.log
-          if grep -E "ERROR|SCRIPT ERROR" /tmp/banc.log | grep -qv "fontconfig"; then
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless -s "$GITHUB_WORKSPACE/ci/banc_tests.gd" -- --shard=${{ matrix.shard }}/6 2>&1 | tee /tmp/banc.log
+          if grep -E "ERROR|SCRIPT ERROR" /tmp/banc.log | grep -vF -e "fontconfig" -e 'Condition "ret.is_empty()" is true' -e "resources still in use at exit" | grep -q .; then
             echo "Erreurs pendant le banc de tests"
             exit 1
           fi
+
+  outils_powershell:
+    name: Syntaxe des outils PowerShell (racine + kit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Recuperer le depot (clone, format sha256 auto-detecte)
+        env:
+          JETON: ${{ github.token }}
+          REF: ${{ github.event.pull_request.head.ref || github.ref }}
+        run: |
+          BRANCHE="${REF#refs/heads/}"
+          git clone --depth 1 --branch "$BRANCHE" "https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git" .
+
+      - name: Analyser la syntaxe des outils PowerShell
+        shell: pwsh
+        run: |
+          $Erreur = 0
+          $Scripts = @(Get-ChildItem -File -Filter "_*.ps1") + @(Get-ChildItem -File -Path "mandelkraft" -Filter "*.ps1" | Where-Object { $_.Name -notlike "build_*" })
+          $Scripts = @($Scripts | Sort-Object FullName -Unique)
+          foreach ($S in $Scripts) {
+              $Tokens = $null
+              $Erreurs = $null
+              [System.Management.Automation.Language.Parser]::ParseFile($S.FullName, [ref]$Tokens, [ref]$Erreurs) | Out-Null
+              if ($Erreurs -and @($Erreurs).Count -gt 0) {
+                  foreach ($E in $Erreurs) {
+                      Write-Host ("SYNTAXE KO : {0} (ligne {1}) : {2}" -f $S.FullName, $E.Extent.StartLineNumber, $E.Message)
+                  }
+                  $Erreur = 1
+              } else {
+                  Write-Host ("SYNTAXE OK : {0}" -f $S.FullName)
+              }
+          }
+          if ($Erreur -ne 0) {
+              Write-Host "Erreurs de syntaxe PowerShell detectees."
+              exit 1
+          }

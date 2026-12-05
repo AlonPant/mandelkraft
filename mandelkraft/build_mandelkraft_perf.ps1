@@ -190,7 +190,7 @@ func _profile() -> Dictionary:
 		prof = pv
 	return prof
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/perf_guard.gd" $PerfGuard
+Write-FileUtf8 "addons/mandelkrafter/ai/core/perf_guard.gd" $PerfGuard
 
 # ---------------------------------------------------------------------------
 # 2. Tests du garde-fou (res://tests/perf_guard_test.gd)
@@ -264,7 +264,7 @@ func test_mode_inconnu_refuse() -> String:
 		return "le mode equilibre devrait fixer MK_NUM_PARALLEL a 1"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/perf_guard_test.gd" $PerfGuardTest
+Write-FileUtf8 "tests/perf_guard_test.gd" $PerfGuardTest
 
 # ---------------------------------------------------------------------------
 # 3. benchmark_suite.gd : banc de performances (class_name BenchmarkSuite)
@@ -399,7 +399,7 @@ func reset() -> void:
 	_benchs.clear()
 	_results.clear()
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/benchmark_suite.gd" $BenchmarkSuite
+Write-FileUtf8 "addons/mandelkrafter/ai/core/benchmark_suite.gd" $BenchmarkSuite
 
 # ---------------------------------------------------------------------------
 # 4. tests/benchmark_suite_test.gd : 8 tests headless (callables
@@ -534,7 +534,7 @@ func test_run_all_results_report() -> String:
 		return "compte 0 attendu apres reset"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/benchmark_suite_test.gd" $BenchmarkSuiteTest
+Write-FileUtf8 "tests/benchmark_suite_test.gd" $BenchmarkSuiteTest
 # ---------------------------------------------------------------------------
 # 5. shader_warm.gd : pre-compilation des shaders (class_name ShaderWarmer)
 # ---------------------------------------------------------------------------
@@ -671,7 +671,7 @@ func report() -> String:
 		lignes.append("echecs : " + ", ".join(_echecs))
 	return "\n".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/shader_warm.gd" $ShaderWarm
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/shader_warm.gd" $ShaderWarm
 
 # ---------------------------------------------------------------------------
 # 6. shader_warm_test.gd : 8 tests headless
@@ -831,7 +831,7 @@ func test_report_et_racine_defaut() -> String:
 		return "le report devrait compter les charges : " + rep
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/shader_warm_test.gd" $ShaderWarmTest
+Write-FileUtf8 "tests/shader_warm_test.gd" $ShaderWarmTest
 
 # 1. heavy_runner.gd : travaux lourds partages (class_name HeavyRunner)
 # ---------------------------------------------------------------------------
@@ -933,7 +933,7 @@ func _calc_diff(moteur: GDScript, texte_a: String, texte_b: String) -> Dictionar
 func stats() -> String:
 	return str(_soumissions) + " soumission(s) au pool, " + str(_syncronnes) + " repli(s) synchrone(s), " + str(_results.size()) + " resultat(s) en attente"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/heavy_runner.gd" $HeavyRunner
+Write-FileUtf8 "addons/mandelkrafter/ai/core/heavy_runner.gd" $HeavyRunner
 
 # ---------------------------------------------------------------------------
 # 2. lazy_cache.gd : cache de chargement (class_name LazyCache)
@@ -979,7 +979,7 @@ func clear() -> void:
 func stats() -> String:
 	return str(_cache.size()) + " ressource(s) en cache, " + str(_hits) + " reutilisation(s), " + str(_loads) + " chargement(s)"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/lazy_cache.gd" $LazyCache
+Write-FileUtf8 "addons/mandelkrafter/ai/core/lazy_cache.gd" $LazyCache
 
 # ---------------------------------------------------------------------------
 # 3. object_pool.gd : pool d objets reutilisables (class_name ObjectPool)
@@ -1024,7 +1024,7 @@ func inactives() -> int:
 func stats() -> String:
 	return str(created) + " objet(s) cree(s), " + str(reused) + " reutilise(s), " + str(_inactives.size()) + " inactif(s)"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/object_pool.gd" $ObjectPool
+Write-FileUtf8 "addons/mandelkrafter/ai/core/object_pool.gd" $ObjectPool
 
 # ---------------------------------------------------------------------------
 # 4. tests/heavy_runner_test.gd : 10 tests headless (dossier isole nettoye).
@@ -1035,6 +1035,64 @@ extends RefCounted
 ## repli synchrone, delegation au pool et resultats, pool absent, plafond
 ## de resultats, stats, diff_job, cache de chargement, pool d objets.
 ## aucun reseau.
+
+class AgentThreadPool:
+	extends RefCounted
+
+	var completed: Array = []
+	var _jobs: Array = []
+	var _ids: int = 0
+	var _lock: Mutex = Mutex.new()
+
+	func submit(callable: Callable, tag: String) -> int:
+		_lock.lock()
+		_ids += 1
+		var identifiant: int = _ids
+		_lock.unlock()
+		var t: Thread = Thread.new()
+		t.start(_travaille.bind({"id": identifiant, "tag": tag, "callable": callable}))
+		_jobs.append(t)
+		return identifiant
+
+	func _travaille(donnees: Dictionary) -> void:
+		var sortie: Variant = (donnees["callable"] as Callable).call()
+		_lock.lock()
+		completed.append({"id": donnees["id"], "tag": donnees["tag"], "result": sortie})
+		_lock.unlock()
+
+	func poll() -> int:
+		_lock.lock()
+		var n: int = completed.size()
+		_lock.unlock()
+		return n
+
+	func clear_completed() -> void:
+		_lock.lock()
+		completed.clear()
+		_lock.unlock()
+		_join_finis()
+
+	func has_pending() -> bool:
+		return not _jobs.is_empty()
+
+	func wait_all(timeout_ms: int = 10000) -> void:
+		var limite: int = Time.get_ticks_msec() + timeout_ms
+		while Time.get_ticks_msec() < limite:
+			_join_finis()
+			if _jobs.is_empty():
+				break
+			OS.delay_msec(10)
+		_join_finis()
+
+	func _join_finis() -> void:
+		var restants: Array = []
+		for t in _jobs:
+			var th: Thread = t as Thread
+			if th.is_alive():
+				restants.append(th)
+			else:
+				th.wait_to_finish()
+		_jobs = restants
 
 const TMP_DIR: String = "user://mk_heavykit_test"
 
@@ -1227,7 +1285,7 @@ func test_object_pool_reset_et_plafond() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/heavy_runner_test.gd" $HeavyRunnerTest
+Write-FileUtf8 "tests/heavy_runner_test.gd" $HeavyRunnerTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe

@@ -21,8 +21,8 @@
 #        var fr_s: RefCounted = load(fr_s_path).new()
 #        var fr_s_res: Dictionary = fr_s.call("run", args)
 #        if not bool(fr_s_res.get("ok", false)):
-#            return "ERROR: " + String(fr_s_res.get("error", ""))
-#        return "OK: " + String(fr_s_res.get("resultat", ""))
+#            return "ERROR: " + str(fr_s_res.get("error", ""))
+#        return "OK: " + str(fr_s_res.get("resultat", ""))
 #    "freshrank_set": (meme pattern avec addons/mandelkrafter/ai/core/freshrank_set.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -208,7 +208,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/freshrank_set.gd" $FreshrankSet
+Write-FileUtf8 "addons/mandelkrafter/ai/core/freshrank_set.gd" $FreshrankSet
 
 # 2. freshrank_scan.gd : TOOL freshrank_scan
 # ---------------------------------------------------------------------------
@@ -223,6 +223,7 @@ extends RefCounted
 
 const PLAFOND_TOP: int = 50
 const DEMI_VIE_DEFAUT: int = 1209600
+const PLAFOND_DEMI_VIE: int = 2592000
 const FACTEUR_PERIME: int = 7
 const STORE_DEFAUT: String = "user://ia/freshrank.json"
 
@@ -370,6 +371,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/freshrank_scan.gd" $FreshrankScan
+Write-FileUtf8 "addons/mandelkrafter/ai/core/freshrank_scan.gd" $FreshrankScan
 
 Write-Host "[FRESHRANKKIT] termine." -ForegroundColor Cyan

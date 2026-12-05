@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Topiaires de buis : marqueur et recherche rapide par empreinte pour la famille topiaire, acteur direct du volet 269.
 # kit 26815 / topiairemarkkit - volet 269 / lot 2682 - version 27814
 const LOT_KIT: String = "2682"
 const VOLET_KIT: String = "269"

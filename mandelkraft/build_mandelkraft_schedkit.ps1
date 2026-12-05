@@ -223,7 +223,7 @@ func _ajoute_resultat(tag: String, res: Variant, budget: int, duree: int) -> voi
 	while _done.size() > MAX_DONE:
 		_done.remove_at(0)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/scheduler.gd" $Scheduler
+Write-FileUtf8 "addons/mandelkrafter/ai/core/scheduler.gd" $Scheduler
 
 # ---------------------------------------------------------------------------
 # 2. tests/scheduler_test.gd : 8 tests headless (faux pool, aucun reseau).
@@ -354,7 +354,7 @@ func test_depassement() -> String:
 		return "un depassement attendu au compteur"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/scheduler_test.gd" $SchedulerTest
+Write-FileUtf8 "tests/scheduler_test.gd" $SchedulerTest
 
 # ---------------------------------------------------------------------------
 # 3. task_board.gd : plan de taches (class_name TaskBoard)
@@ -495,7 +495,7 @@ func summary() -> String:
 		obj = "(aucun objectif)"
 	return obj + " - " + str(done) + "/" + str(tches.size()) + " tache(s)"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/task_board.gd" $TaskBoard
+Write-FileUtf8 "addons/mandelkrafter/ai/core/task_board.gd" $TaskBoard
 
 # ---------------------------------------------------------------------------
 # 4. tests/task_board_test.gd : 4 tests headless (fichier temporaire
@@ -586,7 +586,7 @@ func test_resume() -> String:
 		return "resume attendu mission test - 1/3, obtenu : " + s
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/task_board_test.gd" $TaskBoardTest
+Write-FileUtf8 "tests/task_board_test.gd" $TaskBoardTest
 
 # 5. time_tracker.gd : suivi du temps par tache (class_name TimeTracker)
 # ---------------------------------------------------------------------------
@@ -718,7 +718,7 @@ func report() -> String:
 		lignes.append(str(n) + " : " + str(int(total(str(n)))) + " s")
 	return "temps (" + str(sessions.size()) + " sessions) :\n" + "\n".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/time_tracker.gd" $TimeTracker
+Write-FileUtf8 "addons/mandelkrafter/ai/core/time_tracker.gd" $TimeTracker
 
 
 # ---------------------------------------------------------------------------
@@ -856,7 +856,7 @@ func test_corrompu_vide() -> String:
 	_clean()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/time_tracker_test.gd" $TimeTrackerTest
+Write-FileUtf8 "tests/time_tracker_test.gd" $TimeTrackerTest
 
 
 
@@ -877,7 +877,6 @@ Write-FileUtf8 "$TargetDir/tests/time_tracker_test.gd" $TimeTrackerTest
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
 [System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[CRONKIT] installation du module planification v6.40..." -ForegroundColor Cyan
@@ -995,7 +994,7 @@ func report(r: Dictionary) -> String:
 		morceaux.append("%04d-%02d-%02d %02d:%02d" % [int(d.get("year", 0)), int(d.get("month", 0)), int(d.get("day", 0)), int(d.get("hour", 0)), int(d.get("minute", 0))])
 	return "cron : " + str(morceaux.size()) + " occurrence(s) : " + ", ".join(morceaux)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/cron_tool.gd" $CronTool
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/cron_tool.gd" $CronTool
 
 $CronToolTest = @'
 extends RefCounted
@@ -1088,7 +1087,7 @@ func test_report() -> String:
 		return "report : inattendu " + rep
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/cron_tool_test.gd" $CronToolTest
+Write-FileUtf8 "tests/cron_tool_test.gd" $CronToolTest
 
 # ---------------------------------------------------------------------------
 # 1. todo_scanner.gd : detection TODO / FIXME / NOTE / HACK / XXX (class_name TodoScanner)
@@ -1211,7 +1210,7 @@ func report(res: Dictionary) -> String:
 	last_report = "\n".join(lignes)
 	return last_report
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/todo_scanner.gd" $TodoScanner
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/todo_scanner.gd" $TodoScanner
 
 # ---------------------------------------------------------------------------
 # 2. tests/todo_scanner_test.gd : 8 tests headless
@@ -1340,7 +1339,7 @@ func _init() -> void:
 		for e in echecs:
 			print("ECHEC " + e)
 '@
-Write-FileUtf8 "$TargetDir/tests/todo_scanner_test.gd" $TodoScannerTest
+Write-FileUtf8 "tests/todo_scanner_test.gd" $TodoScannerTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe (Scheduler + TaskBoard + TimeTracker)

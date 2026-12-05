@@ -17,8 +17,8 @@
 #        var an: RefCounted = load(an_path).new()
 #        var an_res: Dictionary = an.call("run", args)
 #        if not bool(an_res.get("ok", false)):
-#            return "ERROR: " + String(an_res.get("error", ""))
-#        return "OK: " + String(an_res.get("resultat", ""))
+#            return "ERROR: " + str(an_res.get("error", ""))
+#        return "OK: " + str(an_res.get("resultat", ""))
 #    "palindrome": (meme pattern avec addons/mandelkrafter/ai/tools/palindrome.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -123,7 +123,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/anagram.gd" $Anagram
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/anagram.gd" $Anagram
 
 # 2. palindrome.gd : TOOL palindrome (compagnon)
 # ---------------------------------------------------------------------------
@@ -177,6 +177,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/palindrome.gd" $Palindrome
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/palindrome.gd" $Palindrome
 
 Write-Host "[WORDPLAYKIT] termine." -ForegroundColor Cyan

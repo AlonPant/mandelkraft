@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Saucieres de buffet : registre canonique signe pour la famille sauciere, acteur direct du volet 263.
 # kit 26201 / saucieresealkit - volet 263 / lot 2621 - version 27200
 const LOT_KIT: String = "2621"
 const VOLET_KIT: String = "263"

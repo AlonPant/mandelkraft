@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Potences de bras : registre canonique signe pour la famille potence, acteur direct du volet 258.
 # kit 25701 / potencesealkit - volet 258 / lot 2571 - version 26700
 const LOT_KIT: String = "2571"
 const VOLET_KIT: String = "258"

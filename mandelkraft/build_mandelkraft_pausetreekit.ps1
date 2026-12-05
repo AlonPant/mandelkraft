@@ -255,10 +255,10 @@ func pausetree_resume(args: Dictionary = {}) -> Dictionary:
 	etat2["dernier"] = args.duplicate()
 	etat2["verrous"] = verrous.duplicate()
 	ecrit("pausetree_resume", etat2)
-	raport["passage"] = passages
-	raport["verrous"] = verrous
-	raport["args"] = args.duplicate()
-	raport["ok"] = verrous.is_empty()
+	rapport["passage"] = passages
+	rapport["verrous"] = verrous
+	rapport["args"] = args.duplicate()
+	rapport["ok"] = verrous.is_empty()
 	return rapport
 func actions_disponibles() -> Array:
 	var noms: Array = ["ecrit", "lit", "cherche", "stats", "supprime", "batch", "compte", "cles", "dump", "restore", "sauve_etat", "charge_etat", "purge_expirees", "export_etat", "import_etat", "historique", "aide", "version", "run", "self_test"]

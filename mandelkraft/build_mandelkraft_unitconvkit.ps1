@@ -18,8 +18,8 @@
 #        var uc: RefCounted = load(uc_path).new()
 #        var uc_res: Dictionary = uc.call("run", args)
 #        if not bool(uc_res.get("ok", false)):
-#            return "ERROR: " + String(uc_res.get("error", ""))
-#        return "OK: " + String(uc_res.get("resultat", ""))
+#            return "ERROR: " + str(uc_res.get("error", ""))
+#        return "OK: " + str(uc_res.get("resultat", ""))
 #    "humanize": (même pattern avec addons/mandelkrafter/ai/tools/humanize.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -176,7 +176,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 7, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(7 - echecs) + "/7 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/unit_conv.gd" $UnitConv
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/unit_conv.gd" $UnitConv
 
 # 2. humanize.gd : TOOL humanize (compagnon v3.0)
 # ---------------------------------------------------------------------------
@@ -282,6 +282,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 7, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(7 - echecs) + "/7 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/humanize.gd" $Humanize
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/humanize.gd" $Humanize
 
 Write-Host "[UNITCONVKIT] termine." -ForegroundColor Cyan

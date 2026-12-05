@@ -254,10 +254,10 @@ func enumval_decl(args: Dictionary = {}) -> Dictionary:
 	etat2["dernier"] = args.duplicate()
 	etat2["verrous"] = verrous.duplicate()
 	ecrit("enumval_decl", etat2)
-	raport["passage"] = passages
-	raport["verrous"] = verrous
-	raport["args"] = args.duplicate()
-	raport["ok"] = verrous.is_empty()
+	rapport["passage"] = passages
+	rapport["verrous"] = verrous
+	rapport["args"] = args.duplicate()
+	rapport["ok"] = verrous.is_empty()
 	return rapport
 func enumval_check(): return lit("enumval_check")
 func actions_disponibles() -> Array:

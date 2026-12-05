@@ -14,8 +14,8 @@
 #        var hs: RefCounted = load(hs_path).new()
 #        var hs_res: Dictionary = hs.call("run", args)
 #        if not bool(hs_res.get("ok", false)):
-#            return "ERROR: " + String(hs_res.get("error", ""))
-#        return "OK: " + String(hs_res.get("resultat", ""))
+#            return "ERROR: " + str(hs_res.get("error", ""))
+#        return "OK: " + str(hs_res.get("resultat", ""))
 #    "hanoi_render": (meme pattern avec addons/mandelkrafter/ai/tools/hanoi_render.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -100,7 +100,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/hanoi_solve.gd" $HanoiSolve
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/hanoi_solve.gd" $HanoiSolve
 
 # 2. hanoi_render.gd : TOOL hanoi_render (compagnon)
 # ---------------------------------------------------------------------------
@@ -208,6 +208,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/hanoi_render.gd" $HanoiRender
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/hanoi_render.gd" $HanoiRender
 
 Write-Host "[HANOIKIT] termine." -ForegroundColor Cyan

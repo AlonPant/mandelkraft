@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Recoltes de vendange : registre canonique signe pour la famille recolte, acteur direct du volet 261.
 # kit 26001 / recoltesealkit - volet 261 / lot 2601 - version 27000
 const LOT_KIT: String = "2601"
 const VOLET_KIT: String = "261"

@@ -1,4 +1,5 @@
 
+
 extends SceneTree
 
 # Harnais headless pour Deleg (8 tests). Sans class_name. Sans reseau.
@@ -63,3 +64,26 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
+
+
+Write-FileUtf8 "addons/mandelkrafter/ai/core/deleg.gd" $core
+Write-FileUtf8 "tests/delegkit_test.gd" $test
+
+# --- Verification standard ---
+$Erreurs = @()
+$Fichiers = @("addons/mandelkrafter/ai/core/deleg.gd", "tests/delegkit_test.gd")
+foreach ($F in $Fichiers) {
+	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
+	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
+	if ($Contenu -match ':=') { $Erreurs += "walrus detecte : $F" }
+	$Ouv = ([regex]::Matches($Contenu, '\{')).Count
+	$Fer = ([regex]::Matches($Contenu, '\}')).Count
+	if ($Ouv -ne $Fer) { $Erreurs += "accolades desequilibrees : $F ($Ouv / $Fer)" }
+}
+if ($Erreurs.Count -gt 0) {
+	foreach ($E in $Erreurs) { Write-Host "[DELEGKIT] ERREUR : $E" }
+	exit 1
+}
+
+Write-Host "[DELEGKIT] termine."
+

@@ -17,8 +17,8 @@
 #        var nw: RefCounted = load(nw_path).new()
 #        var nw_res: Dictionary = nw.call("run", args)
 #        if not bool(nw_res.get("ok", false)):
-#            return "ERROR: " + String(nw_res.get("error", ""))
-#        return "OK: " + String(nw_res.get("resultat", ""))
+#            return "ERROR: " + str(nw_res.get("error", ""))
+#        return "OK: " + str(nw_res.get("resultat", ""))
 #    "initials": (même pattern avec addons/mandelkrafter/ai/tools/initials.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -157,7 +157,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/num2words.gd" $Num2Words
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/num2words.gd" $Num2Words
 
 # 2. initials.gd : TOOL initials (compagnon)
 # ---------------------------------------------------------------------------
@@ -209,6 +209,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/initials.gd" $Initials
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/initials.gd" $Initials
 
 Write-Host "[WORDSKIT] termine." -ForegroundColor Cyan

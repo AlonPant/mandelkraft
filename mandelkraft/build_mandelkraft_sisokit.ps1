@@ -252,8 +252,8 @@ func siso_open(args: Dictionary = {}) -> Dictionary:
 	etat2["dernier"] = args.duplicate()
 	etat2["verrous"] = verrous.duplicate()
 	ecrit("siso_open", etat2)
-	raport["passage"] = passages
-	raport["verrous"] = verrous
+	rapport["passage"] = passages
+	rapport["verrous"] = verrous
 	rapport["args"] = args.duplicate()
 	rapport["ok"] = verrous.is_empty()
 	return rapport
@@ -273,8 +273,8 @@ func siso_close(args: Dictionary = {}) -> Dictionary:
 	etat2["dernier"] = args.duplicate()
 	etat2["verrous"] = verrous.duplicate()
 	ecrit("siso_close", etat2)
-	raport["passage"] = passages
-	raport["verrous"] = verrous
+	rapport["passage"] = passages
+	rapport["verrous"] = verrous
 	rapport["args"] = args.duplicate()
 	rapport["ok"] = verrous.is_empty()
 	return rapport

@@ -189,7 +189,7 @@ func _journalise(entree: Dictionary) -> void:
 		niveau = "warning"
 	lk.call("write", niveau, "sante : " + str(entree.get("verdict", "OK")) + " (" + str(int((entree.get("check", {}) as Dictionary).get("ram_mo", 0))) + " Mo libres)")
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/health_kit.gd" $HealthKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/health_kit.gd" $HealthKit
 
 # ---------------------------------------------------------------------------
 # 2. test_health_kit.gd : 7 tests headless
@@ -305,7 +305,7 @@ func test_valeurs_reelles() -> String:
 	k.call("clear")
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/test_health_kit.gd" $TestHealth
+Write-FileUtf8 "tests/test_health_kit.gd" $TestHealth
 
 # 1. notification_center.gd : notifications priorisees (class_name NotificationCenter)
 # ---------------------------------------------------------------------------
@@ -477,7 +477,7 @@ func report() -> String:
 	var c: Dictionary = compteurs()
 	return "notifications : " + str(_notifs.size()) + " (" + str(non_lues()) + " non lue(s)) ; info " + str(int(c.get("info", 0))) + ", avertissement " + str(int(c.get("avertissement", 0))) + ", erreur " + str(int(c.get("erreur", 0))) + " ; categories : " + ", ".join(categories())
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/notification_center.gd" $NotificationCenter
+Write-FileUtf8 "addons/mandelkrafter/ai/core/notification_center.gd" $NotificationCenter
 
 # ---------------------------------------------------------------------------
 # 2. notification_center_test.gd : 8 tests headless
@@ -623,7 +623,7 @@ func test_plafond_et_report() -> String:
 		return "le report devrait refleter la file vide"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/notification_center_test.gd" $NotificationCenterTest
+Write-FileUtf8 "tests/notification_center_test.gd" $NotificationCenterTest
 # ---------------------------------------------------------------------------
 # 3. health_webhook.gd : webhooks de sante (class_name HealthWebhooks)
 # ---------------------------------------------------------------------------
@@ -756,7 +756,7 @@ func clear_history() -> void:
 func stats() -> Dictionary:
 	return {"webhooks": _hooks.size(), "decisions": _history.size(), "en_file": _out.size()}
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/health_webhook.gd" $HealthWebhook
+Write-FileUtf8 "addons/mandelkrafter/ai/net/health_webhook.gd" $HealthWebhook
 
 # ---------------------------------------------------------------------------
 # 4. tests/health_webhook_test.gd : 8 tests headless (sender injectable).
@@ -899,7 +899,7 @@ func test_history_et_stats() -> String:
 		return "l historique devrait etre vide apres clear_history"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/health_webhook_test.gd" $HealthWebhookTest
+Write-FileUtf8 "tests/health_webhook_test.gd" $HealthWebhookTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe

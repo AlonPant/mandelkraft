@@ -15,8 +15,8 @@
 #        var ri: RefCounted = load(ri_path).new()
 #        var ri_res: Dictionary = ri.call("run", args)
 #        if not bool(ri_res.get("ok", false)):
-#            return "ERROR: " + String(ri_res.get("error", ""))
-#        return "OK: " + String(ri_res.get("resultat", ""))
+#            return "ERROR: " + str(ri_res.get("error", ""))
+#        return "OK: " + str(ri_res.get("resultat", ""))
 #    "int_to_roman": (même pattern avec addons/mandelkrafter/ai/tools/int_to_roman.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -120,7 +120,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/roman_to_int.gd" $RomanToInt
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/roman_to_int.gd" $RomanToInt
 
 # 2. int_to_roman.gd : TOOL int_to_roman (compagnon)
 # ---------------------------------------------------------------------------
@@ -165,6 +165,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/int_to_roman.gd" $IntToRoman
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/int_to_roman.gd" $IntToRoman
 
 Write-Host "[ROMANKIT] termine." -ForegroundColor Cyan

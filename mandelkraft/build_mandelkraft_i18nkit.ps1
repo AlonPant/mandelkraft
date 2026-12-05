@@ -412,7 +412,7 @@ func available() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray(["fr", "en"])
 	return out
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/local_text.gd" $LocalText
+Write-FileUtf8 "addons/mandelkrafter/ai/core/local_text.gd" $LocalText
 
 # ---------------------------------------------------------------------------
 # 2. tests/local_text_test.gd : 7 tests headless (aucun disque).
@@ -495,7 +495,7 @@ func test_pont_langpack() -> String:
 		return "la nouvelle cle telem devrait etre servie"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/local_text_test.gd" $LocalTextTest
+Write-FileUtf8 "tests/local_text_test.gd" $LocalTextTest
 
 # ---------------------------------------------------------------------------
 # 5. verification du monolithe

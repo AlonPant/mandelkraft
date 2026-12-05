@@ -14,7 +14,6 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var souvenirs: Dictionary = {}
 var journal: Array = []
-var journal: Array = []
 func _t_memconf_scan(args: Dictionary) -> Dictionary:
 	var brut: String = str(args.get("souvenirs", "")).strip_edges()
 	if brut == "":
@@ -123,6 +122,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

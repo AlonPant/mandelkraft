@@ -14,8 +14,8 @@
 #        var zl: RefCounted = load(zl_path).new()
 #        var zl_res: Dictionary = zl.call("run", args)
 #        if not bool(zl_res.get("ok", false)):
-#            return "ERROR: " + String(zl_res.get("error", ""))
-#        return "OK: " + String(zl_res.get("resultat", ""))
+#            return "ERROR: " + str(zl_res.get("error", ""))
+#        return "OK: " + str(zl_res.get("resultat", ""))
 #    "zip_extract": (même pattern avec addons/mandelkrafter/ai/tools/zip_extract.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -70,7 +70,7 @@ func run(args: Dictionary) -> Dictionary:
 		return {"ok": false, "error": "argument path manquant"}
 	if not FileAccess.file_exists(chemin):
 		return {"ok": false, "error": "archive inexistante : " + chemin}
-	var z: ZipReader = ZipReader.new()
+	var z: ZIPReader = ZIPReader.new()
 	var err: int = z.open(chemin)
 	if err != OK:
 		return {"ok": false, "error": "archive illisible (code " + str(err) + ") : " + chemin}
@@ -121,7 +121,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/zip_list.gd" $ZipList
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/zip_list.gd" $ZipList
 
 # 2. zip_extract.gd : TOOL zip_extract (compagnon)
 # ---------------------------------------------------------------------------
@@ -144,7 +144,7 @@ func run(args: Dictionary) -> Dictionary:
 	var dest: String = str(args.get("dest", ""))
 	if dest == "":
 		return {"ok": false, "error": "argument dest manquant"}
-	var z: ZipReader = ZipReader.new()
+	var z: ZIPReader = ZIPReader.new()
 	var err: int = z.open(chemin)
 	if err != OK:
 		return {"ok": false, "error": "archive illisible (code " + str(err) + ") : " + chemin}
@@ -226,6 +226,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/zip_extract.gd" $ZipExtract
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/zip_extract.gd" $ZipExtract
 
 Write-Host "[UNPACKKIT] termine." -ForegroundColor Cyan

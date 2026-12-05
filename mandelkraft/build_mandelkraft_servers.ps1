@@ -735,7 +735,7 @@ static func parse_tool_calls(content: String) -> Array:
 # introuvables dans AICmd). si le fichier existant ne contient pas
 # resolve_path, il est remplace par la version v6 du kit ; sinon
 # comportement habituel : conservation de l existant.
-$AiCmdPath = "$TargetDir/addons/mandelkrafter/ai/core/ai_cmd.gd"
+$AiCmdPath = "addons/mandelkrafter/ai/core/ai_cmd.gd"
 if ((Test-Path -LiteralPath $AiCmdPath) -and -not ([System.IO.File]::ReadAllText($AiCmdPath).Contains("resolve_path"))) {
     Write-Host "obsolete, mise a jour v6 : $AiCmdPath" -ForegroundColor Yellow
     $__DirE = Split-Path -Parent $AiCmdPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($AiCmd -and -not $AiCmd.EndsWith("`n")) { $AiCmd = $AiCmd + "`n" }; [System.IO.File]::WriteAllText($AiCmdPath, $AiCmd, $Utf8NoBom)

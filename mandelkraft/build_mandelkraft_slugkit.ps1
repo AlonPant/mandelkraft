@@ -17,8 +17,8 @@
 #        var sl: RefCounted = load(sl_path).new()
 #        var sl_res: Dictionary = sl.call("run", args)
 #        if not bool(sl_res.get("ok", false)):
-#            return "ERROR: " + String(sl_res.get("error", ""))
-#        return "OK: " + String(sl_res.get("resultat", ""))
+#            return "ERROR: " + str(sl_res.get("error", ""))
+#        return "OK: " + str(sl_res.get("resultat", ""))
 #    "safe_name": (même pattern avec addons/mandelkrafter/ai/tools/safe_name.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -161,7 +161,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/slugify.gd" $Slugify
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/slugify.gd" $Slugify
 
 # 2. safe_name.gd : TOOL safe_name (compagnon v3.0)
 # ---------------------------------------------------------------------------
@@ -261,6 +261,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/safe_name.gd" $SafeName
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/safe_name.gd" $SafeName
 
 Write-Host "[SLUGKIT] termine." -ForegroundColor Cyan

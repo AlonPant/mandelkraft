@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Taloches de macon : porte d acces avec erreurs explicites et reprise a la barre pour la famille taloche, acteur direct du volet 266.
 # kit 26530 / talochegatekit - volet 266 / lot 2653 - version 27529
 const LOT_KIT: String = "2653"
 const VOLET_KIT: String = "266"

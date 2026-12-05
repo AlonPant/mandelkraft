@@ -16,8 +16,8 @@
 #        var ge: RefCounted = load(ge_path).new()
 #        var ge_res: Dictionary = ge.call("run", args)
 #        if not bool(ge_res.get("ok", false)):
-#            return "ERROR: " + String(ge_res.get("error", ""))
-#        return "OK: " + String(ge_res.get("resultat", ""))
+#            return "ERROR: " + str(ge_res.get("error", ""))
+#        return "OK: " + str(ge_res.get("resultat", ""))
 #    "gray_decode": (meme pattern avec addons/mandelkrafter/ai/tools/gray_decode.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -98,7 +98,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/gray_encode.gd" $GrayEncode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/gray_encode.gd" $GrayEncode
 
 # 2. gray_decode.gd : TOOL gray_decode (compagnon)
 # ---------------------------------------------------------------------------
@@ -139,6 +139,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/gray_decode.gd" $GrayDecode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/gray_decode.gd" $GrayDecode
 
 Write-Host "[GRAYKIT] termine." -ForegroundColor Cyan

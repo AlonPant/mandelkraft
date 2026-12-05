@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Rabots de menuisier : porte d acces avec erreurs explicites et reprise a la barre pour la famille rabot, acteur direct du volet 260.
 # kit 25930 / rabotgatekit - volet 260 / lot 2593 - version 26929
 const LOT_KIT: String = "2593"
 const VOLET_KIT: String = "260"

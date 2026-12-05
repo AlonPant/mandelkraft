@@ -11,7 +11,7 @@ func run(args: Dictionary) -> Dictionary:
 		return {"ok": false, "error": "argument path manquant"}
 	if not FileAccess.file_exists(chemin):
 		return {"ok": false, "error": "archive inexistante : " + chemin}
-	var z: ZipReader = ZipReader.new()
+	var z: ZIPReader = ZIPReader.new()
 	var err: int = z.open(chemin)
 	if err != OK:
 		return {"ok": false, "error": "archive illisible (code " + str(err) + ") : " + chemin}

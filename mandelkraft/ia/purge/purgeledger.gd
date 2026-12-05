@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Purges de chaudiere : etat des evenements horodate pour la famille purge, acteur direct du volet 259.
 # kit 25844 / purgeledgerkit - volet 259 / lot 2585 - version 26843
 const LOT_KIT: String = "2585"
 const VOLET_KIT: String = "259"

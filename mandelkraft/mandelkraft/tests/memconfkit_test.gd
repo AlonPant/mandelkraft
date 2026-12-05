@@ -1,4 +1,5 @@
 extends RefCounted
+extends RefCounted
 func test_memconf_scan() -> String:
 	var k: MemConf = MemConf.new()
 	var r: Dictionary = k.run({"souvenirs": "cap=rouge,cap=bleu", "action": "memconf_scan"})
@@ -107,3 +108,18 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
+
+
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_conf.gd" $MemConf
+Write-FileUtf8 "tests/memconfkit_test.gd" $MemConfTest
+
+$AllScripts = @($MemConf, $MemConfTest); $problemes = 0
+for ($i = 0; $i -lt $AllScripts.Count; $i++) { $s = $AllScripts[$i]; foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[MEMCONF] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[MEMCONF] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; $po = ([regex]::Matches($s, '\(')).Count; $pf = ([regex]::Matches($s, '\)')).Count; if ($ouvrantes -ne $fermantes -or $po -ne $pf) { $problemes++; Write-Host "[MEMCONF] err equilibrage ($ouvrantes / $fermantes paren $po / $pf)" } }
+$noutils = ([regex]::Matches($MemConf, 'func _t_')).Count; if ($noutils -lt 9) { $problemes++; Write-Host "[MEMCONF] err outils ($noutils < 9)" }
+if (-not $MemConf.Contains("class_name MemConf")) { $problemes++; Write-Host "[MEMCONF] err class_name" }
+if (-not $MemConf.Contains("extends RefCounted") -or -not $MemConfTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[MEMCONF] err heritage" }
+if (-not $MemConf.Contains("func run(") -or -not $MemConf.Contains("func rapport(") -or -not $MemConf.Contains("func self_test(")) { $problemes++; Write-Host "[MEMCONF] err squelette" }
+$ntests = ([regex]::Matches($MemConfTest, 'func test_')).Count; if ($ntests -ne 14) { $problemes++; Write-Host "[MEMCONF] err tests ($ntests != 14)" }
+if ($problemes -gt 0) { Write-Host "[MEMCONF] v9-808 : $problemes probleme(s), livraison refusee"; exit 1 }
+Write-Host "[MEMCONF] v9-808 termine : module + test + verification OK - 14 tests"
+

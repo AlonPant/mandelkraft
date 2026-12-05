@@ -366,6 +366,7 @@ func self_test() -> Dictionary:
 
 $test = @'
 
+
 extends SceneTree
 
 # Harnais headless pour Escape (8 tests). Sans class_name. Sans reseau.
@@ -430,7 +431,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-'@
+
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/escape.gd" $core
 Write-FileUtf8 "tests/escapekit_test.gd" $test

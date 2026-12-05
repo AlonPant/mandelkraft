@@ -14,7 +14,6 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var plafond: int = 80
 var journal: Array = []
-var journal: Array = []
 func _t_thermalbudget_set(args: Dictionary) -> Dictionary:
 	plafond = clamp(int(args.get("plafond", 80)), 40, 110)
 	entrees.append("set@" + str(plafond))
@@ -92,7 +91,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	journal.clear()
-	plafond.clear()
+	plafond = 0
 	journal.clear()
 	if has_method("_sauver"):
 		_sauver()
@@ -101,6 +100,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

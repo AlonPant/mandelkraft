@@ -14,8 +14,8 @@
 #        var sg: RefCounted = load(sg_path).new()
 #        var sg_res: Dictionary = sg.call("run", args)
 #        if not bool(sg_res.get("ok", false)):
-#            return "ERROR: " + String(sg_res.get("error", ""))
-#        return "OK: " + String(sg_res.get("resultat", ""))
+#            return "ERROR: " + str(sg_res.get("error", ""))
+#        return "OK: " + str(sg_res.get("resultat", ""))
 #    "sfx_preset": (même pattern avec addons/mandelkrafter/ai/tools/sfx_preset.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -166,7 +166,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/sfx_gen.gd" $SfxGen
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/sfx_gen.gd" $SfxGen
 
 # 2. sfx_preset.gd : TOOL sfx_preset (compagnon)
 # ---------------------------------------------------------------------------
@@ -220,6 +220,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/sfx_preset.gd" $SfxPreset
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/sfx_preset.gd" $SfxPreset
 
 Write-Host "[SFXKIT] termine." -ForegroundColor Cyan

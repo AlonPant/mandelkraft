@@ -25,7 +25,6 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
-var journal: Array = []
 func _t_evlog_add(args: Dictionary) -> Dictionary:
 	var evenement: String = str(args.get("evenement", "")).strip_edges()
 	if evenement == "":
@@ -119,6 +118,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -176,6 +176,7 @@ func self_test() -> String:
 '@
 
 $EvLogTest = @'
+extends RefCounted
 extends RefCounted
 func test_evlog_add() -> String:
 	var k: EvLog = EvLog.new()
@@ -285,7 +286,7 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-'@
+
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/ev_log.gd" $EvLog
 Write-FileUtf8 "tests/evlogkit_test.gd" $EvLogTest

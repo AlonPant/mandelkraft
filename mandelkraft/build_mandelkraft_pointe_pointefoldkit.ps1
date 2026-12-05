@@ -1,6 +1,6 @@
 # Mandelkraft - volet 257 - kit 25623/26000 - lot 2563
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Pointes de clocher : pliage de cas identiques avec consommation pour la famille pointe, acteur direct du volet 257.
 # CheminGD : ia/pointe/pointefold.gd
 # TOOLs : pointefold_run, pointefold_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/pointefold.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Pointes de clocher : pliage de cas identiques avec consommation pour la famille pointe, acteur direct du volet 257.
 # kit 25623 / pointefoldkit - volet 257 / lot 2563 - version 26622
 const LOT_KIT: String = "2563"
 const VOLET_KIT: String = "257"

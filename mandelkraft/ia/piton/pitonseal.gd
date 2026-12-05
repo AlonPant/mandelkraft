@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Pitons de varape : registre canonique signe pour la famille piton, acteur direct du volet 257.
 # kit 25601 / pitonsealkit - volet 257 / lot 2561 - version 26600
 const LOT_KIT: String = "2561"
 const VOLET_KIT: String = "257"

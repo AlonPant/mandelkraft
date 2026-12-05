@@ -1,6 +1,6 @@
 # Mandelkraft - volet 256 - kit 25534/26000 - lot 2554
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Paliers de meunerie : sentinelle a seuils avec reprise mesuree pour la famille palier, acteur direct du volet 256.
 # CheminGD : ia/palier/palierguard.gd
 # TOOLs : palierguard_run, palierguard_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/palierguard.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Paliers de meunerie : sentinelle a seuils avec reprise mesuree pour la famille palier, acteur direct du volet 256.
 # kit 25534 / palierguardkit - volet 256 / lot 2554 - version 26533
 const LOT_KIT: String = "2554"
 const VOLET_KIT: String = "256"

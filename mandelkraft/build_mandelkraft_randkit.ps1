@@ -17,8 +17,8 @@
 #        var rg: RefCounted = load(rg_path).new()
 #        var rg_res: Dictionary = rg.call("run", args)
 #        if not bool(rg_res.get("ok", false)):
-#            return "ERROR: " + String(rg_res.get("error", ""))
-#        return "OK: " + String(rg_res.get("resultat", ""))
+#            return "ERROR: " + str(rg_res.get("error", ""))
+#        return "OK: " + str(rg_res.get("resultat", ""))
 #    "dice_roll": (même pattern avec addons/mandelkrafter/ai/tools/dice_roller.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -233,7 +233,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 7, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(7 - echecs) + "/7 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/rand_gen.gd" $RandGen
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/rand_gen.gd" $RandGen
 
 # 2. dice_roller.gd : TOOL dice_roll (compagnon v3.0)
 # ---------------------------------------------------------------------------
@@ -335,6 +335,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/dice_roller.gd" $DiceRoller
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/dice_roller.gd" $DiceRoller
 
 Write-Host "[RANDKIT] termine." -ForegroundColor Cyan

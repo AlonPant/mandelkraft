@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Pointes de clocher : pliage de cas identiques avec consommation pour la famille pointe, acteur direct du volet 257.
 # kit 25623 / pointefoldkit - volet 257 / lot 2563 - version 26622
 const LOT_KIT: String = "2563"
 const VOLET_KIT: String = "257"

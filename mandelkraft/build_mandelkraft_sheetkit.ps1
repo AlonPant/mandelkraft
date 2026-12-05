@@ -14,8 +14,8 @@
 #        var sp: RefCounted = load(sp_path).new()
 #        var sp_res: Dictionary = sp.call("run", args)
 #        if not bool(sp_res.get("ok", false)):
-#            return "ERROR: " + String(sp_res.get("error", ""))
-#        return "OK: " + String(sp_res.get("resultat", ""))
+#            return "ERROR: " + str(sp_res.get("error", ""))
+#        return "OK: " + str(sp_res.get("resultat", ""))
 #    "sheet_slice": (même pattern avec addons/mandelkrafter/ai/tools/sheet_slice.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -121,7 +121,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/sheet_plan.gd" $SheetPlan
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/sheet_plan.gd" $SheetPlan
 
 # 2. sheet_slice.gd : TOOL sheet_slice (compagnon)
 # ---------------------------------------------------------------------------
@@ -229,6 +229,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/sheet_slice.gd" $SheetSlice
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/sheet_slice.gd" $SheetSlice
 
 Write-Host "[SHEETKIT] termine." -ForegroundColor Cyan

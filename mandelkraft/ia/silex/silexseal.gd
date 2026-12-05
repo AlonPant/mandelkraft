@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Silex de craie : registre canonique signe pour la famille silex, acteur direct du volet 264.
 # kit 26301 / silexsealkit - volet 264 / lot 2631 - version 27300
 const LOT_KIT: String = "2631"
 const VOLET_KIT: String = "264"

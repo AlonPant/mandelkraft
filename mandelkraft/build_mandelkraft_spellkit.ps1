@@ -270,7 +270,7 @@ func perso_summary() -> String:
 	var perso: Dictionary = _load_perso()
 	return "dictionnaire personnel : " + str(perso.size()) + " mot(s) (" + perso_path + ")"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/spell_check.gd" $SpellCheck
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/spell_check.gd" $SpellCheck
 
 # ---------------------------------------------------------------------------
 # 4. tests/spell_check_test.gd : 4 tests headless (pliage, detection,
@@ -337,7 +337,7 @@ func test_regex_reuse() -> String:
 		return "regex_stats devrait decrire la reserve"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/spell_check_test.gd" $SpellCheckTest
+Write-FileUtf8 "tests/spell_check_test.gd" $SpellCheckTest
 # ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # 3. verification du monolithe

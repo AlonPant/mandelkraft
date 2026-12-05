@@ -17,8 +17,8 @@
 #        var pg: RefCounted = load(pg_path).new()
 #        var pg_res: Dictionary = pg.call("run", args)
 #        if not bool(pg_res.get("ok", false)):
-#            return "ERROR: " + String(pg_res.get("error", ""))
-#        return "OK: " + String(pg_res.get("resultat", ""))
+#            return "ERROR: " + str(pg_res.get("error", ""))
+#        return "OK: " + str(pg_res.get("resultat", ""))
 #    "pass_audit": (même pattern avec addons/mandelkrafter/ai/tools/secret_audit.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -188,7 +188,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/pass_gen.gd" $PassGen
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/pass_gen.gd" $PassGen
 
 # 2. secret_audit.gd : TOOL pass_audit (compagnon v3.0)
 # ---------------------------------------------------------------------------
@@ -344,6 +344,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/secret_audit.gd" $SecretAudit
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/secret_audit.gd" $SecretAudit
 
 Write-Host "[PASSKIT] termine." -ForegroundColor Cyan

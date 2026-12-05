@@ -1,6 +1,6 @@
 # build_mandelkraft_socle_autoloads.ps1 - v2.0 - Lot 0
 # Socle : implementations reelles des 8 autoloads declares dans project.godot.
-# Remplace definitivement les stubs minimaux du correctif v2.0 (ecriture forcée sans -Forcer
+# Remplace definitivement les stubs minimaux du correctif v2.0 (ecriture forcee sans -Forcer
 # car un stub vide n a aucune valeur a conserver). Execute par _install_mandelkraft.ps1.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
@@ -25,9 +25,9 @@ function Write-FileUtf8Force {
 }
 
 $GdAIDebogger = @'
-# addons/mandelkrafter/ai/core/ai_debogger.gd - autoload AIDebogger (socle v2.0)
+# addons/mandelkrafter/ai/core/ai_debogger.gd - autoload AIDebogger (socle v2.1)
 extends Node
-const VERSION: String = "2.0"
+const VERSION: String = "2.1"
 const PLAFOND: int = 200
 signal message_emis(canal: String, texte: String)
 var _journal: Array[String] = []
@@ -42,6 +42,10 @@ func log_info(texte: String) -> void:
 func log_erreur(texte: String) -> void:
 	_erreurs += 1
 	_empiler("erreur", texte)
+func log_error(texte: String) -> void:
+	log_erreur(texte)
+func log_project(texte: String) -> void:
+	_empiler("projet", texte)
 func bilan() -> Dictionary:
 	return {"ok": true, "resultat": {"entrees": _journal.size(), "erreurs": _erreurs}, "error": ""}
 func dump() -> String:
@@ -49,12 +53,15 @@ func dump() -> String:
 '@
 
 $GdAIMemoryStore = @'
-# servers/agent/ai_memory_store.gd - autoload AIMemoryStore (socle v2.0)
+# servers/agent/ai_memory_store.gd - autoload AIMemoryStore (socle v3.0)
 extends Node
-const VERSION: String = "2.0"
+const VERSION: String = "3.0"
 const PLAFOND: int = 1000
 const CHEMIN_STORE: String = "user://ia/memoire.json"
+const CLE_CONTEXTE: String = "contexte_permanent"
 var _memoire: Dictionary = {}
+func _ready() -> void:
+	charger()
 func ecrire(cle: String, valeur: String) -> bool:
 	if cle.is_empty():
 		return false
@@ -67,6 +74,29 @@ func lire(cle: String) -> String:
 	if _memoire.has(cle):
 		return str(_memoire[cle])
 	return ""
+func get_permanent_context() -> String:
+	return lire(CLE_CONTEXTE)
+func set_permanent_context(texte: String) -> bool:
+	var ok: bool = ecrire(CLE_CONTEXTE, texte)
+	sauver()
+	return ok
+func list_memories() -> PackedStringArray:
+	var cles: PackedStringArray = PackedStringArray()
+	for cle: String in _memoire.keys():
+		cles.append(str(cle))
+	cles.sort()
+	return cles
+func load_memory(cle: String) -> Dictionary:
+	if _memoire.has(cle):
+		return {"cle": cle, "texte": str(_memoire[cle])}
+	return {}
+func save_memory(cle: String, donnees: Dictionary) -> bool:
+	return ecrire(cle, str(donnees.get("texte", "")))
+func delete_memory(cle: String) -> bool:
+	if not _memoire.has(cle):
+		return false
+	_memoire.erase(cle)
+	return sauver()
 func taille() -> int:
 	return _memoire.size()
 func sauver() -> bool:
@@ -194,10 +224,13 @@ func bilan() -> Dictionary:
 '@
 
 $GdExportManager = @'
-# servers/export/export_manager.gd - autoload ExportManager (socle v2.0)
+# servers/export/export_manager.gd - autoload ExportManager (socle v3.0)
 extends Node
-const VERSION: String = "2.0"
+const VERSION: String = "3.0"
 const DOSSIER_EXPORTS: String = "res://export_builds"
+const PRESETS_NOMS: Dictionary = {"windows": "Windows Desktop", "linux": "Linux/X11", "web": "Web", "macos": "macOS"}
+const PRESETS_CHEMINS: Dictionary = {"windows": "windows/Mandelkraft.exe", "linux": "linux/Mandelkraft.x86_64", "web": "web/index.html", "macos": "macos/Mandelkraft.dmg"}
+signal export_finished(preset: String, ok: bool, sortie: String)
 var _exports: Dictionary = {}
 func enregistrer(nom: String, chemin: String) -> bool:
 	if nom.is_empty() or chemin.is_empty():
@@ -212,17 +245,78 @@ func chemin_de(nom: String) -> String:
 	return ""
 func compter() -> int:
 	return _exports.size()
+func export_by_slug(slug: String) -> String:
+	var preset: String = slug.strip_edges().to_lower()
+	if preset == "project":
+		return exporter_projet_zip()
+	if not PRESETS_NOMS.has(preset):
+		export_finished.emit(preset, false, "preset inconnu : " + preset)
+		return "ERREUR preset inconnu : " + preset
+	var chemin: String = DOSSIER_EXPORTS.path_join(str(PRESETS_CHEMINS[preset]))
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(chemin.get_base_dir()))
+	var binaire: String = OS.get_executable_path()
+	var args: PackedStringArray = PackedStringArray(["--headless", "--export-release", str(PRESETS_NOMS[preset]), ProjectSettings.globalize_path(chemin)])
+	var sortie: Array = []
+	var code: int = OS.execute(binaire, args, sortie, true)
+	var ok: bool = code == 0
+	var message: String = "export " + preset + " : code " + str(code)
+	export_finished.emit(preset, ok, message)
+	if ok:
+		enregistrer(preset, chemin)
+		return "OK " + chemin
+	return "ERREUR " + message
+func exporter_projet_zip() -> String:
+	var chemin: String = DOSSIER_EXPORTS.path_join("projet_sources.zip")
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(DOSSIER_EXPORTS))
+	var zip: ZIPPacker = ZIPPacker.new()
+	var err: Error = zip.open(ProjectSettings.globalize_path(chemin))
+	if err != OK:
+		export_finished.emit("project", false, "zip impossible : " + str(err))
+		return "ERREUR zip impossible : " + str(err)
+	_empaqueter_dossier("res://", zip)
+	zip.close()
+	enregistrer("project", chemin)
+	export_finished.emit("project", true, chemin)
+	return "OK " + chemin
+func _empaqueter_dossier(dossier: String, zip: ZIPPacker) -> void:
+	var dir: DirAccess = DirAccess.open(dossier)
+	if dir == null:
+		return
+	dir.list_dir_begin()
+	var nom: String = dir.get_next()
+	while nom != "":
+		if nom == "." or nom == ".." or nom == ".godot":
+			nom = dir.get_next()
+			continue
+		var chemin: String = dossier.path_join(nom)
+		if dir.current_is_dir():
+			_empaqueter_dossier(chemin, zip)
+		else:
+			zip.start_file(chemin.trim_prefix("res://"))
+			zip.write_file(FileAccess.get_file_as_string(chemin).to_utf8_buffer())
+			zip.close_file()
+		nom = dir.get_next()
+	dir.list_dir_end()
 func bilan() -> Dictionary:
 	return {"ok": true, "resultat": {"exports": _exports.size(), "dossier": DOSSIER_EXPORTS}, "error": ""}
 '@
 
 $GdAIAgentManager = @'
-# servers/agent/ai_agent_manager.gd - autoload AIAgentManager (socle v2.0)
+# servers/agent/ai_agent_manager.gd - autoload AIAgentManager (socle v3.0)
 extends Node
-const VERSION: String = "2.0"
+const VERSION: String = "3.0"
 const PLAFOND_AGENTS: int = 32
+const TOURS_DEFAUT: int = 60
+const TOURS_PLAFOND: int = 15250
 signal agent_declare(nom: String)
+signal task_started(id: String)
+signal task_step_updated(id: String, tour: int, message: String)
+signal tool_executed(id: String, outil: String, resultat: String)
+signal task_finished(id: String, resultat: String)
+var model: String = ""
 var _agents: Dictionary = {}
+var _tours_max: int = TOURS_DEFAUT
+var _tache_active: String = ""
 func declarer(nom: String, role: String) -> bool:
 	if nom.is_empty() or _agents.size() >= PLAFOND_AGENTS:
 		return false
@@ -239,15 +333,45 @@ func incr_tours(nom: String) -> void:
 		fiche["tours"] = int(fiche["tours"]) + 1
 func compter() -> int:
 	return _agents.size()
+func set_max_turns(n: int) -> void:
+	if n < 1:
+		n = 1
+	if n > TOURS_PLAFOND:
+		n = TOURS_PLAFOND
+	_tours_max = n
+func max_turns() -> int:
+	return _tours_max
+func demarrer_tache(id: String) -> bool:
+	if id.is_empty() or _tache_active != "":
+		return false
+	_tache_active = id
+	task_started.emit(id)
+	return true
+func etape_tache(id: String, tour: int, message: String) -> void:
+	task_step_updated.emit(id, tour, message)
+func outil_tache(id: String, outil: String, resultat: String) -> void:
+	tool_executed.emit(id, outil, resultat)
+func finir_tache(id: String, resultat: String) -> void:
+	if _tache_active == id:
+		_tache_active = ""
+	task_finished.emit(id, resultat)
+func stop() -> void:
+	if _tache_active != "":
+		task_finished.emit(_tache_active, "stop demande")
+		_tache_active = ""
 func bilan() -> Dictionary:
-	return {"ok": true, "resultat": {"agents": _agents.size()}, "error": ""}
+	return {"ok": true, "resultat": {"agents": _agents.size(), "tours_max": _tours_max, "model": model}, "error": ""}
 '@
 
 $GdMissionControl = @'
-# servers/agent/mission_control.gd - autoload MissionControl (socle v2.0)
+# servers/agent/mission_control.gd - autoload MissionControl (socle v3.0)
 extends Node
-const VERSION: String = "2.0"
+const VERSION: String = "3.0"
 signal mission_changee(objectif: String)
+signal mission_started(objectif: String)
+signal worker_update(nom: String, message: String)
+signal worker_finished(nom: String, ok: bool)
+signal mission_finished(objectif: String, ok: bool)
 const ETAT_INACTIF: String = "inactif"
 const ETAT_EN_COURS: String = "en cours"
 const ETAT_TERMINEE: String = "terminee"
@@ -261,11 +385,22 @@ func demarrer(objectif: String) -> bool:
 	_etat = ETAT_EN_COURS
 	_journal.append("demarrage : " + objectif)
 	mission_changee.emit(objectif)
+	mission_started.emit(objectif)
 	return true
+func launch_mission(objectif: String) -> String:
+	if not demarrer(objectif):
+		return "mission refusee : objectif vide"
+	return "mission lancee : " + objectif
+func stop_mission() -> void:
+	if _etat == ETAT_EN_COURS:
+		_etat = ETAT_TERMINEE
+		_journal.append("interrompue : " + _objectif)
+		mission_finished.emit(_objectif, false)
 func terminer() -> void:
 	if _etat == ETAT_EN_COURS:
 		_etat = ETAT_TERMINEE
 		_journal.append("terminee : " + _objectif)
+		mission_finished.emit(_objectif, true)
 func etat() -> String:
 	return _etat
 func objectif() -> String:
@@ -289,7 +424,16 @@ $Cibles = @(
 
 $Total = 0
 foreach ($p in $Cibles) {
-	Write-FileUtf8Force $p[0] $p[1]
+	# v3.0 : conserve une implementation reelle (ni stub VERSION_STUB,
+	# ni version anterieure du socle) ; remplace les stubs et les versions
+	# anterieures du socle.
+	$Existant = ""
+	if (Test-Path -LiteralPath $p[0]) { $Existant = [System.IO.File]::ReadAllText($p[0]) }
+	if ($Existant -eq "" -or $Existant.Contains("VERSION_STUB") -or $Existant.Contains("socle v2.0") -or $Existant.Contains("socle v2.1") -or $Existant.Contains("socle v3.0")) {
+		Write-FileUtf8Force $p[0] $p[1]
+	} else {
+		Write-Host "deja present (implementation reelle conservee) : $($p[0])"
+	}
 	$Total++
 	if (-not (Test-Path -LiteralPath $p[0])) { Write-Host "[SOCLE-AUTOLOADS] echec : $($p[0]) absent"; exit 1 }
 }

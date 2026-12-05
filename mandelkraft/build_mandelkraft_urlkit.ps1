@@ -13,8 +13,8 @@
 #        var ue: RefCounted = load(ue_path).new()
 #        var ue_res: Dictionary = ue.call("run", args)
 #        if not bool(ue_res.get("ok", false)):
-#            return "ERROR: " + String(ue_res.get("error", ""))
-#        return "OK: " + String(ue_res.get("resultat", ""))
+#            return "ERROR: " + str(ue_res.get("error", ""))
+#        return "OK: " + str(ue_res.get("resultat", ""))
 #    "url_parse": (même pattern avec addons/mandelkrafter/ai/tools/url_parse.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -118,7 +118,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/url_encode.gd" $UrlEncode
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/url_encode.gd" $UrlEncode
 
 # 2. url_parse.gd : TOOL url_parse (compagnon)
 # ---------------------------------------------------------------------------
@@ -201,6 +201,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/url_parse.gd" $UrlParse
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/url_parse.gd" $UrlParse
 
 Write-Host "[URLKIT] termine." -ForegroundColor Cyan

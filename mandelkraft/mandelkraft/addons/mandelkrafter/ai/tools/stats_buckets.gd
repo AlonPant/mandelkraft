@@ -18,8 +18,8 @@ func run(args: Dictionary) -> Dictionary:
 		if not (v is float) and not (v is int):
 			return {"ok": false, "error": "valeur non numerique : " + str(v)}
 		valeurs.append(float(v))
-	var mini: float = valeurs.min()
-	var maxi: float = valeurs.max()
+	var mini: float = Array(valeurs).min()
+	var maxi: float = Array(valeurs).max()
 	var largeur: float = (maxi - mini) / float(seaux)
 	if largeur <= 0.0:
 		largeur = 1.0
@@ -30,7 +30,7 @@ func run(args: Dictionary) -> Dictionary:
 		if index >= seaux:
 			index = seaux - 1
 		comptes[index] += 1
-	var maximum_compte: int = comptes.max()
+	var maximum_compte: int = Array(comptes).max()
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append("histogramme : " + str(valeurs.size()) + " valeur(s), " + str(seaux) + " seaux, bornes [" + str(snappedf(mini, 0.001)) + " ; " + str(snappedf(maxi, 0.001)) + "]")
 	for i in range(seaux):

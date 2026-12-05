@@ -127,7 +127,7 @@ func report(r: Dictionary) -> String:
 		return "table : ERREUR : " + str(r.get("error", ""))
 	return "table :\n" + str(r.get("table"))
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/table_tool.gd" $TableTool
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/table_tool.gd" $TableTool
 
 # ---------------------------------------------------------------------------
 # 2. tests/table_tool_test.gd : 8 tests headless (pur calcul).
@@ -225,7 +225,7 @@ func test_report() -> String:
 		return "le report devrait contenir le tableau"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/table_tool_test.gd" $TableToolTest
+Write-FileUtf8 "tests/table_tool_test.gd" $TableToolTest
 
 
 $CsvKit = @'
@@ -346,7 +346,7 @@ func serialize(rows: Array, delimiteur: String = ",") -> Dictionary:
 	out["texte"] = "\n".join(sorties)
 	return out
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/csv_kit.gd" $CsvKit
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/csv_kit.gd" $CsvKit
 
 # ---------------------------------------------------------------------------
 # 2. csv_kit_test.gd : 8 tests headless
@@ -452,7 +452,7 @@ func test_cellule_trop_longue() -> String:
 		return "une cellule au-dela du plafond devrait etre refusee"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/csv_kit_test.gd" $CsvKitTest
+Write-FileUtf8 "tests/csv_kit_test.gd" $CsvKitTest
 
 
 # --- sections fusionnees depuis build_mandelkraft_jsonpathkit.ps1 (contenu byte-exact, v6.42) ---
@@ -526,7 +526,7 @@ func report(r: Dictionary) -> String:
 		return "json : ERREUR : " + str(r.get("error", ""))
 	return "json : " + JSON.stringify(r.get("valeur"), "  ")
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/json_path_table.gd" $TableJsonPath
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/json_path_table.gd" $TableJsonPath
 
 # ---------------------------------------------------------------------------
 # 2. tests/json_path_table_test.gd : 8 tests headless (fichier temporaire
@@ -639,7 +639,7 @@ func test_parse_corrompu() -> String:
 	_clean()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/json_path_table_test.gd" $JsonPathTest
+Write-FileUtf8 "tests/json_path_table_test.gd" $JsonPathTest
 
 # ---------------------------------------------------------------------------
 # 3. verification du monolithe

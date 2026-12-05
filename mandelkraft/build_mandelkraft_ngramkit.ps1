@@ -18,8 +18,8 @@
 #        var ng: RefCounted = load(ng_path).new()
 #        var ng_res: Dictionary = ng.call("run", args)
 #        if not bool(ng_res.get("ok", false)):
-#            return "ERROR: " + String(ng_res.get("error", ""))
-#        return "OK: " + String(ng_res.get("resultat", ""))
+#            return "ERROR: " + str(ng_res.get("error", ""))
+#        return "OK: " + str(ng_res.get("resultat", ""))
 #    "ngram_simil": (meme pattern avec addons/mandelkrafter/ai/tools/ngram_simil.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -118,7 +118,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/ngram_make.gd" $NgramMake
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/ngram_make.gd" $NgramMake
 
 # 2. ngram_simil.gd : TOOL ngram_simil (compagnon)
 # ---------------------------------------------------------------------------
@@ -174,6 +174,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/ngram_simil.gd" $NgramSimil
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/ngram_simil.gd" $NgramSimil
 
 Write-Host "[NGRAMKIT] termine." -ForegroundColor Cyan

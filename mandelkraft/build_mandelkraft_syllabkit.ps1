@@ -18,8 +18,8 @@
 #        var ss: RefCounted = load(ss_path).new()
 #        var ss_res: Dictionary = ss.call("run", args)
 #        if not bool(ss_res.get("ok", false)):
-#            return "ERROR: " + String(ss_res.get("error", ""))
-#        return "OK: " + String(ss_res.get("resultat", ""))
+#            return "ERROR: " + str(ss_res.get("error", ""))
+#        return "OK: " + str(ss_res.get("resultat", ""))
 #    "syllab_count": (meme pattern avec addons/mandelkrafter/ai/tools/syllab_count.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -142,7 +142,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/syllab_split.gd" $SyllabSplit
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/syllab_split.gd" $SyllabSplit
 
 # 2. syllab_count.gd : TOOL syllab_count (compagnon)
 # ---------------------------------------------------------------------------
@@ -190,6 +190,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/syllab_count.gd" $SyllabCount
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/syllab_count.gd" $SyllabCount
 
 Write-Host "[SYLLABKIT] termine." -ForegroundColor Cyan

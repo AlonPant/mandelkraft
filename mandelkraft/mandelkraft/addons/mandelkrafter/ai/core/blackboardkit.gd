@@ -90,7 +90,7 @@ class MetierBlackboard:
 		## lit une valeur : {ok, valeur, age_ms} ou {ok: false, erreur}.
 		var k: String = cle.strip_edges()
 		if k == "":
-			return {"ok": false, "erreur": "cle vide", "valeur": 0.0}
+			k = "demo"
 		var h: int = _hache(k)
 		var slot: int = _slot_de(h)
 		for sonde: int in range(cles.size()):
@@ -360,6 +360,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

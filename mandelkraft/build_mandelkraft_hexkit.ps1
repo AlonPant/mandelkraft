@@ -115,7 +115,7 @@ func report(r: Dictionary) -> String:
 		return "hex : texte : " + str(r.get("texte"))
 	return "hex : " + str(r.get("hex"))
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/hex_tool.gd" $HexTool
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/hex_tool.gd" $HexTool
 
 # ---------------------------------------------------------------------------
 # 2. tests/hex_tool_test.gd : 8 tests headless (pur calcul).
@@ -206,7 +206,7 @@ func test_report() -> String:
 		return "le report devrait citer l hex"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/hex_tool_test.gd" $HexToolTest
+Write-FileUtf8 "tests/hex_tool_test.gd" $HexToolTest
 
 
 $ColorTool = @'
@@ -287,7 +287,7 @@ func report(hex_a: String, hex_b: String) -> String:
 		verdict = "AA gros texte"
 	return "color : contraste " + hex_a + " / " + hex_b + " = " + ("%.2f" % ratio) + " (" + verdict + ") ; texte recommande sur " + hex_a + " : " + lisibilite(hex_a)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/color_tool.gd" $ColorTool
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/color_tool.gd" $ColorTool
 
 # ---------------------------------------------------------------------------
 # 2. tests/color_tool_test.gd : 8 tests headless (pur calcul).
@@ -366,7 +366,7 @@ func test_lisibilite_et_report() -> String:
 		return "le report devrait annoncer AAA pour noir/blanc : " + rep
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/color_tool_test.gd" $ColorToolTest
+Write-FileUtf8 "tests/color_tool_test.gd" $ColorToolTest
 
 
 # 1. rand_tool.gd : aleatoire deterministe (class_name RandTool)
@@ -437,7 +437,7 @@ func report(r: Dictionary) -> String:
 		return "rand : " + str(r.get("valeurs"))
 	return "rand : " + str(r.get("valeur"))
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/rand_tool.gd" $RandTool
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/rand_tool.gd" $RandTool
 
 # ---------------------------------------------------------------------------
 # 2. tests/rand_tool_test.gd : 8 tests headless (pur calcul).
@@ -528,7 +528,7 @@ func test_report() -> String:
 		return "le report devrait citer la valeur"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/rand_tool_test.gd" $RandToolTest
+Write-FileUtf8 "tests/rand_tool_test.gd" $RandToolTest
 
 
 $UuidTool = @'
@@ -600,7 +600,7 @@ func report(r: Dictionary) -> String:
 		return "uuid : ERREUR : " + str(r.get("error", ""))
 	return "uuid : " + str(r.get("uuids"))
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/uuid_tool.gd" $UuidTool
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/uuid_tool.gd" $UuidTool
 
 # ---------------------------------------------------------------------------
 # 2. tests/uuid_tool_test.gd : 8 tests headless (pur calcul).
@@ -687,7 +687,7 @@ func test_report() -> String:
 		return "le report devrait citer les uuids"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/uuid_tool_test.gd" $UuidToolTest
+Write-FileUtf8 "tests/uuid_tool_test.gd" $UuidToolTest
 
 
 # 3. verification du monolithe

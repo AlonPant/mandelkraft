@@ -1,4 +1,5 @@
 extends RefCounted
+extends RefCounted
 func test_cooloff_start() -> String:
 	var k: CoolOff = CoolOff.new()
 	var r: Dictionary = k.run({"minutes": 5, "action": "cooloff_start"})
@@ -107,3 +108,18 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
+
+
+Write-FileUtf8 "addons/mandelkrafter/ai/core/cool_off.gd" $CoolOff
+Write-FileUtf8 "tests/cooloffkit_test.gd" $CoolOffTest
+
+$AllScripts = @($CoolOff, $CoolOffTest); $problemes = 0
+for ($i = 0; $i -lt $AllScripts.Count; $i++) { $s = $AllScripts[$i]; foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[COOLOFF] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[COOLOFF] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[COOLOFF] err accolades ($ouvrantes / $fermantes)" } }
+$noutils = ([regex]::Matches($CoolOff, 'func _t_')).Count; if ($noutils -lt 9) { $problemes++; Write-Host "[COOLOFF] err outils ($noutils < 9)" }
+if (-not $CoolOff.Contains("class_name CoolOff")) { $problemes++; Write-Host "[COOLOFF] err class_name" }
+if (-not $CoolOff.Contains("extends RefCounted") -or -not $CoolOffTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[COOLOFF] err heritage" }
+if (-not $CoolOff.Contains("func run(") -or -not $CoolOff.Contains("func rapport(") -or -not $CoolOff.Contains("func self_test(")) { $problemes++; Write-Host "[COOLOFF] err squelette" }
+$ntests = ([regex]::Matches($CoolOffTest, 'func test_')).Count; if ($ntests -ne 14) { $problemes++; Write-Host "[COOLOFF] err tests ($ntests != 14)" }
+if ($problemes -gt 0) { Write-Host "[COOLOFF] v9-879 : $problemes probleme(s), livraison refusee"; exit 1 }
+Write-Host "[COOLOFF] v9-879 termine : module + test + verification OK - 14 tests"
+

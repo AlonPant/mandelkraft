@@ -17,8 +17,8 @@
 #        var wp: RefCounted = load(wp_path).new()
 #        var wp_res: Dictionary = wp.call("run", args)
 #        if not bool(wp_res.get("ok", false)):
-#            return "ERROR: " + String(wp_res.get("error", ""))
-#        return "OK: " + String(wp_res.get("resultat", ""))
+#            return "ERROR: " + str(wp_res.get("error", ""))
+#        return "OK: " + str(wp_res.get("resultat", ""))
 #    "weighted_sample": (meme pattern avec addons/mandelkrafter/ai/tools/weighted_sample.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -124,7 +124,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/weighted_pick.gd" $WeightedPick
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/weighted_pick.gd" $WeightedPick
 
 # 2. weighted_sample.gd : TOOL weighted_sample (compagnon)
 # ---------------------------------------------------------------------------
@@ -200,6 +200,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/weighted_sample.gd" $WeightedSample
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/weighted_sample.gd" $WeightedSample
 
 Write-Host "[PICKKIT] termine." -ForegroundColor Cyan

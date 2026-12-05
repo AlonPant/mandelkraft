@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Saumons de fleuve : cadre de resultats planifies et revus pour la famille saumon, acteur direct du volet 263.
 # kit 26219 / saumonplankkit - volet 263 / lot 2622 - version 27218
 const LOT_KIT: String = "2622"
 const VOLET_KIT: String = "263"

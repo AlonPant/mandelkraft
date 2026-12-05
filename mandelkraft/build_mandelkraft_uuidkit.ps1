@@ -18,8 +18,8 @@
 #        var ug: RefCounted = load(ug_path).new()
 #        var ug_res: Dictionary = ug.call("run", args)
 #        if not bool(ug_res.get("ok", false)):
-#            return "ERROR: " + String(ug_res.get("error", ""))
-#        return "OK: " + String(ug_res.get("resultat", ""))
+#            return "ERROR: " + str(ug_res.get("error", ""))
+#        return "OK: " + str(ug_res.get("resultat", ""))
 #    "id_codec": (même pattern avec addons/mandelkrafter/ai/tools/id_codec.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -188,7 +188,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 7, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(7 - echecs) + "/7 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/uuid_gen.gd" $UuidGen
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/uuid_gen.gd" $UuidGen
 
 # 2. id_codec.gd : TOOL id_codec (compagnon v3.0)
 # ---------------------------------------------------------------------------
@@ -302,6 +302,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/id_codec.gd" $IdCodec
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/id_codec.gd" $IdCodec
 
 Write-Host "[UUIDKIT] termine." -ForegroundColor Cyan

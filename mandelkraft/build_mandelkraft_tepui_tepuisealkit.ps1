@@ -1,6 +1,6 @@
 # Mandelkraft - volet 268 - kit 26701/27000 - lot 2671
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Tepuis de falaise : registre canonique signe pour la famille tepui, acteur direct du volet 268.
 # CheminGD : ia/tepui/tepuiseal.gd
 # TOOLs : tepuiseal_run, tepuiseal_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/tepuiseal.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Tepuis de falaise : registre canonique signe pour la famille tepui, acteur direct du volet 268.
 # kit 26701 / tepuisealkit - volet 268 / lot 2671 - version 27700
 const LOT_KIT: String = "2671"
 const VOLET_KIT: String = "268"

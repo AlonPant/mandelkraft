@@ -16,8 +16,8 @@
 #       var sl: RefCounted = load(sl_path).new()
 #       var sl_res: Dictionary = sl.call("run", args)
 #       if not bool(sl_res.get("ok", false)):
-#           return "ERROR: " + String(sl_res.get("error", ""))
-#       return "OK: " + String(sl_res.get("resultat", ""))
+#           return "ERROR: " + str(sl_res.get("error", ""))
+#       return "OK: " + str(sl_res.get("resultat", ""))
 
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }

@@ -254,10 +254,10 @@ func timerpool_alloc(args: Dictionary = {}) -> Dictionary:
 	etat2["dernier"] = args.duplicate()
 	etat2["verrous"] = verrous.duplicate()
 	ecrit("timerpool_alloc", etat2)
-	raport["passage"] = passages
-	raport["verrous"] = verrous
-	raport["args"] = args.duplicate()
-	raport["ok"] = verrous.is_empty()
+	rapport["passage"] = passages
+	rapport["verrous"] = verrous
+	rapport["args"] = args.duplicate()
+	rapport["ok"] = verrous.is_empty()
 	return rapport
 func timerpool_report(): return lit("timerpool_report")
 func actions_disponibles() -> Array:

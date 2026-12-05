@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Sables de rivage : registre canonique signe pour la famille sable, acteur direct du volet 262.
 # kit 26101 / sablesealkit - volet 262 / lot 2611 - version 27100
 const LOT_KIT: String = "2611"
 const VOLET_KIT: String = "262"

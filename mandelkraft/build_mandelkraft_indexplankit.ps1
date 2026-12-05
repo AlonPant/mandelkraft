@@ -254,10 +254,10 @@ func indexplan_draft(args: Dictionary = {}) -> Dictionary:
 	etat2["dernier"] = args.duplicate()
 	etat2["verrous"] = verrous.duplicate()
 	ecrit("indexplan_draft", etat2)
-	raport["passage"] = passages
-	raport["verrous"] = verrous
-	raport["args"] = args.duplicate()
-	raport["ok"] = verrous.is_empty()
+	rapport["passage"] = passages
+	rapport["verrous"] = verrous
+	rapport["args"] = args.duplicate()
+	rapport["ok"] = verrous.is_empty()
 	return rapport
 func indexplan_report(): return lit("indexplan_report")
 func actions_disponibles() -> Array:

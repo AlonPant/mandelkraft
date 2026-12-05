@@ -98,7 +98,7 @@ func reinitialiser() -> void:
 func stats() -> Dictionary:
 	return {"capacite": _capacite, "utilise": _curseur, "libre": _capacite - _curseur, "allocations": _allocations, "reinitialisations": _reinitialisations}
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/mem_arena.gd" $MemArena
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_arena.gd" $MemArena
 
 # ---------------------------------------------------------------------------
 # 2. mem_arena_test.gd : 8 tests headless
@@ -193,7 +193,7 @@ func test_stats() -> String:
 		return "apres reset, utilise devrait valoir 0 : " + str(s)
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/mem_arena_test.gd" $MemArenaTest
+Write-FileUtf8 "tests/mem_arena_test.gd" $MemArenaTest
 
 # ---------------------------------------------------------------------------
 # 3. spsc_queue.gd : file circulaire producteur unique (class_name SpscQueue)
@@ -252,7 +252,7 @@ func capacite() -> int:
 func stats() -> Dictionary:
 	return {"capacite": _capacite, "taille": _taille, "refus_plein": _refus_plein, "refus_vide": _refus_vide}
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/spsc_queue.gd" $SpscQueue
+Write-FileUtf8 "addons/mandelkrafter/ai/core/spsc_queue.gd" $SpscQueue
 
 # ---------------------------------------------------------------------------
 # 4. spsc_queue_test.gd : 8 tests headless
@@ -357,7 +357,7 @@ func test_valeurs_negatives() -> String:
 		return "les valeurs negatives devraient traverser la file"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/spsc_queue_test.gd" $SpscQueueTest
+Write-FileUtf8 "tests/spsc_queue_test.gd" $SpscQueueTest
 
 # ---------------------------------------------------------------------------
 # 5. json_inplace.gd : parseur JSON direct sur octets (class_name JsonInplace)
@@ -598,7 +598,7 @@ func _tableau(profondeur: int) -> Array:
 	_erreur = "crochet fermant manquant"
 	return []
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/json_inplace.gd" $JsonInplace
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/json_inplace.gd" $JsonInplace
 
 # ---------------------------------------------------------------------------
 # 6. json_inplace_test.gd : 8 tests headless
@@ -708,7 +708,7 @@ func test_objet_et_tableau_vides() -> String:
 		return "un tableau vide devrait parser en tableau vide : " + str(ra)
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/json_inplace_test.gd" $JsonInplaceTest
+Write-FileUtf8 "tests/json_inplace_test.gd" $JsonInplaceTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe

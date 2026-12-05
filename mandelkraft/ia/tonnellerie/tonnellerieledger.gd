@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Tonnelleries de douelle : etat des evenements horodate pour la famille tonnellerie, acteur direct du volet 269.
 # kit 26808 / tonnellerieledgerkit - volet 269 / lot 2681 - version 27807
 const LOT_KIT: String = "2681"
 const VOLET_KIT: String = "269"

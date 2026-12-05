@@ -16,8 +16,8 @@
 #        var rp: RefCounted = load(rp_path).new()
 #        var rp_res: Dictionary = rp.call("run", args)
 #        if not bool(rp_res.get("ok", false)):
-#            return "ERROR: " + String(rp_res.get("error", ""))
-#        return "OK: " + String(rp_res.get("resultat", ""))
+#            return "ERROR: " + str(rp_res.get("error", ""))
+#        return "OK: " + str(rp_res.get("resultat", ""))
 #    "rel_join": (même pattern avec addons/mandelkrafter/ai/tools/rel_join.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -128,7 +128,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/rel_path.gd" $RelPath
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/rel_path.gd" $RelPath
 
 # 2. rel_join.gd : TOOL rel_join (compagnon)
 # ---------------------------------------------------------------------------
@@ -197,6 +197,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/rel_join.gd" $RelJoin
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/rel_join.gd" $RelJoin
 
 Write-Host "[RELPATHKIT] termine." -ForegroundColor Cyan

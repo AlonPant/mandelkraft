@@ -97,7 +97,7 @@ func report(r: Dictionary) -> String:
 		return "wc : ERREUR : " + str(r.get("error", ""))
 	return "wc : " + str(int(r.get("mots", 0))) + " mots, " + str(int(r.get("lignes", 0))) + " lignes, " + str(int(r.get("caracteres", 0))) + " caracteres, " + str(int(r.get("uniques", 0))) + " mots uniques"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/word_count.gd" $WordCount
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/word_count.gd" $WordCount
 
 # ---------------------------------------------------------------------------
 # 2. tests/word_count_test.gd : 8 tests headless (fichier temporaire
@@ -192,7 +192,7 @@ func test_report() -> String:
 		return "le report devrait citer le nombre de mots : " + str(w.call("report", r))
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/word_count_test.gd" $WordCountTest
+Write-FileUtf8 "tests/word_count_test.gd" $WordCountTest
 
 
 $LocCounter = @'
@@ -298,7 +298,7 @@ func report(res: Dictionary) -> String:
 	last_report = "\n".join(lignes)
 	return last_report
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/loc_counter.gd" $LocCounter
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/loc_counter.gd" $LocCounter
 
 # ---------------------------------------------------------------------------
 # 2. tests/loc_counter_test.gd : 8 tests headless
@@ -437,7 +437,7 @@ func _init() -> void:
 		for e in echecs:
 			print("ECHEC " + e)
 '@
-Write-FileUtf8 "$TargetDir/tests/loc_counter_test.gd" $LocCounterTest
+Write-FileUtf8 "tests/loc_counter_test.gd" $LocCounterTest
 
 
 
@@ -457,7 +457,6 @@ Write-FileUtf8 "$TargetDir/tests/loc_counter_test.gd" $LocCounterTest
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
 [System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[UNIQKIT] installation du module unique v6.40..." -ForegroundColor Cyan
@@ -526,7 +525,7 @@ func report(r: Dictionary) -> String:
 		return "unique : echec"
 	return "unique : " + str(int(r.get("uniques", 0))) + " / " + str(int(r.get("total", 0)))
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/uniq_tool.gd" $UniqTool
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/uniq_tool.gd" $UniqTool
 
 $UniqToolTest = @'
 extends RefCounted
@@ -605,7 +604,7 @@ func test_report() -> String:
 		return "report : inattendu " + str(t.call("report", r))
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/uniq_tool_test.gd" $UniqToolTest
+Write-FileUtf8 "tests/uniq_tool_test.gd" $UniqToolTest
 
 # ---------------------------------------------------------------------------
 # 3. verification du monolithe

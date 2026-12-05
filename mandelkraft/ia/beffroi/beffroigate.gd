@@ -1,5 +1,5 @@
 extends Node
-# Metier : 
+# Metier : Beffrois de halle : porte d acces avec erreurs explicites et reprise a la barre pour la famille beffroi, acteur direct du volet 252.
 # kit 25157 / beffroigatekit - volet 252 / lot 2516 - version 26156
 const LOT_KIT: String = "2516"
 const VOLET_KIT: String = "252"
