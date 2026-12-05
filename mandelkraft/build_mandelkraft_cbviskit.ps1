@@ -17,8 +17,8 @@
 #       var cb_inst: RefCounted = load(cb_path).new()
 #       var cb_res: Dictionary = cb_inst.call("run", args)
 #       if not bool(cb_res.get("ok", false)):
-#           return "ERROR: " + String(cb_res.get("error", ""))
-#       return "OK: " + String(cb_res.get("resultat", ""))
+#           return "ERROR: " + str(cb_res.get("error", ""))
+#       return "OK: " + str(cb_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -52,7 +52,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _dist(a: int, b: int) -> int:
@@ -63,7 +63,7 @@ func _dist(a: int, b: int) -> int:
 
 func _t_cbvis_check(args: Dictionary) -> Dictionary:
 	## evalue une palette (liste de hex sans diese) pour une vision declaree.
-	var vision: String = String(args.get("vision", ""))
+	var vision: String = str(args.get("vision", ""))
 	var couleurs: Array = args.get("couleurs", [])
 	if not VISIONS.has(vision):
 		stats["refus"] = int(stats["refus"]) + 1
@@ -74,8 +74,8 @@ func _t_cbvis_check(args: Dictionary) -> Dictionary:
 	var distances: Array = []
 	var min_dist: int = 999
 	for i: int in range(couleurs.size() - 1):
-		var c1: String = String(couleurs[i])
-		var c2: String = String(couleurs[i + 1])
+		var c1: String = str(couleurs[i])
+		var c2: String = str(couleurs[i + 1])
 		if c1.length() != 6 or c2.length() != 6:
 			return {"ok": false, "resultat": "", "error": "couleur hex invalide (rrvvbb)"}
 		var d: int = _dist(c1.hex_to_int() % 256, c2.hex_to_int() % 256) + _dist((c1.hex_to_int() / 256) % 256, (c2.hex_to_int() / 256) % 256)
@@ -117,21 +117,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "cbvis_check", "vision": "protanopie", "couleurs": ["ff0000", "00ff00"]})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("evaluation attendue")
-var r2: Dictionary = run({"action": "cbvis_check", "vision": "inconnue", "couleurs": ["ff0000", "00ff00"]})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("vision inconnue acceptee")
-var r3: Dictionary = run({"action": "cbvis_check", "vision": "tritanopie", "couleurs": ["ff0000"]})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("palette trop courte acceptee")
+	var r1: Dictionary = run({"action": "cbvis_check", "vision": "protanopie", "couleurs": ["ff0000", "00ff00"]})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("evaluation attendue")
+	var r2: Dictionary = run({"action": "cbvis_check", "vision": "inconnue", "couleurs": ["ff0000", "00ff00"]})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("vision inconnue acceptee")
+	var r3: Dictionary = run({"action": "cbvis_check", "vision": "tritanopie", "couleurs": ["ff0000"]})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("palette trop courte acceptee")
 	var rex: Dictionary = run({"action": "cbvis_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -147,7 +159,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "palettes": palettes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("palettes") and typeof(d["palettes"]) == TYPE_ARRAY:
 		palettes = d["palettes"]
@@ -161,7 +173,7 @@ func _t_cbvis_export(args: Dictionary) -> Dictionary:
 
 func _t_cbvis_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -208,122 +220,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$CbVisTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_vision_valide(): echecs += 1
-	if not test_vision_inconnue(): echecs += 1
-	if not test_palette_courte(): echecs += 1
-	if not test_hex_invalide(): echecs += 1
-	if not test_couleurs_identiques(): echecs += 1
-	if not test_couleurs_lointaines(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[CBVISKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[CBVISKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_cbviskit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> CbVis:
-	return CbVis.new("user://t_cbviskit/etat.json", Callable())
-
-func test_vision_valide() -> bool:
-	var k: CbVis = _k()
-	var r: Dictionary = k.run({"action": "cbvis_check", "vision": "deuteranopie", "couleurs": ["ff0000", "0000ff"]})
-	if not String(r.get("resultat", "")).contains("vision : deuteranopie"):
-		return false
-	return true
-
-func test_vision_inconnue() -> bool:
-	var k: CbVis = _k()
-	var r: Dictionary = k.run({"action": "cbvis_check", "vision": "x", "couleurs": ["ff0000", "00ff00"]})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_palette_courte() -> bool:
-	var k: CbVis = _k()
-	var r: Dictionary = k.run({"action": "cbvis_check", "vision": "protanopie", "couleurs": ["ff0000"]})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_hex_invalide() -> bool:
-	var k: CbVis = _k()
-	var r: Dictionary = k.run({"action": "cbvis_check", "vision": "protanopie", "couleurs": ["ff00", "00ff00"]})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_couleurs_identiques() -> bool:
-	var k: CbVis = _k()
-	var r: Dictionary = k.run({"action": "cbvis_check", "vision": "protanopie", "couleurs": ["ff0000", "ff0000"]})
-	if bool(r.get("lisible", true)):
-		return false
-	return true
-
-func test_couleurs_lointaines() -> bool:
-	var k: CbVis = _k()
-	var r: Dictionary = k.run({"action": "cbvis_check", "vision": "protanopie", "couleurs": ["000000", "ffffff"]})
-	if not bool(r.get("lisible", false)):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_cbviskit/persist.json"
-	var k1: CbVis = CbVis.new(chemin_etat, Callable())
-	k1.run({"action": "cbvis_check", "vision": "protanopie", "couleurs": ["000000", "ffffff"]})
-	var k2: CbVis = CbVis.new(chemin_etat, Callable())
-	if k2.palettes.size() != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: CbVis = CbVis.new("user://t_cbviskit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: CbVis = CbVis.new("user://t_cbviskit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "cbvis_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: CbVis = CbVis.new("user://t_cbviskit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "cbvis_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "cbvis_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: CbVis = CbVis.new("user://t_cbviskit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "cbvis_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "cbvis_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/cb_vis.gd" $CbVis

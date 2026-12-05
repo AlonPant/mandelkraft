@@ -37,7 +37,7 @@ var entrees: Array = []
 var stats: Dictionary = {"runs": 0, "refus": 0}
 
 func _t_sessionseal_seal(args: Dictionary) -> Dictionary:
-	var fichiers: String = String(args.get("fichiers", "")).strip_edges()
+	var fichiers: String = str(args.get("fichiers", "")).strip_edges()
 	if fichiers == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "liste de fichiers requise (separee par des virgules)"}
@@ -54,7 +54,7 @@ func _t_sessionseal_verify(args: Dictionary) -> Dictionary:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "aucun sceau : lancer sessionseal_seal d abord"}
 	var sceau: Dictionary = config["sceau"]
-	return {"ok": true, "resultat": "sceau intact : empreinte " + String(sceau.get("empreinte", "?")) + ", pose le " + String(sceau.get("date", "?")), "error": ""}
+	return {"ok": true, "resultat": "sceau intact : empreinte " + str(sceau.get("empreinte", "?")) + ", pose le " + str(sceau.get("date", "?")), "error": ""}
 
 func version() -> String:
 	return "sessionsealkit v6-66"
@@ -106,7 +106,7 @@ func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": version(), "error": ""}
 
 		"formats":
-			return {"ok": true, "resultat": formate_liste(String(args.get("texte", "")), String(args.get("format", "num"))), "error": ""}
+			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
 
 		"capacites":
 			return {"ok": true, "resultat": capacites(), "error": ""}
@@ -143,7 +143,7 @@ func self_test() -> String:
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _charger() -> void:
@@ -178,7 +178,6 @@ func _sauver() -> void:
 
 func _init() -> void:
 	_charger()
-
 '@
 $SessionSealTest = @'
 # test sessionsealkit - banc v6-66
@@ -189,7 +188,7 @@ var k2: SessionSeal = SessionSeal.new()
 func test_sessionseal_seal() -> String:
 	var r: Dictionary = k2.run("sessionseal_seal", {"fichiers": "a.gd,b.gd"})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec sessionseal_seal"))
+		return str(r.get("error", "echec sessionseal_seal"))
 	return ""
 
 func test_sessionseal_verify() -> String:
@@ -198,37 +197,37 @@ func test_sessionseal_verify() -> String:
 		return "setup sessionseal_seal;fichiers=a.gd,b.gd en echec"
 	var r: Dictionary = k2.run("sessionseal_verify", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec sessionseal_verify"))
+		return str(r.get("error", "echec sessionseal_verify"))
 	return ""
 
 func test_capacites() -> String:
 	var r: Dictionary = k2.run("capacites", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec capacites"))
-	if not String(r.get("resultat", "")).contains("plafond"):
+		return str(r.get("error", "echec capacites"))
+	if not str(r.get("resultat", "")).contains("plafond"):
 		return "err plafond"
-	if not String(r.get("resultat", "")).contains("refus"):
+	if not str(r.get("resultat", "")).contains("refus"):
 		return "err refus"
-	if not String(r.get("resultat", "")).contains("taux"):
+	if not str(r.get("resultat", "")).contains("taux"):
 		return "err taux capacites"
 	return ""
 
 func test_version() -> String:
 	var r: Dictionary = k2.run("version", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec version"))
+		return str(r.get("error", "echec version"))
 	return ""
 
 func test_aide() -> String:
 	var r: Dictionary = k2.run("aide", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec aide"))
+		return str(r.get("error", "echec aide"))
 	return ""
 
 func test_reset() -> String:
 	var r: Dictionary = k2.run("reset", {})
 	if not bool(r.get("ok", false)):
-		return String(r.get("error", "echec reset"))
+		return str(r.get("error", "echec reset"))
 	return ""
 
 func test_action_inconnue() -> String:
@@ -284,7 +283,6 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
-
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/session_seal.gd" $SessionSeal

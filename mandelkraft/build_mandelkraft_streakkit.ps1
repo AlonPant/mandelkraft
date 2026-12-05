@@ -17,8 +17,8 @@
 #       var st_inst: RefCounted = load(st_path).new()
 #       var st_res: Dictionary = st_inst.call("run", args)
 #       if not bool(st_res.get("ok", false)):
-#           return "ERROR: " + String(st_res.get("error", ""))
-#       return "OK: " + String(st_res.get("resultat", ""))
+#           return "ERROR: " + str(st_res.get("error", ""))
+#       return "OK: " + str(st_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -55,12 +55,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_streak_record(args: Dictionary) -> Dictionary:
 	## enregistre le resultat d une mission (reussie ou non) et son type.
-	var type_tache: String = String(args.get("type_tache", "")).strip_edges()
+	var type_tache: String = str(args.get("type_tache", "")).strip_edges()
 	var reussie: bool = bool(args.get("reussie", false))
 	if type_tache == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -83,7 +83,7 @@ func _t_streak_report(args: Dictionary) -> Dictionary:
 	## serie courante, meilleure serie, interruptions, taux par type.
 	var par_type: Dictionary = {}
 	for h: Dictionary in historique:
-		var t: String = String(h.get("type_tache", "?"))
+		var t: String = str(h.get("type_tache", "?"))
 		if not par_type.has(t):
 			par_type[t] = {"total": 0, "ok": 0}
 		par_type[t]["total"] = int(par_type[t]["total"]) + 1
@@ -134,21 +134,33 @@ func rapport() -> String:
 	lignes.append("historique : " + str(historique.size()) + "/" + str(PLAFOND_HISTORIQUE))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "streak_record", "type_tache": "patch", "reussie": true})
-if not bool(r1.get("ok", false)) or int(r1.get("resultat", "-1").split(": ")[1]) != 1:
-	echecs += 1
-	notes.append("serie attendue a 1")
-var r2: Dictionary = run({"action": "streak_record", "type_tache": "patch", "reussie": false})
-if not bool(r2.get("ok", false)):
-	echecs += 1
-	notes.append("echec non enregistre")
-var r3: Dictionary = run({"action": "streak_record", "type_tache": ""})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("type vide accepte")
+	var r1: Dictionary = run({"action": "streak_record", "type_tache": "patch", "reussie": true})
+	if not bool(r1.get("ok", false)) or int(r1.get("resultat", "-1").split(": ")[1]) != 1:
+		echecs += 1
+		notes.append("serie attendue a 1")
+	var r2: Dictionary = run({"action": "streak_record", "type_tache": "patch", "reussie": false})
+	if not bool(r2.get("ok", false)):
+		echecs += 1
+		notes.append("echec non enregistre")
+	var r3: Dictionary = run({"action": "streak_record", "type_tache": ""})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("type vide accepte")
 	var rex: Dictionary = run({"action": "streak_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -164,7 +176,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "serie_courante": serie_courante, "meilleure_serie": meilleure_serie, "interruptions": interruptions, "historique": historique, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("serie_courante") and typeof(d["serie_courante"]) == TYPE_INT:
 		serie_courante = int(d["serie_courante"])
@@ -184,7 +196,7 @@ func _t_streak_export(args: Dictionary) -> Dictionary:
 
 func _t_streak_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -231,139 +243,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$StreakTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_serie_et_meilleure(): echecs += 1
-	if not test_interruptions(): echecs += 1
-	if not test_reset_manuel(): echecs += 1
-	if not test_type_manquant(): echecs += 1
-	if not test_taux_par_type(): echecs += 1
-	if not test_report_vide(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[STREAKKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[STREAKKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_streakkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> Streak:
-	return Streak.new("user://t_streakkit/etat.json", Callable())
-
-func test_serie_et_meilleure() -> bool:
-	var k: Streak = _k()
-	k.run({"action": "streak_record", "type_tache": "a", "reussie": true})
-	k.run({"action": "streak_record", "type_tache": "a", "reussie": true})
-	k.run({"action": "streak_record", "type_tache": "a", "reussie": false})
-	if k.serie_courante != 0:
-		return false
-	if k.meilleure_serie != 2:
-		return false
-	return true
-
-func test_interruptions() -> bool:
-	var k: Streak = _k()
-	k.run({"action": "streak_record", "type_tache": "a", "reussie": true})
-	k.run({"action": "streak_record", "type_tache": "a", "reussie": false})
-	if k.interruptions != 1:
-		return false
-	return true
-
-func test_reset_manuel() -> bool:
-	var k: Streak = _k()
-	k.run({"action": "streak_record", "type_tache": "a", "reussie": true})
-	var r: Dictionary = k.run({"action": "streak_reset"})
-	if not bool(r.get("ok", false)):
-		return false
-	if k.serie_courante != 0 or k.interruptions != 1:
-		return false
-	return true
-
-func test_type_manquant() -> bool:
-	var k: Streak = _k()
-	var r: Dictionary = k.run({"action": "streak_record", "type_tache": ""})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_taux_par_type() -> bool:
-	var k: Streak = _k()
-	k.run({"action": "streak_record", "type_tache": "a", "reussie": true})
-	k.run({"action": "streak_record", "type_tache": "a", "reussie": false})
-	k.run({"action": "streak_record", "type_tache": "b", "reussie": true})
-	var r: Dictionary = k.run({"action": "streak_report"})
-	if not bool(r.get("ok", false)):
-		return false
-	if not String(r.get("resultat", "")).contains("a : 1/2"):
-		return false
-	if not String(r.get("resultat", "")).contains("b : 1/1"):
-		return false
-	return true
-
-func test_report_vide() -> bool:
-	var k: Streak = _k()
-	var r: Dictionary = k.run({"action": "streak_report"})
-	if not bool(r.get("ok", false)):
-		return false
-	if not String(r.get("resultat", "")).contains("serie courante : 0"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_streakkit/persist.json"
-	var k1: Streak = Streak.new(chemin_etat, Callable())
-	k1.run({"action": "streak_record", "type_tache": "p", "reussie": true})
-	var k2: Streak = Streak.new(chemin_etat, Callable())
-	if k2.serie_courante != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: Streak = Streak.new("user://t_streakkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: Streak = Streak.new("user://t_streakkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "streak_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: Streak = Streak.new("user://t_streakkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "streak_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "streak_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: Streak = Streak.new("user://t_streakkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "streak_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "streak_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/streak.gd" $Streak

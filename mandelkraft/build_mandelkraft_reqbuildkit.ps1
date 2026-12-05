@@ -123,7 +123,7 @@ func decouper_ndjson(reponse: String) -> PackedStringArray:
 	## decoupe une reponse ndjson en lignes non vides (fins de ligne \n).
 	var lignes: PackedStringArray = PackedStringArray()
 	for ligne in reponse.split("\n"):
-		var l: String = String(ligne).strip_edges()
+		var l: String = str(ligne).strip_edges()
 		if l != "":
 			lignes.append(l)
 	return lignes
@@ -166,7 +166,7 @@ func vers_dico() -> Dictionary:
 
 func charger_dico(d: Dictionary) -> bool:
 	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
-	if String(d.get("marqueur", "")) != "v6-50":
+	if str(d.get("marqueur", "")) != "v6-50":
 		return false
 	var v: Variant = d.get("dernier_corps", null)
 	if typeof(v) != TYPE_ARRAY and typeof(v) != TYPE_PACKED_INT64_ARRAY:
@@ -284,7 +284,7 @@ func test_extraire_champ() -> String:
 func test_rapport() -> String:
 	var o: OllamaReq = _r()
 	o.construire("m", "x", 0.2, 16)
-	if String(o.rapport()).find("dernier corps") < 0:
+	if str(o.rapport()).find("dernier corps") < 0:
 		return "le rapport devrait mentionner le dernier corps"
 	return ""
 '@

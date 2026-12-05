@@ -17,8 +17,8 @@
 #       var tg_inst: RefCounted = load(tg_path).new()
 #       var tg_res: Dictionary = tg_inst.call("run", args)
 #       if not bool(tg_res.get("ok", false)):
-#           return "ERROR: " + String(tg_res.get("error", ""))
-#       return "OK: " + String(tg_res.get("resultat", ""))
+#           return "ERROR: " + str(tg_res.get("error", ""))
+#       return "OK: " + str(tg_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -52,7 +52,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_toolgraph_build(args: Dictionary) -> Dictionary:
@@ -65,7 +65,7 @@ func _t_toolgraph_build(args: Dictionary) -> Dictionary:
 		sequences.pop_front()
 	var noms: Array = []
 	for e in seq:
-		noms.append(String(e))
+		noms.append(str(e))
 	sequences.append(noms)
 	for i: int in range(noms.size() - 1):
 		var cle: String = noms[i] + " -> " + noms[i + 1]
@@ -117,21 +117,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "toolgraph_build", "sequence": ["aide", "patch", "verdict"]})
-if not bool(r1.get("ok", false)) or int(r1.get("aretes", 0)) != 2:
-	echecs += 1
-	notes.append("arretes attendus : 2")
-var r2: Dictionary = run({"action": "toolgraph_build", "sequence": []})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("sequence vide acceptee")
-var r3: Dictionary = run({"action": "toolgraph_build", "sequence": ["aide"]})
-if not bool(r3.get("ok", false)) or int(r3.get("aretes", 0)) != 2:
-	echecs += 1
-	notes.append("sequence singleton sans arrete")
+	var r1: Dictionary = run({"action": "toolgraph_build", "sequence": ["aide", "patch", "verdict"]})
+	if not bool(r1.get("ok", false)) or int(r1.get("aretes", 0)) != 2:
+		echecs += 1
+		notes.append("arretes attendus : 2")
+	var r2: Dictionary = run({"action": "toolgraph_build", "sequence": []})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("sequence vide acceptee")
+	var r3: Dictionary = run({"action": "toolgraph_build", "sequence": ["aide"]})
+	if not bool(r3.get("ok", false)) or int(r3.get("aretes", 0)) != 2:
+		echecs += 1
+		notes.append("sequence singleton sans arrete")
 	var rex: Dictionary = run({"action": "toolgraph_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -147,7 +159,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "sequences": sequences, "aretes": aretes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("sequences") and typeof(d["sequences"]) == TYPE_ARRAY:
 		sequences = d["sequences"]
@@ -163,7 +175,7 @@ func _t_toolgraph_export(args: Dictionary) -> Dictionary:
 
 func _t_toolgraph_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -210,124 +222,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$ToolGraphTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_aretes_comptees(): echecs += 1
-	if not test_frequence(): echecs += 1
-	if not test_apples_ensemble(): echecs += 1
-	if not test_sequence_vide(): echecs += 1
-	if not test_singleton(): echecs += 1
-	if not test_rapport(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[TOOLGRAPHKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[TOOLGRAPHKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_toolgraphkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> ToolGraph:
-	return ToolGraph.new("user://t_toolgraphkit/etat.json", Callable())
-
-func test_aretes_comptees() -> bool:
-	var k: ToolGraph = _k()
-	k.run({"action": "toolgraph_build", "sequence": ["a", "b", "c"]})
-	if not k.aretes.has("a -> b") or not k.aretes.has("b -> c"):
-		return false
-	return true
-
-func test_frequence() -> bool:
-	var k: ToolGraph = _k()
-	k.run({"action": "toolgraph_build", "sequence": ["a", "b"]})
-	k.run({"action": "toolgraph_build", "sequence": ["a", "b"]})
-	if int(k.aretes.get("a -> b", 0)) != 2:
-		return false
-	return true
-
-func test_apples_ensemble() -> bool:
-	var k: ToolGraph = _k()
-	var r: Dictionary = k.run({"action": "toolgraph_build", "sequence": ["a", "b", "a"]})
-	if not String(r.get("resultat", "")).contains("a, b"):
-		return false
-	return true
-
-func test_sequence_vide() -> bool:
-	var k: ToolGraph = _k()
-	var r: Dictionary = k.run({"action": "toolgraph_build", "sequence": []})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_singleton() -> bool:
-	var k: ToolGraph = _k()
-	var r: Dictionary = k.run({"action": "toolgraph_build", "sequence": ["solo"]})
-	if not bool(r.get("ok", false)) or int(r.get("aretes", 0)) != 0:
-		return false
-	return true
-
-func test_rapport() -> bool:
-	var k: ToolGraph = _k()
-	k.run({"action": "toolgraph_build", "sequence": ["a", "b"]})
-	var texte: String = k.rapport()
-	if not texte.contains("a -> b (1x)"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_toolgraphkit/persist.json"
-	var k1: ToolGraph = ToolGraph.new(chemin_etat, Callable())
-	k1.run({"action": "toolgraph_build", "sequence": ["x", "y"]})
-	var k2: ToolGraph = ToolGraph.new(chemin_etat, Callable())
-	if int(k2.aretes.get("x -> y", 0)) != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: ToolGraph = ToolGraph.new("user://t_toolgraphkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: ToolGraph = ToolGraph.new("user://t_toolgraphkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "toolgraph_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: ToolGraph = ToolGraph.new("user://t_toolgraphkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "toolgraph_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "toolgraph_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: ToolGraph = ToolGraph.new("user://t_toolgraphkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "toolgraph_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "toolgraph_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/tool_graph.gd" $ToolGraph

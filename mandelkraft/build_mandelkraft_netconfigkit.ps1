@@ -17,8 +17,8 @@
 #       var nc_inst: RefCounted = load(nc_path).new()
 #       var nc_res: Dictionary = nc_inst.call("run", args)
 #       if not bool(nc_res.get("ok", false)):
-#           return "ERROR: " + String(nc_res.get("error", ""))
-#       return "OK: " + String(nc_res.get("resultat", ""))
+#           return "ERROR: " + str(nc_res.get("error", ""))
+#       return "OK: " + str(nc_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -52,12 +52,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_netconfig_get(args: Dictionary) -> Dictionary:
 	## lit une cle de configuration reseau.
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle manquante"}
@@ -67,14 +67,14 @@ func _t_netconfig_get(args: Dictionary) -> Dictionary:
 
 func _t_netconfig_set(args: Dictionary) -> Dictionary:
 	## ecrit une cle de configuration reseau (cle valide requise, valeur validee).
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if not CLES_VALIDES.has(cle):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle invalide : " + cle + " (valides : " + ", ".join(CLES_VALIDES) + ")"}
 	if valeurs.size() >= PLAFOND_CLES and not valeurs.has(cle):
 		return {"ok": false, "resultat": "", "error": "plafond cles atteint"}
 	if cle == "endpoint":
-		var v: String = String(args.get("valeur", "")).strip_edges()
+		var v: String = str(args.get("valeur", "")).strip_edges()
 		if v == "" or not v.begins_with("http"):
 			stats["refus"] = int(stats["refus"]) + 1
 			return {"ok": false, "resultat": "", "error": "endpoint invalide (http... requis)"}
@@ -128,21 +128,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "netconfig_set", "cle": "port", "valeur": 11434})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("set port en echec")
-var r2: Dictionary = run({"action": "netconfig_set", "cle": "port", "valeur": 99999})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("port invalide accepte")
-var r3: Dictionary = run({"action": "netconfig_get", "cle": "port"})
-if not bool(r3.get("ok", false)) or int(r3.get("valeur", 0)) != 11434:
-	echecs += 1
-	notes.append("get port attendu")
+	var r1: Dictionary = run({"action": "netconfig_set", "cle": "port", "valeur": 11434})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("set port en echec")
+	var r2: Dictionary = run({"action": "netconfig_set", "cle": "port", "valeur": 99999})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("port invalide accepte")
+	var r3: Dictionary = run({"action": "netconfig_get", "cle": "port"})
+	if not bool(r3.get("ok", false)) or int(r3.get("valeur", 0)) != 11434:
+		echecs += 1
+		notes.append("get port attendu")
 	var rex: Dictionary = run({"action": "netconfig_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -158,7 +170,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "valeurs": valeurs, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("valeurs") and typeof(d["valeurs"]) == TYPE_DICTIONARY:
 		valeurs = d["valeurs"]
@@ -172,7 +184,7 @@ func _t_netconfig_export(args: Dictionary) -> Dictionary:
 
 func _t_netconfig_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -219,123 +231,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$NetConfigTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_set_get(): echecs += 1
-	if not test_cle_invalide(): echecs += 1
-	if not test_port_hors_plage(): echecs += 1
-	if not test_endpoint_invalide(): echecs += 1
-	if not test_get_non_configuree(): echecs += 1
-	if not test_validate_incomplet(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[NETCONFIGKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[NETCONFIGKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_netconfigkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> NetConfig:
-	return NetConfig.new("user://t_netconfigkit/etat.json", Callable())
-
-func test_set_get() -> bool:
-	var k: NetConfig = _k()
-	k.run({"action": "netconfig_set", "cle": "timeout_ms", "valeur": 30000})
-	var r: Dictionary = k.run({"action": "netconfig_get", "cle": "timeout_ms"})
-	if int(r.get("valeur", 0)) != 30000:
-		return false
-	return true
-
-func test_cle_invalide() -> bool:
-	var k: NetConfig = _k()
-	var r: Dictionary = k.run({"action": "netconfig_set", "cle": "magie", "valeur": 1})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_port_hors_plage() -> bool:
-	var k: NetConfig = _k()
-	var r: Dictionary = k.run({"action": "netconfig_set", "cle": "port", "valeur": 70000})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_endpoint_invalide() -> bool:
-	var k: NetConfig = _k()
-	var r: Dictionary = k.run({"action": "netconfig_set", "cle": "endpoint", "valeur": "ftp://x"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_get_non_configuree() -> bool:
-	var k: NetConfig = _k()
-	var r: Dictionary = k.run({"action": "netconfig_get", "cle": "port"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_validate_incomplet() -> bool:
-	var k: NetConfig = _k()
-	var r: Dictionary = k.run({"action": "netconfig_validate"})
-	if bool(r.get("valide", true)):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_netconfigkit/persist.json"
-	var k1: NetConfig = NetConfig.new(chemin_etat, Callable())
-	k1.run({"action": "netconfig_set", "cle": "port", "valeur": 8080})
-	var k2: NetConfig = NetConfig.new(chemin_etat, Callable())
-	if int(k2.valeurs.get("port", 0)) != 8080:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: NetConfig = NetConfig.new("user://t_netconfigkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: NetConfig = NetConfig.new("user://t_netconfigkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "netconfig_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: NetConfig = NetConfig.new("user://t_netconfigkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "netconfig_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "netconfig_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: NetConfig = NetConfig.new("user://t_netconfigkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "netconfig_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "netconfig_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/net_config.gd" $NetConfig

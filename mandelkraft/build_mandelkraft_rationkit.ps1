@@ -211,7 +211,7 @@ func test_rendre() -> String:
 
 func test_rapport() -> String:
 	var t: RationalTool = _c()
-	if String(t.rapport()).find("fractions") < 0:
+	if str(t.rapport()).find("fractions") < 0:
 		return "le rapport devrait annoncer fractions"
 	return ""
 '@

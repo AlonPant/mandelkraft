@@ -23,8 +23,8 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_verifychain_link(args: Dictionary) -> Dictionary:
-	var etape: String = String(args.get("etape", "")).strip_edges()
-	var empreinte: String = String(args.get("empreinte", "")).strip_edges()
+	var etape: String = str(args.get("etape", "")).strip_edges()
+	var empreinte: String = str(args.get("empreinte", "")).strip_edges()
 	if etape == "" or empreinte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "args attendus : etape=<nom>;empreinte=<hash>"}
@@ -38,13 +38,13 @@ func _t_verifychain_verify(args: Dictionary) -> Dictionary:
 	var i: int = 0
 	while i < entrees.size():
 		var maillon: Dictionary = entrees[i]
-		parties.append(str(i + 1) + ". " + String(maillon["etape"]) + " (" + String(maillon["empreinte"]) + ")")
+		parties.append(str(i + 1) + ". " + str(maillon["etape"]) + " (" + str(maillon["empreinte"]) + ")")
 		i += 1
 	return {"ok": true, "resultat": "chaine ininterrompue, " + str(entrees.size()) + " maillon(s) :\n" + "\n".join(parties), "error": ""}
 func detail_rapport() -> String:
 	return "chaine de verification : " + str(entrees.size()) + "/" + str(PLAFOND) + " maillon(s)"
 const ACTIONS: Array = ["verifychain_link", "verifychain_verify", "aide", "reset", "version"]
-const METHODS: Dictionary = {"verifychain_link": "_t_verifychain_link", "verifychain_verify": "_t_verifychain_verify", "aide": "_t_aide", "reset": "_t_reset_etat, "version": "_t_version"}
+const METHODS: Dictionary = {"verifychain_link": "_t_verifychain_link", "verifychain_verify": "_t_verifychain_verify", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -62,11 +62,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 	return r
@@ -85,7 +85,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	if chemin_fichier == "":
@@ -127,7 +127,7 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
@@ -146,28 +146,28 @@ func test_verifychain_link() -> String:
 	_wipe()
 	var k: VerifyChain = VerifyChain.new("user://t_verifychainkit/verifychain_link.json")
 	var r: Dictionary = k.run({"etape": "build", "empreinte": "abc123", "action": "verifychain_link"})
-	if not bool(r.get("ok", false)): return "verifychain_link : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "verifychain_link : " + str(r.get("error", ""))
 	return ""
 func test_verifychain_verify() -> String:
 	_wipe()
 	var k: VerifyChain = VerifyChain.new("user://t_verifychainkit/verifychain_verify.json")
 	var r: Dictionary = k.run({"action": "verifychain_verify"})
-	if not bool(r.get("ok", false)): return "verifychain_verify : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "verifychain_verify : " + str(r.get("error", ""))
 	return ""
 func test_version() -> String:
 	var k: VerifyChain = VerifyChain.new()
 	var r: Dictionary = k.run({"action": "version"})
-	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	return ""
 func test_aide() -> String:
 	var k: VerifyChain = VerifyChain.new()
 	var r: Dictionary = k.run({"action": "aide"})
-	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	return ""
 func test_reset() -> String:
 	var k: VerifyChain = VerifyChain.new()
 	var r: Dictionary = k.run({"action": "reset"})
-	if not bool(r.get("ok", false)): return "reset : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "reset : " + str(r.get("error", ""))
 	return ""
 func test_action_inconnue() -> String:
 	_wipe()
@@ -207,7 +207,7 @@ func test_persistence() -> String:
 	var chemin: String = "user://t_verifychainkit/persist.json"
 	var k1: VerifyChain = VerifyChain.new(chemin)
 	var r: Dictionary = k1.run({"etape": "build", "empreinte": "abc123", "action": "verifychain_link"})
-	if not bool(r.get("ok", false)): return "persistence : verifychain_link en echec : " + String(r.get("error", ""))
+	if not bool(r.get("ok", false)): return "persistence : verifychain_link en echec : " + str(r.get("error", ""))
 	var k2: VerifyChain = VerifyChain.new(chemin)
 	if not (int(k2.entrees.size()) >= 1):
 		return "persistence : etat perdu apres rechargement"

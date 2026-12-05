@@ -22,8 +22,8 @@
 #        var ma_r: RefCounted = load(ma_r_path).new()
 #        var ma_r_res: Dictionary = ma_r.call("run", args)
 #        if not bool(ma_r_res.get("ok", false)):
-#            return "ERROR: " + String(ma_r_res.get("error", ""))
-#        return "OK: " + String(ma_r_res.get("resultat", ""))
+#            return "ERROR: " + str(ma_r_res.get("error", ""))
+#        return "OK: " + str(ma_r_res.get("resultat", ""))
 #    "memaudit_diff": (meme pattern avec addons/mandelkrafter/ai/core/memaudit_diff.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -107,7 +107,7 @@ func run(args: Dictionary) -> Dictionary:
 	if stores.is_empty():
 		return {"ok": false, "error": "aucun store fourni"}
 	var orphelins: Array = args.get("orphelins", []) as Array
-	var chemin: String = String(args.get("store", STORE_DEFAUT))
+	var chemin: String = str(args.get("store", STORE_DEFAUT))
 	var t: int = _maintenant(args)
 	var inventaire: Dictionary = {}
 	var lignes: Array = []
@@ -202,7 +202,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/memaudit_run.gd" $MemauditRun
+Write-FileUtf8 "addons/mandelkrafter/ai/core/memaudit_run.gd" $MemauditRun
 
 # 2. memaudit_diff.gd : TOOL memaudit_diff
 # ---------------------------------------------------------------------------
@@ -230,7 +230,7 @@ func _lire_store(chemin: String) -> Dictionary:
 	return {}
 
 func run(args: Dictionary) -> Dictionary:
-	var chemin: String = String(args.get("store", STORE_DEFAUT))
+	var chemin: String = str(args.get("store", STORE_DEFAUT))
 	var audits: Array = _lire_store(chemin).get("audits", []) as Array
 	if audits.size() < 2:
 		return {"ok": false, "error": "il faut au moins deux audits pour comparer"}
@@ -318,7 +318,7 @@ func self_test() -> Dictionary:
 	if deltas_r4.has("vieux") or int((deltas_r4.get("cache", {}) as Dictionary).get("entrees", 0)) != 2:
 		echecs += 1
 		notes.append("store disparu : vieux hors deltas, cache +2 attendus")
-	if String(r4.get("resultat", "")).find("vieux : store disparu") < 0:
+	if str(r4.get("resultat", "")).find("vieux : store disparu") < 0:
 		echecs += 1
 		notes.append("store disparu : ligne de rapport attendue")
 	var disparus_r4: Array = r4.get("orphelins_disparus", []) as Array
@@ -334,6 +334,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 8, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(8 - echecs) + "/8 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/memaudit_diff.gd" $MemauditDiff
+Write-FileUtf8 "addons/mandelkrafter/ai/core/memaudit_diff.gd" $MemauditDiff
 
 Write-Host "[MEMAUDITKIT] termine." -ForegroundColor Cyan

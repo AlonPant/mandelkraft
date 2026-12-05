@@ -14,8 +14,8 @@
 #        var sg: RefCounted = load(sg_path).new()
 #        var sg_res: Dictionary = sg.call("run", args)
 #        if not bool(sg_res.get("ok", false)):
-#            return "ERROR: " + String(sg_res.get("error", ""))
-#        return "OK: " + String(sg_res.get("resultat", ""))
+#            return "ERROR: " + str(sg_res.get("error", ""))
+#        return "OK: " + str(sg_res.get("resultat", ""))
 #    "sfx_preset": (même pattern avec addons/mandelkrafter/ai/tools/sfx_preset.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -67,12 +67,12 @@ const TAUX: int = 22050
 const ENTETE: int = 44
 
 func run(args: Dictionary) -> Dictionary:
-	var type: String = String(args.get("type", "bip"))
+	var type: String = str(args.get("type", "bip"))
 	if not ["bip", "explosion", "pickup", "laser"].has(type):
 		return {"ok": false, "error": "type inconnu : " + type + " (bip, explosion, pickup, laser)"}
 	var duree_ms: int = clampi(int(args.get("duree_ms", 200)), 10, 5000)
 	var freq: int = clampi(int(args.get("freq", 440)), 20, 8000)
-	var dest: String = String(args.get("dest", "user://zk_sfx_" + type + ".wav"))
+	var dest: String = str(args.get("dest", "user://zk_sfx_" + type + ".wav"))
 	var n: int = TAUX * duree_ms / 1000
 	var donnees: PackedByteArray = PackedByteArray()
 	donnees.resize(n * 2)
@@ -166,7 +166,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/sfx_gen.gd" $SfxGen
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/sfx_gen.gd" $SfxGen
 
 # 2. sfx_preset.gd : TOOL sfx_preset (compagnon)
 # ---------------------------------------------------------------------------
@@ -186,22 +186,22 @@ const PRESETS: Dictionary = {
 }
 
 func run(args: Dictionary) -> Dictionary:
-	var preset: String = String(args.get("preset", ""))
+	var preset: String = str(args.get("preset", ""))
 	if not PRESETS.has(preset):
 		var noms: PackedStringArray = PackedStringArray()
 		for cle in PRESETS:
-			noms.append(String(cle))
+			noms.append(str(cle))
 		return {"ok": false, "error": "preset inconnu : " + preset + " (" + ", ".join(noms) + ")"}
 	var params: Dictionary = PRESETS[preset]
 	var sg_path: String = "res://addons/mandelkrafter/ai/tools/sfx_gen.gd"
 	if not ResourceLoader.exists(sg_path):
 		return {"ok": false, "error": "module sfx_gen absent (executez build_mandelkraft_sfxkit.ps1)"}
 	var sg: RefCounted = load(sg_path).new()
-	var dest: String = String(args.get("dest", "user://zk_sfx_" + preset + ".wav"))
+	var dest: String = str(args.get("dest", "user://zk_sfx_" + preset + ".wav"))
 	var r: Dictionary = sg.call("run", {"type": params.get("type", "bip"), "duree_ms": int(params.get("duree_ms", 200)), "freq": int(params.get("freq", 440)), "graine": int(args.get("graine", 42)), "dest": dest})
 	if not bool(r.get("ok", false)):
-		return {"ok": false, "error": String(r.get("error", "generation impossible"))}
-	return {"ok": true, "preset": preset, "dest": dest, "resultat": "preset " + preset + " : " + String(r.get("resultat", ""))}
+		return {"ok": false, "error": str(r.get("error", "generation impossible"))}
+	return {"ok": true, "preset": preset, "dest": dest, "resultat": "preset " + preset + " : " + str(r.get("resultat", ""))}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0
@@ -220,6 +220,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/sfx_preset.gd" $SfxPreset
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/sfx_preset.gd" $SfxPreset
 
 Write-Host "[SFXKIT] termine." -ForegroundColor Cyan

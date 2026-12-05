@@ -126,6 +126,8 @@ Extraire le bloc `[START/build_X.ps1]` ... `[build_X.ps1/END]` du volet vise, l'
 - Aucun secret stocke : le registre `outils/comptes_ia.json` garde uniquement le nom de la variable d'environnement qui contient chaque jeton.
 - `choisir` rend le compte actif suivant dont les deux fenetres (minute, jour) ne sont pas saturees (round-robin, code 2 si tout est sature) ; `enregistrer-usage` compte la requete effectuee.
 - `etat` affiche l'usage courant de chaque compte ; `definir-limites` ajuste les quotas ; `reinitialiser` remet les compteurs a zero.
+- `verifier` controle la presence de chaque variable d'environnement declaree (code 1 si au moins une manque, utilisable en pre-vol) ; `exporter` ecrit un rapport CSV des comptes et de leur usage (`-Chemin` pour changer l'emplacement, par defaut `outils/_rapport_comptes_ia.csv`, hors depot).
+- `ajouter` accepte uniquement les fournisseurs de la liste blanche : github, openai, anthropic, mistral, gemini, autre.
 
 Exemple :
 
@@ -137,9 +139,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_comptes_ia.ps
 
 ## Parts et monolithes
 
-Les parts `projet_mandelkraft_part_1.txt` a `part_111.txt` sont la fusion compactee des monolithes du dossier `mandelkraft/` (format `[START/nom.ps1]` ... `[nom.ps1/END]`, limite 3.8 Mo par partie, aucun bloc coupe). L'index `projet_mandelkraft_index_global.txt` liste les 20410 monolithes `build_mandelkraft_*.ps1` avec leur partie, leurs plages de lignes et leur taille.
+Les parts `projet_mandelkraft_part_1.txt` a `part_111.txt` sont la fusion compactee des monolithes du dossier `mandelkraft/` (format `[START/nom.ps1]` ... `[nom.ps1/END]`, limite 3.8 Mo par partie, aucun bloc coupe). L'index `projet_mandelkraft_index_global.txt` liste les 20454 monolithes `build_mandelkraft_*.ps1` avec leur partie, leurs plages de lignes et leur taille.
 
-- Les 110 parts sont regenerees par une fusion globale v3.3 (ordre trie, en-tete + INDEX_SUMMARY + AI_STRATEGY dans chaque partie, plages calculees par la formule `19 + n` du fusionneur).
+- Les 111 parts sont regenerees par une fusion globale v3.4 (ordre trie, en-tete + INDEX_SUMMARY + AI_STRATEGY dans chaque partie, plages calculees par la formule `19 + n` du fusionneur, copies de contenu exclues, verification finale round-trip des plages).
 - Chaque bloc de part est identique ligne a ligne au monolithe source `mandelkraft/` (20 234/20 234).
 - Les 4 scripts non-monolithes du dossier (`Mandelkraft_Environment.ps1`, `Mandelkraft_GodotBridge.ps1`, `Mandelkraft_Orchestrator.ps1`, `_install_mandelkraft.ps1`) restent hors parts, conformement au glob `build_mandelkraft_*.ps1` du fusionneur et du validateur.
 

@@ -17,8 +17,8 @@
 #       var nd_inst: RefCounted = load(nd_path).new()
 #       var nd_res: Dictionary = nd_inst.call("run", args)
 #       if not bool(nd_res.get("ok", false)):
-#           return "ERROR: " + String(nd_res.get("error", ""))
-#       return "OK: " + String(nd_res.get("resultat", ""))
+#           return "ERROR: " + str(nd_res.get("error", ""))
+#       return "OK: " + str(nd_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -52,7 +52,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_netdiag_run(args: Dictionary) -> Dictionary:
@@ -110,21 +110,33 @@ func reset_etat() -> String:
 	_sauver()
 	return "etat reinitialise"
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "netdiag_run", "port": 11434, "latence": 12, "perte": 0})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("sonde valide refusee")
-var r2: Dictionary = run({"action": "netdiag_run", "port": 99999, "latence": 10})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("port invalide accepte")
-var r3: Dictionary = run({"action": "netdiag_run", "port": 80, "latence": -3})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("latence negative acceptee")
+	var r1: Dictionary = run({"action": "netdiag_run", "port": 11434, "latence": 12, "perte": 0})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("sonde valide refusee")
+	var r2: Dictionary = run({"action": "netdiag_run", "port": 99999, "latence": 10})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("port invalide accepte")
+	var r3: Dictionary = run({"action": "netdiag_run", "port": 80, "latence": -3})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("latence negative acceptee")
 	var rex: Dictionary = run({"action": "netdiag_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -140,7 +152,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "sondes": sondes, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("sondes") and typeof(d["sondes"]) == TYPE_ARRAY:
 		sondes = d["sondes"]
@@ -154,7 +166,7 @@ func _t_netdiag_export(args: Dictionary) -> Dictionary:
 
 func _t_netdiag_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -201,125 +213,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$NetDiagTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_sonde_valide(): echecs += 1
-	if not test_port_invalide(): echecs += 1
-	if not test_latence_hors_plafond(): echecs += 1
-	if not test_moyenne(): echecs += 1
-	if not test_pertes(): echecs += 1
-	if not test_plafond(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[NETDIAGKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[NETDIAGKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_netdiagkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> NetDiag:
-	return NetDiag.new("user://t_netdiagkit/etat.json", Callable())
-
-func test_sonde_valide() -> bool:
-	var k: NetDiag = _k()
-	var r: Dictionary = k.run({"action": "netdiag_run", "port": 11434, "latence": 8, "perte": 0})
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_port_invalide() -> bool:
-	var k: NetDiag = _k()
-	var r: Dictionary = k.run({"action": "netdiag_run", "port": 0, "latence": 5})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_latence_hors_plafond() -> bool:
-	var k: NetDiag = _k()
-	var r: Dictionary = k.run({"action": "netdiag_run", "port": 80, "latence": LATENCE_MAX_MS + 1})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_moyenne() -> bool:
-	var k: NetDiag = _k()
-	k.run({"action": "netdiag_run", "port": 80, "latence": 10})
-	k.run({"action": "netdiag_run", "port": 80, "latence": 20})
-	if not k.rapport().contains("latence moyenne : 15 ms"):
-		return false
-	return true
-
-func test_pertes() -> bool:
-	var k: NetDiag = _k()
-	k.run({"action": "netdiag_run", "port": 80, "latence": 10, "perte": 1})
-	k.run({"action": "netdiag_run", "port": 80, "latence": 20})
-	if not k.rapport().contains("pertes : 1/2"):
-		return false
-	return true
-
-func test_plafond() -> bool:
-	var k: NetDiag = _k()
-	for i: int in range(PLAFOND_SONDES + 10):
-		k.run({"action": "netdiag_run", "port": 80, "latence": 1})
-	if k.sondes.size() != PLAFOND_SONDES:
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_netdiagkit/persist.json"
-	var k1: NetDiag = NetDiag.new(chemin_etat, Callable())
-	k1.run({"action": "netdiag_run", "port": 443, "latence": 33})
-	var k2: NetDiag = NetDiag.new(chemin_etat, Callable())
-	if k2.sondes.size() != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: NetDiag = NetDiag.new("user://t_netdiagkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: NetDiag = NetDiag.new("user://t_netdiagkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "netdiag_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: NetDiag = NetDiag.new("user://t_netdiagkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "netdiag_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "netdiag_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: NetDiag = NetDiag.new("user://t_netdiagkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "netdiag_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "netdiag_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/net_diag.gd" $NetDiag

@@ -128,7 +128,7 @@ func describe() -> String:
 		auto_txt = " (auto)"
 	var prof: Dictionary = _profile()
 	var avail: int = available_mb()
-	return "perf : mode " + effective_mode + auto_txt + ", agent " + str(int(prof.get("max_turns", 60))) + " tours, ollama " + str(int(prof.get("num_parallel", 1))) + " requete(s) parallele(s), garde " + String(prof.get("keep_alive", "5m")) + ", ram disponible " + str(avail) + " mo."
+	return "perf : mode " + effective_mode + auto_txt + ", agent " + str(int(prof.get("max_turns", 60))) + " tours, ollama " + str(int(prof.get("num_parallel", 1))) + " requete(s) parallele(s), garde " + str(prof.get("keep_alive", "5m")) + ", ram disponible " + str(avail) + " mo."
 
 func available_mb() -> int:
 	## memoire disponible en mo (repli sur free, 0 si inconnu).
@@ -165,7 +165,7 @@ func _apply_effective() -> String:
 	## lues par OllamaClient.ensure_server, plafond de tours de l agent.
 	var prof: Dictionary = _profile()
 	OS.set_environment("MK_NUM_PARALLEL", str(int(prof.get("num_parallel", 1))))
-	OS.set_environment("MK_KEEP_ALIVE", String(prof.get("keep_alive", "5m")))
+	OS.set_environment("MK_KEEP_ALIVE", str(prof.get("keep_alive", "5m")))
 	var mgr: Node = _agent_manager()
 	if mgr != null:
 		mgr.call("set_max_turns", int(prof.get("max_turns", 60)))
@@ -190,7 +190,7 @@ func _profile() -> Dictionary:
 		prof = pv
 	return prof
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/perf_guard.gd" $PerfGuard
+Write-FileUtf8 "addons/mandelkrafter/ai/core/perf_guard.gd" $PerfGuard
 
 # ---------------------------------------------------------------------------
 # 2. Tests du garde-fou (res://tests/perf_guard_test.gd)
@@ -243,7 +243,7 @@ func test_mode_eco_applique() -> String:
 	var guard: Node = _make_guard()
 	if guard == null:
 		return "perf_guard.gd introuvable"
-	var summary: String = String(guard.call("set_mode", "eco"))
+	var summary: String = str(guard.call("set_mode", "eco"))
 	if not summary.contains("eco"):
 		return "le resume devrait mentionner le mode eco : " + summary
 	if OS.get_environment("MK_NUM_PARALLEL") != "1":
@@ -257,14 +257,14 @@ func test_mode_inconnu_refuse() -> String:
 	if guard == null:
 		return "perf_guard.gd introuvable"
 	guard.call("set_mode", "equilibre")
-	var err: String = String(guard.call("set_mode", "turbo"))
+	var err: String = str(guard.call("set_mode", "turbo"))
 	if not err.begins_with("ERROR"):
 		return "un mode inconnu devrait etre refuse, obtenu : " + err
 	if OS.get_environment("MK_NUM_PARALLEL") != "1":
 		return "le mode equilibre devrait fixer MK_NUM_PARALLEL a 1"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/perf_guard_test.gd" $PerfGuardTest
+Write-FileUtf8 "tests/perf_guard_test.gd" $PerfGuardTest
 
 # ---------------------------------------------------------------------------
 # 3. benchmark_suite.gd : banc de performances (class_name BenchmarkSuite)
@@ -327,7 +327,7 @@ func count() -> int:
 func list_benchs() -> Array:
 	var out: Array = []
 	for k in _benchs:
-		out.append(String(k))
+		out.append(str(k))
 	out.sort()
 	return out
 
@@ -373,7 +373,7 @@ func run(nom: String) -> Dictionary:
 func run_all() -> Array:
 	var out: Array = []
 	for nom in list_benchs():
-		out.append(run(String(nom)))
+		out.append(run(str(nom)))
 	return out
 
 func results() -> Array:
@@ -387,9 +387,9 @@ func report() -> String:
 	for r in _results:
 		var d: Dictionary = r
 		if not bool(d.get("ok", false)):
-			lignes.append(String(d.get("nom", "?")) + " : ERREUR " + String(d.get("error", "")))
+			lignes.append(str(d.get("nom", "?")) + " : ERREUR " + str(d.get("error", "")))
 			continue
-		lignes.append(String(d.get("nom", "?")) + " | " + str(int(d.get("iterations", 0))) + " | " + str(int(d.get("min_us", 0))) + " | " + str(d.get("moy_us", 0.0)) + " | " + str(int(d.get("max_us", 0))) + " | " + str(d.get("total_ms", 0.0)))
+		lignes.append(str(d.get("nom", "?")) + " | " + str(int(d.get("iterations", 0))) + " | " + str(int(d.get("min_us", 0))) + " | " + str(d.get("moy_us", 0.0)) + " | " + str(int(d.get("max_us", 0))) + " | " + str(d.get("total_ms", 0.0)))
 	return "\n".join(lignes)
 
 func clear_results() -> void:
@@ -399,7 +399,7 @@ func reset() -> void:
 	_benchs.clear()
 	_results.clear()
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/benchmark_suite.gd" $BenchmarkSuite
+Write-FileUtf8 "addons/mandelkrafter/ai/core/benchmark_suite.gd" $BenchmarkSuite
 
 # ---------------------------------------------------------------------------
 # 4. tests/benchmark_suite_test.gd : 8 tests headless (callables
@@ -427,11 +427,11 @@ func test_register_et_liste() -> String:
 	var b: RefCounted = _bs()
 	var r: Dictionary = b.call("register", "calcul", Callable(self, "_bench_calcul"), 5)
 	if not bool(r.get("ok", false)):
-		return "enregistrement attendu ok : " + String(r.get("error", ""))
+		return "enregistrement attendu ok : " + str(r.get("error", ""))
 	if int(b.call("count")) != 1:
 		return "compte 1 attendu"
 	var noms: Array = b.call("list_benchs")
-	if (noms as Array).size() != 1 or String(noms[0]) != "calcul":
+	if (noms as Array).size() != 1 or str(noms[0]) != "calcul":
 		return "liste de bancs attendue : calcul"
 	return ""
 
@@ -454,7 +454,7 @@ func test_plafond_bancs() -> String:
 	while i < 32:
 		var r: Dictionary = b.call("register", "banc_" + str(i), Callable(self, "_bench_calcul"), 1)
 		if not bool(r.get("ok", false)):
-			return "les 32 premiers bancs devraient passer : " + String(r.get("error", ""))
+			return "les 32 premiers bancs devraient passer : " + str(r.get("error", ""))
 		i += 1
 	var trop: Dictionary = b.call("register", "banc_en_trop", Callable(self, "_bench_calcul"), 1)
 	if bool(trop.get("ok", true)):
@@ -477,7 +477,7 @@ func test_run_mesures() -> String:
 	b.call("register", "calcul", Callable(self, "_bench_calcul"), 5)
 	var r: Dictionary = b.call("run", "calcul")
 	if not bool(r.get("ok", false)):
-		return "run attendu ok : " + String(r.get("error", ""))
+		return "run attendu ok : " + str(r.get("error", ""))
 	if int(r.get("iterations", 0)) != 5:
 		return "5 iterations attendues"
 	var mn: int = int(r.get("min_us", -1))
@@ -493,7 +493,7 @@ func test_run_inconnu() -> String:
 	var r: Dictionary = b.call("run", "inexistant")
 	if bool(r.get("ok", true)):
 		return "un banc inconnu devrait echouer"
-	if String(r.get("error", "")).is_empty():
+	if str(r.get("error", "")).is_empty():
 		return "un message d erreur est attendu"
 	return ""
 
@@ -507,7 +507,7 @@ func test_busy_refuse() -> String:
 	b.set("busy_check", Callable())
 	var r2: Dictionary = b.call("run", "calcul")
 	if not bool(r2.get("ok", false)):
-		return "sans busy_check le run devrait passer : " + String(r2.get("error", ""))
+		return "sans busy_check le run devrait passer : " + str(r2.get("error", ""))
 	return ""
 
 func _toujours_occupe() -> bool:
@@ -523,7 +523,7 @@ func test_run_all_results_report() -> String:
 	var res: Array = b.call("results")
 	if (res as Array).size() != 2:
 		return "results devrait contenir 2 entrees"
-	var rep: String = String(b.call("report"))
+	var rep: String = str(b.call("report"))
 	if not rep.contains("calcul"):
 		return "le rapport devrait citer les bancs"
 	b.call("clear_results")
@@ -534,7 +534,7 @@ func test_run_all_results_report() -> String:
 		return "compte 0 attendu apres reset"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/benchmark_suite_test.gd" $BenchmarkSuiteTest
+Write-FileUtf8 "tests/benchmark_suite_test.gd" $BenchmarkSuiteTest
 # ---------------------------------------------------------------------------
 # 5. shader_warm.gd : pre-compilation des shaders (class_name ShaderWarmer)
 # ---------------------------------------------------------------------------
@@ -597,7 +597,7 @@ func warm_all() -> Dictionary:
 		out["error"] = "aucun shader trouve sous " + racine
 		return out
 	for c in chemins:
-		var chemin: String = String(c)
+		var chemin: String = str(c)
 		ResourceLoader.load_threaded_request(chemin)
 		_pending_list.append(chemin)
 	out["ok"] = true
@@ -611,7 +611,7 @@ func warm_sync(racine_scan: String = "") -> Dictionary:
 		out["error"] = "aucun shader trouve"
 		return out
 	for c in chemins:
-		var chemin: String = String(c)
+		var chemin: String = str(c)
 		var res: Resource = load(chemin)
 		if res == null:
 			if not _echecs.has(chemin):
@@ -628,7 +628,7 @@ func poll_progress() -> Dictionary:
 	var out: Dictionary = {"restants": 0, "charges_total": _charges.size(), "echecs_total": _echecs.size(), "nouveaux_charges": 0, "nouveaux_echecs": 0}
 	var restants: Array = []
 	for c in _pending_list:
-		var chemin: String = String(c)
+		var chemin: String = str(c)
 		var statut: int = ResourceLoader.load_threaded_get_status(chemin)
 		if statut == ResourceLoader.THREAD_LOAD_LOADED:
 			var res: Resource = ResourceLoader.load_threaded_get(chemin)
@@ -671,7 +671,7 @@ func report() -> String:
 		lignes.append("echecs : " + ", ".join(_echecs))
 	return "\n".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/shader_warm.gd" $ShaderWarm
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/shader_warm.gd" $ShaderWarm
 
 # ---------------------------------------------------------------------------
 # 6. shader_warm_test.gd : 8 tests headless
@@ -726,7 +726,7 @@ func test_scan() -> String:
 	var chemins: Array = sw.call("scan", TMP)
 	if chemins.size() != 2:
 		return "2 shaders attendus au scan, obtenus : " + str(chemins.size())
-	var premier: String = String(chemins[0])
+	var premier: String = str(chemins[0])
 	if not premier.ends_with("a.gdshader"):
 		return "le scan devrait etre trie"
 	return ""
@@ -767,7 +767,7 @@ func test_warm_all_demandes() -> String:
 	var sw: RefCounted = _sw()
 	var r: Dictionary = sw.call("warm_all")
 	if not bool(r.get("ok", false)):
-		return "warm_all devrait accepter les demandes : " + String(r.get("error", ""))
+		return "warm_all devrait accepter les demandes : " + str(r.get("error", ""))
 	if int(r.get("demandes", 0)) != 2:
 		return "2 demandes attendues, obtenues : " + str(int(r.get("demandes", 0)))
 	if bool(sw.call("is_warmed")):
@@ -786,8 +786,8 @@ func test_aucun_shader() -> String:
 	var r1: Dictionary = sw.call("warm_sync", TMP)
 	if bool(r1.get("ok", true)):
 		return "warm_sync sans shader devrait echouer"
-	if not String(r1.get("error", "")).contains("aucun shader"):
-		return "message inattendu : " + String(r1.get("error", ""))
+	if not str(r1.get("error", "")).contains("aucun shader"):
+		return "message inattendu : " + str(r1.get("error", ""))
 	var r2: Dictionary = sw.call("warm_all")
 	if bool(r2.get("ok", true)):
 		return "warm_all sans shader devrait echouer"
@@ -826,12 +826,12 @@ func test_report_et_racine_defaut() -> String:
 	if chemins.size() != 1:
 		return "la racine par defaut surchargee devrait servir au scan"
 	var r: Dictionary = sw.call("warm_sync")
-	var rep: String = String(sw.call("report"))
+	var rep: String = str(sw.call("report"))
 	if not rep.contains("1 charge(s)"):
 		return "le report devrait compter les charges : " + rep
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/shader_warm_test.gd" $ShaderWarmTest
+Write-FileUtf8 "tests/shader_warm_test.gd" $ShaderWarmTest
 
 # 1. heavy_runner.gd : travaux lourds partages (class_name HeavyRunner)
 # ---------------------------------------------------------------------------
@@ -933,7 +933,7 @@ func _calc_diff(moteur: GDScript, texte_a: String, texte_b: String) -> Dictionar
 func stats() -> String:
 	return str(_soumissions) + " soumission(s) au pool, " + str(_syncronnes) + " repli(s) synchrone(s), " + str(_results.size()) + " resultat(s) en attente"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/heavy_runner.gd" $HeavyRunner
+Write-FileUtf8 "addons/mandelkrafter/ai/core/heavy_runner.gd" $HeavyRunner
 
 # ---------------------------------------------------------------------------
 # 2. lazy_cache.gd : cache de chargement (class_name LazyCache)
@@ -965,7 +965,7 @@ func load_res(chemin: String) -> Resource:
 	_cache[chemin] = res
 	_ordre.append(chemin)
 	while _ordre.size() > PLAFOND:
-		var vieux: String = String(_ordre.pop_at(0))
+		var vieux: String = str(_ordre.pop_at(0))
 		_cache.erase(vieux)
 	return res
 
@@ -979,7 +979,7 @@ func clear() -> void:
 func stats() -> String:
 	return str(_cache.size()) + " ressource(s) en cache, " + str(_hits) + " reutilisation(s), " + str(_loads) + " chargement(s)"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/lazy_cache.gd" $LazyCache
+Write-FileUtf8 "addons/mandelkrafter/ai/core/lazy_cache.gd" $LazyCache
 
 # ---------------------------------------------------------------------------
 # 3. object_pool.gd : pool d objets reutilisables (class_name ObjectPool)
@@ -1024,7 +1024,7 @@ func inactives() -> int:
 func stats() -> String:
 	return str(created) + " objet(s) cree(s), " + str(reused) + " reutilise(s), " + str(_inactives.size()) + " inactif(s)"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/object_pool.gd" $ObjectPool
+Write-FileUtf8 "addons/mandelkrafter/ai/core/object_pool.gd" $ObjectPool
 
 # ---------------------------------------------------------------------------
 # 4. tests/heavy_runner_test.gd : 10 tests headless (dossier isole nettoye).
@@ -1035,6 +1035,64 @@ extends RefCounted
 ## repli synchrone, delegation au pool et resultats, pool absent, plafond
 ## de resultats, stats, diff_job, cache de chargement, pool d objets.
 ## aucun reseau.
+
+class AgentThreadPool:
+	extends RefCounted
+
+	var completed: Array = []
+	var _jobs: Array = []
+	var _ids: int = 0
+	var _lock: Mutex = Mutex.new()
+
+	func submit(callable: Callable, tag: String) -> int:
+		_lock.lock()
+		_ids += 1
+		var identifiant: int = _ids
+		_lock.unlock()
+		var t: Thread = Thread.new()
+		t.start(_travaille.bind({"id": identifiant, "tag": tag, "callable": callable}))
+		_jobs.append(t)
+		return identifiant
+
+	func _travaille(donnees: Dictionary) -> void:
+		var sortie: Variant = (donnees["callable"] as Callable).call()
+		_lock.lock()
+		completed.append({"id": donnees["id"], "tag": donnees["tag"], "result": sortie})
+		_lock.unlock()
+
+	func poll() -> int:
+		_lock.lock()
+		var n: int = completed.size()
+		_lock.unlock()
+		return n
+
+	func clear_completed() -> void:
+		_lock.lock()
+		completed.clear()
+		_lock.unlock()
+		_join_finis()
+
+	func has_pending() -> bool:
+		return not _jobs.is_empty()
+
+	func wait_all(timeout_ms: int = 10000) -> void:
+		var limite: int = Time.get_ticks_msec() + timeout_ms
+		while Time.get_ticks_msec() < limite:
+			_join_finis()
+			if _jobs.is_empty():
+				break
+			OS.delay_msec(10)
+		_join_finis()
+
+	func _join_finis() -> void:
+		var restants: Array = []
+		for t in _jobs:
+			var th: Thread = t as Thread
+			if th.is_alive():
+				restants.append(th)
+			else:
+				th.wait_to_finish()
+		_jobs = restants
 
 const TMP_DIR: String = "user://mk_heavykit_test"
 
@@ -1085,7 +1143,7 @@ func test_repli_synchrone() -> String:
 	var r: Variant = hr.run_now(Callable(self, "_addition").bind(20, 22))
 	if int(r) != 42:
 		return "run_now devrait calculer immediatement"
-	if not String(hr.stats()).contains("1 repli"):
+	if not str(hr.stats()).contains("1 repli"):
 		return "les stats devraient compter le repli synchrone"
 	return ""
 
@@ -1142,7 +1200,7 @@ func test_stats() -> String:
 	hr.run("stats", Callable(self, "_addition").bind(1, 1))
 	pool.wait_all(8000)
 	hr.poll()
-	var txt: String = String(hr.stats())
+	var txt: String = str(hr.stats())
 	if not txt.contains("1 soumission"):
 		return "les stats devraient compter les soumissions"
 	if not txt.contains("1 resultat"):
@@ -1183,7 +1241,7 @@ func test_lazy_cache() -> String:
 	var r2: Resource = c.load_res(chemin)
 	if r2 != r1:
 		return "le cache devrait renvoyer la MEME ressource"
-	if not String(c.stats()).contains("1 reutilisation"):
+	if not str(c.stats()).contains("1 reutilisation"):
 		return "les stats devraient compter la reutilisation"
 	if c.load_res("res://inexistant.gd") != null:
 		return "un chemin absent devrait renvoyer null"
@@ -1227,7 +1285,7 @@ func test_object_pool_reset_et_plafond() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/heavy_runner_test.gd" $HeavyRunnerTest
+Write-FileUtf8 "tests/heavy_runner_test.gd" $HeavyRunnerTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe

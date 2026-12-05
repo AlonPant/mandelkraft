@@ -108,14 +108,14 @@ func dump_hex(texte: String, largeur: int = 16) -> Dictionary:
 
 func report(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
-		return "hex : ERREUR : " + String(r.get("error", ""))
+		return "hex : ERREUR : " + str(r.get("error", ""))
 	if r.has("dump"):
-		return "hex :\n" + String(r.get("dump"))
+		return "hex :\n" + str(r.get("dump"))
 	if r.has("texte"):
-		return "hex : texte : " + String(r.get("texte"))
-	return "hex : " + String(r.get("hex"))
+		return "hex : texte : " + str(r.get("texte"))
+	return "hex : " + str(r.get("hex"))
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/hex_tool.gd" $HexTool
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/hex_tool.gd" $HexTool
 
 # ---------------------------------------------------------------------------
 # 2. tests/hex_tool_test.gd : 8 tests headless (pur calcul).
@@ -136,8 +136,8 @@ func test_aller_retour() -> String:
 	var e: Dictionary = t.call("texte_vers_hex", "Abc123")
 	if not bool(e.get("ok", false)):
 		return "encodage en echec : " + str(e)
-	var d: Dictionary = t.call("hex_vers_texte", String(e.get("hex", "")))
-	if String(d.get("texte", "")) != "Abc123":
+	var d: Dictionary = t.call("hex_vers_texte", str(e.get("hex", "")))
+	if str(d.get("texte", "")) != "Abc123":
 		return "aller-retour attendu Abc123 : " + str(d)
 	return ""
 
@@ -158,7 +158,7 @@ func test_hex_invalide() -> String:
 	var r: Dictionary = t.call("hex_vers_texte", "zz")
 	if bool(r.get("ok", false)):
 		return "un hex invalide devrait echouer"
-	if not String(r.get("error", "")).contains("invalide"):
+	if not str(r.get("error", "")).contains("invalide"):
 		return "l erreur devrait expliquer : " + str(r)
 	return ""
 
@@ -167,9 +167,9 @@ func test_dump_simple() -> String:
 	var r: Dictionary = t.call("dump_hex", "AB")
 	if not bool(r.get("ok", false)):
 		return "dump en echec : " + str(r)
-	if not String(r.get("dump", "")).contains("4142"):
+	if not str(r.get("dump", "")).contains("4142"):
 		return "le dump devrait contenir 4142 : " + str(r)
-	if not String(r.get("dump", "")).contains("AB"):
+	if not str(r.get("dump", "")).contains("AB"):
 		return "la colonne ascii devrait contenir AB"
 	return ""
 
@@ -178,7 +178,7 @@ func test_dump_offsets() -> String:
 	var r: Dictionary = t.call("dump_hex", "x".repeat(20), 8)
 	if not bool(r.get("ok", false)):
 		return "dump en echec : " + str(r)
-	if not String(r.get("dump", "")).contains("00000010"):
+	if not str(r.get("dump", "")).contains("00000010"):
 		return "le second offset devrait etre 00000010"
 	return ""
 
@@ -193,20 +193,20 @@ func test_dump_plafond() -> String:
 func test_caracteres_non_ascii() -> String:
 	var t: RefCounted = _fresh()
 	var r: Dictionary = t.call("dump_hex", "\t")
-	if not String(r.get("dump", "")).contains("."):
+	if not str(r.get("dump", "")).contains("."):
 		return "un octet non imprimable devrait devenir un point"
 	return ""
 
 func test_report() -> String:
 	var t: RefCounted = _fresh()
-	if not String(t.call("report", {"ok": false, "error": "test"})).contains("ERREUR"):
+	if not str(t.call("report", {"ok": false, "error": "test"})).contains("ERREUR"):
 		return "le report d erreur devrait expliquer"
 	var e: Dictionary = t.call("texte_vers_hex", "ok")
-	if not String(t.call("report", e)).contains(String(e.get("hex", ""))):
+	if not str(t.call("report", e)).contains(str(e.get("hex", ""))):
 		return "le report devrait citer l hex"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/hex_tool_test.gd" $HexToolTest
+Write-FileUtf8 "tests/hex_tool_test.gd" $HexToolTest
 
 
 $ColorTool = @'
@@ -287,7 +287,7 @@ func report(hex_a: String, hex_b: String) -> String:
 		verdict = "AA gros texte"
 	return "color : contraste " + hex_a + " / " + hex_b + " = " + ("%.2f" % ratio) + " (" + verdict + ") ; texte recommande sur " + hex_a + " : " + lisibilite(hex_a)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/color_tool.gd" $ColorTool
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/color_tool.gd" $ColorTool
 
 # ---------------------------------------------------------------------------
 # 2. tests/color_tool_test.gd : 8 tests headless (pur calcul).
@@ -327,7 +327,7 @@ func test_hex_invalide() -> String:
 
 func test_rgb_to_hex_et_aller_retour() -> String:
 	var c: RefCounted = _fresh()
-	var hex: String = String(c.call("rgb_to_hex", 255, 128, 0))
+	var hex: String = str(c.call("rgb_to_hex", 255, 128, 0))
 	if hex != "ff8000":
 		return "rgb_to_hex devrait donner ff8000 : " + hex
 	var r: Dictionary = c.call("hex_to_rgb", hex)
@@ -337,7 +337,7 @@ func test_rgb_to_hex_et_aller_retour() -> String:
 
 func test_bornage_rgb() -> String:
 	var c: RefCounted = _fresh()
-	if String(c.call("rgb_to_hex", 300, -5, 0)) != "ff0000":
+	if str(c.call("rgb_to_hex", 300, -5, 0)) != "ff0000":
 		return "rgb_to_hex devrait borner les canaux a 0-255"
 	return ""
 
@@ -357,16 +357,16 @@ func test_contraste_identique() -> String:
 
 func test_lisibilite_et_report() -> String:
 	var c: RefCounted = _fresh()
-	if String(c.call("lisibilite", "#FFFFFF")) != "noir":
+	if str(c.call("lisibilite", "#FFFFFF")) != "noir":
 		return "sur fond blanc le texte devrait etre noir"
-	if String(c.call("lisibilite", "#000000")) != "blanc":
+	if str(c.call("lisibilite", "#000000")) != "blanc":
 		return "sur fond noir le texte devrait etre blanc"
-	var rep: String = String(c.call("report", "#000000", "#FFFFFF"))
+	var rep: String = str(c.call("report", "#000000", "#FFFFFF"))
 	if not rep.contains("AAA"):
 		return "le report devrait annoncer AAA pour noir/blanc : " + rep
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/color_tool_test.gd" $ColorToolTest
+Write-FileUtf8 "tests/color_tool_test.gd" $ColorToolTest
 
 
 # 1. rand_tool.gd : aleatoire deterministe (class_name RandTool)
@@ -432,12 +432,12 @@ func echantillon(graine: int, liste: Array, n: int) -> Dictionary:
 
 func report(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
-		return "rand : ERREUR : " + String(r.get("error", ""))
+		return "rand : ERREUR : " + str(r.get("error", ""))
 	if r.has("valeurs"):
 		return "rand : " + str(r.get("valeurs"))
 	return "rand : " + str(r.get("valeur"))
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/rand_tool.gd" $RandTool
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/rand_tool.gd" $RandTool
 
 # ---------------------------------------------------------------------------
 # 2. tests/rand_tool_test.gd : 8 tests headless (pur calcul).
@@ -521,14 +521,14 @@ func test_echantillon() -> String:
 
 func test_report() -> String:
 	var t: RefCounted = _fresh()
-	if not String(t.call("report", {"ok": false, "error": "test"})).contains("ERREUR"):
+	if not str(t.call("report", {"ok": false, "error": "test"})).contains("ERREUR"):
 		return "le report d erreur devrait expliquer"
 	var r: Dictionary = t.call("int_borne", 9, 0, 10)
-	if not String(t.call("report", r)).begins_with("rand : "):
+	if not str(t.call("report", r)).begins_with("rand : "):
 		return "le report devrait citer la valeur"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/rand_tool_test.gd" $RandToolTest
+Write-FileUtf8 "tests/rand_tool_test.gd" $RandToolTest
 
 
 $UuidTool = @'
@@ -597,10 +597,10 @@ func est_uuid(u: String) -> bool:
 
 func report(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
-		return "uuid : ERREUR : " + String(r.get("error", ""))
+		return "uuid : ERREUR : " + str(r.get("error", ""))
 	return "uuid : " + str(r.get("uuids"))
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/uuid_tool.gd" $UuidTool
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/uuid_tool.gd" $UuidTool
 
 # ---------------------------------------------------------------------------
 # 2. tests/uuid_tool_test.gd : 8 tests headless (pur calcul).
@@ -618,7 +618,7 @@ func _fresh() -> RefCounted:
 
 func test_format() -> String:
 	var t: RefCounted = _fresh()
-	var u: String = String(t.call("genere", 42))
+	var u: String = str(t.call("genere", 42))
 	if not bool(t.call("est_uuid", u)):
 		return "uuid genere devrait etre valide : " + u
 	if u.length() != 36:
@@ -627,13 +627,13 @@ func test_format() -> String:
 
 func test_determinisme() -> String:
 	var t: RefCounted = _fresh()
-	if String(t.call("genere", 7)) != String(t.call("genere", 7)):
+	if str(t.call("genere", 7)) != str(t.call("genere", 7)):
 		return "meme graine devrait donner le meme uuid"
 	return ""
 
 func test_variante() -> String:
 	var t: RefCounted = _fresh()
-	var u: String = String(t.call("genere", 123))
+	var u: String = str(t.call("genere", 123))
 	if u.split("-")[2].substr(0, 1) != "4":
 		return "le 3e groupe devrait commencer par 4 : " + u
 	return ""
@@ -648,7 +648,7 @@ func test_lot() -> String:
 	for u: Variant in us:
 		if vus.has(u):
 			return "doublon dans le lot : " + str(u)
-		vus[String(u)] = true
+		vus[str(u)] = true
 	return ""
 
 func test_lot_bornes() -> String:
@@ -671,23 +671,23 @@ func test_est_uuid() -> String:
 
 func test_court() -> String:
 	var t: RefCounted = _fresh()
-	var c: String = String(t.call("court", 99))
+	var c: String = str(t.call("court", 99))
 	if c.length() != 8:
 		return "l identifiant court fait 8 caracteres : " + c
-	if String(t.call("court", 99)) != c:
+	if str(t.call("court", 99)) != c:
 		return "l identifiant court devrait etre deterministe"
 	return ""
 
 func test_report() -> String:
 	var t: RefCounted = _fresh()
-	if not String(t.call("report", {"ok": false, "error": "test"})).contains("ERREUR"):
+	if not str(t.call("report", {"ok": false, "error": "test"})).contains("ERREUR"):
 		return "le report d erreur devrait expliquer"
 	var r: Dictionary = t.call("genere_lot", 3, 2)
-	if not String(t.call("report", r)).begins_with("uuid : "):
+	if not str(t.call("report", r)).begins_with("uuid : "):
 		return "le report devrait citer les uuids"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/uuid_tool_test.gd" $UuidToolTest
+Write-FileUtf8 "tests/uuid_tool_test.gd" $UuidToolTest
 
 
 # 3. verification du monolithe

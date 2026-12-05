@@ -117,7 +117,7 @@ func _get_words_regex() -> RegEx:
 func regex_stats() -> String:
 	## etat de la reserve d expressions regulieres (diagnostic).
 	if _regex_pool != null:
-		return String(_regex_pool.call("stats"))
+		return str(_regex_pool.call("stats"))
 	return "reserve absente : instance directe"
 
 func check_text(text: String) -> Dictionary:
@@ -134,7 +134,7 @@ func check_text(text: String) -> Dictionary:
 		ln += 1
 		var matches: Array = words_regex.search_all(line)
 		for m in matches:
-			var w: String = String(m.get_string())
+			var w: String = str(m.get_string())
 			if w.length() < 3:
 				continue
 			var has_digit: bool = false
@@ -183,7 +183,7 @@ func suggest(word: String, limite: int = 3) -> PackedStringArray:
 	var w: String = fold(word.strip_edges().to_lower())
 	var best: Array = []
 	for entry in DICO:
-		var e: String = String(entry)
+		var e: String = str(entry)
 		var d: int = _levenshtein(w, e)
 		if d > 0 and d <= MAX_DISTANCE:
 			best.append({"mot": e, "d": d})
@@ -192,7 +192,7 @@ func suggest(word: String, limite: int = 3) -> PackedStringArray:
 	for b in best:
 		if out.size() >= maxi(1, limite):
 			break
-		out.append(String(b["mot"]))
+		out.append(str(b["mot"]))
 	return out
 
 func _levenshtein(a: String, b: String) -> int:
@@ -263,14 +263,14 @@ func _load_perso() -> Dictionary:
 	var parsed: Variant = parser.data
 	if parsed is Array:
 		for w in parsed:
-			out[String(w)] = true
+			out[str(w)] = true
 	return out
 
 func perso_summary() -> String:
 	var perso: Dictionary = _load_perso()
 	return "dictionnaire personnel : " + str(perso.size()) + " mot(s) (" + perso_path + ")"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/spell_check.gd" $SpellCheck
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/spell_check.gd" $SpellCheck
 
 # ---------------------------------------------------------------------------
 # 4. tests/spell_check_test.gd : 4 tests headless (pliage, detection,
@@ -299,7 +299,7 @@ func test_check_text_detection() -> String:
 		return "3 lignes attendues, obtenu : " + str(int(r.get("lignes", 0)))
 	if mots.size() != 1:
 		return "1 seul mot inconnu attendu (zzzqqx), obtenu : " + str(mots.size())
-	if mots.size() == 1 and String(mots[0].get("mot", "")) != "zzzqqx":
+	if mots.size() == 1 and str(mots[0].get("mot", "")) != "zzzqqx":
 		return "le mot inconnu attendu est zzzqqx"
 	return ""
 
@@ -315,7 +315,7 @@ func test_dictionnaire_personnel() -> String:
 	sp.set("perso_path", TMP_PERSO)
 	var add_res: Dictionary = sp.call("add_personal", "mandelkraft")
 	if not bool(add_res.get("ok", false)):
-		return "ajout personnel attendu ok : " + String(add_res.get("error", ""))
+		return "ajout personnel attendu ok : " + str(add_res.get("error", ""))
 	var r: Dictionary = sp.call("check_text", "mandelkraft zzzqqx\n")
 	var mots: Array = r.get("mots", [])
 	if mots.size() != 1:
@@ -332,12 +332,12 @@ func test_regex_reuse() -> String:
 	var r2: Dictionary = sp.call("check_text", "erreur simple zzzqqx\n")
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "les deux passages devraient reussir avec la regex en reserve"
-	var stats: String = String(sp.call("regex_stats"))
+	var stats: String = str(sp.call("regex_stats"))
 	if stats == "":
 		return "regex_stats devrait decrire la reserve"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/spell_check_test.gd" $SpellCheckTest
+Write-FileUtf8 "tests/spell_check_test.gd" $SpellCheckTest
 # ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # 3. verification du monolithe

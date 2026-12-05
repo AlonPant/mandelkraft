@@ -87,7 +87,7 @@ func load_session() -> Dictionary:
 	if bool(res.get("ok", false)):
 		return {"ok": true, "data": res.get("data", {}), "error": ""}
 	if not FileAccess.file_exists(BAK_PATH):
-		return {"ok": false, "data": {}, "error": String(res.get("error", "aucune session"))}
+		return {"ok": false, "data": {}, "error": str(res.get("error", "aucune session"))}
 	var bak: Dictionary = _read_json(BAK_PATH)
 	if bool(bak.get("ok", false)):
 		return {"ok": true, "data": bak.get("data", {}), "error": "restaure depuis la sauvegarde"}
@@ -106,7 +106,7 @@ func add_checkpoint(label: String, etat: Dictionary) -> Dictionary:
 		lst.remove_at(0)
 	var w: Dictionary = _write_json_array(CKPT_PATH, lst)
 	if not bool(w.get("ok", false)):
-		return {"ok": false, "index": -1, "error": String(w.get("error", ""))}
+		return {"ok": false, "index": -1, "error": str(w.get("error", ""))}
 	return {"ok": true, "index": lst.size() - 1, "error": ""}
 
 func list_checkpoints() -> Array:
@@ -115,7 +115,7 @@ func list_checkpoints() -> Array:
 	var lst: Array = _ckpt_list()
 	for e in lst:
 		var ed: Dictionary = e
-		out.append({"index": out.size(), "label": String(ed.get("label", "?")), "horodatage": String(ed.get("horodatage", "?"))})
+		out.append({"index": out.size(), "label": str(ed.get("label", "?")), "horodatage": str(ed.get("horodatage", "?"))})
 	return out
 
 func restore_checkpoint(index: int) -> Dictionary:
@@ -133,8 +133,8 @@ func clear_all() -> Dictionary:
 	## supprime la session, sa sauvegarde et les points de reprise.
 	var removed: int = 0
 	for p in [SESSION_PATH, BAK_PATH, CKPT_PATH]:
-		if FileAccess.file_exists(String(p)):
-			DirAccess.remove_absolute(String(p))
+		if FileAccess.file_exists(str(p)):
+			DirAccess.remove_absolute(str(p))
 			removed += 1
 	return {"ok": true, "supprimes": removed, "error": ""}
 
@@ -172,7 +172,7 @@ func _ckpt_list() -> Array:
 		return []
 	return raw
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/session_manager.gd" $SessionManager
+Write-FileUtf8 "addons/mandelkrafter/ai/core/session_manager.gd" $SessionManager
 
 # ---------------------------------------------------------------------------
 # 6. test headless : tests/test_session_manager.gd
@@ -197,12 +197,12 @@ func test_aller_retour() -> String:
 	var etat: Dictionary = {"nom": "test", "onglet": 3, "note": "etat de reference"}
 	var s: Dictionary = m.call("save_session", etat)
 	if not bool(s.get("ok", false)):
-		return "la sauvegarde devrait reussir : " + String(s.get("error", ""))
+		return "la sauvegarde devrait reussir : " + str(s.get("error", ""))
 	var l: Dictionary = m.call("load_session")
 	if not bool(l.get("ok", false)):
-		return "le chargement devrait reussir : " + String(l.get("error", ""))
+		return "le chargement devrait reussir : " + str(l.get("error", ""))
 	var data: Dictionary = l.get("data", {})
-	if String(data.get("nom", "")) != "test" or int(data.get("onglet", 0)) != 3:
+	if str(data.get("nom", "")) != "test" or int(data.get("onglet", 0)) != 3:
 		return "l etat recharge devrait etre identique"
 	return ""
 
@@ -225,7 +225,7 @@ func test_repli_bak() -> String:
 	f.close()
 	var l: Dictionary = m.call("load_session")
 	if not bool(l.get("ok", false)):
-		return "le repli sur la sauvegarde devrait reussir : " + String(l.get("error", ""))
+		return "le repli sur la sauvegarde devrait reussir : " + str(l.get("error", ""))
 	var data: Dictionary = l.get("data", {})
 	if int(data.get("version", 0)) != 1:
 		return "le repli devrait restituer l ancien etat"
@@ -241,7 +241,7 @@ func test_ckpt_ajout() -> String:
 	var lst: Array = m.call("list_checkpoints")
 	if (lst as Array).size() != 2:
 		return "la liste devrait contenir 2 points de reprise"
-	if String((lst[0] as Dictionary).get("label", "")) != "avant refactor":
+	if str((lst[0] as Dictionary).get("label", "")) != "avant refactor":
 		return "le premier point devrait garder son label"
 	return ""
 
@@ -271,7 +271,7 @@ func test_ckpt_rotation() -> String:
 	var lst: Array = m.call("list_checkpoints")
 	if (lst as Array).size() != 10:
 		return "la liste tournante devrait etre plafonnee a 10"
-	if String((lst[9] as Dictionary).get("label", "")) != "point 11":
+	if str((lst[9] as Dictionary).get("label", "")) != "point 11":
 		return "les plus anciens devraient etre evinces"
 	return ""
 
@@ -285,7 +285,7 @@ func test_purge() -> String:
 		return "apres purge, aucun chargement ne devrait reussir"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/test_session_manager.gd" $TestSession
+Write-FileUtf8 "tests/test_session_manager.gd" $TestSession
 
 # 7. recent_files.gd : fichiers recents (class_name RecentFiles)
 # ---------------------------------------------------------------------------
@@ -344,7 +344,7 @@ func load_store() -> void:
 	var propres: Array = []
 	for e: Variant in brut:
 		if typeof(e) == TYPE_STRING and e != "":
-			propres.append(String(e))
+			propres.append(str(e))
 	entrees = propres.slice(0, MAX_FILES)
 
 func save_store() -> bool:
@@ -381,12 +381,12 @@ func count() -> int:
 func report() -> String:
 	var lignes: Array = []
 	for e: Variant in entrees:
-		lignes.append(String(e))
+		lignes.append(str(e))
 	if lignes.is_empty():
 		return "recents : (aucun)"
 	return "recents (" + str(entrees.size()) + "/" + str(MAX_FILES) + ") :\n" + "\n".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/recent_files.gd" $RecentFiles
+Write-FileUtf8 "addons/mandelkrafter/ai/core/recent_files.gd" $RecentFiles
 
 
 # ---------------------------------------------------------------------------
@@ -422,7 +422,7 @@ func test_push_et_ordre() -> String:
 	r.call("push", "res://a.gd")
 	r.call("push", "res://b.gd")
 	var l: Array = r.call("list")
-	if l.size() != 2 or String(l[0]) != "res://b.gd":
+	if l.size() != 2 or str(l[0]) != "res://b.gd":
 		return "le plus recent devrait etre en tete : " + str(l)
 	_clean()
 	return ""
@@ -440,7 +440,7 @@ func test_dedoublonnage() -> String:
 	r.call("push", "res://b.gd")
 	r.call("push", "res://a.gd")
 	var l: Array = r.call("list")
-	if l.size() != 2 or String(l[0]) != "res://a.gd":
+	if l.size() != 2 or str(l[0]) != "res://a.gd":
 		return "push devrait remonter sans dupliquer : " + str(l)
 	_clean()
 	return ""
@@ -453,7 +453,7 @@ func test_plafond_rotation() -> String:
 		i += 1
 	if int(r.call("count")) != 50:
 		return "la liste devrait etre plafonnee a 50"
-	if String(r.call("list")[0]) != "res://f54.gd":
+	if str(r.call("list")[0]) != "res://f54.gd":
 		return "le plus recent devrait rester en tete"
 	_clean()
 	return ""
@@ -486,7 +486,7 @@ func test_persistance() -> String:
 	var r2: RefCounted = _fresh()
 	r2.call("load_store")
 	var l: Array = r2.call("list")
-	if l.size() != 2 or String(l[0]) != "res://b.gd":
+	if l.size() != 2 or str(l[0]) != "res://b.gd":
 		return "l aller-retour devrait conserver l ordre : " + str(l)
 	_clean()
 	return ""
@@ -510,7 +510,7 @@ func test_corrompu_vide() -> String:
 	_clean()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/recent_files_test.gd" $RecentFilesTest
+Write-FileUtf8 "tests/recent_files_test.gd" $RecentFilesTest
 
 
 # ---------------------------------------------------------------------------

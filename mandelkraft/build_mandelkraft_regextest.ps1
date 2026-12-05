@@ -18,8 +18,8 @@
 #        var rt: RefCounted = load(rt_path).new()
 #        var rt_res: Dictionary = rt.call("run", args)
 #        if not bool(rt_res.get("ok", false)):
-#            return "ERROR: " + String(rt_res.get("error", ""))
-#        return "OK: " + String(rt_res.get("resultat", ""))
+#            return "ERROR: " + str(rt_res.get("error", ""))
+#        return "OK: " + str(rt_res.get("resultat", ""))
 #    "regex_split": (même pattern avec addons/mandelkrafter/ai/tools/regex_split.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -70,8 +70,8 @@ extends RefCounted
 const PLAFOND: int = 200
 
 func run(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", ""))
-	var texte: String = String(args.get("texte", ""))
+	var motif: String = str(args.get("motif", ""))
+	var texte: String = str(args.get("texte", ""))
 	if motif == "":
 		return {"ok": false, "error": "argument motif manquant"}
 	var re: RegEx = RegEx.new()
@@ -84,13 +84,13 @@ func run(args: Dictionary) -> Dictionary:
 			break
 		var groupes: PackedStringArray = PackedStringArray()
 		for i in range(m.get_group_count()):
-			groupes.append(String(m.get_string(i + 1)))
+			groupes.append(str(m.get_string(i + 1)))
 		matches.append({"texte": m.get_string(), "debut": m.get_start(), "groupes": Array(groupes)})
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append(str(matches.size()) + " match(es) pour " + motif)
 	for i in range(matches.size()):
 		var match_i: Dictionary = matches[i]
-		var ligne: String = "  [" + str(match_i.get("debut", 0)) + "] " + String(match_i.get("texte", ""))
+		var ligne: String = "  [" + str(match_i.get("debut", 0)) + "] " + str(match_i.get("texte", ""))
 		var groupes: Array = match_i.get("groupes", [])
 		if not groupes.is_empty():
 			ligne += "  groupes : " + ", ".join(groupes)
@@ -116,7 +116,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/regex_test.gd" $RegexTest
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/regex_test.gd" $RegexTest
 
 # 2. regex_split.gd : TOOL regex_split (compagnon)
 # ---------------------------------------------------------------------------
@@ -129,8 +129,8 @@ extends RefCounted
 const PLAFOND: int = 200
 
 func run(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", ""))
-	var texte: String = String(args.get("texte", ""))
+	var motif: String = str(args.get("motif", ""))
+	var texte: String = str(args.get("texte", ""))
 	if motif == "":
 		return {"ok": false, "error": "argument motif manquant"}
 	var re: RegEx = RegEx.new()
@@ -153,7 +153,7 @@ func run(args: Dictionary) -> Dictionary:
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append(str(segments.size()) + " segment(s), " + str(separateurs.size()) + " separateur(s)" + (" (plafond atteint)" if tronque else ""))
 	for i in range(segments.size()):
-		lignes.append("  [" + str(i) + "] " + String(segments[i]))
+		lignes.append("  [" + str(i) + "] " + str(segments[i]))
 	return {"ok": true, "segments": Array(segments), "separateurs": Array(separateurs), "tronque": tronque, "resultat": "\n".join(lignes)}
 
 func self_test() -> Dictionary:
@@ -173,6 +173,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/regex_split.gd" $RegexSplit
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/regex_split.gd" $RegexSplit
 
 Write-Host "[REGEXTEST] termine." -ForegroundColor Cyan

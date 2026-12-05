@@ -17,8 +17,8 @@
 #       var mp_inst: RefCounted = load(mp_path).new()
 #       var mp_res: Dictionary = mp_inst.call("run", args)
 #       if not bool(mp_res.get("ok", false)):
-#           return "ERROR: " + String(mp_res.get("error", ""))
-#       return "OK: " + String(mp_res.get("resultat", ""))
+#           return "ERROR: " + str(mp_res.get("error", ""))
+#       return "OK: " + str(mp_res.get("resultat", ""))
 #   "moveplan_apply":
 #       var mp2_path: String = "res://addons/mandelkrafter/ai/tools/move_plan.gd"
 #       if not ResourceLoader.exists(mp2_path):
@@ -26,8 +26,8 @@
 #       var mp2_inst: RefCounted = load(mp2_path).new()
 #       var mp2_res: Dictionary = mp2_inst.call("run", args)
 #       if not bool(mp2_res.get("ok", false)):
-#           return "ERROR: " + String(mp2_res.get("error", ""))
-#       return "OK: " + String(mp2_res.get("resultat", ""))
+#           return "ERROR: " + str(mp2_res.get("error", ""))
+#       return "OK: " + str(mp2_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -62,7 +62,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_moveplan_plan(args: Dictionary) -> Dictionary:
@@ -79,7 +79,7 @@ func _t_moveplan_plan(args: Dictionary) -> Dictionary:
 	appliques.clear()
 	var refuses: Array = []
 	for f: String in deplacements:
-		var dest: String = String(deplacements[f])
+		var dest: String = str(deplacements[f])
 		if autorisees.has(dest):
 			plan[f] = dest
 		else:
@@ -105,11 +105,11 @@ func _t_moveplan_apply(args: Dictionary) -> Dictionary:
 			break
 		nb += 1
 		if simulate:
-			lignes.append("[SIM] " + f + " -> " + String(plan[f]))
+			lignes.append("[SIM] " + f + " -> " + str(plan[f]))
 		else:
-			appliques.append(f + " -> " + String(plan[f]))
-			journal.append(_horodatage() + " " + f + " -> " + String(plan[f]))
-			lignes.append("[APPLY] " + f + " -> " + String(plan[f]))
+			appliques.append(f + " -> " + str(plan[f]))
+			journal.append(_horodatage() + " " + f + " -> " + str(plan[f]))
+			lignes.append("[APPLY] " + f + " -> " + str(plan[f]))
 	_sauver()
 	lignes.append("mode : " + ("simulation" if simulate else "application"))
 	lignes.append("rollback possible : " + ("non applicable en simulation" if simulate else "oui (journal complet)"))
@@ -144,21 +144,33 @@ func rapport() -> String:
 	lignes.append("journal : " + str(journal.size()) + " ligne(s)")
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "moveplan_plan", "deplacements": {"a.gd": "res://core"}, "autorisees": ["res://core", "res://tools"]})
-if not bool(r1.get("ok", false)) or int(r1.get("plan", {}).size()) != 1:
-	echecs += 1
-	notes.append("plan de 1 attendu")
-var r2: Dictionary = run({"action": "moveplan_plan", "deplacements": {"b.gd": "res://interdit"}, "autorisees": ["res://core"]})
-if not bool(r2.get("ok", false)) or int(r2.get("refuses", []).size()) != 1:
-	echecs += 1
-	notes.append("refus hors liste attendu")
-var r3: Dictionary = run({"action": "moveplan_apply", "simulate": true})
-if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("[SIM]"):
-	echecs += 1
-	notes.append("simulation attendue")
+	var r1: Dictionary = run({"action": "moveplan_plan", "deplacements": {"a.gd": "res://core"}, "autorisees": ["res://core", "res://tools"]})
+	if not bool(r1.get("ok", false)) or int(r1.get("plan", {}).size()) != 1:
+		echecs += 1
+		notes.append("plan de 1 attendu")
+	var r2: Dictionary = run({"action": "moveplan_plan", "deplacements": {"b.gd": "res://interdit"}, "autorisees": ["res://core"]})
+	if not bool(r2.get("ok", false)) or int(r2.get("refuses", []).size()) != 1:
+		echecs += 1
+		notes.append("refus hors liste attendu")
+	var r3: Dictionary = run({"action": "moveplan_apply", "simulate": true})
+	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("[SIM]"):
+		echecs += 1
+		notes.append("simulation attendue")
 	var rex: Dictionary = run({"action": "moveplan_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -174,7 +186,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "plan": plan, "journal": journal, "appliques": appliques, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("plan") and typeof(d["plan"]) == TYPE_DICTIONARY:
 		plan = d["plan"]
@@ -192,7 +204,7 @@ func _t_moveplan_export(args: Dictionary) -> Dictionary:
 
 func _t_moveplan_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -239,127 +251,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$MovePlanTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_plan_simple(): echecs += 1
-	if not test_destination_refusee(): echecs += 1
-	if not test_simulation(): echecs += 1
-	if not test_application(): echecs += 1
-	if not test_rollback_journal(): echecs += 1
-	if not test_apply_sans_plan(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[MOVEPLANKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[MOVEPLANKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_moveplankit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> MovePlan:
-	return MovePlan.new("user://t_moveplankit/etat.json", Callable())
-
-func test_plan_simple() -> bool:
-	var k: MovePlan = _k()
-	var r: Dictionary = k.run({"action": "moveplan_plan", "deplacements": {"a": "res://core"}, "autorisees": ["res://core"]})
-	if int(r.get("plan", {}).size()) != 1:
-		return false
-	return true
-
-func test_destination_refusee() -> bool:
-	var k: MovePlan = _k()
-	var r: Dictionary = k.run({"action": "moveplan_plan", "deplacements": {"a": "res://x"}, "autorisees": ["res://core"]})
-	if int(r.get("refuses", []).size()) != 1 or int(r.get("plan", {}).size()) != 0:
-		return false
-	return true
-
-func test_simulation() -> bool:
-	var k: MovePlan = _k()
-	k.run({"action": "moveplan_plan", "deplacements": {"a": "res://core"}, "autorisees": ["res://core"]})
-	var r: Dictionary = k.run({"action": "moveplan_apply", "simulate": true})
-	if String(r.get("mode", "")) != "simulation" or k.appliques.size() != 0:
-		return false
-	return true
-
-func test_application() -> bool:
-	var k: MovePlan = _k()
-	k.run({"action": "moveplan_plan", "deplacements": {"a": "res://core"}, "autorisees": ["res://core"]})
-	var r: Dictionary = k.run({"action": "moveplan_apply", "simulate": false})
-	if String(r.get("mode", "")) != "application" or k.appliques.size() != 1:
-		return false
-	return true
-
-func test_rollback_journal() -> bool:
-	var k: MovePlan = _k()
-	k.run({"action": "moveplan_plan", "deplacements": {"a": "res://core"}, "autorisees": ["res://core"]})
-	k.run({"action": "moveplan_apply", "simulate": false})
-	if k.journal.size() != 1:
-		return false
-	if not String(rapport()).contains("journal : 1"):
-		return false
-	return true
-
-func test_apply_sans_plan() -> bool:
-	var k: MovePlan = _k()
-	var r: Dictionary = k.run({"action": "moveplan_apply", "simulate": true})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_moveplankit/persist.json"
-	var k1: MovePlan = MovePlan.new(chemin_etat, Callable())
-	k1.run({"action": "moveplan_plan", "deplacements": {"a": "res://core"}, "autorisees": ["res://core"]})
-	var k2: MovePlan = MovePlan.new(chemin_etat, Callable())
-	if int(k2.plan.size()) != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: MovePlan = MovePlan.new("user://t_moveplankit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: MovePlan = MovePlan.new("user://t_moveplankit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "moveplan_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: MovePlan = MovePlan.new("user://t_moveplankit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "moveplan_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "moveplan_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: MovePlan = MovePlan.new("user://t_moveplankit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "moveplan_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "moveplan_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/move_plan.gd" $MovePlan

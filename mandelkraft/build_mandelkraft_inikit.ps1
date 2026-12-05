@@ -74,7 +74,7 @@ func _cle_composee(section: String, cle: String) -> String: return section + "/"
 func valide(texte: String) -> bool:
 	if texte.length() > TAILLE_MAX: return false
 	for ligne in texte.split("\n"):
-		var brute: String = String(ligne).strip_edges()
+		var brute: String = str(ligne).strip_edges()
 		if brute.is_empty() or brute.begins_with(";") or brute.begins_with("#"): continue
 		if brute.begins_with("[") and brute.ends_with("]") and brute.length() >= 2: continue
 		if brute.find("=") <= 0: return false
@@ -85,7 +85,7 @@ func charge_texte(texte: String) -> int:
 	_sections = {}
 	var section: String = ""
 	for ligne in texte.split("\n"):
-		var brute: String = String(ligne).strip_edges()
+		var brute: String = str(ligne).strip_edges()
 		if brute.is_empty():
 			_lignes.append({"type": "vide"})
 		elif brute.begins_with(";") or brute.begins_with("#"):
@@ -111,7 +111,7 @@ func ini_get(section: String, cle: String, defaut: String = "") -> String:
 	if not _sections.has(section): return defaut
 	var dic: Dictionary = _sections[section]
 	if not dic.has(cle): return defaut
-	return String(dic[cle])
+	return str(dic[cle])
 func ini_set(section: String, cle: String, valeur: String) -> bool:
 	if cle.is_empty(): return false
 	if not _sections.has(section):
@@ -126,12 +126,12 @@ func ini_set(section: String, cle: String, valeur: String) -> bool:
 	return true
 func _section_dans_lignes(section: String) -> bool:
 	for l in _lignes:
-		if String(l.get("type", "")) == "section" and String(l.get("nom", "")) == section: return true
+		if str(l.get("type", "")) == "section" and str(l.get("nom", "")) == section: return true
 	return false
 func _maj_ligne(section: String, cle: String, valeur: String) -> void:
 	for i in range(_lignes.size()):
 		var l: Dictionary = _lignes[i]
-		if String(l.get("type", "")) == "cle" and String(l.get("section", "")) == section and String(l.get("cle", "")) == cle:
+		if str(l.get("type", "")) == "cle" and str(l.get("section", "")) == section and str(l.get("cle", "")) == cle:
 			l["valeur"] = valeur
 			_lignes[i] = l
 			return
@@ -141,18 +141,18 @@ func _maj_ligne(section: String, cle: String, valeur: String) -> void:
 	if section != "":
 		for i in range(_lignes.size()):
 			var l: Dictionary = _lignes[i]
-			if String(l.get("type", "")) == "section" and String(l.get("nom", "")) == section:
+			if str(l.get("type", "")) == "section" and str(l.get("nom", "")) == section:
 				index_insertion = i + 1
 				break
 	_lignes.insert(index_insertion, {"type": "cle", "section": section, "cle": cle, "valeur": valeur})
 func texte() -> String:
 	var sortie: String = ""
 	for l in _lignes:
-		var genre: String = String(l.get("type", ""))
+		var genre: String = str(l.get("type", ""))
 		if genre == "vide": sortie = sortie + "\n"
-		elif genre == "commentaire": sortie = sortie + String(l.get("texte", "")) + "\n"
-		elif genre == "section": sortie = sortie + "[" + String(l.get("nom", "")) + "]\n"
-		elif genre == "cle": sortie = sortie + String(l.get("cle", "")) + "=" + String(l.get("valeur", "")) + "\n"
+		elif genre == "commentaire": sortie = sortie + str(l.get("texte", "")) + "\n"
+		elif genre == "section": sortie = sortie + "[" + str(l.get("nom", "")) + "]\n"
+		elif genre == "cle": sortie = sortie + str(l.get("cle", "")) + "=" + str(l.get("valeur", "")) + "\n"
 	return sortie
 func sections_liste() -> Array: return _sections.keys()
 func cles_de(section: String) -> Array:
@@ -193,26 +193,26 @@ func version() -> String: return VERSION
 func actions_disponibles() -> Array:
 	var noms: Array = ["charge_texte", "get", "set", "texte", "valide", "sections_liste", "cles_de", "stats", "sauve_etat", "charge_etat", "aide", "version", "run", "self_test"]
 	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
+		noms.append(str(outil["nom"]))
 	return noms
 func ini_get_outil(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", ""))
+	var cle: String = str(args.get("cle", ""))
 	if cle.is_empty(): return {"ok": false, "resultat": "", "error": "cle vide"}
-	var valeur: String = ini_get(String(args.get("section", "")), cle, String(args.get("defaut", "")))
+	var valeur: String = ini_get(str(args.get("section", "")), cle, str(args.get("defaut", "")))
 	return {"ok": true, "resultat": valeur, "error": ""}
 func ini_set_outil(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", ""))
+	var cle: String = str(args.get("cle", ""))
 	if cle.is_empty(): return {"ok": false, "resultat": false, "error": "cle vide"}
-	var fait: bool = ini_set(String(args.get("section", "")), cle, String(args.get("valeur", "")))
+	var fait: bool = ini_set(str(args.get("section", "")), cle, str(args.get("valeur", "")))
 	return {"ok": fait, "resultat": fait, "error": ""}
 func run(action: String, args: Dictionary = {}):
 	var simples: Dictionary = {"stats": stats, "sections_liste": sections_liste, "texte": texte, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "aide": aide, "version": version, "self_test": self_test}
 	if simples.has(action): return simples[action].call()
-	if action == "charge_texte": return charge_texte(String(args.get("texte", "")))
-	if action == "get": return ini_get(String(args.get("section", "")), String(args.get("cle", "")), String(args.get("defaut", "")))
-	if action == "set": return ini_set(String(args.get("section", "")), String(args.get("cle", "")), String(args.get("valeur", "")))
-	if action == "cles_de": return cles_de(String(args.get("section", "")))
-	if action == "valide": return valide(String(args.get("texte", "")))
+	if action == "charge_texte": return charge_texte(str(args.get("texte", "")))
+	if action == "get": return ini_get(str(args.get("section", "")), str(args.get("cle", "")), str(args.get("defaut", "")))
+	if action == "set": return ini_set(str(args.get("section", "")), str(args.get("cle", "")), str(args.get("valeur", "")))
+	if action == "cles_de": return cles_de(str(args.get("section", "")))
+	if action == "valide": return valide(str(args.get("texte", "")))
 	return _dispatch_outil(action, args)
 func _dispatch_outil(action: String, args: Dictionary):
 	match action:
@@ -239,7 +239,7 @@ func test_get() -> bool:
 	frache.charge_texte("[core]\nnom=alfa\nport=80\n[reseau]\ntimeout=5\n")
 	var ok: bool = frache.ini_get("core", "nom", "z") == "alfa" and frache.ini_get("core", "port", "z") == "80"
 	ok = ok and frache.ini_get("core", "absent", "z") == "z" and frache.ini_get("absente", "nom", "z") == "z"
-	ok = ok and frache.ini_get("", "nom", "z") == "z" and String(frache.cles_de("core")[0]) == "nom"
+	ok = ok and frache.ini_get("", "nom", "z") == "z" and str(frache.cles_de("core")[0]) == "nom"
 	return ok and frache.run("get", {"section": "reseau", "cle": "timeout"}) == "5"
 func test_set() -> bool:
 	var frache = get_script().new()
@@ -253,7 +253,7 @@ func test_commentaires() -> bool:
 	var frache = get_script().new()
 	frache.charge_texte("; entete\n# remarque\n[core]\n; note interne\nnom=alfa\n\n")
 	var lignes: Array = frache._lignes
-	var ok: bool = String(lignes[0]["type"]) == "commentaire" and String(lignes[1]["type"]) == "commentaire" and String(lignes[3]["type"]) == "commentaire" and String(lignes[5]["type"]) == "vide"
+	var ok: bool = str(lignes[0]["type"]) == "commentaire" and str(lignes[1]["type"]) == "commentaire" and str(lignes[3]["type"]) == "commentaire" and str(lignes[5]["type"]) == "vide"
 	ok = ok and frache.ini_set("core", "nom", "beta") and frache.texte().find("; entete") >= 0 and frache.texte().find("# remarque") >= 0
 	return ok and frache.texte().find("; note interne") >= 0 and frache.charge_texte(frache.texte()) == 1
 func test_sections() -> bool:
@@ -282,8 +282,8 @@ func test_run() -> bool:
 	var frache = get_script().new()
 	var ok: bool = true
 	for outil in OUTILS:
-		var nom: String = String(outil["nom"])
-		var genre: String = String(outil["genre"])
+		var nom: String = str(outil["nom"])
+		var genre: String = str(outil["genre"])
 		if genre == "ecrit":
 			ok = ok and frache.run(nom, {"valeur": 1})
 		else:
@@ -291,7 +291,7 @@ func test_run() -> bool:
 			ok = ok and (resultat is Dictionary) and resultat.has("ok") and (genre != "supprime" or resultat == true) and (genre != "lit" or resultat != null)
 	var liste: Array = frache.aide()
 	var noms: Array = frache.actions_disponibles()
-	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("charge_texte") and noms.has("sauve_etat") and noms.has(String(OUTILS[0]["nom"])) and noms.has(String(OUTILS[1]["nom"]))
+	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("charge_texte") and noms.has("sauve_etat") and noms.has(str(OUTILS[0]["nom"])) and noms.has(str(OUTILS[1]["nom"]))
 	frache.charge_texte("[core]\nnom=alfa\n")
 	ok = ok and frache.run("set", {"section": "core", "cle": "nom", "valeur": "beta"}) == true and frache.run("get", {"section": "core", "cle": "nom"}) == "beta"
 	ok = ok and frache.run("valide", {"texte": "[a]\nx=1\n"}) == true and frache.run("version", {}) == "6.0"

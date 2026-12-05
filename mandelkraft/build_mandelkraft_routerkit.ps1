@@ -3,7 +3,7 @@
 #  (collision globale avec le CircuitBreaker de breakerkit, meme class_name
 #  sur ai/core et ai/net) ; test renomme tests/net_breaker_test.gd (le test
 #  de breakerkit ecrasait le notre, Write-FileUtf8 ne reecrit jamais) ;
-#  (2) backoff_policy_test : String(Array) et String(float) n existent pas,
+#  (2) backoff_policy_test : str(Array) et str(float) n existent pas,
 #  remplaces par str(). RE-COPIER ce monolithe.
 # ============================================================================
 
@@ -122,7 +122,7 @@ static func shared() -> RefCounted:
 
 func _init() -> void:
 	for k in DEFAULT_CHAINS:
-		_chains[String(k)] = (DEFAULT_CHAINS[k] as Array).duplicate()
+		_chains[str(k)] = (DEFAULT_CHAINS[k] as Array).duplicate()
 
 func register_chain(tache: String, modeles: Array) -> Dictionary:
 	var out: Dictionary = {"ok": false, "error": ""}
@@ -133,7 +133,7 @@ func register_chain(tache: String, modeles: Array) -> Dictionary:
 		out["error"] = "chaine de 1 a " + str(MAX_MODELS) + " modeles attendue"
 		return out
 	for m in modeles:
-		var nom: String = String(m)
+		var nom: String = str(m)
 		if nom.is_empty() or nom.length() > 64:
 			out["error"] = "nom de modele vide ou trop long (64 maximum)"
 			return out
@@ -163,7 +163,7 @@ func pick(tache: String, charge: int = 0) -> Dictionary:
 		degrade = true
 		rang = 1
 	while rang < (chaine as Array).size():
-		var candidat: String = String(chaine[rang])
+		var candidat: String = str(chaine[rang])
 		var cle: String = tache + "|" + candidat
 		if int(_failures.get(cle, 0)) < FAIL_LIMIT:
 			out["ok"] = true
@@ -190,8 +190,8 @@ func reset_failures(tache: String) -> int:
 	var remis: int = 0
 	var cles: Array = []
 	for k in _failures:
-		if tache.is_empty() or String(k).begins_with(tache + "|"):
-			cles.append(String(k))
+		if tache.is_empty() or str(k).begins_with(tache + "|"):
+			cles.append(str(k))
 	for k in cles:
 		_failures.erase(k)
 		remis += 1
@@ -210,7 +210,7 @@ func stats() -> Dictionary:
 			echecs_actifs += 1
 	return {"chaines": _chains.size(), "modeles": total_modeles, "echecs_actifs": echecs_actifs, "decisions": _history.size()}
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/model_router.gd" $ModelRouter
+Write-FileUtf8 "addons/mandelkrafter/ai/core/model_router.gd" $ModelRouter
 
 # ---------------------------------------------------------------------------
 # 2. tests/model_router_test.gd : 8 tests headless (aucun appel reseau).
@@ -228,8 +228,8 @@ func test_chaine_defaut() -> String:
 	var r: RefCounted = _mr()
 	var p: Dictionary = r.call("pick", "tache_inconnue", 0)
 	if not bool(p.get("ok", false)):
-		return "la chaine par defaut devrait repondre : " + String(p.get("error", ""))
-	if String(p.get("model", "")) != "qwen2.5-coder:1.5b":
+		return "la chaine par defaut devrait repondre : " + str(p.get("error", ""))
+	if str(p.get("model", "")) != "qwen2.5-coder:1.5b":
 		return "modele de tete de la chaine par defaut attendu"
 	if bool(p.get("degrade", true)):
 		return "aucune degradation attendue a charge nulle"
@@ -239,9 +239,9 @@ func test_register_et_pick() -> String:
 	var r: RefCounted = _mr()
 	var reg: Dictionary = r.call("register_chain", "code", ["modele_a", "modele_b"])
 	if not bool(reg.get("ok", false)):
-		return "enregistrement attendu ok : " + String(reg.get("error", ""))
+		return "enregistrement attendu ok : " + str(reg.get("error", ""))
 	var p: Dictionary = r.call("pick", "code", 10)
-	if not bool(p.get("ok", false)) or String(p.get("model", "")) != "modele_a":
+	if not bool(p.get("ok", false)) or str(p.get("model", "")) != "modele_a":
 		return "le modele de tete de la chaine code est attendu"
 	if int(p.get("rang", -1)) != 0:
 		return "rang 0 attendu"
@@ -266,7 +266,7 @@ func test_plafond_chaines() -> String:
 	while i < 15:
 		var reg: Dictionary = r.call("register_chain", "tache_" + str(i), ["modele_x"])
 		if not bool(reg.get("ok", false)):
-			return "les 15 chaines supplementaires devraient passer : " + String(reg.get("error", ""))
+			return "les 15 chaines supplementaires devraient passer : " + str(reg.get("error", ""))
 		i += 1
 	var trop: Dictionary = r.call("register_chain", "tache_en_trop", ["modele_x"])
 	if bool(trop.get("ok", true)):
@@ -275,7 +275,7 @@ func test_plafond_chaines() -> String:
 	if not bool(remp.get("ok", false)):
 		return "remplacer une chaine existante devrait rester possible"
 	var p: Dictionary = r.call("pick", "tache_0", 0)
-	if String(p.get("model", "")) != "modele_y":
+	if str(p.get("model", "")) != "modele_y":
 		return "la chaine remplacee devrait etre utilisee"
 	return ""
 
@@ -284,14 +284,14 @@ func test_degradation_charge() -> String:
 	r.call("register_chain", "code", ["modele_a", "modele_b", "modele_c"])
 	var p: Dictionary = r.call("pick", "code", 80)
 	if not bool(p.get("ok", false)):
-		return "pick attendu ok : " + String(p.get("error", ""))
-	if String(p.get("model", "")) != "modele_b" or not bool(p.get("degrade", false)):
+		return "pick attendu ok : " + str(p.get("error", ""))
+	if str(p.get("model", "")) != "modele_b" or not bool(p.get("degrade", false)):
 		return "a charge 80 le modele suivant est attendu (degradation)"
 	var p2: Dictionary = r.call("pick", "code", 70)
-	if String(p2.get("model", "")) != "modele_b":
+	if str(p2.get("model", "")) != "modele_b":
 		return "le seuil de degradation est attendu a 70"
 	var p3: Dictionary = r.call("pick", "code", 69)
-	if String(p3.get("model", "")) != "modele_a":
+	if str(p3.get("model", "")) != "modele_a":
 		return "a charge 69 le modele de tete est attendu"
 	return ""
 
@@ -306,7 +306,7 @@ func test_ecartement_echecs() -> String:
 	if not ecarte:
 		return "le 3e echec consecutif devrait ecarter le modele"
 	var p: Dictionary = r.call("pick", "code", 0)
-	if String(p.get("model", "")) != "modele_b":
+	if str(p.get("model", "")) != "modele_b":
 		return "le modele sain devrait etre choisi apres ecartement"
 	return ""
 
@@ -319,7 +319,7 @@ func test_reset_failures() -> String:
 	if n != 1:
 		return "1 cle d echec remise a zero attendue, obtenu : " + str(n)
 	var p: Dictionary = r.call("pick", "code", 0)
-	if String(p.get("model", "")) != "modele_a":
+	if str(p.get("model", "")) != "modele_a":
 		return "le modele devrait revenir en tete apres reset"
 	return ""
 
@@ -341,7 +341,7 @@ func test_history_et_stats() -> String:
 		return "3 decisions attendues dans les stats"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/model_router_test.gd" $ModelRouterTest
+Write-FileUtf8 "tests/model_router_test.gd" $ModelRouterTest
 # ---------------------------------------------------------------------------
 # 3. backoff_policy.gd : replis exponentiels (class_name BackoffPolicy)
 # ---------------------------------------------------------------------------
@@ -426,7 +426,7 @@ func ajoute_jitter(delais: Array, graine: int) -> Array:
 func report(essais_max: int, delai_initial_ms: int, delai_max_ms: int) -> String:
 	return "backoff : " + String.num(essais_max) + " essai(s) max, " + String.num(delai_initial_ms) + " ms initial, plafond " + String.num(delai_max_ms) + " ms"
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/backoff_policy.gd" $BackoffPolicy
+Write-FileUtf8 "addons/mandelkrafter/ai/net/backoff_policy.gd" $BackoffPolicy
 
 # ---------------------------------------------------------------------------
 # 4. tests/backoff_policy_test.gd : 8 tests headless (aucun reseau).
@@ -546,14 +546,14 @@ func run_all() -> Dictionary:
 	var passes: int = 0
 	var echecs: Array = []
 	for t: Array in tests:
-		var r: String = String(t[1].call())
+		var r: String = str(t[1].call())
 		if r == "":
 			passes += 1
 		else:
-			echecs.append(String(t[0]) + " : " + r)
+			echecs.append(str(t[0]) + " : " + r)
 	return {"total": tests.size(), "passes": passes, "echecs": echecs.size(), "echoues": echecs}
 '@
-Write-FileUtf8 "$TargetDir/tests/backoff_policy_test.gd" $BackoffPolicyTest
+Write-FileUtf8 "tests/backoff_policy_test.gd" $BackoffPolicyTest
 
 # ---------------------------------------------------------------------------
 # 5. rate_limiter.gd : quotas a fenetre glissante (class_name RateLimiter)
@@ -675,11 +675,11 @@ func report() -> String:
 		return "quotas : aucune categorie configuree."
 	var lignes: Array = []
 	for c in categories():
-		var u: Dictionary = usage(String(c))
-		lignes.append(String(c) + " : " + str(int(u.get("minute", 0))) + "/" + str(int(u.get("max_minute", 0))) + " par minute, " + str(int(u.get("heure", 0))) + "/" + str(int(u.get("max_heure", 0))) + " par heure")
+		var u: Dictionary = usage(str(c))
+		lignes.append(str(c) + " : " + str(int(u.get("minute", 0))) + "/" + str(int(u.get("max_minute", 0))) + " par minute, " + str(int(u.get("heure", 0))) + "/" + str(int(u.get("max_heure", 0))) + " par heure")
 	return "quotas : " + " ; ".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/rate_limiter.gd" $RateLimiter
+Write-FileUtf8 "addons/mandelkrafter/ai/core/rate_limiter.gd" $RateLimiter
 
 # ---------------------------------------------------------------------------
 # 6. rate_limiter_test.gd : 8 tests headless
@@ -720,7 +720,7 @@ func test_quota_minute() -> String:
 	var a3: Dictionary = r.call("allow", "cloud")
 	if bool(a3.get("ok", true)):
 		return "le 3e appel dans la minute devrait etre refuse"
-	if not String(a3.get("error", "")).contains("minute"):
+	if not str(a3.get("error", "")).contains("minute"):
 		return "l erreur devrait mentionner le quota minute"
 	return ""
 
@@ -747,7 +747,7 @@ func test_quota_heure() -> String:
 	var a3: Dictionary = r.call("allow", "export")
 	if bool(a3.get("ok", true)):
 		return "le 3e appel de l heure devrait etre refuse"
-	if not String(a3.get("error", "")).contains("heure"):
+	if not str(a3.get("error", "")).contains("heure"):
 		return "l erreur devrait mentionner le quota heure"
 	return ""
 
@@ -786,14 +786,14 @@ func test_categories_et_report() -> String:
 	r.call("configure", "b", 5, 5)
 	r.call("configure", "a", 5, 5)
 	var cats: Array = r.call("categories")
-	if cats.size() != 2 or String(cats[0]) != "a":
+	if cats.size() != 2 or str(cats[0]) != "a":
 		return "les categories devraient etre triees"
-	var texte: String = String(r.call("report"))
+	var texte: String = str(r.call("report"))
 	if texte.is_empty() or not texte.contains("a :"):
 		return "un rapport lisible est attendu"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/rate_limiter_test.gd" $RateLimiterTest
+Write-FileUtf8 "tests/rate_limiter_test.gd" $RateLimiterTest
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_llmkit.ps1 (contenu byte-exact, v6.42) ---
 # 1. OllamaClient (streaming + liaison processus ollama). Durcissement
@@ -968,7 +968,7 @@ func generate_completion(prompt_id: String, prompt: String, model: String = "") 
 	if model != "":
 		chosen = model
 	var parsed: Array = _parse_host()
-	var host_name: String = String(parsed[0])
+	var host_name: String = str(parsed[0])
 	var host_port: int = int(parsed[1])
 	_http = HTTPClient.new()
 	var err: int = _http.connect_to_host(host_name, host_port)
@@ -1077,7 +1077,7 @@ func _parse_stream_line(line: String) -> void:
 	var parsed: Variant = json.data
 	if parsed is Dictionary:
 		data = parsed
-	var token: String = String(data.get("response", ""))
+	var token: String = str(data.get("response", ""))
 	if token != "":
 		_full += token
 		token_received.emit(_prompt_id, token)
@@ -1152,10 +1152,10 @@ func _on_models_done(_result: int, code: int, _headers: PackedStringArray, body:
 	var models: Array = data.get("models", [])
 	for m in models:
 		var md: Dictionary = m
-		names.append(String(md.get("name", "")))
+		names.append(str(md.get("name", "")))
 	models_listed.emit(names)
 '@
-$OllamaClientPath = "$TargetDir/servers/ollama/ollama_client.gd"
+$OllamaClientPath = "servers/ollama/ollama_client.gd"
 if ((Test-Path -LiteralPath $OllamaClientPath) -and -not ([System.IO.File]::ReadAllText($OllamaClientPath).Contains("deja lance par le projet"))) {
     $__DirE = Split-Path -Parent $OllamaClientPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($OllamaClient -and -not $OllamaClient.EndsWith("`n")) { $OllamaClient = $OllamaClient + "`n" }; [System.IO.File]::WriteAllText($OllamaClientPath, $OllamaClient, $Utf8NoBom)
     Write-Host "obsolete, mise a jour v6.4.2 : $OllamaClientPath" -ForegroundColor Yellow
@@ -1281,12 +1281,12 @@ func _on_done(_result: int, code: int, _headers: PackedStringArray, body: Packed
 		var parts: Array = content.get("parts", [])
 		if parts.size() > 0:
 			var part: Dictionary = parts[0]
-			text_out = String(part.get("text", ""))
+			text_out = str(part.get("text", ""))
 	state_changed.emit(true, "saga en ligne")
 	token_received.emit(_prompt_id, text_out)
 	response_received.emit(_prompt_id, text_out)
 '@
-Write-FileUtf8 "$TargetDir/servers/llm/saga_client.gd" $SagaClient
+Write-FileUtf8 "servers/llm/saga_client.gd" $SagaClient
 
 # ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
@@ -1459,7 +1459,7 @@ func _consume(chunk: PackedByteArray) -> void:
 		var info: Dictionary = parse_sse_line(line)
 		if not bool(info.get("valid", false)):
 			continue
-		var delta: String = String(info.get("text", ""))
+		var delta: String = str(info.get("text", ""))
 		if delta != "":
 			_full += delta
 			token_received.emit(_prompt_id, delta)
@@ -1492,7 +1492,7 @@ func parse_sse_line(line: String) -> Dictionary:
 		var cval: Variant = candidates[0]
 		if cval is Dictionary:
 			cand = cval
-			var finish: String = String(cand.get("finishReason", ""))
+			var finish: String = str(cand.get("finishReason", ""))
 			if finish != "":
 				done = true
 			var content: Dictionary = {}
@@ -1504,7 +1504,7 @@ func parse_sse_line(line: String) -> Dictionary:
 					var part: Dictionary = {}
 					if p is Dictionary:
 						part = p
-						delta += String(part.get("text", ""))
+						delta += str(part.get("text", ""))
 	return {"valid": true, "text": delta, "done": done}
 
 func _flush_buffer() -> void:
@@ -1514,7 +1514,7 @@ func _flush_buffer() -> void:
 	_buffer = PackedByteArray()
 	var info: Dictionary = parse_sse_line(text)
 	if bool(info.get("valid", false)):
-		var delta: String = String(info.get("text", ""))
+		var delta: String = str(info.get("text", ""))
 		if delta != "":
 			_full += delta
 			token_received.emit(_prompt_id, delta)
@@ -1537,7 +1537,7 @@ func _fail(msg: String) -> void:
 	state_changed.emit(false, msg)
 	error_occurred.emit(msg)
 '@
-Write-FileUtf8 "$TargetDir/servers/llm/saga_stream.gd" $SagaStream
+Write-FileUtf8 "servers/llm/saga_stream.gd" $SagaStream
 
 # ---------------------------------------------------------------------------
 # 4. Tests du parseur sse (res://tests/saga_stream_test.gd)
@@ -1553,7 +1553,7 @@ var errors: Array = []
 
 func _noter_erreur(msg: String) -> void:
 	## recepteur nomme du signal error_occurred (jamais de lambda).
-	errors.append(String(msg))
+	errors.append(str(msg))
 
 func _make_client() -> Node:
 	var script: GDScript = load("res://servers/llm/saga_stream.gd")
@@ -1569,8 +1569,8 @@ func test_sse_delta_texte() -> String:
 	var info: Dictionary = client.parse_sse_line(line)
 	if not bool(info.get("valid", false)):
 		return "une ligne sse correcte devrait etre valide"
-	if String(info.get("text", "")) != "bonjour":
-		return "delta attendu bonjour, obtenu : " + String(info.get("text", ""))
+	if str(info.get("text", "")) != "bonjour":
+		return "delta attendu bonjour, obtenu : " + str(info.get("text", ""))
 	return ""
 
 func test_sse_fin_de_generation() -> String:
@@ -1581,7 +1581,7 @@ func test_sse_fin_de_generation() -> String:
 	var info: Dictionary = client.parse_sse_line(line)
 	if not bool(info.get("done", false)):
 		return "un fragment avec finishReason devrait marquer la fin"
-	if String(info.get("text", "")) != "ok":
+	if str(info.get("text", "")) != "ok":
 		return "le texte du fragment final devrait etre conserve"
 	return ""
 
@@ -1603,8 +1603,8 @@ func test_sse_fragment_multiparts() -> String:
 		return "saga_stream.gd introuvable"
 	var line: String = "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"a\"},{\"text\":\"b\"}]}}]}"
 	var info: Dictionary = client.parse_sse_line(line)
-	if String(info.get("text", "")) != "ab":
-		return "les parts multiples devraient se concatener, obtenu : " + String(info.get("text", ""))
+	if str(info.get("text", "")) != "ab":
+		return "les parts multiples devraient se concatener, obtenu : " + str(info.get("text", ""))
 	return ""
 
 func test_chemin_requete_sse() -> String:
@@ -1632,12 +1632,12 @@ func test_cle_absente_refusee() -> String:
 	client.generate_completion("t_cle", "coucou")
 	if errors.is_empty():
 		return "une cle absente devrait emettre error_occurred"
-	var msg: String = String(errors[0])
+	var msg: String = str(errors[0])
 	if not msg.contains("cle"):
 		return "le message d erreur devrait mentionner la cle : " + msg
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/saga_stream_test.gd" $SagaStreamTest
+Write-FileUtf8 "tests/saga_stream_test.gd" $SagaStreamTest
 
 # ---------------------------------------------------------------------------
 # 5. Bascule idempotente de l autoload SagaClient vers la version en flux.
@@ -1645,7 +1645,7 @@ Write-FileUtf8 "$TargetDir/tests/saga_stream_test.gd" $SagaStreamTest
 #    s applique que si l ancienne cible est presente. reversibilite : sans
 #    ce monolithe, la base restaure saga_client.gd (non flux).
 # ---------------------------------------------------------------------------
-$ProjectPath = "$TargetDir/project.godot"
+$ProjectPath = "project.godot"
 if (Test-Path -LiteralPath $ProjectPath) {
     $Cfg = [System.IO.File]::ReadAllText($ProjectPath)
     if ($Cfg -match 'SagaClient="\*res://servers/llm/saga_client\.gd"') {
@@ -1734,7 +1734,7 @@ func attendre_suggeree() -> float:
 		return 1.0
 	return (1.0 - jetons) / remplissage_par_seconde
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/retry_budget.gd" $RetryBudget
+Write-FileUtf8 "addons/mandelkrafter/ai/net/retry_budget.gd" $RetryBudget
 
 # ---------------------------------------------------------------------------
 # 9. retry_budget_test.gd : 7 tests headless
@@ -1900,7 +1900,7 @@ func _ouvrir() -> void:
 	echecs = seuil
 	_ouvert_a = int(_horloge.call())
 '@
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/circuit_breaker.gd" $CircuitBreaker
+Write-FileUtf8 "addons/mandelkrafter/ai/net/circuit_breaker.gd" $CircuitBreaker
 
 # ---------------------------------------------------------------------------
 # 9. net_breaker_test.gd : 7 tests headless (NetBreaker, renomme v6.52)
@@ -1925,7 +1925,7 @@ func test_ferme_autorise() -> String:
 	var cb: RefCounted = _cb(3, 60)
 	if not bool(cb.call("autorise")):
 		return "un coupe-circuit neuf devrait autoriser"
-	if String(cb.get("etat")) != "ferme":
+	if str(cb.get("etat")) != "ferme":
 		return "etat initial attendu : ferme"
 	return ""
 
@@ -1938,7 +1938,7 @@ func test_ouverture_apres_seuil() -> String:
 	cb.call("echec")
 	if bool(cb.call("autorise")):
 		return "3 echecs devraient ouvrir le circuit"
-	if String(cb.get("etat")) != "ouvert":
+	if str(cb.get("etat")) != "ouvert":
 		return "etat attendu : ouvert"
 	return ""
 
@@ -1950,7 +1950,7 @@ func test_sonde_apres_repos() -> String:
 	_t += 60
 	if not bool(cb.call("autorise")):
 		return "apres le repos, une sonde devrait etre autorisee"
-	if String(cb.get("etat")) != "mi_ouvert":
+	if str(cb.get("etat")) != "mi_ouvert":
 		return "etat attendu : mi_ouvert"
 	return ""
 
@@ -1960,7 +1960,7 @@ func test_succes_referme() -> String:
 	_t += 60
 	cb.call("autorise")
 	cb.call("succes")
-	if String(cb.get("etat")) != "ferme":
+	if str(cb.get("etat")) != "ferme":
 		return "un succes en mi_ouvert devrait refermer"
 	if int(cb.get("echecs")) != 0:
 		return "le compteur d echecs devrait etre remis a zero"
@@ -1972,7 +1972,7 @@ func test_echec_en_sonde_rouvre() -> String:
 	_t += 60
 	cb.call("autorise")
 	cb.call("echec")
-	if String(cb.get("etat")) != "ouvert":
+	if str(cb.get("etat")) != "ouvert":
 		return "un echec en mi_ouvert devrait rouvrir"
 	if bool(cb.call("autorise")):
 		return "le circuit rouvert devrait refuser"
@@ -1985,7 +1985,7 @@ func test_succes_reset_compteur() -> String:
 	cb.call("succes")
 	cb.call("echec")
 	cb.call("echec")
-	if String(cb.get("etat")) == "ouvert":
+	if str(cb.get("etat")) == "ouvert":
 		return "apres un succes, 2 nouveaux echecs ne devraient pas suffire"
 	return ""
 
@@ -1997,9 +1997,9 @@ func test_clamp_seuil() -> String:
 		return "le repos devrait etre borne a 1 seconde minimum"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/net_breaker_test.gd" $CircuitBreakerTest
+Write-FileUtf8 "tests/net_breaker_test.gd" $CircuitBreakerTest
 
-Write-FileUtf8 "$TargetDir/tests/retry_budget_test.gd" $RetryBudgetTest
+Write-FileUtf8 "tests/retry_budget_test.gd" $RetryBudgetTest
 
 # 7. verification du monolithe
 # ---------------------------------------------------------------------------

@@ -119,7 +119,7 @@ func vers_dico() -> Dictionary:
 
 func charger_dico(d: Dictionary) -> bool:
 	## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
-	if String(d.get("marqueur", "")) != "v6-50":
+	if str(d.get("marqueur", "")) != "v6-50":
 		return false
 	var v: Variant = d.get("_temps", null)
 	if typeof(v) != TYPE_ARRAY and typeof(v) != TYPE_PACKED_FLOAT64_ARRAY:
@@ -245,7 +245,7 @@ func test_reset() -> String:
 func test_rapport() -> String:
 	var f: FrameBudget = _f()
 	f.enregistrer(5.0)
-	if String(f.rapport()).find("sain true") < 0:
+	if str(f.rapport()).find("sain true") < 0:
 		return "le rapport devrait donner le verdict sain"
 	return ""
 '@

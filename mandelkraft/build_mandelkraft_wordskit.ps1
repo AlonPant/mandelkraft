@@ -17,8 +17,8 @@
 #        var nw: RefCounted = load(nw_path).new()
 #        var nw_res: Dictionary = nw.call("run", args)
 #        if not bool(nw_res.get("ok", false)):
-#            return "ERROR: " + String(nw_res.get("error", ""))
-#        return "OK: " + String(nw_res.get("resultat", ""))
+#            return "ERROR: " + str(nw_res.get("error", ""))
+#        return "OK: " + str(nw_res.get("resultat", ""))
 #    "initials": (même pattern avec addons/mandelkrafter/ai/tools/initials.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -97,7 +97,7 @@ func _soixante(n: int) -> String:
 		var dizaines: int = n / 10
 		var unite: int = n % 10
 		var base: PackedStringArray = ["", "", "vingt", "trente", "quarante", "cinquante", "soixante"]
-		var s: String = String(base[dizaines])
+		var s: String = str(base[dizaines])
 		if unite == 0:
 			return s
 		if unite == 1:
@@ -147,9 +147,9 @@ func self_test() -> Dictionary:
 	var cas: Array = [[0, "zero"], [15, "quinze"], [21, "vingt-et-un"], [70, "soixante-dix"], [71, "soixante-et-onze"], [80, "quatre-vingts"], [81, "quatre-vingt-un"], [90, "quatre-vingt-dix"], [100, "cent"], [200, "deux cents"], [201, "deux cent un"], [1000, "mille"], [2000, "deux mille"], [732567, "sept cent trente-deux mille cinq cent soixante-sept"]]
 	for c in cas:
 		var r: Dictionary = run({"n": int((c as Array)[0])})
-		if String(r.get("lettres", "")) != String((c as Array)[1]):
+		if str(r.get("lettres", "")) != str((c as Array)[1]):
 			echecs += 1
-			notes.append(str((c as Array)[0]) + " : attendu '" + String((c as Array)[1]) + "', obtenu '" + String(r.get("lettres", "")) + "'")
+			notes.append(str((c as Array)[0]) + " : attendu '" + str((c as Array)[1]) + "', obtenu '" + str(r.get("lettres", "")) + "'")
 	var e1: Dictionary = run({"n": 1000000000})
 	if bool(e1.get("ok", true)):
 		echecs += 1
@@ -157,7 +157,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 2, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(2 - echecs) + "/2 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/num2words.gd" $Num2Words
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/num2words.gd" $Num2Words
 
 # 2. initials.gd : TOOL initials (compagnon)
 # ---------------------------------------------------------------------------
@@ -172,11 +172,11 @@ const ACCENTS: Dictionary = {"A": "A", "C": "C", "E": "E", "I": "I", "N": "N", "
 
 func _replie(c: String) -> String:
 	if ACCENTS.has(c):
-		return String(ACCENTS[c])
+		return str(ACCENTS[c])
 	return c
 
 func run(args: Dictionary) -> Dictionary:
-	var phrase: String = String(args.get("phrase", "")).strip_edges()
+	var phrase: String = str(args.get("phrase", "")).strip_edges()
 	if phrase == "":
 		return {"ok": false, "error": "argument phrase requis"}
 	var mots: PackedStringArray = phrase.split(" ", false)
@@ -184,7 +184,7 @@ func run(args: Dictionary) -> Dictionary:
 		return {"ok": false, "error": "plafond de 20 mots depasse"}
 	var sigle: String = ""
 	for mot in mots:
-		var m: String = String(mot)
+		var m: String = str(mot)
 		var c: String = m.substr(0, 1).to_upper()
 		sigle += _replie(c)
 	if sigle.length() > 12:
@@ -195,13 +195,13 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var r: Dictionary = run({"phrase": "jules man"})
-	if String(r.get("sigle", "")) != "JM":
+	if str(r.get("sigle", "")) != "JM":
 		echecs += 1
-		notes.append("attendu JM, obtenu " + String(r.get("sigle", "")))
+		notes.append("attendu JM, obtenu " + str(r.get("sigle", "")))
 	var r2: Dictionary = run({"phrase": "Mandelkraft Outil Interne"})
-	if String(r2.get("sigle", "")) != "MOI":
+	if str(r2.get("sigle", "")) != "MOI":
 		echecs += 1
-		notes.append("attendu MOI, obtenu " + String(r2.get("sigle", "")))
+		notes.append("attendu MOI, obtenu " + str(r2.get("sigle", "")))
 	var e1: Dictionary = run({"phrase": ""})
 	if bool(e1.get("ok", true)):
 		echecs += 1
@@ -209,6 +209,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/initials.gd" $Initials
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/initials.gd" $Initials
 
 Write-Host "[WORDSKIT] termine." -ForegroundColor Cyan

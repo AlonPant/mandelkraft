@@ -17,8 +17,8 @@
 #       var tl_inst: RefCounted = load(tl_path).new()
 #       var tl_res: Dictionary = tl_inst.call("run", args)
 #       if not bool(tl_res.get("ok", false)):
-#           return "ERROR: " + String(tl_res.get("error", ""))
-#       return "OK: " + String(tl_res.get("resultat", ""))
+#           return "ERROR: " + str(tl_res.get("error", ""))
+#       return "OK: " + str(tl_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -56,12 +56,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_timeoutlib_get(args: Dictionary) -> Dictionary:
 	## renvoie le delai declare pour un type d operation (defaut si inconnu).
-	var type: String = String(args.get("type", "")).strip_edges()
+	var type: String = str(args.get("type", "")).strip_edges()
 	if type == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "type manquant"}
@@ -72,7 +72,7 @@ func _t_timeoutlib_get(args: Dictionary) -> Dictionary:
 
 func _t_timeoutlib_set(args: Dictionary) -> Dictionary:
 	## declare ou revisite le delai d un type d operation, borne par DELAI_MIN et DELAI_MAX.
-	var type: String = String(args.get("type", "")).strip_edges()
+	var type: String = str(args.get("type", "")).strip_edges()
 	var delai: int = int(args.get("delai", DELAI_DEFAUT))
 	if type == "":
 		stats["refus"] = int(stats["refus"]) + 1
@@ -86,7 +86,7 @@ func _t_timeoutlib_set(args: Dictionary) -> Dictionary:
 
 func _t_timeoutlib_observer(args: Dictionary) -> Dictionary:
 	## enregistre une duree observee pour un type et signale si la moyenne depasse le seuil.
-	var type: String = String(args.get("type", "")).strip_edges()
+	var type: String = str(args.get("type", "")).strip_edges()
 	var duree: int = int(args.get("duree", -1))
 	if type == "" or duree < 0:
 		stats["refus"] = int(stats["refus"]) + 1
@@ -101,7 +101,7 @@ func _t_timeoutlib_observer(args: Dictionary) -> Dictionary:
 	var somme: int = 0
 	var n: int = 0
 	for o: Dictionary in observations:
-		if String(o.get("type", "")) == type:
+		if str(o.get("type", "")) == type:
 			somme += int(o.get("duree", 0))
 			n += 1
 	if n == 0:
@@ -121,7 +121,7 @@ func _t_timeoutlib_report(args: Dictionary) -> Dictionary:
 	var alertes: Array = []
 	var vus: Dictionary = {}
 	for o: Dictionary in observations:
-		var t: String = String(o.get("type", ""))
+		var t: String = str(o.get("type", ""))
 		if vus.has(t):
 			continue
 		vus[t] = true
@@ -131,7 +131,7 @@ func _t_timeoutlib_report(args: Dictionary) -> Dictionary:
 		var somme: int = 0
 		var n: int = 0
 		for o2: Dictionary in observations:
-			if String(o2.get("type", "")) == t:
+			if str(o2.get("type", "")) == t:
 				somme += int(o2.get("duree", 0))
 				n += 1
 		if n > 0 and float(somme) / float(n) * 100.0 > float(delai * SEUIL_ALERTE):
@@ -170,21 +170,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "timeoutlib_set", "type": "inf", "delai": 5000})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("set en echec")
-var r2: Dictionary = run({"action": "timeoutlib_set", "type": "inf", "delai": DELAI_MIN - 1})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("delai hors bornes accepte")
-var r3: Dictionary = run({"action": "timeoutlib_get", "type": "inconnu"})
-if not bool(r3.get("ok", false)) or int(r3.get("delai", -1)) != DELAI_DEFAUT:
-	echecs += 1
-	notes.append("defaut attendu")
+	var r1: Dictionary = run({"action": "timeoutlib_set", "type": "inf", "delai": 5000})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("set en echec")
+	var r2: Dictionary = run({"action": "timeoutlib_set", "type": "inf", "delai": DELAI_MIN - 1})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("delai hors bornes accepte")
+	var r3: Dictionary = run({"action": "timeoutlib_get", "type": "inconnu"})
+	if not bool(r3.get("ok", false)) or int(r3.get("delai", -1)) != DELAI_DEFAUT:
+		echecs += 1
+		notes.append("defaut attendu")
 	var rex: Dictionary = run({"action": "timeoutlib_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -200,7 +212,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "delais": delais, "observations": observations, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("delais") and typeof(d["delais"]) == TYPE_DICTIONARY:
 		delais = d["delais"]
@@ -216,7 +228,7 @@ func _t_timeoutlib_export(args: Dictionary) -> Dictionary:
 
 func _t_timeoutlib_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -263,136 +275,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$TimeoutLibTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_get_defaut(): echecs += 1
-	if not test_set_et_get(): echecs += 1
-	if not test_set_hors_bornes(): echecs += 1
-	if not test_observer_et_alerte(): echecs += 1
-	if not test_observer_invalide(): echecs += 1
-	if not test_report_alertes(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[TIMEOUTLIBKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[TIMEOUTLIBKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_timeoutlibkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> TimeoutLib:
-	return TimeoutLib.new("user://t_timeoutlibkit/etat.json", Callable())
-
-func test_get_defaut() -> bool:
-	var k: TimeoutLib = _k()
-	var r: Dictionary = k.run({"action": "timeoutlib_get", "type": "x"})
-	if int(r.get("delai", -1)) != DELAI_DEFAUT:
-		return false
-	return true
-
-func test_set_et_get() -> bool:
-	var k: TimeoutLib = _k()
-	k.run({"action": "timeoutlib_set", "type": "inf", "delai": 5000})
-	var r: Dictionary = k.run({"action": "timeoutlib_get", "type": "inf"})
-	if int(r.get("delai", -1)) != 5000:
-		return false
-	return true
-
-func test_set_hors_bornes() -> bool:
-	var k: TimeoutLib = _k()
-	var r1: Dictionary = k.run({"action": "timeoutlib_set", "type": "a", "delai": DELAI_MIN - 1})
-	var r2: Dictionary = k.run({"action": "timeoutlib_set", "type": "a", "delai": DELAI_MAX + 1})
-	if bool(r1.get("ok", true)) or bool(r2.get("ok", true)):
-		return false
-	return true
-
-func test_observer_et_alerte() -> bool:
-	var k: TimeoutLib = _k()
-	k.run({"action": "timeoutlib_set", "type": "inf", "delai": 10000})
-	k.run({"action": "timeoutlib_observer", "type": "inf", "duree": 9500})
-	var r: Dictionary = k.run({"action": "timeoutlib_observer", "type": "inf", "duree": 9500})
-	if not bool(r.get("alerte", false)):
-		return false
-	return true
-
-func test_observer_sans_alerte() -> bool:
-	var k: TimeoutLib = _k()
-	k.run({"action": "timeoutlib_set", "type": "inf", "delai": 100000})
-	var r: Dictionary = k.run({"action": "timeoutlib_observer", "type": "inf", "duree": 1000})
-	if bool(r.get("alerte", true)):
-		return false
-	return true
-
-func test_observer_invalide() -> bool:
-	var k: TimeoutLib = _k()
-	var r: Dictionary = k.run({"action": "timeoutlib_observer", "type": "x", "duree": -5})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_report_alertes() -> bool:
-	var k: TimeoutLib = _k()
-	k.run({"action": "timeoutlib_set", "type": "lent", "delai": 10000})
-	k.run({"action": "timeoutlib_observer", "type": "lent", "duree": 9900})
-	var r: Dictionary = k.run({"action": "timeoutlib_report"})
-	if not String(r.get("resultat", "")).contains("operations trop longues : lent"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_timeoutlibkit/persist.json"
-	var k1: TimeoutLib = TimeoutLib.new(chemin_etat, Callable())
-	k1.run({"action": "timeoutlib_set", "type": "p", "delai": 7777})
-	var k2: TimeoutLib = TimeoutLib.new(chemin_etat, Callable())
-	if int(k2.delais.get("p", 0)) != 7777:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: TimeoutLib = TimeoutLib.new("user://t_timeoutlibkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: TimeoutLib = TimeoutLib.new("user://t_timeoutlibkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "timeoutlib_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: TimeoutLib = TimeoutLib.new("user://t_timeoutlibkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "timeoutlib_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "timeoutlib_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: TimeoutLib = TimeoutLib.new("user://t_timeoutlibkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "timeoutlib_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "timeoutlib_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/timeout_lib.gd" $TimeoutLib

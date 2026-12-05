@@ -17,8 +17,8 @@
 #        var pg: RefCounted = load(pg_path).new()
 #        var pg_res: Dictionary = pg.call("run", args)
 #        if not bool(pg_res.get("ok", false)):
-#            return "ERROR: " + String(pg_res.get("error", ""))
-#        return "OK: " + String(pg_res.get("resultat", ""))
+#            return "ERROR: " + str(pg_res.get("error", ""))
+#        return "OK: " + str(pg_res.get("resultat", ""))
 #    "pass_audit": (même pattern avec addons/mandelkrafter/ai/tools/secret_audit.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -82,7 +82,7 @@ func _force(bits: float) -> String:
 	return "tres forte"
 
 func run(args: Dictionary) -> Dictionary:
-	var mode: String = String(args.get("mode", "alea"))
+	var mode: String = str(args.get("mode", "alea"))
 	var crypto: Crypto = Crypto.new()
 	match mode:
 		"pin":
@@ -94,7 +94,7 @@ func run(args: Dictionary) -> Dictionary:
 			return {"ok": true, "mot_de_passe": pin, "entropie_bits": snappedf(bits_p, 0.1), "resultat": pin + " (pin " + str(lp) + " chiffres, " + _force(bits_p) + ")"}
 		"phrase":
 			var n_mots: int = clampi(int(args.get("mots", 4)), 3, 12)
-			var separateur: String = String(args.get("separateur", "-"))
+			var separateur: String = str(args.get("separateur", "-"))
 			var liste: PackedStringArray = MOTS.split(",")
 			var chois: PackedStringArray = PackedStringArray()
 			for _i in range(n_mots):
@@ -104,10 +104,10 @@ func run(args: Dictionary) -> Dictionary:
 			return {"ok": true, "mot_de_passe": phrase, "entropie_bits": snappedf(bits_f, 0.1), "resultat": phrase + " (" + str(n_mots) + " mots, " + _force(bits_f) + ")"}
 		"alea":
 			var longueur: int = clampi(int(args.get("longueur", args.get("n", 16))), 8, 128)
-			var avec_maj: bool = String(args.get("maj", "1")) != "0"
-			var avec_chiffres: bool = String(args.get("chiffres", "1")) != "0"
-			var avec_symboles: bool = String(args.get("symboles", "1")) != "0"
-			var sans_ambigus: bool = String(args.get("sans_ambigus", "0")) == "1"
+			var avec_maj: bool = str(args.get("maj", "1")) != "0"
+			var avec_chiffres: bool = str(args.get("chiffres", "1")) != "0"
+			var avec_symboles: bool = str(args.get("symboles", "1")) != "0"
+			var sans_ambigus: bool = str(args.get("sans_ambigus", "0")) == "1"
 			var classes: Array = [MINUSCULES]
 			if avec_maj:
 				classes.append(MAJUSCULES)
@@ -117,7 +117,7 @@ func run(args: Dictionary) -> Dictionary:
 				classes.append(SYMBOLES)
 			var jeux: Array = []
 			for j_v in classes:
-				var jeu: String = String(j_v)
+				var jeu: String = str(j_v)
 				if sans_ambigus:
 					var filtre: String = ""
 					for c in jeu:
@@ -129,10 +129,10 @@ func run(args: Dictionary) -> Dictionary:
 				jeux.append(jeu)
 			var tous: String = ""
 			for j2_v in jeux:
-				tous += String(j2_v)
+				tous += str(j2_v)
 			var mot: String = ""
 			for j3_v in jeux:
-				var jeu_k: String = String(j3_v)
+				var jeu_k: String = str(j3_v)
 				mot += jeu_k[crypto.generate_random_bytes(1)[0] % jeu_k.length()]
 			while mot.length() < longueur:
 				mot += tous[crypto.generate_random_bytes(1)[0] % tous.length()]
@@ -154,11 +154,11 @@ func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	var a1: Dictionary = run({"longueur": 24})
-	if String(a1.get("mot_de_passe", "")).length() != 24:
+	if str(a1.get("mot_de_passe", "")).length() != 24:
 		echecs += 1
 		notes.append("alea : longueur non respectee")
 	var p1: Dictionary = run({"mode": "pin", "longueur": 8})
-	var pin: String = String(p1.get("mot_de_passe", ""))
+	var pin: String = str(p1.get("mot_de_passe", ""))
 	if pin.length() != 8:
 		echecs += 1
 		notes.append("pin : longueur non respectee")
@@ -168,17 +168,17 @@ func self_test() -> Dictionary:
 			notes.append("pin : caractere non chiffre")
 			break
 	var ph1: Dictionary = run({"mode": "phrase", "mots": 5})
-	if String(ph1.get("mot_de_passe", "")).split("-").size() != 5:
+	if str(ph1.get("mot_de_passe", "")).split("-").size() != 5:
 		echecs += 1
 		notes.append("phrase : mauvais nombre de mots")
 	var s1: Dictionary = run({"longueur": 32, "sans_ambigus": "1"})
-	var mot_s: String = String(s1.get("mot_de_passe", ""))
+	var mot_s: String = str(s1.get("mot_de_passe", ""))
 	for c_s in mot_s:
 		if AMBIGUS.contains(c_s):
 			echecs += 1
 			notes.append("sans_ambigus : caractere ambigu present")
 			break
-	if float(a1.get("entropie_bits", 0.0)) <= 0.0 or String(a1.get("resultat", "")) == "":
+	if float(a1.get("entropie_bits", 0.0)) <= 0.0 or str(a1.get("resultat", "")) == "":
 		echecs += 1
 		notes.append("entropie ou resultat manquant")
 	var mauvais: Dictionary = run({"mode": "inconnu"})
@@ -188,7 +188,7 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/pass_gen.gd" $PassGen
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/pass_gen.gd" $PassGen
 
 # 2. secret_audit.gd : TOOL pass_audit (compagnon v3.0)
 # ---------------------------------------------------------------------------
@@ -230,7 +230,7 @@ func _charset(classes: Dictionary) -> int:
 	return n
 
 func run(args: Dictionary) -> Dictionary:
-	var secret: String = String(args.get("secret", args.get("mot_de_passe", "")))
+	var secret: String = str(args.get("secret", args.get("mot_de_passe", "")))
 	if secret == "":
 		return {"ok": false, "error": "argument secret manquant (rien n est stocke ni transmis)"}
 	var classes: Dictionary = _classes(secret)
@@ -268,15 +268,15 @@ func run(args: Dictionary) -> Dictionary:
 			recommandations.append("melangez majuscules, chiffres et symboles")
 	var bas: String = secret.to_lower()
 	for mot_v in MOTS_FAIBLES.split(","):
-		if bas.contains(String(mot_v)):
+		if bas.contains(str(mot_v)):
 			score -= 15.0
-			problemes.append("mot courant present : " + String(mot_v))
+			problemes.append("mot courant present : " + str(mot_v))
 			recommandations.append("evitez les mots courants et previsions")
 			break
 	for seq_v in SEQUENCES:
-		if bas.contains(String(seq_v)):
+		if bas.contains(str(seq_v)):
 			score -= 15.0
-			problemes.append("sequence previsible : " + String(seq_v))
+			problemes.append("sequence previsible : " + str(seq_v))
 			recommandations.append("evitez les suites de touches ou de caracteres")
 			break
 	var reg_rep: RegEx = RegEx.create_from_string("(.)\\1\\1")
@@ -314,13 +314,13 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("Azerty1234 : score trop eleve ou problemes absents")
 	var f2: Dictionary = run({"secret": "K7#mQx9!vL2$pRw@"})
-	if int(f2.get("score", 0)) < 80 or String(f2.get("force", "")) != "forte":
+	if int(f2.get("score", 0)) < 80 or str(f2.get("force", "")) != "forte":
 		echecs += 1
 		notes.append("secret fort : score insuffisant")
 	var f3: Dictionary = run({"secret": "aaaaaaaaaa"})
 	var rep_ok: bool = false
 	for p_v in f3.get("problemes", []):
-		if String(p_v).contains("repete"):
+		if str(p_v).contains("repete"):
 			rep_ok = true
 	if not rep_ok:
 		echecs += 1
@@ -328,7 +328,7 @@ func self_test() -> Dictionary:
 	var f4: Dictionary = run({"secret": "MonMotDePasse2024"})
 	var an_ok: bool = false
 	for p4_v in f4.get("problemes", []):
-		if String(p4_v).contains("mot courant") or String(p4_v).contains("annee"):
+		if str(p4_v).contains("mot courant") or str(p4_v).contains("annee"):
 			an_ok = true
 	if not an_ok:
 		echecs += 1
@@ -344,6 +344,6 @@ func self_test() -> Dictionary:
 	return {"ok": echecs == 0, "tests": 6, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(6 - echecs) + "/6 tests reussis"}
 '@
 
-Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/secret_audit.gd" $SecretAudit
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/secret_audit.gd" $SecretAudit
 
 Write-Host "[PASSKIT] termine." -ForegroundColor Cyan

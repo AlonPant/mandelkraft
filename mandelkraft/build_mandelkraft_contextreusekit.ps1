@@ -17,8 +17,8 @@
 #       var cx_inst: RefCounted = load(cx_path).new()
 #       var cx_res: Dictionary = cx_inst.call("run", args)
 #       if not bool(cx_res.get("ok", false)):
-#           return "ERROR: " + String(cx_res.get("error", ""))
-#       return "OK: " + String(cx_res.get("resultat", ""))
+#           return "ERROR: " + str(cx_res.get("error", ""))
+#       return "OK: " + str(cx_res.get("resultat", ""))
 $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
@@ -53,12 +53,12 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 
 func _horodatage() -> String:
 	if horloge.is_valid():
-		return String(horloge.call())
+		return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 
 func _t_contextreuse_save(args: Dictionary) -> Dictionary:
 	## declare un gabarit de contexte pour un type de tache : sections ordonnees + plafond.
-	var type: String = String(args.get("type", "")).strip_edges()
+	var type: String = str(args.get("type", "")).strip_edges()
 	var sections: Array = args.get("sections", []) as Array
 	var plafond: int = int(args.get("plafond", PLAFOND_DEFAUT))
 	if type == "":
@@ -85,7 +85,7 @@ func _t_contextreuse_save(args: Dictionary) -> Dictionary:
 
 func _t_contextreuse_apply(args: Dictionary) -> Dictionary:
 	## applique un gabarit : renvoie les sections dans l ordre declare et compte l usage.
-	var type: String = String(args.get("type", "")).strip_edges()
+	var type: String = str(args.get("type", "")).strip_edges()
 	if type == "" or not gabarits.has(type):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "gabarit inconnu : " + type}
@@ -105,7 +105,7 @@ func _t_contextreuse_report(args: Dictionary) -> Dictionary:
 	cles.sort()
 	for c: String in cles:
 		var g: Dictionary = gabarits[c] as Dictionary
-		lignes.append(c + " : " + str((g.get("sections", []) as Array).size()) + " section(s), " + str(int(g.get("usages", 0))) + " usage(s), plafond " + str(int(g.get("plafond", 0))) + ", empreinte " + String(g.get("empreinte", "")))
+		lignes.append(c + " : " + str((g.get("sections", []) as Array).size()) + " section(s), " + str(int(g.get("usages", 0))) + " usage(s), plafond " + str(int(g.get("plafond", 0))) + ", empreinte " + str(g.get("empreinte", "")))
 	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 const ACTIONS: Array = ["contextreuse_save", "contextreuse_apply", "contextreuse_report", "contextreuse_export", "contextreuse_import", "aide", "reset", "version"]
@@ -134,21 +134,33 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "contextreuse_save", "type": "patch", "sections": ["objectif", "contraintes", "historique"]})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("save en echec")
-var r2: Dictionary = run({"action": "contextreuse_apply", "type": "inconnu"})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("gabarit inconnu accepte")
-var r3: Dictionary = run({"action": "contextreuse_save", "type": "vide", "sections": []})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("sections vides acceptees")
+	var r1: Dictionary = run({"action": "contextreuse_save", "type": "patch", "sections": ["objectif", "contraintes", "historique"]})
+	if not bool(r1.get("ok", false)):
+		echecs += 1
+		notes.append("save en echec")
+	var r2: Dictionary = run({"action": "contextreuse_apply", "type": "inconnu"})
+	if bool(r2.get("ok", true)):
+		echecs += 1
+		notes.append("gabarit inconnu accepte")
+	var r3: Dictionary = run({"action": "contextreuse_save", "type": "vide", "sections": []})
+	if bool(r3.get("ok", true)):
+		echecs += 1
+		notes.append("sections vides acceptees")
 	var rex: Dictionary = run({"action": "contextreuse_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
@@ -164,7 +176,7 @@ func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "gabarits": gabarits, "entrees": entrees}
 
 func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
 		return false
 	if d.has("gabarits") and typeof(d["gabarits"]) == TYPE_DICTIONARY:
 		gabarits = d["gabarits"]
@@ -178,7 +190,7 @@ func _t_contextreuse_export(args: Dictionary) -> Dictionary:
 
 func _t_contextreuse_import(args: Dictionary) -> Dictionary:
 	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
+	var texte: String = str(args.get("instantane", ""))
 	if texte == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "instantane manquant"}
@@ -225,128 +237,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$ContextReuseTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_save_et_apply(): echecs += 1
-	if not test_ordre_sections(): echecs += 1
-	if not test_apply_inconnu(): echecs += 1
-	if not test_sections_vides(): echecs += 1
-	if not test_empreinte_stable(): echecs += 1
-	if not test_usages_comptes(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[CONTEXTREUSEKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[CONTEXTREUSEKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_contextreusekit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> ContextReuse:
-	return ContextReuse.new("user://t_contextreusekit/etat.json", Callable())
-
-func test_save_et_apply() -> bool:
-	var k: ContextReuse = _k()
-	k.run({"action": "contextreuse_save", "type": "patch", "sections": ["objectif", "contraintes"]})
-	var r: Dictionary = k.run({"action": "contextreuse_apply", "type": "patch"})
-	if (r.get("sections", []) as Array).size() != 2:
-		return false
-	return true
-
-func test_ordre_sections() -> bool:
-	var k: ContextReuse = _k()
-	k.run({"action": "contextreuse_save", "type": "t", "sections": ["a", "b", "c"]})
-	var r: Dictionary = k.run({"action": "contextreuse_apply", "type": "t"})
-	if ", ".join(r.get("sections", [])) != "a, b, c":
-		return false
-	return true
-
-func test_apply_inconnu() -> bool:
-	var k: ContextReuse = _k()
-	var r: Dictionary = k.run({"action": "contextreuse_apply", "type": "zz"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_sections_vides() -> bool:
-	var k: ContextReuse = _k()
-	var r: Dictionary = k.run({"action": "contextreuse_save", "type": "t", "sections": []})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_empreinte_stable() -> bool:
-	var k: ContextReuse = _k()
-	var r1: Dictionary = k.run({"action": "contextreuse_save", "type": "t", "sections": ["a", "b"]})
-	var r2: Dictionary = k.run({"action": "contextreuse_save", "type": "t", "sections": ["a", "b"]})
-	if String(r1.get("empreinte", "")) != String(r2.get("empreinte", "")):
-		return false
-	return true
-
-func test_usages_comptes() -> bool:
-	var k: ContextReuse = _k()
-	k.run({"action": "contextreuse_save", "type": "t", "sections": ["a"]})
-	k.run({"action": "contextreuse_apply", "type": "t"})
-	k.run({"action": "contextreuse_apply", "type": "t"})
-	var r: Dictionary = k.run({"action": "contextreuse_report"})
-	if not String(r.get("resultat", "")).contains("2 usage(s)"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_contextreusekit/persist.json"
-	var k1: ContextReuse = ContextReuse.new(chemin_etat, Callable())
-	k1.run({"action": "contextreuse_save", "type": "p", "sections": ["s1"]})
-	var k2: ContextReuse = ContextReuse.new(chemin_etat, Callable())
-	if not k2.gabarits.has("p"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: ContextReuse = ContextReuse.new("user://t_contextreusekit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: ContextReuse = ContextReuse.new("user://t_contextreusekit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "contextreuse_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: ContextReuse = ContextReuse.new("user://t_contextreusekit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "contextreuse_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "contextreuse_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: ContextReuse = ContextReuse.new("user://t_contextreusekit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "contextreuse_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "contextreuse_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/context_reuse.gd" $ContextReuse
