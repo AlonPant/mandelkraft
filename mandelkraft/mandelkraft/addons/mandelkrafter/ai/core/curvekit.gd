@@ -124,7 +124,7 @@ var journal: Array = []
 func _t_curve_run(args: Dictionary) -> Dictionary:
 	var met: MetierCurve = MetierCurve.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"p0": [0, "p1": [0, "p2": [10, "p3": [10, "n": 11}
+	var defauts: Dictionary = {"p0": [0, 0], "p1": [0, 10], "p2": [10, 10], "p3": [10, 0], "n": 11}
 	var cles: Array = ["p0", "p1", "p2", "p3", "n"]
 	var i: int = 0
 	while i < cles.size():
@@ -152,7 +152,7 @@ func _t_curve_run(args: Dictionary) -> Dictionary:
 func _t_curve_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierCurve2 = MetierCurve2.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"points": [[0, "segments": 8}
+	var defauts: Dictionary = {"points": [[0, 0], [5, 5], [10, 0]], "segments": 8}
 	var cles: Array = ["points", "segments"]
 	var i: int = 0
 	while i < cles.size():
@@ -350,7 +350,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"action": "curve_run"}, true], [{"action": "curve_bilan", "points": [[0, "segments": 8}, false]]
+	var plan: Array = [[{"action": "curve_run"}, true], [{"action": "curve_bilan", "points": [[0, 0], [5, 5], [10, 0]], "segments": 8}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

@@ -217,7 +217,7 @@ func _t_icon_run(args: Dictionary) -> Dictionary:
 func _t_icon_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierIcon2 = MetierIcon2.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"lettres": "A, "taille": 16}
+	var defauts: Dictionary = {"lettres": "A,B,C", "taille": 16}
 	var cles: Array = ["lettres", "taille"]
 	var i: int = 0
 	while i < cles.size():
@@ -415,7 +415,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"action": "icon_run", "forme": "", "lettre": ""}, true], [{"action": "icon_bilan", "lettres": "A, "taille": 16}, false]]
+	var plan: Array = [[{"action": "icon_run", "forme": "", "lettre": ""}, true], [{"action": "icon_bilan", "lettres": "A,B,C", "taille": 16}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

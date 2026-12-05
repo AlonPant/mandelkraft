@@ -155,7 +155,7 @@ var journal: Array = []
 func _t_learningkit_run(args: Dictionary) -> Dictionary:
 	var met: MetierLearningKit = MetierLearningKit.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"texte": "test vide", "tags": "a}
+	var defauts: Dictionary = {"texte": "test vide", "tags": "a,b"}
 	var cles: Array = ["texte", "tags"]
 	var i: int = 0
 	while i < cles.size():

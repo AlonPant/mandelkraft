@@ -83,7 +83,7 @@ func _t_recherche(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "recherche " + motif + " : " + str(trouves.size()) + " correspondance(s)" + suite, "error": ""}
 func detail_rapport() -> String:
 	var lignes: Array = []
-	lignes.append("cycles : " + str(cycles) + ", usure : " + str(usure) + "%)
+	lignes.append("cycles : " + str(cycles) + ", usure : " + str(usure) + "%")
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
 const ACTIONS: Array = ["endurance_run", "endurance_wear", "configurer", "journal", "export_etat", "recherche", "aide", "reset", "version"]

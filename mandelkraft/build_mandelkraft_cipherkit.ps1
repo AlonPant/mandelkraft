@@ -139,7 +139,7 @@ var journal: Array = []
 func _t_cipher_run(args: Dictionary) -> Dictionary:
 	var met: MetierCipher = MetierCipher.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"texte": "Hello, "decalage": 3}
+	var defauts: Dictionary = {"texte": "Hello, World!", "decalage": 3}
 	var cles: Array = ["texte", "decalage"]
 	var i: int = 0
 	while i < cles.size():
