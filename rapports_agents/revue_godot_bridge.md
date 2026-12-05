@@ -69,4 +69,21 @@ previsible, instructions exploitables par les autres agents.
 
 - v1 : version d origine (revue faite, C1-C5 corriges en v2).
 - v2 : corrections C1-C5 (PR du pont, meme periode que cette revue).
-- Reste ouvert (non bloque) : I2 (jeton /stop), I4 (harnais de tests).
+- Reste ouvert (non bloque) : I2 (jeton /stop), I4 (harnais de tests).- Reste ouvert (non bloque) : I2 (jeton /stop), I4 (harnais de tests).
+
+## Complement CI (post-revue)
+
+- C9 (banc CI, hors perimetre du pont) : depuis les fusions ENet/netkit/UI
+  et le passage du banc en 6 shards (`ci/banc_tests.gd` v2.2 + matrix
+  `shard: [0..5]`, timeout 40 min), les shards du banc Godot echouent tous
+  a ~40 min pendant l etape "Banc de tests res://tests" (annulation
+  timeout), y compris sur les runs de main ; le banc passait en ~26 s le
+  matin meme. Le banc v2.2 execute 295 tests en gabarit B (sous-processus
+  Godot via `OS.execute` bloquant, sans timeout par sous-processus) : un
+  seul sous-processus qui pend bloque tout le shard jusqu au timeout.
+- I7 (pour l agent en charge du banc) : ajouter un timeout par
+  sous-processus dans le gabarit B (ex. `OS.execute` non bloquant +Thread
+  surveillant + abandon passe un plafond, verdict "ECHEC <fichier> :
+  sous-processus timeout"), et verifier qu aucun test n ouvre de socket ou
+  de hub reseau en CI (6 shards en parallele = collisions de port fixe
+  possibles) ; identifier le fichier fautif via /tmp/banc.log d un shard.
