@@ -12,7 +12,10 @@
 #          de la partie P ;
 #    [4/5] équivalence triple : les monolithes des parts == les entrées de
 #          l index global == les fichiers mandelkraft/build_mandelkraft_*.ps1 ;
-#    [5/5] aucun fichier build_mandelkraft_*.ps1 vide.
+#    [5/6] aucun fichier build_mandelkraft_*.ps1 vide ;
+#    [6/6] resumes internes : dans chaque partie, chaque entree du bloc
+#          INDEX_SUMMARY pointe exactement sur [START/nom] (ligne A) et
+#          [nom/END] (ligne B), sans doublon ni bloc oublie.
 #
 #  Sortie : 0 = corpus cohérent ; 1 = au moins un défaut (lignes [ERREUR]).
 #  Usage : python3 ci/valider_corpus.py [--racine <dossier du depot>]
@@ -25,6 +28,7 @@ import re
 import sys
 
 RE_INDEX = re.compile(r"^(build_mandelkraft_\S+\.ps1) : partie (\d+), lignes (\d+) a (\d+),")
+RE_RESUME = re.compile(r"^(build_mandelkraft_\S+\.ps1) : lignes (\d+) a (\d+)(?: \((.*)\))?$")
 RE_START = re.compile(r"^\[START/(.+)\]$")
 RE_END = re.compile(r"^\[(.+)/END\]$")
 BLOCS_SOCLE = {"PROJECT_CONTEXT", "INDEX_SUMMARY", "AI_STRATEGY"}
@@ -145,6 +149,43 @@ def main():
     else:
         etat.err("dossier mandelkraft/ absent")
 
+    resume_vus = set()
+    for numero in numeros:
+        lignes = lignes_part(numero)
+        if lignes is None:
+            continue
+        debuts = {}
+        fins = {}
+        for i, ligne in enumerate(lignes, 1):
+            l = ligne.rstrip("\r")
+            m1 = RE_START.match(l)
+            m2 = RE_END.match(l)
+            if m1 and m1.group(1).startswith("build_mandelkraft_"):
+                debuts[m1.group(1)] = i
+            elif m2 and m2.group(1).startswith("build_mandelkraft_"):
+                fins[m2.group(1)] = i
+        entrees = {}
+        for ligne in lignes:
+            m = RE_RESUME.match(ligne.rstrip("\r"))
+            if m:
+                nom = m.group(1)
+                if nom in entrees:
+                    etat.err("partie %d : entree de resume interne dupliquee : %s" % (numero, nom))
+                entrees[nom] = (int(m.group(2)), int(m.group(3)))
+        for nom in sorted(debuts):
+            resume_vus.add(nom)
+            if nom not in entrees:
+                etat.err("partie %d : bloc sans entree de resume interne : %s" % (numero, nom))
+        for nom in sorted(entrees):
+            debut, fin = entrees[nom]
+            if nom not in debuts or nom not in fins:
+                etat.err("partie %d : resume interne vise un bloc absent : %s" % (numero, nom))
+                continue
+            ok_debut = debut == debuts[nom]
+            ok_fin = fin == fins[nom]
+            if not ok_debut or not ok_fin:
+                etat.err("partie %d : resume interne plage inexacte pour %s (annonce %d a %d, reel %d a %d)" % (numero, nom, debut, fin, debuts[nom], fins[nom]))
+
     manquants_parts = fichiers_mono - blocs_parts
     if manquants_parts:
         liste = sorted(manquants_parts)
@@ -162,7 +203,7 @@ def main():
         liste = sorted(en_trop_index)
         etat.err("%d entree(s) d index sans monolithe (ex : %s)" % (len(liste), ", ".join(liste[:3])))
 
-    print("[OK] parties : %d ; monolithes : %d ; index : %d" % (len(numeros), len(fichiers_mono), len(index)))
+    print("[OK] parties : %d ; monolithes : %d ; index : %d ; resumes internes : %d" % (len(numeros), len(fichiers_mono), len(index), len(resume_vus)))
     if etat.erreurs:
         print("ECHEC : corpus incoherent (%d erreur(s))" % etat.erreurs)
         sys.exit(1)
