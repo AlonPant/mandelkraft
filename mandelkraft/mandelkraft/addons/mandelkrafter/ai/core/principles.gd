@@ -1,0 +1,178 @@
+# addons/mandelkrafter/ai/core/principles.gd - classe Principles - Kit 496 principleskit - lot 50 - GOUVERNANCE FINALE ET EPILOGUE - v1-2
+# principes : liste verrouillee, verification de conformite d une livraison, rapport.
+class_name Principles
+extends RefCounted
+
+const MARQUEUR: String = "principleskit-v1-2"
+
+const PRINCIPES: Array = ["100 pourcent local", "aucune marque", "ascii pur", "plafonds partout", "tests headless"]
+
+var chemin_fichier: String = "user://ia/principleskit.json"
+var horloge: Callable = Callable()
+var config: Dictionary = {}
+var entrees: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
+var verifications: Array = []
+
+func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
+	if chemin_surcharge != "":
+		chemin_fichier = chemin_surcharge
+	if horloge_surchargee.is_valid():
+		horloge = horloge_surchargee
+	_charger()
+
+func _horodatage() -> String:
+	if horloge.is_valid():
+		return String(horloge.call())
+	return Time.get_datetime_string_from_system(false, true)
+
+func _t_principles_list(args: Dictionary) -> Dictionary:
+	## liste les principes verrouilles.
+	var lignes: Array = []
+	for i: int in range(PRINCIPES.size()):
+		lignes.append(str(i + 1) + ". " + String(PRINCIPES[i]))
+	return {"ok": true, "resultat": "\n".join(lignes), "error": "", "principes": PRINCIPES}
+
+func _t_principles_check(args: Dictionary) -> Dictionary:
+	## verifie la conformite d une livraison : local, marque, ascii, plafonds, tests (booleans).
+	var nom: String = String(args.get("livraison", ""))
+	if nom == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "livraison manquante"}
+	var checks: Dictionary = {
+		"100 pourcent local": bool(args.get("local", true)),
+		"aucune marque": bool(args.get("sans_marque", true)),
+		"ascii pur": bool(args.get("ascii", true)),
+		"plafonds partout": bool(args.get("plafonds", true)),
+		"tests headless": bool(args.get("tests", true))
+	}
+	var manquants: Array = []
+	for p: String in PRINCIPES:
+		if not bool(checks[p]):
+			manquants.append(p)
+	verifications.append({"livraison": nom, "manquants": manquants})
+	_sauver()
+	var lignes: Array = []
+	lignes.append("livraison : " + nom)
+	lignes.append("principes violes : " + (", ".join(manquants) if manquants.size() > 0 else "aucun"))
+	lignes.append("conformite : " + ("OK" if manquants.is_empty() else "REFUSEE"))
+	return {"ok": true, "resultat": "\n".join(lignes), "error": "", "conforme": manquants.is_empty()}
+
+const ACTIONS: Array = ["principles_check", "principles_list", "principles_export", "principles_import", "aide", "reset", "version"]
+const METHODS: Dictionary = {"principles_check": "_t_principles_check", "principles_list": "_t_principles_list", "principles_export": "_t_principles_export", "principles_import": "_t_principles_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+
+func _t_aide(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": aide(), "error": ""}
+func _t_reset_etat(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": reset_etat(), "error": ""}
+func _t_version(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": version(), "error": ""}
+
+func version() -> String:
+	return "principleskit v1-2"
+func aide() -> String:
+	return "outils : " + ", ".join(ACTIONS)
+func reset_etat() -> String:
+	verifications.clear()
+	_sauver()
+	return "etat reinitialise"
+
+func rapport() -> String:
+	var lignes: Array = []
+	lignes.append("Principles v1-2")
+	lignes.append("principes verrouilles : " + str(PRINCIPES.size()))
+	lignes.append("verifications : " + str(verifications.size()))
+	lignes.append("stats : " + str(stats))
+	return "\n".join(lignes)
+
+func self_test() -> Dictionary:
+	var echecs: int = 0
+	var notes: PackedStringArray = PackedStringArray()
+var r1: Dictionary = run({"action": "principles_list"})
+if not bool(r1.get("ok", false)) or (r1.get("principes", []) as Array).size() != 5:
+	echecs += 1
+	notes.append("cinq principes attendus")
+var r2: Dictionary = run({"action": "principles_check", "livraison": "l1"})
+if not bool(r2.get("ok", false)) or not bool(r2.get("conforme", false)):
+	echecs += 1
+	notes.append("conformite attendue")
+var r3: Dictionary = run({"action": "principles_check", "livraison": "l2", "ascii": false})
+if not bool(r3.get("ok", false)) or bool(r3.get("conforme", true)):
+	echecs += 1
+	notes.append("rejet attendu")
+	var rex: Dictionary = run({"action": "principles_export"})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: Principles = Principles.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+
+func vers_dico() -> Dictionary:
+	return {"marqueur": MARQUEUR, "verifications": verifications, "entrees": entrees}
+
+func charger_dico(d: Dictionary) -> bool:
+	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
+		return false
+	if d.has("verifications") and typeof(d["verifications"]) == TYPE_ARRAY:
+		verifications = d["verifications"]
+	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
+		entrees = d["entrees"]
+	return true
+
+func _t_principles_export(args: Dictionary) -> Dictionary:
+	## produit un instantane JSON de l etat complet du kit.
+	return {"ok": true, "resultat": JSON.stringify(vers_dico()), "error": "", "instantane": vers_dico()}
+
+func _t_principles_import(args: Dictionary) -> Dictionary:
+	## restaure un instantane : refuse le json invalide et le marqueur etranger.
+	var texte: String = String(args.get("instantane", ""))
+	if texte == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "instantane manquant"}
+	var donnees: Variant = JSON.parse_string(texte)
+	if typeof(donnees) != TYPE_DICTIONARY:
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "instantane invalide : json attendu"}
+	if not charger_dico(donnees):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "instantane refuse : marqueur etranger ou types invalides"}
+	_sauver()
+	return {"ok": true, "resultat": "instantane importe", "error": ""}
+
+func _charger() -> void:
+	if chemin_fichier == "":
+		return
+	if not FileAccess.file_exists(chemin_fichier):
+		return
+	var f: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
+	if f == null:
+		return
+	var texte: String = f.get_as_text()
+	f.close()
+	var donnees: Variant = JSON.parse_string(texte)
+	if typeof(donnees) != TYPE_DICTIONARY:
+		return
+	var d: Dictionary = donnees
+	charger_dico(d)
+
+func _sauver() -> bool:
+	if chemin_fichier == "":
+		return true
+	var donnees: Dictionary = vers_dico()
+	var texte: String = JSON.stringify(donnees)
+	var dossier: String = chemin_fichier.get_base_dir()
+	if dossier != "" and not DirAccess.dir_exists_absolute(dossier):
+		DirAccess.make_dir_recursive_absolute(dossier)
+	var tmp: String = chemin_fichier + ".tmp"
+	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(texte)
+	f.close()
+	if FileAccess.file_exists(chemin_fichier):
+		DirAccess.remove_absolute(chemin_fichier)
+	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK

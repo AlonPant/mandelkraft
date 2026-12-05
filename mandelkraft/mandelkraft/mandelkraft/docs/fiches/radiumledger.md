@@ -1,0 +1,10 @@
+kit=14008
+ver=15007
+den=15000
+lot=1401.7
+volet=141
+nomkit=radiumledgerkit
+gdb=radiumledger
+cls=RADIUMLEDGERKIT
+chemin=$CheminGd
+resume=metier radiumledger : Radiums de thym : etat des evenements horodate pour la famille radium, acteur direct du volet 141.

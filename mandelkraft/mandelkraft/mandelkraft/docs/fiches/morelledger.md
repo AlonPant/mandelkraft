@@ -1,0 +1,10 @@
+kit=13744
+ver=14743
+den=14000
+lot=1375.3
+volet=138
+nomkit=morelledgerkit
+gdb=morelledger
+cls=MORELLEDGERKIT
+chemin=$CheminGd
+resume=metier morelledger : Morels de pince : etat des evenements horodate pour la famille morel, acteur direct du volet 138.

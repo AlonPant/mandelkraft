@@ -1,0 +1,10 @@
+kit=13144
+ver=14143
+den=14000
+lot=1315.3
+volet=132
+nomkit=auburnledgerkit
+gdb=auburnledger
+cls=AUBURNLEDGERKIT
+chemin=$CheminGd
+resume=metier auburnledger : Auburns de billot : etat des evenements horodate pour la famille auburn, acteur direct du volet 132.

@@ -1,0 +1,115 @@
+name: Validation corpus
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: validation-corpus-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  coherence:
+    name: Coherence parts / index / monolithes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Recuperer le depot (clone, format sha256 auto-detecte)
+        env:
+          JETON: ${{ github.token }}
+          REF: ${{ github.event.pull_request.head.ref || github.ref }}
+        run: |
+          BRANCHE="${REF#refs/heads/}"
+          git clone --depth 1 --branch "$BRANCHE" "https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git" .
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Valider la coherence du corpus
+        run: python3 ci/valider_corpus.py --racine .
+
+      - name: Valider le round-trip contenu parts / kit
+        run: python3 ci/valider_roundtrip.py --racine .
+
+      - name: Balayer les secrets
+        run: python3 ci/balayer_secrets.py --racine .
+
+  banc_godot:
+    name: Banc de tests Godot 4.7 headless
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GODOT_VERSION: 4.7.2-stable
+    steps:
+      - name: Recuperer le depot (clone, format sha256 auto-detecte)
+        env:
+          JETON: ${{ github.token }}
+          REF: ${{ github.event.pull_request.head.ref || github.ref }}
+        run: |
+          BRANCHE="${REF#refs/heads/}"
+          git clone --depth 1 --branch "$BRANCHE" "https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git" .
+
+      - name: Recuperer Godot ${{ env.GODOT_VERSION }}
+        run: |
+          wget -q -O /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -o -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64
+
+      - name: Import headless du projet
+        run: |
+          cd mandelkraft/mandelkraft
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --import . 2>&1 | tee /tmp/import.log
+          if grep -E "ERROR|SCRIPT ERROR" /tmp/import.log | grep -vF -e "fontconfig" -e 'Condition "ret.is_empty()" is true' -e "resources still in use at exit" | grep -q .; then
+            echo "Erreurs pendant l import headless"
+            exit 1
+          fi
+
+      - name: Banc de tests res://tests
+        run: |
+          cd mandelkraft/mandelkraft
+          set -o pipefail
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless -s "$GITHUB_WORKSPACE/ci/banc_tests.gd" 2>&1 | tee /tmp/banc.log
+          if grep -E "ERROR|SCRIPT ERROR" /tmp/banc.log | grep -vF -e "fontconfig" -e 'Condition "ret.is_empty()" is true' -e "resources still in use at exit" | grep -q .; then
+            echo "Erreurs pendant le banc de tests"
+            exit 1
+          fi
+
+  outils_powershell:
+    name: Syntaxe des outils PowerShell (racine + kit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Recuperer le depot (clone, format sha256 auto-detecte)
+        env:
+          JETON: ${{ github.token }}
+          REF: ${{ github.event.pull_request.head.ref || github.ref }}
+        run: |
+          BRANCHE="${REF#refs/heads/}"
+          git clone --depth 1 --branch "$BRANCHE" "https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git" .
+
+      - name: Analyser la syntaxe des outils PowerShell
+        shell: pwsh
+        run: |
+          $Erreur = 0
+          $Scripts = @(Get-ChildItem -File -Filter "_*.ps1") + @(Get-ChildItem -File -Path "mandelkraft" -Filter "*.ps1" | Where-Object { $_.Name -notlike "build_*" })
+          $Scripts = @($Scripts | Sort-Object FullName -Unique)
+          foreach ($S in $Scripts) {
+              $Tokens = $null
+              $Erreurs = $null
+              [System.Management.Automation.Language.Parser]::ParseFile($S.FullName, [ref]$Tokens, [ref]$Erreurs) | Out-Null
+              if ($Erreurs -and @($Erreurs).Count -gt 0) {
+                  foreach ($E in $Erreurs) {
+                      Write-Host ("SYNTAXE KO : {0} (ligne {1}) : {2}" -f $S.FullName, $E.Extent.StartLineNumber, $E.Message)
+                  }
+                  $Erreur = 1
+              } else {
+                  Write-Host ("SYNTAXE OK : {0}" -f $S.FullName)
+              }
+          }
+          if ($Erreur -ne 0) {
+              Write-Host "Erreurs de syntaxe PowerShell detectees."
+              exit 1
+          }

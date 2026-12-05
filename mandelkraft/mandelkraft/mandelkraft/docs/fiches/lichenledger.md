@@ -1,0 +1,10 @@
+kit=13644
+ver=14643
+den=14000
+lot=1365.3
+volet=137
+nomkit=lichenledgerkit
+gdb=lichenledger
+cls=LICHENLEDGERKIT
+chemin=$CheminGd
+resume=metier lichenledger : Lichens de moulin : etat des evenements horodate pour la famille lichen, acteur direct du volet 137.

@@ -1,0 +1,10 @@
+kit=13321
+ver=14320
+den=14000
+lot=1333
+volet=134
+nomkit=cyanurelogkit
+gdb=cyanurelog
+cls=CYANURELOGKIT
+chemin=$CheminGd
+resume=metier cyanurelog : Cyanures de crible : journal avec rotation et lecture rejouable pour la famille cyanure, acteur direct du volet 134.

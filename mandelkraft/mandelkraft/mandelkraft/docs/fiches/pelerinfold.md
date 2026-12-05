@@ -1,0 +1,10 @@
+kit=13887
+ver=14886
+den=14000
+lot=1389.6
+volet=139
+nomkit=pelerinfoldkit
+gdb=pelerinfold
+cls=PELERINFOLDKIT
+chemin=$CheminGd
+resume=metier pelerinfold : Pelerins de salon : pliage de cas identiques avec consommation pour la famille pelerin, acteur direct du volet 139.

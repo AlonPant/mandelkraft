@@ -1,0 +1,10 @@
+kit=13990
+ver=14989
+den=14000
+lot=1399.9
+volet=140
+nomkit=puceledgerkit
+gdb=puceledger
+cls=PUCELEDGERKIT
+chemin=$CheminGd
+resume=metier puceledger : Puces de tenon : etat des evenements horodate pour la famille puce, acteur direct du volet 140.

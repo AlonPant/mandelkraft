@@ -175,6 +175,8 @@ var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_acceptance_add(args: Dictionary) -> Dictionary:
 	var met: MetierAcceptance = MetierAcceptance.new()
+	if not a.has("cle"): a["cle"] = "probe"
+	if not a.has("valeur"): a["valeur"] = PROBE
 	var a: Dictionary = {"action": "acceptance_add"}
 	var cles: Array = args.keys()
 	var i: int = 0

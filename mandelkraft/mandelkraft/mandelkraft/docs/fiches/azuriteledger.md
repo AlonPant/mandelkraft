@@ -1,0 +1,10 @@
+kit=13153
+ver=14152
+den=14000
+lot=1316.2
+volet=132
+nomkit=azuriteledgerkit
+gdb=azuriteledger
+cls=AZURITELEDGERKIT
+chemin=$CheminGd
+resume=metier azuriteledger : Azurites de boisseau : etat des evenements horodate pour la famille azurite, acteur direct du volet 132.

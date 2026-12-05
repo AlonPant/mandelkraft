@@ -1,0 +1,421 @@
+class_name NetPeer
+extends Node
+## NetPeer : hub ENet, serveur OU client leger (un seul script, role choisi
+## par la variable mode). authentification par jeton obligatoire, transfert
+## de fichiers par blocs base64 avec empreinte sha256, ping / pong, taches
+## lourdes distantes (RemoteJobs du monolithe remotekit si present).
+## signaux : peer_authentifie(id), peer_parti(id), fichier_recu(chemin,
+## destination), job_resultat(tag, ok, charge), erreur_net(message).
+## securite : cote serveur, lecture confinee a res:// (chemins proteges
+## .godot/ et project.godot refuses, module liveops si present) ; cote
+## client, ecriture confinee a user://net_inbox/. taches : script res://
+## seul, charge sur le fil appelant avant toute soumission au pool.
+## typage strict, ascii.
+
+signal peer_authentifie(id: int)
+signal peer_parti(id: int)
+signal fichier_recu(chemin: String, destination: String)
+signal job_resultat(tag: String, ok: bool, charge: String)
+signal erreur_net(message: String)
+
+## v6.20 : battement de coeur optionnel (monolithe heartkit, injecte par
+## l interface) : pings periodiques vers tous les pairs authentifies,
+## pongs notes sur l instance partagee, detection de rupture par delai.
+var heartbeat: RefCounted = null
+var ping_interval: float = 5.0
+var _ping_clock: float = 0.0
+
+## v6.28 : comptes multi-utilisateurs (AccountStore injectable). quand le
+## serveur a des comptes actives, le login par jeton seul est refuse :
+## le login par compte (rpc_login_account) devient obligatoire.
+var comptes: RefCounted = null
+var _compte_nom: String = ""
+var _compte_mdp: String = ""
+
+const PORT_DEFAUT: int = 8080
+const INBOX: String = "user://net_inbox/"
+const SERVER_ID: int = 1
+
+var mode: String = "client"
+var port: int = PORT_DEFAUT
+var token: String = ""
+var _peer: ENetMultiplayerPeer = null
+var _auth: Dictionary = {}
+var _parts: Dictionary = {}
+var _meta: Dictionary = {}
+var _jobs: RefCounted = null
+
+func start_server(jeton: String, p_port: int = PORT_DEFAUT) -> Dictionary:
+	var out: Dictionary = {"ok": false, "error": ""}
+	if mode == "server":
+		out["error"] = "serveur deja lance"
+		return out
+	if jeton.strip_edges() == "":
+		out["error"] = "jeton d authentification obligatoire"
+		return out
+	var p: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	var err: int = p.create_server(clampi(p_port, 1024, 65535), 8)
+	if err != OK:
+		out["error"] = "creation du serveur impossible (" + str(err) + ") : port occupe ?"
+		return out
+	_peer = p
+	mode = "server"
+	port = clampi(p_port, 1024, 65535)
+	token = jeton.strip_edges()
+	_auth = {}
+	multiplayer.multiplayer_peer = _peer
+	multiplayer.peer_connected.connect(_on_peer_connected)
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	out["ok"] = true
+	return out
+
+func connect_client(jeton: String, hote: String = "127.0.0.1", p_port: int = PORT_DEFAUT) -> Dictionary:
+	var out: Dictionary = {"ok": false, "error": ""}
+	if mode == "server":
+		out["error"] = "ce pair est un serveur"
+		return out
+	if jeton.strip_edges() == "":
+		out["error"] = "jeton d authentification obligatoire"
+		return out
+	var p: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	var err: int = p.create_client(hote.strip_edges(), clampi(p_port, 1024, 65535))
+	if err != OK:
+		out["error"] = "creation du client impossible (" + str(err) + ")"
+		return out
+	_peer = p
+	mode = "client"
+	port = clampi(p_port, 1024, 65535)
+	token = jeton.strip_edges()
+	multiplayer.multiplayer_peer = _peer
+	multiplayer.peer_connected.connect(_on_client_ready)
+	multiplayer.peer_disconnected.connect(_on_server_lost)
+	multiplayer.connection_failed.connect(_on_connect_failed)
+	out["ok"] = true
+	return out
+
+func connect_client_compte(nom: String, motdepasse: String, hote: String = "127.0.0.1", p_port: int = PORT_DEFAUT) -> Dictionary:
+	## v6.28 : connexion client par compte (login automatique a la
+	## connexion via rpc_login_account). le serveur doit avoir des comptes
+	## actives (AccountStore injecte avant start_server).
+	var out: Dictionary = {"ok": false, "error": ""}
+	if mode == "server":
+		out["error"] = "ce pair est un serveur"
+		return out
+	if nom.strip_edges() == "" or motdepasse == "":
+		out["error"] = "nom de compte et mot de passe obligatoires"
+		return out
+	var p: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	var err: int = p.create_client(hote.strip_edges(), clampi(p_port, 1024, 65535))
+	if err != OK:
+		out["error"] = "creation du client impossible (" + str(err) + ")"
+		return out
+	_peer = p
+	mode = "client"
+	port = clampi(p_port, 1024, 65535)
+	_compte_nom = nom.strip_edges()
+	_compte_mdp = motdepasse
+	multiplayer.multiplayer_peer = _peer
+	multiplayer.peer_connected.connect(_on_client_ready)
+	multiplayer.peer_disconnected.connect(_on_server_lost)
+	multiplayer.connection_failed.connect(_on_connect_failed)
+	out["ok"] = true
+	return out
+
+func stop() -> Dictionary:
+	var out: Dictionary = {"ok": true, "error": ""}
+	if _peer != null:
+		_peer.close()
+		_peer = null
+	multiplayer.multiplayer_peer = null
+	_auth = {}
+	_parts = {}
+	_meta = {}
+	_jobs = null
+	mode = "client"
+	return out
+
+func is_authentifie(id: int) -> bool:
+	return bool(_auth.get(id, false))
+
+func request_file(chemin: String) -> Dictionary:
+	var out: Dictionary = {"ok": false, "error": ""}
+	if mode != "client":
+		out["error"] = "seul un client peut demander un fichier"
+		return out
+	if not bool(_auth.get(SERVER_ID, false)):
+		out["error"] = "authentification requise avant toute demande"
+		return out
+	var c: String = chemin.strip_edges()
+	if c == "":
+		out["error"] = "chemin vide"
+		return out
+	rpc_id(SERVER_ID, "rpc_file_request", c)
+	out["ok"] = true
+	return out
+
+func request_job(tag: String, chemin_script: String, methode: String, argument: String = "") -> Dictionary:
+	## cote client : soumet une tache lourde au serveur (script res:// +
+	## methode + argument texte). le resultat arrivera par le signal
+	## job_resultat. rend {ok, error}.
+	var out: Dictionary = {"ok": false, "error": ""}
+	if mode != "client":
+		out["error"] = "seul un client peut soumettre une tache"
+		return out
+	if not bool(_auth.get(SERVER_ID, false)):
+		out["error"] = "authentification requise avant toute soumission"
+		return out
+	var t: String = tag.strip_edges()
+	var c: String = chemin_script.strip_edges()
+	var m: String = methode.strip_edges()
+	if t == "" or c == "" or m == "":
+		out["error"] = "tag, chemin de script et methode obligatoires"
+		return out
+	if not c.begins_with("res://") or c.contains(".."):
+		out["error"] = "chemin de script refuse : res:// seul, sans remontee"
+		return out
+	rpc_id(SERVER_ID, "rpc_job_submit", t, c, m, argument)
+	out["ok"] = true
+	return out
+
+# --- connexions -------------------------------------------------------------
+
+func _on_peer_connected(id: int) -> void:
+	_auth[id] = false
+
+func _on_peer_disconnected(id: int) -> void:
+	_auth.erase(id)
+	if heartbeat != null and heartbeat.has_method("unregister_peer"):
+		heartbeat.call("unregister_peer", str(id))
+	peer_parti.emit(id)
+
+func _on_client_ready(id: int) -> void:
+	if id == SERVER_ID:
+		if _compte_nom != "":
+			rpc_id(SERVER_ID, "rpc_login_account", _compte_nom, _compte_mdp)
+		else:
+			rpc_id(SERVER_ID, "rpc_login", token)
+
+func _on_server_lost() -> void:
+	_auth = {}
+	erreur_net.emit("connexion au serveur perdue")
+
+func _on_connect_failed() -> void:
+	erreur_net.emit("connexion impossible : serveur injoignable")
+
+# --- rpcs -------------------------------------------------------------------
+
+@rpc("any_peer", "reliable")
+func rpc_login(jeton: String) -> void:
+	if mode != "server":
+		return
+	var sender: int = multiplayer.get_remote_sender_id()
+	if comptes != null:
+		## v6.28 : comptes actives -> le jeton seul ne suffit plus.
+		rpc_id(sender, "rpc_login_ko", "comptes actives : login par compte obligatoire")
+		return
+	if token == "" or String(jeton) != token:
+		rpc_id(sender, "rpc_login_ko", "jeton refuse")
+		return
+	_auth[sender] = true
+	peer_authentifie.emit(sender)
+	if heartbeat != null and heartbeat.has_method("register_peer"):
+		heartbeat.call("register_peer", str(sender))
+	rpc_id(sender, "rpc_login_ok")
+
+@rpc("any_peer", "reliable")
+func rpc_login_account(nom: String, motdepasse: String) -> void:
+	## v6.28 : authentification multi-comptes cote serveur. le mot de passe
+	## ne transite PAS en clair sur disque ; sur le reseau local ENet il
+	## transite dans le paquet de login (hub prive, port local).
+	if mode != "server":
+		return
+	var sender: int = multiplayer.get_remote_sender_id()
+	if comptes == null:
+		rpc_id(sender, "rpc_login_ko", "comptes non actives sur ce serveur")
+		return
+	var ok: bool = false
+	if comptes.has_method("verify"):
+		ok = bool(comptes.call("verify", String(nom), String(motdepasse)))
+	if not ok:
+		rpc_id(sender, "rpc_login_ko", "compte inconnu ou mot de passe refuse")
+		return
+	_auth[sender] = true
+	peer_authentifie.emit(sender)
+	if heartbeat != null and heartbeat.has_method("register_peer"):
+		heartbeat.call("register_peer", str(sender))
+	rpc_id(sender, "rpc_login_ok")
+
+@rpc("authority", "reliable")
+func rpc_login_ok() -> void:
+	_auth[SERVER_ID] = true
+	if heartbeat != null and heartbeat.has_method("register_peer"):
+		heartbeat.call("register_peer", str(SERVER_ID))
+
+@rpc("authority", "reliable")
+func rpc_login_ko(motif: String) -> void:
+	erreur_net.emit("authentification refusee : " + String(motif))
+
+@rpc("any_peer", "reliable")
+func rpc_file_request(chemin: String) -> void:
+	if mode != "server":
+		return
+	var sender: int = multiplayer.get_remote_sender_id()
+	if not bool(_auth.get(sender, false)):
+		rpc_id(sender, "rpc_erreur", "fichier refuse : authentification requise")
+		return
+	var c: String = String(chemin).strip_edges()
+	# confinement serveur : lecture res:// seule, proteges exclus.
+	var guard_path: String = "res://addons/mandelkrafter/ai/tools/path_guard.gd"
+	if ResourceLoader.exists(guard_path):
+		var guard: RefCounted = load(guard_path).new()
+		var g_res: Dictionary = guard.call("check_write", c, PackedStringArray(["res://"]), [".godot/", "project.godot"])
+		if not bool(g_res.get("ok", false)):
+			rpc_id(sender, "rpc_erreur", "fichier refuse : " + String(g_res.get("error", "")))
+			return
+	elif c.contains("..") or c.begins_with("user://") or c.contains(".godot/") or c.contains("project.godot"):
+		rpc_id(sender, "rpc_erreur", "fichier refuse : hors du projet")
+		return
+	if not FileAccess.file_exists(c):
+		rpc_id(sender, "rpc_erreur", "fichier introuvable : " + c)
+		return
+	var chunker: RefCounted = load("res://addons/mandelkrafter/ai/net/net_chunker.gd").new()
+	var enc: Dictionary = chunker.call("encode_file", c, 16384)
+	if not bool(enc.get("ok", false)):
+		rpc_id(sender, "rpc_erreur", "lecture impossible : " + String(enc.get("error", "")))
+		return
+	var chunks: PackedStringArray = enc.get("chunks", PackedStringArray())
+	var total: int = int(enc.get("total", 0))
+	var empreinte: String = String(enc.get("hash", ""))
+	var i: int = 0
+	while i < total:
+		rpc_id(sender, "rpc_file_part", c, i, total, chunks[i], empreinte)
+		i += 1
+
+@rpc("authority", "reliable")
+func rpc_file_part(chemin: String, index: int, total: int, bloc: String, empreinte: String) -> void:
+	if mode != "client":
+		return
+	var c: String = String(chemin)
+	if not _parts.has(c):
+		_parts[c] = {}
+		_meta[c] = {"total": int(total), "hash": String(empreinte)}
+	(_parts[c] as Dictionary)[int(index)] = String(bloc)
+	var meta: Dictionary = _meta[c]
+	if (_parts[c] as Dictionary).size() < int(meta["total"]):
+		return
+	var chunker: RefCounted = load("res://addons/mandelkrafter/ai/net/net_chunker.gd").new()
+	var nom: String = c.get_file()
+	var dest: String = INBOX + nom
+	var w: Dictionary = chunker.call("write_assembled", dest, _parts[c], int(meta["total"]), String(meta["hash"]))
+	_parts.erase(c)
+	_meta.erase(c)
+	if not bool(w.get("ok", false)):
+		erreur_net.emit("reassemblage refuse : " + String(w.get("error", "")))
+		return
+	fichier_recu.emit(c, dest)
+
+@rpc("any_peer", "reliable")
+func rpc_job_submit(tag: String, chemin_script: String, methode: String, argument: String) -> void:
+	## cote serveur : charge le script sur le fil appelant (JAMAIS dans un
+	## thread), delegue au courtier RemoteJobs (pool HeavyRunner partage,
+	## repli synchrone sinon). le tag voyage prefixe "net_".
+	if mode != "server":
+		return
+	var sender: int = multiplayer.get_remote_sender_id()
+	if not bool(_auth.get(sender, false)):
+		rpc_id(sender, "rpc_erreur", "tache refusee : authentification requise")
+		return
+	var t: String = String(tag).strip_edges()
+	var c: String = String(chemin_script).strip_edges()
+	var m: String = String(methode).strip_edges()
+	if t == "" or c == "" or m == "" or c.contains("..") or not c.begins_with("res://"):
+		rpc_id(sender, "rpc_erreur", "tache refusee : parametres invalides")
+		return
+	if c.contains(".godot/") or c.contains("project.godot"):
+		rpc_id(sender, "rpc_erreur", "tache refusee : chemin protege")
+		return
+	if not ResourceLoader.exists(c):
+		rpc_id(sender, "rpc_erreur", "tache refusee : script introuvable : " + c)
+		return
+	var script: GDScript = load(c) as GDScript
+	if script == null:
+		rpc_id(sender, "rpc_erreur", "tache refusee : script non chargeable : " + c)
+		return
+	var callable: Callable = Callable(script.new(), m)
+	if not callable.is_valid():
+		rpc_id(sender, "rpc_erreur", "tache refusee : methode absente : " + m)
+		return
+	if _jobs == null:
+		_jobs = load("res://addons/mandelkrafter/ai/net/remote_jobs.gd").new()
+	var sub: Dictionary = _jobs.call("submit", "net_" + t, callable.bind(String(argument)), sender)
+	if not bool(sub.get("ok", false)):
+		rpc_id(sender, "rpc_erreur", "tache refusee : " + String(sub.get("error", "")))
+
+@rpc("authority", "reliable")
+func rpc_job_result(tag: String, ok: bool, charge: String) -> void:
+	## cote client : resultat d une tache distante (charge = JSON pour les
+	## dictionnaires et tableaux, str() sinon ; tag prefixe "net_").
+	job_resultat.emit(String(tag), bool(ok), String(charge))
+
+@rpc("authority", "reliable")
+func rpc_erreur(message: String) -> void:
+	erreur_net.emit(String(message))
+
+@rpc("any_peer", "reliable")
+func rpc_ping(estampille: int) -> void:
+	var sender: int = multiplayer.get_remote_sender_id()
+	rpc_id(sender, "rpc_pong", int(estampille))
+
+@rpc("authority", "reliable")
+func rpc_pong(_estampille: int) -> void:
+	## v6.20 : le pong confirme la vivance de l emetteur sur le module
+	## partage de battement de coeur (s'il est injecte).
+	if heartbeat != null and heartbeat.has_method("mark_pong"):
+		heartbeat.call("mark_pong", str(multiplayer.get_remote_sender_id()))
+
+func _send_pings() -> void:
+	## v6.20 : ping periodique vers tous les pairs authentifies (serveur)
+	## ou vers le serveur (client) ; le module de battement de coeur note
+	## l envoi (dernier signal = ping jusqu au pong suivant).
+	if mode == "":
+		return
+	if heartbeat != null and heartbeat.has_method("mark_ping_all"):
+		heartbeat.call("mark_ping_all")
+	if mode == "server":
+		for id in _auth.keys():
+			if bool(_auth[id]):
+				rpc_id(int(id), "rpc_ping", Time.get_ticks_msec())
+	elif bool(_auth.get(SERVER_ID, false)):
+		rpc_id(SERVER_ID, "rpc_ping", Time.get_ticks_msec())
+
+func _process(_delta: float) -> void:
+	## fil principal uniquement : battement de coeur periodique (v6.20),
+	## recuperation des resultats de taches prets et renvoi a chaque
+	## demandeur (aucune attente bloquante).
+	if mode != "":
+		_ping_clock += _delta
+		if _ping_clock >= ping_interval:
+			_ping_clock = 0.0
+			_send_pings()
+	if mode != "server" or _jobs == null:
+		return
+	var n: int = int(_jobs.call("poll"))
+	if n <= 0:
+		return
+	var results: Array = _jobs.call("take_results")
+	for r in results:
+		var d: Dictionary = r as Dictionary
+		var tag: String = String(d.get("tag", ""))
+		var ok: bool = bool(d.get("ok", false))
+		var charge: String = ""
+		if ok:
+			var res: Variant = d.get("resultat", null)
+			if typeof(res) == TYPE_DICTIONARY or typeof(res) == TYPE_ARRAY:
+				charge = JSON.stringify(res)
+			else:
+				charge = str(res)
+		else:
+			charge = String(d.get("error", ""))
+		var dest: int = int(d.get("dest", 0))
+		if dest > 0:
+			rpc_id(dest, "rpc_job_result", tag, ok, charge)

@@ -1,0 +1,10 @@
+kit=13376
+ver=14375
+den=14000
+lot=1338.5
+volet=134
+nomkit=ecaillelogkit
+gdb=ecaillelog
+cls=ECAILLELOGKIT
+chemin=$CheminGd
+resume=metier ecaillelog : Ecailles de four : journal avec rotation et lecture rejouable pour la famille ecaille, acteur direct du volet 134.

@@ -1,0 +1,10 @@
+kit=13286
+ver=14285
+den=14000
+lot=1329.5
+volet=133
+nomkit=cobaltpickkit
+gdb=cobaltpick
+cls=COBALTPICKKIT
+chemin=$CheminGd
+resume=metier cobaltpick : Cobalts de clos : echantillonneur selectif pondere pour la famille cobalt, acteur direct du volet 133.

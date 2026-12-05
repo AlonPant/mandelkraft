@@ -1,0 +1,10 @@
+kit=13496
+ver=14495
+den=14000
+lot=1350.5
+volet=135
+nomkit=goitrefoldkit
+gdb=goitrefold
+cls=GOITREFOLDKIT
+chemin=$CheminGd
+resume=metier goitrefold : Goitres de lampe : pliage de cas identiques avec consommation pour la famille goitre, acteur direct du volet 135.

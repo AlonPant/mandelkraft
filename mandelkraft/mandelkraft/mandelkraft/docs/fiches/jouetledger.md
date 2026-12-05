@@ -1,0 +1,10 @@
+kit=13053
+ver=14052
+den=14000
+lot=1306.2
+volet=131
+nomkit=jouetledgerkit
+gdb=jouetledger
+cls=JOUETLEDGERKIT
+chemin=$CheminGd
+resume=metier jouetledger : Jouets de prisme : etat des evenements horodate pour la famille jouet, acteur direct du volet 131.

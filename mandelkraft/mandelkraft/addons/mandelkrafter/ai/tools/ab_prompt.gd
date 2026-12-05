@@ -1,4 +1,4 @@
-# ai/tools/ab_prompt.gd - classe ABPrompt - Kit 826 abpromptkit - lot 83 - IA - v9-826
+# addons/mandelkrafter/ai/tools/ab_prompt.gd - classe ABPrompt - Kit 826 abpromptkit - lot 83 - IA - v9-826
 # # test A/B de prompts : variantes declarees, assignation alternee,
 # # metriques (longueur, latence, score), verdict, rapport, sans
 # # reseau.

@@ -1,0 +1,10 @@
+kit=13998
+ver=14997
+den=14000
+lot=1400.7
+volet=140
+nomkit=pyriteguardkit
+gdb=pyriteguard
+cls=PYRITEGUARDKIT
+chemin=$CheminGd
+resume=metier pyriteguard : Pyrites de tertre : sentinelle a seuils avec reprise mesuree pour la famille pyrite, acteur direct du volet 140.

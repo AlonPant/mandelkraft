@@ -1,0 +1,10 @@
+kit=13789
+ver=14788
+den=14000
+lot=1379.8
+volet=138
+nomkit=natronguardkit
+gdb=natronguard
+cls=NATRONGUARDKIT
+chemin=$CheminGd
+resume=metier natronguard : Natrons de plomb : sentinelle a seuils avec reprise mesuree pour la famille natron, acteur direct du volet 138.

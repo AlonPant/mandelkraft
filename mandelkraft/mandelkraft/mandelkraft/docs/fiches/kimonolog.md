@@ -1,0 +1,10 @@
+kit=13067
+ver=14066
+den=14000
+lot=1307.6
+volet=131
+nomkit=kimonologkit
+gdb=kimonolog
+cls=KIMONOLOGKIT
+chemin=$CheminGd
+resume=metier kimonolog : Kimonos de pulpe : journal avec rotation et lecture rejouable pour la famille kimono, acteur direct du volet 131.

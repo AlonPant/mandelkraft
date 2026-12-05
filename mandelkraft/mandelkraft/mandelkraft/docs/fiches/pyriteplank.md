@@ -1,0 +1,10 @@
+kit=13991
+ver=14990
+den=14000
+lot=1400
+volet=140
+nomkit=pyriteplankkit
+gdb=pyriteplank
+cls=PYRITEPLANKKIT
+chemin=$CheminGd
+resume=metier pyriteplank : Pyrites de tertre : cadre de resultats planifies et revus pour la famille pyrite, acteur direct du volet 140.

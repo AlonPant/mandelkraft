@@ -1,0 +1,10 @@
+kit=13468
+ver=14467
+den=14000
+lot=1347.7
+volet=135
+nomkit=gaudriolepickkit
+gdb=gaudriolepick
+cls=GAUDRIOLEPICKKIT
+chemin=$CheminGd
+resume=metier gaudriolepick : Gaudrioles de greffe : echantillonneur selectif pondere pour la famille gaudriole, acteur direct du volet 135.

@@ -1,0 +1,10 @@
+kit=13743
+ver=14742
+den=14000
+lot=1375.2
+volet=138
+nomkit=morelguardkit
+gdb=morelguard
+cls=MORELGUARDKIT
+chemin=$CheminGd
+resume=metier morelguard : Morels de pince : sentinelle a seuils avec reprise mesuree pour la famille morel, acteur direct du volet 138.

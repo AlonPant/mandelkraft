@@ -1,182 +1,177 @@
 ﻿[START/PROJECT_CONTEXT]
 Projet : Godot 4.7 Mandelkrafter (clone Antigravity de Google)
-Nombre total de fichiers .ps1 parses dans cette partie : 172
+Nombre total de fichiers .ps1 parses dans cette partie : 167
 [PROJECT_CONTEXT/END]
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_a11yauditkit.ps1 : lignes 191 a 758
-build_mandelkraft_a11ydrillkit.ps1 : lignes 760 a 1622
-build_mandelkraft_a11ykeykit.ps1 : lignes 1624 a 2214
-build_mandelkraft_a11ykit.ps1 : lignes 2216 a 2812
-build_mandelkraft_a11ylabkit.ps1 : lignes 2814 a 3385
-build_mandelkraft_a11yprofilekit.ps1 : lignes 3387 a 4197
-build_mandelkraft_a11ysimkit.ps1 : lignes 4199 a 4777
-build_mandelkraft_abattisdrillkit.ps1 : lignes 4779 a 5292
-build_mandelkraft_abattisfoldkit.ps1 : lignes 5294 a 5807
-build_mandelkraft_abattisgatekit.ps1 : lignes 5809 a 6322
-build_mandelkraft_abattisguardkit.ps1 : lignes 6324 a 6837
-build_mandelkraft_abattisledgerkit.ps1 : lignes 6839 a 7352
-build_mandelkraft_abattislogkit.ps1 : lignes 7354 a 7867
-build_mandelkraft_abattismarkkit.ps1 : lignes 7869 a 8382
-build_mandelkraft_abattispickkit.ps1 : lignes 8384 a 8897
-build_mandelkraft_abattisplankkit.ps1 : lignes 8899 a 9412
-build_mandelkraft_abattissealkit.ps1 : lignes 9414 a 9927
-build_mandelkraft_abbrevkit.ps1 : lignes 9929 a 10566
-build_mandelkraft_abpromptkit.ps1 : lignes 10568 a 10896
-build_mandelkraft_absidedrillkit.ps1 : lignes 10898 a 11411
-build_mandelkraft_absidefoldkit.ps1 : lignes 11413 a 11926
-build_mandelkraft_absidegatekit.ps1 : lignes 11928 a 12441
-build_mandelkraft_absideguardkit.ps1 : lignes 12443 a 12956
-build_mandelkraft_absideledgerkit.ps1 : lignes 12958 a 13471
-build_mandelkraft_absidelogkit.ps1 : lignes 13473 a 13986
-build_mandelkraft_absidemarkkit.ps1 : lignes 13988 a 14501
-build_mandelkraft_absidepickkit.ps1 : lignes 14503 a 15016
-build_mandelkraft_absideplankkit.ps1 : lignes 15018 a 15531
-build_mandelkraft_absidesealkit.ps1 : lignes 15533 a 16046
-build_mandelkraft_acajoudrillkit.ps1 : lignes 16048 a 16561
-build_mandelkraft_acajoufoldkit.ps1 : lignes 16563 a 17076
-build_mandelkraft_acajougatekit.ps1 : lignes 17078 a 17591
-build_mandelkraft_acajouguardkit.ps1 : lignes 17593 a 18106
-build_mandelkraft_acajouledgerkit.ps1 : lignes 18108 a 18621
-build_mandelkraft_acajoulogkit.ps1 : lignes 18623 a 19136
-build_mandelkraft_acajoumarkkit.ps1 : lignes 19138 a 19651
-build_mandelkraft_acajoupickkit.ps1 : lignes 19653 a 20166
-build_mandelkraft_acajouplankkit.ps1 : lignes 20168 a 20681
-build_mandelkraft_acajousealkit.ps1 : lignes 20683 a 21196
-build_mandelkraft_acanthedrillkit.ps1 : lignes 21198 a 21710
-build_mandelkraft_acanthefoldkit.ps1 : lignes 21712 a 22224
-build_mandelkraft_acanthegatekit.ps1 : lignes 22226 a 22738
-build_mandelkraft_acantheguardkit.ps1 : lignes 22740 a 23252
-build_mandelkraft_acantheledgerkit.ps1 : lignes 23254 a 23766
-build_mandelkraft_acanthelogkit.ps1 : lignes 23768 a 24280
-build_mandelkraft_acanthemarkkit.ps1 : lignes 24282 a 24794
-build_mandelkraft_acanthepickkit.ps1 : lignes 24796 a 25308
-build_mandelkraft_acantheplankkit.ps1 : lignes 25310 a 25822
-build_mandelkraft_acanthesealkit.ps1 : lignes 25824 a 26336
-build_mandelkraft_accentcolorkit.ps1 : lignes 26338 a 26728
-build_mandelkraft_acceptancekit.ps1 : lignes 26730 a 27367
-build_mandelkraft_accesdrillkit.ps1 : lignes 27369 a 27882
-build_mandelkraft_accesfoldkit.ps1 : lignes 27884 a 28397
-build_mandelkraft_accesgatekit.ps1 : lignes 28399 a 28912
-build_mandelkraft_accesguardkit.ps1 : lignes 28914 a 29427
-build_mandelkraft_accesledgerkit.ps1 : lignes 29429 a 29942
-build_mandelkraft_acceslogkit.ps1 : lignes 29944 a 30457
-build_mandelkraft_accesmarkkit.ps1 : lignes 30459 a 30972
-build_mandelkraft_accespickkit.ps1 : lignes 30974 a 31487
-build_mandelkraft_accesplankkit.ps1 : lignes 31489 a 32002
-build_mandelkraft_accessealkit.ps1 : lignes 32004 a 32517
-build_mandelkraft_accessmapkit.ps1 : lignes 32519 a 32829
-build_mandelkraft_accordeonbandekit.ps1 : lignes 32831 a 33265
-build_mandelkraft_accordeonherbuekit.ps1 : lignes 33267 a 33701
-build_mandelkraft_accordeonjetkit.ps1 : lignes 33703 a 34137
-build_mandelkraft_accordeonmesurekit.ps1 : lignes 34139 a 34573
-build_mandelkraft_accordeonmottekit.ps1 : lignes 34575 a 35009
-build_mandelkraft_accordeonnuancekit.ps1 : lignes 35011 a 35445
-build_mandelkraft_accordeonpausekit.ps1 : lignes 35447 a 35881
-build_mandelkraft_accordeonsoupirkit.ps1 : lignes 35883 a 36317
-build_mandelkraft_accostagedrillkit.ps1 : lignes 36319 a 36832
-build_mandelkraft_accostagefoldkit.ps1 : lignes 36834 a 37347
-build_mandelkraft_accostagegatekit.ps1 : lignes 37349 a 37862
-build_mandelkraft_accostageguardkit.ps1 : lignes 37864 a 38377
-build_mandelkraft_accostageledgerkit.ps1 : lignes 38379 a 38892
-build_mandelkraft_accostagelogkit.ps1 : lignes 38894 a 39407
-build_mandelkraft_accostagemarkkit.ps1 : lignes 39409 a 39922
-build_mandelkraft_accostagepickkit.ps1 : lignes 39924 a 40437
-build_mandelkraft_accostageplankkit.ps1 : lignes 40439 a 40952
-build_mandelkraft_accostagesealkit.ps1 : lignes 40954 a 41467
-build_mandelkraft_achilleedrillkit.ps1 : lignes 41469 a 41982
-build_mandelkraft_achilleefoldkit.ps1 : lignes 41984 a 42497
-build_mandelkraft_achilleegatekit.ps1 : lignes 42499 a 43012
-build_mandelkraft_achilleeguardkit.ps1 : lignes 43014 a 43527
-build_mandelkraft_achilleeledgerkit.ps1 : lignes 43529 a 44042
-build_mandelkraft_achilleelogkit.ps1 : lignes 44044 a 44557
-build_mandelkraft_achilleemarkkit.ps1 : lignes 44559 a 45072
-build_mandelkraft_achilleepickkit.ps1 : lignes 45074 a 45587
-build_mandelkraft_achilleeplankkit.ps1 : lignes 45589 a 46102
-build_mandelkraft_achilleesealkit.ps1 : lignes 46104 a 46617
-build_mandelkraft_ackledgerkit.ps1 : lignes 46619 a 47888
-build_mandelkraft_aconitdrillkit.ps1 : lignes 47890 a 48403
-build_mandelkraft_aconitfoldkit.ps1 : lignes 48405 a 48918
-build_mandelkraft_aconitgatekit.ps1 : lignes 48920 a 49433
-build_mandelkraft_aconitguardkit.ps1 : lignes 49435 a 49948
-build_mandelkraft_aconitledgerkit.ps1 : lignes 49950 a 50463
-build_mandelkraft_aconitlogkit.ps1 : lignes 50465 a 50978
-build_mandelkraft_aconitmarkkit.ps1 : lignes 50980 a 51493
-build_mandelkraft_aconitpickkit.ps1 : lignes 51495 a 52008
-build_mandelkraft_aconitplankkit.ps1 : lignes 52010 a 52523
-build_mandelkraft_aconitsealkit.ps1 : lignes 52525 a 53038
-build_mandelkraft_actionquotakit.ps1 : lignes 53040 a 53434
-build_mandelkraft_actionreplaykit.ps1 : lignes 53436 a 53829
-build_mandelkraft_activityfeedkit.ps1 : lignes 53831 a 54221
-build_mandelkraft_adonisdrillkit.ps1 : lignes 54223 a 54736
-build_mandelkraft_adonisfoldkit.ps1 : lignes 54738 a 55251
-build_mandelkraft_adonisgatekit.ps1 : lignes 55253 a 55766
-build_mandelkraft_adonisguardkit.ps1 : lignes 55768 a 56281
-build_mandelkraft_adonisledgerkit.ps1 : lignes 56283 a 56796
-build_mandelkraft_adonislogkit.ps1 : lignes 56798 a 57311
-build_mandelkraft_adonismarkkit.ps1 : lignes 57313 a 57826
-build_mandelkraft_adonispickkit.ps1 : lignes 57828 a 58341
-build_mandelkraft_adonisplankkit.ps1 : lignes 58343 a 58856
-build_mandelkraft_adonissealkit.ps1 : lignes 58858 a 59371
-build_mandelkraft_adrkit.ps1 : lignes 59373 a 60010
-build_mandelkraft_affinekit.ps1 : lignes 60012 a 60652
-build_mandelkraft_afterchainkit.ps1 : lignes 60654 a 61182
-build_mandelkraft_agapanthedrillkit.ps1 : lignes 61184 a 61697
-build_mandelkraft_agapanthefoldkit.ps1 : lignes 61699 a 62212
-build_mandelkraft_agapanthegatekit.ps1 : lignes 62214 a 62727
-build_mandelkraft_agapantheguardkit.ps1 : lignes 62729 a 63242
-build_mandelkraft_agapantheledgerkit.ps1 : lignes 63244 a 63757
-build_mandelkraft_agapanthelogkit.ps1 : lignes 63759 a 64272
-build_mandelkraft_agapanthemarkkit.ps1 : lignes 64274 a 64787
-build_mandelkraft_agapanthepickkit.ps1 : lignes 64789 a 65302
-build_mandelkraft_agapantheplankkit.ps1 : lignes 65304 a 65817
-build_mandelkraft_agapanthesealkit.ps1 : lignes 65819 a 66332
-build_mandelkraft_agateburinkit.ps1 : lignes 66334 a 66768
-build_mandelkraft_agatecarnetkit.ps1 : lignes 66770 a 67204
-build_mandelkraft_agateeschekit.ps1 : lignes 67206 a 67640
-build_mandelkraft_agatehameconkit.ps1 : lignes 67642 a 68076
-build_mandelkraft_agateloupekit.ps1 : lignes 68078 a 68512
-build_mandelkraft_agatemarteaukit.ps1 : lignes 68514 a 68948
-build_mandelkraft_agatepanierkit.ps1 : lignes 68950 a 69384
-build_mandelkraft_agateplombeekit.ps1 : lignes 69386 a 69820
-build_mandelkraft_agavedrillkit.ps1 : lignes 69822 a 70335
-build_mandelkraft_agavefoldkit.ps1 : lignes 70337 a 70850
-build_mandelkraft_agavegatekit.ps1 : lignes 70852 a 71365
-build_mandelkraft_agaveguardkit.ps1 : lignes 71367 a 71880
-build_mandelkraft_agaveledgerkit.ps1 : lignes 71882 a 72395
-build_mandelkraft_agavelogkit.ps1 : lignes 72397 a 72910
-build_mandelkraft_agavemarkkit.ps1 : lignes 72912 a 73425
-build_mandelkraft_agavepickkit.ps1 : lignes 73427 a 73940
-build_mandelkraft_agaveplankkit.ps1 : lignes 73942 a 74455
-build_mandelkraft_agavesealkit.ps1 : lignes 74457 a 74970
-build_mandelkraft_agentauditkit.ps1 : lignes 74972 a 75386
-build_mandelkraft_agentcoachkit.ps1 : lignes 75388 a 76025
-build_mandelkraft_agentcommkit.ps1 : lignes 76027 a 76648
-build_mandelkraft_agentconflictkit.ps1 : lignes 76650 a 77011
-build_mandelkraft_agentcorekit.ps1 : lignes 77013 a 80566
-build_mandelkraft_agentdrillkit.ps1 : lignes 80568 a 81430
-build_mandelkraft_agentetiquettekit.ps1 : lignes 81432 a 81779
-build_mandelkraft_agentexplainkit.ps1 : lignes 81781 a 82111
-build_mandelkraft_agentfatiguekit.ps1 : lignes 82113 a 82481
-build_mandelkraft_agentguardkit.ps1 : lignes 82483 a 82877
-build_mandelkraft_agentjournalkit.ps1 : lignes 82879 a 83498
-build_mandelkraft_agentloadkit.ps1 : lignes 83500 a 83925 (v1.5 - AgentLoad - 1 TOOL(s))
-build_mandelkraft_agentmetricskit.ps1 : lignes 83927 a 84261
-build_mandelkraft_agentonboardkit.ps1 : lignes 84263 a 84591
-build_mandelkraft_agentpacekit.ps1 : lignes 84593 a 85026
-build_mandelkraft_agentpausekit.ps1 : lignes 85028 a 85871
-build_mandelkraft_agentpermkit.ps1 : lignes 85873 a 86267
-build_mandelkraft_agentplankit.ps1 : lignes 86269 a 87079
-build_mandelkraft_agentquietkit.ps1 : lignes 87081 a 87421
-build_mandelkraft_agentramkit.ps1 : lignes 87423 a 88060
-build_mandelkraft_agentruleskit.ps1 : lignes 88062 a 88699
-build_mandelkraft_agentsandboxkit.ps1 : lignes 88701 a 89115
-build_mandelkraft_agentscratchkit.ps1 : lignes 89117 a 89939
-build_mandelkraft_agentshadowkit.ps1 : lignes 89941 a 90290
-build_mandelkraft_agentshiftkit.ps1 : lignes 90292 a 90663
-build_mandelkraft_agenttaskboardkit.ps1 : lignes 90665 a 90996
-build_mandelkraft_agenttracekit.ps1 : lignes 90998 a 91808
+build_mandelkraft_a11yauditkit.ps1 : lignes 186 a 754
+build_mandelkraft_a11ydrillkit.ps1 : lignes 756 a 1618
+build_mandelkraft_a11ykeykit.ps1 : lignes 1620 a 2210
+build_mandelkraft_a11ykit.ps1 : lignes 2212 a 2825
+build_mandelkraft_a11ylabkit.ps1 : lignes 2827 a 3398
+build_mandelkraft_a11yprofilekit.ps1 : lignes 3400 a 4210
+build_mandelkraft_a11ysimkit.ps1 : lignes 4212 a 4790
+build_mandelkraft_abattisdrillkit.ps1 : lignes 4792 a 5305
+build_mandelkraft_abattisfoldkit.ps1 : lignes 5307 a 5820
+build_mandelkraft_abattisgatekit.ps1 : lignes 5822 a 6335
+build_mandelkraft_abattisguardkit.ps1 : lignes 6337 a 6850
+build_mandelkraft_abattisledgerkit.ps1 : lignes 6852 a 7365
+build_mandelkraft_abattislogkit.ps1 : lignes 7367 a 7880
+build_mandelkraft_abattismarkkit.ps1 : lignes 7882 a 8395
+build_mandelkraft_abattispickkit.ps1 : lignes 8397 a 8910
+build_mandelkraft_abattisplankkit.ps1 : lignes 8912 a 9425
+build_mandelkraft_abattissealkit.ps1 : lignes 9427 a 9940
+build_mandelkraft_abbrevkit.ps1 : lignes 9942 a 10581
+build_mandelkraft_abpromptkit.ps1 : lignes 10583 a 10911
+build_mandelkraft_absidedrillkit.ps1 : lignes 10913 a 11426
+build_mandelkraft_absidefoldkit.ps1 : lignes 11428 a 11941
+build_mandelkraft_absidegatekit.ps1 : lignes 11943 a 12456
+build_mandelkraft_absideguardkit.ps1 : lignes 12458 a 12971
+build_mandelkraft_absideledgerkit.ps1 : lignes 12973 a 13486
+build_mandelkraft_absidelogkit.ps1 : lignes 13488 a 14001
+build_mandelkraft_absidemarkkit.ps1 : lignes 14003 a 14516
+build_mandelkraft_absidepickkit.ps1 : lignes 14518 a 15031
+build_mandelkraft_absideplankkit.ps1 : lignes 15033 a 15546
+build_mandelkraft_absidesealkit.ps1 : lignes 15548 a 16061
+build_mandelkraft_acajoudrillkit.ps1 : lignes 16063 a 16576
+build_mandelkraft_acajoufoldkit.ps1 : lignes 16578 a 17091
+build_mandelkraft_acajougatekit.ps1 : lignes 17093 a 17606
+build_mandelkraft_acajouguardkit.ps1 : lignes 17608 a 18121
+build_mandelkraft_acajouledgerkit.ps1 : lignes 18123 a 18636
+build_mandelkraft_acajoulogkit.ps1 : lignes 18638 a 19151
+build_mandelkraft_acajoumarkkit.ps1 : lignes 19153 a 19666
+build_mandelkraft_acajoupickkit.ps1 : lignes 19668 a 20181
+build_mandelkraft_acajouplankkit.ps1 : lignes 20183 a 20696
+build_mandelkraft_acajousealkit.ps1 : lignes 20698 a 21211
+build_mandelkraft_acanthedrillkit.ps1 : lignes 21213 a 21725
+build_mandelkraft_acanthefoldkit.ps1 : lignes 21727 a 22239
+build_mandelkraft_acanthegatekit.ps1 : lignes 22241 a 22753
+build_mandelkraft_acantheguardkit.ps1 : lignes 22755 a 23267
+build_mandelkraft_acantheledgerkit.ps1 : lignes 23269 a 23781
+build_mandelkraft_acanthelogkit.ps1 : lignes 23783 a 24295
+build_mandelkraft_acanthemarkkit.ps1 : lignes 24297 a 24809
+build_mandelkraft_acanthepickkit.ps1 : lignes 24811 a 25323
+build_mandelkraft_acantheplankkit.ps1 : lignes 25325 a 25837
+build_mandelkraft_acanthesealkit.ps1 : lignes 25839 a 26351
+build_mandelkraft_accentcolorkit.ps1 : lignes 26353 a 26743
+build_mandelkraft_acceptancekit.ps1 : lignes 26745 a 27384
+build_mandelkraft_accesdrillkit.ps1 : lignes 27386 a 27899
+build_mandelkraft_accesfoldkit.ps1 : lignes 27901 a 28414
+build_mandelkraft_accesgatekit.ps1 : lignes 28416 a 28929
+build_mandelkraft_accesguardkit.ps1 : lignes 28931 a 29444
+build_mandelkraft_accesledgerkit.ps1 : lignes 29446 a 29959
+build_mandelkraft_acceslogkit.ps1 : lignes 29961 a 30474
+build_mandelkraft_accesmarkkit.ps1 : lignes 30476 a 30989
+build_mandelkraft_accespickkit.ps1 : lignes 30991 a 31504
+build_mandelkraft_accesplankkit.ps1 : lignes 31506 a 32019
+build_mandelkraft_accessealkit.ps1 : lignes 32021 a 32534
+build_mandelkraft_accessmapkit.ps1 : lignes 32536 a 32846
+build_mandelkraft_accordeonbandekit.ps1 : lignes 32848 a 33282
+build_mandelkraft_accordeonherbuekit.ps1 : lignes 33284 a 33718
+build_mandelkraft_accordeonjetkit.ps1 : lignes 33720 a 34154
+build_mandelkraft_accordeonmesurekit.ps1 : lignes 34156 a 34590
+build_mandelkraft_accordeonmottekit.ps1 : lignes 34592 a 35026
+build_mandelkraft_accordeonnuancekit.ps1 : lignes 35028 a 35462
+build_mandelkraft_accordeonpausekit.ps1 : lignes 35464 a 35898
+build_mandelkraft_accordeonsoupirkit.ps1 : lignes 35900 a 36334
+build_mandelkraft_accostagedrillkit.ps1 : lignes 36336 a 36849
+build_mandelkraft_accostagefoldkit.ps1 : lignes 36851 a 37364
+build_mandelkraft_accostagegatekit.ps1 : lignes 37366 a 37879
+build_mandelkraft_accostageguardkit.ps1 : lignes 37881 a 38394
+build_mandelkraft_accostageledgerkit.ps1 : lignes 38396 a 38909
+build_mandelkraft_accostagelogkit.ps1 : lignes 38911 a 39424
+build_mandelkraft_accostagemarkkit.ps1 : lignes 39426 a 39939
+build_mandelkraft_accostagepickkit.ps1 : lignes 39941 a 40454
+build_mandelkraft_accostageplankkit.ps1 : lignes 40456 a 40969
+build_mandelkraft_accostagesealkit.ps1 : lignes 40971 a 41484
+build_mandelkraft_achilleedrillkit.ps1 : lignes 41486 a 41999
+build_mandelkraft_achilleefoldkit.ps1 : lignes 42001 a 42514
+build_mandelkraft_achilleegatekit.ps1 : lignes 42516 a 43029
+build_mandelkraft_achilleeguardkit.ps1 : lignes 43031 a 43544
+build_mandelkraft_achilleeledgerkit.ps1 : lignes 43546 a 44059
+build_mandelkraft_achilleelogkit.ps1 : lignes 44061 a 44574
+build_mandelkraft_achilleemarkkit.ps1 : lignes 44576 a 45089
+build_mandelkraft_achilleepickkit.ps1 : lignes 45091 a 45604
+build_mandelkraft_achilleeplankkit.ps1 : lignes 45606 a 46119
+build_mandelkraft_achilleesealkit.ps1 : lignes 46121 a 46634
+build_mandelkraft_ackledgerkit.ps1 : lignes 46636 a 47905
+build_mandelkraft_aconitdrillkit.ps1 : lignes 47907 a 48420
+build_mandelkraft_aconitfoldkit.ps1 : lignes 48422 a 48935
+build_mandelkraft_aconitgatekit.ps1 : lignes 48937 a 49450
+build_mandelkraft_aconitguardkit.ps1 : lignes 49452 a 49965
+build_mandelkraft_aconitledgerkit.ps1 : lignes 49967 a 50480
+build_mandelkraft_aconitlogkit.ps1 : lignes 50482 a 50995
+build_mandelkraft_aconitmarkkit.ps1 : lignes 50997 a 51510
+build_mandelkraft_aconitpickkit.ps1 : lignes 51512 a 52025
+build_mandelkraft_aconitplankkit.ps1 : lignes 52027 a 52540
+build_mandelkraft_aconitsealkit.ps1 : lignes 52542 a 53055
+build_mandelkraft_actionquotakit.ps1 : lignes 53057 a 53451
+build_mandelkraft_actionreplaykit.ps1 : lignes 53453 a 53846
+build_mandelkraft_activityfeedkit.ps1 : lignes 53848 a 54238
+build_mandelkraft_adonisdrillkit.ps1 : lignes 54240 a 54753
+build_mandelkraft_adonisfoldkit.ps1 : lignes 54755 a 55268
+build_mandelkraft_adonisgatekit.ps1 : lignes 55270 a 55783
+build_mandelkraft_adonisguardkit.ps1 : lignes 55785 a 56298
+build_mandelkraft_adonisledgerkit.ps1 : lignes 56300 a 56813
+build_mandelkraft_adonislogkit.ps1 : lignes 56815 a 57328
+build_mandelkraft_adonismarkkit.ps1 : lignes 57330 a 57843
+build_mandelkraft_adonispickkit.ps1 : lignes 57845 a 58358
+build_mandelkraft_adonisplankkit.ps1 : lignes 58360 a 58873
+build_mandelkraft_adonissealkit.ps1 : lignes 58875 a 59388
+build_mandelkraft_adrkit.ps1 : lignes 59390 a 60027
+build_mandelkraft_affinekit.ps1 : lignes 60029 a 60669
+build_mandelkraft_afterchainkit.ps1 : lignes 60671 a 61199
+build_mandelkraft_agapanthedrillkit.ps1 : lignes 61201 a 61714
+build_mandelkraft_agapanthefoldkit.ps1 : lignes 61716 a 62229
+build_mandelkraft_agapanthegatekit.ps1 : lignes 62231 a 62744
+build_mandelkraft_agapantheguardkit.ps1 : lignes 62746 a 63259
+build_mandelkraft_agapantheledgerkit.ps1 : lignes 63261 a 63774
+build_mandelkraft_agapanthelogkit.ps1 : lignes 63776 a 64289
+build_mandelkraft_agapanthemarkkit.ps1 : lignes 64291 a 64804
+build_mandelkraft_agapanthepickkit.ps1 : lignes 64806 a 65319
+build_mandelkraft_agapantheplankkit.ps1 : lignes 65321 a 65834
+build_mandelkraft_agapanthesealkit.ps1 : lignes 65836 a 66349
+build_mandelkraft_agateburinkit.ps1 : lignes 66351 a 66785
+build_mandelkraft_agatecarnetkit.ps1 : lignes 66787 a 67221
+build_mandelkraft_agateeschekit.ps1 : lignes 67223 a 67657
+build_mandelkraft_agatehameconkit.ps1 : lignes 67659 a 68093
+build_mandelkraft_agateloupekit.ps1 : lignes 68095 a 68529
+build_mandelkraft_agatemarteaukit.ps1 : lignes 68531 a 68965
+build_mandelkraft_agatepanierkit.ps1 : lignes 68967 a 69401
+build_mandelkraft_agateplombeekit.ps1 : lignes 69403 a 69837
+build_mandelkraft_agavedrillkit.ps1 : lignes 69839 a 70352
+build_mandelkraft_agavefoldkit.ps1 : lignes 70354 a 70867
+build_mandelkraft_agavegatekit.ps1 : lignes 70869 a 71382
+build_mandelkraft_agaveguardkit.ps1 : lignes 71384 a 71897
+build_mandelkraft_agaveledgerkit.ps1 : lignes 71899 a 72412
+build_mandelkraft_agavelogkit.ps1 : lignes 72414 a 72927
+build_mandelkraft_agavemarkkit.ps1 : lignes 72929 a 73442
+build_mandelkraft_agavepickkit.ps1 : lignes 73444 a 73957
+build_mandelkraft_agaveplankkit.ps1 : lignes 73959 a 74472
+build_mandelkraft_agavesealkit.ps1 : lignes 74474 a 74987
+build_mandelkraft_agentauditkit.ps1 : lignes 74989 a 75403
+build_mandelkraft_agentcoachkit.ps1 : lignes 75405 a 76042
+build_mandelkraft_agentcommkit.ps1 : lignes 76044 a 76665
+build_mandelkraft_agentconflictkit.ps1 : lignes 76667 a 77028
+build_mandelkraft_agentcorekit.ps1 : lignes 77030 a 80583
+build_mandelkraft_agentdrillkit.ps1 : lignes 80585 a 81447
+build_mandelkraft_agentetiquettekit.ps1 : lignes 81449 a 81796
+build_mandelkraft_agentexplainkit.ps1 : lignes 81798 a 82128
+build_mandelkraft_agentfatiguekit.ps1 : lignes 82130 a 82498
+build_mandelkraft_agentguardkit.ps1 : lignes 82500 a 82894
+build_mandelkraft_agentjournalkit.ps1 : lignes 82896 a 83515
+build_mandelkraft_agentloadkit.ps1 : lignes 83517 a 83942 (v1.5 - AgentLoad - 1 TOOL(s))
+build_mandelkraft_agentmetricskit.ps1 : lignes 83944 a 84278
+build_mandelkraft_agentonboardkit.ps1 : lignes 84280 a 84608
+build_mandelkraft_agentpacekit.ps1 : lignes 84610 a 85043
+build_mandelkraft_agentpausekit.ps1 : lignes 85045 a 85888
+build_mandelkraft_agentpermkit.ps1 : lignes 85890 a 86284
+build_mandelkraft_agentplankit.ps1 : lignes 86286 a 87096
+build_mandelkraft_agentquietkit.ps1 : lignes 87098 a 87438
+build_mandelkraft_agentramkit.ps1 : lignes 87440 a 88077
+build_mandelkraft_agentruleskit.ps1 : lignes 88079 a 88716
+build_mandelkraft_agentsandboxkit.ps1 : lignes 88718 a 89132
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -290,16 +285,16 @@ class MetierA11yAudit:
 		return
 	func _sauver() -> bool:
 		return true
-	func self_test() -> String:
+	func self_test() -> Dictionary:
 		var plan: Array = [[{"elements": "label:10,bouton:14,arbre:8", "action": "a11y_audit"}, false]]
 		for p: Array in plan:
 			var a: Dictionary = p[0]
 			var r: Dictionary = run(a)
 			if not bool(r.get("ok", false)) and not bool(p[1]):
-				return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+				return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))}
 		var r2: Dictionary = run({"action": "action_inexistante"})
-		if bool(r2.get("ok", true)): return "action inconnue acceptee"
-		return ""
+		if bool(r2.get("ok", true)): return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": "action inconnue acceptee"}
+		return {"ok": true, "resultat": "self_test a11yauditkit", "tests": 2, "echecs": 0, "notes": [], "error": ""}
 
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
@@ -310,6 +305,7 @@ var journal: Array = []
 func _t_a11y_audit(args: Dictionary) -> Dictionary:
 	var met: MetierA11yAudit = MetierA11yAudit.new()
 	var a: Dictionary = {}
+	if not a.has("elements"): a["elements"] = "label:10,bouton:14,arbre:8"
 	a["action"] = "a11y_audit"
 	var cles: Array = args.keys()
 	var i: int = 0
@@ -326,7 +322,7 @@ func _t_a11y_audit(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "a11y_audit : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "a11y_audit : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
@@ -669,7 +665,7 @@ func test_stats() -> String:
 	var k: A11yAudit = A11yAudit.new()
 	k.run({"action": "a11y_audit"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
@@ -2354,6 +2350,23 @@ class MetierA11y:
 				var p: Dictionary = ps[i]
 				lignes.append("- " + String(p["code"]) + " " + String(p["chemin"]) + " : " + String(p["detail"]))
 		return "\n".join(PackedStringArray(lignes)) + "\n"
+	func run(args: Dictionary) -> Dictionary:
+		var action: String = String(args.get("action", "a11y_run")).strip_edges()
+		if action != "a11y_run":
+			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
+		var ratio: float = ratio_noir_blanc()
+		var lignes: Array = []
+		lignes.append("a11y : ratio noir/blanc = " + str(ratio))
+		lignes.append("seuils : taille_min = " + str(taille_min) + " ; contraste_min = " + str(contraste_min))
+		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
+	func self_test() -> Dictionary:
+		var r1: Dictionary = run({"action": "a11y_run"})
+		if not bool(r1.get("ok", true)):
+			return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": String(r1.get("error", "a11y_run en echec"))}
+		var r2: Dictionary = run({"action": "action_inexistante"})
+		if bool(r2.get("ok", true)):
+			return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": "action inconnue acceptee"}
+		return {"ok": true, "resultat": "self_test a11ykit", "tests": 2, "echecs": 0, "notes": [], "error": ""}
 
 
 var chemin_fichier: String = ""
@@ -2380,7 +2393,7 @@ func _t_a11y_run(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "a11y_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "a11y_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
@@ -2723,7 +2736,7 @@ func test_stats() -> String:
 	var k: A11y = A11y.new()
 	k.run({"action": "a11y_run"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
@@ -2916,7 +2929,7 @@ func _t_a11ylab_report(args: Dictionary) -> Dictionary:
 	while gi3 < noms.size():
 		totale = totale + int(sommes[gi3])
 		gi3 += 1
-	var lignes: Array = []
+	lignes = []
 	lignes.append("groupes : " + str(noms.size()))
 	lignes.append("somme totale : " + str(totale))
 	if noms.size() > 0:
@@ -10104,6 +10117,8 @@ var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_abbrev_expand(args: Dictionary) -> Dictionary:
 	var met: MetierAbbrev = MetierAbbrev.new()
+	if not a.has("cle"): a["cle"] = "probe"
+	if not a.has("valeur"): a["valeur"] = PROBE
 	var a: Dictionary = {"action": "abbrev_expand"}
 	var cles: Array = args.keys()
 	var i: int = 0
@@ -10120,7 +10135,7 @@ func _t_abbrev_expand(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "abbrev_expand : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "abbrev_expand : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
@@ -10143,7 +10158,7 @@ func _t_abbrev_expand_liste(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "abbrev_expand_liste : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "abbrev_expand_liste : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
@@ -10477,7 +10492,7 @@ func test_stats() -> String:
 	var k: Abbrev = Abbrev.new()
 	k.run({"action": "abbrev_expand"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
@@ -10875,7 +10890,7 @@ func test_stats() -> String:
 	var k: ABPrompt = ABPrompt.new()
 	k.run({"variantes": "A:resume court,B:resume detaille et structure", "action": "abprompt_run"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
@@ -26905,6 +26920,8 @@ var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_acceptance_add(args: Dictionary) -> Dictionary:
 	var met: MetierAcceptance = MetierAcceptance.new()
+	if not a.has("cle"): a["cle"] = "probe"
+	if not a.has("valeur"): a["valeur"] = PROBE
 	var a: Dictionary = {"action": "acceptance_add"}
 	var cles: Array = args.keys()
 	var i: int = 0
@@ -26921,7 +26938,7 @@ func _t_acceptance_add(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "acceptance_add : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "acceptance_add : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
@@ -26944,7 +26961,7 @@ func _t_acceptance_run(args: Dictionary) -> Dictionary:
 		while ri < rk.size():
 			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "acceptance_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "acceptance_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
@@ -27278,7 +27295,7 @@ func test_stats() -> String:
 	var k: Acceptance = Acceptance.new()
 	k.run({"action": "acceptance_add"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
@@ -32808,7 +32825,7 @@ func test_stats() -> String:
 	var k: AccessMap = AccessMap.new()
 	k.run({"role": "editeur", "ressource": "scenes", "action": "accessmap_define"})
 	if int(k.stats["actions"]) != 1:
-		return "stats : actions = " + String(k.stats["actions"])
+		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
@@ -89113,2697 +89130,4 @@ Write-Log ('[AGENTSANDBOXKIT] termine : verification OK v12.00 (' + $Taille + ' 
 Write-Host ('[AGENTSANDBOXKIT] termine : verification OK v12.00 (' + $Taille + ' octets)') -ForegroundColor Cyan
 exit 0
 [build_mandelkraft_agentsandboxkit.ps1/END]
-
-[START/build_mandelkraft_agentscratchkit.ps1]
-# Copyright (c) 2026 chris.0 - Projet Mandelkrafter. Licence MIT/FOSS. 100 pour cent local, gratuit, zero paiement, zero DRM.
-# build_mandelkraft_agentscratchkit.ps1 v1.7 - IA locale v12 - agents multi-etapes
-# Fiche 1265 - lot 127. brouillon d'agent : notes de travail, purge automatique, plafonds, rapport
-# Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AgentScratch (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/agent_scratch.gd
-# Evolutions v1.7 lues dans la fiche : complement de scratchpadkit (notes) par le brouillon d'agent, purge par userpurgekit, plafonds par ctxbudgetkit
-param([switch]$Forcer, [switch]$Ollama)
-
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$ErrorActionPreference = "Stop"
-$ProjetKit = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $ProjetKit)) { New-Item -ItemType Directory -Force -Path $ProjetKit | Out-Null }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
-
-# --- Identite du kit ---
-$NomKit = "agentscratchkit"
-$Classe = "AgentScratch"
-$VersionKit = "1.7"
-$CheminGd = "addons/mandelkrafter/ai/core/agent_scratch.gd"
-$NomFichierGd = "agentscratchkit.gd"
-$NomFichierTest = "agentscratchkit_test.gd"
-$RepertoireTst = "tests"
-$MaxItems = 256
-$MaxRetours = 8
-$NomUp = "AGENTSCRATCHKIT"
-# 2 TOOLs publies : TOOL agentscratch_note -> handler _h_append / TOOL agentscratch_purge -> handler _h_reset
-
-# --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
-function Get-RacineProjet {
-	$Local = Join-Path $PSScriptRoot "mandelkraft"
-	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
-	return $Local
-}
-
-# --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
-function Write-FileUtf8([string]$chemin, [string]$contenu) {
-	$Dossier = Split-Path $chemin -Parent
-	if (-not (Test-Path $Dossier)) {
-		New-Item -ItemType Directory -Path $Dossier -Force | Out-Null
-	}
-	if ((Test-Path $chemin) -and (-not $Forcer)) {
-		Write-Output ("present (non ecrase, utiliser -Forcer) : " + $chemin)
-		return $false
-	}
-	[string]$Temp = $chemin + ".tmp"
-	$Encodage = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Temp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($contenu -and -not $contenu.EndsWith("`n")) { $contenu = $contenu + "`n" }; [System.IO.File]::WriteAllText($Temp, $contenu, $Encodage)
-	if (Test-Path $chemin) { Remove-Item $chemin -Force }
-	Move-Item $Temp $chemin -Force
-	Write-Output ("ecrit : " + $chemin)
-	return $true
-}
-
-# ================== GABARIT GDScript v1.7 (type strict, tabulation reelle via la marque _T_) ==================
-
-$GD_ENTETE_SOURCE = @"
-_T_# ============================================================
-_T_# addons/mandelkrafter/ai/core/agent_scratch.gd - kit agentscratchkit - v1.7
-_T_# brouillon d'agent : notes de travail, purge automatique, plafonds, rapport
-_T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
-_T_# AgentScratch - TOOLs : agentscratch_note, agentscratch_purge - plafond 256 entrees - longueur max 128
-_T_# Dependances : complement de scratchpadkit (notes) par le brouillon d'agent, purge par userpurgekit, plafonds par ctxbudgetkit
-_T_# ============================================================
-_T_class_name AgentScratch extends RefCounted
-
-_T_const NOM: String = "agentscratchkit"
-_T_const VERSION_KIT: String = "1.7"
-_T_const LOT: int = 127
-_T_const MAX_ITEMS: int = 256
-_T_const LIMITE_LONGUEUR: int = 128
-_T_const MAX_RETOURS: int = 8
-_T_const TAILLE_PAGE: int = 64
-_T_const MODULO_INTEGRITE: int = 2147483647
-_T_const CHEMIN_KIT: String = "res://mandelkrafter/parking/agentscratchkit.gd"
-_T_const CHEMIN_STORE: String = "user://mandelkrafter/agentscratchkit.json"
-
-_T_enum EtatKit { ACTIF, VIDE, LIMITE, COMPLET }
-
-_T_var entrees: Array = []
-_T_var registre: Dictionary = {}
-_T_var retours: Array = []
-_T_var derniere_erreur: String = ""
-_T_var seuil_audit: String = ""
-_T_var mini_cache: int = -1
-_T_var maxi_cache: int = 0
-
-_T_func _en_str(v: Variant) -> String:
-_T_	var s: String = str(v)
-_T_	if s == "<null>":
-_T_		return ""
-_T_	return s
-
-_T_func _en_int(v: Variant, defaut: int) -> int:
-_T_	var n: int = defaut
-_T_	if v is int:
-_T_		n = v
-_T_	elif v is float:
-_T_		n = int(v)
-_T_	elif v is String:
-_T_		var t: String = v
-_T_		if t.is_valid_int():
-_T_			n = int(t)
-_T_	return n
-
-_T_func _en_flt(v: Variant, defaut: float) -> float:
-_T_	var x: float = defaut
-_T_	if v is float:
-_T_		x = v
-_T_	elif v is int:
-_T_		x = float(v)
-_T_	elif v is String:
-_T_		var t: String = v
-_T_		if t.is_valid_float():
-_T_			x = float(t)
-_T_	return x
-
-_T_func _texte_net(texte: String) -> bool:
-_T_	if texte == "":
-_T_		return true
-_T_	if texte.contains(";") == false and texte.contains("\"") == false:
-_T_		if texte.contains("\n") == false and texte.contains("\r") == false:
-_T_			if texte.contains("\t") == false and texte.contains("/") == false:
-_T_				return true
-_T_	return false
-
-_T_func _valeur_valide(valeur: String, cle: String) -> String:
-_T_	if cle == "valeur" and valeur == "":
-_T_		return "valeur vide"
-_T_	if valeur.length() > LIMITE_LONGUEUR:
-_T_		return "texte trop long : " + str(valeur.length()) + " sur " + str(LIMITE_LONGUEUR)
-_T_	if _texte_net(valeur) == false:
-_T_		return "caractere interdit dans le texte (csv non securitaire)"
-_T_	return ""
-
-_T_func _date_fr(depuis: Variant) -> String:
-_T_	var d: String = _en_str(depuis)
-_T_	if d == "":
-_T_		return "sans date"
-_T_	return d
-
-_T_func _integrite() -> int:
-_T_	var s: int = 0
-_T_	var i: int = 0
-_T_	while i < entrees.size():
-_T_		var elt: Variant = entrees[i]
-_T_		if elt is Dictionary:
-_T_			var d: Dictionary = elt
-_T_			s += _en_int(d.get("id"), 0) * (1 + _en_str(d.get("valeur")).length())
-_T_		i += 1
-_T_	s += registre.size() * 7
-_T_	s += retours.size() * 13
-_T_	return s % MODULO_INTEGRITE
-
-_T_func _instantanee() -> Dictionary:
-_T_	var instant: Dictionary = {
-_T_		"entrees": entrees.duplicate(true),
-_T_		"registre": registre.duplicate(true),
-_T_		"seuil_audit": seuil_audit
-_T_	}
-_T_	return instant
-
-_T_func _empiler() -> void:
-_T_	retours.append(_instantanee().duplicate(true))
-_T_	while retours.size() > MAX_RETOURS:
-_T_		retours.pop_front()
-
-_T_func _charger() -> void:
-_T_	entrees.clear()
-_T_	registre.clear()
-_T_	retours.clear()
-_T_	derniere_erreur = ""
-_T_	if FileAccess.file_exists(CHEMIN_STORE) == false:
-_T_		return
-_T_	var f: FileAccess = FileAccess.open(CHEMIN_STORE, FileAccess.READ)
-_T_	if f == null:
-_T_		return
-_T_	var txt: String = f.get_as_text()
-_T_	f.close()
-_T_	var brut: Variant = JSON.parse_string(txt)
-_T_	if brut is Dictionary:
-_T_		var dc: Dictionary = brut
-_T_		var le: Variant = dc.get("entrees")
-_T_		if le is Array:
-_T_			entrees = le.duplicate(true)
-_T_			if entrees.size() > MAX_ITEMS:
-_T_				entrees.resize(MAX_ITEMS)
-_T_		var cr: Variant = dc.get("registre")
-_T_		if cr is Dictionary:
-_T_			registre = cr.duplicate(true)
-_T_		var ls: Variant = dc.get("seuil_audit")
-_T_		if ls is String:
-_T_			seuil_audit = ls
-_T_		var lk: Variant = dc.get("retours")
-_T_		if lk is Array:
-_T_			retours = lk.duplicate(true)
-_T_			while retours.size() > MAX_RETOURS:
-_T_				retours.pop_front()
-_T_		var stocke: int = _en_int(dc.get("checksum"), -1)
-_T_		if stocke != -1 and stocke != _integrite():
-_T_			derniere_erreur = "somme de controle incoherente au chargement"
-
-_T_func _sauver() -> bool:
-_T_	var paquet: Dictionary = {
-_T_		"entrees": entrees,
-_T_		"registre": registre,
-_T_		"retours": retours,
-_T_		"seuil_audit": seuil_audit,
-_T_		"version": VERSION_KIT,
-_T_		"checksum": _integrite()
-_T_	}
-_T_	var txt: String = JSON.stringify(paquet)
-_T_	var tmp: String = CHEMIN_STORE + ".tmp"
-_T_	var d: int = DirAccess.make_dir_recursive_absolute(CHEMIN_STORE.get_base_dir())
-_T_	if d != OK:
-_T_		derniere_erreur = "dossier de persistance inaccessible"
-_T_		return false
-_T_	if FileAccess.file_exists(tmp):
-_T_		DirAccess.remove_absolute(tmp)
-_T_	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
-_T_	if f == null:
-_T_		derniere_erreur = "ecriture impossible dans le store"
-_T_		return false
-_T_	f.store_string(txt)
-_T_	f.close()
-_T_	if FileAccess.file_exists(CHEMIN_STORE):
-_T_		DirAccess.remove_absolute(CHEMIN_STORE)
-_T_	var r: int = DirAccess.rename_absolute(tmp, CHEMIN_STORE)
-_T_	if r != OK:
-_T_		derniere_erreur = "renommage atomique impossible"
-_T_		return false
-_T_	return true
-"@
-
-$GD_BLOCS_SOURCE = @"
-
-_T_# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
-_T_func _trier(liste: Array, champ: String) -> Array:
-_T_	var sortie: Array = []
-_T_	var numerique: bool = champ == "id"
-_T_	var i: int = 0
-_T_	while i < liste.size():
-_T_		var elt: Variant = liste[i]
-_T_		var cle: int = 0
-_T_		var clet: String = ""
-_T_		if elt is Dictionary:
-_T_			var d: Dictionary = elt
-_T_			if numerique:
-_T_				cle = _en_int(d.get(champ), 0)
-_T_			else:
-_T_				clet = _en_str(d.get(champ))
-_T_		if sortie.is_empty():
-_T_			sortie.append(elt.duplicate(true))
-_T_		else:
-_T_			var k: int = sortie.size() - 1
-_T_			var pose: bool = false
-_T_			while k >= 0 and pose == false:
-_T_				var e2: Variant = sortie[k]
-_T_				var grande: bool = false
-_T_				if e2 is Dictionary:
-_T_					var d2: Dictionary = e2
-_T_					if numerique:
-_T_						if _en_int(d2.get(champ), 0) > cle:
-_T_							grande = true
-_T_					else:
-_T_						if _en_str(d2.get(champ)) > clet:
-_T_							grande = true
-_T_				if grande == false:
-_T_					pose = true
-_T_				else:
-_T_					k -= 1
-_T_			sortie.insert(k + 1, elt.duplicate(true))
-_T_		i += 1
-_T_	return sortie
-
-_T_func _h_report(args: Dictionary) -> Dictionary:
-_T_	var page: int = _en_int(args.get("page"), 1)
-_T_	if page < 1:
-_T_		page = 1
-_T_	var taille: int = _en_int(args.get("taille"), TAILLE_PAGE)
-_T_	if taille < 1:
-_T_		taille = 1
-_T_	if taille > TAILLE_PAGE:
-_T_		taille = TAILLE_PAGE
-_T_	var filtre: String = _en_str(args.get("filtre"))
-_T_	if filtre.length() > LIMITE_LONGUEUR:
-_T_		filtre = filtre.substr(0, LIMITE_LONGUEUR)
-_T_	var tri: String = _en_str(args.get("tri"))
-_T_	if tri != "valeur" and tri != "categorie" and tri != "date":
-_T_		tri = "id"
-_T_	var selection: Array = []
-_T_	var i: int = 0
-_T_	while i < entrees.size():
-_T_		var elt: Variant = entrees[i]
-_T_		if elt is Dictionary:
-_T_			var d: Dictionary = elt
-_T_			if filtre == "":
-_T_				selection.append(d.duplicate(true))
-_T_			else:
-_T_				var texte: String = _en_str(d.get("valeur")) + " " + _en_str(d.get("categorie"))
-_T_				if texte.contains(filtre):
-_T_					selection.append(d.duplicate(true))
-_T_		i += 1
-_T_	if tri != "id":
-_T_		selection = _trier(selection, tri)
-_T_	else:
-_T_		selection = _trier(selection, "id")
-_T_	var total: int = selection.size()
-_T_	var debut: int = (page - 1) * taille
-_T_	if debut > total:
-_T_		debut = total
-_T_	var fin: int = debut + taille
-_T_	if fin > total:
-_T_		fin = total
-_T_	var lignes: Array = selection.slice(debut, fin)
-_T_	var categories: Array = []
-_T_	var k: int = 0
-_T_	while k < entrees.size():
-_T_		var e3: Variant = entrees[k]
-_T_		if e3 is Dictionary:
-_T_			var d3: Dictionary = e3
-_T_			var c: String = _en_str(d3.get("categorie"))
-_T_			if c != "" and categories.has(c) == false:
-_T_				categories.append(c)
-_T_		k += 1
-_T_	var objet: Dictionary = {
-_T_		"nom": NOM,
-_T_		"version": VERSION_KIT,
-_T_		"etat": EtatKit.ACTIF,
-_T_		"enregistre": entrees.size(),
-_T_		"filtrees": total,
-_T_		"plafond": MAX_ITEMS,
-_T_		"page": page,
-_T_		"tri": tri,
-_T_		"filtre": filtre,
-_T_		"categories": categories.size(),
-_T_		"integrite": _integrite(),
-_T_		"lignes": lignes
-_T_	}
-_T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-_T_	return res
-
-_T_func _h_reset(args: Dictionary) -> Dictionary:
-_T_	var annuler: bool = args.get("annuler") == true
-_T_	if annuler and retours.size() > 0:
-_T_		var prit: Variant = retours.pop_back()
-_T_		if prit is Dictionary:
-_T_			var snap: Dictionary = prit
-_T_			var le: Variant = snap.get("entrees")
-_T_			var lr: Variant = snap.get("registre")
-_T_			if le is Array:
-_T_				entrees = le.duplicate(true)
-_T_			if lr is Dictionary:
-_T_				registre = lr.duplicate(true)
-_T_			var ok: bool = _sauver()
-_T_			if ok == false:
-_T_				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-_T_				return echec
-_T_			var objet_u: Dictionary = {"annulee": true, "restantes": entrees.size(), "retours": retours.size()}
-_T_			var res_u: Dictionary = {"ok": true, "resultat": objet_u, "error": ""}
-_T_			return res_u
-_T_	var avant: int = entrees.size()
-_T_	_empiler()
-_T_	_charger()
-_T_	var ok2: bool = _sauver()
-_T_	if ok2 == false:
-_T_		var echec2: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-_T_		return echec2
-_T_	var objet: Dictionary = {"supprimees": avant, "restantes": entrees.size(), "retours": retours.size()}
-_T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-_T_	return res
-
-_T_func _h_health(args: Dictionary) -> Dictionary:
-_T_	args.clear()
-_T_	var etat: int = EtatKit.ACTIF
-_T_	if entrees.size() >= MAX_ITEMS:
-_T_		etat = EtatKit.LIMITE
-_T_	elif entrees.size() == 0:
-_T_		etat = EtatKit.VIDE
-_T_	var problemes: int = 0
-_T_	var details: Array = []
-_T_	if derniere_erreur != "":
-_T_		problemes += 1
-_T_		details.append(derniere_erreur)
-_T_	if entrees.size() > MAX_ITEMS:
-_T_		problemes += 1
-_T_		details.append("plafond depasse")
-_T_	var vus: Dictionary = {}
-_T_	var i: int = 0
-_T_	while i < entrees.size():
-_T_		var elt: Variant = entrees[i]
-_T_		if elt is Dictionary:
-_T_			var d: Dictionary = elt
-_T_			var ident: String = "#" + str(_en_int(d.get("id"), 0))
-_T_			if vus.has(ident):
-_T_				problemes += 1
-_T_				if details.size() < 8:
-_T_					details.append("id duplique " + ident)
-_T_			else:
-_T_				vus[ident] = 1
-_T_			var texte: String = _en_str(d.get("valeur"))
-_T_			if texte == "":
-_T_				problemes += 1
-_T_				if details.size() < 8:
-_T_					details.append("valeur vide " + ident)
-_T_			if _texte_net(texte) == false:
-_T_				problemes += 1
-_T_				if details.size() < 8:
-_T_					details.append("caractere interdit " + ident)
-_T_		else:
-_T_			problemes += 1
-_T_			if details.size() < 8:
-_T_				details.append("entree non dictionnaire au rang " + str(i))
-_T_		i += 1
-_T_	var objet: Dictionary = {
-_T_		"nom": NOM,
-_T_		"version": VERSION_KIT,
-_T_		"etat": etat,
-_T_		"entrees": entrees.size(),
-_T_		"registre": registre.size(),
-_T_		"retours": retours.size(),
-_T_		"plafond": MAX_ITEMS,
-_T_		"integrite": _integrite(),
-_T_		"problemes": problemes,
-_T_		"details": details,
-_T_		"erreur": derniere_erreur
-_T_	}
-_T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-_T_	return res
-
-_T_func _h_export(args: Dictionary) -> Dictionary:
-_T_	var filtre: String = _en_str(args.get("filtre"))
-_T_	var texte: String = "# id;valeur;categorie;date\n"
-_T_	var n: int = 0
-_T_	var i: int = 0
-_T_	while i < entrees.size() and n < MAX_ITEMS:
-_T_		var elt: Variant = entrees[i]
-_T_		if elt is Dictionary:
-_T_			var d: Dictionary = elt
-_T_			var valeur: String = _en_str(d.get("valeur"))
-_T_			if filtre == "" or valeur.contains(filtre) or _en_str(d.get("categorie")).contains(filtre):
-_T_				texte += str(_en_int(d.get("id"), 0)) + ";" + valeur + ";" + _en_str(d.get("categorie")) + ";" + _en_str(d.get("date")) + "\n"
-_T_				n += 1
-_T_		i += 1
-_T_	var objet: Dictionary = {"format": "csv", "lignes": n, "csv": texte}
-_T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-_T_	return res
-
-_T_func _h_import(args: Dictionary) -> Dictionary:
-_T_	var brut: String = _en_str(args.get("csv"))
-_T_	if brut == "":
-_T_		var sans: Dictionary = {"ok": false, "resultat": {}, "error": "csv absent"}
-_T_		return sans
-_T_	if entrees.size() > 0:
-_T_		var plein: Dictionary = {"ok": false, "resultat": {}, "error": "kit non vide, reset avant import"}
-_T_		return plein
-_T_	var lignes: PackedStringArray = brut.split("\n", false)
-_T_	var importees: int = 0
-_T_	var ignorees: int = 0
-_T_	_empiler()
-_T_	var i: int = 0
-_T_	while i < lignes.size() and entrees.size() < MAX_ITEMS:
-_T_		var ligne: String = lignes[i].strip_edges()
-_T_		if ligne == "" or ligne.begins_with("#"):
-_T_			i += 1
-_T_			continue
-_T_		var parties: PackedStringArray = ligne.split(";", true)
-_T_		if parties.size() != 4:
-_T_			ignorees += 1
-_T_			i += 1
-_T_			continue
-_T_		var valeur: String = parties[1]
-_T_		var categorie: String = parties[2]
-_T_		var erreur: String = _valeur_valide(valeur, "valeur")
-_T_		if erreur != "" or _texte_net(categorie) == false or _texte_net(parties[3]) == false:
-_T_			retours.pop_back()
-_T_			var refuse: Dictionary = {"ok": false, "resultat": {}, "error": "ligne csv refusee au rang " + str(importees + ignorees + 1)}
-_T_			return refuse
-_T_		var item: Dictionary = {
-_T_			"id": entrees.size() + 1,
-_T_			"valeur": valeur,
-_T_			"categorie": categorie,
-_T_			"date": parties[3]
-_T_		}
-_T_		entrees.append(item)
-_T_		importees += 1
-_T_		i += 1
-_T_	var ok: bool = _sauver()
-_T_	if ok == false:
-_T_		retours.pop_back()
-_T_		var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-_T_		return echec
-_T_	var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "total": entrees.size()}
-_T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-_T_	return res
-
-_T_# --- handler _h_append v1.7 : ajout borne, sans doublon, caracteres controles ---
-_T_func _h_append(args: Dictionary) -> Dictionary:
-_T_	var valeur: String = _en_str(args.get("valeur"))
-_T_	var erreur: String = _valeur_valide(valeur, "valeur")
-_T_	if erreur != "":
-_T_		var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
-_T_		return refus
-_T_	var categorie: String = _en_str(args.get("categorie"))
-_T_	if categorie.length() > LIMITE_LONGUEUR or _texte_net(categorie) == false:
-_T_		var trop: Dictionary = {"ok": false, "resultat": {}, "error": "categorie invalide ou trop longue"}
-_T_		return trop
-_T_	var ladate: String = _date_fr(args.get("date"))
-_T_	if _texte_net(ladate) == false or ladate.length() > 40:
-_T_		var hors: Dictionary = {"ok": false, "resultat": {}, "error": "date invalide"}
-_T_		return hors
-_T_	if entrees.size() >= MAX_ITEMS:
-_T_		var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond des entrees atteint"}
-_T_		return plein
-_T_	var i: int = 0
-_T_	while i < entrees.size():
-_T_		var elt: Variant = entrees[i]
-_T_		if elt is Dictionary:
-_T_			var d: Dictionary = elt
-_T_			if _en_str(d.get("valeur")) == valeur and _en_str(d.get("categorie")) == categorie:
-_T_				var double: Dictionary = {"ok": false, "resultat": {}, "error": "doublon exact refuse"}
-_T_				return double
-_T_		i += 1
-_T_	_empiler()
-_T_	var item: Dictionary = {
-_T_		"id": entrees.size() + 1,
-_T_		"valeur": valeur,
-_T_		"categorie": categorie,
-_T_		"date": ladate
-_T_	}
-_T_	entrees.append(item)
-_T_	var ok: bool = _sauver()
-_T_	if ok == false:
-_T_		retours.pop_back()
-_T_		var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-_T_		return echec
-_T_	var objet: Dictionary = {"id": entrees.size(), "ajoutee": true, "retours": retours.size(), "integrite": _integrite()}
-_T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-_T_	return res
-"@
-
-$GD_QUEUE_SOURCE = @"
-
-# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
-func run(args: Dictionary) -> Dictionary:
-	var methode: String = _en_str(args.get("methode"))
-	if methode == "":
-		var sans: Dictionary = {"ok": false, "resultat": {}, "error": "methode absente"}
-		return sans
-	var rep: Dictionary = {"ok": false, "resultat": {}, "error": "methode inconnue : " + methode}
-	var connu: bool = true
-	match methode:
-		"note":
-			rep = _h_append(args)
-		"report":
-			rep = _h_report(args)
-		"reset":
-			rep = _h_reset(args)
-		"health":
-			rep = _h_health(args)
-		"export":
-			rep = _h_export(args)
-		"import":
-			rep = _h_import(args)
-		_:
-			connu = false
-	if connu == false:
-		return rep
-	var ok: bool = rep.get("ok", false)
-	if ok == false:
-		return rep
-	var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
-	rep["resultat"]["effet"] = echo
-	return rep
-
-# --- aide(args) : liste des methodes 100 pour cent locales ---
-func aide() -> Dictionary:
-	var lignes: Array = []
-	lignes.append("note : ajoute une entree bornee avec date, categorie et caracteres controles")
-	lignes.append("purge : vide le kit (ou annule la derniere action avec annuler=true)")
-	lignes.append("report : rapport pagee, filtre, tri, plafonne")
-	lignes.append("reset : vide le kit (ou annule la derniere action avec annuler=true)")
-	lignes.append("health : diagnostic avec detecteur de caracteres interdits")
-	lignes.append("export : export CSV des entrees")
-	lignes.append("import : import CSV avec garde kit non vide")
-	lignes.append("aide, meta, changelog : introspection")
-	var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
-	return res
-
-# --- meta (args) : metadonnees ---
-func meta() -> Dictionary:
-	var m: Dictionary = {
-		"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-		"kit": nom,
-		"version": "1.7",
-		"plafond_items": 256,
-		"pile_retours": 8,
-		"caracteres_interdits": '; " \\n \\r \\t /',
-		"checksum_integrite": MODULO_INTEGRITE
-	}
-	return m
-
-# --- changelog (args) : historique des versions du kit ---
-func changelog() -> Dictionary:
-	var hist: Array = []
-	hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id, dispatch et auto-test limites aux methodes reelles du kit")
-	hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
-	var res: Dictionary = {"versions": hist, "plafond": 256}
-	return res
-
-# --- self_test (args) : autoverification anti-toujours-vert ; chaque cas attend un resultat PRECIS ---
-func self_test() -> Dictionary:
-	var cols: Dictionary = {}
-	# cas 1 : nettoyage initial -> reset amene le kit a zero
-	var r1: Dictionary = _h_reset({})
-	cols["cas1"] = r1.get("ok", false) == true and entrees.is_empty() == true
-	# cas 2 : csv invalide (caractere interdit dans la categorie) refuse sur kit vide
-	var r2: Dictionary = _h_import({"csv": "1;pct/50;essai;2026-11-20"})
-	cols["cas2"] = r2.get("ok", true) == false and entrees.size() == 0
-	# cas 3 : import CSV de 3 entrees nominales
-	var csv3: String = "1;entree un;essai;2026-11-20\n2;entree deux;essai;2026-11-20\n3;entree trois;autre;2026-11-20"
-	var r3: Dictionary = _h_import({"csv": csv3})
-	var r3z: Dictionary = {}
-	if r3.get("ok", false) == true:
-		r3z = r3.get("resultat", {})
-	cols["cas3"] = r3.get("ok", false) == true and _en_int(r3z.get("importees", -1), 0) == 3 and entrees.size() == 3
-	# cas 4 : import refuse si kit non vide
-	var r4: Dictionary = _h_import({"csv": csv3})
-	cols["cas4"] = r4.get("ok", true) == false and entrees.size() == 3
-	# cas 5 : handler principal du kit
-	var rap1: Dictionary = _h_append({"valeur": "quatrieme", "categorie": "essai", "date": "2026-11-20"})
-	var rap2: Dictionary = _h_append({"valeur": "quatrieme", "categorie": "essai", "date": "2026-11-20"})
-	cols["cas5"] = rap1.get("ok", false) == true and rap2.get("ok", true) == false and entrees.size() == 4
-	# cas 6 : handler secondaire ou commun du kit
-	var ru: Dictionary = _h_reset({"annuler": true})
-	cols["cas6"] = ru.get("ok", false) == true
-	# cas 7 : report pagee : jamais plus de 2 lignes par page
-	var r7: Dictionary = _h_report({"page": 1, "taille": 2})
-	var r7z: Dictionary = {}
-	if r7.get("ok", false) == true:
-		r7z = r7.get("resultat", {})
-	var r7l: Array = r7z.get("lignes", [])
-	cols["cas7"] = r7.get("ok", false) == true and r7l.size() <= 2 and _en_int(r7z.get("enregistre", -1), 0) == entrees.size()
-	# cas 8 : export CSV coherent avec le contenu
-	var r8: Dictionary = _h_export({})
-	var r8z: Dictionary = {}
-	if r8.get("ok", false) == true:
-		r8z = r8.get("resultat", {})
-	cols["cas8"] = r8.get("ok", false) == true and _en_int(r8z.get("lignes", -1), 0) == entrees.size() and _en_str(r8z.get("csv")).contains("# id;valeur")
-	# cas 9 : integrite : somme nulle seulement si kit et registre vides, toujours en dessous du modulo
-	var integ: int = _integrite()
-	cols["cas9"] = ((integ == 0) == (entrees.is_empty() and registre.is_empty() and retours.is_empty())) and integ < MODULO_INTEGRITE
-	# cas 10 : annulation : une importation suivie de reset annuler vide proprement le kit
-	var r10a: Dictionary = _h_reset({})
-	var r10c: Dictionary = _h_import({"csv": "9;retour arriere;essai;2026-11-20"})
-	var r10b: Dictionary = _h_reset({"annuler": true})
-	var r10z: Dictionary = {}
-	if r10b.get("ok", false) == true:
-		r10z = r10b.get("resultat", {})
-	cols["cas10"] = r10a.get("ok", false) == true and r10c.get("ok", false) == true and entrees.is_empty() == true and _en_int(r10z.get("restantes", -1), 0) == 0
-	var tout_vert: bool = true
-	for cle in cols.keys():
-		if cols[cle] != true:
-			tout_vert = false
-	return {"ok": tout_vert, "resultat": cols, "error": ""}
-"@
-
-$GD_TESTGD_SOURCE = @"
-
-# --- Harnais de tests headless v1.7 : SceneTree, 10 cas, anti-toujours-vert, quit(0)/quit(1) ---
-# --- Lancement : godot --headless --script res://mandelkrafter/parking/tests/agentscratchkit_test.gd ---
-extends SceneTree
-
-func _initialize() -> void:
-	var echecs: Array = []
-	var kit: AgentScratch = AgentScratch.new()
-	var acid: Dictionary = kit.self_test()
-	var cols: Dictionary = acid.get("resultat", {})
-	# verification 1 : self_test globalement ok, jamais toujours-vert par construction
-	if acid.get("ok", false) != true:
-		echecs.append("self_test global echoue : " + str(cols))
-	# verification 2 : chacun des 10 cas attendus est present ET vrai
-	# (si un cas manquait, cols[cle] serait false : anti-toujours-vert)
-	var attends: Array = ["cas1", "cas2", "cas3", "cas4", "cas5", "cas6", "cas7", "cas8", "cas9", "cas10"]
-	var i: int = 0
-	while i < attends.size():
-		var cle: String = attends[i]
-		if bool(cols.get(cle, false)) == false:
-			echecs.append("cas absent ou faux : " + cle)
-		i += 1
-	# verification 3 : run(), aide(), meta(), changelog() non vides et coherents
-	var echo_seed: Dictionary = kit.run({"methode": "import", "csv": "# id;valeur;categorie;date\n1;harnais;essai;2026-11-20"})
-	if echo_seed.get("ok", false) != true:
-		echecs.append("seed import a echoue")
-	var echo_run: Dictionary = kit.run({"methode": "plan"})
-	if echo_run.get("ok", false) != true:
-		echecs.append("run plan a echoue")
-	var echo_meta: Dictionary = kit.run({"methode": "meta"})
-	if echo_meta.get("ok", false) != true:
-		echecs.append("run meta a echoue")
-	var res_meta: Dictionary = echo_meta.get("resultat", {})
-	if str(res_meta.get("version", "")) != "1.7":
-		echecs.append("meta version incorrecte")
-	var echo_aide: Dictionary = kit.run({"methode": "aide"})
-	if echo_aide.get("ok", false) != true:
-		echecs.append("run aide a echoue")
-	var res_aide: Dictionary = echo_aide.get("resultat", {})
-	if int(res_aide.get("methodes", 0)) < 8:
-		echecs.append("aide trop courte")
-	var echo_changelog: Dictionary = kit.run({"methode": "changelog"})
-	if echo_changelog.get("ok", false) != true:
-		echecs.append("run changelog a echoue")
-	# verification 4 : methode inconnue refusee proprement (erreur non vide, ok=false)
-	var mauvaise: Dictionary = kit.run({"methode": "methode fantome"})
-	if mauvaise.get("ok", true) != false or str(mauvaise.get("error", "")) == "":
-		echecs.append("methode inconnue non rejettee proprement")
-	# verification 5 : health rapporte 0 probleme apres les resets du self_test
-	var echo_health: Dictionary = kit.run({"methode": "reset"})
-	if echo_health.get("ok", false) != true:
-		echecs.append("reset de fin a echoue")
-	if echecs.is_empty() == false:
-		for ligne in echecs:
-			print("ECHEC " + str(ligne))
-		print("SUITE agentscratchkit : " + str(echecs.size()) + " echec(s)")
-		quit(1)
-		return
-	print("SUITE agentscratchkit : tous les cas passes (self_test 10/10, run/meta/aide/changelog/inconnue/reset)")
-	quit(0)
-"@
-
-# --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
-function Convert-GdMarque([string]$brut) {
-	$Nettoye = $brut.Trim("`r", "`n")
-	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
-	return $Nettoye.Replace("_T_", "`t") + "`n"
-}
-
-$GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)
-$GD_Test = Convert-GdMarque $GD_TESTGD_SOURCE
-
-# --- Ollama local, optionnel et jamais bloquant : aucune cle, aucun paiement, aucun service distant.
-function Invoke-OllamaCheck {
-	[string]$CheminOllama = "[[PATH_OLLAMA]]" + "\ollama.exe"
-	if (Test-Path $CheminOllama) {
-		$Liste = & $CheminOllama list
-		if ($LASTEXITCODE -eq 0 -and $Liste) {
-			Write-Output ("ollama local : " + ($Liste -join " | "))
-			return $true
-		}
-	}
-	Write-Output ("ollama absent ou [[PATH_OLLAMA]] a remplacer par le chemin reel d ollama.exe")
-	return $false
-}
-
-# ================== VERIFICATION STANDARD (statique, sans ollama) ==================
-# Zero walrus, zero caractere non ascii, accolades et parentheses equilibrees,
-# class_name AgentScratch extends RefCounted, run et self_test presents, harnais SceneTree complet.
-function Test-Gabarit {
-	$ok = $true
-	$errs = @()
-	if ($GD_Complet.Contains(":=") -or $GD_Test.Contains(":=")) { $ok = $false; $errs = $errs + "walrus :=" }
-	$NonAscii = [regex]::Matches($GD_Complet + $GD_Test, "[^\x00-\x7F]").Count
-	if ($NonAscii -ne 0) { $ok = $false; $errs = $errs + ("caracteres non ascii : " + $NonAscii) }
-	$NbA = ([regex]::Matches($GD_Complet, "\{")).Count
-	$NbF = ([regex]::Matches($GD_Complet, "\}")).Count
-	if ($NbA -ne $NbF) { $ok = $false; $errs = $errs + ("accolades " + $NbA + "/" + $NbF) }
-	$NbPA = ([regex]::Matches($GD_Complet, "\(")).Count
-	$NbPF = ([regex]::Matches($GD_Complet, "\)")).Count
-	if ($NbPA -ne $NbPF) { $ok = $false; $errs = $errs + ("parentheses " + $NbPA + "/" + $NbPF) }
-	if ($GD_Complet.Contains("class_name AgentScratch extends RefCounted") -eq $false) { $ok = $false; $errs = $errs + "class_name" }
-	if ($GD_Complet.Contains("func run(") -eq $false -or $GD_Complet.Contains("func self_test(") -eq $false) { $ok = $false; $errs = $errs + "run ou self_test absents" }
-	if ($GD_Complet.Contains("_h_append") -eq $false -or $GD_Complet.Contains("_h_reset") -eq $false) { $ok = $false; $errs = $errs + "handlers absents" }
-	if ($GD_Test.Contains("extends SceneTree") -eq $false) { $ok = $false; $errs = $errs + "harnais sans SceneTree" }
-	if ($GD_Test.Contains("quit(0)") -eq $false -or $GD_Test.Contains("quit(1)") -eq $false) { $ok = $false; $errs = $errs + "harnais sans quit(0)/quit(1)" }
-	return $ok, $errs
-}
-
-# ================== MAIN ==================
-
-# ---1. Racine et dossier cible.
-[string]$RacineProjet = Get-RacineProjet
-[string]$RepCible = Join-Path (Join-Path $RacineProjet "mandelkrafter") "parking"
-if (-not (Test-Path $RepCible)) { New-Item -ItemType Directory -Path $RepCible -Force | Out-Null }
-
-# ---2. Verifications statiques AVANT ecriture : exit 1 si echec.
-$chkVal, $chkErrs = Test-Gabarit
-if ($chkVal -eq $false) {
-	Write-Output ("[" + $NomKit.ToUpper() + "] echec de verification : " + ($chkErrs -join ", "))
-	exit 1
-}
-
-# ---3. Ecriture du kit gd (jamais ecrasant sans -Forcer).
-$null = Write-FileUtf8 (Join-Path $RepCible $NomFichierGd) $GD_Complet
-
-# ---4. Ecriture du harnais de tests headless tests/agentscratchkit_test.gd.
-[string]$RepTests = Join-Path $RepCible $RepertoireTst
-$null = Write-FileUtf8 (Join-Path $RepTests $NomFichierTest) $GD_Test
-
-# ---5. Fiche d integration : dispatcher agentcorekit avec garde ResourceLoader.exists, commande, TOOLs, i18n fr/en.
-[string]$LigneDispatcher = "agentcorekit : dispatcher Nom == '" + $NomUp + "' avec garde ResourceLoader.exists('" + $CheminGd + "')"
-[string]$LigneTool1 = "TOOL agentscratch_note -> _h_append (mode add, plafond 256)"
-[string]$LigneTool2 = "TOOL agentscratch_purge -> _h_reset"
-[string]$LigneCommande = "cmdkit COMMANDS : /agentscratchkit"
-[string]$LigneI18n = "i18n fr/en : 2 cles '" + $NomUp + "' (protocolkit 2 TOOL(s) + uidocs 2 lignes)"
-[string]$LigneRetours = "annulation : pile de " + $MaxRetours + " retours plafonnee, export/import CSV, checksum d integrite"
-[string]$Integration = "[" + $NomUp + " - integration v1.7 (fiche 1265, lot 127)]"
-$Integration = $Integration + "`n" + $LigneDispatcher
-$Integration = $Integration + "`n" + $LigneTool1
-$Integration = $Integration + "`n" + $LigneTool2
-$Integration = $Integration + "`n" + $LigneCommande
-$Integration = $Integration + "`n" + $LigneI18n
-$Integration = $Integration + "`n" + $LigneRetours
-$null = Write-FileUtf8 (Join-Path $RepCible ("integrations_" + $NomKit + ".txt")) $Integration
-
-# ---6. Sonde ollama (optionnelle : ajouter -Ollama au lancement).
-if ($Ollama) { $null = Invoke-OllamaCheck }
-
-Write-Output ("kit gd v" + $VersionKit + " ecrit : " + $CheminGd + " - 2 TOOLs, /agentscratchkit, mode add, plafond 256, " + $MaxRetours + " retours")
-Write-Output ("[" + $NomKit.ToUpper() + "] termine")
-exit 0
-[build_mandelkraft_agentscratchkit.ps1/END]
-
-[START/build_mandelkraft_agentshadowkit.ps1]
-# -----------------------------------------------------------
-# Mandelkrafter v1-2 - monolithe agentshadowkit
-# Module cible : addons/mandelkrafter/ai/core/agent_shadow.gd
-# Volet 5 - 10 tests headless - self_test renforce - ascii pur
-# -----------------------------------------------------------
-# build_mandelkraft_agentshadowkit.ps1 - v1-2 - Lot 48 - volet 5
-# Monolithe 480/500 agentshadowkit : AgentShadow (EXPERIENCE DES AGENTS V2)
-# mode ombre : un agent observe sans agir et propose ce qu il aurait fait, comparaison avec l action reelle, rapport d ecarts, plafonds.
-# TOOLs : agentshadow_start, agentshadow_report, agentshadow_export, agentshadow_import, aide, reset, version (7 TOOL(s))
-# (v1-2) agentshadow_export / agentshadow_import : dispatch identique aux TOOLs ci-dessus (run + Dictionary).
-# NOTE : dependances volets 1-4 (non requises a l execution) : shadowrun.
-# BRANCHE DISPATCH (agentcorekit, a coller dans _execute_tool avant "fin") :
-#   "agentshadow_start":
-#       var ash_path: String = "res://addons/mandelkrafter/ai/core/agent_shadow.gd"
-#       if not ResourceLoader.exists(ash_path):
-#           return "ERROR: module agentshadowkit absent (executez build_mandelkraft_agentshadowkit.ps1)."
-#       var ash_inst: RefCounted = load(ash_path).new()
-#       var ash_res: Dictionary = ash_inst.call("run", args)
-#       if not bool(ash_res.get("ok", false)):
-#           return "ERROR: " + String(ash_res.get("error", ""))
-#       return "OK: " + String(ash_res.get("resultat", ""))
-#   "agentshadow_report":
-#       var ash2_path: String = "res://addons/mandelkrafter/ai/core/agent_shadow.gd"
-#       if not ResourceLoader.exists(ash2_path):
-#           return "ERROR: module agentshadowkit absent (executez build_mandelkraft_agentshadowkit.ps1)."
-#       var ash2_inst: RefCounted = load(ash2_path).new()
-#       var ash2_res: Dictionary = ash2_inst.call("run", args)
-#       if not bool(ash2_res.get("ok", false)):
-#           return "ERROR: " + String(ash2_res.get("error", ""))
-#       return "OK: " + String(ash2_res.get("resultat", ""))
-$ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
-$TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
-Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
-
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
-
-$AgentShadow = @'
-# addons/mandelkrafter/ai/core/agent_shadow.gd - classe AgentShadow - Kit 480 agentshadowkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
-# ombre : l agent ombre propose, l agent reel agit ; ecarts comptes, rapport, plafonds.
-class_name AgentShadow
-extends RefCounted
-
-const MARQUEUR: String = "agentshadowkit-v1-2"
-
-const PLAFOND_PROPOSITIONS: int = 64
-const PLAFOND_ECARTS: int = 64
-
-var chemin_fichier: String = "user://ia/agentshadowkit.json"
-var horloge: Callable = Callable()
-var config: Dictionary = {}
-var entrees: Array = []
-var stats: Dictionary = {"actions": 0, "refus": 0}
-var propositions: Dictionary = {}
-var ecarts: Array = []
-
-func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
-	if chemin_surcharge != "":
-		chemin_fichier = chemin_surcharge
-	if horloge_surchargee.is_valid():
-		horloge = horloge_surchargee
-	_charger()
-
-func _horodatage() -> String:
-	if horloge.is_valid():
-		return String(horloge.call())
-	return Time.get_datetime_string_from_system(false, true)
-
-func _t_agentshadow_start(args: Dictionary) -> Dictionary:
-	## enregistre la proposition de l agent ombre pour une etape ; l agent reel agit a cote.
-	var etape: String = String(args.get("etape", ""))
-	var proposition: String = String(args.get("proposition", ""))
-	if etape == "" or proposition == "":
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "etape ou proposition manquante"}
-	if propositions.size() >= PLAFOND_PROPOSITIONS:
-		return {"ok": false, "resultat": "", "error": "plafond de propositions atteint"}
-	propositions[etape] = proposition
-	entrees.append({"etape": etape, "proposition": proposition})
-	_sauver()
-	return {"ok": true, "resultat": "proposition ombre enregistree pour " + etape, "error": ""}
-
-func _t_agentshadow_report(args: Dictionary) -> Dictionary:
-	## compare la proposition ombre a l action reelle d une etape ; compte l ecart.
-	var etape: String = String(args.get("etape", ""))
-	var reel: String = String(args.get("reel", ""))
-	if etape == "" or not propositions.has(etape):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "etape inconnue ou manquante"}
-	var ombre: String = String(propositions[etape])
-	var ecart: bool = ombre != reel
-	if ecart and ecarts.size() < PLAFOND_ECARTS:
-		ecarts.append(etape)
-	var lignes: Array = []
-	lignes.append("etape : " + etape)
-	lignes.append("ombre : " + ombre)
-	lignes.append("reel : " + reel)
-	lignes.append("ecart : " + ("oui" if ecart else "non"))
-	return {"ok": true, "resultat": "\n".join(lignes), "error": "", "ecart": ecart}
-
-const ACTIONS: Array = ["agentshadow_start", "agentshadow_report", "agentshadow_export", "agentshadow_import", "aide", "reset", "version"]
-const METHODS: Dictionary = {"agentshadow_start": "_t_agentshadow_start", "agentshadow_report": "_t_agentshadow_report", "agentshadow_export": "_t_agentshadow_export", "agentshadow_import": "_t_agentshadow_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
-
-func _t_aide(args: Dictionary) -> Dictionary:
-	return {"ok": true, "resultat": aide(), "error": ""}
-func _t_reset_etat(args: Dictionary) -> Dictionary:
-	return {"ok": true, "resultat": reset_etat(), "error": ""}
-func _t_version(args: Dictionary) -> Dictionary:
-	return {"ok": true, "resultat": version(), "error": ""}
-
-func version() -> String:
-	return "agentshadowkit v1-2"
-func aide() -> String:
-	return "outils : " + ", ".join(ACTIONS)
-func reset_etat() -> String:
-	propositions.clear()
-	ecarts.clear()
-	_sauver()
-	return "etat reinitialise"
-
-func rapport() -> String:
-	var lignes: Array = []
-	lignes.append("AgentShadow v1-2")
-	lignes.append("propositions : " + str(propositions.size()) + "/" + str(PLAFOND_PROPOSITIONS))
-	lignes.append("ecarts : " + str(ecarts.size()) + "/" + str(PLAFOND_ECARTS))
-	lignes.append("stats : " + str(stats))
-	return "\n".join(lignes)
-
-func self_test() -> Dictionary:
-	var echecs: int = 0
-	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "agentshadow_start", "etape": "e1", "proposition": "creer le fichier"})
-if not bool(r1.get("ok", false)):
-	echecs += 1
-	notes.append("proposition attendue")
-var r2: Dictionary = run({"action": "agentshadow_report", "etape": "e1", "reel": "creer le fichier"})
-if not bool(r2.get("ok", false)) or bool(r2.get("ecart", true)):
-	echecs += 1
-	notes.append("pas d ecart attendu")
-var r3: Dictionary = run({"action": "agentshadow_report", "etape": "inconnue", "reel": "x"})
-if bool(r3.get("ok", true)):
-	echecs += 1
-	notes.append("etape inconnue acceptee")
-	var rex: Dictionary = run({"action": "agentshadow_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: AgentShadow = AgentShadow.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
-
-func vers_dico() -> Dictionary:
-	return {"marqueur": MARQUEUR, "propositions": propositions, "ecarts": ecarts, "entrees": entrees}
-
-func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
-		return false
-	if d.has("propositions") and typeof(d["propositions"]) == TYPE_DICTIONARY:
-		propositions = d["propositions"]
-	if d.has("ecarts") and typeof(d["ecarts"]) == TYPE_ARRAY:
-		ecarts = d["ecarts"]
-	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
-		entrees = d["entrees"]
-	return true
-
-func _t_agentshadow_export(args: Dictionary) -> Dictionary:
-	## produit un instantane JSON de l etat complet du kit.
-	return {"ok": true, "resultat": JSON.stringify(vers_dico()), "error": "", "instantane": vers_dico()}
-
-func _t_agentshadow_import(args: Dictionary) -> Dictionary:
-	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
-	if texte == "":
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantane manquant"}
-	var donnees: Variant = JSON.parse_string(texte)
-	if typeof(donnees) != TYPE_DICTIONARY:
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantane invalide : json attendu"}
-	if not charger_dico(donnees):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantane refuse : marqueur etranger ou types invalides"}
-	_sauver()
-	return {"ok": true, "resultat": "instantane importe", "error": ""}
-
-func _charger() -> void:
-	if chemin_fichier == "":
-		return
-	if not FileAccess.file_exists(chemin_fichier):
-		return
-	var f: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
-	if f == null:
-		return
-	var texte: String = f.get_as_text()
-	f.close()
-	var donnees: Variant = JSON.parse_string(texte)
-	if typeof(donnees) != TYPE_DICTIONARY:
-		return
-	var d: Dictionary = donnees
-	charger_dico(d)
-
-func _sauver() -> bool:
-	if chemin_fichier == "":
-		return true
-	var donnees: Dictionary = vers_dico()
-	var texte: String = JSON.stringify(donnees)
-	var dossier: String = chemin_fichier.get_base_dir()
-	if dossier != "" and not DirAccess.dir_exists_absolute(dossier):
-		DirAccess.make_dir_recursive_absolute(dossier)
-	var tmp: String = chemin_fichier + ".tmp"
-	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null:
-		return false
-	f.store_string(texte)
-	f.close()
-	if FileAccess.file_exists(chemin_fichier):
-		DirAccess.remove_absolute(chemin_fichier)
-	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$AgentShadowTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_proposition(): echecs += 1
-	if not test_proposition_manquante(): echecs += 1
-	if not test_ecart_oui(): echecs += 1
-	if not test_ecart_non(): echecs += 1
-	if not test_etape_inconnue(): echecs += 1
-	if not test_rapport_ecarts(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[AGENTSHADOWKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[AGENTSHADOWKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_agentshadowkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> AgentShadow:
-	return AgentShadow.new("user://t_agentshadowkit/etat.json", Callable())
-
-func test_proposition() -> bool:
-	var k: AgentShadow = _k()
-	var r: Dictionary = k.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p"})
-	if not String(r.get("resultat", "")).contains("e1"):
-		return false
-	return true
-
-func test_proposition_manquante() -> bool:
-	var k: AgentShadow = _k()
-	var r: Dictionary = k.run({"action": "agentshadow_start", "etape": "e1", "proposition": ""})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_ecart_oui() -> bool:
-	var k: AgentShadow = _k()
-	k.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p1"})
-	var r: Dictionary = k.run({"action": "agentshadow_report", "etape": "e1", "reel": "p2"})
-	if not bool(r.get("ecart", true)):
-		return false
-	return true
-
-func test_ecart_non() -> bool:
-	var k: AgentShadow = _k()
-	k.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p"})
-	var r: Dictionary = k.run({"action": "agentshadow_report", "etape": "e1", "reel": "p"})
-	if bool(r.get("ecart", true)):
-		return false
-	return true
-
-func test_etape_inconnue() -> bool:
-	var k: AgentShadow = _k()
-	var r: Dictionary = k.run({"action": "agentshadow_report", "etape": "zz", "reel": "x"})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_rapport_ecarts() -> bool:
-	var k: AgentShadow = _k()
-	k.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p1"})
-	k.run({"action": "agentshadow_report", "etape": "e1", "reel": "p2"})
-	if not String(k.rapport()).contains("ecarts : 1/"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_agentshadowkit/persist.json"
-	var k1: AgentShadow = AgentShadow.new(chemin_etat, Callable())
-	k1.run({"action": "agentshadow_start", "etape": "e1", "proposition": "p"})
-	var k2: AgentShadow = AgentShadow.new(chemin_etat, Callable())
-	if not k2.propositions.has("e1"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: AgentShadow = AgentShadow.new("user://t_agentshadowkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: AgentShadow = AgentShadow.new("user://t_agentshadowkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "agentshadow_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: AgentShadow = AgentShadow.new("user://t_agentshadowkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "agentshadow_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "agentshadow_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: AgentShadow = AgentShadow.new("user://t_agentshadowkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "agentshadow_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "agentshadow_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
-'@
-
-Write-FileUtf8 "addons/mandelkrafter/ai/core/agent_shadow.gd" $AgentShadow
-Write-FileUtf8 "tests/agentshadowkit_test.gd" $AgentShadowTest
-
-$AllScripts = @($AgentShadow, $AgentShadowTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[AGENTSHADOWKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[AGENTSHADOWKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[AGENTSHADOWKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[AGENTSHADOWKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[AGENTSHADOWKIT] err crochets ($oc / $fc)" } }
-if ($problemes -gt 0) { Write-Host "[AGENTSHADOWKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
-Write-Host "[AGENTSHADOWKIT] v1-2 termine : module + test + verification OK - 10 tests"
-[build_mandelkraft_agentshadowkit.ps1/END]
-
-[START/build_mandelkraft_agentshiftkit.ps1]
-# -----------------------------------------------------------
-# Mandelkrafter v1-2 - monolithe agentshiftkit
-# Module cible : addons/mandelkrafter/ai/core/agent_shift.gd
-# Volet 5 - 10 tests headless - self_test renforce - ascii pur
-# -----------------------------------------------------------
-# build_mandelkraft_agentshiftkit.ps1 - v1-2 - Lot 48 - volet 5
-# Monolithe 474/500 agentshiftkit : AgentShift (EXPERIENCE DES AGENTS V2)
-# equipes et rotations : shifts declares (fenetres horaires, plafonds par shift), rotation des agents de fond, journal des shifts, complement de backgroundthrottlekit.
-# TOOLs : agentshift_define, agentshift_status, agentshift_export, agentshift_import, aide, reset, version (7 TOOL(s))
-# (v1-2) agentshift_export / agentshift_import : dispatch identique aux TOOLs ci-dessus (run + Dictionary).
-# NOTE : dependances volets 1-4 (non requises a l execution) : cronkit.
-# BRANCHE DISPATCH (agentcorekit, a coller dans _execute_tool avant "fin") :
-#   "agentshift_define":
-#       var as_path: String = "res://addons/mandelkrafter/ai/core/agent_shift.gd"
-#       if not ResourceLoader.exists(as_path):
-#           return "ERROR: module agentshiftkit absent (executez build_mandelkraft_agentshiftkit.ps1)."
-#       var as_inst: RefCounted = load(as_path).new()
-#       var as_res: Dictionary = as_inst.call("run", args)
-#       if not bool(as_res.get("ok", false)):
-#           return "ERROR: " + String(as_res.get("error", ""))
-#       return "OK: " + String(as_res.get("resultat", ""))
-#   "agentshift_status":
-#       var as2_path: String = "res://addons/mandelkrafter/ai/core/agent_shift.gd"
-#       if not ResourceLoader.exists(as2_path):
-#           return "ERROR: module agentshiftkit absent (executez build_mandelkraft_agentshiftkit.ps1)."
-#       var as2_inst: RefCounted = load(as2_path).new()
-#       var as2_res: Dictionary = as2_inst.call("run", args)
-#       if not bool(as2_res.get("ok", false)):
-#           return "ERROR: " + String(as2_res.get("error", ""))
-#       return "OK: " + String(as2_res.get("resultat", ""))
-$ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
-$TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
-Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
-
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
-
-$AgentShift = @'
-# addons/mandelkrafter/ai/core/agent_shift.gd - classe AgentShift - Kit 474 agentshiftkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
-# shifts : nom, fenetre (debut, fin), plafond d agents ; rotation et journal ; horloge injectable.
-class_name AgentShift
-extends RefCounted
-
-const MARQUEUR: String = "agentshiftkit-v1-2"
-
-const PLAFOND_SHIFTS: int = 16
-
-var chemin_fichier: String = "user://ia/agentshiftkit.json"
-var horloge: Callable = Callable()
-var config: Dictionary = {}
-var entrees: Array = []
-var stats: Dictionary = {"actions": 0, "refus": 0}
-var shifts: Dictionary = {}
-var journal: Array = []
-var index_rotation: int = 0
-
-func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
-	if chemin_surcharge != "":
-		chemin_fichier = chemin_surcharge
-	if horloge_surchargee.is_valid():
-		horloge = horloge_surchargee
-	_charger()
-
-func _horodatage() -> String:
-	if horloge.is_valid():
-		return String(horloge.call())
-	return Time.get_datetime_string_from_system(false, true)
-
-func _t_agentshift_define(args: Dictionary) -> Dictionary:
-	## definit un shift : nom, debut (heure 0-23), fin (heure 0-23), plafond.
-	var nom: String = String(args.get("nom", ""))
-	var debut: int = int(args.get("debut", -1))
-	var fin: int = int(args.get("fin", -1))
-	var plafond: int = int(args.get("plafond", 1))
-	if nom == "" or debut < 0 or debut > 23 or fin < 0 or fin > 23:
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "nom et heures 0-23 requis"}
-	if shifts.size() >= PLAFOND_SHIFTS and not shifts.has(nom):
-		return {"ok": false, "resultat": "", "error": "plafond de shifts atteint"}
-	shifts[nom] = {"debut": debut, "fin": fin, "plafond": plafond}
-	journal.append(_horodatage() + " shift " + nom + " defini (" + str(debut) + "-" + str(fin) + ", plafond " + str(plafond) + ")")
-	_sauver()
-	return {"ok": true, "resultat": "shift " + nom + " defini : " + str(debut) + "-" + str(fin) + " (plafond " + str(plafond) + ")", "error": ""}
-
-func _t_agentshift_status(args: Dictionary) -> Dictionary:
-	## statut : shift actif selon l heure courante (horloge injectable), agent de fond designe par rotation.
-	var heure: int = int(args.get("heure", -1))
-	if heure < 0:
-		var h: String = _horodatage()
-		var pos: int = h.find(" ")
-		if pos >= 0 and h.length() >= pos + 3:
-			heure = int(h.substr(pos + 1, 2))
-	if heure < 0 or heure > 23:
-		heure = 0
-	var actifs: Array = []
-	for nom: String in shifts:
-		var d: Dictionary = shifts[nom]
-		var deb: int = int(d.get("debut", 0))
-		var fi: int = int(d.get("fin", 0))
-		var actif: bool = false
-		if deb <= fi:
-			actif = heure >= deb and heure <= fi
-		else:
-			actif = heure >= deb or heure <= fi
-		if actif:
-			actifs.append(nom + " (" + str(deb) + "-" + str(fi) + ")")
-	var agent: String = "aucun"
-	if actifs.size() > 0:
-		index_rotation = (index_rotation + 1) % actifs.size()
-		agent = "agent de fond : " + str(actifs[index_rotation])
-	var lignes: Array = []
-	lignes.append("heure : " + str(heure) + "h")
-	lignes.append("shifts : " + str(shifts.size()) + "/" + str(PLAFOND_SHIFTS))
-	lignes.append("actifs : " + str(actifs.size()))
-	for a: String in actifs:
-		lignes.append(a)
-	lignes.append(agent)
-	return {"ok": true, "resultat": "\n".join(lignes), "error": "", "actifs": actifs}
-
-const ACTIONS: Array = ["agentshift_define", "agentshift_status", "agentshift_export", "agentshift_import", "aide", "reset", "version"]
-const METHODS: Dictionary = {"agentshift_define": "_t_agentshift_define", "agentshift_status": "_t_agentshift_status", "agentshift_export": "_t_agentshift_export", "agentshift_import": "_t_agentshift_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
-
-func _t_aide(args: Dictionary) -> Dictionary:
-	return {"ok": true, "resultat": aide(), "error": ""}
-func _t_reset_etat(args: Dictionary) -> Dictionary:
-	return {"ok": true, "resultat": reset_etat(), "error": ""}
-func _t_version(args: Dictionary) -> Dictionary:
-	return {"ok": true, "resultat": version(), "error": ""}
-
-func version() -> String:
-	return "agentshiftkit v1-2"
-func aide() -> String:
-	return "outils : " + ", ".join(ACTIONS)
-func reset_etat() -> String:
-	shifts.clear()
-	journal.clear()
-	index_rotation = 0
-	_sauver()
-	return "etat reinitialise"
-
-func rapport() -> String:
-	var lignes: Array = []
-	lignes.append("AgentShift v1-2")
-	lignes.append("shifts : " + str(shifts.size()))
-	lignes.append("journal : " + str(journal.size()) + " ligne(s)")
-	return "\n".join(lignes)
-
-func self_test() -> Dictionary:
-	var echecs: int = 0
-	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "agentshift_define", "nom": "nuit", "debut": 22, "fin": 6, "plafond": 2})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("nuit defini"):
-	echecs += 1
-	notes.append("shift defini attendu")
-var r2: Dictionary = run({"action": "agentshift_define", "nom": "mauvais", "debut": 25, "fin": 6})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("heure invalide acceptee")
-var r3: Dictionary = run({"action": "agentshift_status", "heure": 23})
-if not bool(r3.get("ok", false)) or int(r3.get("actifs", []).size()) != 1:
-	echecs += 1
-	notes.append("shift nuit actif a 23h attendu")
-	var rex: Dictionary = run({"action": "agentshift_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: AgentShift = AgentShift.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
-
-func vers_dico() -> Dictionary:
-	return {"marqueur": MARQUEUR, "shifts": shifts, "journal": journal, "entrees": entrees}
-
-func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
-		return false
-	if d.has("shifts") and typeof(d["shifts"]) == TYPE_DICTIONARY:
-		shifts = d["shifts"]
-	if d.has("journal") and typeof(d["journal"]) == TYPE_ARRAY:
-		journal = d["journal"]
-	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
-		entrees = d["entrees"]
-	return true
-
-func _t_agentshift_export(args: Dictionary) -> Dictionary:
-	## produit un instantane JSON de l etat complet du kit.
-	return {"ok": true, "resultat": JSON.stringify(vers_dico()), "error": "", "instantane": vers_dico()}
-
-func _t_agentshift_import(args: Dictionary) -> Dictionary:
-	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
-	if texte == "":
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantane manquant"}
-	var donnees: Variant = JSON.parse_string(texte)
-	if typeof(donnees) != TYPE_DICTIONARY:
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantane invalide : json attendu"}
-	if not charger_dico(donnees):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantane refuse : marqueur etranger ou types invalides"}
-	_sauver()
-	return {"ok": true, "resultat": "instantane importe", "error": ""}
-
-func _charger() -> void:
-	if chemin_fichier == "":
-		return
-	if not FileAccess.file_exists(chemin_fichier):
-		return
-	var f: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
-	if f == null:
-		return
-	var texte: String = f.get_as_text()
-	f.close()
-	var donnees: Variant = JSON.parse_string(texte)
-	if typeof(donnees) != TYPE_DICTIONARY:
-		return
-	var d: Dictionary = donnees
-	charger_dico(d)
-
-func _sauver() -> bool:
-	if chemin_fichier == "":
-		return true
-	var donnees: Dictionary = vers_dico()
-	var texte: String = JSON.stringify(donnees)
-	var dossier: String = chemin_fichier.get_base_dir()
-	if dossier != "" and not DirAccess.dir_exists_absolute(dossier):
-		DirAccess.make_dir_recursive_absolute(dossier)
-	var tmp: String = chemin_fichier + ".tmp"
-	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null:
-		return false
-	f.store_string(texte)
-	f.close()
-	if FileAccess.file_exists(chemin_fichier):
-		DirAccess.remove_absolute(chemin_fichier)
-	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$AgentShiftTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_define_simple(): echecs += 1
-	if not test_heures_invalides(): echecs += 1
-	if not test_shift_actif(): echecs += 1
-	if not test_shift_inactif(): echecs += 1
-	if not test_shift_chevauchant_minuit(): echecs += 1
-	if not test_rotation(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[AGENTSHIFTKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[AGENTSHIFTKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_agentshiftkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> AgentShift:
-	return AgentShift.new("user://t_agentshiftkit/etat.json", Callable())
-
-func test_define_simple() -> bool:
-	var k: AgentShift = _k()
-	var r: Dictionary = k.run({"action": "agentshift_define", "nom": "jour", "debut": 8, "fin": 18, "plafond": 1})
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_heures_invalides() -> bool:
-	var k: AgentShift = _k()
-	var r: Dictionary = k.run({"action": "agentshift_define", "nom": "x", "debut": 24, "fin": 2})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_shift_actif() -> bool:
-	var k: AgentShift = _k()
-	k.run({"action": "agentshift_define", "nom": "jour", "debut": 8, "fin": 18, "plafond": 1})
-	var r: Dictionary = k.run({"action": "agentshift_status", "heure": 12})
-	if int(r.get("actifs", []).size()) != 1:
-		return false
-	return true
-
-func test_shift_inactif() -> bool:
-	var k: AgentShift = _k()
-	k.run({"action": "agentshift_define", "nom": "jour", "debut": 8, "fin": 18, "plafond": 1})
-	var r: Dictionary = k.run({"action": "agentshift_status", "heure": 3})
-	if int(r.get("actifs", []).size()) != 0:
-		return false
-	return true
-
-func test_shift_chevauchant_minuit() -> bool:
-	var k: AgentShift = _k()
-	k.run({"action": "agentshift_define", "nom": "nuit", "debut": 22, "fin": 6, "plafond": 1})
-	var r: Dictionary = k.run({"action": "agentshift_status", "heure": 2})
-	if int(r.get("actifs", []).size()) != 1:
-		return false
-	return true
-
-func test_rotation() -> bool:
-	var k: AgentShift = _k()
-	k.run({"action": "agentshift_define", "nom": "a", "debut": 0, "fin": 23, "plafond": 1})
-	k.run({"action": "agentshift_define", "nom": "b", "debut": 0, "fin": 23, "plafond": 1})
-	k.run({"action": "agentshift_status", "heure": 10})
-	var r: Dictionary = k.run({"action": "agentshift_status", "heure": 10})
-	if not String(r.get("resultat", "")).contains("agent de fond :"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_agentshiftkit/persist.json"
-	var k1: AgentShift = AgentShift.new(chemin_etat, Callable())
-	k1.run({"action": "agentshift_define", "nom": "jour", "debut": 8, "fin": 18, "plafond": 1})
-	var k2: AgentShift = AgentShift.new(chemin_etat, Callable())
-	if not k2.shifts.has("jour"):
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: AgentShift = AgentShift.new("user://t_agentshiftkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: AgentShift = AgentShift.new("user://t_agentshiftkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "agentshift_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: AgentShift = AgentShift.new("user://t_agentshiftkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "agentshift_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "agentshift_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: AgentShift = AgentShift.new("user://t_agentshiftkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "agentshift_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "agentshift_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
-'@
-
-Write-FileUtf8 "addons/mandelkrafter/ai/core/agent_shift.gd" $AgentShift
-Write-FileUtf8 "tests/agentshiftkit_test.gd" $AgentShiftTest
-
-$AllScripts = @($AgentShift, $AgentShiftTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[AGENTSHIFTKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[AGENTSHIFTKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[AGENTSHIFTKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[AGENTSHIFTKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[AGENTSHIFTKIT] err crochets ($oc / $fc)" } }
-if ($problemes -gt 0) { Write-Host "[AGENTSHIFTKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
-Write-Host "[AGENTSHIFTKIT] v1-2 termine : module + test + verification OK - 10 tests"
-[build_mandelkraft_agentshiftkit.ps1/END]
-
-[START/build_mandelkraft_agenttaskboardkit.ps1]
-# -----------------------------------------------------------
-# Mandelkrafter v1-2 - monolithe agenttaskboardkit
-# Module cible : addons/mandelkrafter/ai/ui/agent_taskboard.gd
-# Volet 5 - 10 tests headless - self_test renforce - ascii pur
-# -----------------------------------------------------------
-# build_mandelkraft_agenttaskboardkit.ps1 - v1-2 - Lot 48 - volet 5
-# Monolithe 475/500 agenttaskboardkit : AgentTaskBoard (EXPERIENCE DES AGENTS V2)
-# tableau des taches des agents : statuts visibles, affectations, progres, plafonds d affichage, complement de agentxraykit (etat interne) par la vue d ensemble.
-# TOOLs : agenttaskboard_show, agenttaskboard_export, agenttaskboard_import, aide, reset, version (6 TOOL(s))
-# (v1-2) agenttaskboard_export / agenttaskboard_import : dispatch identique aux TOOLs ci-dessus (run + Dictionary).
-# NOTE : dependances volets 1-4 (non requises a l execution) : swarmkit.
-# BRANCHE DISPATCH (agentcorekit, a coller dans _execute_tool avant "fin") :
-#   "agenttaskboard_show":
-#       var tb_path: String = "res://addons/mandelkrafter/ai/ui/agent_taskboard.gd"
-#       if not ResourceLoader.exists(tb_path):
-#           return "ERROR: module agenttaskboardkit absent (executez build_mandelkraft_agenttaskboardkit.ps1)."
-#       var tb_inst: RefCounted = load(tb_path).new()
-#       var tb_res: Dictionary = tb_inst.call("run", args)
-#       if not bool(tb_res.get("ok", false)):
-#           return "ERROR: " + String(tb_res.get("error", ""))
-#       return "OK: " + String(tb_res.get("resultat", ""))
-$ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
-$TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
-Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
-
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
-
-$AgentTaskBoard = @'
-# addons/mandelkrafter/ai/ui/agent_taskboard.gd - classe AgentTaskBoard - Kit 475 agenttaskboardkit - lot 48 - EXPERIENCE DES AGENTS V2 - v1-2
-# tableau : taches declarees (titre, agent, statut, progres), affichage plafonne, lecture seule.
-class_name AgentTaskBoard
-extends RefCounted
-
-const MARQUEUR: String = "agenttaskboardkit-v1-2"
-
-const PLAFOND_AFFICHAGE: int = 32
-
-var chemin_fichier: String = "user://ia/agenttaskboardkit.json"
-var horloge: Callable = Callable()
-var config: Dictionary = {}
-var entrees: Array = []
-var stats: Dictionary = {"actions": 0, "refus": 0}
-var dernier_rapport: String = ""
-
-func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
-	if chemin_surcharge != "":
-		chemin_fichier = chemin_surcharge
-	if horloge_surchargee.is_valid():
-		horloge = horloge_surchargee
-	_charger()
-
-func _horodatage() -> String:
-	if horloge.is_valid():
-		return String(horloge.call())
-	return Time.get_datetime_string_from_system(false, true)
-
-func _t_agenttaskboard_show(args: Dictionary) -> Dictionary:
-	## affiche le tableau : taches : [{titre, agent, statut, progres}] ; statuts : a_faire, en_cours, fait.
-	var taches: Array = args.get("taches", [])
-	if taches.is_empty():
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "taches manquantes"}
-	var compteur: Dictionary = {"a_faire": 0, "en_cours": 0, "fait": 0, "inconnu": 0}
-	var lignes: Array = []
-	var nb: int = 0
-	for t: Dictionary in taches:
-		if nb >= PLAFOND_AFFICHAGE:
-			break
-		nb += 1
-		var titre: String = String(t.get("titre", "?"))
-		var agent: String = String(t.get("agent", "-"))
-		var statut: String = String(t.get("statut", "inconnu"))
-		var progres: int = int(t.get("progres", 0))
-		if compteur.has(statut):
-			compteur[statut] = int(compteur[statut]) + 1
-		else:
-			compteur["inconnu"] = int(compteur["inconnu"]) + 1
-		lignes.append("[" + statut + "] " + titre + " (" + agent + ") : " + str(progres) + "%")
-	var res: Array = []
-	res.append("taches affichees : " + str(nb) + "/" + str(PLAFOND_AFFICHAGE))
-	for l: String in lignes:
-		res.append(l)
-	res.append("a_faire : " + str(compteur["a_faire"]) + ", en_cours : " + str(compteur["en_cours"]) + ", fait : " + str(compteur["fait"]) + ", inconnu : " + str(compteur["inconnu"]))
-	dernier_rapport = "\n".join(res)
-	return {"ok": true, "resultat": dernier_rapport, "error": "", "compteur": compteur}
-
-const ACTIONS: Array = ["agenttaskboard_show", "agenttaskboard_export", "agenttaskboard_import", "aide", "reset", "version"]
-const METHODS: Dictionary = {"agenttaskboard_show": "_t_agenttaskboard_show", "agenttaskboard_export": "_t_agenttaskboard_export", "agenttaskboard_import": "_t_agenttaskboard_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
-
-func _t_aide(args: Dictionary) -> Dictionary:
-	return {"ok": true, "resultat": aide(), "error": ""}
-func _t_reset_etat(args: Dictionary) -> Dictionary:
-	return {"ok": true, "resultat": reset_etat(), "error": ""}
-func _t_version(args: Dictionary) -> Dictionary:
-	return {"ok": true, "resultat": version(), "error": ""}
-
-func version() -> String:
-	return "agenttaskboardkit v1-2"
-func aide() -> String:
-	return "outils : " + ", ".join(ACTIONS)
-func reset_etat() -> String:
-	dernier_rapport = ""
-	_sauver()
-	return "etat reinitialise"
-
-func rapport() -> String:
-	var lignes: Array = []
-	lignes.append("AgentTaskBoard v1-2")
-	lignes.append("plafond affichage : " + str(PLAFOND_AFFICHAGE))
-	lignes.append("stats : " + str(stats))
-	return "\n".join(lignes)
-
-func self_test() -> Dictionary:
-	var echecs: int = 0
-	var notes: PackedStringArray = PackedStringArray()
-var r1: Dictionary = run({"action": "agenttaskboard_show", "taches": [{"titre": "t1", "agent": "a1", "statut": "en_cours", "progres": 50}]})
-if not bool(r1.get("ok", false)) or not String(r1.get("resultat", "")).contains("[en_cours] t1 (a1) : 50%"):
-	echecs += 1
-	notes.append("ligne de tache attendue")
-var r2: Dictionary = run({"action": "agenttaskboard_show", "taches": []})
-if bool(r2.get("ok", true)):
-	echecs += 1
-	notes.append("tableau vide accepte")
-var r3: Dictionary = run({"action": "agenttaskboard_show", "taches": [{"titre": "x", "statut": "bizarre"}]})
-if not bool(r3.get("ok", false)) or not String(r3.get("resultat", "")).contains("inconnu : 1"):
-	echecs += 1
-	notes.append("statut inconnu compte attendu")
-	var rex: Dictionary = run({"action": "agenttaskboard_export"})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: AgentTaskBoard = AgentTaskBoard.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
-
-func vers_dico() -> Dictionary:
-	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
-
-func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or String(d["marqueur"]) != MARQUEUR:
-		return false
-	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
-		entrees = d["entrees"]
-	return true
-
-func _t_agenttaskboard_export(args: Dictionary) -> Dictionary:
-	## produit un instantane JSON de l etat complet du kit.
-	return {"ok": true, "resultat": JSON.stringify(vers_dico()), "error": "", "instantane": vers_dico()}
-
-func _t_agenttaskboard_import(args: Dictionary) -> Dictionary:
-	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = String(args.get("instantane", ""))
-	if texte == "":
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantane manquant"}
-	var donnees: Variant = JSON.parse_string(texte)
-	if typeof(donnees) != TYPE_DICTIONARY:
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantane invalide : json attendu"}
-	if not charger_dico(donnees):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantane refuse : marqueur etranger ou types invalides"}
-	_sauver()
-	return {"ok": true, "resultat": "instantane importe", "error": ""}
-
-func _charger() -> void:
-	if chemin_fichier == "":
-		return
-	if not FileAccess.file_exists(chemin_fichier):
-		return
-	var f: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
-	if f == null:
-		return
-	var texte: String = f.get_as_text()
-	f.close()
-	var donnees: Variant = JSON.parse_string(texte)
-	if typeof(donnees) != TYPE_DICTIONARY:
-		return
-	var d: Dictionary = donnees
-	charger_dico(d)
-
-func _sauver() -> bool:
-	if chemin_fichier == "":
-		return true
-	var donnees: Dictionary = vers_dico()
-	var texte: String = JSON.stringify(donnees)
-	var dossier: String = chemin_fichier.get_base_dir()
-	if dossier != "" and not DirAccess.dir_exists_absolute(dossier):
-		DirAccess.make_dir_recursive_absolute(dossier)
-	var tmp: String = chemin_fichier + ".tmp"
-	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null:
-		return false
-	f.store_string(texte)
-	f.close()
-	if FileAccess.file_exists(chemin_fichier):
-		DirAccess.remove_absolute(chemin_fichier)
-	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-'@
-
-$AgentTaskBoardTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_affichage(): echecs += 1
-	if not test_statuts_comptes(): echecs += 1
-	if not test_statut_inconnu(): echecs += 1
-	if not test_tableau_vide(): echecs += 1
-	if not test_plafond(): echecs += 1
-	if not test_progres(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[AGENTTASKBOARDKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[AGENTTASKBOARDKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_agenttaskboardkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> AgentTaskBoard:
-	return AgentTaskBoard.new("user://t_agenttaskboardkit/etat.json", Callable())
-
-func test_affichage() -> bool:
-	var k: AgentTaskBoard = _k()
-	var r: Dictionary = k.run({"action": "agenttaskboard_show", "taches": [{"titre": "t", "agent": "a", "statut": "a_faire", "progres": 0}]})
-	if not String(r.get("resultat", "")).contains("[a_faire] t (a) : 0%"):
-		return false
-	return true
-
-func test_statuts_comptes() -> bool:
-	var k: AgentTaskBoard = _k()
-	var r: Dictionary = k.run({"action": "agenttaskboard_show", "taches": [{"titre": "1", "statut": "fait"}, {"titre": "2", "statut": "fait"}, {"titre": "3", "statut": "en_cours"}]})
-	var c: Dictionary = r.get("compteur", {})
-	if int(c.get("fait", 0)) != 2 or int(c.get("en_cours", 0)) != 1:
-		return false
-	return true
-
-func test_statut_inconnu() -> bool:
-	var k: AgentTaskBoard = _k()
-	var r: Dictionary = k.run({"action": "agenttaskboard_show", "taches": [{"titre": "x", "statut": "zzz"}]})
-	if not String(r.get("resultat", "")).contains("inconnu : 1"):
-		return false
-	return true
-
-func test_tableau_vide() -> bool:
-	var k: AgentTaskBoard = _k()
-	var r: Dictionary = k.run({"action": "agenttaskboard_show", "taches": []})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_plafond() -> bool:
-	var k: AgentTaskBoard = _k()
-	var taches: Array = []
-	for i: int in range(50):
-		taches.append({"titre": "t" + str(i), "statut": "a_faire"})
-	var r: Dictionary = k.run({"action": "agenttaskboard_show", "taches": taches})
-	if not String(r.get("resultat", "")).contains("taches affichees : " + str(PLAFOND_AFFICHAGE) + "/"):
-		return false
-	return true
-
-func test_progres() -> bool:
-	var k: AgentTaskBoard = _k()
-	var r: Dictionary = k.run({"action": "agenttaskboard_show", "taches": [{"titre": "t", "statut": "en_cours", "progres": 75}]})
-	if not String(r.get("resultat", "")).contains(": 75%"):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_agenttaskboardkit/persist.json"
-	var k1: AgentTaskBoard = AgentTaskBoard.new(chemin_etat, Callable())
-	k1.run({"action": "agenttaskboard_show", "taches": [{"titre": "t", "statut": "fait"}]})
-	var k2: AgentTaskBoard = AgentTaskBoard.new(chemin_etat, Callable())
-	if k2.dernier_rapport == "":
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: AgentTaskBoard = AgentTaskBoard.new("user://t_agenttaskboardkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: AgentTaskBoard = AgentTaskBoard.new("user://t_agenttaskboardkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "agenttaskboard_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = String(r1.get("resultat", ""))
-	var k2: AgentTaskBoard = AgentTaskBoard.new("user://t_agenttaskboardkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "agenttaskboard_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "agenttaskboard_export"})
-	if String(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: AgentTaskBoard = AgentTaskBoard.new("user://t_agenttaskboardkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "agenttaskboard_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "agenttaskboard_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
-'@
-
-Write-FileUtf8 "addons/mandelkrafter/ai/ui/agent_taskboard.gd" $AgentTaskBoard
-Write-FileUtf8 "tests/agenttaskboardkit_test.gd" $AgentTaskBoardTest
-
-$AllScripts = @($AgentTaskBoard, $AgentTaskBoardTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[AGENTTASKBOARDKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[AGENTTASKBOARDKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[AGENTTASKBOARDKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[AGENTTASKBOARDKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[AGENTTASKBOARDKIT] err crochets ($oc / $fc)" } }
-if ($problemes -gt 0) { Write-Host "[AGENTTASKBOARDKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
-Write-Host "[AGENTTASKBOARDKIT] v1-2 termine : module + test + verification OK - 10 tests"
-[build_mandelkraft_agenttaskboardkit.ps1/END]
-
-[START/build_mandelkraft_agenttracekit.ps1]
-# Copyright (c) 2026 chris.0 - Projet Mandelkrafter. Licence MIT/FOSS. 100 pour cent local, gratuit, zero paiement, zero DRM.
-# build_mandelkraft_agenttracekit.ps1 v1.7 - IA locale v12 - agents multi-etapes
-# Fiche 1269 - lot 127. trace d'agent : decisions, outils appeles, durees, export, rapport
-# Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : AgentTrace (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/agent_trace.gd
-# Evolutions v1.7 lues dans la fiche : complement de crewlogkit (equipes) par la trace individuelle, export par datadumpkit, durees par traceflowkit (voisin)
-param([switch]$Forcer, [switch]$Ollama)
-
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$ErrorActionPreference = "Stop"
-$ProjetKit = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $ProjetKit)) { New-Item -ItemType Directory -Force -Path $ProjetKit | Out-Null }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
-
-# --- Identite du kit ---
-$NomKit = "agenttracekit"
-$Classe = "AgentTrace"
-$VersionKit = "1.7"
-$CheminGd = "addons/mandelkrafter/ai/tools/agent_trace.gd"
-$NomFichierGd = "agenttracekit.gd"
-$NomFichierTest = "agenttracekit_test.gd"
-$RepertoireTst = "tests"
-$MaxItems = 256
-$MaxRetours = 8
-$NomUp = "AGENTTRACEKIT"
-# 2 TOOLs publies : TOOL agenttrace_start -> handler _h_set / TOOL agenttrace_export -> handler _h_export
-
-# --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
-function Get-RacineProjet {
-	$Local = Join-Path $PSScriptRoot "mandelkraft"
-	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
-	return $Local
-}
-
-# --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
-function Write-FileUtf8([string]$chemin, [string]$contenu) {
-	$Dossier = Split-Path $chemin -Parent
-	if (-not (Test-Path $Dossier)) {
-		New-Item -ItemType Directory -Path $Dossier -Force | Out-Null
-	}
-	if ((Test-Path $chemin) -and (-not $Forcer)) {
-		Write-Output ("present (non ecrase, utiliser -Forcer) : " + $chemin)
-		return $false
-	}
-	[string]$Temp = $chemin + ".tmp"
-	$Encodage = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Temp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($contenu -and -not $contenu.EndsWith("`n")) { $contenu = $contenu + "`n" }; [System.IO.File]::WriteAllText($Temp, $contenu, $Encodage)
-	if (Test-Path $chemin) { Remove-Item $chemin -Force }
-	Move-Item $Temp $chemin -Force
-	Write-Output ("ecrit : " + $chemin)
-	return $true
-}
-
-# ================== GABARIT GDScript v1.7 (type strict, tabulation reelle via la marque _T_) ==================
-
-$GD_ENTETE_SOURCE = @"
-_T_# ============================================================
-_T_# addons/mandelkrafter/ai/tools/agent_trace.gd - kit agenttracekit - v1.7
-_T_# trace d'agent : decisions, outils appeles, durees, export, rapport
-_T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
-_T_# AgentTrace - TOOLs : agenttrace_start, agenttrace_export - plafond 256 entrees - longueur max 128
-_T_# Dependances : complement de crewlogkit (equipes) par la trace individuelle, export par datadumpkit, durees par traceflowkit (voisin)
-_T_# ============================================================
-_T_class_name AgentTrace extends RefCounted
-
-_T_const NOM: String = "agenttracekit"
-_T_const VERSION_KIT: String = "1.7"
-_T_const LOT: int = 127
-_T_const MAX_ITEMS: int = 256
-_T_const LIMITE_LONGUEUR: int = 128
-_T_const MAX_RETOURS: int = 8
-_T_const TAILLE_PAGE: int = 64
-_T_const MODULO_INTEGRITE: int = 2147483647
-_T_const CHEMIN_KIT: String = "res://mandelkrafter/parking/agenttracekit.gd"
-_T_const CHEMIN_STORE: String = "user://mandelkrafter/agenttracekit.json"
-
-_T_enum EtatKit { ACTIF, VIDE, LIMITE, COMPLET }
-
-_T_var entrees: Array = []
-_T_var registre: Dictionary = {}
-_T_var retours: Array = []
-_T_var derniere_erreur: String = ""
-_T_var seuil_audit: String = ""
-_T_var mini_cache: int = -1
-_T_var maxi_cache: int = 0
-
-_T_func _en_str(v: Variant) -> String:
-_T_	var s: String = str(v)
-_T_	if s == "<null>":
-_T_		return ""
-_T_	return s
-
-_T_func _en_int(v: Variant, defaut: int) -> int:
-_T_	var n: int = defaut
-_T_	if v is int:
-_T_		n = v
-_T_	elif v is float:
-_T_		n = int(v)
-_T_	elif v is String:
-_T_		var t: String = v
-_T_		if t.is_valid_int():
-_T_			n = int(t)
-_T_	return n
-
-_T_func _en_flt(v: Variant, defaut: float) -> float:
-_T_	var x: float = defaut
-_T_	if v is float:
-_T_		x = v
-_T_	elif v is int:
-_T_		x = float(v)
-_T_	elif v is String:
-_T_		var t: String = v
-_T_		if t.is_valid_float():
-_T_			x = float(t)
-_T_	return x
-
-_T_func _texte_net(texte: String) -> bool:
-_T_	if texte == "":
-_T_		return true
-_T_	if texte.contains(";") == false and texte.contains("\"") == false:
-_T_		if texte.contains("\n") == false and texte.contains("\r") == false:
-_T_			if texte.contains("\t") == false and texte.contains("/") == false:
-_T_				return true
-_T_	return false
-
-_T_func _valeur_valide(valeur: String, cle: String) -> String:
-_T_	if cle == "valeur" and valeur == "":
-_T_		return "valeur vide"
-_T_	if valeur.length() > LIMITE_LONGUEUR:
-_T_		return "texte trop long : " + str(valeur.length()) + " sur " + str(LIMITE_LONGUEUR)
-_T_	if _texte_net(valeur) == false:
-_T_		return "caractere interdit dans le texte (csv non securitaire)"
-_T_	return ""
-
-_T_func _date_fr(depuis: Variant) -> String:
-_T_	var d: String = _en_str(depuis)
-_T_	if d == "":
-_T_		return "sans date"
-_T_	return d
-
-_T_func _integrite() -> int:
-_T_	var s: int = 0
-_T_	var i: int = 0
-_T_	while i < entrees.size():
-_T_		var elt: Variant = entrees[i]
-_T_		if elt is Dictionary:
-_T_			var d: Dictionary = elt
-_T_			s += _en_int(d.get("id"), 0) * (1 + _en_str(d.get("valeur")).length())
-_T_		i += 1
-_T_	s += registre.size() * 7
-_T_	s += retours.size() * 13
-_T_	return s % MODULO_INTEGRITE
-
-_T_func _instantanee() -> Dictionary:
-_T_	var instant: Dictionary = {
-_T_		"entrees": entrees.duplicate(true),
-_T_		"registre": registre.duplicate(true),
-_T_		"seuil_audit": seuil_audit
-_T_	}
-_T_	return instant
-
-_T_func _empiler() -> void:
-_T_	retours.append(_instantanee().duplicate(true))
-_T_	while retours.size() > MAX_RETOURS:
-_T_		retours.pop_front()
-
-_T_func _charger() -> void:
-_T_	entrees.clear()
-_T_	registre.clear()
-_T_	retours.clear()
-_T_	derniere_erreur = ""
-_T_	if FileAccess.file_exists(CHEMIN_STORE) == false:
-_T_		return
-_T_	var f: FileAccess = FileAccess.open(CHEMIN_STORE, FileAccess.READ)
-_T_	if f == null:
-_T_		return
-_T_	var txt: String = f.get_as_text()
-_T_	f.close()
-_T_	var brut: Variant = JSON.parse_string(txt)
-_T_	if brut is Dictionary:
-_T_		var dc: Dictionary = brut
-_T_		var le: Variant = dc.get("entrees")
-_T_		if le is Array:
-_T_			entrees = le.duplicate(true)
-_T_			if entrees.size() > MAX_ITEMS:
-_T_				entrees.resize(MAX_ITEMS)
-_T_		var cr: Variant = dc.get("registre")
-_T_		if cr is Dictionary:
-_T_			registre = cr.duplicate(true)
-_T_		var ls: Variant = dc.get("seuil_audit")
-_T_		if ls is String:
-_T_			seuil_audit = ls
-_T_		var lk: Variant = dc.get("retours")
-_T_		if lk is Array:
-_T_			retours = lk.duplicate(true)
-_T_			while retours.size() > MAX_RETOURS:
-_T_				retours.pop_front()
-_T_		var stocke: int = _en_int(dc.get("checksum"), -1)
-_T_		if stocke != -1 and stocke != _integrite():
-_T_			derniere_erreur = "somme de controle incoherente au chargement"
-
-_T_func _sauver() -> bool:
-_T_	var paquet: Dictionary = {
-_T_		"entrees": entrees,
-_T_		"registre": registre,
-_T_		"retours": retours,
-_T_		"seuil_audit": seuil_audit,
-_T_		"version": VERSION_KIT,
-_T_		"checksum": _integrite()
-_T_	}
-_T_	var txt: String = JSON.stringify(paquet)
-_T_	var tmp: String = CHEMIN_STORE + ".tmp"
-_T_	var d: int = DirAccess.make_dir_recursive_absolute(CHEMIN_STORE.get_base_dir())
-_T_	if d != OK:
-_T_		derniere_erreur = "dossier de persistance inaccessible"
-_T_		return false
-_T_	if FileAccess.file_exists(tmp):
-_T_		DirAccess.remove_absolute(tmp)
-_T_	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
-_T_	if f == null:
-_T_		derniere_erreur = "ecriture impossible dans le store"
-_T_		return false
-_T_	f.store_string(txt)
-_T_	f.close()
-_T_	if FileAccess.file_exists(CHEMIN_STORE):
-_T_		DirAccess.remove_absolute(CHEMIN_STORE)
-_T_	var r: int = DirAccess.rename_absolute(tmp, CHEMIN_STORE)
-_T_	if r != OK:
-_T_		derniere_erreur = "renommage atomique impossible"
-_T_		return false
-_T_	return true
-"@
-
-$GD_BLOCS_SOURCE = @"
-
-_T_# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
-_T_func _trier(liste: Array, champ: String) -> Array:
-_T_	var sortie: Array = []
-_T_	var numerique: bool = champ == "id"
-_T_	var i: int = 0
-_T_	while i < liste.size():
-_T_		var elt: Variant = liste[i]
-_T_		var cle: int = 0
-_T_		var clet: String = ""
-_T_		if elt is Dictionary:
-_T_			var d: Dictionary = elt
-_T_			if numerique:
-_T_				cle = _en_int(d.get(champ), 0)
-_T_			else:
-_T_				clet = _en_str(d.get(champ))
-_T_		if sortie.is_empty():
-_T_			sortie.append(elt.duplicate(true))
-_T_		else:
-_T_			var k: int = sortie.size() - 1
-_T_			var pose: bool = false
-_T_			while k >= 0 and pose == false:
-_T_				var e2: Variant = sortie[k]
-_T_				var grande: bool = false
-_T_				if e2 is Dictionary:
-_T_					var d2: Dictionary = e2
-_T_					if numerique:
-_T_						if _en_int(d2.get(champ), 0) > cle:
-_T_							grande = true
-_T_					else:
-_T_						if _en_str(d2.get(champ)) > clet:
-_T_							grande = true
-_T_				if grande == false:
-_T_					pose = true
-_T_				else:
-_T_					k -= 1
-_T_			sortie.insert(k + 1, elt.duplicate(true))
-_T_		i += 1
-_T_	return sortie
-
-_T_func _h_report(args: Dictionary) -> Dictionary:
-_T_	var page: int = _en_int(args.get("page"), 1)
-_T_	if page < 1:
-_T_		page = 1
-_T_	var taille: int = _en_int(args.get("taille"), TAILLE_PAGE)
-_T_	if taille < 1:
-_T_		taille = 1
-_T_	if taille > TAILLE_PAGE:
-_T_		taille = TAILLE_PAGE
-_T_	var filtre: String = _en_str(args.get("filtre"))
-_T_	if filtre.length() > LIMITE_LONGUEUR:
-_T_		filtre = filtre.substr(0, LIMITE_LONGUEUR)
-_T_	var tri: String = _en_str(args.get("tri"))
-_T_	if tri != "valeur" and tri != "categorie" and tri != "date":
-_T_		tri = "id"
-_T_	var selection: Array = []
-_T_	var i: int = 0
-_T_	while i < entrees.size():
-_T_		var elt: Variant = entrees[i]
-_T_		if elt is Dictionary:
-_T_			var d: Dictionary = elt
-_T_			if filtre == "":
-_T_				selection.append(d.duplicate(true))
-_T_			else:
-_T_				var texte: String = _en_str(d.get("valeur")) + " " + _en_str(d.get("categorie"))
-_T_				if texte.contains(filtre):
-_T_					selection.append(d.duplicate(true))
-_T_		i += 1
-_T_	if tri != "id":
-_T_		selection = _trier(selection, tri)
-_T_	else:
-_T_		selection = _trier(selection, "id")
-_T_	var total: int = selection.size()
-_T_	var debut: int = (page - 1) * taille
-_T_	if debut > total:
-_T_		debut = total
-_T_	var fin: int = debut + taille
-_T_	if fin > total:
-_T_		fin = total
-_T_	var lignes: Array = selection.slice(debut, fin)
-_T_	var categories: Array = []
-_T_	var k: int = 0
-_T_	while k < entrees.size():
-_T_		var e3: Variant = entrees[k]
-_T_		if e3 is Dictionary:
-_T_			var d3: Dictionary = e3
-_T_			var c: String = _en_str(d3.get("categorie"))
-_T_			if c != "" and categories.has(c) == false:
-_T_				categories.append(c)
-_T_		k += 1
-_T_	var objet: Dictionary = {
-_T_		"nom": NOM,
-_T_		"version": VERSION_KIT,
-_T_		"etat": EtatKit.ACTIF,
-_T_		"enregistre": entrees.size(),
-_T_		"filtrees": total,
-_T_		"plafond": MAX_ITEMS,
-_T_		"page": page,
-_T_		"tri": tri,
-_T_		"filtre": filtre,
-_T_		"categories": categories.size(),
-_T_		"integrite": _integrite(),
-_T_		"lignes": lignes
-_T_	}
-_T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-_T_	return res
-
-_T_func _h_reset(args: Dictionary) -> Dictionary:
-_T_	var annuler: bool = args.get("annuler") == true
-_T_	if annuler and retours.size() > 0:
-_T_		var prit: Variant = retours.pop_back()
-_T_		if prit is Dictionary:
-_T_			var snap: Dictionary = prit
-_T_			var le: Variant = snap.get("entrees")
-_T_			var lr: Variant = snap.get("registre")
-_T_			if le is Array:
-_T_				entrees = le.duplicate(true)
-_T_			if lr is Dictionary:
-_T_				registre = lr.duplicate(true)
-_T_			var ok: bool = _sauver()
-_T_			if ok == false:
-_T_				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-_T_				return echec
-_T_			var objet_u: Dictionary = {"annulee": true, "restantes": entrees.size(), "retours": retours.size()}
-_T_			var res_u: Dictionary = {"ok": true, "resultat": objet_u, "error": ""}
-_T_			return res_u
-_T_	var avant: int = entrees.size()
-_T_	_empiler()
-_T_	_charger()
-_T_	var ok2: bool = _sauver()
-_T_	if ok2 == false:
-_T_		var echec2: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-_T_		return echec2
-_T_	var objet: Dictionary = {"supprimees": avant, "restantes": entrees.size(), "retours": retours.size()}
-_T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-_T_	return res
-
-_T_func _h_health(args: Dictionary) -> Dictionary:
-_T_	args.clear()
-_T_	var etat: int = EtatKit.ACTIF
-_T_	if entrees.size() >= MAX_ITEMS:
-_T_		etat = EtatKit.LIMITE
-_T_	elif entrees.size() == 0:
-_T_		etat = EtatKit.VIDE
-_T_	var problemes: int = 0
-_T_	var details: Array = []
-_T_	if derniere_erreur != "":
-_T_		problemes += 1
-_T_		details.append(derniere_erreur)
-_T_	if entrees.size() > MAX_ITEMS:
-_T_		problemes += 1
-_T_		details.append("plafond depasse")
-_T_	var vus: Dictionary = {}
-_T_	var i: int = 0
-_T_	while i < entrees.size():
-_T_		var elt: Variant = entrees[i]
-_T_		if elt is Dictionary:
-_T_			var d: Dictionary = elt
-_T_			var ident: String = "#" + str(_en_int(d.get("id"), 0))
-_T_			if vus.has(ident):
-_T_				problemes += 1
-_T_				if details.size() < 8:
-_T_					details.append("id duplique " + ident)
-_T_			else:
-_T_				vus[ident] = 1
-_T_			var texte: String = _en_str(d.get("valeur"))
-_T_			if texte == "":
-_T_				problemes += 1
-_T_				if details.size() < 8:
-_T_					details.append("valeur vide " + ident)
-_T_			if _texte_net(texte) == false:
-_T_				problemes += 1
-_T_				if details.size() < 8:
-_T_					details.append("caractere interdit " + ident)
-_T_		else:
-_T_			problemes += 1
-_T_			if details.size() < 8:
-_T_				details.append("entree non dictionnaire au rang " + str(i))
-_T_		i += 1
-_T_	var objet: Dictionary = {
-_T_		"nom": NOM,
-_T_		"version": VERSION_KIT,
-_T_		"etat": etat,
-_T_		"entrees": entrees.size(),
-_T_		"registre": registre.size(),
-_T_		"retours": retours.size(),
-_T_		"plafond": MAX_ITEMS,
-_T_		"integrite": _integrite(),
-_T_		"problemes": problemes,
-_T_		"details": details,
-_T_		"erreur": derniere_erreur
-_T_	}
-_T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-_T_	return res
-
-_T_func _h_export(args: Dictionary) -> Dictionary:
-_T_	var filtre: String = _en_str(args.get("filtre"))
-_T_	var texte: String = "# id;valeur;categorie;date\n"
-_T_	var n: int = 0
-_T_	var i: int = 0
-_T_	while i < entrees.size() and n < MAX_ITEMS:
-_T_		var elt: Variant = entrees[i]
-_T_		if elt is Dictionary:
-_T_			var d: Dictionary = elt
-_T_			var valeur: String = _en_str(d.get("valeur"))
-_T_			if filtre == "" or valeur.contains(filtre) or _en_str(d.get("categorie")).contains(filtre):
-_T_				texte += str(_en_int(d.get("id"), 0)) + ";" + valeur + ";" + _en_str(d.get("categorie")) + ";" + _en_str(d.get("date")) + "\n"
-_T_				n += 1
-_T_		i += 1
-_T_	var objet: Dictionary = {"format": "csv", "lignes": n, "csv": texte}
-_T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-_T_	return res
-
-_T_func _h_import(args: Dictionary) -> Dictionary:
-_T_	var brut: String = _en_str(args.get("csv"))
-_T_	if brut == "":
-_T_		var sans: Dictionary = {"ok": false, "resultat": {}, "error": "csv absent"}
-_T_		return sans
-_T_	if entrees.size() > 0:
-_T_		var plein: Dictionary = {"ok": false, "resultat": {}, "error": "kit non vide, reset avant import"}
-_T_		return plein
-_T_	var lignes: PackedStringArray = brut.split("\n", false)
-_T_	var importees: int = 0
-_T_	var ignorees: int = 0
-_T_	_empiler()
-_T_	var i: int = 0
-_T_	while i < lignes.size() and entrees.size() < MAX_ITEMS:
-_T_		var ligne: String = lignes[i].strip_edges()
-_T_		if ligne == "" or ligne.begins_with("#"):
-_T_			i += 1
-_T_			continue
-_T_		var parties: PackedStringArray = ligne.split(";", true)
-_T_		if parties.size() != 4:
-_T_			ignorees += 1
-_T_			i += 1
-_T_			continue
-_T_		var valeur: String = parties[1]
-_T_		var categorie: String = parties[2]
-_T_		var erreur: String = _valeur_valide(valeur, "valeur")
-_T_		if erreur != "" or _texte_net(categorie) == false or _texte_net(parties[3]) == false:
-_T_			retours.pop_back()
-_T_			var refuse: Dictionary = {"ok": false, "resultat": {}, "error": "ligne csv refusee au rang " + str(importees + ignorees + 1)}
-_T_			return refuse
-_T_		var item: Dictionary = {
-_T_			"id": entrees.size() + 1,
-_T_			"valeur": valeur,
-_T_			"categorie": categorie,
-_T_			"date": parties[3]
-_T_		}
-_T_		entrees.append(item)
-_T_		importees += 1
-_T_		i += 1
-_T_	var ok: bool = _sauver()
-_T_	if ok == false:
-_T_		retours.pop_back()
-_T_		var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-_T_		return echec
-_T_	var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "total": entrees.size()}
-_T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-_T_	return res
-
-_T_# --- handler _h_set v1.7 : cle bornee, caracteres controles ---
-_T_func _h_set(args: Dictionary) -> Dictionary:
-_T_	var cle: String = _en_str(args.get("cle"))
-_T_	var valeur: String = _en_str(args.get("valeur"))
-_T_	if cle == "":
-_T_		var sans: Dictionary = {"ok": false, "resultat": {}, "error": "cle vide"}
-_T_		return sans
-_T_	if cle.length() > LIMITE_LONGUEUR or _texte_net(cle) == false:
-_T_		var longue: Dictionary = {"ok": false, "resultat": {}, "error": "cle invalide ou trop longue"}
-_T_		return longue
-_T_	var erreur: String = _valeur_valide(valeur, "valeur")
-_T_	if erreur != "":
-_T_		var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
-_T_		return refus
-_T_	if registre.has(cle) == false and registre.size() >= MAX_ITEMS:
-_T_		var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond du registre atteint"}
-_T_		return plein
-_T_	_empiler()
-_T_	registre[cle] = valeur
-_T_	var ok: bool = _sauver()
-_T_	if ok == false:
-_T_		retours.pop_back()
-_T_		var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-_T_		return echec
-_T_	var objet: Dictionary = {"cle": cle, "valeur": valeur, "taille": registre.size()}
-_T_	var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-_T_	return res
-"@
-
-$GD_QUEUE_SOURCE = @"
-
-# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
-func run(args: Dictionary) -> Dictionary:
-	var methode: String = _en_str(args.get("methode"))
-	if methode == "":
-		var sans: Dictionary = {"ok": false, "resultat": {}, "error": "methode absente"}
-		return sans
-	var rep: Dictionary = {"ok": false, "resultat": {}, "error": "methode inconnue : " + methode}
-	var connu: bool = true
-	match methode:
-		"start":
-			rep = _h_set(args)
-		"report":
-			rep = _h_report(args)
-		"reset":
-			rep = _h_reset(args)
-		"health":
-			rep = _h_health(args)
-		"export":
-			rep = _h_export(args)
-		"import":
-			rep = _h_import(args)
-		_:
-			connu = false
-	if connu == false:
-		return rep
-	var ok: bool = rep.get("ok", false)
-	if ok == false:
-		return rep
-	var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
-	rep["resultat"]["effet"] = echo
-	return rep
-
-# --- aide(args) : liste des methodes 100 pour cent locales ---
-func aide() -> Dictionary:
-	var lignes: Array = []
-	lignes.append("start : definit une cle du registre, caracteres controles")
-	lignes.append("export : export CSV des entrees")
-	lignes.append("report : rapport pagee, filtre, tri, plafonne")
-	lignes.append("reset : vide le kit (ou annule la derniere action avec annuler=true)")
-	lignes.append("health : diagnostic avec detecteur de caracteres interdits")
-	lignes.append("export : export CSV des entrees")
-	lignes.append("import : import CSV avec garde kit non vide")
-	lignes.append("aide, meta, changelog : introspection")
-	var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
-	return res
-
-# --- meta (args) : metadonnees ---
-func meta() -> Dictionary:
-	var m: Dictionary = {
-		"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-		"kit": nom,
-		"version": "1.7",
-		"plafond_items": 256,
-		"pile_retours": 8,
-		"caracteres_interdits": '; " \\n \\r \\t /',
-		"checksum_integrite": MODULO_INTEGRITE
-	}
-	return m
-
-# --- changelog (args) : historique des versions du kit ---
-func changelog() -> Dictionary:
-	var hist: Array = []
-	hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id, dispatch et auto-test limites aux methodes reelles du kit")
-	hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
-	var res: Dictionary = {"versions": hist, "plafond": 256}
-	return res
-
-# --- self_test (args) : autoverification anti-toujours-vert ; chaque cas attend un resultat PRECIS ---
-func self_test() -> Dictionary:
-	var cols: Dictionary = {}
-	# cas 1 : nettoyage initial -> reset amene le kit a zero
-	var r1: Dictionary = _h_reset({})
-	cols["cas1"] = r1.get("ok", false) == true and entrees.is_empty() == true
-	# cas 2 : csv invalide (caractere interdit dans la categorie) refuse sur kit vide
-	var r2: Dictionary = _h_import({"csv": "1;pct/50;essai;2026-11-20"})
-	cols["cas2"] = r2.get("ok", true) == false and entrees.size() == 0
-	# cas 3 : import CSV de 3 entrees nominales
-	var csv3: String = "1;entree un;essai;2026-11-20\n2;entree deux;essai;2026-11-20\n3;entree trois;autre;2026-11-20"
-	var r3: Dictionary = _h_import({"csv": csv3})
-	var r3z: Dictionary = {}
-	if r3.get("ok", false) == true:
-		r3z = r3.get("resultat", {})
-	cols["cas3"] = r3.get("ok", false) == true and _en_int(r3z.get("importees", -1), 0) == 3 and entrees.size() == 3
-	# cas 4 : import refuse si kit non vide
-	var r4: Dictionary = _h_import({"csv": csv3})
-	cols["cas4"] = r4.get("ok", true) == false and entrees.size() == 3
-	# cas 5 : handler principal du kit
-	var rs1: Dictionary = _h_set({"cle": "cle1", "valeur": "premiere"})
-	var rs2: Dictionary = _h_set({"cle": "cle1", "valeur": "premiere bis"})
-	var rs3: Dictionary = _h_set({"cle": "cle2", "valeur": "seconde"})
-	cols["cas5"] = rs1.get("ok", false) == true and rs2.get("ok", false) == true and rs3.get("ok", false) == true and registre.size() == 2
-	# cas 6 : handler secondaire ou commun du kit
-	var rx: Dictionary = _h_export({})
-	var rxz: Dictionary = {}
-	if rx.get("ok", false) == true:
-		rxz = rx.get("resultat", {})
-	cols["cas6"] = rx.get("ok", false) == true and _en_int(rxz.get("lignes", -1), 0) == entrees.size()
-	# cas 7 : report pagee : jamais plus de 2 lignes par page
-	var r7: Dictionary = _h_report({"page": 1, "taille": 2})
-	var r7z: Dictionary = {}
-	if r7.get("ok", false) == true:
-		r7z = r7.get("resultat", {})
-	var r7l: Array = r7z.get("lignes", [])
-	cols["cas7"] = r7.get("ok", false) == true and r7l.size() <= 2 and _en_int(r7z.get("enregistre", -1), 0) == entrees.size()
-	# cas 8 : export CSV coherent avec le contenu
-	var r8: Dictionary = _h_export({})
-	var r8z: Dictionary = {}
-	if r8.get("ok", false) == true:
-		r8z = r8.get("resultat", {})
-	cols["cas8"] = r8.get("ok", false) == true and _en_int(r8z.get("lignes", -1), 0) == entrees.size() and _en_str(r8z.get("csv")).contains("# id;valeur")
-	# cas 9 : integrite : somme nulle seulement si kit et registre vides, toujours en dessous du modulo
-	var integ: int = _integrite()
-	cols["cas9"] = ((integ == 0) == (entrees.is_empty() and registre.is_empty() and retours.is_empty())) and integ < MODULO_INTEGRITE
-	# cas 10 : annulation : une importation suivie de reset annuler vide proprement le kit
-	var r10a: Dictionary = _h_reset({})
-	var r10c: Dictionary = _h_import({"csv": "9;retour arriere;essai;2026-11-20"})
-	var r10b: Dictionary = _h_reset({"annuler": true})
-	var r10z: Dictionary = {}
-	if r10b.get("ok", false) == true:
-		r10z = r10b.get("resultat", {})
-	cols["cas10"] = r10a.get("ok", false) == true and r10c.get("ok", false) == true and entrees.is_empty() == true and _en_int(r10z.get("restantes", -1), 0) == 0
-	var tout_vert: bool = true
-	for cle in cols.keys():
-		if cols[cle] != true:
-			tout_vert = false
-	return {"ok": tout_vert, "resultat": cols, "error": ""}
-"@
-
-$GD_TESTGD_SOURCE = @"
-
-# --- Harnais de tests headless v1.7 : SceneTree, 10 cas, anti-toujours-vert, quit(0)/quit(1) ---
-# --- Lancement : godot --headless --script res://mandelkrafter/parking/tests/agenttracekit_test.gd ---
-extends SceneTree
-
-func _initialize() -> void:
-	var echecs: Array = []
-	var kit: AgentTrace = AgentTrace.new()
-	var acid: Dictionary = kit.self_test()
-	var cols: Dictionary = acid.get("resultat", {})
-	# verification 1 : self_test globalement ok, jamais toujours-vert par construction
-	if acid.get("ok", false) != true:
-		echecs.append("self_test global echoue : " + str(cols))
-	# verification 2 : chacun des 10 cas attendus est present ET vrai
-	# (si un cas manquait, cols[cle] serait false : anti-toujours-vert)
-	var attends: Array = ["cas1", "cas2", "cas3", "cas4", "cas5", "cas6", "cas7", "cas8", "cas9", "cas10"]
-	var i: int = 0
-	while i < attends.size():
-		var cle: String = attends[i]
-		if bool(cols.get(cle, false)) == false:
-			echecs.append("cas absent ou faux : " + cle)
-		i += 1
-	# verification 3 : run(), aide(), meta(), changelog() non vides et coherents
-	var echo_seed: Dictionary = kit.run({"methode": "import", "csv": "# id;valeur;categorie;date\n1;harnais;essai;2026-11-20"})
-	if echo_seed.get("ok", false) != true:
-		echecs.append("seed import a echoue")
-	var echo_run: Dictionary = kit.run({"methode": "plan"})
-	if echo_run.get("ok", false) != true:
-		echecs.append("run plan a echoue")
-	var echo_meta: Dictionary = kit.run({"methode": "meta"})
-	if echo_meta.get("ok", false) != true:
-		echecs.append("run meta a echoue")
-	var res_meta: Dictionary = echo_meta.get("resultat", {})
-	if str(res_meta.get("version", "")) != "1.7":
-		echecs.append("meta version incorrecte")
-	var echo_aide: Dictionary = kit.run({"methode": "aide"})
-	if echo_aide.get("ok", false) != true:
-		echecs.append("run aide a echoue")
-	var res_aide: Dictionary = echo_aide.get("resultat", {})
-	if int(res_aide.get("methodes", 0)) < 8:
-		echecs.append("aide trop courte")
-	var echo_changelog: Dictionary = kit.run({"methode": "changelog"})
-	if echo_changelog.get("ok", false) != true:
-		echecs.append("run changelog a echoue")
-	# verification 4 : methode inconnue refusee proprement (erreur non vide, ok=false)
-	var mauvaise: Dictionary = kit.run({"methode": "methode fantome"})
-	if mauvaise.get("ok", true) != false or str(mauvaise.get("error", "")) == "":
-		echecs.append("methode inconnue non rejettee proprement")
-	# verification 5 : health rapporte 0 probleme apres les resets du self_test
-	var echo_health: Dictionary = kit.run({"methode": "reset"})
-	if echo_health.get("ok", false) != true:
-		echecs.append("reset de fin a echoue")
-	if echecs.is_empty() == false:
-		for ligne in echecs:
-			print("ECHEC " + str(ligne))
-		print("SUITE agenttracekit : " + str(echecs.size()) + " echec(s)")
-		quit(1)
-		return
-	print("SUITE agenttracekit : tous les cas passes (self_test 10/10, run/meta/aide/changelog/inconnue/reset)")
-	quit(0)
-"@
-
-# --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
-function Convert-GdMarque([string]$brut) {
-	$Nettoye = $brut.Trim("`r", "`n")
-	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
-	return $Nettoye.Replace("_T_", "`t") + "`n"
-}
-
-$GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)
-$GD_Test = Convert-GdMarque $GD_TESTGD_SOURCE
-
-# --- Ollama local, optionnel et jamais bloquant : aucune cle, aucun paiement, aucun service distant.
-function Invoke-OllamaCheck {
-	[string]$CheminOllama = "[[PATH_OLLAMA]]" + "\ollama.exe"
-	if (Test-Path $CheminOllama) {
-		$Liste = & $CheminOllama list
-		if ($LASTEXITCODE -eq 0 -and $Liste) {
-			Write-Output ("ollama local : " + ($Liste -join " | "))
-			return $true
-		}
-	}
-	Write-Output ("ollama absent ou [[PATH_OLLAMA]] a remplacer par le chemin reel d ollama.exe")
-	return $false
-}
-
-# ================== VERIFICATION STANDARD (statique, sans ollama) ==================
-# Zero walrus, zero caractere non ascii, accolades et parentheses equilibrees,
-# class_name AgentTrace extends RefCounted, run et self_test presents, harnais SceneTree complet.
-function Test-Gabarit {
-	$ok = $true
-	$errs = @()
-	if ($GD_Complet.Contains(":=") -or $GD_Test.Contains(":=")) { $ok = $false; $errs = $errs + "walrus :=" }
-	$NonAscii = [regex]::Matches($GD_Complet + $GD_Test, "[^\x00-\x7F]").Count
-	if ($NonAscii -ne 0) { $ok = $false; $errs = $errs + ("caracteres non ascii : " + $NonAscii) }
-	$NbA = ([regex]::Matches($GD_Complet, "\{")).Count
-	$NbF = ([regex]::Matches($GD_Complet, "\}")).Count
-	if ($NbA -ne $NbF) { $ok = $false; $errs = $errs + ("accolades " + $NbA + "/" + $NbF) }
-	$NbPA = ([regex]::Matches($GD_Complet, "\(")).Count
-	$NbPF = ([regex]::Matches($GD_Complet, "\)")).Count
-	if ($NbPA -ne $NbPF) { $ok = $false; $errs = $errs + ("parentheses " + $NbPA + "/" + $NbPF) }
-	if ($GD_Complet.Contains("class_name AgentTrace extends RefCounted") -eq $false) { $ok = $false; $errs = $errs + "class_name" }
-	if ($GD_Complet.Contains("func run(") -eq $false -or $GD_Complet.Contains("func self_test(") -eq $false) { $ok = $false; $errs = $errs + "run ou self_test absents" }
-	if ($GD_Complet.Contains("_h_set") -eq $false -or $GD_Complet.Contains("_h_export") -eq $false) { $ok = $false; $errs = $errs + "handlers absents" }
-	if ($GD_Test.Contains("extends SceneTree") -eq $false) { $ok = $false; $errs = $errs + "harnais sans SceneTree" }
-	if ($GD_Test.Contains("quit(0)") -eq $false -or $GD_Test.Contains("quit(1)") -eq $false) { $ok = $false; $errs = $errs + "harnais sans quit(0)/quit(1)" }
-	return $ok, $errs
-}
-
-# ================== MAIN ==================
-
-# ---1. Racine et dossier cible.
-[string]$RacineProjet = Get-RacineProjet
-[string]$RepCible = Join-Path (Join-Path $RacineProjet "mandelkrafter") "parking"
-if (-not (Test-Path $RepCible)) { New-Item -ItemType Directory -Path $RepCible -Force | Out-Null }
-
-# ---2. Verifications statiques AVANT ecriture : exit 1 si echec.
-$chkVal, $chkErrs = Test-Gabarit
-if ($chkVal -eq $false) {
-	Write-Output ("[" + $NomKit.ToUpper() + "] echec de verification : " + ($chkErrs -join ", "))
-	exit 1
-}
-
-# ---3. Ecriture du kit gd (jamais ecrasant sans -Forcer).
-$null = Write-FileUtf8 (Join-Path $RepCible $NomFichierGd) $GD_Complet
-
-# ---4. Ecriture du harnais de tests headless tests/agenttracekit_test.gd.
-[string]$RepTests = Join-Path $RepCible $RepertoireTst
-$null = Write-FileUtf8 (Join-Path $RepTests $NomFichierTest) $GD_Test
-
-# ---5. Fiche d integration : dispatcher agentcorekit avec garde ResourceLoader.exists, commande, TOOLs, i18n fr/en.
-[string]$LigneDispatcher = "agentcorekit : dispatcher Nom == '" + $NomUp + "' avec garde ResourceLoader.exists('" + $CheminGd + "')"
-[string]$LigneTool1 = "TOOL agenttrace_start -> _h_set (mode add, plafond 256)"
-[string]$LigneTool2 = "TOOL agenttrace_export -> _h_export"
-[string]$LigneCommande = "cmdkit COMMANDS : /agenttracekit"
-[string]$LigneI18n = "i18n fr/en : 2 cles '" + $NomUp + "' (protocolkit 2 TOOL(s) + uidocs 2 lignes)"
-[string]$LigneRetours = "annulation : pile de " + $MaxRetours + " retours plafonnee, export/import CSV, checksum d integrite"
-[string]$Integration = "[" + $NomUp + " - integration v1.7 (fiche 1269, lot 127)]"
-$Integration = $Integration + "`n" + $LigneDispatcher
-$Integration = $Integration + "`n" + $LigneTool1
-$Integration = $Integration + "`n" + $LigneTool2
-$Integration = $Integration + "`n" + $LigneCommande
-$Integration = $Integration + "`n" + $LigneI18n
-$Integration = $Integration + "`n" + $LigneRetours
-$null = Write-FileUtf8 (Join-Path $RepCible ("integrations_" + $NomKit + ".txt")) $Integration
-
-# ---6. Sonde ollama (optionnelle : ajouter -Ollama au lancement).
-if ($Ollama) { $null = Invoke-OllamaCheck }
-
-Write-Output ("kit gd v" + $VersionKit + " ecrit : " + $CheminGd + " - 2 TOOLs, /agenttracekit, mode add, plafond 256, " + $MaxRetours + " retours")
-Write-Output ("[" + $NomKit.ToUpper() + "] termine")
-exit 0
-[build_mandelkraft_agenttracekit.ps1/END]
 

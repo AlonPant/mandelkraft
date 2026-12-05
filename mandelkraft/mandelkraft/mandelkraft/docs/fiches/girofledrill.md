@@ -1,0 +1,10 @@
+kit=13472
+ver=14471
+den=14000
+lot=1348.1
+volet=135
+nomkit=girofledrillkit
+gdb=girofledrill
+cls=GIROFLEDRILLKIT
+chemin=$CheminGd
+resume=metier girofledrill : Girofles de grenaille : exercice complet de bout en bout avec rapport pour la famille girofle, acteur direct du volet 135.

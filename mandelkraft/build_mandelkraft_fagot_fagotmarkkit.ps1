@@ -1,6 +1,6 @@
 # Mandelkraft - volet 254 - kit 25333/26000 - lot 2534
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Fagots de ramoneur : sentinelle a seuils avec reprise mesuree pour la famille fagot, acteur direct du volet 254.
+# Metier : Fagots de ramoneur : marqueur et recherche rapide par empreinte pour la famille fagot, acteur direct du volet 254.
 # CheminGD : ia/fagot/fagotmark.gd
 # TOOLs : fagotmark_run, fagotmark_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/fagot", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25333`nvolet: 254`nlot: 2534`nnomkit: fagotmarkkit`ngdb: fagotmark`nchemin: ia/fagot/fagotmark.gd`nversion: 26332`nden: 26000`nresume: Fagots de ramoneur : sentinelle a seuils avec reprise mesuree pour la famille fagot, acteur direct du volet 254.`noutils: fagotmark_run, fagotmark_report`n"
+$FicheTxt = "kit: 25333`nvolet: 254`nlot: 2534`nnomkit: fagotmarkkit`ngdb: fagotmark`nchemin: ia/fagot/fagotmark.gd`nversion: 26332`nden: 26000`nresume: Fagots de ramoneur : marqueur et recherche rapide par empreinte pour la famille fagot, acteur direct du volet 254.`noutils: fagotmark_run, fagotmark_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/fagotmark.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Fagots de ramoneur : sentinelle a seuils avec reprise mesuree pour la famille fagot, acteur direct du volet 254.
+# Metier : Fagots de ramoneur : marqueur et recherche rapide par empreinte pour la famille fagot, acteur direct du volet 254.
 # kit 25333 / fagotmarkkit - volet 254 / lot 2534 - version 26332
 const LOT_KIT: String = "2534"
 const VOLET_KIT: String = "254"

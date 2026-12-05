@@ -1,0 +1,10 @@
+kit=13135
+ver=14134
+den=14000
+lot=1314.4
+volet=132
+nomkit=arabicaledgerkit
+gdb=arabicaledger
+cls=ARABICALEDGERKIT
+chemin=$CheminGd
+resume=metier arabicaledger : Arabicas de billard : etat des evenements horodate pour la famille arabica, acteur direct du volet 132.

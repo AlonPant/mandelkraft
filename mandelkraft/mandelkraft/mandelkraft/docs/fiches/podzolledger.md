@@ -1,0 +1,10 @@
+kit=13953
+ver=14952
+den=14000
+lot=1396.2
+volet=140
+nomkit=podzolledgerkit
+gdb=podzolledger
+cls=PODZOLLEDGERKIT
+chemin=$CheminGd
+resume=metier podzolledger : Podzols de tablier : etat des evenements horodate pour la famille podzol, acteur direct du volet 140.

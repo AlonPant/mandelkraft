@@ -1,0 +1,10 @@
+kit=13208
+ver=14207
+den=14000
+lot=1321.7
+volet=133
+nomkit=cadmiumledgerkit
+gdb=cadmiumledger
+cls=CADMIUMLEDGERKIT
+chemin=$CheminGd
+resume=metier cadmiumledger : Cadmiums de canon : etat des evenements horodate pour la famille cadmium, acteur direct du volet 133.

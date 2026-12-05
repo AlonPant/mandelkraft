@@ -1,0 +1,10 @@
+kit=13164
+ver=14163
+den=14000
+lot=1317.3
+volet=132
+nomkit=barbeauplankkit
+gdb=barbeauplank
+cls=BARBEAUPLANKKIT
+chemin=$CheminGd
+resume=metier barbeauplank : Barbeaux de braise : cadre de resultats planifies et revus pour la famille barbeau, acteur direct du volet 132.

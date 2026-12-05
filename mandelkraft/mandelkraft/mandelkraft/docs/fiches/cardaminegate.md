@@ -1,0 +1,10 @@
+kit=13239
+ver=14238
+den=14000
+lot=1324.8
+volet=133
+nomkit=cardaminegatekit
+gdb=cardaminegate
+cls=CARDAMINEGATEKIT
+chemin=$CheminGd
+resume=metier cardaminegate : Cardamines de chaudron : porte d acces avec erreurs explicites et reprise a la barre pour la famille cardamine, acteur direct du volet 133.

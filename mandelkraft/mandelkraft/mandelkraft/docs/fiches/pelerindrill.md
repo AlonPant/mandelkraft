@@ -1,0 +1,10 @@
+kit=13881
+ver=14880
+den=14000
+lot=1389
+volet=139
+nomkit=pelerindrillkit
+gdb=pelerindrill
+cls=PELERINDRILLKIT
+chemin=$CheminGd
+resume=metier pelerindrill : Pelerins de salon : exercice complet de bout en bout avec rapport pour la famille pelerin, acteur direct du volet 139.

@@ -1,0 +1,10 @@
+kit=13541
+ver=14540
+den=14000
+lot=1355
+volet=136
+nomkit=helleborefoldkit
+gdb=helleborefold
+cls=HELLEBOREFOLDKIT
+chemin=$CheminGd
+resume=metier helleborefold : Hellebores de lumiere : pliage de cas identiques avec consommation pour la famille hellebore, acteur direct du volet 136.

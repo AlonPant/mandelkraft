@@ -1,0 +1,10 @@
+kit=13502
+ver=14501
+den=14000
+lot=1351.1
+volet=136
+nomkit=goudrongatekit
+gdb=goudrongate
+cls=GOUDRONGATEKIT
+chemin=$CheminGd
+resume=metier goudrongate : Goudrons de laque : porte d acces avec erreurs explicites et reprise a la barre pour la famille goudron, acteur direct du volet 136.

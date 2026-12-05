@@ -1,6 +1,6 @@
 # Mandelkraft - volet 255 - kit 25445/26000 - lot 2545
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Laines de mouton :
+# Metier : Laines de mouton : exercice complet de bout en bout avec rapport pour la famille laine, acteur direct du volet 255.
 # CheminGD : ia/laine/lainedrill.gd
 # TOOLs : lainedrill_run, lainedrill_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/laine", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25445`nvolet: 255`nlot: 2545`nnomkit: lainedrillkit`ngdb: lainedrill`nchemin: ia/laine/lainedrill.gd`nversion: 26444`nden: 26000`nresume: Laines de mouton :`noutils: lainedrill_run, lainedrill_report`n"
+$FicheTxt = "kit: 25445`nvolet: 255`nlot: 2545`nnomkit: lainedrillkit`ngdb: lainedrill`nchemin: ia/laine/lainedrill.gd`nversion: 26444`nden: 26000`nresume: Laines de mouton : exercice complet de bout en bout avec rapport pour la famille laine, acteur direct du volet 255.`noutils: lainedrill_run, lainedrill_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/lainedrill.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Laines de mouton :
+# Metier : Laines de mouton : exercice complet de bout en bout avec rapport pour la famille laine, acteur direct du volet 255.
 # kit 25445 / lainedrillkit - volet 255 / lot 2545 - version 26444
 const LOT_KIT: String = "2545"
 const VOLET_KIT: String = "255"

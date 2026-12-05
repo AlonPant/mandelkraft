@@ -1,0 +1,10 @@
+kit=13897
+ver=14896
+den=14000
+lot=1390.6
+volet=139
+nomkit=peltremarkkit
+gdb=peltremark
+cls=PELTREMARKKIT
+chemin=$CheminGd
+resume=metier peltremark : Peltres de sapin : marqueur et recherche rapide par empreinte pour la famille peltre, acteur direct du volet 139.

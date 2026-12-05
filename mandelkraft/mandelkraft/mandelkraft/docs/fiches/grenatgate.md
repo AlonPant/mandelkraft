@@ -1,0 +1,10 @@
+kit=13530
+ver=14529
+den=14000
+lot=1353.9
+volet=136
+nomkit=grenatgatekit
+gdb=grenatgate
+cls=GRENATGATEKIT
+chemin=$CheminGd
+resume=metier grenatgate : Grenats de lavoir : porte d acces avec erreurs explicites et reprise a la barre pour la famille grenat, acteur direct du volet 136.

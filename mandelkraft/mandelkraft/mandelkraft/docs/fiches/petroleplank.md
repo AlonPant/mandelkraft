@@ -1,0 +1,10 @@
+kit=13919
+ver=14918
+den=14000
+lot=1392.8
+volet=140
+nomkit=petroleplankkit
+gdb=petroleplank
+cls=PETROLEPLANKKIT
+chemin=$CheminGd
+resume=metier petroleplank : Petroles de sechoir : cadre de resultats planifies et revus pour la famille petrole, acteur direct du volet 140.

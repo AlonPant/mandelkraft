@@ -1,0 +1,10 @@
+kit=13649
+ver=14648
+den=14000
+lot=1365.8
+volet=137
+nomkit=lichenlogkit
+gdb=lichenlog
+cls=LICHENLOGKIT
+chemin=$CheminGd
+resume=metier lichenlog : Lichens de moulin : journal avec rotation et lecture rejouable pour la famille lichen, acteur direct du volet 137.

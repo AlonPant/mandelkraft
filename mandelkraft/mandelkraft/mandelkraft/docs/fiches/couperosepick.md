@@ -1,0 +1,10 @@
+kit=13313
+ver=14312
+den=14000
+lot=1332.2
+volet=134
+nomkit=couperosepickkit
+gdb=couperosepick
+cls=COUPEROSEPICKKIT
+chemin=$CheminGd
+resume=metier couperosepick : Couperoses de cremon : echantillonneur selectif pondere pour la famille couperose, acteur direct du volet 134.

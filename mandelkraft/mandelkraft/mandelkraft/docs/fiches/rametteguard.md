@@ -1,0 +1,10 @@
+kit=14016
+ver=15015
+den=15000
+lot=1402.5
+volet=141
+nomkit=rametteguardkit
+gdb=rametteguard
+cls=RAMETTEGUARDKIT
+chemin=$CheminGd
+resume=metier rametteguard : Ramettes de tiroir : sentinelle a seuils avec reprise mesuree pour la famille ramette, acteur direct du volet 141.

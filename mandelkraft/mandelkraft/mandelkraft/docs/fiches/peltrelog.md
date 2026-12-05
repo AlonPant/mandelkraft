@@ -1,0 +1,10 @@
+kit=13894
+ver=14893
+den=14000
+lot=1390.3
+volet=139
+nomkit=peltrelogkit
+gdb=peltrelog
+cls=PELTRELOGKIT
+chemin=$CheminGd
+resume=metier peltrelog : Peltres de sapin : journal avec rotation et lecture rejouable pour la famille peltre, acteur direct du volet 139.

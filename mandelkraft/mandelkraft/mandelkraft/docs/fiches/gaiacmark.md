@@ -1,0 +1,10 @@
+kit=13433
+ver=14432
+den=14000
+lot=1344.2
+volet=135
+nomkit=gaiacmarkkit
+gdb=gaiacmark
+cls=GAIACMARKKIT
+chemin=$CheminGd
+resume=metier gaiacmark : Gaiacs de glu : marqueur et recherche rapide par empreinte pour la famille gaiac, acteur direct du volet 135.

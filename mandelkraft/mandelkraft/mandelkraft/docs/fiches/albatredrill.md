@@ -1,0 +1,10 @@
+kit=13109
+ver=14108
+den=14000
+lot=1311.8
+volet=132
+nomkit=albatredrillkit
+gdb=albatredrill
+cls=ALBATREDRILLKIT
+chemin=$CheminGd
+resume=metier albatredrill : Albatres de bain : exercice complet de bout en bout avec rapport pour la famille albatre, acteur direct du volet 132.

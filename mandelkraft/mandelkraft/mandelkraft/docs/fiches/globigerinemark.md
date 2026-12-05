@@ -1,0 +1,10 @@
+kit=13488
+ver=14487
+den=14000
+lot=1349.7
+volet=135
+nomkit=globigerinemarkkit
+gdb=globigerinemark
+cls=GLOBIGERINEMARKKIT
+chemin=$CheminGd
+resume=metier globigerinemark : Globigerines de huche : marqueur et recherche rapide par empreinte pour la famille globigerine, acteur direct du volet 135.

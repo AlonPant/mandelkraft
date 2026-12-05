@@ -1,0 +1,10 @@
+kit=13218
+ver=14217
+den=14000
+lot=1322.7
+volet=133
+nomkit=calamitedrillkit
+gdb=calamitedrill
+cls=CALAMITEDRILLKIT
+chemin=$CheminGd
+resume=metier calamitedrill : Calamites de chariot : exercice complet de bout en bout avec rapport pour la famille calamite, acteur direct du volet 133.

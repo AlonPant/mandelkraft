@@ -1,0 +1,10 @@
+kit=13171
+ver=14170
+den=14000
+lot=1318
+volet=132
+nomkit=bistreledgerkit
+gdb=bistreledger
+cls=BISTRELEDGERKIT
+chemin=$CheminGd
+resume=metier bistreledger : Bistres de brouette : etat des evenements horodate pour la famille bistre, acteur direct du volet 132.

@@ -1,0 +1,196 @@
+extends RefCounted
+func test_jobledger_list() -> String:
+	var k: JobLedger = JobLedger.new()
+	var r: Dictionary = k.run({"action": "jobledger_list"})
+	if not bool(r.get("ok", false)): return "jobledger_list : " + String(r.get("error", ""))
+	if String(r.get("resultat", "")).strip_edges() == "":
+		return "jobledger_list : resultat vide"
+	return ""
+func test_jobledger_rerun() -> String:
+	var k: JobLedger = JobLedger.new()
+	var r: Dictionary = k.run({"action": "jobledger_rerun"})
+	if not bool(r.get("ok", false)): return "jobledger_rerun : " + String(r.get("error", ""))
+	if String(r.get("resultat", "")).strip_edges() == "":
+		return "jobledger_rerun : resultat vide"
+	return ""
+func test_configurer() -> String:
+	var k: JobLedger = JobLedger.new()
+	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
+	if not bool(r.get("ok", false)): return "configurer : " + String(r.get("error", ""))
+	if not String(r.get("resultat", "")).contains("mode = strict"):
+		return "configurer : resultat inattendu : " + String(r.get("resultat", ""))
+	return ""
+func test_journal() -> String:
+	var k: JobLedger = JobLedger.new()
+	k.run({"action": "jobledger_list"})
+	var r: Dictionary = k.run({"action": "journal"})
+	if not bool(r.get("ok", false)): return "journal : " + String(r.get("error", ""))
+	if not String(r.get("resultat", "")).contains("evenement"):
+		return "journal : resultat inattendu : " + String(r.get("resultat", ""))
+	return ""
+func test_export_etat() -> String:
+	var k: JobLedger = JobLedger.new()
+	k.run({"action": "jobledger_list"})
+	var r: Dictionary = k.run({"action": "export_etat"})
+	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
+	if not String(r.get("resultat", "")).contains("v18b-1238"):
+		return "export_etat sans version : " + String(r.get("resultat", ""))
+	return ""
+func test_export_json() -> String:
+	var k: JobLedger = JobLedger.new()
+	k.run({"action": "jobledger_list"})
+	var r: Dictionary = k.run({"action": "export_etat"})
+	if not bool(r.get("ok", false)): return "export_etat : " + String(r.get("error", ""))
+	if String(r.get("resultat", "")).substr(0, 1) != "{":
+		return "export_etat : JSON inattendu"
+	return ""
+func test_recherche() -> String:
+	var k: JobLedger = JobLedger.new()
+	k.run({"action": "jobledger_list"})
+	var r: Dictionary = k.run({"action": "recherche", "motif": "jobledger_list"})
+	if not bool(r.get("ok", false)): return "recherche : " + String(r.get("error", ""))
+	if not String(r.get("resultat", "")).contains("jobledger_list"):
+		return "recherche : resultat inattendu : " + String(r.get("resultat", ""))
+	return ""
+func test_recherche_vide() -> String:
+	var k: JobLedger = JobLedger.new()
+	var r: Dictionary = k.run({"action": "recherche", "motif": "zz_inexistant_zz"})
+	if not bool(r.get("ok", false)): return "recherche vide : " + String(r.get("error", ""))
+	if not String(r.get("resultat", "")).contains("0 correspondance(s)"):
+		return "recherche vide : comptage inattendu : " + String(r.get("resultat", ""))
+	return ""
+func test_version() -> String:
+	var k: JobLedger = JobLedger.new()
+	var r: Dictionary = k.run({"action": "version"})
+	if not bool(r.get("ok", false)): return "version : " + String(r.get("error", ""))
+	if not String(r.get("resultat", "")).contains("v18b-1238"):
+		return "version inattendue : " + String(r.get("resultat", ""))
+	return ""
+func test_aide() -> String:
+	var k: JobLedger = JobLedger.new()
+	var r: Dictionary = k.run({"action": "aide"})
+	if not bool(r.get("ok", false)): return "aide : " + String(r.get("error", ""))
+	for outil: String in ["jobledger_list", "jobledger_rerun", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "reset", "version"]:
+		if not String(r.get("resultat", "")).contains(outil):
+			return "aide sans " + outil
+	return ""
+func test_reset() -> String:
+	var k: JobLedger = JobLedger.new()
+	k.run({"action": "jobledger_list"})
+	k.run({"action": "configurer", "cle": "cle_test", "valeur": "v"})
+	var rep: String = k.reset_etat()
+	if rep != "etat reinitialise":
+		return "reset : " + rep
+	return ""
+func test_double_reset() -> String:
+	var k: JobLedger = JobLedger.new()
+	var rep1: String = k.reset_etat()
+	var rep2: String = k.reset_etat()
+	if rep1 != "etat reinitialise" or rep2 != "etat reinitialise":
+		return "double reset : " + rep1 + " / " + rep2
+	return ""
+func test_action_inconnue() -> String:
+	var k: JobLedger = JobLedger.new()
+	var r: Dictionary = k.run({"action": "action_inexistante"})
+	if bool(r.get("ok", true)): return "action inconnue acceptee"
+	return ""
+func test_rapport() -> String:
+	var k: JobLedger = JobLedger.new()
+	k.run({"action": "jobledger_list"})
+	var rep: String = k.rapport()
+	if rep.strip_edges() == "":
+		return "rapport vide"
+	for marqueur: String in ["stats", "journal", "outils disponibles"]:
+		if not rep.contains(marqueur):
+			return "rapport sans " + marqueur
+	return ""
+func test_self_test() -> String:
+	var k: JobLedger = JobLedger.new()
+	var rep: String = k.self_test()
+	if rep != "":
+		return "self_test : " + rep
+	return ""
+func test_determinisme() -> String:
+	var k1: JobLedger = JobLedger.new()
+	var r1: Dictionary = k1.run({"action": "jobledger_list"})
+	var k2: JobLedger = JobLedger.new()
+	var r2: Dictionary = k2.run({"action": "jobledger_list"})
+	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
+		return "determinisme : appel en echec"
+	if String(r1.get("resultat", "")) != String(r2.get("resultat", "")):
+		return "determinisme : resultats differents"
+	return ""
+func test_stats() -> String:
+	var k: JobLedger = JobLedger.new()
+	k.run({"action": "jobledger_list"})
+	if int(k.stats["actions"]) != 1:
+		return "stats : actions = " + String(k.stats["actions"])
+	if k.journal.is_empty():
+		return "stats : journal vide"
+	return ""
+func test_journal_borne() -> String:
+	var k: JobLedger = JobLedger.new()
+	var n: int = 70
+	var i: int = 0
+	while i < n:
+		k.run({"action": "version"})
+		i += 1
+	if k.journal.size() > 64:
+		return "journal non borne : " + str(k.journal.size())
+	return ""
+func test_statistiques() -> String:
+	var k: JobLedger = JobLedger.new()
+	var r: Dictionary = k.run({"action": "statistiques"})
+	if not bool(r.get("ok", false)): return "statistiques : " + String(r.get("error", ""))
+	if not String(r.get("resultat", "")).contains("actions : 0"):
+		return "statistiques : compteur inattendu : " + String(r.get("resultat", ""))
+	if not String(r.get("resultat", "")).contains("taux de reussite : 0 %"):
+		return "statistiques : taux inattendu : " + String(r.get("resultat", ""))
+	return ""
+func test_paliers() -> String:
+	var k: JobLedger = JobLedger.new()
+	var r: Dictionary = k.run({"action": "paliers"})
+	if not bool(r.get("ok", false)): return "paliers : " + String(r.get("error", ""))
+	if not String(r.get("resultat", "")).contains("plafond : 128"):
+		return "paliers : plafond absent : " + String(r.get("resultat", ""))
+	return ""
+func test_audit() -> String:
+	var k: JobLedger = JobLedger.new()
+	var r: Dictionary = k.run({"action": "audit"})
+	if not bool(r.get("ok", false)): return "audit : " + String(r.get("error", ""))
+	if not String(r.get("resultat", "")).contains("tout conforme"):
+		return "audit : verifications incompletes : " + String(r.get("resultat", ""))
+	return ""
+func test_calibrage() -> String:
+	var k: JobLedger = JobLedger.new()
+	var r: Dictionary = k.run({"action": "calibrage"})
+	if not bool(r.get("ok", false)): return "calibrage : " + String(r.get("error", ""))
+	if not String(r.get("resultat", "")).contains("items : 3"):
+		return "calibrage : items inattendus : " + String(r.get("resultat", ""))
+	if not String(r.get("resultat", "")).contains("mots : 8"):
+		return "calibrage : mots inattendus : " + String(r.get("resultat", ""))
+	return ""
+func test_calibrage_refus() -> String:
+	var k: JobLedger = JobLedger.new()
+	var r: Dictionary = k.run({"action": "calibrage", "probe": ""})
+	if bool(r.get("ok", true)): return "calibrage : probe vide accepte"
+	return ""
+func test_actions_complete() -> String:
+	var k: JobLedger = JobLedger.new()
+	for a: String in ["jobledger_list", "jobledger_rerun", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
+		var r: Dictionary = k.run({"action": a})
+		if not bool(r.get("ok", false)):
+			return "action " + a + " en echec : " + String(r.get("error", ""))
+	return ""
+func test_plafond() -> String:
+	var k: JobLedger = JobLedger.new()
+	var refus_vus: int = 0
+	var i: int = 0
+	while i < 70:
+		var r: Dictionary = k.run({"action": "configurer", "cle": "cle_" + str(i), "valeur": "v"})
+		if not bool(r.get("ok", false)):
+			refus_vus += 1
+		i += 1
+	if refus_vus < 1:
+		return "plafond config non enforce : " + str(refus_vus)
+	return ""

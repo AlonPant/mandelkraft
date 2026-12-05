@@ -1,0 +1,10 @@
+kit=13131
+ver=14130
+den=14000
+lot=1314
+volet=132
+nomkit=arabicapickkit
+gdb=arabicapick
+cls=ARABICAPICKKIT
+chemin=$CheminGd
+resume=metier arabicapick : Arabicas de billard : echantillonneur selectif pondere pour la famille arabica, acteur direct du volet 132.

@@ -1,0 +1,10 @@
+kit=13513
+ver=14512
+den=14000
+lot=1352.2
+volet=136
+nomkit=goujonpickkit
+gdb=goujonpick
+cls=GOUJONPICKKIT
+chemin=$CheminGd
+resume=metier goujonpick : Goujons de lavis : echantillonneur selectif pondere pour la famille goujon, acteur direct du volet 136.

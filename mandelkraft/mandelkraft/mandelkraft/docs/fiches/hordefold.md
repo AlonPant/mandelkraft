@@ -1,0 +1,10 @@
+kit=13569
+ver=14568
+den=14000
+lot=1357.8
+volet=136
+nomkit=hordefoldkit
+gdb=hordefold
+cls=HORDEFOLDKIT
+chemin=$CheminGd
+resume=metier hordefold : Hordes de maquette : pliage de cas identiques avec consommation pour la famille horde, acteur direct du volet 136.

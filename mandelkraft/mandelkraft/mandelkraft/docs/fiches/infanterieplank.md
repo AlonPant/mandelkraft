@@ -1,0 +1,10 @@
+kit=13037
+ver=14036
+den=14000
+lot=1304.6
+volet=131
+nomkit=infanterieplankkit
+gdb=infanterieplank
+cls=INFANTERIEPLANKKIT
+chemin=$CheminGd
+resume=metier infanterieplank : Infanteries de potence : cadre de resultats planifies et revus pour la famille infanterie, acteur direct du volet 131.

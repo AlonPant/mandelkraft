@@ -1,0 +1,10 @@
+kit=13255
+ver=14254
+den=14000
+lot=1326.4
+volet=133
+nomkit=chauxplankkit
+gdb=chauxplank
+cls=CHAUXPLANKKIT
+chemin=$CheminGd
+resume=metier chauxplank : Chaux de ciseau : cadre de resultats planifies et revus pour la famille chaux, acteur direct du volet 133.

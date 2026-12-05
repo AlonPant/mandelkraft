@@ -1,9 +1,22 @@
 # ============================================================================
-#  _mandelkraft_fusion.ps1 - FUSIONNEUR v3.3
+#  _mandelkraft_fusion.ps1 - FUSIONNEUR v3.4
 #  Concatene les monolithes build_mandelkraft_*.ps1 en un ou plusieurs
 #  fichiers compactes projet_mandelkraft*.txt au format
 #  [START/nom_de_fichier] ... [nom_de_fichier/END], relisibles par
 #  _mandelkraft_extractor.ps1.
+#
+#  NOUVEAUTES v3.4 :
+#    - detection des COPIES DE CONTENU : deux monolithes de contenu
+#      identique ne sont fusionnes qu une fois ; le premier garde
+#      l original, les suivants sont exclus et comptabilises
+#      (-InclureCopies pour les conserver avec une alerte) ;
+#    - verification finale RENFORCEE (round-trip) : chaque partie est
+#      relue ligne a ligne, le bloc de chaque monolithe doit se trouver
+#      EXACTEMENT a la plage annoncee dans l index global ([START/...]
+#      a la ligne de debut, [.../END] a la ligne de fin) ; l index
+#      global ecrit est aussi relu et compare aux plages calculees ;
+#    - documentation : la limite par defaut est 3,8 Mo (le texte de la
+#      v3.0 annoncait 3 Mo).
 #
 #  NOUVEAUTES v3.3 :
 #    - nettoyage elargi : les anciennes sorties des ANCIENNES versions
@@ -32,7 +45,7 @@
 #      avec des boucles for indexees (l erreur " [System.Object[]] ne
 #      contient pas de methode nommee op_Addition " venait d une
 #      addition sur des TABLEAUX) ;
-#    - DECOUPAGE a la limite de taille (-TailleMaxMo, 3 Mo par defaut) :
+#    - DECOUPAGE a la limite de taille (-TailleMaxMo, 3,8 Mo par defaut) :
 #      coupe UNIQUEMENT a la frontiere d un bloc, un monolithe n est
 #      JAMAIS coupe en deux ; un bloc plus grand que la limite part
 #      seul dans sa propre partie, avec une alerte ;
@@ -49,8 +62,8 @@
 #    powershell -NoProfile -ExecutionPolicy Bypass -File _mandelkraft_fusion.ps1
 #      [-MonolithesDir <dossier des build_mandelkraft_*.ps1>]
 #      [-SortieDir <dossier de sortie>] [-Prefixe "projet_mandelkraft"]
-#      [-TailleMaxMo 3] [-Exclure "bitkit,crckit,runlenkit,varintkit"]
-#      [-InclureRemplaces] [-Forcer]
+#      [-TailleMaxMo 3.8] [-Exclure "bitkit,crckit,runlenkit,varintkit"]
+#      [-InclureRemplaces] [-InclureCopies] [-Forcer]
 #  Sortie : UTF-8 avec BOM, fins de ligne CRLF (meme forme que les
 #  compactes d origine). Les anciennes sorties des deux familles de
 #  noms sont supprimees avant ecriture.
@@ -63,6 +76,7 @@ param(
     [double]$TailleMaxMo = 3.8,
     [string]$Exclure = "bitkit,crckit,runlenkit,varintkit",
     [switch]$InclureRemplaces,
+    [switch]$InclureCopies,
     [switch]$Forcer
 )
 
@@ -144,10 +158,12 @@ if ($Candidats.Count -eq 0) {
     exit 1
 }
 
-Write-Log "[FUSION] v3.3 : $($Candidats.Count) candidat(s) dans $MonolithesDir, limite $TailleMaxMo Mo par partie, journal : $CheminLog" "Cyan"
+Write-Log "[FUSION] v3.4 : $($Candidats.Count) candidat(s) dans $MonolithesDir, limite $TailleMaxMo Mo par partie, journal : $CheminLog" "Cyan"
 
 $Data = New-Object 'System.Collections.Generic.List[object]'
 $Exclus = 0
+$Copies = 0
+$Sha256Fusion = [System.Security.Cryptography.SHA256]::Create()
 foreach ($f in $Candidats) {
     $Suffixe = $f.BaseName
     if ($Suffixe.StartsWith("build_mandelkraft_")) { $Suffixe = $Suffixe.Substring(18) }
@@ -187,8 +203,34 @@ foreach ($f in $Candidats) {
     }
     $TailleBloc += [long]([System.Text.Encoding]::UTF8.GetByteCount("[$($f.Name)/END]")) + 2
     $TailleBloc += [long]2
-    $Data.Add([pscustomobject]@{ Nom = $f.Name; Lignes = $Lignes; Version = $Version; Titre = $Titre; Outils = $NbOutils; TailleBloc = $TailleBloc })
+    $ContenuLignes = [string]::Join("`n", $Lignes)
+    $Hachage = [System.BitConverter]::ToString($Sha256Fusion.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($ContenuLignes))).Replace("-", "")
+    $Data.Add([pscustomobject]@{ Nom = $f.Name; Lignes = $Lignes; Version = $Version; Titre = $Titre; Outils = $NbOutils; TailleBloc = $TailleBloc; Hachage = $Hachage })
 }
+
+# --- detection des copies de contenu (v3.4) -----------------------------------
+# Deux monolithes de contenu identique produiraient deux blocs identiques
+# dans les compactes ; le premier garde l original, les suivants sont
+# exclus (comptabilises dans $Copies, -InclureCopies pour les conserver
+# avec une alerte).
+$HachagesVus = @{}
+$DataUniques = New-Object 'System.Collections.Generic.List[object]'
+for ($j = 0; $j -lt $Data.Count; $j++) {
+    $d = $Data[$j]
+    if ($HachagesVus.ContainsKey($d.Hachage)) {
+        if ($InclureCopies) {
+            Write-Log "[FUSION] ATTENTION copie de contenu de $($HachagesVus[$d.Hachage]), conservee (-InclureCopies) : $($d.Nom)" "DarkYellow"
+            $DataUniques.Add($d)
+        } else {
+            Write-Log "[FUSION] copie de contenu de $($HachagesVus[$d.Hachage]), ignoree : $($d.Nom)" "DarkYellow"
+            $Copies++
+        }
+    } else {
+        $HachagesVus[$d.Hachage] = $d.Nom
+        $DataUniques.Add($d)
+    }
+}
+$Data = $DataUniques
 
 if ($Data.Count -eq 0) {
     Write-Log "[FUSION] aucun monolithe exploitable." "Red"
@@ -278,9 +320,10 @@ Get-ChildItem -LiteralPath $SortieDir -File -ErrorAction SilentlyContinue | Wher
 # --- ecriture des parties ------------------------------------------------------
 $Numero = 0
 $IndexGlobal = New-Object 'System.Collections.Generic.List[string]'
-$IndexGlobal.Add("=== INDEX GLOBAL DES MONOLITHES (_mandelkraft_fusion v3.3) ===")
+$IndexGlobal.Add("=== INDEX GLOBAL DES MONOLITHES (_mandelkraft_fusion v3.4) ===")
 $IndexGlobal.Add("limite par partie : $TailleMaxMo Mo ; decoupage a la frontiere des blocs, aucun monolithe coupe.")
 $IndexGlobal.Add("")
+$Attendus = @{}
 
 foreach ($part in $Parts) {
     $Numero++
@@ -301,6 +344,7 @@ foreach ($part in $Parts) {
         if ($d.Version -ne "") { $desc += " (v$($d.Version) - $($d.Titre) - $($d.Outils) TOOL(s))" }
         $Ranges.Add($desc)
         $IndexGlobal.Add("$($d.Nom) : partie $Numero, lignes $debut a $fin, $([math]::Round($d.TailleBloc / 1024.0, 1)) Ko")
+        $Attendus[$d.Nom] = @{ Partie = $Numero; Debut = $debut; Fin = $fin }
         $curseur = $fin + 2
     }
 
@@ -346,30 +390,48 @@ if ((Test-Path -LiteralPath $CheminIndex) -and -not $Forcer) {
     Write-Log "[FUSION] index global ecrit : $CheminIndex" "Green"
 }
 
-# --- verification finale : marqueurs attendus presents dans chaque partie -----
+# --- verification finale v3.4 (round-trip) : chaque partie relue ligne a -----
+# ligne ; le bloc de chaque monolithe doit se trouver EXACTEMENT a la plage
+# annoncee par l index global ([START/...] a la ligne de debut, [.../END] a la
+# ligne de fin). L index global ecrit est aussi relu et compare aux plages.
 $VerifKo = 0
-$Numero = 0
-foreach ($part in $Parts) {
-    $Numero++
-    if ($Parts.Count -eq 1) { $NomPartie = "$Prefixe.txt" } else { $NomPartie = "${Prefixe}_part_$Numero.txt" }
+if ($Attendus.Count -ne $Data.Count) {
+    Write-Log "[FUSION] VERIFICATION ECHEC : plages enregistrees incompletes ($($Attendus.Count) pour $($Data.Count) monolithe(s))." "Red"
+    $VerifKo++
+}
+foreach ($nom in $Attendus.Keys) {
+    $a = $Attendus[$nom]
+    if ($Parts.Count -eq 1) { $NomPartie = "$Prefixe.txt" } else { $NomPartie = "${Prefixe}_part_$($a.Partie).txt" }
     $Chemin = Join-Path $SortieDir $NomPartie
-    $Txt = Read-TextRobuste $Chemin
-    foreach ($i in $part) {
-        $d = $Data[$i]
-        $OkDeb = $Txt -match [regex]::Escape("[START/$($d.Nom)]")
-        $OkFin = $Txt -match ("(?m)^\s*\[" + [regex]::Escape($d.Nom) + "/END\]\s*$")
-        if (-not ($OkDeb -and $OkFin)) {
-            Write-Log "[FUSION] VERIFICATION ECHEC : marqueur(s) de $($d.Nom) absent(s) dans $NomPartie" "Red"
-            $VerifKo++
+    $LignesPartie = @((Read-TextRobuste $Chemin) -split "`n")
+    $OkDeb = $false
+    $OkFin = $false
+    if ($a.Debut -ge 1 -and $a.Debut -le $LignesPartie.Length) { $OkDeb = $LignesPartie[$a.Debut - 1].Trim() -eq "[START/$nom]" }
+    if ($a.Fin -ge 1 -and $a.Fin -le $LignesPartie.Length) { $OkFin = $LignesPartie[$a.Fin - 1].Trim() -eq "[$nom/END]" }
+    if (-not ($OkDeb -and $OkFin)) {
+        Write-Log "[FUSION] VERIFICATION ECHEC : bloc de $nom absent ou hors plage (lignes $($a.Debut) a $($a.Fin)) dans $NomPartie" "Red"
+        $VerifKo++
+    }
+}
+$LignesIndex = @((Read-TextRobuste $CheminIndex) -split "`n")
+foreach ($li in $LignesIndex) {
+    if ($li -match "^([^\r\n ].*\.ps1) : partie ([0-9]+), lignes ([0-9]+) a ([0-9]+), ") {
+        if ($Attendus.ContainsKey($Matches[1])) {
+            $a = $Attendus[$Matches[1]]
+            if ([long]$Matches[2] -ne [long]$a.Partie -or [long]$Matches[3] -ne [long]$a.Debut -or [long]$Matches[4] -ne [long]$a.Fin) {
+                Write-Log "[FUSION] VERIFICATION ECHEC : index global incoherent pour $($Matches[1]) (annonce : partie $($Matches[2]), lignes $($Matches[3]) a $($Matches[4]) ; attendu : partie $($a.Partie), lignes $($a.Debut) a $($a.Fin))" "Red"
+                $VerifKo++
+            }
         }
     }
 }
 if ($VerifKo -gt 0) {
-    Write-Log "[FUSION] $VerifKo monolithe(s) mal encadre(s) : sortie INUTILISABLE." "Red"
+    Write-Log "[FUSION] $VerifKo verification(s) en echec : sortie INUTILISABLE." "Red"
     exit 1
 }
+Write-Log "[FUSION] verification finale OK : $Numero partie(s) et index global coherents ($($Data.Count) plage(s) verifiee(s))." "Green"
 
 Write-Log ""
-Write-Log "[FUSION] termine : $($Data.Count) monolithe(s) fusionne(s) en $Numero partie(s) ($Exclus exclu(s), $Seuls en partie seule car plus grand que la limite)." "Cyan"
+Write-Log "[FUSION] termine : $($Data.Count) monolithe(s) fusionne(s) en $Numero partie(s) ($Exclus exclu(s) comme remplaces ou vides, $Copies copie(s) de contenu ignoree(s), $Seuls en partie seule car plus grand que la limite)." "Cyan"
 Write-Log "[FUSION] pour reextraire : powershell -NoProfile -ExecutionPolicy Bypass -File _mandelkraft_extractor.ps1 -Fichiers ""$Prefixe*.txt"" -SortieDir mandelkraft" "Cyan"
 Write-Log "[FUSION] journal : $CheminLog" "Cyan"

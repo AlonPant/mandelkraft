@@ -1,10 +1,29 @@
 # ============================================================================
-#  _mandelkraft_extractor.ps1 - DECOMPOSEUR v2.9
+#  _mandelkraft_extractor.ps1 - DECOMPOSEUR v3.0
 #  Cherche les fichiers compactes projet_mandelkraft*.txt OU
 #  mandelkraft_proj*.txt, parse le format
 #  [START/nom_de_fichier] ... [nom_de_fichier/END] et reecrit chaque
 #  monolithe en script PowerShell independant dans le sous-dossier
 #  mandelkraft (cree si besoin) a cote du script.
+#
+#  NOUVEAUTES v3.0 :
+#    - CONTROLE POST-EXTRACTION : chaque fichier extrait (ou conserve)
+#      est relu et verifie statiquement :
+#        1) here-strings apparies (ouvreurs @' / @" contre fermants
+#           '@ / "@) : un desequilibre = monolithe non parsable, l
+#           installateur le compterait en echec ;
+#        2) marqueur de section du dump residuel (ligne [START/... ou
+#           [x/END] dans le contenu extrait, defaut historique v6.52 :
+#           les marqueurs colles en queue de fichier sont parses comme
+#           du code PowerShell et le monolithe n est jamais execute) ;
+#        3) ASCII pur (regle projet : le GDScript genere doit rester
+#           ascii strict, les accents passent par String.chr) ;
+#      chaque defaut est journalise et ecrit dans
+#      _mandelkraft_extractor_controle.txt a cote du script.
+#      Par defaut les defauts sont des AVERTISSEMENTS (le decompte des
+#      fichiers extraits ne change pas) ; -VerifStricte les compte
+#      comme des erreurs (code de sortie 1) ;
+#    - -VerifStricte : voir ci-dessus ;
 #
 #  NOUVEAUTES v2.9 (corrige la v2.8) :
 #    - REPARATION DES MONOLITHES : deux defauts de generation connus
@@ -175,13 +194,14 @@
 #  Par defaut : decouverte automatique (a cote du script et/ou dans
 #  .\mandelkraft\, question si les deux), extraction dans .\mandelkraft\
 #    ... -Fichiers "projet_mandelkraft*.txt,mandelkraft_proj*.txt"
-#        -SortieDir mandelkraft [-Forcer]
+#        -SortieDir mandelkraft [-Forcer] [-VerifStricte]
 # ============================================================================
 
 param(
     [string]$Fichiers = "projet_mandelkraft*.txt,mandelkraft_proj*.txt",
     [string]$SortieDir = $(if ($PSScriptRoot) { Join-Path $PSScriptRoot "mandelkraft" } else { "mandelkraft" }),
-    [switch]$Forcer
+    [switch]$Forcer,
+    [switch]$VerifStricte
 )
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -255,6 +275,55 @@ function Clean-Texte([string]$Texte) {
     $Texte = [regex]::Replace($Texte, "[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]", "")
     $Texte = [regex]::Replace($Texte, "\uFFFD", "?")
     return $Texte
+}
+
+# --- v3.0 : controle post-extraction d un fichier extrait --------------------
+# Retourne la liste des defauts (tableau de chaines), vide si le fichier
+# passe les trois controles : here-strings apparies, aucun marqueur de
+# section du dump residuel, ASCII pur.
+function Verif-PostExtraction([string]$Chemin) {
+    $Defauts = New-Object 'System.Collections.Generic.List[string]'
+    try {
+        $Texte = [System.IO.File]::ReadAllText($Chemin)
+    } catch {
+        $Defauts.Add("lecture impossible ($($_.Exception.Message))")
+        return @($Defauts)
+    }
+    $Lignes = @($Texte -split "`n")
+    $OuvertsSimple = 0
+    $OuvertsDouble = 0
+    $FermesSimple = 0
+    $FermesDouble = 0
+    $DansSimple = $false
+    $DansDouble = $false
+    foreach ($L in $Lignes) {
+        if ($DansSimple) {
+            if ($L -match "^\s*'@\s*$") { $FermesSimple++; $DansSimple = $false }
+            continue
+        }
+        if ($DansDouble) {
+            if ($L -match '^\s*"@\s*$') { $FermesDouble++; $DansDouble = $false }
+            continue
+        }
+        if ($L -match "@'\s*$") { $OuvertsSimple++; $DansSimple = $true; continue }
+        if ($L -match '@"\s*$') { $OuvertsDouble++; $DansDouble = $true; continue }
+        if ($L -match '^\s*\[START/.+\]\s*$' -or $L -match '^\s*\[.+/END\]\s*$') {
+            $Defauts.Add("marqueur de section residuel : $($L.Trim())")
+        }
+    }
+    if ($OuvertsSimple -ne $FermesSimple) {
+        $Defauts.Add("here-strings simples desequilibres : $($OuvertsSimple) ouverture(s) contre $($FermesSimple) fermeture(s)")
+    }
+    if ($OuvertsDouble -ne $FermesDouble) {
+        $Defauts.Add("here-strings doubles desequilibres : $($OuvertsDouble) ouverture(s) contre $($FermesDouble) fermeture(s)")
+    }
+    foreach ($C in $Texte.ToCharArray()) {
+        if ([int]$C -gt 127) {
+            $Defauts.Add("caractere non ASCII (code $([int]$C)) present")
+            break
+        }
+    }
+    return @($Defauts)
 }
 
 # --- resolution des fichiers d entree ---------------------------------------
@@ -351,7 +420,7 @@ if (-not (Test-Path -LiteralPath $DossierLog)) {
     Write-Log "[EXTRACTEUR] dossier cree : $DossierLog" "Cyan"
 }
 
-Write-Log "[EXTRACTEUR] v2.9 : $($Entrees.Count) fichier(s) compact(s) a lire, sortie : $SortieDir, journal global : $CheminLog, journal par fichier scanne : $DossierLog" "Cyan"
+Write-Log "[EXTRACTEUR] v3.0 : $($Entrees.Count) fichier(s) compact(s) a lire, sortie : $SortieDir, journal global : $CheminLog, journal par fichier scanne : $DossierLog" "Cyan"
 
 # --- extraction bloc par bloc, en UN SEUL FLUX continu -----------------------
 # L etat du bloc courant est porte D UN FICHIER A L AUTRE : un bloc coupe
@@ -369,6 +438,9 @@ $Cheval = 0
 $Doublons = 0
 $Copies = 0
 $Reparations = 0
+# v3.0 : controle post-extraction
+$Avertissements = 0
+$FichiersEcrits = New-Object 'System.Collections.Generic.List[string]'
 
 $EnBloc = $false
 $NomCourant = ""
@@ -603,11 +675,13 @@ for ($i = 0; $i -lt $Entrees.Count; $i++) {
             if ((Test-Path -LiteralPath $Cible) -and -not $Forcer) {
                 Write-Log "deja present, conserve : $Cible (utilisez -Forcer pour remplacer)" "DarkGray"
                 $Conservees++
+                $FichiersEcrits.Add($Cible)
             } else {
                 try {
                     [System.IO.File]::WriteAllLines($Cible, $Tampon, $Utf8NoBom)
                     Write-Log "extrait : $Cible" "Green"
                     $Installes++
+                    $FichiersEcrits.Add($Cible)
                 } catch {
                     Write-Log "ECHEC d ecriture : $Cible ($($_.Exception.Message))" "Red"
                     $Erreurs++
@@ -691,10 +765,48 @@ if ($EnBloc) {
 }
 Fermer-LogFichier $Entrees[$Entrees.Count - 1]
 
+# ---------------------------------------------------------------------------
+# v3.0 : controle post-extraction : chaque fichier extrait ou conserve est
+# relu et verifie (here-strings apparies, marqueur de section residuel,
+# ASCII pur). Les defauts sont journalises et ecrits dans le rapport de
+# controle ; AVERTISSEMENTS par defaut, ERREURS avec -VerifStricte.
+# ---------------------------------------------------------------------------
+$RapportControle = Join-Path $Racine "_mandelkraft_extractor_controle.txt"
+$LignesControle = New-Object 'System.Collections.Generic.List[string]'
+$FichiersVerifies = 0
+$FichiersDefectueux = 0
+foreach ($CheminVerif in $FichiersEcrits) {
+    $FichiersVerifies++
+    $DefautsVerif = @(Verif-PostExtraction $CheminVerif)
+    if ($DefautsVerif.Count -gt 0) {
+        $FichiersDefectueux++
+        foreach ($d in $DefautsVerif) {
+            if ($VerifStricte) {
+                Write-Log "CONTROLE [ERREUR] $CheminVerif : $d" "Red"
+                $Erreurs++
+            } else {
+                Write-Log "CONTROLE [avertissement] $CheminVerif : $d" "Yellow"
+                $Avertissements++
+            }
+            $LignesControle.Add("[$(if ($VerifStricte) { 'ERREUR' } else { 'AVERTISSEMENT' })] $CheminVerif : $d")
+        }
+    }
+}
+try {
+    [System.IO.File]::WriteAllLines($RapportControle, $LignesControle, $Utf8NoBom)
+} catch {
+    Write-Log "ECHEC d ecriture du rapport de controle : $RapportControle ($($_.Exception.Message))" "Red"
+    $Erreurs++
+}
+
 Write-Log ""
 Write-Log "[EXTRACTEUR] termine : $Installes extrait(s), $Conservees conserve(s), $Cheval reconstitue(s) a cheval sur deux parties, $Doublons doublon(s), $Copies copie(s) de contenu ignoree(s), $Reparations ligne(s) reparee(s), $Erreurs erreur(s), $LogsFichiers journal(aux) par fichier." "Cyan"
+$ModeControle = "avertissement(s) : utilisez -VerifStricte pour compter en erreurs"
+if ($VerifStricte) { $ModeControle = "defauts comptes en ERREURS (-VerifStricte)" }
+Write-Log "[EXTRACTEUR] controle post-extraction : $FichiersVerifies fichier(s) verifie(s), $FichiersDefectueux defectueux, $Avertissements $ModeControle." "Cyan"
 Write-Log "[EXTRACTEUR] dossier de sortie : $SortieDir" "Cyan"
 Write-Log "[EXTRACTEUR] journal global : $CheminLog" "Cyan"
 Write-Log "[EXTRACTEUR] journaux par fichier scanne : $DossierLog" "Cyan"
+Write-Log "[EXTRACTEUR] rapport de controle : $RapportControle" "Cyan"
 if ($Erreurs -gt 0) { exit 1 }
 exit 0

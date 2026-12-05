@@ -1,0 +1,10 @@
+kit=14022
+ver=15021
+den=15000
+lot=1403.1
+volet=141
+nomkit=resedapickkit
+gdb=resedapick
+cls=RESEDAPICKKIT
+chemin=$CheminGd
+resume=metier resedapick : Resedas de toile : echantillonneur selectif pondere pour la famille reseda, acteur direct du volet 141.

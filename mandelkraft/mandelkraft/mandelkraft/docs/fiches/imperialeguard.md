@@ -1,0 +1,10 @@
+kit=13016
+ver=14015
+den=14000
+lot=1302.5
+volet=131
+nomkit=imperialeguardkit
+gdb=imperialeguard
+cls=IMPERIALEGUARDKIT
+chemin=$CheminGd
+resume=metier imperialeguard : Imperiales de platre : sentinelle a seuils avec reprise mesuree pour la famille imperiale, acteur direct du volet 131.

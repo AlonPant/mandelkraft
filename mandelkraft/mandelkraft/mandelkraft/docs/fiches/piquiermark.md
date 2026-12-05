@@ -1,0 +1,10 @@
+kit=13924
+ver=14923
+den=14000
+lot=1393.3
+volet=140
+nomkit=piquiermarkkit
+gdb=piquiermark
+cls=PIQUIERMARKKIT
+chemin=$CheminGd
+resume=metier piquiermark : Piquiers de silo : marqueur et recherche rapide par empreinte pour la famille piquier, acteur direct du volet 140.

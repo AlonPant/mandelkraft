@@ -1,0 +1,10 @@
+kit=13950
+ver=14949
+den=14000
+lot=1395.9
+volet=140
+nomkit=placagepickkit
+gdb=placagepick
+cls=PLACAGEPICKKIT
+chemin=$CheminGd
+resume=metier placagepick : Placages de stuc : echantillonneur selectif pondere pour la famille placage, acteur direct du volet 140.

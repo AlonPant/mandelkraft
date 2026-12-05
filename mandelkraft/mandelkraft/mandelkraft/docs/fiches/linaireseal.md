@@ -1,0 +1,10 @@
+kit=13665
+ver=14664
+den=14000
+lot=1367.4
+volet=137
+nomkit=linairesealkit
+gdb=linaireseal
+cls=LINAIRESEALKIT
+chemin=$CheminGd
+resume=metier linaireseal : Linaires de niveau : registre canonique signe pour la famille linaire, acteur direct du volet 137.

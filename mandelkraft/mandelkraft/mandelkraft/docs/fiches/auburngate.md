@@ -1,0 +1,10 @@
+kit=13148
+ver=14147
+den=14000
+lot=1315.7
+volet=132
+nomkit=auburngatekit
+gdb=auburngate
+cls=AUBURNGATEKIT
+chemin=$CheminGd
+resume=metier auburngate : Auburns de billot : porte d acces avec erreurs explicites et reprise a la barre pour la famille auburn, acteur direct du volet 132.

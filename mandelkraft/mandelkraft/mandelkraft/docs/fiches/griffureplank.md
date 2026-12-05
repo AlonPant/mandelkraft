@@ -1,0 +1,10 @@
+kit=13537
+ver=14536
+den=14000
+lot=1354.6
+volet=136
+nomkit=griffureplankkit
+gdb=griffureplank
+cls=GRIFFUREPLANKKIT
+chemin=$CheminGd
+resume=metier griffureplank : Griffures de liege : cadre de resultats planifies et revus pour la famille griffure, acteur direct du volet 136.

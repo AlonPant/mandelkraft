@@ -1,0 +1,10 @@
+kit=13824
+ver=14823
+den=14000
+lot=1383.3
+volet=139
+nomkit=ondinemarkkit
+gdb=ondinemark
+cls=ONDINEMARKKIT
+chemin=$CheminGd
+resume=metier ondinemark : Ondines de pointe : marqueur et recherche rapide par empreinte pour la famille ondine, acteur direct du volet 139.

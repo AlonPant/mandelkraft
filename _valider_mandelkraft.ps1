@@ -1,5 +1,5 @@
 # ============================================================================
-#  _valider_mandelkraft.ps1 - HARNAIS DE VALIDATION FINALE v1.0
+#  _valider_mandelkraft.ps1 - HARNAIS DE VALIDATION FINALE v1.2
 #
 #  A executer APRES _install_mandelkraft.ps1. Verifie le corpus et le projet
 #  installe, journalise dans _mandelkraft_validation_rapport.txt (a cote du
@@ -8,7 +8,8 @@
 #    1 = au moins un defaut (voir rapport, lignes [ERREUR]) ;
 #    2 = prerequis manquant (kit vide).
 #
-#  Les 6 familles de controles (spec Agent 6, rapports_agents/Agent 6.md) :
+#  Les 8 familles de controles (spec Agent 6, rapports_agents/Agent 6.md ;
+#  [7/7] scenes ajoute en v1.1, [8/8] outils ascii en v1.2) :
 #    [1/6] integrite corpus : .ps1 == entrees index global == blocs [START/]
 #          des parts ; aucun fichier vide ; aucun " - Copie " ;
 #    [2/6] structure monolithes : equilibre des here-strings @' / '@ et
@@ -23,7 +24,12 @@
 #    [5/6] socle : project.godot, export_presets.cfg, mod.json, main.tscn,
 #          main.gd presents, et les 8 chemins d'autoloads existent ;
 #    [6/6] tests : chaque tests\*_test.gd a son module ; si godot est
-#          disponible, import headless (non bloquant sauf -GodotStrict).
+#          disponible, import headless (non bloquant sauf -GodotStrict) ;
+#    [7/7] scenes : coherence de scenes_generated avec les scripts .gd du
+#          projet (une scene par script), hote des scenes present, chemins
+#          de scripts .gd references dans les .tscn (chantillon de 200) ;
+#    [8/8] outils : aucun caractere non-ASCII dans les outils PowerShell
+#          de la racine et du kit (regle du depot).
 #
 #  Usage : _valider_mandelkraft.ps1 [-KitDir <dossier>] [-SansImportGodot]
 #           [-GodotStrict]
@@ -39,6 +45,12 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 if ($KitDir -eq "") { $KitDir = $PSScriptRoot }
+$KitDirResolu = Resolve-Path -LiteralPath $KitDir -ErrorAction SilentlyContinue
+if ($null -eq $KitDirResolu) {
+    Write-Host "[VALIDATION] dossier kit introuvable : '$KitDir'" -ForegroundColor Red
+    exit 2
+}
+$KitDir = $KitDirResolu.ProviderPath
 $CibleSocle = Join-Path $KitDir "mandelkraft"
 $Rapport = Join-Path $KitDir "_mandelkraft_validation_rapport.txt"
 $Lignes = New-Object System.Collections.Generic.List[string]
@@ -224,7 +236,7 @@ if (Test-Path -LiteralPath $CibleSocle) {
         Write-Val "[OK] aucun .gd nu a la racine du projet."
     }
 } else {
-    Avert "dossier projet absent ($CibleSocle) : lancez d'abord _install_mandelkraft.ps1 (controles [4/6] projet, [5/6] et [6/6] sautes)."
+    Avert "dossier projet absent ($CibleSocle) : lancez d'abord _install_mandelkraft.ps1 (controles projet [4/6], [5/6], [6/6] et [7/7] sautes)."
 }
 
 # ---------------------------------------------------------------------------
@@ -328,6 +340,83 @@ if (Test-Path -LiteralPath (Join-Path $CibleSocle "tests")) {
     }
 } else {
     Write-Val "[INFO] pas de dossier tests\ dans le projet."
+}
+
+# ---------------------------------------------------------------------------
+# [7/7] scenes generees (v1.1) : coherence de scenes_generated avec les
+#       scripts .gd du projet (une scene par script), hote des scenes
+#       present, chemins de scripts references dans les .tscn.
+# ---------------------------------------------------------------------------
+Write-Val ""
+Write-Val "[7/7] scenes generees" "Cyan"
+if (Test-Path -LiteralPath $CibleSocle) {
+    $DossierScenes = Join-Path $CibleSocle "scenes_generated"
+    $TousGd = @(Get-ChildItem -LiteralPath $CibleSocle -Recurse -File -Filter "*.gd" -ErrorAction SilentlyContinue)
+    $NbGd = $TousGd.Count
+    if (Test-Path -LiteralPath $DossierScenes) {
+        $Tscn = @(Get-ChildItem -LiteralPath $DossierScenes -Recurse -File -Filter "*.tscn" -ErrorAction SilentlyContinue)
+        Write-Val "[INFO] $($Tscn.Count) scene(s) .tscn dans scenes_generated pour $NbGd script(s) .gd."
+        if ($NbGd -gt 0 -and $Tscn.Count -eq 0) {
+            Err "aucune scene generee alors que le projet contient $NbGd script(s) .gd."
+        } elseif ($NbGd -gt 0 -and $Tscn.Count -gt 0 -and $Tscn.Count -lt $NbGd) {
+            Avert "couverture partielle des scenes : $($Tscn.Count) .tscn pour $NbGd .gd (une scene par script attendue)."
+        }
+        if ($Tscn.Count -gt 0) {
+            if (Test-Path -LiteralPath (Join-Path $CibleSocle "addons\mandelkrafter\scnegen\host_refcounted.gd")) {
+                Write-Val "[OK] hote des scenes present (addons\mandelkrafter\scnegen\host_refcounted.gd)."
+            } else {
+                Err "scenes presentes mais addons\mandelkrafter\scnegen\host_refcounted.gd absent : les scenes hote ne s executeront pas."
+            }
+            $Verifiees = 0
+            $Manquantes = 0
+            foreach ($t in ($Tscn | Select-Object -First 200)) {
+                $contenuTscn = [System.IO.File]::ReadAllText($t.FullName)
+                foreach ($mm in [regex]::Matches($contenuTscn, 'path="res://([^"]+\.gd)"')) {
+                    $Verifiees++
+                    $rel = $mm.Groups[1].Value.Replace("/", "\")
+                    if (-not (Test-Path -LiteralPath (Join-Path $CibleSocle $rel))) {
+                        Err "scene $($t.Name) : script reference absent : $($mm.Groups[1].Value)"
+                        $Manquantes++
+                    }
+                }
+            }
+            if ($Manquantes -eq 0 -and $Verifiees -gt 0) {
+                Write-Val "[OK] $Verifiees reference(s) de script .gd verifiee(s) dans les .tscn (sur 200 scenes au plus)."
+            }
+        }
+    } else {
+        Avert "scenes_generated absent : les monolithes scnegen (lots 1 a 10) n ont rien produit (kits absents ou -PasserScnegen ?)."
+    }
+} else {
+    Write-Val "[INFO] scenes non verifiees (projet non installe)."
+}
+
+# ---------------------------------------------------------------------------
+# [8/8] outils ascii pur (v1.2) : les outils PowerShell de la racine et du
+#       kit ne doivent contenir aucun caractere non-ASCII (regle du depot).
+# ---------------------------------------------------------------------------
+Write-Val ""
+Write-Val "[8/8] outils ascii pur" "Cyan"
+$Outils = @(Get-ChildItem -LiteralPath $KitDir -File -Filter "_*.ps1" -ErrorAction SilentlyContinue)
+$OutilsKit = @(Get-ChildItem -LiteralPath (Join-Path $KitDir "mandelkraft") -File -Filter "*.ps1" -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike "build_*" })
+$Outils = @($Outils + $OutilsKit | Sort-Object FullName -Unique)
+if ($Outils.Count -eq 0) {
+    Write-Val "[INFO] aucun outil PowerShell trouve a controler."
+} else {
+    $OutilsNonAscii = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($o in $Outils) {
+        $Octets = [System.IO.File]::ReadAllBytes($o.FullName)
+        $NonAscii = $false
+        for ($k = 0; $k -lt $Octets.Length; $k++) {
+            if ($Octets[$k] -gt 127) { $NonAscii = $true; break }
+        }
+        if ($NonAscii) { $OutilsNonAscii.Add($o.Name) }
+    }
+    if ($OutilsNonAscii.Count -gt 0) {
+        Err "$($OutilsNonAscii.Count) outil(s) PowerShell avec des caracteres non-ASCII : $($OutilsNonAscii -join ', ')."
+    } else {
+        Write-Val "[OK] $($Outils.Count) outil(s) PowerShell ascii pur(s)."
+    }
 }
 
 # ---------------------------------------------------------------------------

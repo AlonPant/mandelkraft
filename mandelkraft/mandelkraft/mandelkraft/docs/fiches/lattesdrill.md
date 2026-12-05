@@ -1,0 +1,10 @@
+kit=13081
+ver=14080
+den=14000
+lot=1309
+volet=131
+nomkit=lattesdrillkit
+gdb=lattesdrill
+cls=LATTESDRILLKIT
+chemin=$CheminGd
+resume=metier lattesdrill : Lattes de verger : exercice complet de bout en bout avec rapport pour la famille lattes, acteur direct du volet 131.

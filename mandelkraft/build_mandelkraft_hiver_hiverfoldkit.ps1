@@ -1,6 +1,6 @@
 # Mandelkraft - volet 255 - kit 25423/26000 - lot 2543
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Hivers de fjord : pliage de cas identiques avec consommation pour la famille hiver, acteur direct du volet 255.
 # CheminGD : ia/hiver/hiverfold.gd
 # TOOLs : hiverfold_run, hiverfold_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/hiver", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25423`nvolet: 255`nlot: 2543`nnomkit: hiverfoldkit`ngdb: hiverfold`nchemin: ia/hiver/hiverfold.gd`nversion: 26422`nden: 26000`nresume: `noutils: hiverfold_run, hiverfold_report`n"
+$FicheTxt = "kit: 25423`nvolet: 255`nlot: 2543`nnomkit: hiverfoldkit`ngdb: hiverfold`nchemin: ia/hiver/hiverfold.gd`nversion: 26422`nden: 26000`nresume: Hivers de fjord : pliage de cas identiques avec consommation pour la famille hiver, acteur direct du volet 255.`noutils: hiverfold_run, hiverfold_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/hiverfold.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Hivers de fjord : pliage de cas identiques avec consommation pour la famille hiver, acteur direct du volet 255.
 # kit 25423 / hiverfoldkit - volet 255 / lot 2543 - version 26422
 const LOT_KIT: String = "2543"
 const VOLET_KIT: String = "255"

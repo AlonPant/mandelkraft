@@ -1,0 +1,10 @@
+kit=13941
+ver=14940
+den=14000
+lot=1395
+volet=140
+nomkit=placagefoldkit
+gdb=placagefold
+cls=PLACAGEFOLDKIT
+chemin=$CheminGd
+resume=metier placagefold : Placages de stuc : pliage de cas identiques avec consommation pour la famille placage, acteur direct du volet 140.

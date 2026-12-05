@@ -1,0 +1,10 @@
+kit=13613
+ver=14612
+den=14000
+lot=1362.2
+volet=137
+nomkit=jujubepickkit
+gdb=jujubepick
+cls=JUJUBEPICKKIT
+chemin=$CheminGd
+resume=metier jujubepick : Jujubes de mortaise : echantillonneur selectif pondere pour la famille jujube, acteur direct du volet 137.

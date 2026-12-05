@@ -1,0 +1,10 @@
+kit=13511
+ver=14510
+den=14000
+lot=1352
+volet=136
+nomkit=goujongatekit
+gdb=goujongate
+cls=GOUJONGATEKIT
+chemin=$CheminGd
+resume=metier goujongate : Goujons de lavis : porte d acces avec erreurs explicites et reprise a la barre pour la famille goujon, acteur direct du volet 136.

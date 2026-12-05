@@ -1,6 +1,6 @@
 # Mandelkraft - volet 255 - kit 25457/26000 - lot 2546
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Lanternes de brume : porte d acces avec erreurs explicites et reprise a la barre pour la famille lanterne, acteur direc
+# Metier : Lanternes de brume : porte d acces avec erreurs explicites et reprise a la barre pour la famille lanterne, acteur direct du volet 255.
 # CheminGD : ia/lanterne/lanternegate.gd
 # TOOLs : lanternegate_run, lanternegate_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/lanterne", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25457`nvolet: 255`nlot: 2546`nnomkit: lanternegatekit`ngdb: lanternegate`nchemin: ia/lanterne/lanternegate.gd`nversion: 26456`nden: 26000`nresume: Lanternes de brume : porte d acces avec erreurs explicites et reprise a la barre pour la famille lanterne, acteur direc`noutils: lanternegate_run, lanternegate_report`n"
+$FicheTxt = "kit: 25457`nvolet: 255`nlot: 2546`nnomkit: lanternegatekit`ngdb: lanternegate`nchemin: ia/lanterne/lanternegate.gd`nversion: 26456`nden: 26000`nresume: Lanternes de brume : porte d acces avec erreurs explicites et reprise a la barre pour la famille lanterne, acteur direct du volet 255.`noutils: lanternegate_run, lanternegate_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/lanternegate.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Lanternes de brume : porte d acces avec erreurs explicites et reprise a la barre pour la famille lanterne, acteur direc
+# Metier : Lanternes de brume : porte d acces avec erreurs explicites et reprise a la barre pour la famille lanterne, acteur direct du volet 255.
 # kit 25457 / lanternegatekit - volet 255 / lot 2546 - version 26456
 const LOT_KIT: String = "2546"
 const VOLET_KIT: String = "255"

@@ -1,0 +1,10 @@
+kit=13344
+ver=14343
+den=14000
+lot=1335.3
+volet=134
+nomkit=diatomiteledgerkit
+gdb=diatomiteledger
+cls=DIATOMITELEDGERKIT
+chemin=$CheminGd
+resume=metier diatomiteledger : Diatomites de cuve : etat des evenements horodate pour la famille diatomite, acteur direct du volet 134.

@@ -1,0 +1,10 @@
+kit=13544
+ver=14543
+den=14000
+lot=1355.3
+volet=136
+nomkit=helleboreledgerkit
+gdb=helleboreledger
+cls=HELLEBORELEDGERKIT
+chemin=$CheminGd
+resume=metier helleboreledger : Hellebores de lumiere : etat des evenements horodate pour la famille hellebore, acteur direct du volet 136.

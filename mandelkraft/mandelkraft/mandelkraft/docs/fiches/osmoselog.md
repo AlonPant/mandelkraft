@@ -1,0 +1,10 @@
+kit=13849
+ver=14848
+den=14000
+lot=1385.8
+volet=139
+nomkit=osmoselogkit
+gdb=osmoselog
+cls=OSMOSELOGKIT
+chemin=$CheminGd
+resume=metier osmoselog : Osmoses de presse : journal avec rotation et lecture rejouable pour la famille osmose, acteur direct du volet 139.

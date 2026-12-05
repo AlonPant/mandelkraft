@@ -1,0 +1,10 @@
+kit=13163
+ver=14162
+den=14000
+lot=1317.2
+volet=132
+nomkit=barbeaudrillkit
+gdb=barbeaudrill
+cls=BARBEAUDRILLKIT
+chemin=$CheminGd
+resume=metier barbeaudrill : Barbeaux de braise : exercice complet de bout en bout avec rapport pour la famille barbeau, acteur direct du volet 132.

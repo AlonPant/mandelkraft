@@ -1,0 +1,10 @@
+kit=13450
+ver=14449
+den=14000
+lot=1345.9
+volet=135
+nomkit=galbanumpickkit
+gdb=galbanumpick
+cls=GALBANUMPICKKIT
+chemin=$CheminGd
+resume=metier galbanumpick : Galbanums de gouache : echantillonneur selectif pondere pour la famille galbanum, acteur direct du volet 135.

@@ -1,6 +1,6 @@
 # Mandelkraft - volet 254 - kit 25351/26000 - lot 2536
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Gourbis de brousse : sentinelle a seuils avec reprise mesuree pour la famille gourbi, acteur direct du volet 254.
+# Metier : Gourbis de brousse : marqueur et recherche rapide par empreinte pour la famille gourbi, acteur direct du volet 254.
 # CheminGD : ia/gourbi/gourbimark.gd
 # TOOLs : gourbimark_run, gourbimark_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/gourbi", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25351`nvolet: 254`nlot: 2536`nnomkit: gourbimarkkit`ngdb: gourbimark`nchemin: ia/gourbi/gourbimark.gd`nversion: 26350`nden: 26000`nresume: Gourbis de brousse : sentinelle a seuils avec reprise mesuree pour la famille gourbi, acteur direct du volet 254.`noutils: gourbimark_run, gourbimark_report`n"
+$FicheTxt = "kit: 25351`nvolet: 254`nlot: 2536`nnomkit: gourbimarkkit`ngdb: gourbimark`nchemin: ia/gourbi/gourbimark.gd`nversion: 26350`nden: 26000`nresume: Gourbis de brousse : marqueur et recherche rapide par empreinte pour la famille gourbi, acteur direct du volet 254.`noutils: gourbimark_run, gourbimark_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/gourbimark.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Gourbis de brousse : sentinelle a seuils avec reprise mesuree pour la famille gourbi, acteur direct du volet 254.
+# Metier : Gourbis de brousse : marqueur et recherche rapide par empreinte pour la famille gourbi, acteur direct du volet 254.
 # kit 25351 / gourbimarkkit - volet 254 / lot 2536 - version 26350
 const LOT_KIT: String = "2536"
 const VOLET_KIT: String = "254"

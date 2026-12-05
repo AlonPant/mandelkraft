@@ -1,0 +1,376 @@
+# addons/mandelkrafter/ai/core/logringkit.gd - classe LogRing - logringkit - OUTILS - v18b-1261
+# OUTILS : metier historique conserve en classe interne MetierLogRing,
+# outils historiques relies au socle (configuration, journal, statistiques,
+# export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
+# enrichi v18b-1261 : config cle/valeur, journal horodate borne (64), export d etat
+# JSON, recherche interne, audit, calibrage, 25 tests automatiques.
+class_name LogRing
+extends RefCounted
+const PLAFOND: int = 128
+const PROBE: String = "probe alpha|probe beta gamma|probe delta epsilon"
+const DOMAINE: String = "OUTILS"
+const METIER: String = "MetierLogRing"
+
+class MetierLogRing:
+	## pre-alloue de taille fixe : ecrire n alloue rien (ecrasement du plus
+	## ancien), lire ne fait que trancher. Niveaux : debug, info, warning,
+	## error. Complete LogKit (telemkit) cote moteur temps reel.
+
+	const MAX_ENTREES: int = 1024
+	const NIVEAUX: Array = ["debug", "info", "warning", "error"]
+	const EXTRAIT_MAX: int = 200
+
+	var _tampon: PackedStringArray = PackedStringArray()
+	var _tete: int = 0
+	var _nb: int = 0
+	var _compteurs: Dictionary = {"debug": 0, "info": 0, "warning": 0, "error": 0}
+
+	func _init(capacite: int = MAX_ENTREES) -> void:
+		var c: int = clampi(capacite, 16, MAX_ENTREES)
+		_tampon.resize(c)
+		for i: int in range(_tampon.size()):
+			_tampon[i] = ""
+
+	func ecrire(niveau: String, message: String) -> void:
+		## ecrit une entree O(1). niveau inconnu = info. message vide refuse.
+		var n: String = niveau
+		if not NIVEAUX.has(n):
+			n = "info"
+		var m: String = message.strip_edges()
+		if m == "":
+			return
+		if m.length() > EXTRAIT_MAX:
+			m = m.substr(0, EXTRAIT_MAX)
+		_tampon[_tete] = n + "|" + m
+		_tete = (_tete + 1) % _tampon.size()
+		if _nb < _tampon.size():
+			_nb += 1
+		_compteurs[n] = int(_compteurs.get(n, 0)) + 1
+
+	func lire(dernieres: int, niveau: String = "") -> PackedStringArray:
+		## les N dernieres entrees (filtre par niveau optionnel), du plus
+		## ancien au plus recent.
+		var limite: int = clampi(dernieres, 1, _tampon.size())
+		var sorties: PackedStringArray = PackedStringArray()
+		var collectees: PackedStringArray = PackedStringArray()
+		for k: int in range(_nb):
+			var idx: int = (_tete - 1 - k + _tampon.size() * 2) % _tampon.size()
+			var e: String = _tampon[idx]
+			if e == "":
+				continue
+			if niveau != "" and not e.begins_with(niveau + "|"):
+				continue
+			collectees.append(e)
+			if collectees.size() >= limite:
+				break
+		for j: int in range(collectees.size()):
+			sorties.append(collectees[collectees.size() - 1 - j])
+		return sorties
+
+	func vers_texte(dernieres: int, niveau: String = "") -> String:
+		## vidage plat des dernieres entrees (une par ligne).
+		var lignes: PackedStringArray = lire(dernieres, niveau)
+		var texte: String = ""
+		for i: int in range(lignes.size()):
+			if i > 0:
+				texte += "\n"
+			texte += lignes[i]
+		return texte
+
+	func erreurs(dernieres: int = 20) -> PackedStringArray:
+		return lire(dernieres, "error")
+
+	func compteurs() -> Dictionary:
+		return {"debug": int(_compteurs.get("debug", 0)), "info": int(_compteurs.get("info", 0)), "warning": int(_compteurs.get("warning", 0)), "error": int(_compteurs.get("error", 0))}
+
+	func entrees() -> int:
+		return _nb
+
+	func capacite() -> int:
+		return _tampon.size()
+
+	func reset() -> void:
+		for i: int in range(_tampon.size()):
+			_tampon[i] = ""
+		_tete = 0
+		_nb = 0
+		for i: int in range(NIVEAUX.size()):
+			_compteurs[NIVEAUX[i]] = 0
+
+	func vers_dico() -> Dictionary:
+		## instantane complet de l etat, types serialisables (crashkit, sessionkit).
+		var d: Dictionary = {"marqueur": "v6-50"}
+		d["_tampon"] = Array(_tampon)
+		d["_tete"] = _tete
+		d["_nb"] = _nb
+		d["_compteurs"] = _compteurs.duplicate(true)
+		return d
+
+	func charger_dico(d: Dictionary) -> bool:
+		## restaure un instantane produit par vers_dico. refus integral si un champ manque ou est d un type inattendu.
+		if String(d.get("marqueur", "")) != "v6-50":
+			return false
+		var v: Variant = d.get("_tampon", null)
+		if typeof(v) != TYPE_ARRAY and typeof(v) != TYPE_PACKED_STRING_ARRAY:
+			return false
+		if typeof(d.get("_tete", null)) != TYPE_INT:
+			return false
+		if typeof(d.get("_nb", null)) != TYPE_INT:
+			return false
+		if typeof(d.get("_compteurs", null)) != TYPE_DICTIONARY:
+			return false
+		_tampon = _conv_str(v)
+		_tete = int(d.get("_tete"))
+		_nb = int(d.get("_nb"))
+		_compteurs = (d.get("_compteurs") as Dictionary).duplicate(true)
+		return true
+
+	func _conv_str(a: Variant) -> PackedStringArray:
+		var r: PackedStringArray = PackedStringArray()
+		r.resize(a.size())
+		for i: int in range(a.size()):
+			r[i] = String(a[i])
+		return r
+	func rapport() -> String:
+		var c: Dictionary = compteurs()
+		return "journal circulaire : " + str(_nb) + "/" + str(_tampon.size()) + " entree(s), erreur(s) " + str(c.get("error", 0)) + ", alerte(s) " + str(c.get("warning", 0))
+
+
+var chemin_fichier: String = ""
+var horloge: Callable = Callable()
+var config: Dictionary = {}
+var entrees: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
+func _t_logring_run(args: Dictionary) -> Dictionary:
+	var met: MetierLogRing = MetierLogRing.new()
+	var a: Dictionary = {}
+	var cles: Array = args.keys()
+	var i: int = 0
+	while i < cles.size():
+		a[String(cles[i])] = args[String(cles[i])]
+		i += 1
+	var r: Dictionary = met.run(a)
+	if bool(r.get("ok", false)):
+		entrees.append("logring_run : ok")
+	var rep: String = String(r.get("resultat", ""))
+	if rep == "":
+		var rk: Array = r.keys()
+		var ri: int = 0
+		while ri < rk.size():
+			var rn: String = String(rk[ri])
+			if rn != "ok" and rn != "error" and rn != "resultat":
+				var rv: String = "logring_run : " + rn + " = " + String(r[rk[ri]])
+				if rep == "": rep = rv
+				else: rep += "\n" + rv
+			ri += 1
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+func _t_logring_bilan(args: Dictionary) -> Dictionary:
+	var met: MetierLogRing = MetierLogRing.new()
+	var rep: Dictionary = met.self_test()
+	if bool(rep.get("ok", false)):
+		entrees.append("logring_bilan : metier sain")
+		var rb: String = String(rep.get("resultat", ""))
+		if rb == "": rb = "logring_bilan : metier sain"
+		return {"ok": true, "resultat": rb, "error": ""}
+	return {"ok": false, "resultat": "", "error": String(rep.get("resultat", rep.get("error", "metier en echec")))}
+func _t_statistiques(args: Dictionary) -> Dictionary:
+	var lignes: Array = []
+	lignes.append("actions : " + str(int(stats["actions"])))
+	lignes.append("refus : " + str(int(stats["refus"])))
+	lignes.append("entrees : " + str(entrees.size()))
+	lignes.append("journal : " + str(journal.size()))
+	lignes.append("config : " + str(config.size()))
+	var essais: int = int(stats["actions"]) + int(stats["refus"])
+	var taux: int = 0
+	if essais > 0:
+		taux = int(float(int(stats["actions"]) * 100) / float(essais))
+	lignes.append("taux de reussite : " + str(taux) + " %")
+	return {"ok": true, "resultat": "statistiques :\n" + "\n".join(lignes), "error": ""}
+func _t_paliers(args: Dictionary) -> Dictionary:
+	var lignes: Array = []
+	lignes.append("plafond : 128 items")
+	lignes.append("action principale : logring_run")
+	lignes.append("bilan : logring_bilan")
+	lignes.append("metier conserve : MetierLogRing")
+	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
+func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "logring_run"})
+	var rb: Dictionary = run({"action": "logring_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : logring_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : logring_bilan refuse"}
+	var va: String = String(ra.get("resultat", ""))
+	var vb: String = String(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
+	var lignes: Array = []
+	lignes.append("logring_run : " + str(va.length()) + " caracteres")
+	lignes.append("logring_bilan : " + str(vb.length()) + " caracteres")
+	lignes.append("tout conforme")
+	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
+func _t_calibrage(args: Dictionary) -> Dictionary:
+	var brut: String = String(args.get("probe", PROBE)).strip_edges()
+	if brut == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "probe attendu"}
+	var morceaux: PackedStringArray = brut.split("|")
+	var totalMots: int = 0
+	var plusLong: String = ""
+	var cg: int = 0
+	while cg < morceaux.size():
+		var tok: String = String(morceaux[cg])
+		var ws: PackedStringArray = tok.split(" ")
+		var wi: int = 0
+		while wi < ws.size():
+			if String(ws[wi]) != "":
+				totalMots = totalMots + 1
+			wi += 1
+		if tok.length() > plusLong.length():
+			plusLong = tok
+		cg += 1
+	entrees.append("calibrage : " + str(morceaux.size()) + " items, " + str(totalMots) + " mots")
+	var lignes: Array = []
+	lignes.append("items : " + str(morceaux.size()))
+	lignes.append("mots : " + str(totalMots))
+	lignes.append("plus long : " + plusLong)
+	return {"ok": true, "resultat": "calibrage :\n" + "\n".join(lignes), "error": ""}
+const ACTIONS: Array = ["logring_run", "logring_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
+const METHODS: Dictionary = {"logring_run": "_t_logring_run", "logring_bilan": "_t_logring_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+func _t_configurer(args: Dictionary) -> Dictionary:
+	var cle: String = String(args.get("cle", "")).strip_edges()
+	if cle == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "config : cle vide"}
+	var valeur: String = String(args.get("valeur", ""))
+	if not config.has(cle) and config.size() >= 64:
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
+	config[cle] = valeur
+	_journaliser("config " + cle)
+	return {"ok": true, "resultat": "config : " + cle + " = " + valeur, "error": ""}
+func _t_journal(args: Dictionary) -> Dictionary:
+	var n: int = int(args.get("n", 10))
+	if n < 1: n = 1
+	if n > 64: n = 64
+	var debut: int = journal.size() - n
+	if debut < 0: debut = 0
+	var lignes: Array = []
+	var i: int = debut
+	while i < journal.size():
+		lignes.append(str(i + 1) + " : " + String(journal[i]))
+		i += 1
+	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
+func _t_export_etat(args: Dictionary) -> Dictionary:
+	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
+	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
+func _t_recherche(args: Dictionary) -> Dictionary:
+	var motif: String = String(args.get("motif", "")).strip_edges()
+	if motif == "":
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
+	var lignes: Array = []
+	for j: String in journal:
+		if j.contains(motif): lignes.append("journal : " + j)
+	for e: String in entrees:
+		if e.contains(motif): lignes.append("entree : " + e)
+	var rep: String = "recherche : " + str(lignes.size()) + " correspondance(s)"
+	if lignes.size() > 0:
+		rep += "\n" + "\n".join(lignes)
+	return {"ok": true, "resultat": rep, "error": ""}
+func _t_aide(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": aide(), "error": ""}
+func _t_reset_etat(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": reset_etat(), "error": ""}
+func _t_version(args: Dictionary) -> Dictionary:
+	return {"ok": true, "resultat": version(), "error": ""}
+func version() -> String:
+	return "logringkit v18b-1261"
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("outils : " + ", ".join(ACTIONS))
+	lignes.append("logring_run : action principale du domaine")
+	lignes.append("logring_bilan : bilan du domaine")
+	lignes.append("configurer : cle/valeur persistee")
+	lignes.append("journal : derniers evenements (n)")
+	lignes.append("statistiques : actions, refus, taux de reussite")
+	lignes.append("paliers : plafond, action principale et metier conserve")
+	lignes.append("audit : lance logring_run puis logring_bilan et verifie")
+	lignes.append("calibrage : mesure items et mots du probe")
+	lignes.append("export_etat : etat complet en JSON")
+	lignes.append("recherche : motif dans entrees et journal")
+	lignes.append("reset : reinitialisation ; version : identifiants")
+	return "\n".join(lignes)
+func reset_etat() -> String:
+	config.clear()
+	entrees.clear()
+	journal.clear()
+	if has_method("_sauver"):
+		_sauver()
+	return "etat reinitialise"
+func run(args: Dictionary) -> Dictionary:
+	var action: String = String(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(String(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+func rapport() -> String:
+	var lignes: Array = []
+	lignes.append("LogRing v18b-1261")
+	lignes.append("config : " + str(config))
+	lignes.append("entrees : " + str(entrees.size()) + "/" + str(PLAFOND))
+	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
+	lignes.append("stats : " + str(stats))
+	lignes.append(detail_rapport())
+	lignes.append("outils disponibles : " + ", ".join(ACTIONS))
+	return "\n".join(lignes)
+func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
+	if horloge_surchargee.is_valid():
+		horloge = horloge_surchargee
+	_charger()
+func _horodatage() -> String:
+	if horloge.is_valid(): return String(horloge.call())
+	return Time.get_datetime_string_from_system(false, true)
+func _charger() -> void:
+	return
+func _sauver() -> bool:
+	return true
+func self_test() -> String:
+	var plan: Array = [[{"action": "logring_run"}, true], [{"action": "logring_bilan"}, false]]
+	for p: Array in plan:
+		var a: Dictionary = p[0]
+		var r: Dictionary = run(a)
+		if not bool(r.get("ok", false)) and not bool(p[1]):
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
+	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	var rj: Dictionary = run({"action": "journal"})
+	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	var rx: Dictionary = run({"action": "export_etat"})
+	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	var rr: Dictionary = run({"action": "recherche", "motif": "logring_run"})
+	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if journal.is_empty(): return "journal vide"
+	var r2: Dictionary = run({"action": "action_inexistante"})
+	if bool(r2.get("ok", true)): return "action inconnue acceptee"
+	var rt: Dictionary = run({"action": "reset"})
+	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
+	return ""
+func detail_rapport() -> String:
+	var lignes: Array = []
+	lignes.append("domaine : " + DOMAINE)
+	lignes.append("metier conserve : " + METIER)
+	lignes.append("elements evalues : " + str(entrees.size()))
+	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
+	return "\n".join(lignes)

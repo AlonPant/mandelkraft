@@ -1,0 +1,10 @@
+kit=13441
+ver=14440
+den=14000
+lot=1345
+volet=135
+nomkit=galbanumfoldkit
+gdb=galbanumfold
+cls=GALBANUMFOLDKIT
+chemin=$CheminGd
+resume=metier galbanumfold : Galbanums de gouache : pliage de cas identiques avec consommation pour la famille galbanum, acteur direct du volet 135.

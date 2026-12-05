@@ -1,0 +1,10 @@
+kit=13269
+ver=14268
+den=14000
+lot=1327.8
+volet=133
+nomkit=chrysolitefoldkit
+gdb=chrysolitefold
+cls=CHRYSOLITEFOLDKIT
+chemin=$CheminGd
+resume=metier chrysolitefold : Chrysolites de claustra : pliage de cas identiques avec consommation pour la famille chrysolite, acteur direct du volet 133.

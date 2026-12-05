@@ -1,0 +1,10 @@
+kit=13695
+ver=14694
+den=14000
+lot=1370.4
+volet=137
+nomkit=manganitepickkit
+gdb=manganitepick
+cls=MANGANITEPICKKIT
+chemin=$CheminGd
+resume=metier manganitepick : Manganites de paravent : echantillonneur selectif pondere pour la famille manganite, acteur direct du volet 137.

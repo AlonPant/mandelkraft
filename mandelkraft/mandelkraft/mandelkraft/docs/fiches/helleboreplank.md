@@ -1,0 +1,10 @@
+kit=13546
+ver=14545
+den=14000
+lot=1355.5
+volet=136
+nomkit=helleboreplankkit
+gdb=helleboreplank
+cls=HELLEBOREPLANKKIT
+chemin=$CheminGd
+resume=metier helleboreplank : Hellebores de lumiere : cadre de resultats planifies et revus pour la famille hellebore, acteur direct du volet 136.

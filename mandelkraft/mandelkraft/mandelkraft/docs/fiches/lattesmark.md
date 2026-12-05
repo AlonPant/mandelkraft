@@ -1,0 +1,10 @@
+kit=13088
+ver=14087
+den=14000
+lot=1309.7
+volet=131
+nomkit=lattesmarkkit
+gdb=lattesmark
+cls=LATTESMARKKIT
+chemin=$CheminGd
+resume=metier lattesmark : Lattes de verger : marqueur et recherche rapide par empreinte pour la famille lattes, acteur direct du volet 131.

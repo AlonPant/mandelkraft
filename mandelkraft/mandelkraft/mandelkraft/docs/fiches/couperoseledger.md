@@ -1,0 +1,10 @@
+kit=13317
+ver=14316
+den=14000
+lot=1332.6
+volet=134
+nomkit=couperoseledgerkit
+gdb=couperoseledger
+cls=COUPEROSELEDGERKIT
+chemin=$CheminGd
+resume=metier couperoseledger : Couperoses de cremon : etat des evenements horodate pour la famille couperose, acteur direct du volet 134.

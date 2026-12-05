@@ -1,0 +1,10 @@
+kit=13902
+ver=14901
+den=14000
+lot=1391.1
+volet=140
+nomkit=petalegatekit
+gdb=petalegate
+cls=PETALEGATEKIT
+chemin=$CheminGd
+resume=metier petalegate : Petales de sarcophage : porte d acces avec erreurs explicites et reprise a la barre pour la famille petale, acteur direct du volet 140.

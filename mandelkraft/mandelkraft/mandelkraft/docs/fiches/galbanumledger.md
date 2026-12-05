@@ -1,0 +1,10 @@
+kit=13444
+ver=14443
+den=14000
+lot=1345.3
+volet=135
+nomkit=galbanumledgerkit
+gdb=galbanumledger
+cls=GALBANUMLEDGERKIT
+chemin=$CheminGd
+resume=metier galbanumledger : Galbanums de gouache : etat des evenements horodate pour la famille galbanum, acteur direct du volet 135.

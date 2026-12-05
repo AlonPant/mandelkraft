@@ -1,6 +1,6 @@
 # Mandelkraft - volet 255 - kit 25422/26000 - lot 2543
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Hivers de fjord : pliage de cas identiques avec consommation pour la famille hiver, acteur direct du volet 255.
+# Metier : Hivers de fjord : echantillonneur selectif pondere pour la famille hiver, acteur direct du volet 255.
 # CheminGD : ia/hiver/hiverpick.gd
 # TOOLs : hiverpick_run, hiverpick_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/hiver", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25422`nvolet: 255`nlot: 2543`nnomkit: hiverpickkit`ngdb: hiverpick`nchemin: ia/hiver/hiverpick.gd`nversion: 26421`nden: 26000`nresume: Hivers de fjord : pliage de cas identiques avec consommation pour la famille hiver, acteur direct du volet 255.`noutils: hiverpick_run, hiverpick_report`n"
+$FicheTxt = "kit: 25422`nvolet: 255`nlot: 2543`nnomkit: hiverpickkit`ngdb: hiverpick`nchemin: ia/hiver/hiverpick.gd`nversion: 26421`nden: 26000`nresume: Hivers de fjord : echantillonneur selectif pondere pour la famille hiver, acteur direct du volet 255.`noutils: hiverpick_run, hiverpick_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/hiverpick.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Hivers de fjord : pliage de cas identiques avec consommation pour la famille hiver, acteur direct du volet 255.
+# Metier : Hivers de fjord : echantillonneur selectif pondere pour la famille hiver, acteur direct du volet 255.
 # kit 25422 / hiverpickkit - volet 255 / lot 2543 - version 26421
 const LOT_KIT: String = "2543"
 const VOLET_KIT: String = "255"

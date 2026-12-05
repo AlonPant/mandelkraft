@@ -1,0 +1,10 @@
+kit=13477
+ver=14476
+den=14000
+lot=1348.6
+volet=135
+nomkit=giroflepickkit
+gdb=giroflepick
+cls=GIROFLEPICKKIT
+chemin=$CheminGd
+resume=metier giroflepick : Girofles de grenaille : echantillonneur selectif pondere pour la famille girofle, acteur direct du volet 135.

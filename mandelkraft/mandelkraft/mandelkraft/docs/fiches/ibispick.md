@@ -1,0 +1,10 @@
+kit=13577
+ver=14576
+den=14000
+lot=1358.6
+volet=136
+nomkit=ibispickkit
+gdb=ibispick
+cls=IBISPICKKIT
+chemin=$CheminGd
+resume=metier ibispick : Ibis de marbre : echantillonneur selectif pondere pour la famille ibis, acteur direct du volet 136.

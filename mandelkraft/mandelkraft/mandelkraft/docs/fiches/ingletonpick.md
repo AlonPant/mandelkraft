@@ -1,0 +1,10 @@
+kit=13050
+ver=14049
+den=14000
+lot=1305.9
+volet=131
+nomkit=ingletonpickkit
+gdb=ingletonpick
+cls=INGLETONPICKKIT
+chemin=$CheminGd
+resume=metier ingletonpick : Ingletons de pralin : echantillonneur selectif pondere pour la famille ingleton, acteur direct du volet 131.

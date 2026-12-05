@@ -1,0 +1,10 @@
+kit=13120
+ver=14119
+den=14000
+lot=1312.9
+volet=132
+nomkit=anilinesealkit
+gdb=anilineseal
+cls=ANILINESEALKIT
+chemin=$CheminGd
+resume=metier anilineseal : Anilines de banc : registre canonique signe pour la famille aniline, acteur direct du volet 132.

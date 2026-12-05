@@ -1,0 +1,10 @@
+kit=13699
+ver=14698
+den=14000
+lot=1370.8
+volet=137
+nomkit=manganiteledgerkit
+gdb=manganiteledger
+cls=MANGANITELEDGERKIT
+chemin=$CheminGd
+resume=metier manganiteledger : Manganites de paravent : etat des evenements horodate pour la famille manganite, acteur direct du volet 137.

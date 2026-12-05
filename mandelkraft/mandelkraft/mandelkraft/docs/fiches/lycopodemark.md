@@ -1,0 +1,10 @@
+kit=13688
+ver=14687
+den=14000
+lot=1369.7
+volet=137
+nomkit=lycopodemarkkit
+gdb=lycopodemark
+cls=LYCOPODEMARKKIT
+chemin=$CheminGd
+resume=metier lycopodemark : Lycopodes de papier : marqueur et recherche rapide par empreinte pour la famille lycopode, acteur direct du volet 137.

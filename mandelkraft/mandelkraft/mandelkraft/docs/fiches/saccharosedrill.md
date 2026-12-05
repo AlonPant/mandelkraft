@@ -1,0 +1,10 @@
+kit=14045
+ver=15044
+den=15000
+lot=1405.4
+volet=141
+nomkit=saccharosedrillkit
+gdb=saccharosedrill
+cls=SACCHAROSEDRILLKIT
+chemin=$CheminGd
+resume=metier saccharosedrill : Saccharoses de travertin : exercice complet de bout en bout avec rapport pour la famille saccharose, acteur direct du volet 141.

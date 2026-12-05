@@ -1,0 +1,10 @@
+kit=13470
+ver=14469
+den=14000
+lot=1347.9
+volet=135
+nomkit=gaudriolemarkkit
+gdb=gaudriolemark
+cls=GAUDRIOLEMARKKIT
+chemin=$CheminGd
+resume=metier gaudriolemark : Gaudrioles de greffe : marqueur et recherche rapide par empreinte pour la famille gaudriole, acteur direct du volet 135.

@@ -1,0 +1,10 @@
+kit=13326
+ver=14325
+den=14000
+lot=1333.5
+volet=134
+nomkit=cyanureledgerkit
+gdb=cyanureledger
+cls=CYANURELEDGERKIT
+chemin=$CheminGd
+resume=metier cyanureledger : Cyanures de crible : etat des evenements horodate pour la famille cyanure, acteur direct du volet 134.

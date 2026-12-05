@@ -1,0 +1,10 @@
+kit=13931
+ver=14930
+den=14000
+lot=1394
+volet=140
+nomkit=pistachepickkit
+gdb=pistachepick
+cls=PISTACHEPICKKIT
+chemin=$CheminGd
+resume=metier pistachepick : Pistaches de socle : echantillonneur selectif pondere pour la famille pistache, acteur direct du volet 140.

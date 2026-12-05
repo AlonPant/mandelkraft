@@ -1,6 +1,6 @@
 # Mandelkraft - volet 254 - kit 25352/26000 - lot 2536
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Gourbis de brousse : sentinelle a seuils avec reprise mesuree pour la famille gourbi, acteur direct du volet 254.
 # CheminGD : ia/gourbi/gourbiguard.gd
 # TOOLs : gourbiguard_run, gourbiguard_report
 Set-StrictMode -Version Latest
@@ -21,12 +21,12 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/gourbi", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25352`nvolet: 254`nlot: 2536`nnomkit: gourbiguardkit`ngdb: gourbiguard`nchemin: ia/gourbi/gourbiguard.gd`nversion: 26351`nden: 26000`nresume: `noutils: gourbiguard_run, gourbiguard_report`n"
+$FicheTxt = "kit: 25352`nvolet: 254`nlot: 2536`nnomkit: gourbiguardkit`ngdb: gourbiguard`nchemin: ia/gourbi/gourbiguard.gd`nversion: 26351`nden: 26000`nresume: Gourbis de brousse : sentinelle a seuils avec reprise mesuree pour la famille gourbi, acteur direct du volet 254.`noutils: gourbiguard_run, gourbiguard_report`n"
 Write-FileUtf8Kraft (Join-Path $Racine "fiches/gourbiguard.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Gourbis de brousse : sentinelle a seuils avec reprise mesuree pour la famille gourbi, acteur direct du volet 254.
 # kit 25352 / gourbiguardkit - volet 254 / lot 2536 - version 26351
 const LOT_KIT: String = "2536"
 const VOLET_KIT: String = "254"

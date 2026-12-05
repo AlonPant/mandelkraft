@@ -1,0 +1,10 @@
+kit=13735
+ver=14734
+den=14000
+lot=1374.4
+volet=138
+nomkit=molybdeneledgerkit
+gdb=molybdeneledger
+cls=MOLYBDENELEDGERKIT
+chemin=$CheminGd
+resume=metier molybdeneledger : Molybdenes de perche : etat des evenements horodate pour la famille molybdene, acteur direct du volet 138.

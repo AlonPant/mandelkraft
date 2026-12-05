@@ -1,0 +1,10 @@
+kit=13047
+ver=14046
+den=14000
+lot=1305.6
+volet=131
+nomkit=ingletonsealkit
+gdb=ingletonseal
+cls=INGLETONSEALKIT
+chemin=$CheminGd
+resume=metier ingletonseal : Ingletons de pralin : registre canonique signe pour la famille ingleton, acteur direct du volet 131.

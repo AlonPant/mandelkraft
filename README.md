@@ -4,6 +4,49 @@ Clone local d'Antigravity sous Godot 4.7. Monolithes PowerShell generant du GDSc
 Standard r3 : 25 tests par monolithe (6 base + 19 extension), garde D1 triple, ascii pur, sans walrus, sans pop_front, pop_at(0), String.chr.
 Nommage : `build_mandelkraft_<famille>_<nomkit>.ps1`. Marqueurs miroir : `[START/build_X.ps1]` / `[build_X.ps1/END]`.
 
+[![Validation corpus](https://github.com/AlonPant/mandelkraft/actions/workflows/ci.yml/badge.svg)](https://github.com/AlonPant/mandelkraft/actions/workflows/ci.yml)
+
+## Architecture
+
+- `mandelkraft/build_mandelkraft_*.ps1` : le corpus de monolithes generateurs (pour chacun : here-strings GDScript ASCII + verificateurs internes + livraison via `Write-FileUtf8`, qui ne reecrit jamais un fichier existant).
+- `mandelkraft/_install_mandelkraft.ps1` : l'installateur (enchainement des monolithes dans l'ordre du socle, puis generation des scenes) ; produit le projet Godot 4 dans `mandelkraft/mandelkraft/` (non versionne).
+- `mandelkraft/_valider_mandelkraft.ps1` : le harnais de validation (7 controles : integrite du corpus, structure des monolithes, miroir parts/index, projet installe, socle, tests/modules, scenes generees).
+- `mandelkraft/_mandelkraft_extractor.ps1` : l'extracteur (reconstitue chaque `build_mandelkraft_*.ps1` depuis les parts, avec controle post-extraction et rapport).
+- `mandelkraft/_corriger_mandelkraft.ps1` : le correcteur (reparation du socle base.ps1, kits a arguments invalides, kits gabarit, normalisation `:=`) ; idempotent, marqueur `MANDELKRAFT-CORRECTIF-V*`.
+- `mandelkraft/_renamer_mandelkraft.ps1` et le fusionneur `mandelkraft/_mandelkraft_fusion.ps1` : renommage et regenerations des parts/index (versions evolutives, chantier en cours).
+- `projet_mandelkraft_part_*.txt` + `projet_mandelkraft_index_global.txt` : le miroir round-trip du corpus (chaque bloc `[START/...] ... [.../END]` re-extrait identique au monolithe source).
+- `volets/` + `sources/` : les fiches sources par volet (100 kits par volet).
+- `phases/` : les roadmaps de suivi par lots (`monolithes_suivants_*`).
+- `outils/gestion_comptes_ia.ps1` : le gestionnaire multi-comptes IA avec limites par compte (voir section dédiée).
+- `ci/` + `.github/workflows/` : la CI (garde de coherence Python, balayage des secrets, banc de tests Godot).
+
+## Installation
+
+Pre-requis : PowerShell 7 (`pwsh`), Godot 4.7 (gl_compatibility), Ollama optionnel.
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File mandelkraft/_install_mandelkraft.ps1 -KitDir mandelkraft -Auto
+```
+
+Banniere attendue en fin d'installation : `INSTALL TERMINEE : N reussi(s) / N execute(s), 0 echec`.
+
+## Validation
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File _valider_mandelkraft.ps1 -KitDir mandelkraft
+```
+
+Resultat attendu : `VALIDATION REUSSIE : 0 erreur, 0 avertissement(s)` (code de sortie 0). Le workflow GitHub Actions `Validation corpus` relance la garde de coherence (Python) et le harnais complet (PowerShell) a chaque push et pull request.
+
+La CI enchaine deux gardes Python complementaires : `ci/valider_corpus.py` (structure : parties contigues, blocs fermes, index global, ensembles parts/index/kit) puis `ci/valider_roundtrip.py` (contenu : chaque bloc `[START/x]` des parties strictement identique au monolithe `mandelkraft/x`, normalisation BOM/CRLF comprise).
+
+## Conventions du corpus (standard r3)
+
+- GDScript ASCII strict (accents via `String.chr(233)`), indentations tabulations, typage explicite, operateur walrus `:=` interdit.
+- 25 tests par monolithe (6 base + 19 extension), garde D1 triple.
+- Modules livres sous `addons/mandelkrafter/<categorie>/`, autoloads du socle sous `servers/` a la racine du projet.
+- Cible figee : `config/features=PackedStringArray("4.7", "GL Compatibility")`.
+
 ## Contenu
 
 - `sources/fiches_192_251.txt` : les 6000 fiches sources (sections `### VOLET V`, 100 fiches par volet).
@@ -76,12 +119,27 @@ Nommage : `build_mandelkraft_<famille>_<nomkit>.ps1`. Marqueurs miroir : `[START
 
 Extraire le bloc `[START/build_X.ps1]` ... `[build_X.ps1/END]` du volet vise, l'enregistrer comme `build_X.ps1`, puis : `powershell -ExecutionPolicy Bypass -File build_X.ps1` depuis le dossier du projet Godot. Chaque kit ecrit 2 fichiers verifies : `ia/<famille>/<gdb>.gd` et `fiches/<gdb>.md`.
 
+## Gestion multi-comptes IA
+
+`outils/gestion_comptes_ia.ps1` gere autant de comptes d'agents IA en ligne que l'on souhaite (GitHub Copilot, OpenAI, Anthropic, Mistral, Gemini ou endpoint personnalise) et repartit les executions en respectant les limites de chaque compte (requetes/minute et requetes/jour).
+
+- Aucun secret stocke : le registre `outils/comptes_ia.json` garde uniquement le nom de la variable d'environnement qui contient chaque jeton.
+- `choisir` rend le compte actif suivant dont les deux fenetres (minute, jour) ne sont pas saturees (round-robin, code 2 si tout est sature) ; `enregistrer-usage` compte la requete effectuee.
+- `etat` affiche l'usage courant de chaque compte ; `definir-limites` ajuste les quotas ; `reinitialiser` remet les compteurs a zero.
+
+Exemple :
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_comptes_ia.ps1 ajouter -Nom copilot1 -Fournisseur github -VarJeton MON_JETON_COPILOT_1 -Rpm 50 -Rpd 2000
+powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_comptes_ia.ps1 choisir
+powershell -NoProfile -ExecutionPolicy Bypass -File outils/gestion_comptes_ia.ps1 enregistrer-usage -Nom copilot1
+```
+
 ## Parts et monolithes
 
-Les parts `projet_mandelkraft_part_1.txt` a `part_106.txt` sont la fusion compactee des monolithes du dossier `mandelkraft/` (format `[START/nom.ps1]` ... `[nom.ps1/END]`, limite 3.8 Mo par partie, aucun bloc coupe). L'index `projet_mandelkraft_index_global.txt` liste les 20051 monolithes `build_mandelkraft_*.ps1` avec leur partie, leurs plages de lignes et leur taille.
+Les parts `projet_mandelkraft_part_1.txt` a `part_111.txt` sont la fusion compactee des monolithes du dossier `mandelkraft/` (format `[START/nom.ps1]` ... `[nom.ps1/END]`, limite 3.8 Mo par partie, aucun bloc coupe). L'index `projet_mandelkraft_index_global.txt` liste les 20366 monolithes `build_mandelkraft_*.ps1` avec leur partie, leurs plages de lignes et leur taille.
 
-- Parts 1-100 : corpus historique (18925 monolithes).
-- Parts 101-106 : 1126 monolithes ajoutes lors de la synchronisation avec `mandelkraft/` (familles ancre, atelier, herse, poulie, rente, sable, stalactite, tertre, tiroir, tunnel, etc.), absents des 100 premieres parts.
+- Les 110 parts sont regenerees par une fusion globale v3.3 (ordre trie, en-tete + INDEX_SUMMARY + AI_STRATEGY dans chaque partie, plages calculees par la formule `19 + n` du fusionneur).
+- Chaque bloc de part est identique ligne a ligne au monolithe source `mandelkraft/` (20 234/20 234).
 - Les 4 scripts non-monolithes du dossier (`Mandelkraft_Environment.ps1`, `Mandelkraft_GodotBridge.ps1`, `Mandelkraft_Orchestrator.ps1`, `_install_mandelkraft.ps1`) restent hors parts, conformement au glob `build_mandelkraft_*.ps1` du fusionneur et du validateur.
-- Plages de lignes : numerotation physique de l'extracteur (`-split "`n"`). Les entrees des parts 3-100 ont ete recalees sur les positions reelles des blocs (l'ancien index ne comptait pas les LF isoles de certains blocs).
 

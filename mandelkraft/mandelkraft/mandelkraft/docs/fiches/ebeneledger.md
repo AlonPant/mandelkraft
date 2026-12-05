@@ -1,0 +1,10 @@
+kit=13362
+ver=14361
+den=14000
+lot=1337.1
+volet=134
+nomkit=ebeneledgerkit
+gdb=ebeneledger
+cls=EBENELEDGERKIT
+chemin=$CheminGd
+resume=metier ebeneledger : Ebenes de flambeau : etat des evenements horodate pour la famille ebene, acteur direct du volet 134.

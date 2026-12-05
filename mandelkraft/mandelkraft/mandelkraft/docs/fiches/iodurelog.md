@@ -1,0 +1,10 @@
+kit=13585
+ver=14584
+den=14000
+lot=1359.4
+volet=136
+nomkit=iodurelogkit
+gdb=iodurelog
+cls=IODURELOGKIT
+chemin=$CheminGd
+resume=metier iodurelog : Iodures de moire : journal avec rotation et lecture rejouable pour la famille iodure, acteur direct du volet 136.

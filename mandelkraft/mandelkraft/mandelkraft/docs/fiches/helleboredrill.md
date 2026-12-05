@@ -1,0 +1,10 @@
+kit=13545
+ver=14544
+den=14000
+lot=1355.4
+volet=136
+nomkit=helleboredrillkit
+gdb=helleboredrill
+cls=HELLEBOREDRILLKIT
+chemin=$CheminGd
+resume=metier helleboredrill : Hellebores de lumiere : exercice complet de bout en bout avec rapport pour la famille hellebore, acteur direct du volet 136.

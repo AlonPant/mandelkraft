@@ -1,0 +1,10 @@
+kit=13214
+ver=14213
+den=14000
+lot=1322.3
+volet=133
+nomkit=calamitefoldkit
+gdb=calamitefold
+cls=CALAMITEFOLDKIT
+chemin=$CheminGd
+resume=metier calamitefold : Calamites de chariot : pliage de cas identiques avec consommation pour la famille calamite, acteur direct du volet 133.

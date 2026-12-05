@@ -138,6 +138,23 @@ class MetierA11y:
 				var p: Dictionary = ps[i]
 				lignes.append("- " + str(p["code"]) + " " + str(p["chemin"]) + " : " + str(p["detail"]))
 		return "\n".join(PackedStringArray(lignes)) + "\n"
+	func run(args: Dictionary) -> Dictionary:
+		var action: String = String(args.get("action", "a11y_run")).strip_edges()
+		if action != "a11y_run":
+			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
+		var ratio: float = ratio_noir_blanc()
+		var lignes: Array = []
+		lignes.append("a11y : ratio noir/blanc = " + str(ratio))
+		lignes.append("seuils : taille_min = " + str(taille_min) + " ; contraste_min = " + str(contraste_min))
+		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
+	func self_test() -> Dictionary:
+		var r1: Dictionary = run({"action": "a11y_run"})
+		if not bool(r1.get("ok", true)):
+			return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": String(r1.get("error", "a11y_run en echec"))}
+		var r2: Dictionary = run({"action": "action_inexistante"})
+		if bool(r2.get("ok", true)):
+			return {"ok": false, "resultat": "", "tests": 2, "echecs": 1, "notes": [], "error": "action inconnue acceptee"}
+		return {"ok": true, "resultat": "self_test a11ykit", "tests": 2, "echecs": 0, "notes": [], "error": ""}
 
 	func run(args: Dictionary) -> Dictionary:
 		var racine: Node = args.get("racine", null)

@@ -1,0 +1,10 @@
+kit=13323
+ver=14322
+den=14000
+lot=1333.2
+volet=134
+nomkit=cyanurefoldkit
+gdb=cyanurefold
+cls=CYANUREFOLDKIT
+chemin=$CheminGd
+resume=metier cyanurefold : Cyanures de crible : pliage de cas identiques avec consommation pour la famille cyanure, acteur direct du volet 134.
