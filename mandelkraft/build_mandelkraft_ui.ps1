@@ -324,6 +324,8 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 Set-Location -LiteralPath $PSScriptRoot
 [Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[UI] Generation de l interface principale v6.40 (addon mandelkrafter + chargeur main, docs)..." -ForegroundColor Cyan
 
@@ -336,7 +338,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -3874,9 +3876,10 @@ if (-not (Test-Path -LiteralPath $AddonDir)) {
 # v6.24), il est remplace par la version courante ; sinon conservation
 # habituelle.
 $MkGdPath = "$AddonDir\mandelkrafter.gd"
+$MkGdPath = $MkGdPath.Replace('\','/')
 if ((Test-Path -LiteralPath $MkGdPath) -and -not ([System.IO.File]::ReadAllText($MkGdPath).Contains("_setup_lint"))) {
     Write-Host "obsolete, mise a jour v6.24 : $MkGdPath" -ForegroundColor Yellow
-    [System.IO.File]::WriteAllText($MkGdPath, $MainGd, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $MkGdPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MainGd -and -not $MainGd.EndsWith("`n")) { $MainGd = $MainGd + "`n" }; [System.IO.File]::WriteAllText($MkGdPath, $MainGd, $Utf8NoBom)
 } else {
     Write-FileUtf8 $MkGdPath $MainGd
 }

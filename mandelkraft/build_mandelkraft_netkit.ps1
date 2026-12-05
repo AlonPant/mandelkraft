@@ -79,6 +79,8 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 Set-Location -LiteralPath $PSScriptRoot
 [Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[NETKIT] Generation du hub ENet (serveur, client, blocs, empreintes, comptes multi-utilisateurs v6.28)..." -ForegroundColor Cyan
 
@@ -91,7 +93,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -766,6 +768,8 @@ Write-Host "[NETKIT] Module pret v6.31 (net_chunker + net_peer + 5 tests ; port 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[ENETHUBKIT] installation du monolithe reseau ENet v6.41..." -ForegroundColor Cyan
 
@@ -778,7 +782,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -986,7 +990,7 @@ if (Test-Path -LiteralPath $ProjPath) {
     $Proj = [System.IO.File]::ReadAllText($ProjPath)
     if ($Proj -notmatch "EnetHub") {
         $Proj = $Proj -replace "(MissionControl=\*res://[^\r\n]+)", "`$1`r`nEnetHub=*res://addons/mandelkrafter/ai/core/enet_hub.gd"
-        [System.IO.File]::WriteAllText($ProjPath, $Proj, $Utf8NoBom)
+        $__DirE = Split-Path -Parent $ProjPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Proj -and -not $Proj.EndsWith("`n")) { $Proj = $Proj + "`n" }; [System.IO.File]::WriteAllText($ProjPath, $Proj, $Utf8NoBom)
         Write-Host "autoload EnetHub ajoute a project.godot" -ForegroundColor Green
     } else {
         Write-Host "autoload EnetHub deja declare" -ForegroundColor DarkGray
@@ -1010,6 +1014,8 @@ if (Test-Path -LiteralPath $ProjPath) {
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[CHUNKKIT] installation du monolithe transfert par blocs v6.41..." -ForegroundColor Cyan
 
@@ -1022,7 +1028,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 

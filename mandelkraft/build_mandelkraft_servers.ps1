@@ -205,6 +205,8 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 Set-Location -LiteralPath $PSScriptRoot
 [Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
+Set-Location -LiteralPath $TargetDir
+[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[SERVEURS] Generation de la couche IA coeur (v6.39)..." -ForegroundColor Cyan
 
@@ -217,7 +219,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -736,7 +738,7 @@ static func parse_tool_calls(content: String) -> Array:
 $AiCmdPath = "$TargetDir/addons/mandelkrafter/ai/core/ai_cmd.gd"
 if ((Test-Path -LiteralPath $AiCmdPath) -and -not ([System.IO.File]::ReadAllText($AiCmdPath).Contains("resolve_path"))) {
     Write-Host "obsolete, mise a jour v6 : $AiCmdPath" -ForegroundColor Yellow
-    [System.IO.File]::WriteAllText($AiCmdPath, $AiCmd, $Utf8NoBom)
+    $__DirE = Split-Path -Parent $AiCmdPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($AiCmd -and -not $AiCmd.EndsWith("`n")) { $AiCmd = $AiCmd + "`n" }; [System.IO.File]::WriteAllText($AiCmdPath, $AiCmd, $Utf8NoBom)
 } else {
     Write-FileUtf8 $AiCmdPath $AiCmd
 }
