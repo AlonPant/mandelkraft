@@ -53,10 +53,10 @@ class MetierBuild:
 			out["error"] = "lecture impossible de export_presets.cfg (code " + str(err) + ")"
 			return out
 		for section in cfg.get_sections():
-			var s: String = String(section)
+			var s: String = str(section)
 			if not s.begins_with("preset."):
 				continue
-			var nom: String = String(cfg.get_value(section, "name", ""))
+			var nom: String = str(cfg.get_value(section, "name", ""))
 			if nom != "":
 				presets.append(nom)
 		presets.sort()
@@ -141,7 +141,7 @@ class MetierBuild:
 			var verdict: String = "OK"
 			if int(hd.get("code", -1)) != 0 or int(hd.get("octets", 0)) <= 0:
 				verdict = "ECHEC"
-			lignes.append(verdict + " " + String(hd.get("preset", "")) + " -> " + String(hd.get("dest", "")) + " (" + str(int(hd.get("octets", 0))) + " octets, " + str(int(hd.get("duree_s", 0))) + " s)")
+			lignes.append(verdict + " " + str(hd.get("preset", "")) + " -> " + str(hd.get("dest", "")) + " (" + str(int(hd.get("octets", 0))) + " octets, " + str(int(hd.get("duree_s", 0))) + " s)")
 		return "builds (" + str(_history.size()) + ") : " + " | ".join(lignes)
 
 class MetierBuild2:
@@ -249,7 +249,7 @@ class MetierBuild2:
 			return out
 		var entrees: Array = []
 		for rel in chemins:
-			var chemin_complet: String = dossier + "/" + String(rel)
+			var chemin_complet: String = dossier + "/" + str(rel)
 			var f: FileAccess = FileAccess.open(chemin_complet, FileAccess.READ)
 			if f == null:
 				za.close()
@@ -257,15 +257,15 @@ class MetierBuild2:
 				return out
 			var donnees: PackedByteArray = f.get_buffer(f.getLength())
 			f.close()
-			var err_f: int = za.start_file(String(rel))
+			var err_f: int = za.start_file(str(rel))
 			if err_f != OK:
 				za.close()
-				out["error"] = "entree zip impossible pour " + String(rel)
+				out["error"] = "entree zip impossible pour " + str(rel)
 				return out
 			za.write_file(donnees)
 			za.close_file()
 			octets += donnees.size()
-			entrees.append({"chemin": String(rel), "taille": donnees.size(), "sha256": _sha256_octets(donnees)})
+			entrees.append({"chemin": str(rel), "taille": donnees.size(), "sha256": _sha256_octets(donnees)})
 		var manifeste: Dictionary = {"nom": nom_mod, "date": _date(), "total": entrees.size(), "fichiers": entrees}
 		var err_m: int = za.start_file(MANIFESTE)
 		if err_m != OK:
@@ -278,7 +278,7 @@ class MetierBuild2:
 		_total_dernier = entrees.size()
 		var verif: Dictionary = verify(zip)
 		if not bool(verif.get("ok", false)):
-			out["error"] = "controle apres empaquetage en echec : " + String(verif.get("error", ""))
+			out["error"] = "controle apres empaquetage en echec : " + str(verif.get("error", ""))
 			return out
 		out["ok"] = true
 		out["fichiers"] = entrees.size()
@@ -315,20 +315,20 @@ class MetierBuild2:
 			return out
 		for e in fichiers:
 			var ed: Dictionary = e as Dictionary
-			var chemin: String = String(ed.get("chemin", ""))
+			var chemin: String = str(ed.get("chemin", ""))
 			if not zr.file_exists(chemin):
 				zr.close()
 				out["error"] = "fichier annonce absent de l archive : " + chemin
 				return out
 			var lu: PackedByteArray = zr.read(chemin)
-			if _sha256_octets(lu) != String(ed.get("sha256", "")):
+			if _sha256_octets(lu) != str(ed.get("sha256", "")):
 				zr.close()
 				out["error"] = "empreinte differente : " + chemin
 				return out
 		zr.close()
 		out["ok"] = true
 		out["fichiers"] = fichiers.size()
-		out["manifeste"] = {"nom": String(man.get("nom", "")), "date": int(man.get("date", 0)), "total": int(man.get("total", 0))}
+		out["manifeste"] = {"nom": str(man.get("nom", "")), "date": int(man.get("date", 0)), "total": int(man.get("total", 0))}
 		return out
 
 	func list(zip: String) -> Dictionary:
@@ -345,7 +345,7 @@ class MetierBuild2:
 		zr.close()
 		var liste: Array = []
 		for e in entrees:
-			liste.append(String(e))
+			liste.append(str(e))
 		liste.sort()
 		out["ok"] = true
 		out["entrees"] = liste
@@ -357,7 +357,7 @@ class MetierBuild2:
 	func report(r: Dictionary) -> String:
 		if bool(r.get("ok", false)):
 			return "paquet ok : " + str(int(r.get("fichiers", 0))) + " fichiers, " + str(int(r.get("octets", 0))) + " octets"
-		return "paquet en echec : " + String(r.get("error", ""))
+		return "paquet en echec : " + str(r.get("error", ""))
 
 class MetierBuild3:
 	## {chemin: {mtime, taille}} (profondeur 6, plafond 2000 fichiers, dossiers
@@ -407,7 +407,7 @@ class MetierBuild3:
 			else:
 				var garde: bool = false
 				for ext in extensions:
-					if nom.ends_with(String(ext)):
+					if nom.ends_with(str(ext)):
 						garde = true
 						break
 				if garde and _cache.size() < MAX_FILES and not _cache.has(plein):
@@ -424,17 +424,17 @@ class MetierBuild3:
 		var out: Array = []
 		for chemin in _cache:
 			var meta: Dictionary = _cache[chemin] as Dictionary
-			if not FileAccess.file_exists(String(chemin)):
-				out.append(String(chemin))
+			if not FileAccess.file_exists(str(chemin)):
+				out.append(str(chemin))
 				continue
-			var mtime: int = FileAccess.get_modified_time(String(chemin))
+			var mtime: int = FileAccess.get_modified_time(str(chemin))
 			var taille: int = 0
-			var f: FileAccess = FileAccess.open(String(chemin), FileAccess.READ)
+			var f: FileAccess = FileAccess.open(str(chemin), FileAccess.READ)
 			if f != null:
 				taille = f.get_length()
 				f.close()
 			if mtime != int(meta.get("mtime", 0)) or taille != int(meta.get("taille", 0)):
-				out.append(String(chemin))
+				out.append(str(chemin))
 		out.sort()
 		return out
 
@@ -459,7 +459,7 @@ class MetierBuild3:
 			out["error"] = "liste de chemins vide"
 			return out
 		for c in chemins:
-			var chemin: String = String(c)
+			var chemin: String = str(c)
 			if chemin == "" or not ResourceLoader.exists(chemin):
 				refus += 1
 				continue
@@ -480,9 +480,9 @@ class MetierBuild3:
 		var out: Dictionary = {"ok": true, "finis": 0, "en_cours": 0, "echecs": 0}
 		var restants: Array = []
 		for chemin in _pending_list:
-			var statut: int = ResourceLoader.load_threaded_get_status(String(chemin))
+			var statut: int = ResourceLoader.load_threaded_get_status(str(chemin))
 			if statut == ResourceLoader.THREAD_LOAD_LOADED:
-				var res: Resource = ResourceLoader.load_threaded_get(String(chemin))
+				var res: Resource = ResourceLoader.load_threaded_get(str(chemin))
 				if res != null:
 					out["finis"] = int(out["finis"]) + 1
 				else:
@@ -536,7 +536,7 @@ class MetierBuild3:
 			return "cache d importation : vide."
 		var disparues: int = 0
 		for chemin in _cache:
-			if not FileAccess.file_exists(String(chemin)):
+			if not FileAccess.file_exists(str(chemin)):
 				disparues += 1
 		return "cache d importation : " + str(_cache.size()) + " ressource(s), " + str(disparues) + " disparue(s) du disque"
 
@@ -553,46 +553,46 @@ func _t_build_run(args: Dictionary) -> Dictionary:
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("build_run : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "build_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "build_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_build_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierBuild2 = MetierBuild2.new()
 	var a: Dictionary = {}
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[String(cles[i])] = args[String(cles[i])]
+		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("build_bilan : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "build_bilan : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "build_bilan : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -620,8 +620,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : build_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : build_bilan refuse"}
-	var va: String = String(ra.get("resultat", ""))
-	var vb: String = String(rb.get("resultat", ""))
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -630,7 +630,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("probe", PROBE)).strip_edges()
+	var brut: String = str(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -639,11 +639,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = String(morceaux[cg])
+		var tok: String = str(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if String(ws[wi]) != "":
+			if str(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -658,11 +658,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["build_run", "build_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"build_run": "_t_build_run", "build_bilan": "_t_build_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = String(args.get("valeur", ""))
+	var valeur: String = str(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -678,14 +678,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + String(journal[i]))
+		lignes.append(str(i + 1) + " : " + str(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges()
+	var motif: String = str(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -729,11 +729,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -759,7 +759,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -771,15 +771,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "build_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

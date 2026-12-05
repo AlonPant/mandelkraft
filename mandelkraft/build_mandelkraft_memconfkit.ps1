@@ -26,9 +26,8 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var souvenirs: Dictionary = {}
 var journal: Array = []
-var journal: Array = []
 func _t_memconf_scan(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("souvenirs", "")).strip_edges()
+	var brut: String = str(args.get("souvenirs", "")).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "souvenirs attendus : souvenirs=cle=valeur1,cle=valeur2"}
@@ -39,7 +38,7 @@ func _t_memconf_scan(args: Dictionary) -> Dictionary:
 			continue
 		var cle: String = morceaux[0].strip_edges()
 		var valeur: String = morceaux[1].strip_edges()
-		if souvenirs.has(cle) and String(souvenirs[cle]) != valeur:
+		if souvenirs.has(cle) and str(souvenirs[cle]) != valeur:
 			conflits.append(cle)
 		souvenirs[cle] = valeur
 	entrees.append(brut)
@@ -47,8 +46,8 @@ func _t_memconf_scan(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": "scan : aucune contradiction detectee", "error": ""}
 	return {"ok": true, "resultat": "scan : " + str(conflits.size()) + " conflit(s) : " + ", ".join(conflits), "error": ""}
 func _t_memconf_resolve(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
-	var mode: String = String(args.get("resolution", "garder")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
+	var mode: String = str(args.get("resolution", "garder")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle attendue : cle=nom, resolution=garder|fusionner|recent"}
@@ -62,8 +61,8 @@ func _t_memconf_resolve(args: Dictionary) -> Dictionary:
 	entrees.append(cle + "|" + mode)
 	return {"ok": true, "resultat": "conflit " + cle + " resolu : " + mode + " (" + str(journal.size()) + " decision(s) journalisee(s))", "error": ""}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
-	var valeur: String = String(args.get("valeur", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
+	var valeur: String = str(args.get("valeur", "")).strip_edges()
 	if cle == "" or valeur == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "cle et valeur requises"}
@@ -80,7 +79,7 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < total:
-		lignes.append(String(journal[i]).split(" ", true, 1)[1])
+		lignes.append(str(journal[i]).split(" ", true, 1)[1])
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(total) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
@@ -90,17 +89,17 @@ func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "chemin": chemin, "config": config, "stats": stats, "entrees": entrees.size(), "journal": journal.size()}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges().to_lower()
+	var motif: String = str(args.get("motif", "")).strip_edges().to_lower()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "motif requis"}
 	var trouves: Array = []
 	for e: String in entrees:
-		if String(e).to_lower().contains(motif):
-			trouves.append("entree : " + String(e))
+		if str(e).to_lower().contains(motif):
+			trouves.append("entree : " + str(e))
 	for j: String in journal:
-		if String(j).to_lower().contains(motif):
-			trouves.append("evenement : " + String(j).split(" ", true, 1)[1])
+		if str(j).to_lower().contains(motif):
+			trouves.append("evenement : " + str(j).split(" ", true, 1)[1])
 	var suite: String = ""
 	if trouves.size() > 0:
 		suite = "\n" + "\n".join(trouves)
@@ -132,12 +131,12 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -163,7 +162,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -175,15 +174,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "memconf_scan"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

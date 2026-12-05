@@ -77,7 +77,6 @@ func _t_trustquota_run(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	a["action"] = "trustquota_set"
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("trustquota_run : ok")
@@ -247,7 +246,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

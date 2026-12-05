@@ -76,18 +76,18 @@ class MetierIcon:
 		return svg
 
 	func run(args: Dictionary) -> Dictionary:
-		var action: String = String(args.get("action", "generer"))
+		var action: String = str(args.get("action", "generer"))
 		if action != "generer":
 			return {"ok": false, "error": "action inconnue : " + action + " (generer)"}
 		var taille: int = clampi(int(args.get("taille", 32)), 8, 512)
-		var forme: String = String(args.get("forme", "rond_carre"))
+		var forme: String = str(args.get("forme", "rond_carre"))
 		if not FORMES.has(forme):
 			return {"ok": false, "error": "forme inconnue : " + forme + " (cercle, carre, losange, hexagone, rond_carre)"}
-		var fond: String = _parse_hex(String(args.get("fond", "#336699")), "#336699")
-		var bord: String = _parse_hex(String(args.get("bord", "#ffffff")), "#ffffff")
-		var lettre: String = String(args.get("lettre", "")).substr(0, 2)
+		var fond: String = _parse_hex(str(args.get("fond", "#336699")), "#336699")
+		var bord: String = _parse_hex(str(args.get("bord", "#ffffff")), "#ffffff")
+		var lettre: String = str(args.get("lettre", "")).substr(0, 2)
 		var svg: String = _generer(taille, forme, fond, bord, lettre)
-		var chemin: String = String(args.get("path", args.get("chemin", "")))
+		var chemin: String = str(args.get("path", args.get("chemin", "")))
 		var note: String = "svg " + str(taille) + "x" + str(taille) + " (" + forme + ")"
 		if chemin != "":
 			var tmp_i: String = chemin + ".tmp"
@@ -106,17 +106,17 @@ class MetierIcon:
 		var echecs: int = 0
 		var notes: PackedStringArray = PackedStringArray()
 		var s1: Dictionary = run({"taille": 32, "forme": "cercle", "lettre": "M"})
-		var svg1: String = String(s1.get("svg", ""))
+		var svg1: String = str(s1.get("svg", ""))
 		if not bool(s1.get("ok", false)) or not svg1.begins_with("<svg") or not svg1.contains("<circle") or not svg1.contains(">M<"):
 			echecs += 1
 			notes.append("cercle + lettre : svg incorrect")
 		var s2: Dictionary = run({"taille": 24, "forme": "hexagone"})
-		if not String(s2.get("svg", "")).contains("<polygon"):
+		if not str(s2.get("svg", "")).contains("<polygon"):
 			echecs += 1
 			notes.append("hexagone : polygon attendu")
 		var chemin_t: String = "user://zk_icon_test.svg"
 		var s3: Dictionary = run({"taille": 16, "forme": "carre", "path": chemin_t})
-		if not bool(s3.get("ok", false)) or FileAccess.get_file_as_string(chemin_t) != String(s3.get("svg", "")):
+		if not bool(s3.get("ok", false)) or FileAccess.get_file_as_string(chemin_t) != str(s3.get("svg", "")):
 			echecs += 1
 			notes.append("ecriture : fichier different du svg rendu")
 		var e1: Dictionary = run({"forme": "inconnue"})
@@ -135,18 +135,18 @@ class MetierIcon2:
 
 	func run(args: Dictionary) -> Dictionary:
 		var lettres: PackedStringArray = PackedStringArray()
-		var brut: String = String(args.get("lettres", ""))
+		var brut: String = str(args.get("lettres", ""))
 		if brut != "":
 			for l in brut.split(","):
-				var l_t: String = String(l).strip_edges().substr(0, 2)
+				var l_t: String = str(l).strip_edges().substr(0, 2)
 				if l_t != "":
 					lettres.append(l_t)
 		if lettres.is_empty():
 			return {"ok": false, "error": "argument lettres manquant (ex. lettres=A,B,C)"}
 		var taille: int = clampi(int(args.get("taille", 32)), 8, 256)
-		var fond: String = String(args.get("fond", "#336699"))
-		var bord: String = String(args.get("bord", "#ffffff"))
-		var dossier: String = String(args.get("dossier", ""))
+		var fond: String = str(args.get("fond", "#336699"))
+		var bord: String = str(args.get("bord", "#ffffff"))
+		var dossier: String = str(args.get("dossier", ""))
 		var chemin_is: String = "res://addons/mandelkrafter/ai/tools/icon_svg.gd"
 		if not ResourceLoader.exists(chemin_is):
 			return {"ok": false, "error": "module icon_svg introuvable : executez d abord le monolithe iconkit"}
@@ -155,15 +155,15 @@ class MetierIcon2:
 		var icones: Dictionary = {}
 		var lignes: PackedStringArray = PackedStringArray()
 		for i in range(lettres.size()):
-			var forme: String = String(FORMES[0]) if not formes_cycle else String(FORMES[i % FORMES.size()])
-			var req: Dictionary = {"action": "generer", "taille": taille, "forme": forme, "fond": fond, "bord": bord, "lettre": String(lettres[i])}
+			var forme: String = str(FORMES[0]) if not formes_cycle else str(FORMES[i % FORMES.size()])
+			var req: Dictionary = {"action": "generer", "taille": taille, "forme": forme, "fond": fond, "bord": bord, "lettre": str(lettres[i])}
 			if dossier != "":
-				req["path"] = dossier.path_join("icone_" + String(lettres[i]).to_lower() + ".svg")
+				req["path"] = dossier.path_join("icone_" + str(lettres[i]).to_lower() + ".svg")
 			var r: Dictionary = (issvg as Object).call("run", req)
 			if not bool(r.get("ok", false)):
-				return {"ok": false, "error": "icone " + str(i) + " : " + String(r.get("error", ""))}
-			icones[String(lettres[i])] = r["svg"]
-			lignes.append(String(lettres[i]) + " : " + String(r["resultat"]))
+				return {"ok": false, "error": "icone " + str(i) + " : " + str(r.get("error", ""))}
+			icones[str(lettres[i])] = r["svg"]
+			lignes.append(str(lettres[i]) + " : " + str(r["resultat"]))
 		return {"ok": true, "icones": icones, "resultat": "\n".join(lignes)}
 
 	func self_test() -> Dictionary:
@@ -175,7 +175,7 @@ class MetierIcon2:
 			notes.append("serie : echec")
 		else:
 			var ic: Dictionary = r1["icones"]
-			if ic.size() != 3 or not String(ic.get("A", "")).begins_with("<svg"):
+			if ic.size() != 3 or not str(ic.get("A", "")).begins_with("<svg"):
 				echecs += 1
 				notes.append("serie : 3 icones svg attendues")
 		var rep: String = "user://zk_icon_set"
@@ -208,27 +208,27 @@ func _t_icon_run(args: Dictionary) -> Dictionary:
 	var cles: Array = ["taille", "forme", "lettre"]
 	var i: int = 0
 	while i < cles.size():
-		if args.has(String(cles[i])):
-			a[String(cles[i])] = args[String(cles[i])]
+		if args.has(str(cles[i])):
+			a[str(cles[i])] = args[str(cles[i])]
 			i += 1
 		else:
-			a[String(cles[i])] = defauts[String(cles[i])]
+			a[str(cles[i])] = defauts[str(cles[i])]
 			i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("icon_run : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "icon_run : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "icon_run : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_icon_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierIcon2 = MetierIcon2.new()
 	var a: Dictionary = {}
@@ -236,27 +236,27 @@ func _t_icon_bilan(args: Dictionary) -> Dictionary:
 	var cles: Array = ["lettres", "taille"]
 	var i: int = 0
 	while i < cles.size():
-		if args.has(String(cles[i])):
-			a[String(cles[i])] = args[String(cles[i])]
+		if args.has(str(cles[i])):
+			a[str(cles[i])] = args[str(cles[i])]
 			i += 1
 		else:
-			a[String(cles[i])] = defauts[String(cles[i])]
+			a[str(cles[i])] = defauts[str(cles[i])]
 			i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("icon_bilan : ok")
-	var rep: String = String(r.get("resultat", ""))
+	var rep: String = str(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = String(rk[ri])
+			var rn: String = str(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "icon_bilan : " + rn + " = " + String(r[rk[ri]])
+				var rv: String = "icon_bilan : " + rn + " = " + str(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -284,8 +284,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : icon_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : icon_bilan refuse"}
-	var va: String = String(ra.get("resultat", ""))
-	var vb: String = String(rb.get("resultat", ""))
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -294,7 +294,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = String(args.get("probe", PROBE)).strip_edges()
+	var brut: String = str(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -303,11 +303,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = String(morceaux[cg])
+		var tok: String = str(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if String(ws[wi]) != "":
+			if str(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -322,11 +322,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["icon_run", "icon_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"icon_run": "_t_icon_run", "icon_bilan": "_t_icon_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = String(args.get("cle", "")).strip_edges()
+	var cle: String = str(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = String(args.get("valeur", ""))
+	var valeur: String = str(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -342,14 +342,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + String(journal[i]))
+		lignes.append(str(i + 1) + " : " + str(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = String(args.get("motif", "")).strip_edges()
+	var motif: String = str(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -393,11 +393,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = String(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(String(METHODS[action]), args)
+	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -423,7 +423,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return String(horloge.call())
+	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -435,15 +435,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
+			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "icon_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
