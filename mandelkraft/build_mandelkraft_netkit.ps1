@@ -1,4 +1,7 @@
 # ============================================================================
+#  v6.55 : ancrage production des TOOLs distants : NetPeer.autoriser_outil
+#  (deduplique et plafonne la liste blanche cote serveur) + tests
+#  net_peer_outils_test (dedup, plafond, synchro de la liste).
 #  v6.54 : capacites client liees au serveur : NetTools (execution de TOOLs distants, liste blanche, charge bornee) + branchement NetPeer (request_tool / rpc_tool_request / rpc_tool_result) ; test remote_jobs renomme remote_jobs_test (desormais lance par le banc).
 #  v6.53 : correction : patch project.godot : autoload EnetHub insere avec guillemets (la forme non quettee casse le parseur Godot) ; ancre elargie a la forme quotee de MissionControl (l ancre stricte ne matchait plus rien).
 #  v6.52 : correction : EnetHub : _on_serveur_perdu() connectee mais non declaree ; remise a zero complete ajoutee.
@@ -407,6 +410,18 @@ func request_tool(tag: String, outil: String, args: Dictionary) -> Dictionary:
 	rpc_id(SERVER_ID, "rpc_tool_request", t, o, args)
 	out["ok"] = true
 	return out
+
+func autoriser_outil(nom: String) -> int:
+	## cote serveur : ajoute un outil a la liste blanche (deduplique,
+	## plafond 64) et resynchronise outils_autorises. rend le nombre
+	## d outils autorises. l interface appelle cette methode (commande
+	## /net outil <nom>), jamais la liste directement.
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+		_outils.set("autorises", outils_autorises)
+	var n: int = int(_outils.call("autoriser", str(nom)))
+	outils_autorises = _outils.get("autorises")
+	return n
 
 # --- connexions -------------------------------------------------------------
 
@@ -877,7 +892,7 @@ func test_job_gardes() -> String:
 '@
 Write-FileUtf8 "tests/net_chunker_test.gd" $NetChunkerTest
 
-Write-Host "[NETKIT] Module pret v6.54 (net_chunker + net_peer + net_tools : outils distants + tests ; port 8080, authentification par jeton OU par compte multi-utilisateurs v6.28, transfert par blocs verifie, taches lourdes distantes branchees sur RemoteJobs, battement de coeur v6.20 ; comptes deplaces dans accountkit v6.31)." -ForegroundColor Green
+Write-Host "[NETKIT] Module pret v6.55 (net_chunker + net_peer + net_tools : outils distants, liste blanche pilotable par l interface, + tests ; port 8080, authentification par jeton OU par compte multi-utilisateurs v6.28, transfert par blocs verifie, taches lourdes distantes branchees sur RemoteJobs, battement de coeur v6.20 ; comptes deplaces dans accountkit v6.31)." -ForegroundColor Green
 
 
 # ============================================================================
@@ -1866,10 +1881,60 @@ func test_autoriser_dedup_plafond() -> String:
 '@
 
 Write-FileUtf8 "tests/net_tools_test.gd" $NetToolsTest
+
+# ---------------------------------------------------------------------------
+# 3 bis. tests/net_peer_outils_test.gd : liste blanche serveur de NetPeer
+# (autoriser_outil : deduplication, plafond, synchro). pur calcul, aucun
+# reseau reel.
+# ---------------------------------------------------------------------------
+$NetPeerOutilsTest = @'
+extends RefCounted
+
+## tests headless de NetPeer.autoriser_outil (liste blanche des TOOLs
+## distants cote serveur). aucun reseau reel : simple instance Node.
+
+func _pair() -> Node:
+	return load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+
+func test_dedup() -> String:
+	var n: Node = _pair()
+	var a: int = int(n.call("autoriser_outil", "sem_search"))
+	var b: int = int(n.call("autoriser_outil", "sem_search"))
+	if a != 1 or b != 1:
+		return "dedup : le meme outil a ete compte deux fois (" + str(a) + " puis " + str(b) + ")"
+	return ""
+
+func test_plafond() -> String:
+	var n: Node = _pair()
+	for i: int in range(100):
+		n.call("autoriser_outil", "outil_%d" % i)
+	var max_autorises: int = int(load("res://addons/mandelkrafter/ai/net/net_tools.gd").get("MAX_AUTORISES"))
+	if int(n.call("autoriser_outil", "autre")) > max_autorises:
+		return "plafond de la liste blanche depasse"
+	return ""
+
+func test_liste_synchronisee() -> String:
+	var n: Node = _pair()
+	n.call("autoriser_outil", "list_files")
+	var liste: Array = n.get("outils_autorises")
+	if liste == null or not liste.has("list_files"):
+		return "liste outils_autorises non synchronisee"
+	return ""
+
+func test_norme_nom() -> String:
+	var n: Node = _pair()
+	n.call("autoriser_outil", "  sem_search  ")
+	var liste: Array = n.get("outils_autorises")
+	if liste == null or not liste.has("sem_search"):
+		return "nom d outil non normalise (espaces)"
+	return ""
+'@
+
+Write-FileUtf8 "tests/net_peer_outils_test.gd" $NetPeerOutilsTest
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_notifykit.ps1 (contenu byte-exact, v6.42) ---
 # 4. verification du monolithe
-$AllScripts = @($NetChunker, $NetChunkerTest, $NetPeer, $NetTools, $EnetHub, $EnetHubTest, $ChunkTool, $ChunkToolTest, $NetHeartbeat, $NetHeartbeatTest, $RemoteJobs, $TestRemote, $NetToolsTest)
+$AllScripts = @($NetChunker, $NetChunkerTest, $NetPeer, $NetTools, $EnetHub, $EnetHubTest, $ChunkTool, $ChunkToolTest, $NetHeartbeat, $NetHeartbeatTest, $RemoteJobs, $TestRemote, $NetToolsTest, $NetPeerOutilsTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count

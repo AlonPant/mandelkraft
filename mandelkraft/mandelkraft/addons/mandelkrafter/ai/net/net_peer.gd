@@ -208,6 +208,18 @@ func request_tool(tag: String, outil: String, args: Dictionary) -> Dictionary:
 	out["ok"] = true
 	return out
 
+func autoriser_outil(nom: String) -> int:
+	## cote serveur : ajoute un outil a la liste blanche (deduplique,
+	## plafond 64) et resynchronise outils_autorises. rend le nombre
+	## d outils autorises. l interface appelle cette methode (commande
+	## /net outil <nom>), jamais la liste directement.
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+		_outils.set("autorises", outils_autorises)
+	var n: int = int(_outils.call("autoriser", str(nom)))
+	outils_autorises = _outils.get("autorises")
+	return n
+
 # --- connexions -------------------------------------------------------------
 
 func _on_peer_connected(id: int) -> void:

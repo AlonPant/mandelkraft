@@ -113,85 +113,85 @@ build_mandelkraft_netdrillkit.ps1 : lignes 50933 a 51359 (v1.5 - NetDrill - 1 TO
 build_mandelkraft_netfaultkit.ps1 : lignes 51361 a 52973
 build_mandelkraft_netgaugekit.ps1 : lignes 52975 a 53537
 build_mandelkraft_netisolationkit.ps1 : lignes 53539 a 53771
-build_mandelkraft_netkit.ps1 : lignes 53773 a 55661
-build_mandelkraft_netmockkit.ps1 : lignes 55663 a 56053
-build_mandelkraft_netprofilekit.ps1 : lignes 56055 a 56917
-build_mandelkraft_netsimkit.ps1 : lignes 56919 a 57309
-build_mandelkraft_netthrottlekit.ps1 : lignes 57311 a 57701
-build_mandelkraft_nettracekit.ps1 : lignes 57703 a 58266
-build_mandelkraft_netwallkit.ps1 : lignes 58268 a 58580
-build_mandelkraft_nextgenkit.ps1 : lignes 58582 a 59115
-build_mandelkraft_nextstepskit.ps1 : lignes 59117 a 59543 (v1.5 - NextSteps - 1 TOOL(s))
-build_mandelkraft_ngramkit.ps1 : lignes 59545 a 59725 (v1.0 - N-GRAMMES - 2 TOOL(s))
-build_mandelkraft_niaoulidrillkit.ps1 : lignes 59727 a 60240
-build_mandelkraft_niaoulifoldkit.ps1 : lignes 60242 a 60755
-build_mandelkraft_niaouligatekit.ps1 : lignes 60757 a 61270
-build_mandelkraft_niaouliguardkit.ps1 : lignes 61272 a 61785
-build_mandelkraft_niaouliledgerkit.ps1 : lignes 61787 a 62300
-build_mandelkraft_niaoulilogkit.ps1 : lignes 62302 a 62815
-build_mandelkraft_niaoulimarkkit.ps1 : lignes 62817 a 63330
-build_mandelkraft_niaoulipickkit.ps1 : lignes 63332 a 63845
-build_mandelkraft_niaouliplankkit.ps1 : lignes 63847 a 64360
-build_mandelkraft_niaoulisealkit.ps1 : lignes 64362 a 64875
-build_mandelkraft_nickeldrillkit.ps1 : lignes 64877 a 65390
-build_mandelkraft_nickelfoldkit.ps1 : lignes 65392 a 65905
-build_mandelkraft_nickelgatekit.ps1 : lignes 65907 a 66420
-build_mandelkraft_nickelguardkit.ps1 : lignes 66422 a 66935
-build_mandelkraft_nickelledgerkit.ps1 : lignes 66937 a 67450
-build_mandelkraft_nickellogkit.ps1 : lignes 67452 a 67965
-build_mandelkraft_nickelmarkkit.ps1 : lignes 67967 a 68480
-build_mandelkraft_nickelpickkit.ps1 : lignes 68482 a 68995
-build_mandelkraft_nickelplankkit.ps1 : lignes 68997 a 69510
-build_mandelkraft_nickelsealkit.ps1 : lignes 69512 a 70025
-build_mandelkraft_nigelledrillkit.ps1 : lignes 70027 a 70463
-build_mandelkraft_nigellefoldkit.ps1 : lignes 70465 a 70901
-build_mandelkraft_nigellegatekit.ps1 : lignes 70903 a 71339
-build_mandelkraft_nigelleguardkit.ps1 : lignes 71341 a 71777
-build_mandelkraft_nigelleledgerkit.ps1 : lignes 71779 a 72215
-build_mandelkraft_nigellelogkit.ps1 : lignes 72217 a 72653
-build_mandelkraft_nigellemarkkit.ps1 : lignes 72655 a 73091
-build_mandelkraft_nigellepickkit.ps1 : lignes 73093 a 73529
-build_mandelkraft_nigelleplankkit.ps1 : lignes 73531 a 73967
-build_mandelkraft_nigellesealkit.ps1 : lignes 73969 a 74405
-build_mandelkraft_nightgridkit.ps1 : lignes 74407 a 74716
-build_mandelkraft_nightingaledrillkit.ps1 : lignes 74718 a 75230
-build_mandelkraft_nightingalefoldkit.ps1 : lignes 75232 a 75744
-build_mandelkraft_nightingalegatekit.ps1 : lignes 75746 a 76258
-build_mandelkraft_nightingaleguardkit.ps1 : lignes 76260 a 76772
-build_mandelkraft_nightingaleledgerkit.ps1 : lignes 76774 a 77286
-build_mandelkraft_nightingalelogkit.ps1 : lignes 77288 a 77800
-build_mandelkraft_nightingalemarkkit.ps1 : lignes 77802 a 78314
-build_mandelkraft_nightingalepickkit.ps1 : lignes 78316 a 78828
-build_mandelkraft_nightingaleplankkit.ps1 : lignes 78830 a 79342
-build_mandelkraft_nightingalesealkit.ps1 : lignes 79344 a 79856
-build_mandelkraft_nightlykit.ps1 : lignes 79858 a 80248
-build_mandelkraft_nightreportkit.ps1 : lignes 80250 a 80639
-build_mandelkraft_nightwindowkit.ps1 : lignes 80641 a 80889 (v1.4 - NIGHTWINDOW - 1 TOOL(s))
-build_mandelkraft_nitratedrillkit.ps1 : lignes 80891 a 81404
-build_mandelkraft_nitratefoldkit.ps1 : lignes 81406 a 81919
-build_mandelkraft_nitrategatekit.ps1 : lignes 81921 a 82434
-build_mandelkraft_nitrateguardkit.ps1 : lignes 82436 a 82949
-build_mandelkraft_nitrateledgerkit.ps1 : lignes 82951 a 83464
-build_mandelkraft_nitratelogkit.ps1 : lignes 83466 a 83979
-build_mandelkraft_nitratemarkkit.ps1 : lignes 83981 a 84494
-build_mandelkraft_nitratepickkit.ps1 : lignes 84496 a 85009
-build_mandelkraft_nitrateplankkit.ps1 : lignes 85011 a 85524
-build_mandelkraft_nitratesealkit.ps1 : lignes 85526 a 86039
-build_mandelkraft_noctdrillkit.ps1 : lignes 86041 a 86477
-build_mandelkraft_noctfoldkit.ps1 : lignes 86479 a 86915
-build_mandelkraft_noctgatekit.ps1 : lignes 86917 a 87353
-build_mandelkraft_noctguardkit.ps1 : lignes 87355 a 87791
-build_mandelkraft_noctledgerkit.ps1 : lignes 87793 a 88229
-build_mandelkraft_noctlogkit.ps1 : lignes 88231 a 88667
-build_mandelkraft_noctmarkkit.ps1 : lignes 88669 a 89105
-build_mandelkraft_noctpickkit.ps1 : lignes 89107 a 89543
-build_mandelkraft_noctplankkit.ps1 : lignes 89545 a 89981
-build_mandelkraft_noctsealkit.ps1 : lignes 89983 a 90419
-build_mandelkraft_nocturnebandekit.ps1 : lignes 90421 a 90854
-build_mandelkraft_nocturneherbuekit.ps1 : lignes 90856 a 91289
-build_mandelkraft_nocturnejetkit.ps1 : lignes 91291 a 91724
-build_mandelkraft_nocturnemesurekit.ps1 : lignes 91726 a 92159
-build_mandelkraft_nocturnemottekit.ps1 : lignes 92161 a 92594
+build_mandelkraft_netkit.ps1 : lignes 53773 a 55726
+build_mandelkraft_netmockkit.ps1 : lignes 55728 a 56118
+build_mandelkraft_netprofilekit.ps1 : lignes 56120 a 56982
+build_mandelkraft_netsimkit.ps1 : lignes 56984 a 57374
+build_mandelkraft_netthrottlekit.ps1 : lignes 57376 a 57766
+build_mandelkraft_nettracekit.ps1 : lignes 57768 a 58331
+build_mandelkraft_netwallkit.ps1 : lignes 58333 a 58645
+build_mandelkraft_nextgenkit.ps1 : lignes 58647 a 59180
+build_mandelkraft_nextstepskit.ps1 : lignes 59182 a 59608 (v1.5 - NextSteps - 1 TOOL(s))
+build_mandelkraft_ngramkit.ps1 : lignes 59610 a 59790 (v1.0 - N-GRAMMES - 2 TOOL(s))
+build_mandelkraft_niaoulidrillkit.ps1 : lignes 59792 a 60305
+build_mandelkraft_niaoulifoldkit.ps1 : lignes 60307 a 60820
+build_mandelkraft_niaouligatekit.ps1 : lignes 60822 a 61335
+build_mandelkraft_niaouliguardkit.ps1 : lignes 61337 a 61850
+build_mandelkraft_niaouliledgerkit.ps1 : lignes 61852 a 62365
+build_mandelkraft_niaoulilogkit.ps1 : lignes 62367 a 62880
+build_mandelkraft_niaoulimarkkit.ps1 : lignes 62882 a 63395
+build_mandelkraft_niaoulipickkit.ps1 : lignes 63397 a 63910
+build_mandelkraft_niaouliplankkit.ps1 : lignes 63912 a 64425
+build_mandelkraft_niaoulisealkit.ps1 : lignes 64427 a 64940
+build_mandelkraft_nickeldrillkit.ps1 : lignes 64942 a 65455
+build_mandelkraft_nickelfoldkit.ps1 : lignes 65457 a 65970
+build_mandelkraft_nickelgatekit.ps1 : lignes 65972 a 66485
+build_mandelkraft_nickelguardkit.ps1 : lignes 66487 a 67000
+build_mandelkraft_nickelledgerkit.ps1 : lignes 67002 a 67515
+build_mandelkraft_nickellogkit.ps1 : lignes 67517 a 68030
+build_mandelkraft_nickelmarkkit.ps1 : lignes 68032 a 68545
+build_mandelkraft_nickelpickkit.ps1 : lignes 68547 a 69060
+build_mandelkraft_nickelplankkit.ps1 : lignes 69062 a 69575
+build_mandelkraft_nickelsealkit.ps1 : lignes 69577 a 70090
+build_mandelkraft_nigelledrillkit.ps1 : lignes 70092 a 70528
+build_mandelkraft_nigellefoldkit.ps1 : lignes 70530 a 70966
+build_mandelkraft_nigellegatekit.ps1 : lignes 70968 a 71404
+build_mandelkraft_nigelleguardkit.ps1 : lignes 71406 a 71842
+build_mandelkraft_nigelleledgerkit.ps1 : lignes 71844 a 72280
+build_mandelkraft_nigellelogkit.ps1 : lignes 72282 a 72718
+build_mandelkraft_nigellemarkkit.ps1 : lignes 72720 a 73156
+build_mandelkraft_nigellepickkit.ps1 : lignes 73158 a 73594
+build_mandelkraft_nigelleplankkit.ps1 : lignes 73596 a 74032
+build_mandelkraft_nigellesealkit.ps1 : lignes 74034 a 74470
+build_mandelkraft_nightgridkit.ps1 : lignes 74472 a 74781
+build_mandelkraft_nightingaledrillkit.ps1 : lignes 74783 a 75295
+build_mandelkraft_nightingalefoldkit.ps1 : lignes 75297 a 75809
+build_mandelkraft_nightingalegatekit.ps1 : lignes 75811 a 76323
+build_mandelkraft_nightingaleguardkit.ps1 : lignes 76325 a 76837
+build_mandelkraft_nightingaleledgerkit.ps1 : lignes 76839 a 77351
+build_mandelkraft_nightingalelogkit.ps1 : lignes 77353 a 77865
+build_mandelkraft_nightingalemarkkit.ps1 : lignes 77867 a 78379
+build_mandelkraft_nightingalepickkit.ps1 : lignes 78381 a 78893
+build_mandelkraft_nightingaleplankkit.ps1 : lignes 78895 a 79407
+build_mandelkraft_nightingalesealkit.ps1 : lignes 79409 a 79921
+build_mandelkraft_nightlykit.ps1 : lignes 79923 a 80313
+build_mandelkraft_nightreportkit.ps1 : lignes 80315 a 80704
+build_mandelkraft_nightwindowkit.ps1 : lignes 80706 a 80954 (v1.4 - NIGHTWINDOW - 1 TOOL(s))
+build_mandelkraft_nitratedrillkit.ps1 : lignes 80956 a 81469
+build_mandelkraft_nitratefoldkit.ps1 : lignes 81471 a 81984
+build_mandelkraft_nitrategatekit.ps1 : lignes 81986 a 82499
+build_mandelkraft_nitrateguardkit.ps1 : lignes 82501 a 83014
+build_mandelkraft_nitrateledgerkit.ps1 : lignes 83016 a 83529
+build_mandelkraft_nitratelogkit.ps1 : lignes 83531 a 84044
+build_mandelkraft_nitratemarkkit.ps1 : lignes 84046 a 84559
+build_mandelkraft_nitratepickkit.ps1 : lignes 84561 a 85074
+build_mandelkraft_nitrateplankkit.ps1 : lignes 85076 a 85589
+build_mandelkraft_nitratesealkit.ps1 : lignes 85591 a 86104
+build_mandelkraft_noctdrillkit.ps1 : lignes 86106 a 86542
+build_mandelkraft_noctfoldkit.ps1 : lignes 86544 a 86980
+build_mandelkraft_noctgatekit.ps1 : lignes 86982 a 87418
+build_mandelkraft_noctguardkit.ps1 : lignes 87420 a 87856
+build_mandelkraft_noctledgerkit.ps1 : lignes 87858 a 88294
+build_mandelkraft_noctlogkit.ps1 : lignes 88296 a 88732
+build_mandelkraft_noctmarkkit.ps1 : lignes 88734 a 89170
+build_mandelkraft_noctpickkit.ps1 : lignes 89172 a 89608
+build_mandelkraft_noctplankkit.ps1 : lignes 89610 a 90046
+build_mandelkraft_noctsealkit.ps1 : lignes 90048 a 90484
+build_mandelkraft_nocturnebandekit.ps1 : lignes 90486 a 90919
+build_mandelkraft_nocturneherbuekit.ps1 : lignes 90921 a 91354
+build_mandelkraft_nocturnejetkit.ps1 : lignes 91356 a 91789
+build_mandelkraft_nocturnemesurekit.ps1 : lignes 91791 a 92224
+build_mandelkraft_nocturnemottekit.ps1 : lignes 92226 a 92659
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -53772,6 +53772,9 @@ Write-Host "[NETISOLATIONKIT] v1-2 termine : module + test + verification OK - 1
 
 [START/build_mandelkraft_netkit.ps1]
 # ============================================================================
+#  v6.55 : ancrage production des TOOLs distants : NetPeer.autoriser_outil
+#  (deduplique et plafonne la liste blanche cote serveur) + tests
+#  net_peer_outils_test (dedup, plafond, synchro de la liste).
 #  v6.54 : capacites client liees au serveur : NetTools (execution de TOOLs distants, liste blanche, charge bornee) + branchement NetPeer (request_tool / rpc_tool_request / rpc_tool_result) ; test remote_jobs renomme remote_jobs_test (desormais lance par le banc).
 #  v6.53 : correction : patch project.godot : autoload EnetHub insere avec guillemets (la forme non quettee casse le parseur Godot) ; ancre elargie a la forme quotee de MissionControl (l ancre stricte ne matchait plus rien).
 #  v6.52 : correction : EnetHub : _on_serveur_perdu() connectee mais non declaree ; remise a zero complete ajoutee.
@@ -54180,6 +54183,18 @@ func request_tool(tag: String, outil: String, args: Dictionary) -> Dictionary:
 	rpc_id(SERVER_ID, "rpc_tool_request", t, o, args)
 	out["ok"] = true
 	return out
+
+func autoriser_outil(nom: String) -> int:
+	## cote serveur : ajoute un outil a la liste blanche (deduplique,
+	## plafond 64) et resynchronise outils_autorises. rend le nombre
+	## d outils autorises. l interface appelle cette methode (commande
+	## /net outil <nom>), jamais la liste directement.
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+		_outils.set("autorises", outils_autorises)
+	var n: int = int(_outils.call("autoriser", str(nom)))
+	outils_autorises = _outils.get("autorises")
+	return n
 
 # --- connexions -------------------------------------------------------------
 
@@ -54650,7 +54665,7 @@ func test_job_gardes() -> String:
 '@
 Write-FileUtf8 "tests/net_chunker_test.gd" $NetChunkerTest
 
-Write-Host "[NETKIT] Module pret v6.54 (net_chunker + net_peer + net_tools : outils distants + tests ; port 8080, authentification par jeton OU par compte multi-utilisateurs v6.28, transfert par blocs verifie, taches lourdes distantes branchees sur RemoteJobs, battement de coeur v6.20 ; comptes deplaces dans accountkit v6.31)." -ForegroundColor Green
+Write-Host "[NETKIT] Module pret v6.55 (net_chunker + net_peer + net_tools : outils distants, liste blanche pilotable par l interface, + tests ; port 8080, authentification par jeton OU par compte multi-utilisateurs v6.28, transfert par blocs verifie, taches lourdes distantes branchees sur RemoteJobs, battement de coeur v6.20 ; comptes deplaces dans accountkit v6.31)." -ForegroundColor Green
 
 
 # ============================================================================
@@ -55639,10 +55654,60 @@ func test_autoriser_dedup_plafond() -> String:
 '@
 
 Write-FileUtf8 "tests/net_tools_test.gd" $NetToolsTest
+
+# ---------------------------------------------------------------------------
+# 3 bis. tests/net_peer_outils_test.gd : liste blanche serveur de NetPeer
+# (autoriser_outil : deduplication, plafond, synchro). pur calcul, aucun
+# reseau reel.
+# ---------------------------------------------------------------------------
+$NetPeerOutilsTest = @'
+extends RefCounted
+
+## tests headless de NetPeer.autoriser_outil (liste blanche des TOOLs
+## distants cote serveur). aucun reseau reel : simple instance Node.
+
+func _pair() -> Node:
+	return load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+
+func test_dedup() -> String:
+	var n: Node = _pair()
+	var a: int = int(n.call("autoriser_outil", "sem_search"))
+	var b: int = int(n.call("autoriser_outil", "sem_search"))
+	if a != 1 or b != 1:
+		return "dedup : le meme outil a ete compte deux fois (" + str(a) + " puis " + str(b) + ")"
+	return ""
+
+func test_plafond() -> String:
+	var n: Node = _pair()
+	for i: int in range(100):
+		n.call("autoriser_outil", "outil_%d" % i)
+	var max_autorises: int = int(load("res://addons/mandelkrafter/ai/net/net_tools.gd").get("MAX_AUTORISES"))
+	if int(n.call("autoriser_outil", "autre")) > max_autorises:
+		return "plafond de la liste blanche depasse"
+	return ""
+
+func test_liste_synchronisee() -> String:
+	var n: Node = _pair()
+	n.call("autoriser_outil", "list_files")
+	var liste: Array = n.get("outils_autorises")
+	if liste == null or not liste.has("list_files"):
+		return "liste outils_autorises non synchronisee"
+	return ""
+
+func test_norme_nom() -> String:
+	var n: Node = _pair()
+	n.call("autoriser_outil", "  sem_search  ")
+	var liste: Array = n.get("outils_autorises")
+	if liste == null or not liste.has("sem_search"):
+		return "nom d outil non normalise (espaces)"
+	return ""
+'@
+
+Write-FileUtf8 "tests/net_peer_outils_test.gd" $NetPeerOutilsTest
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_notifykit.ps1 (contenu byte-exact, v6.42) ---
 # 4. verification du monolithe
-$AllScripts = @($NetChunker, $NetChunkerTest, $NetPeer, $NetTools, $EnetHub, $EnetHubTest, $ChunkTool, $ChunkToolTest, $NetHeartbeat, $NetHeartbeatTest, $RemoteJobs, $TestRemote, $NetToolsTest)
+$AllScripts = @($NetChunker, $NetChunkerTest, $NetPeer, $NetTools, $EnetHub, $EnetHubTest, $ChunkTool, $ChunkToolTest, $NetHeartbeat, $NetHeartbeatTest, $RemoteJobs, $TestRemote, $NetToolsTest, $NetPeerOutilsTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count
