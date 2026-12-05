@@ -1,0 +1,10 @@
+kit=13839
+ver=14838
+den=14000
+lot=1384.8
+volet=139
+nomkit=opalinegatekit
+gdb=opalinegate
+cls=OPALINEGATEKIT
+chemin=ia/opaline/opalinegate.gd
+resume=metier opalinegate : Opalines de pourpre : porte d acces avec erreurs explicites et reprise a la barre pour la famille opaline, acteur direct du volet 139.

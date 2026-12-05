@@ -1,0 +1,10 @@
+kit=13261
+ver=14260
+den=14000
+lot=1327
+volet=133
+nomkit=chrysoliteguardkit
+gdb=chrysoliteguard
+cls=CHRYSOLITEGUARDKIT
+chemin=ia/chrysolite/chrysoliteguard.gd
+resume=metier chrysoliteguard : Chrysolites de claustra : sentinelle a seuils avec reprise mesuree pour la famille chrysolite, acteur direct du volet 133.

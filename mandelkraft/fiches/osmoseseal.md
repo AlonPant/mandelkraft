@@ -1,0 +1,10 @@
+kit=13847
+ver=14846
+den=14000
+lot=1385.6
+volet=139
+nomkit=osmosesealkit
+gdb=osmoseseal
+cls=OSMOSESEALKIT
+chemin=ia/osmose/osmoseseal.gd
+resume=metier osmoseseal : Osmoses de presse : registre canonique signe pour la famille osmose, acteur direct du volet 139.

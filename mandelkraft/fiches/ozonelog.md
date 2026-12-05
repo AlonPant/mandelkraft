@@ -1,0 +1,10 @@
+kit=13858
+ver=14857
+den=14000
+lot=1386.7
+volet=139
+nomkit=ozonelogkit
+gdb=ozonelog
+cls=OZONELOGKIT
+chemin=ia/ozone/ozonelog.gd
+resume=metier ozonelog : Ozones de pupitre : journal avec rotation et lecture rejouable pour la famille ozone, acteur direct du volet 139.

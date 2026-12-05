@@ -1,0 +1,10 @@
+kit=13196
+ver=14195
+den=14000
+lot=1320.5
+volet=132
+nomkit=cachoufoldkit
+gdb=cachoufold
+cls=CACHOUFOLDKIT
+chemin=ia/cachou/cachoufold.gd
+resume=metier cachoufold : Cachous de camaieu : pliage de cas identiques avec consommation pour la famille cachou, acteur direct du volet 132.

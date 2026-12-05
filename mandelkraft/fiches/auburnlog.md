@@ -1,0 +1,10 @@
+kit=13149
+ver=14148
+den=14000
+lot=1315.8
+volet=132
+nomkit=auburnlogkit
+gdb=auburnlog
+cls=AUBURNLOGKIT
+chemin=ia/auburn/auburnlog.gd
+resume=metier auburnlog : Auburns de billot : journal avec rotation et lecture rejouable pour la famille auburn, acteur direct du volet 132.

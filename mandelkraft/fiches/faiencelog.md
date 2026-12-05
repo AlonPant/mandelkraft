@@ -1,0 +1,10 @@
+kit=13385
+ver=14384
+den=14000
+lot=1339.4
+volet=134
+nomkit=faiencelogkit
+gdb=faiencelog
+cls=FAIENCELOGKIT
+chemin=ia/faience/faiencelog.gd
+resume=metier faiencelog : Faiences de fourche : journal avec rotation et lecture rejouable pour la famille faience, acteur direct du volet 134.

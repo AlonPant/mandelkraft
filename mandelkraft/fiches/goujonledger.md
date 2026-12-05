@@ -1,0 +1,10 @@
+kit=13517
+ver=14516
+den=14000
+lot=1352.6
+volet=136
+nomkit=goujonledgerkit
+gdb=goujonledger
+cls=GOUJONLEDGERKIT
+chemin=ia/goujon/goujonledger.gd
+resume=metier goujonledger : Goujons de lavis : etat des evenements horodate pour la famille goujon, acteur direct du volet 136.

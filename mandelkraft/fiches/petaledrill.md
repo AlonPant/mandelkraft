@@ -1,0 +1,10 @@
+kit=13909
+ver=14908
+den=14000
+lot=1391.8
+volet=140
+nomkit=petaledrillkit
+gdb=petaledrill
+cls=PETALEDRILLKIT
+chemin=ia/petale/petaledrill.gd
+resume=metier petaledrill : Petales de sarcophage : exercice complet de bout en bout avec rapport pour la famille petale, acteur direct du volet 140.

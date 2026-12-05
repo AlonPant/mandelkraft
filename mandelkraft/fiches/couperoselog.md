@@ -1,0 +1,10 @@
+kit=13312
+ver=14311
+den=14000
+lot=1332.1
+volet=134
+nomkit=couperoselogkit
+gdb=couperoselog
+cls=COUPEROSELOGKIT
+chemin=ia/couperose/couperoselog.gd
+resume=metier couperoselog : Couperoses de cremon : journal avec rotation et lecture rejouable pour la famille couperose, acteur direct du volet 134.

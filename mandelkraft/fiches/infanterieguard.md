@@ -1,0 +1,10 @@
+kit=13034
+ver=14033
+den=14000
+lot=1304.3
+volet=131
+nomkit=infanterieguardkit
+gdb=infanterieguard
+cls=INFANTERIEGUARDKIT
+chemin=ia/infanterie/infanterieguard.gd
+resume=metier infanterieguard : Infanteries de potence : sentinelle a seuils avec reprise mesuree pour la famille infanterie, acteur direct du volet 131.

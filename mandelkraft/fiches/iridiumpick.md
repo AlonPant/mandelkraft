@@ -1,0 +1,10 @@
+kit=13595
+ver=14594
+den=14000
+lot=1360.4
+volet=136
+nomkit=iridiumpickkit
+gdb=iridiumpick
+cls=IRIDIUMPICKKIT
+chemin=ia/iridium/iridiumpick.gd
+resume=metier iridiumpick : Iridiums de molette : echantillonneur selectif pondere pour la famille iridium, acteur direct du volet 136.

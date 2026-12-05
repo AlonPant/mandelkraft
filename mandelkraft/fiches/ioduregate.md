@@ -1,0 +1,10 @@
+kit=13584
+ver=14583
+den=14000
+lot=1359.3
+volet=136
+nomkit=ioduregatekit
+gdb=ioduregate
+cls=IODUREGATEKIT
+chemin=ia/iodure/ioduregate.gd
+resume=metier ioduregate : Iodures de moire : porte d acces avec erreurs explicites et reprise a la barre pour la famille iodure, acteur direct du volet 136.

@@ -1,0 +1,10 @@
+kit=13800
+ver=14799
+den=14000
+lot=1380.9
+volet=138
+nomkit=nickeldrillkit
+gdb=nickeldrill
+cls=NICKELDRILLKIT
+chemin=ia/nickel/nickeldrill.gd
+resume=metier nickeldrill : Nickels de pochette : exercice complet de bout en bout avec rapport pour la famille nickel, acteur direct du volet 138.

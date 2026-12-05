@@ -1,0 +1,10 @@
+kit=13038
+ver=14037
+den=14000
+lot=1304.7
+volet=131
+nomkit=infanteriesealkit
+gdb=infanterieseal
+cls=INFANTERIESEALKIT
+chemin=ia/infanterie/infanterieseal.gd
+resume=metier infanterieseal : Infanteries de potence : registre canonique signe pour la famille infanterie, acteur direct du volet 131.

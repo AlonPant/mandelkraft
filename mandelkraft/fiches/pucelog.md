@@ -1,0 +1,10 @@
+kit=13985
+ver=14984
+den=14000
+lot=1399.4
+volet=140
+nomkit=pucelogkit
+gdb=pucelog
+cls=PUCELOGKIT
+chemin=ia/puce/pucelog.gd
+resume=metier pucelog : Puces de tenon : journal avec rotation et lecture rejouable pour la famille puce, acteur direct du volet 140.

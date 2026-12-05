@@ -1,0 +1,10 @@
+kit=13774
+ver=14773
+den=14000
+lot=1378.3
+volet=138
+nomkit=nacresealkit
+gdb=nacreseal
+cls=NACRESEALKIT
+chemin=ia/nacre/nacreseal.gd
+resume=metier nacreseal : Nacres de plateau : registre canonique signe pour la famille nacre, acteur direct du volet 138.

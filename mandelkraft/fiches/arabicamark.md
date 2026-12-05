@@ -1,0 +1,10 @@
+kit=13133
+ver=14132
+den=14000
+lot=1314.2
+volet=132
+nomkit=arabicamarkkit
+gdb=arabicamark
+cls=ARABICAMARKKIT
+chemin=ia/arabica/arabicamark.gd
+resume=metier arabicamark : Arabicas de billard : marqueur et recherche rapide par empreinte pour la famille arabica, acteur direct du volet 132.

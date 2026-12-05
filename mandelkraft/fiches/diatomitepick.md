@@ -1,0 +1,10 @@
+kit=13350
+ver=14349
+den=14000
+lot=1335.9
+volet=134
+nomkit=diatomitepickkit
+gdb=diatomitepick
+cls=DIATOMITEPICKKIT
+chemin=ia/diatomite/diatomitepick.gd
+resume=metier diatomitepick : Diatomites de cuve : echantillonneur selectif pondere pour la famille diatomite, acteur direct du volet 134.

@@ -1,0 +1,7 @@
+[DATEFMTKIT - integration v1.7 (fiche 1212, lot 122)]
+agentcorekit : dispatcher Nom == 'DATEFMTKIT' avec garde ResourceLoader.exists('ai/tools/date_fmt.gd')
+TOOL datefmt_set -> _h_set (mode add, plafond 256)
+TOOL datefmt_report -> _h_report
+cmdkit COMMANDS : /datefmtkit
+i18n fr/en : 2 cles 'DATEFMTKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

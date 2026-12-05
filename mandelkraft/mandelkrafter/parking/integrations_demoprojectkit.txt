@@ -1,0 +1,7 @@
+[DEMOPROJECTKIT - integration v1.7 (fiche 1277, lot 128)]
+agentcorekit : dispatcher Nom == 'DEMOPROJECTKIT' avec garde ResourceLoader.exists('ai/tools/demo_project.gd')
+TOOL demoproject_build -> _h_build (mode add, plafond 96)
+TOOL demoproject_report -> _h_report
+cmdkit COMMANDS : /demoprojectkit
+i18n fr/en : 2 cles 'DEMOPROJECTKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

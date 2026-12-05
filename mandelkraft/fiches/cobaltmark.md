@@ -1,0 +1,10 @@
+kit=13288
+ver=14287
+den=14000
+lot=1329.7
+volet=133
+nomkit=cobaltmarkkit
+gdb=cobaltmark
+cls=COBALTMARKKIT
+chemin=ia/cobalt/cobaltmark.gd
+resume=metier cobaltmark : Cobalts de clos : marqueur et recherche rapide par empreinte pour la famille cobalt, acteur direct du volet 133.

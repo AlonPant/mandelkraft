@@ -1,0 +1,10 @@
+kit=13226
+ver=14225
+den=14000
+lot=1323.5
+volet=133
+nomkit=cantalledgerkit
+gdb=cantalledger
+cls=CANTALLEDGERKIT
+chemin=ia/cantal/cantalledger.gd
+resume=metier cantalledger : Cantals de charpente : etat des evenements horodate pour la famille cantal, acteur direct du volet 133.

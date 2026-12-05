@@ -1,0 +1,10 @@
+kit=13882
+ver=14881
+den=14000
+lot=1389.1
+volet=139
+nomkit=pelerinplankkit
+gdb=pelerinplank
+cls=PELERINPLANKKIT
+chemin=ia/pelerin/pelerinplank.gd
+resume=metier pelerinplank : Pelerins de salon : cadre de resultats planifies et revus pour la famille pelerin, acteur direct du volet 139.

@@ -1,0 +1,10 @@
+kit=13543
+ver=14542
+den=14000
+lot=1355.2
+volet=136
+nomkit=helleboreguardkit
+gdb=helleboreguard
+cls=HELLEBOREGUARDKIT
+chemin=ia/hellebore/helleboreguard.gd
+resume=metier helleboreguard : Hellebores de lumiere : sentinelle a seuils avec reprise mesuree pour la famille hellebore, acteur direct du volet 136.

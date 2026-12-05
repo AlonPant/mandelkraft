@@ -1,0 +1,10 @@
+kit=13336
+ver=14335
+den=14000
+lot=1334.5
+volet=134
+nomkit=diabasedrillkit
+gdb=diabasedrill
+cls=DIABASEDRILLKIT
+chemin=ia/diabase/diabasedrill.gd
+resume=metier diabasedrill : Diabases de cuir : exercice complet de bout en bout avec rapport pour la famille diabase, acteur direct du volet 134.

@@ -1,0 +1,10 @@
+kit=13622
+ver=14621
+den=14000
+lot=1363.1
+volet=137
+nomkit=kerosenepickkit
+gdb=kerosenepick
+cls=KEROSENEPICKKIT
+chemin=ia/kerosene/kerosenepick.gd
+resume=metier kerosenepick : Kerosenes de moucharabieh : echantillonneur selectif pondere pour la famille kerosene, acteur direct du volet 137.

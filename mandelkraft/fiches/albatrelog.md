@@ -1,0 +1,10 @@
+kit=13103
+ver=14102
+den=14000
+lot=1311.2
+volet=132
+nomkit=albatrelogkit
+gdb=albatrelog
+cls=ALBATRELOGKIT
+chemin=ia/albatre/albatrelog.gd
+resume=metier albatrelog : Albatres de bain : journal avec rotation et lecture rejouable pour la famille albatre, acteur direct du volet 132.

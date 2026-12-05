@@ -1,0 +1,10 @@
+kit=13295
+ver=14294
+den=14000
+lot=1330.4
+volet=133
+nomkit=cochenillepickkit
+gdb=cochenillepick
+cls=COCHENILLEPICKKIT
+chemin=ia/cochenille/cochenillepick.gd
+resume=metier cochenillepick : Cochenilles de coffre : echantillonneur selectif pondere pour la famille cochenille, acteur direct du volet 133.

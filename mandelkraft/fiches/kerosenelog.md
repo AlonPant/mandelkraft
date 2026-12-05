@@ -1,0 +1,10 @@
+kit=13621
+ver=14620
+den=14000
+lot=1363
+volet=137
+nomkit=kerosenelogkit
+gdb=kerosenelog
+cls=KEROSENELOGKIT
+chemin=ia/kerosene/kerosenelog.gd
+resume=metier kerosenelog : Kerosenes de moucharabieh : journal avec rotation et lecture rejouable pour la famille kerosene, acteur direct du volet 137.

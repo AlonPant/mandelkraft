@@ -1,0 +1,10 @@
+kit=13032
+ver=14031
+den=14000
+lot=1304.1
+volet=131
+nomkit=infanteriefoldkit
+gdb=infanteriefold
+cls=INFANTERIEFOLDKIT
+chemin=ia/infanterie/infanteriefold.gd
+resume=metier infanteriefold : Infanteries de potence : pliage de cas identiques avec consommation pour la famille infanterie, acteur direct du volet 131.

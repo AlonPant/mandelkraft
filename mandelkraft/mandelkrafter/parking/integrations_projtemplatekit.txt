@@ -1,0 +1,7 @@
+[PROJTEMPLATEKIT - integration v1.7 (fiche 1271, lot 128)]
+agentcorekit : dispatcher Nom == 'PROJTEMPLATEKIT' avec garde ResourceLoader.exists('ai/tools/proj_template.gd')
+TOOL projtemplate_new -> _h_build (mode add, plafond 96)
+TOOL projtemplate_report -> _h_report
+cmdkit COMMANDS : /projtemplatekit
+i18n fr/en : 2 cles 'PROJTEMPLATEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

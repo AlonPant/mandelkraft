@@ -1,0 +1,10 @@
+kit=13920
+ver=14919
+den=14000
+lot=1392.9
+volet=140
+nomkit=petrolesealkit
+gdb=petroleseal
+cls=PETROLESEALKIT
+chemin=ia/petrole/petroleseal.gd
+resume=metier petroleseal : Petroles de sechoir : registre canonique signe pour la famille petrole, acteur direct du volet 140.

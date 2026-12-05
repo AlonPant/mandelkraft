@@ -1,0 +1,10 @@
+kit=13628
+ver=14627
+den=14000
+lot=1363.7
+volet=137
+nomkit=keroseneplankkit
+gdb=keroseneplank
+cls=KEROSENEPLANKKIT
+chemin=ia/kerosene/keroseneplank.gd
+resume=metier keroseneplank : Kerosenes de moucharabieh : cadre de resultats planifies et revus pour la famille kerosene, acteur direct du volet 137.

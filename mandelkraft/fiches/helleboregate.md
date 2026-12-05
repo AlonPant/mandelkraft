@@ -1,0 +1,10 @@
+kit=13548
+ver=14547
+den=14000
+lot=1355.7
+volet=136
+nomkit=helleboregatekit
+gdb=helleboregate
+cls=HELLEBOREGATEKIT
+chemin=ia/hellebore/helleboregate.gd
+resume=metier helleboregate : Hellebores de lumiere : porte d acces avec erreurs explicites et reprise a la barre pour la famille hellebore, acteur direct du volet 136.

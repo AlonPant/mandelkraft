@@ -1,0 +1,10 @@
+kit=13684
+ver=14683
+den=14000
+lot=1369.3
+volet=137
+nomkit=lycopodegatekit
+gdb=lycopodegate
+cls=LYCOPODEGATEKIT
+chemin=ia/lycopode/lycopodegate.gd
+resume=metier lycopodegate : Lycopodes de papier : porte d acces avec erreurs explicites et reprise a la barre pour la famille lycopode, acteur direct du volet 137.

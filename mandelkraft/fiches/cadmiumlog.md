@@ -1,0 +1,10 @@
+kit=13203
+ver=14202
+den=14000
+lot=1321.2
+volet=133
+nomkit=cadmiumlogkit
+gdb=cadmiumlog
+cls=CADMIUMLOGKIT
+chemin=ia/cadmium/cadmiumlog.gd
+resume=metier cadmiumlog : Cadmiums de canon : journal avec rotation et lecture rejouable pour la famille cadmium, acteur direct du volet 133.

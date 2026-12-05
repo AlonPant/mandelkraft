@@ -1,0 +1,10 @@
+kit=13185
+ver=14184
+den=14000
+lot=1319.4
+volet=132
+nomkit=brocatellelogkit
+gdb=brocatellelog
+cls=BROCATELLELOGKIT
+chemin=ia/brocatelle/brocatellelog.gd
+resume=metier brocatellelog : Brocatelles de calepin : journal avec rotation et lecture rejouable pour la famille brocatelle, acteur direct du volet 132.

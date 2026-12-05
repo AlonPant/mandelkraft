@@ -1,0 +1,10 @@
+kit=13329
+ver=14328
+den=14000
+lot=1333.8
+volet=134
+nomkit=cyanuresealkit
+gdb=cyanureseal
+cls=CYANURESEALKIT
+chemin=ia/cyanure/cyanureseal.gd
+resume=metier cyanureseal : Cyanures de crible : registre canonique signe pour la famille cyanure, acteur direct du volet 134.

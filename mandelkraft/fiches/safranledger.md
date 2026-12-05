@@ -1,0 +1,10 @@
+kit=14053
+ver=15052
+den=15000
+lot=1406.2
+volet=141
+nomkit=safranledgerkit
+gdb=safranledger
+cls=SAFRANLEDGERKIT
+chemin=ia/safran/safranledger.gd
+resume=metier safranledger : Safrans de trempe : etat des evenements horodate pour la famille safran, acteur direct du volet 141.

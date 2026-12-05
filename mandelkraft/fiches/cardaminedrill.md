@@ -1,0 +1,10 @@
+kit=13236
+ver=14235
+den=14000
+lot=1324.5
+volet=133
+nomkit=cardaminedrillkit
+gdb=cardaminedrill
+cls=CARDAMINEDRILLKIT
+chemin=ia/cardamine/cardaminedrill.gd
+resume=metier cardaminedrill : Cardamines de chaudron : exercice complet de bout en bout avec rapport pour la famille cardamine, acteur direct du volet 133.

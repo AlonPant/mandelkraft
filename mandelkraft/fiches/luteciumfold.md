@@ -1,0 +1,10 @@
+kit=13678
+ver=14677
+den=14000
+lot=1368.7
+volet=137
+nomkit=luteciumfoldkit
+gdb=luteciumfold
+cls=LUTECIUMFOLDKIT
+chemin=ia/lutecium/luteciumfold.gd
+resume=metier luteciumfold : Luteciums de panier : pliage de cas identiques avec consommation pour la famille lutecium, acteur direct du volet 137.

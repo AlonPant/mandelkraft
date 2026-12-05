@@ -1,0 +1,10 @@
+kit=13736
+ver=14735
+den=14000
+lot=1374.5
+volet=138
+nomkit=molybdenedrillkit
+gdb=molybdenedrill
+cls=MOLYBDENEDRILLKIT
+chemin=ia/molybdene/molybdenedrill.gd
+resume=metier molybdenedrill : Molybdenes de perche : exercice complet de bout en bout avec rapport pour la famille molybdene, acteur direct du volet 138.

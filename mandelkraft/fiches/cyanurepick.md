@@ -1,0 +1,10 @@
+kit=13322
+ver=14321
+den=14000
+lot=1333.1
+volet=134
+nomkit=cyanurepickkit
+gdb=cyanurepick
+cls=CYANUREPICKKIT
+chemin=ia/cyanure/cyanurepick.gd
+resume=metier cyanurepick : Cyanures de crible : echantillonneur selectif pondere pour la famille cyanure, acteur direct du volet 134.

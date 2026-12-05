@@ -1,0 +1,10 @@
+kit=13516
+ver=14515
+den=14000
+lot=1352.5
+volet=136
+nomkit=goujonguardkit
+gdb=goujonguard
+cls=GOUJONGUARDKIT
+chemin=ia/goujon/goujonguard.gd
+resume=metier goujonguard : Goujons de lavis : sentinelle a seuils avec reprise mesuree pour la famille goujon, acteur direct du volet 136.

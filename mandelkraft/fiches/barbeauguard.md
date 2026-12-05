@@ -1,0 +1,10 @@
+kit=13161
+ver=14160
+den=14000
+lot=1317
+volet=132
+nomkit=barbeauguardkit
+gdb=barbeauguard
+cls=BARBEAUGUARDKIT
+chemin=ia/barbeau/barbeauguard.gd
+resume=metier barbeauguard : Barbeaux de braise : sentinelle a seuils avec reprise mesuree pour la famille barbeau, acteur direct du volet 132.

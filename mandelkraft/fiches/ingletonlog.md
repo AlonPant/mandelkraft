@@ -1,0 +1,10 @@
+kit=13049
+ver=14048
+den=14000
+lot=1305.8
+volet=131
+nomkit=ingletonlogkit
+gdb=ingletonlog
+cls=INGLETONLOGKIT
+chemin=ia/ingleton/ingletonlog.gd
+resume=metier ingletonlog : Ingletons de pralin : journal avec rotation et lecture rejouable pour la famille ingleton, acteur direct du volet 131.

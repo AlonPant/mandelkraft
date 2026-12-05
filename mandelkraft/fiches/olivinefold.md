@@ -1,0 +1,10 @@
+kit=13814
+ver=14813
+den=14000
+lot=1382.3
+volet=139
+nomkit=olivinefoldkit
+gdb=olivinefold
+cls=OLIVINEFOLDKIT
+chemin=ia/olivine/olivinefold.gd
+resume=metier olivinefold : Olivines de poincon : pliage de cas identiques avec consommation pour la famille olivine, acteur direct du volet 139.

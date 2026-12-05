@@ -1,0 +1,10 @@
+kit=13615
+ver=14614
+den=14000
+lot=1362.4
+volet=137
+nomkit=jujubemarkkit
+gdb=jujubemark
+cls=JUJUBEMARKKIT
+chemin=ia/jujube/jujubemark.gd
+resume=metier jujubemark : Jujubes de mortaise : marqueur et recherche rapide par empreinte pour la famille jujube, acteur direct du volet 137.

@@ -1,0 +1,10 @@
+kit=14064
+ver=15063
+den=15000
+lot=1407.3
+volet=141
+nomkit=sarcloirplankkit
+gdb=sarcloirplank
+cls=SARCLOIRPLANKKIT
+chemin=ia/sarcloir/sarcloirplank.gd
+resume=metier sarcloirplank : Sarcloirs de trou : cadre de resultats planifies et revus pour la famille sarcloir, acteur direct du volet 141.

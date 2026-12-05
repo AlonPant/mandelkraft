@@ -1,0 +1,10 @@
+kit=13341
+ver=14340
+den=14000
+lot=1335
+volet=134
+nomkit=diatomitefoldkit
+gdb=diatomitefold
+cls=DIATOMITEFOLDKIT
+chemin=ia/diatomite/diatomitefold.gd
+resume=metier diatomitefold : Diatomites de cuve : pliage de cas identiques avec consommation pour la famille diatomite, acteur direct du volet 134.

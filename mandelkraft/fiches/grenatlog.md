@@ -1,0 +1,10 @@
+kit=13521
+ver=14520
+den=14000
+lot=1353
+volet=136
+nomkit=grenatlogkit
+gdb=grenatlog
+cls=GRENATLOGKIT
+chemin=ia/grenat/grenatlog.gd
+resume=metier grenatlog : Grenats de lavoir : journal avec rotation et lecture rejouable pour la famille grenat, acteur direct du volet 136.

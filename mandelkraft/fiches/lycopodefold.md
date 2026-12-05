@@ -1,0 +1,10 @@
+kit=13687
+ver=14686
+den=14000
+lot=1369.6
+volet=137
+nomkit=lycopodefoldkit
+gdb=lycopodefold
+cls=LYCOPODEFOLDKIT
+chemin=ia/lycopode/lycopodefold.gd
+resume=metier lycopodefold : Lycopodes de papier : pliage de cas identiques avec consommation pour la famille lycopode, acteur direct du volet 137.

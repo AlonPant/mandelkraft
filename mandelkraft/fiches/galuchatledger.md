@@ -1,0 +1,10 @@
+kit=13453
+ver=14452
+den=14000
+lot=1346.2
+volet=135
+nomkit=galuchatledgerkit
+gdb=galuchatledger
+cls=GALUCHATLEDGERKIT
+chemin=ia/galuchat/galuchatledger.gd
+resume=metier galuchatledger : Galuchats de gramme : etat des evenements horodate pour la famille galuchat, acteur direct du volet 135.

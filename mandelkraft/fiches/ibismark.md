@@ -1,0 +1,10 @@
+kit=13579
+ver=14578
+den=14000
+lot=1358.8
+volet=136
+nomkit=ibismarkkit
+gdb=ibismark
+cls=IBISMARKKIT
+chemin=ia/ibis/ibismark.gd
+resume=metier ibismark : Ibis de marbre : marqueur et recherche rapide par empreinte pour la famille ibis, acteur direct du volet 136.

@@ -1,0 +1,10 @@
+kit=13355
+ver=14354
+den=14000
+lot=1336.4
+volet=134
+nomkit=doleriteplankkit
+gdb=doleriteplank
+cls=DOLERITEPLANKKIT
+chemin=ia/dolerite/doleriteplank.gd
+resume=metier doleriteplank : Dolerites de flacon : cadre de resultats planifies et revus pour la famille dolerite, acteur direct du volet 134.

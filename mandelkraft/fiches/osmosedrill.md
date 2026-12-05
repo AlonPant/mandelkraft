@@ -1,0 +1,10 @@
+kit=13845
+ver=14844
+den=14000
+lot=1385.4
+volet=139
+nomkit=osmosedrillkit
+gdb=osmosedrill
+cls=OSMOSEDRILLKIT
+chemin=ia/osmose/osmosedrill.gd
+resume=metier osmosedrill : Osmoses de presse : exercice complet de bout en bout avec rapport pour la famille osmose, acteur direct du volet 139.

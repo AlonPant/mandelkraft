@@ -1,0 +1,10 @@
+kit=13900
+ver=14899
+den=14000
+lot=1390.9
+volet=139
+nomkit=peltredrillkit
+gdb=peltredrill
+cls=PELTREDRILLKIT
+chemin=ia/peltre/peltredrill.gd
+resume=metier peltredrill : Peltres de sapin : exercice complet de bout en bout avec rapport pour la famille peltre, acteur direct du volet 139.

@@ -1,0 +1,10 @@
+kit=13198
+ver=14197
+den=14000
+lot=1320.7
+volet=132
+nomkit=cachouguardkit
+gdb=cachouguard
+cls=CACHOUGUARDKIT
+chemin=ia/cachou/cachouguard.gd
+resume=metier cachouguard : Cachous de camaieu : sentinelle a seuils avec reprise mesuree pour la famille cachou, acteur direct du volet 132.

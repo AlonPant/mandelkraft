@@ -1,0 +1,10 @@
+kit=13090
+ver=14089
+den=14000
+lot=1309.9
+volet=131
+nomkit=lattesledgerkit
+gdb=lattesledger
+cls=LATTESLEDGERKIT
+chemin=ia/lattes/lattesledger.gd
+resume=metier lattesledger : Lattes de verger : etat des evenements horodate pour la famille lattes, acteur direct du volet 131.

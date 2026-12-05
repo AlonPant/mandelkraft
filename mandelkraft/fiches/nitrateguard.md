@@ -1,0 +1,10 @@
+kit=13807
+ver=14806
+den=14000
+lot=1381.6
+volet=139
+nomkit=nitrateguardkit
+gdb=nitrateguard
+cls=NITRATEGUARDKIT
+chemin=ia/nitrate/nitrateguard.gd
+resume=metier nitrateguard : Nitrates de poele : sentinelle a seuils avec reprise mesuree pour la famille nitrate, acteur direct du volet 139.

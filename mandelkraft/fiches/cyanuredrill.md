@@ -1,0 +1,10 @@
+kit=13327
+ver=14326
+den=14000
+lot=1333.6
+volet=134
+nomkit=cyanuredrillkit
+gdb=cyanuredrill
+cls=CYANUREDRILLKIT
+chemin=ia/cyanure/cyanuredrill.gd
+resume=metier cyanuredrill : Cyanures de crible : exercice complet de bout en bout avec rapport pour la famille cyanure, acteur direct du volet 134.

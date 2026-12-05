@@ -1,0 +1,10 @@
+kit=13413
+ver=14412
+den=14000
+lot=1342.2
+volet=135
+nomkit=frittepickkit
+gdb=frittepick
+cls=FRITTEPICKKIT
+chemin=ia/fritte/frittepick.gd
+resume=metier frittepick : Frittes de gamboge : echantillonneur selectif pondere pour la famille fritte, acteur direct du volet 135.

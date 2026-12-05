@@ -1,0 +1,10 @@
+kit=13493
+ver=14492
+den=14000
+lot=1350.2
+volet=135
+nomkit=goitregatekit
+gdb=goitregate
+cls=GOITREGATEKIT
+chemin=ia/goitre/goitregate.gd
+resume=metier goitregate : Goitres de lampe : porte d acces avec erreurs explicites et reprise a la barre pour la famille goitre, acteur direct du volet 135.

@@ -1,0 +1,10 @@
+kit=13150
+ver=14149
+den=14000
+lot=1315.9
+volet=132
+nomkit=auburnpickkit
+gdb=auburnpick
+cls=AUBURNPICKKIT
+chemin=ia/auburn/auburnpick.gd
+resume=metier auburnpick : Auburns de billot : echantillonneur selectif pondere pour la famille auburn, acteur direct du volet 132.

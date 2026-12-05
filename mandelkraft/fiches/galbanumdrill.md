@@ -1,0 +1,10 @@
+kit=13445
+ver=14444
+den=14000
+lot=1345.4
+volet=135
+nomkit=galbanumdrillkit
+gdb=galbanumdrill
+cls=GALBANUMDRILLKIT
+chemin=ia/galbanum/galbanumdrill.gd
+resume=metier galbanumdrill : Galbanums de gouache : exercice complet de bout en bout avec rapport pour la famille galbanum, acteur direct du volet 135.

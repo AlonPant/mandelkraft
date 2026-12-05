@@ -1,0 +1,10 @@
+kit=13655
+ver=14654
+den=14000
+lot=1366.4
+volet=137
+nomkit=limailleplankkit
+gdb=limailleplank
+cls=LIMAILLEPLANKKIT
+chemin=ia/limaille/limailleplank.gd
+resume=metier limailleplank : Limailles de niche : cadre de resultats planifies et revus pour la famille limaille, acteur direct du volet 137.

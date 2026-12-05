@@ -1,0 +1,10 @@
+kit=13686
+ver=14685
+den=14000
+lot=1369.5
+volet=137
+nomkit=lycopodepickkit
+gdb=lycopodepick
+cls=LYCOPODEPICKKIT
+chemin=ia/lycopode/lycopodepick.gd
+resume=metier lycopodepick : Lycopodes de papier : echantillonneur selectif pondere pour la famille lycopode, acteur direct du volet 137.

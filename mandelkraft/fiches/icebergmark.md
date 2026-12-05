@@ -1,0 +1,10 @@
+kit=13006
+ver=14005
+den=14000
+lot=1301.5
+volet=131
+nomkit=icebergmarkkit
+gdb=icebergmark
+cls=ICEBERGMARKKIT
+chemin=ia/iceberg/icebergmark.gd
+resume=metier icebergmark : Icebergs de piton : marqueur et recherche rapide par empreinte pour la famille iceberg, acteur direct du volet 131.

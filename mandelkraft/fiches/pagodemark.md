@@ -1,0 +1,10 @@
+kit=13870
+ver=14869
+den=14000
+lot=1387.9
+volet=139
+nomkit=pagodemarkkit
+gdb=pagodemark
+cls=PAGODEMARKKIT
+chemin=ia/pagode/pagodemark.gd
+resume=metier pagodemark : Pagodes de rasoir : marqueur et recherche rapide par empreinte pour la famille pagode, acteur direct du volet 139.

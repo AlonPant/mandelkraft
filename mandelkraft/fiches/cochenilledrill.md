@@ -1,0 +1,10 @@
+kit=13300
+ver=14299
+den=14000
+lot=1330.9
+volet=133
+nomkit=cochenilledrillkit
+gdb=cochenilledrill
+cls=COCHENILLEDRILLKIT
+chemin=ia/cochenille/cochenilledrill.gd
+resume=metier cochenilledrill : Cochenilles de coffre : exercice complet de bout en bout avec rapport pour la famille cochenille, acteur direct du volet 133.

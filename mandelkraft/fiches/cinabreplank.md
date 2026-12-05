@@ -1,0 +1,10 @@
+kit=13273
+ver=14272
+den=14000
+lot=1328.2
+volet=133
+nomkit=cinabreplankkit
+gdb=cinabreplank
+cls=CINABREPLANKKIT
+chemin=ia/cinabre/cinabreplank.gd
+resume=metier cinabreplank : Cinabres de clavier : cadre de resultats planifies et revus pour la famille cinabre, acteur direct du volet 133.

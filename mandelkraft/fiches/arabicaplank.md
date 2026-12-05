@@ -1,0 +1,10 @@
+kit=13137
+ver=14136
+den=14000
+lot=1314.6
+volet=132
+nomkit=arabicaplankkit
+gdb=arabicaplank
+cls=ARABICAPLANKKIT
+chemin=ia/arabica/arabicaplank.gd
+resume=metier arabicaplank : Arabicas de billard : cadre de resultats planifies et revus pour la famille arabica, acteur direct du volet 132.

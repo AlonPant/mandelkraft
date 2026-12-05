@@ -1,0 +1,10 @@
+kit=13706
+ver=14705
+den=14000
+lot=1371.5
+volet=138
+nomkit=marcassitemarkkit
+gdb=marcassitemark
+cls=MARCASSITEMARKKIT
+chemin=ia/marcassite/marcassitemark.gd
+resume=metier marcassitemark : Marcassites de parquet : marqueur et recherche rapide par empreinte pour la famille marcassite, acteur direct du volet 138.

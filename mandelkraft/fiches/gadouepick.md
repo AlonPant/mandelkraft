@@ -1,0 +1,10 @@
+kit=13422
+ver=14421
+den=14000
+lot=1343.1
+volet=135
+nomkit=gadouepickkit
+gdb=gadouepick
+cls=GADOUEPICKKIT
+chemin=ia/gadoue/gadouepick.gd
+resume=metier gadouepick : Gadoues de girouette : echantillonneur selectif pondere pour la famille gadoue, acteur direct du volet 135.

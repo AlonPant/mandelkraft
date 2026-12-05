@@ -1,0 +1,10 @@
+kit=14098
+ver=15097
+den=15000
+lot=1410.7
+volet=141
+nomkit=sculpteurguardkit
+gdb=sculpteurguard
+cls=SCULPTEURGUARDKIT
+chemin=ia/sculpteur/sculpteurguard.gd
+resume=metier sculpteurguard : Sculpteurs de vitrail : sentinelle a seuils avec reprise mesuree pour la famille sculpteur, acteur direct du volet 141.

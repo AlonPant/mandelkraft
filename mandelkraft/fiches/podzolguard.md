@@ -1,0 +1,10 @@
+kit=13952
+ver=14951
+den=14000
+lot=1396.1
+volet=140
+nomkit=podzolguardkit
+gdb=podzolguard
+cls=PODZOLGUARDKIT
+chemin=ia/podzol/podzolguard.gd
+resume=metier podzolguard : Podzols de tablier : sentinelle a seuils avec reprise mesuree pour la famille podzol, acteur direct du volet 140.

@@ -1,0 +1,10 @@
+kit=13397
+ver=14396
+den=14000
+lot=1340.6
+volet=134
+nomkit=filigranemarkkit
+gdb=filigranemark
+cls=FILIGRANEMARKKIT
+chemin=ia/filigrane/filigranemark.gd
+resume=metier filigranemark : Filigranes de fournaise : marqueur et recherche rapide par empreinte pour la famille filigrane, acteur direct du volet 134.

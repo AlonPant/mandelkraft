@@ -1,0 +1,10 @@
+kit=13139
+ver=14138
+den=14000
+lot=1314.8
+volet=132
+nomkit=arabicagatekit
+gdb=arabicagate
+cls=ARABICAGATEKIT
+chemin=ia/arabica/arabicagate.gd
+resume=metier arabicagate : Arabicas de billard : porte d acces avec erreurs explicites et reprise a la barre pour la famille arabica, acteur direct du volet 132.

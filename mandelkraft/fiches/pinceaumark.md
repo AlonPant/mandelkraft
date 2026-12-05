@@ -1,0 +1,4 @@
+kit pinceaumarkkit volet 66 lot 656
+resume : metier pinceaumark : balises boniment : balises D  : pinceauguards. balise pluriel sur pinceaux de gouache
+chemin : ia/vue/pinceaumark.gd
+version : 7550

@@ -1,0 +1,10 @@
+kit=13982
+ver=14981
+den=14000
+lot=1399.1
+volet=140
+nomkit=puceplankkit
+gdb=puceplank
+cls=PUCEPLANKKIT
+chemin=ia/puce/puceplank.gd
+resume=metier puceplank : Puces de tenon : cadre de resultats planifies et revus pour la famille puce, acteur direct du volet 140.

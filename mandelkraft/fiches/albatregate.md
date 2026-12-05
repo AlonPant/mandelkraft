@@ -1,0 +1,10 @@
+kit=13102
+ver=14101
+den=14000
+lot=1311.1
+volet=132
+nomkit=albatregatekit
+gdb=albatregate
+cls=ALBATREGATEKIT
+chemin=ia/albatre/albatregate.gd
+resume=metier albatregate : Albatres de bain : porte d acces avec erreurs explicites et reprise a la barre pour la famille albatre, acteur direct du volet 132.

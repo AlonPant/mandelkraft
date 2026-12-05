@@ -1,0 +1,10 @@
+kit=13812
+ver=14811
+den=14000
+lot=1382.1
+volet=139
+nomkit=olivinelogkit
+gdb=olivinelog
+cls=OLIVINELOGKIT
+chemin=ia/olivine/olivinelog.gd
+resume=metier olivinelog : Olivines de poincon : journal avec rotation et lecture rejouable pour la famille olivine, acteur direct du volet 139.

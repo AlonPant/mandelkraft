@@ -1,0 +1,10 @@
+kit=13976
+ver=14975
+den=14000
+lot=1398.5
+volet=140
+nomkit=potasselogkit
+gdb=potasselog
+cls=POTASSELOGKIT
+chemin=ia/potasse/potasselog.gd
+resume=metier potasselog : Potasses de tasseau : journal avec rotation et lecture rejouable pour la famille potasse, acteur direct du volet 140.

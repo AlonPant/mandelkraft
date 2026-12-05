@@ -1,0 +1,10 @@
+kit=14081
+ver=15080
+den=15000
+lot=1409
+volet=141
+nomkit=scarabeedrillkit
+gdb=scarabeedrill
+cls=SCARABEEDRILLKIT
+chemin=ia/scarabee/scarabeedrill.gd
+resume=metier scarabeedrill : Scarabees de vigne : exercice complet de bout en bout avec rapport pour la famille scarabee, acteur direct du volet 141.

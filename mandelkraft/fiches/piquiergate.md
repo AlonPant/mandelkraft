@@ -1,0 +1,10 @@
+kit=13930
+ver=14929
+den=14000
+lot=1393.9
+volet=140
+nomkit=piquiergatekit
+gdb=piquiergate
+cls=PIQUIERGATEKIT
+chemin=ia/piquier/piquiergate.gd
+resume=metier piquiergate : Piquiers de silo : porte d acces avec erreurs explicites et reprise a la barre pour la famille piquier, acteur direct du volet 140.

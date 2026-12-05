@@ -1,0 +1,10 @@
+kit=13216
+ver=14215
+den=14000
+lot=1322.5
+volet=133
+nomkit=calamiteguardkit
+gdb=calamiteguard
+cls=CALAMITEGUARDKIT
+chemin=ia/calamite/calamiteguard.gd
+resume=metier calamiteguard : Calamites de chariot : sentinelle a seuils avec reprise mesuree pour la famille calamite, acteur direct du volet 133.

@@ -1,0 +1,10 @@
+kit=13390
+ver=14389
+den=14000
+lot=1339.9
+volet=134
+nomkit=faienceledgerkit
+gdb=faienceledger
+cls=FAIENCELEDGERKIT
+chemin=ia/faience/faienceledger.gd
+resume=metier faienceledger : Faiences de fourche : etat des evenements horodate pour la famille faience, acteur direct du volet 134.

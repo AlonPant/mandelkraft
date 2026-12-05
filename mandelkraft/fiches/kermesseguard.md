@@ -1,0 +1,4 @@
+kit kermesseguardkit volet 80 lot 798
+resume : metier kermesseguard : Jaseurs de bosquet : sentinelle a seuils avec reprise mesuree pour la famille kermesse, acteur direct du volet 80
+chemin : ia/kermesse/kermesseguard.gd
+version : 8979

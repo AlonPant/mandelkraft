@@ -1,0 +1,10 @@
+kit=13532
+ver=14531
+den=14000
+lot=1354.1
+volet=136
+nomkit=griffurefoldkit
+gdb=griffurefold
+cls=GRIFFUREFOLDKIT
+chemin=ia/griffure/griffurefold.gd
+resume=metier griffurefold : Griffures de liege : pliage de cas identiques avec consommation pour la famille griffure, acteur direct du volet 136.

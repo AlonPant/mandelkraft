@@ -1,0 +1,10 @@
+kit=13904
+ver=14903
+den=14000
+lot=1391.3
+volet=140
+nomkit=petalepickkit
+gdb=petalepick
+cls=PETALEPICKKIT
+chemin=ia/petale/petalepick.gd
+resume=metier petalepick : Petales de sarcophage : echantillonneur selectif pondere pour la famille petale, acteur direct du volet 140.

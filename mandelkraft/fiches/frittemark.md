@@ -1,0 +1,10 @@
+kit=13415
+ver=14414
+den=14000
+lot=1342.4
+volet=135
+nomkit=frittemarkkit
+gdb=frittemark
+cls=FRITTEMARKKIT
+chemin=ia/fritte/frittemark.gd
+resume=metier frittemark : Frittes de gamboge : marqueur et recherche rapide par empreinte pour la famille fritte, acteur direct du volet 135.

@@ -1,0 +1,10 @@
+kit=13340
+ver=14339
+den=14000
+lot=1334.9
+volet=134
+nomkit=diabaselogkit
+gdb=diabaselog
+cls=DIABASELOGKIT
+chemin=ia/diabase/diabaselog.gd
+resume=metier diabaselog : Diabases de cuir : journal avec rotation et lecture rejouable pour la famille diabase, acteur direct du volet 134.

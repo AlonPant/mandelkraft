@@ -1,0 +1,10 @@
+kit=13387
+ver=14386
+den=14000
+lot=1339.6
+volet=134
+nomkit=faiencefoldkit
+gdb=faiencefold
+cls=FAIENCEFOLDKIT
+chemin=ia/faience/faiencefold.gd
+resume=metier faiencefold : Faiences de fourche : pliage de cas identiques avec consommation pour la famille faience, acteur direct du volet 134.

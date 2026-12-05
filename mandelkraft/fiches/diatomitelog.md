@@ -1,0 +1,10 @@
+kit=13349
+ver=14348
+den=14000
+lot=1335.8
+volet=134
+nomkit=diatomitelogkit
+gdb=diatomitelog
+cls=DIATOMITELOGKIT
+chemin=ia/diatomite/diatomitelog.gd
+resume=metier diatomitelog : Diatomites de cuve : journal avec rotation et lecture rejouable pour la famille diatomite, acteur direct du volet 134.

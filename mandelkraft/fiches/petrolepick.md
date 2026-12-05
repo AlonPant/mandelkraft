@@ -1,0 +1,10 @@
+kit=13913
+ver=14912
+den=14000
+lot=1392.2
+volet=140
+nomkit=petrolepickkit
+gdb=petrolepick
+cls=PETROLEPICKKIT
+chemin=ia/petrole/petrolepick.gd
+resume=metier petrolepick : Petroles de sechoir : echantillonneur selectif pondere pour la famille petrole, acteur direct du volet 140.

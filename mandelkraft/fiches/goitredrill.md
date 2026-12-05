@@ -1,0 +1,10 @@
+kit=13500
+ver=14499
+den=14000
+lot=1350.9
+volet=135
+nomkit=goitredrillkit
+gdb=goitredrill
+cls=GOITREDRILLKIT
+chemin=ia/goitre/goitredrill.gd
+resume=metier goitredrill : Goitres de lampe : exercice complet de bout en bout avec rapport pour la famille goitre, acteur direct du volet 135.

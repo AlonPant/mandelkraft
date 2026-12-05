@@ -1,0 +1,10 @@
+kit=13663
+ver=14662
+den=14000
+lot=1367.2
+volet=137
+nomkit=linairedrillkit
+gdb=linairedrill
+cls=LINAIREDRILLKIT
+chemin=ia/linaire/linairedrill.gd
+resume=metier linairedrill : Linaires de niveau : exercice complet de bout en bout avec rapport pour la famille linaire, acteur direct du volet 137.

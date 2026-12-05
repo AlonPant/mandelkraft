@@ -1,0 +1,10 @@
+kit=14082
+ver=15081
+den=15000
+lot=1409.1
+volet=141
+nomkit=scarabeeplankkit
+gdb=scarabeeplank
+cls=SCARABEEPLANKKIT
+chemin=ia/scarabee/scarabeeplank.gd
+resume=metier scarabeeplank : Scarabees de vigne : cadre de resultats planifies et revus pour la famille scarabee, acteur direct du volet 141.

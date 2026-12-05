@@ -1,0 +1,10 @@
+kit=13073
+ver=14072
+den=14000
+lot=1308.2
+volet=131
+nomkit=laitonplankkit
+gdb=laitonplank
+cls=LAITONPLANKKIT
+chemin=ia/laiton/laitonplank.gd
+resume=metier laitonplank : Laitons de rocade : cadre de resultats planifies et revus pour la famille laiton, acteur direct du volet 131.

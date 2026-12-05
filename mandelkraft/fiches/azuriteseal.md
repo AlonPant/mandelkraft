@@ -1,0 +1,10 @@
+kit=13156
+ver=14155
+den=14000
+lot=1316.5
+volet=132
+nomkit=azuritesealkit
+gdb=azuriteseal
+cls=AZURITESEALKIT
+chemin=ia/azurite/azuriteseal.gd
+resume=metier azuriteseal : Azurites de boisseau : registre canonique signe pour la famille azurite, acteur direct du volet 132.

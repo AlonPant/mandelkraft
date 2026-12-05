@@ -1,0 +1,10 @@
+kit=13745
+ver=14744
+den=14000
+lot=1375.4
+volet=138
+nomkit=moreldrillkit
+gdb=moreldrill
+cls=MORELDRILLKIT
+chemin=ia/morel/moreldrill.gd
+resume=metier moreldrill : Morels de pince : exercice complet de bout en bout avec rapport pour la famille morel, acteur direct du volet 138.

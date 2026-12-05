@@ -1,0 +1,10 @@
+kit=13582
+ver=14581
+den=14000
+lot=1359.1
+volet=136
+nomkit=iodureplankkit
+gdb=iodureplank
+cls=IODUREPLANKKIT
+chemin=ia/iodure/iodureplank.gd
+resume=metier iodureplank : Iodures de moire : cadre de resultats planifies et revus pour la famille iodure, acteur direct du volet 136.

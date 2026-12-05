@@ -1,0 +1,10 @@
+kit=13495
+ver=14494
+den=14000
+lot=1350.4
+volet=135
+nomkit=goitrepickkit
+gdb=goitrepick
+cls=GOITREPICKKIT
+chemin=ia/goitre/goitrepick.gd
+resume=metier goitrepick : Goitres de lampe : echantillonneur selectif pondere pour la famille goitre, acteur direct du volet 135.

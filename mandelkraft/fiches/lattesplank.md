@@ -1,0 +1,10 @@
+kit=13082
+ver=14081
+den=14000
+lot=1309.1
+volet=131
+nomkit=lattesplankkit
+gdb=lattesplank
+cls=LATTESPLANKKIT
+chemin=ia/lattes/lattesplank.gd
+resume=metier lattesplank : Lattes de verger : cadre de resultats planifies et revus pour la famille lattes, acteur direct du volet 131.

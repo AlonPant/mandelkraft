@@ -1,0 +1,10 @@
+kit=13481
+ver=14480
+den=14000
+lot=1349
+volet=135
+nomkit=globigerinedrillkit
+gdb=globigerinedrill
+cls=GLOBIGERINEDRILLKIT
+chemin=ia/globigerine/globigerinedrill.gd
+resume=metier globigerinedrill : Globigerines de huche : exercice complet de bout en bout avec rapport pour la famille globigerine, acteur direct du volet 135.

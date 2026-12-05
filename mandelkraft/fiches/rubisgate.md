@@ -1,0 +1,10 @@
+kit=14039
+ver=15038
+den=15000
+lot=1404.8
+volet=141
+nomkit=rubisgatekit
+gdb=rubisgate
+cls=RUBISGATEKIT
+chemin=ia/rubis/rubisgate.gd
+resume=metier rubisgate : Rubis de tourneur : porte d acces avec erreurs explicites et reprise a la barre pour la famille rubis, acteur direct du volet 141.

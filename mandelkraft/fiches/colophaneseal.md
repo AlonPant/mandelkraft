@@ -1,0 +1,10 @@
+kit=13301
+ver=14300
+den=14000
+lot=1331
+volet=134
+nomkit=colophanesealkit
+gdb=colophaneseal
+cls=COLOPHANESEALKIT
+chemin=ia/colophane/colophaneseal.gd
+resume=metier colophaneseal : Colophanes de corbeille : registre canonique signe pour la famille colophane, acteur direct du volet 134.

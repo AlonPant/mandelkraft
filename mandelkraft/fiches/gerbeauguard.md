@@ -1,0 +1,4 @@
+kit gerbeauguardkit volet 53 lot 528
+resume : metier gerbeauguard : gardes zenana : gardes D : gerbeauledgers
+chemin : ia/garde de renfort pour gerbeaux de chaume/gerbeauguard.gd
+version : 6279

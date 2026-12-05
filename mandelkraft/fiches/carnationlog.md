@@ -1,0 +1,10 @@
+kit=13249
+ver=14248
+den=14000
+lot=1325.8
+volet=133
+nomkit=carnationlogkit
+gdb=carnationlog
+cls=CARNATIONLOGKIT
+chemin=ia/carnation/carnationlog.gd
+resume=metier carnationlog : Carnations de cheminee : journal avec rotation et lecture rejouable pour la famille carnation, acteur direct du volet 133.

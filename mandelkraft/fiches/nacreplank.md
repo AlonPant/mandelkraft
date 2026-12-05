@@ -1,0 +1,10 @@
+kit=13773
+ver=14772
+den=14000
+lot=1378.2
+volet=138
+nomkit=nacreplankkit
+gdb=nacreplank
+cls=NACREPLANKKIT
+chemin=ia/nacre/nacreplank.gd
+resume=metier nacreplank : Nacres de plateau : cadre de resultats planifies et revus pour la famille nacre, acteur direct du volet 138.

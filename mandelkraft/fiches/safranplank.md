@@ -1,0 +1,10 @@
+kit=14055
+ver=15054
+den=15000
+lot=1406.4
+volet=141
+nomkit=safranplankkit
+gdb=safranplank
+cls=SAFRANPLANKKIT
+chemin=ia/safran/safranplank.gd
+resume=metier safranplank : Safrans de trempe : cadre de resultats planifies et revus pour la famille safran, acteur direct du volet 141.

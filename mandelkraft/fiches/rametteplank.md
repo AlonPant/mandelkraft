@@ -1,0 +1,10 @@
+kit=14019
+ver=15018
+den=15000
+lot=1402.8
+volet=141
+nomkit=rametteplankkit
+gdb=rametteplank
+cls=RAMETTEPLANKKIT
+chemin=ia/ramette/rametteplank.gd
+resume=metier rametteplank : Ramettes de tiroir : cadre de resultats planifies et revus pour la famille ramette, acteur direct du volet 141.

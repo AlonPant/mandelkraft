@@ -1,0 +1,10 @@
+kit=14009
+ver=15008
+den=15000
+lot=1401.8
+volet=141
+nomkit=radiumdrillkit
+gdb=radiumdrill
+cls=RADIUMDRILLKIT
+chemin=ia/radium/radiumdrill.gd
+resume=metier radiumdrill : Radiums de thym : exercice complet de bout en bout avec rapport pour la famille radium, acteur direct du volet 141.

@@ -1,0 +1,10 @@
+kit=13581
+ver=14580
+den=14000
+lot=1359
+volet=136
+nomkit=ioduredrillkit
+gdb=ioduredrill
+cls=IODUREDRILLKIT
+chemin=ia/iodure/ioduredrill.gd
+resume=metier ioduredrill : Iodures de moire : exercice complet de bout en bout avec rapport pour la famille iodure, acteur direct du volet 136.

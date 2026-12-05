@@ -1,0 +1,10 @@
+kit=13320
+ver=14319
+den=14000
+lot=1332.9
+volet=134
+nomkit=couperosesealkit
+gdb=couperoseseal
+cls=COUPEROSESEALKIT
+chemin=ia/couperose/couperoseseal.gd
+resume=metier couperoseseal : Couperoses de cremon : registre canonique signe pour la famille couperose, acteur direct du volet 134.

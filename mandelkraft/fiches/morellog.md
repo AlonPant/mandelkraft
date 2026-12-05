@@ -1,0 +1,10 @@
+kit=13749
+ver=14748
+den=14000
+lot=1375.8
+volet=138
+nomkit=morellogkit
+gdb=morellog
+cls=MORELLOGKIT
+chemin=ia/morel/morellog.gd
+resume=metier morellog : Morels de pince : journal avec rotation et lecture rejouable pour la famille morel, acteur direct du volet 138.

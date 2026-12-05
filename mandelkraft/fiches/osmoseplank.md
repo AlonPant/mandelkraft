@@ -1,0 +1,10 @@
+kit=13846
+ver=14845
+den=14000
+lot=1385.5
+volet=139
+nomkit=osmoseplankkit
+gdb=osmoseplank
+cls=OSMOSEPLANKKIT
+chemin=ia/osmose/osmoseplank.gd
+resume=metier osmoseplank : Osmoses de presse : cadre de resultats planifies et revus pour la famille osmose, acteur direct du volet 139.

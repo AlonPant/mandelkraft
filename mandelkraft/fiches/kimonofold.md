@@ -1,0 +1,10 @@
+kit=13069
+ver=14068
+den=14000
+lot=1307.8
+volet=131
+nomkit=kimonofoldkit
+gdb=kimonofold
+cls=KIMONOFOLDKIT
+chemin=ia/kimono/kimonofold.gd
+resume=metier kimonofold : Kimonos de pulpe : pliage de cas identiques avec consommation pour la famille kimono, acteur direct du volet 131.

@@ -1,0 +1,7 @@
+[PLUGGUIDEKIT - integration v1.7 (fiche 1248, lot 125)]
+agentcorekit : dispatcher Nom == 'PLUGGUIDEKIT' avec garde ResourceLoader.exists('ai/tools/plug_guide.gd')
+TOOL plugguide_build -> _h_build (mode add, plafond 96)
+TOOL plugguide_report -> _h_report
+cmdkit COMMANDS : /plugguidekit
+i18n fr/en : 2 cles 'PLUGGUIDEKIT' (protocolkit 2 TOOL(s) + uidocs 2 lignes)
+annulation : pile de 8 retours plafonnee, export/import CSV, checksum d integrite

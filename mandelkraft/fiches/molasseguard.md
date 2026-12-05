@@ -1,0 +1,10 @@
+kit=13725
+ver=14724
+den=14000
+lot=1373.4
+volet=138
+nomkit=molasseguardkit
+gdb=molasseguard
+cls=MOLASSEGUARDKIT
+chemin=ia/molasse/molasseguard.gd
+resume=metier molasseguard : Molasses de pelote : sentinelle a seuils avec reprise mesuree pour la famille molasse, acteur direct du volet 138.

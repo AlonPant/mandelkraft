@@ -1,0 +1,10 @@
+kit=13154
+ver=14153
+den=14000
+lot=1316.3
+volet=132
+nomkit=azuritedrillkit
+gdb=azuritedrill
+cls=AZURITEDRILLKIT
+chemin=ia/azurite/azuritedrill.gd
+resume=metier azuritedrill : Azurites de boisseau : exercice complet de bout en bout avec rapport pour la famille azurite, acteur direct du volet 132.

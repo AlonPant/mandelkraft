@@ -1,0 +1,10 @@
+kit=13509
+ver=14508
+den=14000
+lot=1351.8
+volet=136
+nomkit=goudrondrillkit
+gdb=goudrondrill
+cls=GOUDRONDRILLKIT
+chemin=ia/goudron/goudrondrill.gd
+resume=metier goudrondrill : Goudrons de laque : exercice complet de bout en bout avec rapport pour la famille goudron, acteur direct du volet 136.

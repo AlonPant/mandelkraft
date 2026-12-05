@@ -1,0 +1,10 @@
+kit=13641
+ver=14640
+den=14000
+lot=1365
+volet=137
+nomkit=lichenfoldkit
+gdb=lichenfold
+cls=LICHENFOLDKIT
+chemin=ia/lichen/lichenfold.gd
+resume=metier lichenfold : Lichens de moulin : pliage de cas identiques avec consommation pour la famille lichen, acteur direct du volet 137.

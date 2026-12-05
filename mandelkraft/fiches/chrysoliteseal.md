@@ -1,0 +1,10 @@
+kit=13265
+ver=14264
+den=14000
+lot=1327.4
+volet=133
+nomkit=chrysolitesealkit
+gdb=chrysoliteseal
+cls=CHRYSOLITESEALKIT
+chemin=ia/chrysolite/chrysoliteseal.gd
+resume=metier chrysoliteseal : Chrysolites de claustra : registre canonique signe pour la famille chrysolite, acteur direct du volet 133.

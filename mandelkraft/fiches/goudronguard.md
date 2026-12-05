@@ -1,0 +1,10 @@
+kit=13507
+ver=14506
+den=14000
+lot=1351.6
+volet=136
+nomkit=goudronguardkit
+gdb=goudronguard
+cls=GOUDRONGUARDKIT
+chemin=ia/goudron/goudronguard.gd
+resume=metier goudronguard : Goudrons de laque : sentinelle a seuils avec reprise mesuree pour la famille goudron, acteur direct du volet 136.
