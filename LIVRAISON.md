@@ -7,13 +7,13 @@ monolithes PowerShell a partir des fiches sources des volets 192-251 (6000 kits)
 
 | Element | Valeur |
 | --- | --- |
-| Monolithes generateurs (`mandelkraft/build_mandelkraft_*.ps1`) | 20 191 |
-| Miroir round-trip (`projet_mandelkraft_part_1..110.txt` + index global) | 110 parts |
+| Monolithes generateurs (`mandelkraft/build_mandelkraft_*.ps1`) | 20 366 |
+| Miroir round-trip (`projet_mandelkraft_part_1..111.txt` + index global) | 111 parts |
 | Volets sources (`volets/`, `sources/fiches_192_251.txt`) | 60 volets (192 a 251) |
-| Classes GDScript du corpus | 2 931 (`class_name` uniques) |
-| Scripts du projet installe | 14 839 `.gd` |
-| Scenes auto-generees (`scenes_generated/`) | 14 839 `.tscn` (1 par script) |
-| Tests du projet (`tests/*_test.gd`) | 1 183 |
+| Classes GDScript suivies dans le depot | 1 088 (`class_name` uniques ; les scripts generes a l installation s y ajoutent) |
+| Scripts du projet suivis dans le depot | 12 616 `.gd` (les `scripts_generated` produits a l installation s y ajoutent) |
+| Scenes auto-generees (`scenes_generated/`) | 1 `.tscn` par script, produites a l installation (hors depot) |
+| Tests du projet (`tests/*_test.gd`) | 1 087 |
 | Standard | r3 : 25 tests par monolithe, garde D1 triple, GDScript ascii pur |
 
 ## Etat des validations
