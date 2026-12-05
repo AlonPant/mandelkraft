@@ -3,11 +3,10 @@
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -19,7 +18,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -27,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13088"
 $MF = "LATTESMARKKIT"
-$CheminGd = "ia/lattes/lattesmark.gd"
-New-Item -ItemType Directory -Force -Path "ia/lattes", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/lattes/lattesmark.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/lattes", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13088`nver=14087`nden=14000`nlot=1309.7`nvolet=131`nnomkit=lattesmarkkit`ngdb=lattesmark`ncls=LATTESMARKKIT`nchemin=$CheminGd`nresume=metier lattesmark : Lattes de verger : marqueur et recherche rapide par empreinte pour la famille lattes, acteur direct du volet 131.`n"
-Write-FileUtf8Kraft -Chemin "fiches/lattesmark.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/lattesmark.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -43,7 +42,7 @@ const NOM_KIT: String = "lattesmarkkit"
 const MF_KIT: String = "LATTESMARKKIT"
 const VER_KIT: String = "14087"
 const GDB_KIT: String = "lattesmark"
-const CHEMIN_GD: String = "ia/lattes/lattesmark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/lattes/lattesmark.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -488,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("lattesmark_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("lattesmark_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/lattes/lattesmark.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/lattes/lattesmark.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -504,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13088/14000 - lot 1309.7 - volet 131 - lattesmarkkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/lattes/lattesmark.gd + fiches/lattesmark.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/lattes/lattesmark.gd + docs/fiches/lattesmark.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 131 lot 1309.7, chainage r3 vers le lot suivant.

@@ -6,7 +6,7 @@
 # ============================================================
 # Role : journal des decisions ; contexte, options considerees, choix retenu, motifs ; consultation par periode
 # Fichiers generes :
-#   - ai/core/decision_log.gd (DecisionLog, class_name DecisionLogKit)
+#   - addons/mandelkrafter/ai/core/decision_log.gd (DecisionLog, class_name DecisionLogKit)
 #   - tests/decisionlogkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : decisionlog_add, decisionlog_show
 # Commande : /decisions
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[DECISIONLOGKIT] ecrit : $RelPath"
 }
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("contexte, options considerees, choix retenu, motifs ; consultation par periode")
 	lignes.append("inscrit via decisionlog_add : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /decisions ; fichiers : ai/core/decision_log.gd et tests/decisionlogkit_test.gd")
+	lignes.append("commande /decisions ; fichiers : addons/mandelkrafter/ai/core/decision_log.gd et tests/decisionlogkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/decision_log.gd", "tests/decisionlogkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/decision_log.gd", "tests/decisionlogkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/decision_log.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/decision_log.gd" $core
 Write-FileUtf8 "tests/decisionlogkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/decision_log.gd", "tests/decisionlogkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/decision_log.gd", "tests/decisionlogkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

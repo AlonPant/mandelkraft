@@ -6,7 +6,7 @@
 # ============================================================
 # Role : prochaines etapes ; file courte declaree (trois a cinq etapes maximum) ; priorites et echeances
 # Fichiers generes :
-#   - ai/core/next_steps.gd (NextSteps, class_name NextStepsKit)
+#   - addons/mandelkrafter/ai/core/next_steps.gd (NextSteps, class_name NextStepsKit)
 #   - tests/nextstepskit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : nextsteps_set, nextsteps_show
 # Commande : /nextsteps
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[NEXTSTEPSKIT] ecrit : $RelPath"
 }
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("file courte declaree (trois a cinq etapes maximum) ; priorites et echeances")
 	lignes.append("planifie via nextsteps_set : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /nextsteps ; fichiers : ai/core/next_steps.gd et tests/nextstepskit_test.gd")
+	lignes.append("commande /nextsteps ; fichiers : addons/mandelkrafter/ai/core/next_steps.gd et tests/nextstepskit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/next_steps.gd", "tests/nextstepskit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/next_steps.gd", "tests/nextstepskit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/next_steps.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/next_steps.gd" $core
 Write-FileUtf8 "tests/nextstepskit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/next_steps.gd", "tests/nextstepskit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/next_steps.gd", "tests/nextstepskit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

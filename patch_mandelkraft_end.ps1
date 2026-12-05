@@ -1,7 +1,7 @@
 # patch_mandelkraft_end.ps1 - Mandelkraft r3 - 29/11/2026
 
 # But : corriger les marqueurs de fermeture des monolithes dans les fichiers
-# projet_mandelkraft_lot_*.txt du dossier des lots, pour que l extracteur
+# projet_mandelkraft_part_*.txt du dossier des lots, pour que l extracteur
 # desktop reconnaisse chaque bloc :
 #   ouverture  [START/build_X.ps1]
 #   fermeture  [build_X.ps1/END]   (miroir, avec le prefixe build_)
@@ -33,7 +33,7 @@
 param(
     [string]$Chemin = "",
     [switch]$Simulate,
-    [string]$Motif = "projet_mandelkraft_lot_*.txt"
+    [string]$Motif = "projet_mandelkraft_part_*.txt"
 )
 
 $ErrorActionPreference = "Stop"

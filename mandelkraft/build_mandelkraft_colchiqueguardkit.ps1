@@ -1,15 +1,15 @@
 # Mandelkraft - volet 86 - kit 8525/9000 - lot 853
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
-# CheminGD : ia/colchique/colchiqueguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/colchique/colchiqueguard.gd
 # Metier : metier colchiqueguard : Colchiques de pre : sentinelle a seuils avec reprise mesuree pour la famille colchique, acteur direct du volet 86.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
-New-Item -ItemType Directory -Force -Path "ia/colchique", "tests", "fiches" | Out-Null
-$CheminGd = "ia/colchique/colchiqueguard.gd"
+[System.IO.Directory]::SetCurrentDirectory($Racine)
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/colchique", "tests", "docs/fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/colchique/colchiqueguard.gd"
 function Write-FileUtf8Kraft {
     param([string]$Chemin, [string]$Contenu)
     if ([string]::IsNullOrEmpty($Contenu)) {
@@ -19,7 +19,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -29,13 +29,13 @@ function Write-FileUtf8Kraft {
 $FicheTxt = "kit=8525`n"
 $FicheTxt = $FicheTxt + "nom=colchiqueguardkit`n"
 $FicheTxt = $FicheTxt + "cls=COLCHIQUEGUARDKIT`n"
-$FicheTxt = $FicheTxt + "chemin=ia/colchique/colchiqueguard.gd`n"
+$FicheTxt = $FicheTxt + "chemin=addons/mandelkrafter/ai/kits/colchique/colchiqueguard.gd`n"
 $FicheTxt = $FicheTxt + "volet=86`n"
 $FicheTxt = $FicheTxt + "lot=853`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9524`n"
 $FicheTxt = $FicheTxt + "resume=metier colchiqueguard : Colchiques de pre : sentinelle a seuils avec reprise mesuree pour la famille colchique, acteur direct du volet 86.`n"
-[void](Write-FileUtf8Kraft -Chemin "fiches/colchiqueguard.md" -Contenu ("fiche colchiqueguardkit`n" + $FicheTxt))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/colchiqueguard.md" -Contenu ("fiche colchiqueguardkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
 
@@ -47,7 +47,7 @@ const NOM_KIT: String = "colchiqueguardkit"
 const MF_TAG: String = "COLCHIQUEGUARDKIT"
 const VER_TAG: String = "r3 9524"
 const GDB_NOM: String = "colchiqueguard"
-const CHEMIN_GD: String = "ia/colchique/colchiqueguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/colchique/colchiqueguard.gd"
 const PROBE_BOUCLE_ETAT: int = 3
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -399,15 +399,15 @@ func test_extension_19() -> bool:
 # note r3 1 : gabarit reconstruit de facon deterministic (2026-11-27), aucun canvas hydrate de reference
 # note r3 2 : 25 tests egalises (6 base + test_extension_1..19), marqueurs ext_mark_1..19
 # note r3 3 : garde D1 double : fichier vide refuse, fin de ligne relue apres ecriture
-# note r3 4 : CheminGD unique, jamais de double prefixe ia/
+# note r3 4 : CheminGD unique, jamais de double prefixe addons/mandelkrafter/ai/kits/
 # note r3 5 : journal borne 64, etat borne 128, export minimum 4 clefs
 # note r3 6 : paliers A/B/C a 10/20/30, eglilogue 3 etats
 # note r3 7 : run() expose 11 methodes : run report stats paliers calibrage export recherche config journal detail aide
 # note r3 8 : self_test retourne score/total avec 25 verdicts
 # note r3 9 : verificateur ps1 exige 25 tests, test_extension_19, ext_mark_1, KIT_TAG
-# note r3 10 : refus API Godot 3 : OS.get_ticks, instance(, yield(, export var, onready var, pop_front
+# note r3 10 : refus API Godot 3 : motifs historiques interdits
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
-# note r3 12 : fiche md ecrite dans fiches/, verdicts dans fiches/colchiqueguard_verdicts.txt
+# note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/colchiqueguard_verdicts.txt
 # note r3 13 : volet 86, lot 853, kit 8525, den 9000, ver 9524, mf COLCHIQUEGUARDKIT
 # note r3 14 : metier metier colchiqueguard : Colchiques de pre : sentinelle a seuils avec reprise mesuree pour la famille colchique, acteur direct du volet 86.
 # note r3 15 : zone reservee de calage, ne pas modifier
@@ -486,8 +486,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -502,10 +501,10 @@ $Verdicts = @()
 $Verdicts += "kit 8525 monolithe colchiqueguardkit : structure r3 verifiee"
 $Verdicts += "25 tests egalises : 6 base + test_extension_1..19"
 $Verdicts += "garde D1 : fichier vide ou sans fin de ligne corrige et relu"
-$Verdicts += "chemin unique : ia/colchique/colchiqueguard.gd"
+$Verdicts += "chemin unique : addons/mandelkrafter/ai/kits/colchique/colchiqueguard.gd"
 $Verdicts += "den 9000, ver 9524, volet 86, lot 853"
-[void](Write-FileUtf8Kraft -Chemin "fiches/colchiqueguard_verdicts.txt" -Contenu ($Verdicts -join "`n"))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/colchiqueguard_verdicts.txt" -Contenu ($Verdicts -join "`n"))
 Write-Host "monolithe colchiqueguardkit termine : colchiqueguardkit r3 9524 (kit 8525, lot 853, volet 86, den 9000)"
 # endnote r3 1 : monolithe autonome, dependance zero, ascii pur
 # endnote r3 2 : empreinte canvas : run/lot_w86.md5
-# endnote r3 3 : gabarit r3 deterministic 2026-11-27, fiches roadmaps reelles
+# endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles

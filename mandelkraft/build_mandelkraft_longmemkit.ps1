@@ -6,7 +6,7 @@
 # ============================================================
 # Role : memoire long terme structuree ; entrees par themes (decisions, faits, preferences, lecons) ; consultation par theme et par periode ; plafonds
 # Fichiers generes :
-#   - ai/core/long_mem.gd (LongMem, class_name LongMemKit)
+#   - addons/mandelkrafter/ai/core/long_mem.gd (LongMem, class_name LongMemKit)
 #   - tests/longmemkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : longmem_add, longmem_query
 # Commande : /longmem
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[LONGMEMKIT] ecrit : $RelPath"
 }
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("entrees par themes (decisions, faits, preferences, lecons) ; consultation par theme et par periode ; plafonds")
 	lignes.append("ajoute via longmem_add : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /longmem ; fichiers : ai/core/long_mem.gd et tests/longmemkit_test.gd")
+	lignes.append("commande /longmem ; fichiers : addons/mandelkrafter/ai/core/long_mem.gd et tests/longmemkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/long_mem.gd", "tests/longmemkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/long_mem.gd", "tests/longmemkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/long_mem.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/long_mem.gd" $core
 Write-FileUtf8 "tests/longmemkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/long_mem.gd", "tests/longmemkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/long_mem.gd", "tests/longmemkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -6,7 +6,7 @@
 # ============================================================
 # Role : intervalles ; unions, intersections, trous et fusion d intervalles declares ; verification de couverture
 # Fichiers generes :
-#   - ai/tools/span.gd (Span, class_name SpanKit)
+#   - addons/mandelkrafter/ai/tools/span.gd (Span, class_name SpanKit)
 #   - tests/spankit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : span_merge, span_cover
 # Commande : /span
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[SPANKIT] ecrit : $RelPath"
 }
@@ -327,11 +327,11 @@ func explique() -> Array:
 	lignes.append("unions, intersections, trous et fusion d intervalles declares ; verification de couverture")
 	lignes.append("ajoute via span_merge : effectue l action principale du kit sur ses arguments")
 	lignes.append("restitue la couverture ou l etat calcule (sans arguments)")
-	lignes.append("commande /span ; fichiers : ai/tools/span.gd et tests/spankit_test.gd")
+	lignes.append("commande /span ; fichiers : addons/mandelkrafter/ai/tools/span.gd et tests/spankit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/span.gd", "tests/spankit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/span.gd", "tests/spankit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -421,12 +421,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/span.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/span.gd" $core
 Write-FileUtf8 "tests/spankit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/span.gd", "tests/spankit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/span.gd", "tests/spankit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

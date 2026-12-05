@@ -3,11 +3,10 @@
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -19,7 +18,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -27,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13311"
 $MF = "COUPEROSEGATEKIT"
-$CheminGd = "ia/couperose/couperosegate.gd"
-New-Item -ItemType Directory -Force -Path "ia/couperose", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/couperose/couperosegate.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/couperose", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13311`nver=14310`nden=14000`nlot=1332`nvolet=134`nnomkit=couperosegatekit`ngdb=couperosegate`ncls=COUPEROSEGATEKIT`nchemin=$CheminGd`nresume=metier couperosegate : Couperoses de cremon : porte d acces avec erreurs explicites et reprise a la barre pour la famille couperose, acteur direct du volet 134.`n"
-Write-FileUtf8Kraft -Chemin "fiches/couperosegate.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/couperosegate.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -43,7 +42,7 @@ const NOM_KIT: String = "couperosegatekit"
 const MF_KIT: String = "COUPEROSEGATEKIT"
 const VER_KIT: String = "14310"
 const GDB_KIT: String = "couperosegate"
-const CHEMIN_GD: String = "ia/couperose/couperosegate.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/couperose/couperosegate.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -488,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("couperosegate_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("couperosegate_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/couperose/couperosegate.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/couperose/couperosegate.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -504,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13311/14000 - lot 1332 - volet 134 - couperosegatekit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/couperose/couperosegate.gd + fiches/couperosegate.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/couperose/couperosegate.gd + docs/fiches/couperosegate.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 134 lot 1332, chainage r3 vers le lot suivant.

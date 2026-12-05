@@ -55,9 +55,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[I18NKIT] installation du module i18n + correcteur v6.39..." -ForegroundColor Cyan
 
@@ -70,7 +70,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -410,7 +410,7 @@ func available() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray(["fr", "en"])
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\local_text.gd" $LocalText
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/local_text.gd" $LocalText
 
 # ---------------------------------------------------------------------------
 # 2. tests/local_text_test.gd : 7 tests headless (aucun disque).
@@ -493,7 +493,7 @@ func test_pont_langpack() -> String:
 		return "la nouvelle cle telem devrait etre servie"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\local_text_test.gd" $LocalTextTest
+Write-FileUtf8 "$TargetDir/tests/local_text_test.gd" $LocalTextTest
 
 # ---------------------------------------------------------------------------
 # 5. verification du monolithe

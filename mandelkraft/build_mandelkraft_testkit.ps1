@@ -15,13 +15,13 @@
 #  TestRunner, le harnais headless et le test d exemple sont isoles ici.
 #  Contenu conserve a l identique ; chemins inchanges
 #  (addons/mandelkrafter/ai/tools/test_runner.gd,
-#  servers/testing/test_harness.gd, tests/exemple_test.gd) : TOOL run_tests
+#  addons/mandelkrafter/servers/testing/test_harness.gd, tests/exemple_test.gd) : TOOL run_tests
 #  (servers) et commande /tests (ui) continuent de fonctionner sans
 #  modification. L ancien section du serveur est retiree.
 #  contenu :
 #   - addons/mandelkrafter/ai/tools/test_runner.gd : TestRunner (class_name,
 #     RefCounted) : execution du banc (godot --headless -s le harnais) ;
-#   - servers/testing/test_harness.gd : harnais SceneTree (sans class_name),
+#   - addons/mandelkrafter/servers/testing/test_harness.gd : harnais SceneTree (sans class_name),
 #     scan de res://tests/, rapport BILAN + RAPPORT_JSON ;
 #   - tests/exemple_test.gd : test d exemple (3 tests).
 # ============================================================================
@@ -30,9 +30,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[TESTKIT] installation du module banc de tests v6.32..." -ForegroundColor Cyan
 
@@ -45,7 +45,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -74,7 +74,7 @@ static func run() -> String:
 		return "OK: banc de tests termine.\n" + text
 	return "ERROR: echecs dans le banc de tests (code " + str(code) + ").\n" + text
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\test_runner.gd" $TestRunner
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/test_runner.gd" $TestRunner
 
 # ---------------------------------------------------------------------------
 # 2. Harnais de tests headless (extends SceneTree, SANS class_name)
@@ -148,7 +148,7 @@ func _init() -> void:
 		return
 	quit(0)
 '@
-Write-FileUtf8 "$TargetDir\servers\testing\test_harness.gd" $TestHarness
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/servers/testing/test_harness.gd" $TestHarness
 
 # ---------------------------------------------------------------------------
 # 3. Test d exemple (res://tests/exemple_test.gd)
@@ -179,7 +179,7 @@ func test_exemple_workspace_inactif() -> String:
 		return "resolve_path sans workspace devrait renvoyer res://main.gd, obtenu : " + path
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\exemple_test.gd" $ExempleTest
+Write-FileUtf8 "$TargetDir/tests/exemple_test.gd" $ExempleTest
 
 
 # ---------------------------------------------------------------------------
@@ -201,8 +201,6 @@ Write-FileUtf8 "$TargetDir\tests\exemple_test.gd" $ExempleTest
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[TESTREPORTKIT] installation du monolithe rapports de tests v6.41..." -ForegroundColor Cyan
 
@@ -215,7 +213,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -304,7 +302,7 @@ func verdict_texte(r: Dictionary) -> String:
 			lignes += " | " + String(d.get("test", "?")) + ":" + str(int(d.get("line", 0))) + " " + String(d.get("message", ""))
 	return "banc : ECHEC " + lignes
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\test_report.gd" $TestReport
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/test_report.gd" $TestReport
 
 $TestReportTest = @'
 extends RefCounted
@@ -390,7 +388,7 @@ func test_verdict_texte() -> String:
 		return "verdict_texte : " + s
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\test_report_test.gd" $TestReportTest
+Write-FileUtf8 "$TargetDir/tests/test_report_test.gd" $TestReportTest
 
 # 4. verification du monolithe
 # ---------------------------------------------------------------------------
@@ -420,4 +418,4 @@ if ($Open -ne $Close) {
     exit 1
 }
 Write-Host "[TESTKIT] module banc de tests v6.32 installe et verifie (ascii, walrus, accolades)." -ForegroundColor Green
-Write-Host "[TESTKIT] branchements : TOOL run_tests (servers), commande /tests (ui), harnais servers/testing/test_harness.gd." -ForegroundColor Green
+Write-Host "[TESTKIT] branchements : TOOL run_tests (servers), commande /tests (ui), harnais addons/mandelkrafter/servers/testing/test_harness.gd." -ForegroundColor Green

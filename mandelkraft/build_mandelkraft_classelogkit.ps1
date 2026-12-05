@@ -1,15 +1,14 @@
 # Mandelkraft - volet 179 - kit 17867/18000 - lot 1787
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier classelog : Classes de classement : journal avec rotation et lecture rejouable pour la famille classe, acteur direct du volet 179.
-# CheminGD : ia/classe/classelog.gd
+# CheminGD : addons/mandelkrafter/ai/kits/classe/classelog.gd
 # TOOLs : classelog_run, classelog_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -18,14 +17,14 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/classe", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17867`nvolet: 179`nlot: 1787`nnomkit: classelogkit`ngdb: classelog`nchemin: ia/classe/classelog.gd`nversion: 18866`nden: 18000`nresume: metier classelog : Classes de classement : journal avec rotation et lecture rejouable pour la famille classe, acteur direct du volet 179.`noutils: classelog_run, classelog_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/classelog.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/classe", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17867`nvolet: 179`nlot: 1787`nnomkit: classelogkit`ngdb: classelog`nchemin: addons/mandelkrafter/ai/kits/classe/classelog.gd`nversion: 18866`nden: 18000`nresume: metier classelog : Classes de classement : journal avec rotation et lecture rejouable pour la famille classe, acteur direct du volet 179.`noutils: classelog_run, classelog_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/classelog.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -38,7 +37,7 @@ const KIT_TAG: String = "classelogkit"
 const NOM_KIT: String = "classelogkit"
 const MODEL_FILE: String = "CLASSELOGKIT"
 const VERSION_KIT: String = "18866"
-const CHEMIN_GD: String = "ia/classe/classelog.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/classe/classelog.gd"
 const OUTIL_T1: String = "classelog_run"
 const OUTIL_T2: String = "classelog_report"
 const MAX_JOURNAL: int = 64
@@ -460,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/classe/classelog.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/classe/classelog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -475,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("classelog_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("classelog_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/classe/classelog.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/classe/classelog.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("classelog_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("classelog_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -487,11 +486,11 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 17867 : " + ($DefautsMono -join ", "))
 	exit 1
 }

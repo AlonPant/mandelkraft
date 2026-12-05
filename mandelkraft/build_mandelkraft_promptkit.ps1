@@ -43,9 +43,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[PROMPTKIT] installation du module prompts + snippets + signets v6.37..." -ForegroundColor Cyan
 
@@ -58,7 +58,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -252,7 +252,7 @@ func reload() -> void:
 func _init() -> void:
 	_load()
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\prompt_library.gd" $PromptLibrary
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/prompt_library.gd" $PromptLibrary
 
 # ---------------------------------------------------------------------------
 # 2. tests/prompt_library_test.gd : 8 tests headless (dossier isole).
@@ -411,7 +411,7 @@ func test_fichier_corrompu() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\prompt_library_test.gd" $PromptLibraryTest
+Write-FileUtf8 "$TargetDir/tests/prompt_library_test.gd" $PromptLibraryTest
 
 # ---------------------------------------------------------------------------
 # 7. verification du monolithe

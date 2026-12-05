@@ -6,7 +6,7 @@
 # ============================================================
 # Role : selection du contexte pertinent ; candidats scores (recence, similarite, utilite passee) ; top N plafonne injecte ; journal
 # Fichiers generes :
-#   - ai/core/ctx_rank.gd (CtxRank, class_name CtxRankKit)
+#   - addons/mandelkrafter/ai/core/ctx_rank.gd (CtxRank, class_name CtxRankKit)
 #   - tests/ctxrankkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxrank_select, ctxrank_set
 # Commande : /ctxrank
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[CTXRANKKIT] ecrit : $RelPath"
 }
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("candidats scores (recence, similarite, utilite passee) ; top N plafonne injecte ; journal")
 	lignes.append("note via ctxrank_select : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /ctxrank ; fichiers : ai/core/ctx_rank.gd et tests/ctxrankkit_test.gd")
+	lignes.append("commande /ctxrank ; fichiers : addons/mandelkrafter/ai/core/ctx_rank.gd et tests/ctxrankkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/ctx_rank.gd", "tests/ctxrankkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/ctx_rank.gd", "tests/ctxrankkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/ctx_rank.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ctx_rank.gd" $core
 Write-FileUtf8 "tests/ctxrankkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/ctx_rank.gd", "tests/ctxrankkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/ctx_rank.gd", "tests/ctxrankkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -1,13 +1,14 @@
 # Mandelkraft - volet 33 - kit 3242/6000 - lot 325
 # Fiche : metier ratchetmark : balises frieze : balises D : ratchetguards. balise pluriel sur cliquets de cle
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : RATCHETMARKKIT et ext_mark_1 attends, CheminGD ia/vue/ratchetmark.gd sans double ia/
+# Endnote r2 : RATCHETMARKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/vue/ratchetmark.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
+$Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -17,7 +18,9 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
-$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
+[System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
 throw
@@ -27,13 +30,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/vue/ratchetmark.gd"
-$NomFiche = "fiches/ratchetmark.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/vue/ratchetmark.gd"
+$NomFiche = "docs/fiches/ratchetmark.md"
 Write-Host "== build ratchetmarkkit (kit 3242/6000, volet 33, lot 325, r2 6000) =="
-New-Item -ItemType Directory -Force -Path "ia/vue", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale ratchetmark : metier ratchetmark : balises frieze : balises D : ratchetguards. balise pluriel sur cliquets de cle
-# Script genere par build_mandelkraft_ratchetmarkkit.ps1 (r2 6000) : ia/vue/ratchetmark.gd
+# Script genere par build_mandelkraft_ratchetmarkkit.ps1 (r2 6000) : addons/mandelkrafter/ai/kits/vue/ratchetmark.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -141,7 +144,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit ratchetmarkkit volet 33 lot 325 ver 4241")
 	lignes.append("resume : metier ratchetmark : balises frieze : balises D : ratchetguards. balise pluriel sur cliquets de cle")
-	lignes.append("chemin : ia/vue/ratchetmark.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/vue/ratchetmark.gd")
 	lignes.append("commande : /ratchetmark")
 	return String(String.chr(10)).join(lignes)
 
@@ -320,7 +323,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -426,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit ratchetmarkkit volet 33 lot 325`nresume : metier ratchetmark : balises frieze : balises D : ratchetguards. balise pluriel sur cliquets de cle`nchemin : ia/vue/ratchetmark.gd`nversion : 4241`n"
+$TxtFiche = "kit ratchetmarkkit volet 33 lot 325`nresume : metier ratchetmark : balises frieze : balises D : ratchetguards. balise pluriel sur cliquets de cle`nchemin : addons/mandelkrafter/ai/kits/vue/ratchetmark.gd`nversion : 4241`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 3242 r2 6000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

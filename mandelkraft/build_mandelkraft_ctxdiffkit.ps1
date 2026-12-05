@@ -6,7 +6,7 @@
 # ============================================================
 # Role : evolution du contexte ; ce qui a change entre deux tours (sections ajoutees, retirees, modifiees) ; rapport compact
 # Fichiers generes :
-#   - ai/core/ctx_diff.gd (CtxDiff, class_name CtxDiffKit)
+#   - addons/mandelkrafter/ai/core/ctx_diff.gd (CtxDiff, class_name CtxDiffKit)
 #   - tests/ctxdiffkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxdiff_show, ctxdiff_list
 # Commande : /ctxdiff
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[CTXDIFFKIT] ecrit : $RelPath"
 }
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("ce qui a change entre deux tours (sections ajoutees, retirees, modifiees) ; rapport compact")
 	lignes.append("inscrit via ctxdiff_show : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /ctxdiff ; fichiers : ai/core/ctx_diff.gd et tests/ctxdiffkit_test.gd")
+	lignes.append("commande /ctxdiff ; fichiers : addons/mandelkrafter/ai/core/ctx_diff.gd et tests/ctxdiffkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/ctx_diff.gd", "tests/ctxdiffkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/ctx_diff.gd", "tests/ctxdiffkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/ctx_diff.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ctx_diff.gd" $core
 Write-FileUtf8 "tests/ctxdiffkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/ctx_diff.gd", "tests/ctxdiffkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/ctx_diff.gd", "tests/ctxdiffkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

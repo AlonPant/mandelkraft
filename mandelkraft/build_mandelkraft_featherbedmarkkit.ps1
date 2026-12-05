@@ -1,15 +1,15 @@
 # Mandelkraft - volet 49 - kit 4806/6000 - lot 481
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
-# CheminGD : ia/vue/featherbedmark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/vue/featherbedmark.gd
 # Metier : metier featherbedmark : balises cloudberry : balises D  : featherbedguards.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
-New-Item -ItemType Directory -Force -Path "ia/vue", "tests", "fiches" | Out-Null
-$CheminGd = "ia/vue/featherbedmark.gd"
+[System.IO.Directory]::SetCurrentDirectory($Racine)
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/vue/featherbedmark.gd"
 function Write-FileUtf8Kraft {
     param([string]$Chemin, [string]$Contenu)
     if ([string]::IsNullOrEmpty($Contenu)) {
@@ -19,7 +19,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -29,13 +29,13 @@ function Write-FileUtf8Kraft {
 $FicheTxt = "kit=4806`n"
 $FicheTxt = $FicheTxt + "nom=featherbedmarkkit`n"
 $FicheTxt = $FicheTxt + "cls=FEATHERBEDMARKKIT`n"
-$FicheTxt = $FicheTxt + "chemin=ia/vue/featherbedmark.gd`n"
+$FicheTxt = $FicheTxt + "chemin=addons/mandelkrafter/ai/kits/vue/featherbedmark.gd`n"
 $FicheTxt = $FicheTxt + "volet=49`n"
 $FicheTxt = $FicheTxt + "lot=481`n"
 $FicheTxt = $FicheTxt + "den=6000`n"
 $FicheTxt = $FicheTxt + "ver=5805`n"
 $FicheTxt = $FicheTxt + "resume=metier featherbedmark : balises cloudberry : balises D  : featherbedguards.`n"
-[void](Write-FileUtf8Kraft -Chemin "fiches/featherbedmark.md" -Contenu ("fiche featherbedmarkkit`n" + $FicheTxt))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/featherbedmark.md" -Contenu ("fiche featherbedmarkkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
 
@@ -47,7 +47,7 @@ const NOM_KIT: String = "featherbedmarkkit"
 const MF_TAG: String = "FEATHERBEDMARKKIT"
 const VER_TAG: String = "r3 5805"
 const GDB_NOM: String = "featherbedmark"
-const CHEMIN_GD: String = "ia/vue/featherbedmark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/vue/featherbedmark.gd"
 const PROBE_BOUCLE_ETAT: int = 3
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -399,15 +399,15 @@ func test_extension_19() -> bool:
 # note r3 1 : gabarit reconstruit de facon deterministic (2026-11-27), aucun canvas hydrate de reference
 # note r3 2 : 25 tests egalises (6 base + test_extension_1..19), marqueurs ext_mark_1..19
 # note r3 3 : garde D1 double : fichier vide refuse, fin de ligne relue apres ecriture
-# note r3 4 : CheminGD unique, jamais de double prefixe ia/
+# note r3 4 : CheminGD unique, jamais de double prefixe addons/mandelkrafter/ai/kits/
 # note r3 5 : journal borne 64, etat borne 128, export minimum 4 clefs
 # note r3 6 : paliers A/B/C a 10/20/30, eglilogue 3 etats
 # note r3 7 : run() expose 11 methodes : run report stats paliers calibrage export recherche config journal detail aide
 # note r3 8 : self_test retourne score/total avec 25 verdicts
 # note r3 9 : verificateur ps1 exige 25 tests, test_extension_19, ext_mark_1, KIT_TAG
-# note r3 10 : refus API Godot 3 : OS.get_ticks, instance(, yield(, export var, onready var, pop_front
+# note r3 10 : refus API Godot 3 : motifs historiques interdits
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
-# note r3 12 : fiche md ecrite dans fiches/, verdicts dans fiches/featherbedmark_verdicts.txt
+# note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/featherbedmark_verdicts.txt
 # note r3 13 : volet 49, lot 481, kit 4806, den 6000, ver 5805, mf FEATHERBEDMARKKIT
 # note r3 14 : metier metier featherbedmark : balises cloudberry : balises D  : featherbedguards.
 # note r3 15 : zone reservee de calage, ne pas modifier
@@ -486,8 +486,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -502,10 +501,10 @@ $Verdicts = @()
 $Verdicts += "kit 4806 monolithe featherbedmarkkit : structure r3 verifiee"
 $Verdicts += "25 tests egalises : 6 base + test_extension_1..19"
 $Verdicts += "garde D1 : fichier vide ou sans fin de ligne corrige et relu"
-$Verdicts += "chemin unique : ia/vue/featherbedmark.gd"
+$Verdicts += "chemin unique : addons/mandelkrafter/ai/kits/vue/featherbedmark.gd"
 $Verdicts += "den 6000, ver 5805, volet 49, lot 481"
-[void](Write-FileUtf8Kraft -Chemin "fiches/featherbedmark_verdicts.txt" -Contenu ($Verdicts -join "`n"))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/featherbedmark_verdicts.txt" -Contenu ($Verdicts -join "`n"))
 Write-Host "monolithe featherbedmarkkit termine : featherbedmarkkit r3 5805 (kit 4806, lot 481, volet 49, den 6000)"
 # endnote r3 1 : monolithe autonome, dependance zero, ascii pur
 # endnote r3 2 : empreinte canvas : run/lot_w49.md5
-# endnote r3 3 : gabarit r3 deterministic 2026-11-27, fiches roadmaps reelles
+# endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles

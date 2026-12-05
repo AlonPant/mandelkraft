@@ -6,7 +6,7 @@
 # ============================================================
 # Role : verrous d edition ; fichier ou ressource verrouillee pour une duree plafonnee ; demande en file ; liberation declaree
 # Fichiers generes :
-#   - ai/core/edit_lock.gd (EditLock, class_name EditLockKit)
+#   - addons/mandelkrafter/ai/core/edit_lock.gd (EditLock, class_name EditLockKit)
 #   - tests/editlockkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : editlock_acquire, editlock_release
 # Commande : /editlock
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[EDITLOCKKIT] ecrit : $RelPath"
 }
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("fichier ou ressource verrouillee pour une duree plafonnee ; demande en file ; liberation declaree")
 	lignes.append("verrouille via editlock_acquire : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /editlock ; fichiers : ai/core/edit_lock.gd et tests/editlockkit_test.gd")
+	lignes.append("commande /editlock ; fichiers : addons/mandelkrafter/ai/core/edit_lock.gd et tests/editlockkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/edit_lock.gd", "tests/editlockkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/edit_lock.gd", "tests/editlockkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/edit_lock.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/edit_lock.gd" $core
 Write-FileUtf8 "tests/editlockkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/edit_lock.gd", "tests/editlockkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/edit_lock.gd", "tests/editlockkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

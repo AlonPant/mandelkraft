@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $LossCount = @'
-# net/monitor/loss_count.gd - classe LossCount - Kit 1758 losscountkit - lot 176 - RESEAU - v18b-2757
+# addons/mandelkrafter/net/monitor/loss_count.gd - classe LossCount - Kit 1758 losscountkit - lot 176 - RESEAU - v18b-2757
 # # comparaison binaire : deux jeux separes par # ou couples x-y ; les
 # # ecarts sont classes puis bilan final ; aucun reseau.
 # v18b-2757 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -529,7 +529,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "net/monitor/loss_count.gd" $LossCount
+Write-FileUtf8 "addons/mandelkrafter/net/monitor/loss_count.gd" $LossCount
 Write-FileUtf8 "tests/losscountkit_test.gd" $LossCountTest
 
 $AllScripts = @($LossCount, $LossCountTest); $problemes = 0
@@ -539,7 +539,7 @@ if (-not $LossCount.Contains("class_name LossCount")) { $problemes++; Write-Host
 if (-not $LossCount.Contains("extends RefCounted") -or -not $LossCountTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[LOSSCOUNT] err heritage" }
 if (-not $LossCount.Contains("func run(") -or -not $LossCount.Contains("func rapport(") -or -not $LossCount.Contains("func self_test(")) { $problemes++; Write-Host "[LOSSCOUNT] err squelette" }
 $ntests = ([regex]::Matches($LossCountTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[LOSSCOUNT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($LossCount, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[LOSSCOUNT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($LossCount, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[LOSSCOUNT] err meth ($nmeth != 13)" }
 if (-not $LossCount.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[LOSSCOUNT] err plafond" }
 $indm = ([regex]::Matches($LossCount, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[LOSSCOUNT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($LossCountTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[LOSSCOUNT] err indentation test ($indt)" }

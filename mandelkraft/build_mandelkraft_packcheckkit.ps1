@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PackCheck = @'
-# files/pack/pack_check.gd - classe PackCheck - Kit 1764 packcheckkit - lot 177 - FICHIERS - v18b-2763
+# addons/mandelkrafter/files/pack/pack_check.gd - classe PackCheck - Kit 1764 packcheckkit - lot 177 - FICHIERS - v18b-2763
 # # comparaison binaire : deux jeux separes par # ou couples x-y ; les
 # # ecarts sont classes puis bilan final ; aucun reseau.
 # v18b-2763 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -541,7 +541,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "files/pack/pack_check.gd" $PackCheck
+Write-FileUtf8 "addons/mandelkrafter/files/pack/pack_check.gd" $PackCheck
 Write-FileUtf8 "tests/packcheckkit_test.gd" $PackCheckTest
 
 $AllScripts = @($PackCheck, $PackCheckTest); $problemes = 0
@@ -551,7 +551,7 @@ if (-not $PackCheck.Contains("class_name PackCheck")) { $problemes++; Write-Host
 if (-not $PackCheck.Contains("extends RefCounted") -or -not $PackCheckTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[PACKCHECK] err heritage" }
 if (-not $PackCheck.Contains("func run(") -or -not $PackCheck.Contains("func rapport(") -or -not $PackCheck.Contains("func self_test(")) { $problemes++; Write-Host "[PACKCHECK] err squelette" }
 $ntests = ([regex]::Matches($PackCheckTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PACKCHECK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PackCheck, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKCHECK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PackCheck, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKCHECK] err meth ($nmeth != 13)" }
 if (-not $PackCheck.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PACKCHECK] err plafond" }
 $indm = ([regex]::Matches($PackCheck, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PACKCHECK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PackCheckTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PACKCHECK] err indentation test ($indt)" }

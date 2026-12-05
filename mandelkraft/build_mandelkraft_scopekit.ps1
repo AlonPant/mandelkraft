@@ -10,7 +10,7 @@
 #        detection de debordement, refus motive, journal des
 #        ajustements plafonne.
 # Fichiers generes :
-#   - ai/core/scope.gd           (Scope, class_name ScopeKit)
+#   - addons/mandelkrafter/ai/core/scope.gd           (Scope, class_name ScopeKit)
 #   - tests/scope_test.gd        (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : scope_set, scope_check
 # Commande : /scope
@@ -35,9 +35,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -52,7 +52,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[SCOPEKIT] ecrit : $RelPath"
 }
@@ -131,7 +131,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "scopekit", "version": "1.3", "classe": "ScopeKit", "fichiers": ["ai/core/scope.gd", "tests/scope_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "scopekit", "version": "1.3", "classe": "ScopeKit", "fichiers": ["addons/mandelkrafter/ai/core/scope.gd", "tests/scope_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -264,12 +264,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/scope.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/scope.gd" $core
 Write-FileUtf8 "tests/scope_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/scope.gd", "tests/scope_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/scope.gd", "tests/scope_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -3,11 +3,10 @@
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -19,7 +18,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -27,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13442"
 $MF = "GALBANUMMARKKIT"
-$CheminGd = "ia/galbanum/galbanummark.gd"
-New-Item -ItemType Directory -Force -Path "ia/galbanum", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/galbanum/galbanummark.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/galbanum", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13442`nver=14441`nden=14000`nlot=1345.1`nvolet=135`nnomkit=galbanummarkkit`ngdb=galbanummark`ncls=GALBANUMMARKKIT`nchemin=$CheminGd`nresume=metier galbanummark : Galbanums de gouache : marqueur et recherche rapide par empreinte pour la famille galbanum, acteur direct du volet 135.`n"
-Write-FileUtf8Kraft -Chemin "fiches/galbanummark.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/galbanummark.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -43,7 +42,7 @@ const NOM_KIT: String = "galbanummarkkit"
 const MF_KIT: String = "GALBANUMMARKKIT"
 const VER_KIT: String = "14441"
 const GDB_KIT: String = "galbanummark"
-const CHEMIN_GD: String = "ia/galbanum/galbanummark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/galbanum/galbanummark.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -488,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("galbanummark_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("galbanummark_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/galbanum/galbanummark.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/galbanum/galbanummark.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -504,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13442/14000 - lot 1345.1 - volet 135 - galbanummarkkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/galbanum/galbanummark.gd + fiches/galbanummark.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/galbanum/galbanummark.gd + docs/fiches/galbanummark.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 135 lot 1345.1, chainage r3 vers le lot suivant.

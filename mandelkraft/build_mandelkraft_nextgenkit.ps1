@@ -6,23 +6,23 @@ param(
 	[switch]$Verifie,
 	[string]$Repertoire = 'mandelkraft'
 )
-#========================================
+# ========================================
 
-#Mandelkraft - volet 10 - kit 998/1000 - lot 100
+# Mandelkraft - volet 10 - kit 998/1000 - lot 100
 
-#build_mandelkraft_nextgenkit.ps1 - socle v6.0 - genere, ne pas editer a la main
+# build_mandelkraft_nextgenkit.ps1 - socle v6.0 - genere, ne pas editer a la main
 
-#Classe : NextGen - fichier : ai/core/next_gen.gd
+# Classe : NextGen - fichier : addons/mandelkrafter/ai/core/next_gen.gd
 
-#========================================
+# ========================================
 
 $ErrorActionPreference = 'Stop'
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
+$RacineSocleV6 = $PSScriptRoot
+Set-Location -LiteralPath $RacineSocleV6
+[System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
 $NomMono = 'build_mandelkraft_nextgenkit'
 $NomFichierGD = 'next_gen.gd'
-$CheminGD = Join-Path $Repertoire 'ai/core'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
 $CheminCompletGD = Join-Path $CheminGD $NomFichierGD
 $CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('next_gen.md')
 $CheminLogs = Join-Path $Repertoire 'logs'
@@ -127,7 +127,7 @@ const REGISTRE_MILLIER: Array = [
 	{"ref": "1000/1000", "lot": 100, "volet": 10, "niveau": "enrichi", "statut": "verifie", "nom": "transmissionkit"},
 ]
 const REGISTRE_CRITERES: Array = [
-	"critere 01/10 : presence verifiee du module NextGen (ai/core/next_gen.gd) pour le kit 0998/1000",
+	"critere 01/10 : presence verifiee du module NextGen (addons/mandelkrafter/ai/core/next_gen.gd) pour le kit 0998/1000",
 	"critere 02/10 : tests headless passant vert sans reseau",
 	"critere 03/10 : outils nextgen_declare et nextgen_rank declares et dispatches",
 	"critere 04/10 : commande dediee cablable dans cmdkit et ui",
@@ -492,13 +492,13 @@ Persistance : sauve_etat/charge_etat atomiques (FNV-1a), export_etat/import_etat
 
 Tests : self_test (6 points), banc 6 fonctions test_*
 '@
-$ContenuGD = $ContenuGD.Replace("`r`n", "`n").Replace("`n", "`r`n")
-$DocMd = $DocMd.Replace("`r`n", "`n").Replace("`n", "`r`n")
+$ContenuGD = $ContenuGD
+$DocMd = $DocMd
 $Encodage = New-Object System.Text.UTF8Encoding($false)
 try {
-  $__DirE = Split-Path -Parent $CheminCompletGD; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($ContenuGD -and -not $ContenuGD.EndsWith("`n")) { $ContenuGD = $ContenuGD + "`n" }; [System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD, $Encodage)
+  [System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
   $FichiersEcrits = $FichiersEcrits + 1
-  $__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+  [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
   $FichiersEcrits = $FichiersEcrits + 1
   if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'verification v11.00 : fichier manquant' }
   $Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
@@ -518,7 +518,7 @@ try {
   ('hash gd : ' + $HashGD.Substring(0, 16))
   ('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
   )
-  $__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+  [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
 } catch {
   Write-Log ('erreur : ' + $_.Exception.Message)
   Write-Host ('[NEXTGENKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red

@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $SynthVerify = @'
-# ai/core/synth_verify.gd - classe SynthVerify - Kit 1706 synthverifykit - lot 171 - IA - v18b-2705
+# addons/mandelkrafter/ai/core/synth_verify.gd - classe SynthVerify - Kit 1706 synthverifykit - lot 171 - IA - v18b-2705
 # # comparaison binaire : deux jeux separes par # ou couples x-y ; les
 # # ecarts sont classes puis bilan final ; aucun reseau.
 # v18b-2705 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -541,7 +541,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/synth_verify.gd" $SynthVerify
+Write-FileUtf8 "addons/mandelkrafter/ai/core/synth_verify.gd" $SynthVerify
 Write-FileUtf8 "tests/synthverifykit_test.gd" $SynthVerifyTest
 
 $AllScripts = @($SynthVerify, $SynthVerifyTest); $problemes = 0
@@ -551,7 +551,7 @@ if (-not $SynthVerify.Contains("class_name SynthVerify")) { $problemes++; Write-
 if (-not $SynthVerify.Contains("extends RefCounted") -or -not $SynthVerifyTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[SYNTHVERIFY] err heritage" }
 if (-not $SynthVerify.Contains("func run(") -or -not $SynthVerify.Contains("func rapport(") -or -not $SynthVerify.Contains("func self_test(")) { $problemes++; Write-Host "[SYNTHVERIFY] err squelette" }
 $ntests = ([regex]::Matches($SynthVerifyTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SYNTHVERIFY] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SynthVerify, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SYNTHVERIFY] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SynthVerify, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SYNTHVERIFY] err meth ($nmeth != 13)" }
 if (-not $SynthVerify.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SYNTHVERIFY] err plafond" }
 $indm = ([regex]::Matches($SynthVerify, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SYNTHVERIFY] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SynthVerifyTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SYNTHVERIFY] err indentation test ($indt)" }

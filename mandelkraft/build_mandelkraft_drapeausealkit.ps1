@@ -1,15 +1,14 @@
 # Mandelkraft - volet 154 - kit 15392/16000 - lot 1540
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier drapeauseal : gouvernance bilan des 15400 : registre canonique signe pour la famille drapeau, acteur direct du volet 154.
-# CheminGD : ia/drapeau/drapeauseal.gd
+# CheminGD : addons/mandelkrafter/ai/kits/drapeau/drapeauseal.gd
 # TOOLs : drapeauseal_run, drapeauseal_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -18,14 +17,14 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/drapeau", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15392`nvolet: 154`nlot: 1540`nnomkit: drapeausealkit`ngdb: drapeauseal`nchemin: ia/drapeau/drapeauseal.gd`nversion: 16391`nden: 16000`nresume: metier drapeauseal : gouvernance bilan des 15400 : registre canonique signe pour la famille drapeau, acteur direct du volet 154.`noutils: drapeauseal_run, drapeauseal_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/drapeauseal.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/drapeau", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15392`nvolet: 154`nlot: 1540`nnomkit: drapeausealkit`ngdb: drapeauseal`nchemin: addons/mandelkrafter/ai/kits/drapeau/drapeauseal.gd`nversion: 16391`nden: 16000`nresume: metier drapeauseal : gouvernance bilan des 15400 : registre canonique signe pour la famille drapeau, acteur direct du volet 154.`noutils: drapeauseal_run, drapeauseal_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/drapeauseal.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -38,7 +37,7 @@ const KIT_TAG: String = "drapeausealkit"
 const NOM_KIT: String = "drapeausealkit"
 const MODEL_FILE: String = "DRAPEAUSEALKIT"
 const VERSION_KIT: String = "16391"
-const CHEMIN_GD: String = "ia/drapeau/drapeauseal.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/drapeau/drapeauseal.gd"
 const OUTIL_T1: String = "drapeauseal_run"
 const OUTIL_T2: String = "drapeauseal_report"
 const MAX_JOURNAL: int = 64
@@ -460,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/drapeau/drapeauseal.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/drapeau/drapeauseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -475,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("drapeauseal_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("drapeauseal_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/drapeau/drapeauseal.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/drapeau/drapeauseal.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("drapeauseal_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("drapeauseal_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -487,11 +486,11 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15392 : " + ($DefautsMono -join ", "))
 	exit 1
 }

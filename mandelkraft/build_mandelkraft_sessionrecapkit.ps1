@@ -13,10 +13,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $SessionRecapKit = @'
-# ai/core/sessionrecapkit.gd - classe SessionRecapKit - sessionrecapkit - OUTILS - v18b-2604
+# addons/mandelkrafter/ai/core/sessionrecapkit.gd - classe SessionRecapKit - sessionrecapkit - OUTILS - v18b-2604
 # OUTILS : metier historique conserve en classe interne MetierSessionRecapKit,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -1248,7 +1248,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/sessionrecapkit.gd" $SessionRecapKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/sessionrecapkit.gd" $SessionRecapKit
 Write-FileUtf8 "tests/sessionrecapkit_test.gd" $SessionRecapKitTest
 
 $AllScripts = @($SessionRecapKit, $SessionRecapKitTest); $problemes = 0
@@ -1260,7 +1260,7 @@ if (-not $SessionRecapKit.Contains("func run(") -or -not $SessionRecapKit.Contai
 if (-not $SessionRecapKit.Contains("class MetierSessionRecapKit:")) { $problemes++; Write-Host "[SESSIONRECAPKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($SessionRecapKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[SESSIONRECAPKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($SessionRecapKitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[SESSIONRECAPKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($SessionRecapKit, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SESSIONRECAPKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($SessionRecapKit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[SESSIONRECAPKIT] err meth ($nmeth != 13)" }
 if (-not $SessionRecapKit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[SESSIONRECAPKIT] err plafond" }
 $indm = ([regex]::Matches($SessionRecapKit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[SESSIONRECAPKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($SessionRecapKitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[SESSIONRECAPKIT] err indentation test ($indt)" }

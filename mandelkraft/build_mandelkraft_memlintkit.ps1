@@ -6,7 +6,7 @@
 # ============================================================
 # Role : lint des stores ; formats declares (champs obligatoires, tailles, types) ; ecarts listes avec positions
 # Fichiers generes :
-#   - ai/tools/mem_lint.gd (MemLint, class_name MemLintKit)
+#   - addons/mandelkrafter/ai/tools/mem_lint.gd (MemLint, class_name MemLintKit)
 #   - tests/memlintkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memlint_run, memlint_rules
 # Commande : /memlint
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[MEMLINTKIT] ecrit : $RelPath"
 }
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("formats declares (champs obligatoires, tailles, types) ; ecarts listes avec positions")
 	lignes.append("enregistre via memlint_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /memlint ; fichiers : ai/tools/mem_lint.gd et tests/memlintkit_test.gd")
+	lignes.append("commande /memlint ; fichiers : addons/mandelkrafter/ai/tools/mem_lint.gd et tests/memlintkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/mem_lint.gd", "tests/memlintkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/mem_lint.gd", "tests/memlintkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/mem_lint.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/mem_lint.gd" $core
 Write-FileUtf8 "tests/memlintkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/mem_lint.gd", "tests/memlintkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/mem_lint.gd", "tests/memlintkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

@@ -6,7 +6,7 @@
 # ============================================================
 # Role : memoire chiffree au repos ; stores sensibles chiffres (cle locale) ; dechiffrement a la demande plafonne ; verification d integrite
 # Fichiers generes :
-#   - ai/core/mem_crypt.gd (MemCrypt, class_name MemCryptKit)
+#   - addons/mandelkrafter/ai/core/mem_crypt.gd (MemCrypt, class_name MemCryptKit)
 #   - tests/memcryptkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : memcrypt_set, memcrypt_status
 # Commande : /memcrypt
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[MEMCRYPTKIT] ecrit : $RelPath"
 }
@@ -322,11 +322,11 @@ func explique() -> Array:
 	lignes.append("stores sensibles chiffres (cle locale) ; dechiffrement a la demande plafonne ; verification d integrite")
 	lignes.append("chiffre via memcrypt_set : effectue l action principale du kit sur ses arguments")
 	lignes.append("traite la demande declaree puis restitue le resultat du kit")
-	lignes.append("commande /memcrypt ; fichiers : ai/core/mem_crypt.gd et tests/memcryptkit_test.gd")
+	lignes.append("commande /memcrypt ; fichiers : addons/mandelkrafter/ai/core/mem_crypt.gd et tests/memcryptkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/mem_crypt.gd", "tests/memcryptkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/mem_crypt.gd", "tests/memcryptkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -416,12 +416,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/mem_crypt.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_crypt.gd" $core
 Write-FileUtf8 "tests/memcryptkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/mem_crypt.gd", "tests/memcryptkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/mem_crypt.gd", "tests/memcryptkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

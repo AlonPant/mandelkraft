@@ -18,9 +18,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[WORDCOUNTKIT] installation du module comptage de texte v6.38..." -ForegroundColor Cyan
 
@@ -33,7 +33,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -95,7 +95,7 @@ func report(r: Dictionary) -> String:
 		return "wc : ERREUR : " + String(r.get("error", ""))
 	return "wc : " + str(int(r.get("mots", 0))) + " mots, " + str(int(r.get("lignes", 0))) + " lignes, " + str(int(r.get("caracteres", 0))) + " caracteres, " + str(int(r.get("uniques", 0))) + " mots uniques"
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\word_count.gd" $WordCount
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/word_count.gd" $WordCount
 
 # ---------------------------------------------------------------------------
 # 2. tests/word_count_test.gd : 8 tests headless (fichier temporaire
@@ -190,7 +190,7 @@ func test_report() -> String:
 		return "le report devrait citer le nombre de mots : " + String(w.call("report", r))
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\word_count_test.gd" $WordCountTest
+Write-FileUtf8 "$TargetDir/tests/word_count_test.gd" $WordCountTest
 
 
 $LocCounter = @'
@@ -296,7 +296,7 @@ func report(res: Dictionary) -> String:
 	last_report = "\n".join(lignes)
 	return last_report
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\loc_counter.gd" $LocCounter
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/loc_counter.gd" $LocCounter
 
 # ---------------------------------------------------------------------------
 # 2. tests/loc_counter_test.gd : 8 tests headless
@@ -435,7 +435,7 @@ func _init() -> void:
 		for e in echecs:
 			print("ECHEC " + e)
 '@
-Write-FileUtf8 "$TargetDir\tests\loc_counter_test.gd" $LocCounterTest
+Write-FileUtf8 "$TargetDir/tests/loc_counter_test.gd" $LocCounterTest
 
 
 
@@ -455,8 +455,6 @@ Write-FileUtf8 "$TargetDir\tests\loc_counter_test.gd" $LocCounterTest
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[UNIQKIT] installation du module unique v6.40..." -ForegroundColor Cyan
 
@@ -469,7 +467,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -524,7 +522,7 @@ func report(r: Dictionary) -> String:
 		return "unique : echec"
 	return "unique : " + str(int(r.get("uniques", 0))) + " / " + str(int(r.get("total", 0)))
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\uniq_tool.gd" $UniqTool
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/uniq_tool.gd" $UniqTool
 
 $UniqToolTest = @'
 extends RefCounted
@@ -603,7 +601,7 @@ func test_report() -> String:
 		return "report : inattendu " + String(t.call("report", r))
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\uniq_tool_test.gd" $UniqToolTest
+Write-FileUtf8 "$TargetDir/tests/uniq_tool_test.gd" $UniqToolTest
 
 # ---------------------------------------------------------------------------
 # 3. verification du monolithe

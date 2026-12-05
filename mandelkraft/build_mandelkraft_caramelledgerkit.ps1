@@ -1,15 +1,14 @@
 # Mandelkraft - volet 190 - kit 18953/19000 - lot 1896
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier caramelledger : Caramels de cuisson : etat des evenements horodate pour la famille caramel, acteur direct du volet 190.
-# CheminGD : ia/caramel/caramelledger.gd
+# CheminGD : addons/mandelkrafter/ai/kits/caramel/caramelledger.gd
 # TOOLs : caramelledger_run, caramelledger_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -18,14 +17,14 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/caramel", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18953`nvolet: 190`nlot: 1896`nnomkit: caramelledgerkit`ngdb: caramelledger`nchemin: ia/caramel/caramelledger.gd`nversion: 19952`nden: 19000`nresume: metier caramelledger : Caramels de cuisson : etat des evenements horodate pour la famille caramel, acteur direct du volet 190.`noutils: caramelledger_run, caramelledger_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/caramelledger.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/caramel", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18953`nvolet: 190`nlot: 1896`nnomkit: caramelledgerkit`ngdb: caramelledger`nchemin: addons/mandelkrafter/ai/kits/caramel/caramelledger.gd`nversion: 19952`nden: 19000`nresume: metier caramelledger : Caramels de cuisson : etat des evenements horodate pour la famille caramel, acteur direct du volet 190.`noutils: caramelledger_run, caramelledger_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/caramelledger.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -38,7 +37,7 @@ const KIT_TAG: String = "caramelledgerkit"
 const NOM_KIT: String = "caramelledgerkit"
 const MODEL_FILE: String = "CARAMELLEDGERKIT"
 const VERSION_KIT: String = "19952"
-const CHEMIN_GD: String = "ia/caramel/caramelledger.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/caramel/caramelledger.gd"
 const OUTIL_T1: String = "caramelledger_run"
 const OUTIL_T2: String = "caramelledger_report"
 const MAX_JOURNAL: int = 64
@@ -460,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/caramel/caramelledger.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/caramel/caramelledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -475,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("caramelledger_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("caramelledger_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/caramel/caramelledger.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/caramel/caramelledger.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("caramelledger_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("caramelledger_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -487,11 +486,11 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18953 : " + ($DefautsMono -join ", "))
 	exit 1
 }

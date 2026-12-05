@@ -1,15 +1,14 @@
 # Mandelkraft - volet 188 - kit 18725/19000 - lot 1873
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bullageguard : Bullages de cuve : sentinelle a seuils avec reprise mesuree pour la famille bullage, acteur direct du volet 188.
-# CheminGD : ia/bullage/bullageguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bullage/bullageguard.gd
 # TOOLs : bullageguard_run, bullageguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -18,14 +17,14 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bullage", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18725`nvolet: 188`nlot: 1873`nnomkit: bullageguardkit`ngdb: bullageguard`nchemin: ia/bullage/bullageguard.gd`nversion: 19724`nden: 19000`nresume: metier bullageguard : Bullages de cuve : sentinelle a seuils avec reprise mesuree pour la famille bullage, acteur direct du volet 188.`noutils: bullageguard_run, bullageguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bullageguard.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bullage", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18725`nvolet: 188`nlot: 1873`nnomkit: bullageguardkit`ngdb: bullageguard`nchemin: addons/mandelkrafter/ai/kits/bullage/bullageguard.gd`nversion: 19724`nden: 19000`nresume: metier bullageguard : Bullages de cuve : sentinelle a seuils avec reprise mesuree pour la famille bullage, acteur direct du volet 188.`noutils: bullageguard_run, bullageguard_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bullageguard.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -38,7 +37,7 @@ const KIT_TAG: String = "bullageguardkit"
 const NOM_KIT: String = "bullageguardkit"
 const MODEL_FILE: String = "BULLAGEGUARDKIT"
 const VERSION_KIT: String = "19724"
-const CHEMIN_GD: String = "ia/bullage/bullageguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bullage/bullageguard.gd"
 const OUTIL_T1: String = "bullageguard_run"
 const OUTIL_T2: String = "bullageguard_report"
 const MAX_JOURNAL: int = 64
@@ -460,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bullage/bullageguard.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bullage/bullageguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -475,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bullageguard_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bullageguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bullage/bullageguard.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bullage/bullageguard.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bullageguard_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bullageguard_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -487,11 +486,11 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18725 : " + ($DefautsMono -join ", "))
 	exit 1
 }

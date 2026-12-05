@@ -9,7 +9,7 @@
 #        tranches plafonnees avec point de reprise entre tranches,
 #        budget par tranche, rapport d'avancement.
 # Fichiers generes :
-#   - ai/core/time_slice.gd       (TimeSlice, class_name TimeSliceKit)
+#   - addons/mandelkrafter/ai/core/time_slice.gd       (TimeSlice, class_name TimeSliceKit)
 #   - tests/timeslice_test.gd     (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : timeslice_plan, timeslice_status
 # Commande : /timeslice
@@ -34,9 +34,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -51,7 +51,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[TIMESLICEKIT] ecrit : $RelPath"
 }
@@ -156,7 +156,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "timeslicekit", "version": "1.3", "classe": "TimeSliceKit", "fichiers": ["ai/core/time_slice.gd", "tests/timeslice_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "timeslicekit", "version": "1.3", "classe": "TimeSliceKit", "fichiers": ["addons/mandelkrafter/ai/core/time_slice.gd", "tests/timeslice_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -276,12 +276,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/time_slice.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/time_slice.gd" $core
 Write-FileUtf8 "tests/timeslice_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/time_slice.gd", "tests/timeslice_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/time_slice.gd", "tests/timeslice_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

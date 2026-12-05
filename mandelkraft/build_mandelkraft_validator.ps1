@@ -16,7 +16,7 @@
 #  TOOL validate_project deja dispatche par agentcorekit v6.9 (interface
 #  amont inchangee ; champs supplementaires ignores par l ancien dispatch).
 #  BRANCHES DISPATCH pour les nouveautes (a coller dans _execute_tool) :
-#    "dep_check": (même pattern avec ai/tools/dep_check.gd)
+#    "dep_check": (même pattern avec addons/mandelkrafter/ai/tools/dep_check.gd)
 #    "module_test_all": (snippet complet dans la section Integration)
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -31,9 +31,9 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[VALIDATOR] installation du module validateur v3.0..." -ForegroundColor Cyan
 
@@ -49,7 +49,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 

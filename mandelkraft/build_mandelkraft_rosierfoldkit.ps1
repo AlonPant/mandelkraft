@@ -1,15 +1,15 @@
 # Mandelkraft - volet 111 - kit 11087/12000 - lot 1109
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
-# CheminGD : ia/rosier/rosierfold.gd
+# CheminGD : addons/mandelkrafter/ai/kits/rosier/rosierfold.gd
 # Metier : metier rosierfold : Rosiers de treille : pliage de cas identiques avec consommation pour la famille rosier, acteur direct du volet 111
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
-New-Item -ItemType Directory -Force -Path "ia/rosier", "tests", "fiches" | Out-Null
-$CheminGd = "ia/rosier/rosierfold.gd"
+[System.IO.Directory]::SetCurrentDirectory($Racine)
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/rosier", "tests", "docs/fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/rosier/rosierfold.gd"
 function Write-FileUtf8Kraft {
     param([string]$Chemin, [string]$Contenu)
     if ([string]::IsNullOrEmpty($Contenu)) {
@@ -19,7 +19,7 @@ function Write-FileUtf8Kraft {
         $Contenu = $Contenu + "`n"
     }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) {
         throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
@@ -29,13 +29,13 @@ function Write-FileUtf8Kraft {
 $FicheTxt = "kit=11087`n"
 $FicheTxt = $FicheTxt + "nom=rosierfoldkit`n"
 $FicheTxt = $FicheTxt + "cls=ROSIERFOLDKIT`n"
-$FicheTxt = $FicheTxt + "chemin=ia/rosier/rosierfold.gd`n"
+$FicheTxt = $FicheTxt + "chemin=addons/mandelkrafter/ai/kits/rosier/rosierfold.gd`n"
 $FicheTxt = $FicheTxt + "volet=111`n"
 $FicheTxt = $FicheTxt + "lot=1109`n"
 $FicheTxt = $FicheTxt + "den=12000`n"
 $FicheTxt = $FicheTxt + "ver=12086`n"
 $FicheTxt = $FicheTxt + "resume=metier rosierfold : Rosiers de treille : pliage de cas identiques avec consommation pour la famille rosier, acteur direct du volet 111`n"
-[void](Write-FileUtf8Kraft -Chemin "fiches/rosierfold.md" -Contenu ("fiche rosierfoldkit`n" + $FicheTxt))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/rosierfold.md" -Contenu ("fiche rosierfoldkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
 
@@ -47,7 +47,7 @@ const NOM_KIT: String = "rosierfoldkit"
 const MF_TAG: String = "ROSIERFOLDKIT"
 const VER_TAG: String = "r3 12086"
 const GDB_NOM: String = "rosierfold"
-const CHEMIN_GD: String = "ia/rosier/rosierfold.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/rosier/rosierfold.gd"
 const PROBE_BOUCLE_ETAT: int = 3
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -399,15 +399,15 @@ func test_extension_19() -> bool:
 # note r3 1 : gabarit reconstruit de facon deterministic (2026-11-27), aucun canvas hydrate de reference
 # note r3 2 : 25 tests egalises (6 base + test_extension_1..19), marqueurs ext_mark_1..19
 # note r3 3 : garde D1 double : fichier vide refuse, fin de ligne relue apres ecriture
-# note r3 4 : CheminGD unique, jamais de double prefixe ia/
+# note r3 4 : CheminGD unique, jamais de double prefixe addons/mandelkrafter/ai/kits/
 # note r3 5 : journal borne 64, etat borne 128, export minimum 4 clefs
 # note r3 6 : paliers A/B/C a 10/20/30, eglilogue 3 etats
 # note r3 7 : run() expose 11 methodes : run report stats paliers calibrage export recherche config journal detail aide
 # note r3 8 : self_test retourne score/total avec 25 verdicts
 # note r3 9 : verificateur ps1 exige 25 tests, test_extension_19, ext_mark_1, KIT_TAG
-# note r3 10 : refus API Godot 3 : OS.get_ticks, instance(, yield(, export var, onready var, pop_front
+# note r3 10 : refus API Godot 3 : motifs historiques interdits
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
-# note r3 12 : fiche md ecrite dans fiches/, verdicts dans fiches/rosierfold_verdicts.txt
+# note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/rosierfold_verdicts.txt
 # note r3 13 : volet 111, lot 1109, kit 11087, den 12000, ver 12086, mf ROSIERFOLDKIT
 # note r3 14 : metier metier rosierfold : Rosiers de treille : pliage de cas identiques avec consommation pour la famille rosier, acteur direct du volet 111
 # note r3 15 : zone reservee de calage, ne pas modifier
@@ -486,8 +486,7 @@ if (-not $GdCode.Contains("ext_mark_1")) {
 if (-not $GdCode.Contains("KIT_TAG")) {
     throw "verificateur r3 : KIT_TAG absent"
 }
-$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
-if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+if ($GdCode -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
     throw "verificateur r3 : API Godot 3 refusee"
 }
 function statistiques-ps {
@@ -502,10 +501,10 @@ $Verdicts = @()
 $Verdicts += "kit 11087 monolithe rosierfoldkit : structure r3 verifiee"
 $Verdicts += "25 tests egalises : 6 base + test_extension_1..19"
 $Verdicts += "garde D1 : fichier vide ou sans fin de ligne corrige et relu"
-$Verdicts += "chemin unique : ia/rosier/rosierfold.gd"
+$Verdicts += "chemin unique : addons/mandelkrafter/ai/kits/rosier/rosierfold.gd"
 $Verdicts += "den 12000, ver 12086, volet 111, lot 1109"
-[void](Write-FileUtf8Kraft -Chemin "fiches/rosierfold_verdicts.txt" -Contenu ($Verdicts -join "`n"))
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/rosierfold_verdicts.txt" -Contenu ($Verdicts -join "`n"))
 Write-Host "monolithe rosierfoldkit termine : rosierfoldkit r3 12086 (kit 11087, lot 1109, volet 111, den 12000)"
 # endnote r3 1 : monolithe autonome, dependance zero, ascii pur
 # endnote r3 2 : empreinte canvas : run/lot_w111.md5
-# endnote r3 3 : gabarit r3 deterministic 2026-11-27, fiches roadmaps reelles
+# endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles

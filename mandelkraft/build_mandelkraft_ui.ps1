@@ -321,9 +321,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[UI] Generation de l interface principale v6.40 (addon mandelkrafter + chargeur main, docs)..." -ForegroundColor Cyan
 
@@ -336,7 +336,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -3859,7 +3859,7 @@ func _log(msg: String) -> void:
 #     qu un chargeur minimal qui instancie l addon. tous les autres
 #     modules du projet vivent dans addons/mandelkrafter/ai/...
 # ---------------------------------------------------------------------------
-$AddonDir = "$TargetDir\addons\mandelkrafter"
+$AddonDir = "$TargetDir/addons/mandelkrafter"
 if (-not (Test-Path -LiteralPath $AddonDir)) {
     New-Item -ItemType Directory -Path $AddonDir -Force | Out-Null
 }
@@ -3874,10 +3874,9 @@ if (-not (Test-Path -LiteralPath $AddonDir)) {
 # v6.24), il est remplace par la version courante ; sinon conservation
 # habituelle.
 $MkGdPath = "$AddonDir\mandelkrafter.gd"
-$MkGdPath = $MkGdPath.Replace('\','/')
 if ((Test-Path -LiteralPath $MkGdPath) -and -not ([System.IO.File]::ReadAllText($MkGdPath).Contains("_setup_lint"))) {
     Write-Host "obsolete, mise a jour v6.24 : $MkGdPath" -ForegroundColor Yellow
-    $__DirE = Split-Path -Parent $MkGdPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MainGd -and -not $MainGd.EndsWith("`n")) { $MainGd = $MainGd + "`n" }; [System.IO.File]::WriteAllText($MkGdPath, $MainGd, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($MkGdPath, $MainGd, $Utf8NoBom)
 } else {
     Write-FileUtf8 $MkGdPath $MainGd
 }
@@ -3974,7 +3973,7 @@ func count() -> int:
 func clear_prefs() -> void:
 	_valeurs.clear()
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\ui\ui_prefs.gd" $UiPrefs
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/ui_prefs.gd" $UiPrefs
 
 # ---------------------------------------------------------------------------
 # 3. ui_prefs_test.gd : 7 tests headless
@@ -4104,7 +4103,7 @@ func test_plafond() -> String:
 		return "mettre a jour une cle existante devrait rester possible"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\ui_prefs_test.gd" $UiPrefsTest
+Write-FileUtf8 "$TargetDir/tests/ui_prefs_test.gd" $UiPrefsTest
 
 # ---------------------------------------------------------------------------
 # 5. ui_toast.gd : messages transitoires (class_name UiToast)
@@ -4149,7 +4148,7 @@ func actifs(maintenant_s: float) -> Array:
 func vide() -> bool:
 	return (_messages as Array).is_empty()
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\ui\ui_toast.gd" $UiToast
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/ui/ui_toast.gd" $UiToast
 
 # ---------------------------------------------------------------------------
 # 6. ui_toast_test.gd : 7 tests headless
@@ -4243,7 +4242,7 @@ func test_ordre_chronologique() -> String:
 		return "l ordre d arrivee devrait etre conserve"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\ui_toast_test.gd" $UiToastTest
+Write-FileUtf8 "$TargetDir/tests/ui_toast_test.gd" $UiToastTest
 
 
 # ---------------------------------------------------------------------------

@@ -62,9 +62,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[ROUTERKIT] installation du module routeur + replis + quotas v6.37..." -ForegroundColor Cyan
 
@@ -77,7 +77,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -208,7 +208,7 @@ func stats() -> Dictionary:
 			echecs_actifs += 1
 	return {"chaines": _chains.size(), "modeles": total_modeles, "echecs_actifs": echecs_actifs, "decisions": _history.size()}
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\model_router.gd" $ModelRouter
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/model_router.gd" $ModelRouter
 
 # ---------------------------------------------------------------------------
 # 2. tests/model_router_test.gd : 8 tests headless (aucun appel reseau).
@@ -339,7 +339,7 @@ func test_history_et_stats() -> String:
 		return "3 decisions attendues dans les stats"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\model_router_test.gd" $ModelRouterTest
+Write-FileUtf8 "$TargetDir/tests/model_router_test.gd" $ModelRouterTest
 # ---------------------------------------------------------------------------
 # 3. backoff_policy.gd : replis exponentiels (class_name BackoffPolicy)
 # ---------------------------------------------------------------------------
@@ -424,7 +424,7 @@ func ajoute_jitter(delais: Array, graine: int) -> Array:
 func report(essais_max: int, delai_initial_ms: int, delai_max_ms: int) -> String:
 	return "backoff : " + String.num(essais_max) + " essai(s) max, " + String.num(delai_initial_ms) + " ms initial, plafond " + String.num(delai_max_ms) + " ms"
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\net\backoff_policy.gd" $BackoffPolicy
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/backoff_policy.gd" $BackoffPolicy
 
 # ---------------------------------------------------------------------------
 # 4. tests/backoff_policy_test.gd : 8 tests headless (aucun reseau).
@@ -551,7 +551,7 @@ func run_all() -> Dictionary:
 			echecs.append(String(t[0]) + " : " + r)
 	return {"total": tests.size(), "passes": passes, "echecs": echecs.size(), "echoues": echecs}
 '@
-Write-FileUtf8 "$TargetDir\tests\backoff_policy_test.gd" $BackoffPolicyTest
+Write-FileUtf8 "$TargetDir/tests/backoff_policy_test.gd" $BackoffPolicyTest
 
 # ---------------------------------------------------------------------------
 # 5. rate_limiter.gd : quotas a fenetre glissante (class_name RateLimiter)
@@ -677,7 +677,7 @@ func report() -> String:
 		lignes.append(String(c) + " : " + str(int(u.get("minute", 0))) + "/" + str(int(u.get("max_minute", 0))) + " par minute, " + str(int(u.get("heure", 0))) + "/" + str(int(u.get("max_heure", 0))) + " par heure")
 	return "quotas : " + " ; ".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\rate_limiter.gd" $RateLimiter
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/rate_limiter.gd" $RateLimiter
 
 # ---------------------------------------------------------------------------
 # 6. rate_limiter_test.gd : 8 tests headless
@@ -791,7 +791,7 @@ func test_categories_et_report() -> String:
 		return "un rapport lisible est attendu"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\rate_limiter_test.gd" $RateLimiterTest
+Write-FileUtf8 "$TargetDir/tests/rate_limiter_test.gd" $RateLimiterTest
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_llmkit.ps1 (contenu byte-exact, v6.42) ---
 # 1. OllamaClient (streaming + liaison processus ollama). Durcissement
@@ -1153,10 +1153,9 @@ func _on_models_done(_result: int, code: int, _headers: PackedStringArray, body:
 		names.append(String(md.get("name", "")))
 	models_listed.emit(names)
 '@
-$OllamaClientPath = "$TargetDir\servers\ollama\ollama_client.gd"
-$OllamaClientPath = $OllamaClientPath.Replace('\','/')
+$OllamaClientPath = "$TargetDir/servers/ollama/ollama_client.gd"
 if ((Test-Path -LiteralPath $OllamaClientPath) -and -not ([System.IO.File]::ReadAllText($OllamaClientPath).Contains("deja lance par le projet"))) {
-    $__DirE = Split-Path -Parent $OllamaClientPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($OllamaClient -and -not $OllamaClient.EndsWith("`n")) { $OllamaClient = $OllamaClient + "`n" }; [System.IO.File]::WriteAllText($OllamaClientPath, $OllamaClient, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($OllamaClientPath, $OllamaClient, $Utf8NoBom)
     Write-Host "obsolete, mise a jour v6.4.2 : $OllamaClientPath" -ForegroundColor Yellow
 } else {
     Write-FileUtf8 $OllamaClientPath $OllamaClient
@@ -1285,7 +1284,7 @@ func _on_done(_result: int, code: int, _headers: PackedStringArray, body: Packed
 	token_received.emit(_prompt_id, text_out)
 	response_received.emit(_prompt_id, text_out)
 '@
-Write-FileUtf8 "$TargetDir\servers\llm\saga_client.gd" $SagaClient
+Write-FileUtf8 "$TargetDir/servers/llm/saga_client.gd" $SagaClient
 
 # ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
@@ -1536,7 +1535,7 @@ func _fail(msg: String) -> void:
 	state_changed.emit(false, msg)
 	error_occurred.emit(msg)
 '@
-Write-FileUtf8 "$TargetDir\servers\llm\saga_stream.gd" $SagaStream
+Write-FileUtf8 "$TargetDir/servers/llm/saga_stream.gd" $SagaStream
 
 # ---------------------------------------------------------------------------
 # 4. Tests du parseur sse (res://tests/saga_stream_test.gd)
@@ -1636,7 +1635,7 @@ func test_cle_absente_refusee() -> String:
 		return "le message d erreur devrait mentionner la cle : " + msg
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\saga_stream_test.gd" $SagaStreamTest
+Write-FileUtf8 "$TargetDir/tests/saga_stream_test.gd" $SagaStreamTest
 
 # ---------------------------------------------------------------------------
 # 5. Bascule idempotente de l autoload SagaClient vers la version en flux.
@@ -1644,14 +1643,13 @@ Write-FileUtf8 "$TargetDir\tests\saga_stream_test.gd" $SagaStreamTest
 #    s applique que si l ancienne cible est presente. reversibilite : sans
 #    ce monolithe, la base restaure saga_client.gd (non flux).
 # ---------------------------------------------------------------------------
-$ProjectPath = "$TargetDir\project.godot"
-$ProjectPath = $ProjectPath.Replace('\','/')
+$ProjectPath = "$TargetDir/project.godot"
 if (Test-Path -LiteralPath $ProjectPath) {
     $Cfg = [System.IO.File]::ReadAllText($ProjectPath)
     if ($Cfg -match 'SagaClient="\*res://servers/llm/saga_client\.gd"') {
         $NewTarget = 'SagaClient="*res://servers/llm/saga_stream.gd"'
         $Cfg = $Cfg -replace 'SagaClient="\*res://servers/llm/saga_client\.gd"', $NewTarget
-        $__DirE = Split-Path -Parent $ProjectPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Cfg -and -not $Cfg.EndsWith("`n")) { $Cfg = $Cfg + "`n" }; [System.IO.File]::WriteAllText($ProjectPath, $Cfg, $Utf8NoBom)
+        [System.IO.File]::WriteAllText($ProjectPath, $Cfg, $Utf8NoBom)
         Write-Host "autoload SagaClient bascule sur le flux sse (saga_stream.gd)." -ForegroundColor Green
     } else {
         Write-Host "autoload SagaClient deja a jour ou absent, project.godot conserve." -ForegroundColor DarkGray
@@ -1734,7 +1732,7 @@ func attendre_suggeree() -> float:
 		return 1.0
 	return (1.0 - jetons) / remplissage_par_seconde
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\net\retry_budget.gd" $RetryBudget
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/retry_budget.gd" $RetryBudget
 
 # ---------------------------------------------------------------------------
 # 9. retry_budget_test.gd : 7 tests headless
@@ -1900,7 +1898,7 @@ func _ouvrir() -> void:
 	echecs = seuil
 	_ouvert_a = int(_horloge.call())
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\net\circuit_breaker.gd" $CircuitBreaker
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/circuit_breaker.gd" $CircuitBreaker
 
 # ---------------------------------------------------------------------------
 # 9. net_breaker_test.gd : 7 tests headless (NetBreaker, renomme v6.52)
@@ -1997,9 +1995,9 @@ func test_clamp_seuil() -> String:
 		return "le repos devrait etre borne a 1 seconde minimum"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\net_breaker_test.gd" $CircuitBreakerTest
+Write-FileUtf8 "$TargetDir/tests/net_breaker_test.gd" $CircuitBreakerTest
 
-Write-FileUtf8 "$TargetDir\tests\retry_budget_test.gd" $RetryBudgetTest
+Write-FileUtf8 "$TargetDir/tests/retry_budget_test.gd" $RetryBudgetTest
 
 # 7. verification du monolithe
 # ---------------------------------------------------------------------------

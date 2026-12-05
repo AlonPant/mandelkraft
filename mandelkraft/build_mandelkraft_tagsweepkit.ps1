@@ -13,10 +13,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $TagSweep = @'
-# ai/core/tagsweepkit.gd - classe TagSweep - tagsweepkit - OUTILS - v18b-2852
+# addons/mandelkrafter/ai/core/tagsweepkit.gd - classe TagSweep - tagsweepkit - OUTILS - v18b-2852
 # OUTILS : metier historique conserve en classe interne MetierTagSweep,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/tagsweepkit.gd" $TagSweep
+Write-FileUtf8 "addons/mandelkrafter/ai/core/tagsweepkit.gd" $TagSweep
 Write-FileUtf8 "tests/tagsweepkit_test.gd" $TagSweepTest
 
 $AllScripts = @($TagSweep, $TagSweepTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $TagSweep.Contains("func run(") -or -not $TagSweep.Contains("func rappo
 if (-not $TagSweep.Contains("class MetierTagSweep:")) { $problemes++; Write-Host "[TAGSWEEPKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($TagSweep.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[TAGSWEEPKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($TagSweepTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[TAGSWEEPKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($TagSweep, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TAGSWEEPKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($TagSweep, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[TAGSWEEPKIT] err meth ($nmeth != 13)" }
 if (-not $TagSweep.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[TAGSWEEPKIT] err plafond" }
 $indm = ([regex]::Matches($TagSweep, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[TAGSWEEPKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($TagSweepTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[TAGSWEEPKIT] err indentation test ($indt)" }

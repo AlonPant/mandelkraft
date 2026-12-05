@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $RegFit = @'
-# tools/analysis/reg_fit.gd - classe RegFit - Kit 1729 regfitkit - lot 173 - ANALYSE - v18b-2728
+# addons/mandelkrafter/tools/analysis/reg_fit.gd - classe RegFit - Kit 1729 regfitkit - lot 173 - ANALYSE - v18b-2728
 # # comparaison binaire : deux jeux separes par # ou couples x-y ; les
 # # ecarts sont classes puis bilan final ; aucun reseau.
 # v18b-2728 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -555,7 +555,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/analysis/reg_fit.gd" $RegFit
+Write-FileUtf8 "addons/mandelkrafter/tools/analysis/reg_fit.gd" $RegFit
 Write-FileUtf8 "tests/regfitkit_test.gd" $RegFitTest
 
 $AllScripts = @($RegFit, $RegFitTest); $problemes = 0
@@ -565,7 +565,7 @@ if (-not $RegFit.Contains("class_name RegFit")) { $problemes++; Write-Host "[REG
 if (-not $RegFit.Contains("extends RefCounted") -or -not $RegFitTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[REGFIT] err heritage" }
 if (-not $RegFit.Contains("func run(") -or -not $RegFit.Contains("func rapport(") -or -not $RegFit.Contains("func self_test(")) { $problemes++; Write-Host "[REGFIT] err squelette" }
 $ntests = ([regex]::Matches($RegFitTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[REGFIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($RegFit, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[REGFIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($RegFit, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[REGFIT] err meth ($nmeth != 13)" }
 if (-not $RegFit.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[REGFIT] err plafond" }
 $indm = ([regex]::Matches($RegFit, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[REGFIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($RegFitTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[REGFIT] err indentation test ($indt)" }

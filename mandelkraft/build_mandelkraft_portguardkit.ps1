@@ -6,7 +6,7 @@
 # ============================================================
 # Role : ports du projet ; ports declares (11434, 8765, 8079, 8080) ; detection de conflits avant demarrage
 # Fichiers generes :
-#   - ai/tools/port_guard.gd (PortGuard, class_name PortGuardKit)
+#   - addons/mandelkrafter/ai/tools/port_guard.gd (PortGuard, class_name PortGuardKit)
 #   - tests/portguardkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : portguard_check, portguard_report
 # Commande : /portguard
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[PORTGUARDKIT] ecrit : $RelPath"
 }
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("ports declares (11434, 8765, 8079, 8080) ; detection de conflits avant demarrage")
 	lignes.append("declare via portguard_check : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /portguard ; fichiers : ai/tools/port_guard.gd et tests/portguardkit_test.gd")
+	lignes.append("commande /portguard ; fichiers : addons/mandelkrafter/ai/tools/port_guard.gd et tests/portguardkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/port_guard.gd", "tests/portguardkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/port_guard.gd", "tests/portguardkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/port_guard.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/port_guard.gd" $core
 Write-FileUtf8 "tests/portguardkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/port_guard.gd", "tests/portguardkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/port_guard.gd", "tests/portguardkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

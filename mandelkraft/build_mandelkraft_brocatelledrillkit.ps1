@@ -3,11 +3,10 @@
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -19,7 +18,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -27,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13181"
 $MF = "BROCATELLEDRILLKIT"
-$CheminGd = "ia/brocatelle/brocatelledrill.gd"
-New-Item -ItemType Directory -Force -Path "ia/brocatelle", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/brocatelle/brocatelledrill.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/brocatelle", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13181`nver=14180`nden=14000`nlot=1319`nvolet=132`nnomkit=brocatelledrillkit`ngdb=brocatelledrill`ncls=BROCATELLEDRILLKIT`nchemin=$CheminGd`nresume=metier brocatelledrill : Brocatelles de calepin : exercice complet de bout en bout avec rapport pour la famille brocatelle, acteur direct du volet 132.`n"
-Write-FileUtf8Kraft -Chemin "fiches/brocatelledrill.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/brocatelledrill.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -43,7 +42,7 @@ const NOM_KIT: String = "brocatelledrillkit"
 const MF_KIT: String = "BROCATELLEDRILLKIT"
 const VER_KIT: String = "14180"
 const GDB_KIT: String = "brocatelledrill"
-const CHEMIN_GD: String = "ia/brocatelle/brocatelledrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/brocatelle/brocatelledrill.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -488,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("brocatelledrill_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("brocatelledrill_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/brocatelle/brocatelledrill.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/brocatelle/brocatelledrill.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -504,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13181/14000 - lot 1319 - volet 132 - brocatelledrillkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/brocatelle/brocatelledrill.gd + fiches/brocatelledrill.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/brocatelle/brocatelledrill.gd + docs/fiches/brocatelledrill.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 132 lot 1319, chainage r3 vers le lot suivant.

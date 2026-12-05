@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ResizeCol = @'
-# ui/core/resize_col.gd - classe ResizeCol - Kit 1717 resizecolkit - lot 172 - INTERFACE - v18b-2716
+# addons/mandelkrafter/ui/core/resize_col.gd - classe ResizeCol - Kit 1717 resizecolkit - lot 172 - INTERFACE - v18b-2716
 # # statistiques de serie : somme, moyenne entiere, plage, et prolonges
 # # (mediane, variance, quartiles, p90) selon la variante ; aucun reseau.
 # v18b-2716 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -553,7 +553,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/core/resize_col.gd" $ResizeCol
+Write-FileUtf8 "addons/mandelkrafter/ui/core/resize_col.gd" $ResizeCol
 Write-FileUtf8 "tests/resizecolkit_test.gd" $ResizeColTest
 
 $AllScripts = @($ResizeCol, $ResizeColTest); $problemes = 0
@@ -563,7 +563,7 @@ if (-not $ResizeCol.Contains("class_name ResizeCol")) { $problemes++; Write-Host
 if (-not $ResizeCol.Contains("extends RefCounted") -or -not $ResizeColTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[RESIZECOL] err heritage" }
 if (-not $ResizeCol.Contains("func run(") -or -not $ResizeCol.Contains("func rapport(") -or -not $ResizeCol.Contains("func self_test(")) { $problemes++; Write-Host "[RESIZECOL] err squelette" }
 $ntests = ([regex]::Matches($ResizeColTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[RESIZECOL] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ResizeCol, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RESIZECOL] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ResizeCol, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[RESIZECOL] err meth ($nmeth != 13)" }
 if (-not $ResizeCol.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[RESIZECOL] err plafond" }
 $indm = ([regex]::Matches($ResizeCol, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[RESIZECOL] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ResizeColTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[RESIZECOL] err indentation test ($indt)" }

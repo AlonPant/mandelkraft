@@ -1,15 +1,14 @@
 # Mandelkraft - volet 184 - kit 18380/19000 - lot 1838
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier batonguard : Batons de marche : sentinelle a seuils avec reprise mesuree pour la famille baton, acteur direct du volet 184.
-# CheminGD : ia/baton/batonguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/baton/batonguard.gd
 # TOOLs : batonguard_run, batonguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -18,14 +17,14 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/baton", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18380`nvolet: 184`nlot: 1838`nnomkit: batonguardkit`ngdb: batonguard`nchemin: ia/baton/batonguard.gd`nversion: 19379`nden: 19000`nresume: metier batonguard : Batons de marche : sentinelle a seuils avec reprise mesuree pour la famille baton, acteur direct du volet 184.`noutils: batonguard_run, batonguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/batonguard.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/baton", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18380`nvolet: 184`nlot: 1838`nnomkit: batonguardkit`ngdb: batonguard`nchemin: addons/mandelkrafter/ai/kits/baton/batonguard.gd`nversion: 19379`nden: 19000`nresume: metier batonguard : Batons de marche : sentinelle a seuils avec reprise mesuree pour la famille baton, acteur direct du volet 184.`noutils: batonguard_run, batonguard_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/batonguard.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -38,7 +37,7 @@ const KIT_TAG: String = "batonguardkit"
 const NOM_KIT: String = "batonguardkit"
 const MODEL_FILE: String = "BATONGUARDKIT"
 const VERSION_KIT: String = "19379"
-const CHEMIN_GD: String = "ia/baton/batonguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/baton/batonguard.gd"
 const OUTIL_T1: String = "batonguard_run"
 const OUTIL_T2: String = "batonguard_report"
 const MAX_JOURNAL: int = 64
@@ -460,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/baton/batonguard.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/baton/batonguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -475,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("batonguard_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("batonguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/baton/batonguard.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/baton/batonguard.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("batonguard_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("batonguard_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -487,11 +486,11 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18380 : " + ($DefautsMono -join ", "))
 	exit 1
 }

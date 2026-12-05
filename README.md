@@ -8,6 +8,18 @@ Projet : Mandelkrafter ("Mandelkraft"), un IDE Godot 4.7 autonome (clone de Goog
 Génération : le projet est construit par des monolithes PowerShell build_mandelkraft_*.ps1 (115 fichiers dans la version v6.59 de novembre 2026) qui installent les fichiers .gd dans le répertoire cible mandelkraft/ (addon res://addons/mandelkrafter/). Un monolithe n'écrase jamais un fichier existant, encodage UTF-8 sans BOM.
 
 
+Chaene d'outils PowerShell (ordre d'usage, codes de sortie)
+
+1. _mandelkraft_extractor.ps1 : reconstitue les 18925 monolithes depuis les 100 parts projet_mandelkraft_part_*.txt (index : projet_mandelkraft_index_global.txt). Code 0 OK, 1 erreurs.
+2. _corriger_mandelkraft.ps1 (+ _corriger_mandelkraft.bat) : correctif des familles de monolithes (phases A-E, idempotent). Code 0 OK, 1 defaut bloquant, 2 prerequis manquant.
+3. _install_mandelkraft.ps1 : installateur universel (socle build_mandelkraft_base.ps1 puis chainage alphabetique de tous les monolithes, phase 2 scnegen en dernier) ; installe le projet dans mandelkraft/mandelkraft ; banniere PROJET ASSEMBLE et code 0 seulement si zero echec. Options : -Auto (completion sans question), -PasserScnegen, -ArretPremiereErreur.
+4. _valider_mandelkraft.ps1 (+ _valider_mandelkraft.bat) : harnais de validation finale (integrite corpus, structure des monolithes, unicite class_name, chemins, socle 8 autoloads, tests). Rapport : _mandelkraft_validation_rapport.txt. Codes : 0 OK, 1 defauts, 2 prerequis manquant.
+5. _mandelkraft_fusion.ps1 : reconstruit les 100 parts et l'index global depuis les monolithes.
+6. _combine_txt.ps1 / _combine_log.ps1 / patch_mandelkraft_end.ps1 : outillage annexe (combinaison de parts, fin de parts).
+
+Details des 6 agents de correction : rapports_agents/Agent 1.md a Agent 6.md.
+
+
 Architecture agentique
 
 Mandelkrafter
