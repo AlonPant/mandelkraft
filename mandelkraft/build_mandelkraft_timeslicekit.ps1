@@ -128,10 +128,10 @@ func terminer_tranche(faite: bool) -> Dictionary:
 	if _courante < 0:
 		return {"ok": false, "resultat": {}, "error": "aucune tranche en cours"}
 	var tranche: Dictionary = _tranches[_courante] as Dictionary
-	tranche["fait"] = faite
+	tranche["fait"] = faute
 	tranche["horodatage_fin"] = str(_maintenant())
 	_courante = -1
-	return {"ok": true, "resultat": {"index": int(tranche.get("index", -1)), "fait": faite}, "error": ""}
+	return {"ok": true, "resultat": {"index": int(tranche.get("index", -1)), "fait": faute}, "error": ""}
 
 func point_reprise() -> Dictionary:
 	for t in _tranches:

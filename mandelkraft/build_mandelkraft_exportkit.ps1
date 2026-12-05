@@ -53,7 +53,7 @@ class MetierTtsQueue:
 		var voix: Array = DisplayServer.tts_get_voices()
 		if voix.is_empty():
 			return "TTS indisponible (aucune voix systeme)"
-		var nom_voix: String = str(voix[0].get("name", ""))
+		var nom_voix: String = String(voix[0].get("name", ""))
 		DisplayServer.tts_speak(texte, nom_voix)
 		return "TTS : lecture en cours (" + nom_voix + ")"
 
@@ -85,7 +85,7 @@ class MetierTtsQueue2:
 		if not PRESETS.has(cle):
 			return "ERROR: preset inconnu : " + slug + " (windows, linux, web, macos, project)"
 		var entree: Array = PRESETS[cle]
-		return _export_release(cle, str(entree[0]), str(entree[1]))
+		return _export_release(cle, String(entree[0]), String(entree[1]))
 
 	func _export_release(slug: String, preset: String, sortie: String) -> String:
 		var binaire: String = OS.get_executable_path()
@@ -172,7 +172,7 @@ class MetierTtsQueue3:
 			return ""
 		if file.is_empty():
 			return ""
-		en_cours = str(file.pop_front())
+		en_cours = String(file.pop_front())
 		return en_cours
 
 	func terminer() -> String:
@@ -222,7 +222,7 @@ class MetierTtsQueue4:
 		## valide toutes les options avant toute ecriture disque : en cas
 		## d erreur, aucun fichier n est cree et le dictionnaire complet est
 		## renvoye avec ok = false et un message explicite.
-		var type_name: String = str(opts.get("type", "noise")).to_lower()
+		var type_name: String = String(opts.get("type", "noise")).to_lower()
 		if not TYPES.has(type_name):
 			return _fail("type inconnu : " + type_name + " (types : noise, gradient, damier, halo)")
 		var width: int = clampi(int(opts.get("width", 256)), MIN_SIZE, MAX_SIZE)
@@ -232,7 +232,7 @@ class MetierTtsQueue4:
 			seed_val = int(Time.get_unix_time_from_system()) % 2147483647
 		if seed_val < 0:
 			seed_val = -seed_val
-		var palette_name: String = str(opts.get("palette", "neon")).to_lower()
+		var palette_name: String = String(opts.get("palette", "neon")).to_lower()
 		var colors: Array = []
 		if PALETTES.has(palette_name):
 			var pv: Variant = PALETTES[palette_name]
@@ -240,7 +240,7 @@ class MetierTtsQueue4:
 				colors = pv
 		if colors.size() < 2:
 			return _fail("palette inconnue : " + palette_name + " (palettes : neon, foret, feu, sable, gris)")
-		var path: String = str(opts.get("path", ""))
+		var path: String = String(opts.get("path", ""))
 		if path == "":
 			return _fail("chemin manquant (exemple : res://ai_works/images/tex_1.png)")
 		if not path.to_lower().ends_with(".png"):
@@ -396,7 +396,7 @@ class MetierTtsQueue5:
 			return out
 		for entree in manifeste:
 			var e: Dictionary = entree
-			if str(e.get("nom", "")) == nom:
+			if String(e.get("nom", "")) == nom:
 				out["error"] = "nom d actif deja enregistre : " + nom
 				return out
 		if DirAccess.make_dir_recursive_absolute(dossier) != OK:
@@ -434,7 +434,7 @@ class MetierTtsQueue5:
 			return false
 		for entree in _lire_manifeste(projet):
 			var e: Dictionary = entree
-			if str(e.get("nom", "")) == nom:
+			if String(e.get("nom", "")) == nom:
 				return true
 		return false
 
@@ -453,9 +453,9 @@ class MetierTtsQueue5:
 		var fichier: String = ""
 		for entree in manifeste:
 			var e: Dictionary = entree
-			if str(e.get("nom", "")) == nom:
+			if String(e.get("nom", "")) == nom:
 				trouve = true
-				fichier = str(e.get("fichier", ""))
+				fichier = String(e.get("fichier", ""))
 			else:
 				reste.append(e)
 		if not trouve:
@@ -534,46 +534,46 @@ func _t_ttsqueue_run(args: Dictionary) -> Dictionary:
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[str(cles[i])] = args[str(cles[i])]
+		a[String(cles[i])] = args[String(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("ttsqueue_run : ok")
-	var rep: String = str(r.get("resultat", ""))
+	var rep: String = String(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = str(rk[ri])
+			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "ttsqueue_run : " + rn + " = " + str(r[rk[ri]])
+				var rv: String = "ttsqueue_run : " + rn + " = " + String(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_ttsqueue_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierTtsQueue2 = MetierTtsQueue2.new()
 	var a: Dictionary = {}
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[str(cles[i])] = args[str(cles[i])]
+		a[String(cles[i])] = args[String(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("ttsqueue_bilan : ok")
-	var rep: String = str(r.get("resultat", ""))
+	var rep: String = String(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = str(rk[ri])
+			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "ttsqueue_bilan : " + rn + " = " + str(r[rk[ri]])
+				var rv: String = "ttsqueue_bilan : " + rn + " = " + String(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -601,8 +601,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : ttsqueue_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : ttsqueue_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
+	var va: String = String(ra.get("resultat", ""))
+	var vb: String = String(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -611,7 +611,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = str(args.get("probe", PROBE)).strip_edges()
+	var brut: String = String(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -620,11 +620,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = str(morceaux[cg])
+		var tok: String = String(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if str(ws[wi]) != "":
+			if String(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -639,11 +639,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["ttsqueue_run", "ttsqueue_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"ttsqueue_run": "_t_ttsqueue_run", "ttsqueue_bilan": "_t_ttsqueue_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = str(args.get("cle", "")).strip_edges()
+	var cle: String = String(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = str(args.get("valeur", ""))
+	var valeur: String = String(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -659,14 +659,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + str(journal[i]))
+		lignes.append(str(i + 1) + " : " + String(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = str(args.get("motif", "")).strip_edges()
+	var motif: String = String(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -710,11 +710,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -740,7 +740,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -752,15 +752,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "ttsqueue_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"

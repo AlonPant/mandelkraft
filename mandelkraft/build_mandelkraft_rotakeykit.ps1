@@ -76,7 +76,7 @@ var _graine: int
 
 func _init(graine: int = 1) -> void:
 	_graine = graine
-	_rotation_interne("init")
+	_rotation_interne(0)
 
 func _suivant() -> int:
 	_graine = (_graine * 1103515245 + 12345) % 2147483648

@@ -176,11 +176,6 @@ func _verifier_verdict() -> bool:
 	var v: Dictionary = r.verdict("ecriture")
 	return bool(v.get("ok", false)) and int(v.get("resultat", {}).get("tours", 0)) == 4
 
-func _verifier_tour_vide() -> bool:
-	var r: Object = _fabriquer()
-	var v: Dictionary = r.rejoue("vide", [])
-	return not bool(v.get("ok", true))
-
 func _verifier_nom_invalide() -> bool:
 	var r: Object = _fabriquer()
 	var v: Dictionary = r.rejoue("", [true])

@@ -58,24 +58,24 @@ class MetierLearningKit:
 		return true
 
 	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", args.get("learning_list", "list")))
+		var action: String = String(args.get("action", args.get("learning_list", "list")))
 		if action == "list":
 			var entries: Array = _load_store()
 			var noms: PackedStringArray = PackedStringArray()
 			for e in entries:
-				noms.append(str(e.get("id", "?")))
+				noms.append(String(e.get("id", "?")))
 			return {"ok": true, "resultat": "entrees : " + str(noms.size()), "ids": noms, "entrees": entries}
 		if action == "add":
-			var texte: String = str(args.get("texte", ""))
+			var texte: String = String(args.get("texte", ""))
 			if texte.is_empty():
 				return {"ok": false, "error": "texte requis pour add"}
 			var entries2: Array = _load_store()
-			var id: String = str(args.get("id", ""))
+			var id: String = String(args.get("id", ""))
 			if id.is_empty():
 				id = "learn_" + str(entries2.size() + 1) + "_" + str(Time.get_unix_time_from_system())
 			var poids: float = float(args.get("poids", 1.0))
 			var tags: PackedStringArray = PackedStringArray()
-			var tags_brut: String = str(args.get("tags", ""))
+			var tags_brut: String = String(args.get("tags", ""))
 			if not tags_brut.is_empty():
 				for t in tags_brut.split(","):
 					tags.append(t.strip_edges())
@@ -85,18 +85,18 @@ class MetierLearningKit:
 				return {"ok": false, "error": "ecriture magasin impossible"}
 			return {"ok": true, "resultat": "entree ajoutee : " + id, "id": id}
 		if action == "get":
-			var id_get: String = str(args.get("id", ""))
+			var id_get: String = String(args.get("id", ""))
 			for e2 in _load_store():
-				if str(e2.get("id", "")) == id_get:
-					return {"ok": true, "resultat": str(e2.get("texte", "")), "entree": e2}
+				if String(e2.get("id", "")) == id_get:
+					return {"ok": true, "resultat": String(e2.get("texte", "")), "entree": e2}
 			return {"ok": false, "error": "id inconnu : " + id_get}
 		if action == "remove":
-			var id_rm: String = str(args.get("id", ""))
+			var id_rm: String = String(args.get("id", ""))
 			var entries3: Array = _load_store()
 			var garde: Array = []
 			var trouve: bool = false
 			for e3 in entries3:
-				if str(e3.get("id", "")) == id_rm:
+				if String(e3.get("id", "")) == id_rm:
 					trouve = true
 				else:
 					garde.append(e3)
@@ -129,12 +129,12 @@ class MetierLearningKit:
 		var r2: Dictionary = run({"action": "add", "texte": "test vide", "tags": "a,b"})
 		if not bool(r2.get("ok", false)):
 			echecs += 1
-			notes.append("add echoue : " + str(r2.get("error", "")))
-		var r3: Dictionary = run({"action": "get", "id": str(r2.get("id", ""))})
+			notes.append("add echoue : " + String(r2.get("error", "")))
+		var r3: Dictionary = run({"action": "get", "id": String(r2.get("id", ""))})
 		if not bool(r3.get("ok", false)):
 			echecs += 1
 			notes.append("get echoue apres add")
-		var r4: Dictionary = run({"action": "remove", "id": str(r2.get("id", ""))})
+		var r4: Dictionary = run({"action": "remove", "id": String(r2.get("id", ""))})
 		if not bool(r4.get("ok", false)):
 			echecs += 1
 			notes.append("remove echoue")
@@ -159,36 +159,36 @@ func _t_learningkit_run(args: Dictionary) -> Dictionary:
 	var cles: Array = ["texte", "tags"]
 	var i: int = 0
 	while i < cles.size():
-		if args.has(str(cles[i])):
-			a[str(cles[i])] = args[str(cles[i])]
+		if args.has(String(cles[i])):
+			a[String(cles[i])] = args[String(cles[i])]
 			i += 1
 		else:
-			a[str(cles[i])] = defauts[str(cles[i])]
+			a[String(cles[i])] = defauts[String(cles[i])]
 			i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
 		entrees.append("learningkit_run : ok")
-	var rep: String = str(r.get("resultat", ""))
+	var rep: String = String(r.get("resultat", ""))
 	if rep == "":
 		var rk: Array = r.keys()
 		var ri: int = 0
 		while ri < rk.size():
-			var rn: String = str(rk[ri])
+			var rn: String = String(rk[ri])
 			if rn != "ok" and rn != "error" and rn != "resultat":
-				var rv: String = "learningkit_run : " + rn + " = " + str(r[rk[ri]])
+				var rv: String = "learningkit_run : " + rn + " = " + String(r[rk[ri]])
 				if rep == "": rep = rv
 				else: rep += "\n" + rv
 			ri += 1
-	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
+	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_learningkit_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierLearningKit = MetierLearningKit.new()
 	var rep: Dictionary = met.self_test()
 	if bool(rep.get("ok", false)):
 		entrees.append("learningkit_bilan : metier sain")
-		var rb: String = str(rep.get("resultat", ""))
+		var rb: String = String(rep.get("resultat", ""))
 		if rb == "": rb = "learningkit_bilan : metier sain"
 		return {"ok": true, "resultat": rb, "error": ""}
-	return {"ok": false, "resultat": "", "error": str(rep.get("resultat", rep.get("error", "metier en echec")))}
+	return {"ok": false, "resultat": "", "error": String(rep.get("resultat", rep.get("error", "metier en echec")))}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))
@@ -216,8 +216,8 @@ func _t_audit(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "audit : learningkit_run refuse"}
 	if not bool(rb.get("ok", false)):
 		return {"ok": false, "resultat": "", "error": "audit : learningkit_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
+	var va: String = String(ra.get("resultat", ""))
+	var vb: String = String(rb.get("resultat", ""))
 	if va == "" or vb == "":
 		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
@@ -226,7 +226,7 @@ func _t_audit(args: Dictionary) -> Dictionary:
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
-	var brut: String = str(args.get("probe", PROBE)).strip_edges()
+	var brut: String = String(args.get("probe", PROBE)).strip_edges()
 	if brut == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "probe attendu"}
@@ -235,11 +235,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 	var plusLong: String = ""
 	var cg: int = 0
 	while cg < morceaux.size():
-		var tok: String = str(morceaux[cg])
+		var tok: String = String(morceaux[cg])
 		var ws: PackedStringArray = tok.split(" ")
 		var wi: int = 0
 		while wi < ws.size():
-			if str(ws[wi]) != "":
+			if String(ws[wi]) != "":
 				totalMots = totalMots + 1
 			wi += 1
 		if tok.length() > plusLong.length():
@@ -254,11 +254,11 @@ func _t_calibrage(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["learningkit_run", "learningkit_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
 const METHODS: Dictionary = {"learningkit_run": "_t_learningkit_run", "learningkit_bilan": "_t_learningkit_bilan", "configurer": "_t_configurer", "journal": "_t_journal", "statistiques": "_t_statistiques", "paliers": "_t_paliers", "audit": "_t_audit", "calibrage": "_t_calibrage", "export_etat": "_t_export_etat", "recherche": "_t_recherche", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 func _t_configurer(args: Dictionary) -> Dictionary:
-	var cle: String = str(args.get("cle", "")).strip_edges()
+	var cle: String = String(args.get("cle", "")).strip_edges()
 	if cle == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : cle vide"}
-	var valeur: String = str(args.get("valeur", ""))
+	var valeur: String = String(args.get("valeur", ""))
 	if not config.has(cle) and config.size() >= 64:
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "config : plafond atteint"}
@@ -274,14 +274,14 @@ func _t_journal(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	var i: int = debut
 	while i < journal.size():
-		lignes.append(str(i + 1) + " : " + str(journal[i]))
+		lignes.append(str(i + 1) + " : " + String(journal[i]))
 		i += 1
 	return {"ok": true, "resultat": "journal : " + str(journal.size()) + " evenement(s)\n" + "\n".join(lignes), "error": ""}
 func _t_export_etat(args: Dictionary) -> Dictionary:
 	var etat: Dictionary = {"version": version(), "domaine": DOMAINE, "metier": METIER, "plafond": PLAFOND, "config": config, "entrees": entrees, "journal": journal, "stats": stats}
 	return {"ok": true, "resultat": JSON.stringify(etat), "error": ""}
 func _t_recherche(args: Dictionary) -> Dictionary:
-	var motif: String = str(args.get("motif", "")).strip_edges()
+	var motif: String = String(args.get("motif", "")).strip_edges()
 	if motif == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "recherche : motif vide"}
@@ -325,11 +325,11 @@ func reset_etat() -> String:
 		_sauver()
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = String(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
+	var r: Dictionary = call(String(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
 		_journaliser(action)
@@ -355,7 +355,7 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 func _horodatage() -> String:
-	if horloge.is_valid(): return str(horloge.call())
+	if horloge.is_valid(): return String(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
 func _charger() -> void:
 	return
@@ -367,15 +367,15 @@ func self_test() -> String:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
 		if not bool(r.get("ok", false)) and not bool(p[1]):
-			return "echec sur " + str(a.get("action", "")) + " : " + str(r.get("error", ""))
+			return "echec sur " + String(a.get("action", "")) + " : " + String(r.get("error", ""))
 	var rc: Dictionary = run({"action": "configurer", "cle": "selftest", "valeur": "ok"})
-	if not bool(rc.get("ok", false)): return "configurer : " + str(rc.get("error", ""))
+	if not bool(rc.get("ok", false)): return "configurer : " + String(rc.get("error", ""))
 	var rj: Dictionary = run({"action": "journal"})
-	if not bool(rj.get("ok", false)): return "journal : " + str(rj.get("error", ""))
+	if not bool(rj.get("ok", false)): return "journal : " + String(rj.get("error", ""))
 	var rx: Dictionary = run({"action": "export_etat"})
-	if not bool(rx.get("ok", false)): return "export_etat : " + str(rx.get("error", ""))
+	if not bool(rx.get("ok", false)): return "export_etat : " + String(rx.get("error", ""))
 	var rr: Dictionary = run({"action": "recherche", "motif": "learningkit_run"})
-	if not bool(rr.get("ok", false)): return "recherche : " + str(rr.get("error", ""))
+	if not bool(rr.get("ok", false)): return "recherche : " + String(rr.get("error", ""))
 	if journal.is_empty(): return "journal vide"
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
