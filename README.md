@@ -38,7 +38,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File _valider_mandelkraft.ps1 -KitDir m
 
 Resultat attendu : `VALIDATION REUSSIE : 0 erreur, 0 avertissement(s)` (code de sortie 0). Le workflow GitHub Actions `Validation corpus` relance la garde de coherence (Python) et le harnais complet (PowerShell) a chaque push et pull request.
 
-La CI enchaine deux gardes Python complementaires : `ci/valider_corpus.py` (structure : parties contigues, blocs fermes, index global, ensembles parts/index/kit) puis `ci/valider_roundtrip.py` (contenu : chaque bloc `[START/x]` des parties strictement identique au monolithe `mandelkraft/x`, normalisation BOM/CRLF comprise).
+La CI enchaine deux gardes Python complementaires : `ci/valider_corpus.py` (structure : parties contigues, blocs fermes, index global, ensembles parts/index/kit) puis `ci/valider_roundtrip.py` (contenu : chaque bloc `[START/x]` des parties strictement identique au monolithe `mandelkraft/x`, normalisation BOM/CRLF comprise). Elle ajoute une garde statique du projet Godot (`ci/valider_projet.py`, mode souple : autoloads, scene principale, references `res://` cassees, `class_name` dupliques, fichiers de test sans `test_*` ; basculez en `--strict` quand le lot connu est solde, voir `rapports_agents/audit_banc_main.md`).
 
 ## Conventions du corpus (standard r3)
 

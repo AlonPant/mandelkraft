@@ -6,8 +6,12 @@ on:
     branches: [main]
 
 concurrency:
-  group: validation-corpus-${{ github.ref }}
-  cancel-in-progress: true
+  # Les pushes sur main ne sont JAMAIS annules (cancel-in-progress=false) : les
+  # merges rapproches s'annulaient mutuellement et la tete de main restait
+  # sans validation (voir rapports_agents/audit_banc_main.md). Les pull
+  # requests, elles, s'annulent entre elles comme avant.
+  group: validation-corpus-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   coherence:
@@ -33,6 +37,9 @@ jobs:
 
       - name: Valider le round-trip contenu parts / kit
         run: python3 ci/valider_roundtrip.py --racine .
+
+      - name: Garde statique du projet Godot (mode souple)
+        run: python3 ci/valider_projet.py --racine .
 
       - name: Balayer les secrets
         run: python3 ci/balayer_secrets.py --racine .
