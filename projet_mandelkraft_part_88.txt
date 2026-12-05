@@ -186,7 +186,7 @@ build_mandelkraft_pyroleplankkit.ps1 : lignes 86422 a 86935
 build_mandelkraft_pyrolesealkit.ps1 : lignes 86937 a 87450
 build_mandelkraft_q4packkit.ps1 : lignes 87452 a 87845
 build_mandelkraft_quadrillage_quadrillagedrillkit.ps1 : lignes 87847 a 88355
-build_mandelkraft_quadrillage_quadrillageguardkit.ps1 : lignes 88357 a 88865
+build_mandelkraft_quadrillage_quadrillagefoldkit.ps1 : lignes 88357 a 88865
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -689,7 +689,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25807 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -1199,7 +1199,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25808 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -1709,7 +1709,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25803 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -2219,7 +2219,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25806 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -2729,7 +2729,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25804 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -3239,7 +3239,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25810 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -3749,7 +3749,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25801 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -10222,7 +10222,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25818 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -10732,7 +10732,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25814 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -11242,7 +11242,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25811 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -11752,7 +11752,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25816 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -12262,7 +12262,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25817 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -12772,7 +12772,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25812 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -13282,7 +13282,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25815 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -13792,7 +13792,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25813 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -14302,7 +14302,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25819 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -14812,7 +14812,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25820 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -24489,7 +24489,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25827 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -24999,7 +24999,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25823 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -25509,7 +25509,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25830 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -26019,7 +26019,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25825 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -26529,7 +26529,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25826 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -27039,7 +27039,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25821 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -27549,7 +27549,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25824 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -28059,7 +28059,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25822 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -28569,7 +28569,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25828 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -29079,7 +29079,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25829 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -60590,7 +60590,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25836 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -61100,7 +61100,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25832 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -61610,7 +61610,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25839 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -62120,7 +62120,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25834 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -62630,7 +62630,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25835 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -63140,7 +63140,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25840 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -63650,7 +63650,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25833 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -64160,7 +64160,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25831 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -64670,7 +64670,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25837 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -65180,7 +65180,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25838 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -66560,7 +66560,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25845 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -67070,7 +67070,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25841 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -67580,7 +67580,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25848 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -68090,7 +68090,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25843 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -68600,7 +68600,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25844 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -69110,7 +69110,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25849 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -69620,7 +69620,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25842 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -70130,7 +70130,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25850 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -70640,7 +70640,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25846 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -71150,7 +71150,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25847 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -88335,7 +88335,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if (@($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 25854 : " + ($DefautsMono -join ", "))
 	exit 1
 }
@@ -88354,12 +88354,12 @@ Write-Host ("verification OK - 2 fichiers - kit 25854 lot 2586 volet 259 : " + $
 # endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
 [build_mandelkraft_quadrillage_quadrillagedrillkit.ps1/END]
 
-[START/build_mandelkraft_quadrillage_quadrillageguardkit.ps1]
-# Mandelkraft - volet 259 - kit 25852/26000 - lot 2586
+[START/build_mandelkraft_quadrillage_quadrillagefoldkit.ps1]
+# Mandelkraft - volet 259 - kit 25860/26000 - lot 2586
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Quadrillages de plan : sentinelle a seuils avec reprise mesuree pour la famille quadrillage, acteur direct du volet 259.
-# CheminGD : ia/quadrillage/quadrillageguard.gd
-# TOOLs : quadrillageguard_run, quadrillageguard_report
+# Metier : Quadrillages de plan : pliage de cas identiques avec consommation pour la famille quadrillage, acteur direct du volet 259.
+# CheminGD : ia/quadrillage/quadrillagefold.gd
+# TOOLs : quadrillagefold_run, quadrillagefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
@@ -88378,23 +88378,23 @@ function Write-FileUtf8Kraft {
 }
 
 New-Item -ItemType Directory -Force -Path "ia/quadrillage", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 25852`nvolet: 259`nlot: 2586`nnomkit: quadrillageguardkit`ngdb: quadrillageguard`nchemin: ia/quadrillage/quadrillageguard.gd`nversion: 26851`nden: 26000`nresume: Quadrillages de plan : sentinelle a seuils avec reprise mesuree pour la famille quadrillage, acteur direct du volet 259.`noutils: quadrillageguard_run, quadrillageguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/quadrillageguard.md") $FicheTxt
+$FicheTxt = "kit: 25860\nvolet: 259\nlot: 2586\nnomkit: quadrillagefoldkit\ngdb: quadrillagefold\nchemin: ia/quadrillage/quadrillagefold.gd\nversion: 26859\nden: 26000\nresume: Quadrillages de plan : pliage de cas identiques avec consommation pour la famille quadrillage, acteur direct du volet 259.\noutils: quadrillagefold_run, quadrillagefold_report\n"
+Write-FileUtf8Kraft (Join-Path $Racine "fiches/quadrillagefold.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Quadrillages de plan : sentinelle a seuils avec reprise mesuree pour la famille quadrillage, acteur direct du volet 259.
-# kit 25852 / quadrillageguardkit - volet 259 / lot 2586 - version 26851
+# Metier : Quadrillages de plan : pliage de cas identiques avec consommation pour la famille quadrillage, acteur direct du volet 259.
+# kit 25860 / quadrillagefoldkit - volet 259 / lot 2586 - version 26859
 const LOT_KIT: String = "2586"
 const VOLET_KIT: String = "259"
 const DEN_KIT: String = "26000"
-const KIT_TAG: String = "quadrillageguardkit"
-const NOM_KIT: String = "quadrillageguardkit"
-const MODEL_FILE: String = "QUADRILLAGEGUARDKIT"
-const VERSION_KIT: String = "26851"
-const CHEMIN_GD: String = "ia/quadrillage/quadrillageguard.gd"
-const OUTIL_T1: String = "quadrillageguard_run"
-const OUTIL_T2: String = "quadrillageguard_report"
+const KIT_TAG: String = "quadrillagefoldkit"
+const NOM_KIT: String = "quadrillagefoldkit"
+const MODEL_FILE: String = "QUADRILLAGEFOLDKIT"
+const VERSION_KIT: String = "26859"
+const CHEMIN_GD: String = "ia/quadrillage/quadrillagefold.gd"
+const OUTIL_T1: String = "quadrillagefold_run"
+const OUTIL_T2: String = "quadrillagefold_report"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
 const MIN_EXPORT_CLEFS: int = 4
@@ -88545,8 +88545,8 @@ func eglilogue_detail() -> Dictionary:
 
 func aide() -> String:
 	var lignes: Array = []
-	lignes.append("aide kit quadrillageguardkit (volet 259, lot 2586)")
-	lignes.append("run : dispatch quadrillageguard_run / quadrillageguard_report sur une entree")
+	lignes.append("aide kit quadrillagefoldkit (volet 259, lot 2586)")
+	lignes.append("run : dispatch quadrillagefold_run / quadrillagefold_report sur une entree")
 	lignes.append("report : rapport de detail du kit")
 	lignes.append("journal : evenements bornes a 64")
 	lignes.append("statistiques : compteurs d etat et de journal")
@@ -88561,37 +88561,37 @@ func aide() -> String:
 	lignes.append("actions : liste des 11 actions")
 	return joindre(lignes)
 
-func _h_quadrillageguard_run(entree: String) -> String:
+func _h_quadrillagefold_run(entree: String) -> String:
 	var tampon: String = String(entree)
 	if tampon.is_empty():
-		journaliser("action:quadrillageguard_run:vide")
+		journaliser("action:quadrillagefold_run:vide")
 		return ""
 	var empreinte: int = hash_probe(tampon)
 	var seau: int = empreinte % 3
-	var clef: String = "quadrillageguard_run_" + String(seau)
+	var clef: String = "quadrillagefold_run_" + String(seau)
 	etat[clef] = tampon.length()
 	tronquer_etat()
-	journaliser("action:quadrillageguard_run:" + clef)
+	journaliser("action:quadrillagefold_run:" + clef)
 	if seau == 0:
 		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
 	if seau == 1:
 		return "B:" + String(empreinte % 1000)
 	return "C:" + String(tampon.length())
 
-func _h_quadrillageguard_report(entree: String) -> String:
+func _h_quadrillagefold_report(entree: String) -> String:
 	var empreinte: int = hash_probe(String(entree))
-	etat["quadrillageguard_report"] = empreinte
+	etat["quadrillagefold_report"] = empreinte
 	tronquer_etat()
-	journaliser("action:quadrillageguard_report")
+	journaliser("action:quadrillagefold_report")
 	return "report:" + String(empreinte) + ":" + String(etat.size())
 
 func run(entree: Dictionary) -> String:
 	var action: String = String(entree.get("action", "run"))
 	var charge: String = String(entree.get("charge", ""))
-	if action == "quadrillageguard_run":
-		return _h_quadrillageguard_run(charge)
-	if action == "quadrillageguard_report":
-		return _h_quadrillageguard_report(charge)
+	if action == "quadrillagefold_run":
+		return _h_quadrillagefold_run(charge)
+	if action == "quadrillagefold_report":
+		return _h_quadrillagefold_report(charge)
 	if action == "journal":
 		return joindre(journal)
 	if action == "statistiques":
@@ -88616,8 +88616,8 @@ func run(entree: Dictionary) -> String:
 
 func self_test() -> Dictionary:
 	var verdicts: Dictionary = {}
-	verdicts["t1"] = not _h_quadrillageguard_run("sonde").is_empty()
-	verdicts["t2"] = not _h_quadrillageguard_report("sonde").is_empty()
+	verdicts["t1"] = not _h_quadrillagefold_run("sonde").is_empty()
+	verdicts["t2"] = not _h_quadrillagefold_report("sonde").is_empty()
 	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
 	for i in range(MAX_JOURNAL + 5):
 		journaliser("charge_" + String(i))
@@ -88713,11 +88713,11 @@ func self_test() -> Dictionary:
 # note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
 
 func test_t1() -> String:
-	var sortie: String = _h_quadrillageguard_run("probe alpha")
+	var sortie: String = _h_quadrillagefold_run("probe alpha")
 	return "OK t1:" + sortie
 
 func test_t2() -> String:
-	var sortie: String = _h_quadrillageguard_report("probe beta")
+	var sortie: String = _h_quadrillagefold_report("probe beta")
 	return "OK t2:" + sortie
 
 func test_plafond() -> String:
@@ -88814,7 +88814,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/quadrillage/quadrillageguard.gd"
+$CheminGd = "ia/quadrillage/quadrillagefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -88827,11 +88827,11 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
 	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
-	if (-not $Contenu.Contains("quadrillageguard_run")) { $Defauts += "outil_t1_absent" }
-	if (-not $Contenu.Contains("quadrillageguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/quadrillage/quadrillageguard.gd")) { $Defauts += "chemin_absent" }
-	if (-not $Contenu.Contains("quadrillageguard_run")) { $Defauts += "handler_t1_absent" }
-	if (-not $Contenu.Contains("quadrillageguard_report")) { $Defauts += "handler_t2_absent" }
+	if (-not $Contenu.Contains("quadrillagefold_run")) { $Defauts += "outil_t1_absent" }
+	if (-not $Contenu.Contains("quadrillagefold_report")) { $Defauts += "outil_t2_absent" }
+	if (-not $Contenu.Contains("ia/quadrillage/quadrillagefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("quadrillagefold_run")) { $Defauts += "handler_t1_absent" }
+	if (-not $Contenu.Contains("quadrillagefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
 	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
 	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
@@ -88846,7 +88846,7 @@ function Verifier-MonoKraft {
 
 $DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
-	Write-Host ("verification KO kit 25852 : " + ($DefautsMono -join ", "))
+	Write-Host ("verification KO kit 25860 : " + ($DefautsMono -join ", "))
 	exit 1
 }
 
@@ -88858,9 +88858,9 @@ function Statistiques-Ps {
 	return "lignes=$Lignes octets=$Octets tests=$Tests"
 }
 $Stats = Statistiques-Ps $Relu
-Write-Host ("verification OK - 2 fichiers - kit 25852 lot 2586 volet 259 : " + $Stats)
+Write-Host ("verification OK - 2 fichiers - kit 25860 lot 2586 volet 259 : " + $Stats)
 # endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
 # endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
 # endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
-[build_mandelkraft_quadrillage_quadrillageguardkit.ps1/END]
+[build_mandelkraft_quadrillage_quadrillagefoldkit.ps1/END]
 
