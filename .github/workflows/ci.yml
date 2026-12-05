@@ -19,7 +19,8 @@ jobs:
         env:
           JETON: ${{ github.token }}
           REF: ${{ github.event.pull_request.head.ref || github.ref }}
-        run: git clone --depth 1 --branch "$REF" "https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git" .
+        # sur push, github.ref vaut refs/heads/<branche> : --branch exige le nom seul
+        run: git clone --depth 1 --branch "${REF#refs/heads/}" "https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git" .
 
       - name: Configurer Python
         uses: actions/setup-python@v5
