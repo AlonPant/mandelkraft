@@ -44,14 +44,14 @@ jobs:
 
       - name: Recuperer Godot ${{ env.GODOT_VERSION }}
         run: |
-          wget -q -O /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_${GODOT_VERSION}_linux.x86_64.zip"
+          wget -q -O /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
           unzip -o -q /tmp/godot.zip -d /tmp/godot
-          chmod +x /tmp/godot/Godot_${GODOT_VERSION}_linux.x86_64
+          chmod +x /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64
 
       - name: Import headless du projet
         run: |
           cd mandelkraft/mandelkraft
-          /tmp/godot/Godot_${GODOT_VERSION}_linux.x86_64 --headless --import . 2>&1 | tee /tmp/import.log
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --import . 2>&1 | tee /tmp/import.log
           if grep -E "ERROR|SCRIPT ERROR" /tmp/import.log | grep -qv "fontconfig"; then
             echo "Erreurs pendant l import headless"
             exit 1
@@ -60,4 +60,4 @@ jobs:
       - name: Banc de tests res://tests
         run: |
           cd mandelkraft/mandelkraft
-          /tmp/godot/Godot_${GODOT_VERSION}_linux.x86_64 --headless -s "$GITHUB_WORKSPACE/ci/banc_tests.gd"
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless -s "$GITHUB_WORKSPACE/ci/banc_tests.gd"
