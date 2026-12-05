@@ -1,195 +1,194 @@
 ﻿[START/PROJECT_CONTEXT]
 Projet : Godot 4.7 Mandelkrafter (clone Antigravity de Google)
-Nombre total de fichiers .ps1 parses dans cette partie : 185
+Nombre total de fichiers .ps1 parses dans cette partie : 184
 [PROJECT_CONTEXT/END]
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_sauciere_saucieregatekit.ps1 : lignes 204 a 712
-build_mandelkraft_sauciere_sauciereguardkit.ps1 : lignes 714 a 1222
-build_mandelkraft_sauciere_sauciereledgerkit.ps1 : lignes 1224 a 1732
-build_mandelkraft_sauciere_saucierelogkit.ps1 : lignes 1734 a 2242
-build_mandelkraft_sauciere_saucieremarkkit.ps1 : lignes 2244 a 2752
-build_mandelkraft_sauciere_saucierepickkit.ps1 : lignes 2754 a 3262
-build_mandelkraft_sauciere_sauciereplankkit.ps1 : lignes 3264 a 3772
-build_mandelkraft_sauciere_saucieresealkit.ps1 : lignes 3774 a 4282
-build_mandelkraft_saumon_saumondrillkit.ps1 : lignes 4284 a 4792
-build_mandelkraft_saumon_saumonfoldkit.ps1 : lignes 4794 a 5302
-build_mandelkraft_saumon_saumongatekit.ps1 : lignes 5304 a 5812
-build_mandelkraft_saumon_saumonguardkit.ps1 : lignes 5814 a 6322
-build_mandelkraft_saumon_saumonledgerkit.ps1 : lignes 6324 a 6832
-build_mandelkraft_saumon_saumonlogkit.ps1 : lignes 6834 a 7342
-build_mandelkraft_saumon_saumonmarkkit.ps1 : lignes 7344 a 7852
-build_mandelkraft_saumon_saumonpickkit.ps1 : lignes 7854 a 8362
-build_mandelkraft_saumon_saumonplankkit.ps1 : lignes 8364 a 8872
-build_mandelkraft_saumon_saumonsealkit.ps1 : lignes 8874 a 9382
-build_mandelkraft_savane_savanedrillkit.ps1 : lignes 9384 a 9892
-build_mandelkraft_savane_savanefoldkit.ps1 : lignes 9894 a 10402
-build_mandelkraft_savane_savanegatekit.ps1 : lignes 10404 a 10912
-build_mandelkraft_savane_savaneguardkit.ps1 : lignes 10914 a 11422
-build_mandelkraft_savane_savaneledgerkit.ps1 : lignes 11424 a 11932
-build_mandelkraft_savane_savanelogkit.ps1 : lignes 11934 a 12442
-build_mandelkraft_savane_savanemarkkit.ps1 : lignes 12444 a 12952
-build_mandelkraft_savane_savanepickkit.ps1 : lignes 12954 a 13462
-build_mandelkraft_savane_savaneplankkit.ps1 : lignes 13464 a 13972
-build_mandelkraft_savane_savanesealkit.ps1 : lignes 13974 a 14482
-build_mandelkraft_saveconflictkit.ps1 : lignes 14484 a 14877
-build_mandelkraft_savedsearchkit.ps1 : lignes 14879 a 15269
-build_mandelkraft_saveguardkit.ps1 : lignes 15271 a 15664
-build_mandelkraft_saveinspectkit.ps1 : lignes 15666 a 16059
-build_mandelkraft_saveur_saveurdrillkit.ps1 : lignes 16061 a 16569
-build_mandelkraft_saveur_saveurfoldkit.ps1 : lignes 16571 a 17079
-build_mandelkraft_saveur_saveurgatekit.ps1 : lignes 17081 a 17589
-build_mandelkraft_saveur_saveurguardkit.ps1 : lignes 17591 a 18099
-build_mandelkraft_saveur_saveurledgerkit.ps1 : lignes 18101 a 18609
-build_mandelkraft_saveur_saveurlogkit.ps1 : lignes 18611 a 19119
-build_mandelkraft_saveur_saveurmarkkit.ps1 : lignes 19121 a 19629
-build_mandelkraft_saveur_saveurpickkit.ps1 : lignes 19631 a 20139
-build_mandelkraft_saveur_saveurplankkit.ps1 : lignes 20141 a 20649
-build_mandelkraft_saveur_saveursealkit.ps1 : lignes 20651 a 21159
-build_mandelkraft_savoircheckkit.ps1 : lignes 21161 a 21722
-build_mandelkraft_savoirdiffkit.ps1 : lignes 21724 a 22157
-build_mandelkraft_savoirfinalkit.ps1 : lignes 22159 a 22592
-build_mandelkraft_savoirmapkit.ps1 : lignes 22594 a 23014
-build_mandelkraft_savoirpickkit.ps1 : lignes 23016 a 23449
-build_mandelkraft_savoirringkit.ps1 : lignes 23451 a 23884
-build_mandelkraft_savoirwellkit.ps1 : lignes 23886 a 24319
-build_mandelkraft_savon_savondrillkit.ps1 : lignes 24321 a 24829
-build_mandelkraft_savon_savonfoldkit.ps1 : lignes 24831 a 25339
-build_mandelkraft_savon_savongatekit.ps1 : lignes 25341 a 25849
-build_mandelkraft_savon_savonguardkit.ps1 : lignes 25851 a 26359
-build_mandelkraft_savon_savonledgerkit.ps1 : lignes 26361 a 26869
-build_mandelkraft_savon_savonlogkit.ps1 : lignes 26871 a 27379
-build_mandelkraft_savon_savonmarkkit.ps1 : lignes 27381 a 27889
-build_mandelkraft_savon_savonpickkit.ps1 : lignes 27891 a 28399
-build_mandelkraft_savon_savonplankkit.ps1 : lignes 28401 a 28909
-build_mandelkraft_savon_savonsealkit.ps1 : lignes 28911 a 29419
-build_mandelkraft_sbomkit.ps1 : lignes 29421 a 29811
-build_mandelkraft_scaffold.ps1 : lignes 29813 a 30717 (v6.19 - GENERATEUR DE GABARITS - 7 TOOL(s))
-build_mandelkraft_scaffoldkit.ps1 : lignes 30719 a 31578
-build_mandelkraft_scarabeedrillkit.ps1 : lignes 31580 a 32093
-build_mandelkraft_scarabeefoldkit.ps1 : lignes 32095 a 32608
-build_mandelkraft_scarabeegatekit.ps1 : lignes 32610 a 33123
-build_mandelkraft_scarabeeguardkit.ps1 : lignes 33125 a 33638
-build_mandelkraft_scarabeeledgerkit.ps1 : lignes 33640 a 34153
-build_mandelkraft_scarabeelogkit.ps1 : lignes 34155 a 34668
-build_mandelkraft_scarabeemarkkit.ps1 : lignes 34670 a 35183
-build_mandelkraft_scarabeepickkit.ps1 : lignes 35185 a 35698
-build_mandelkraft_scarabeeplankkit.ps1 : lignes 35700 a 36213
-build_mandelkraft_scarabeesealkit.ps1 : lignes 36215 a 36728
-build_mandelkraft_scatterkit.ps1 : lignes 36730 a 37163
-build_mandelkraft_scenebudgetkit.ps1 : lignes 37165 a 37590 (v1.5 - SceneBudget - 1 TOOL(s))
-build_mandelkraft_scenecomparekit.ps1 : lignes 37592 a 37982
-build_mandelkraft_scenedocskit.ps1 : lignes 37984 a 38562
-build_mandelkraft_scenedrillkit.ps1 : lignes 38564 a 39142
-build_mandelkraft_scenegridkit.ps1 : lignes 39144 a 39722
-build_mandelkraft_scenehealthkit.ps1 : lignes 39724 a 40302
-build_mandelkraft_scenekit.ps1 : lignes 40304 a 40745
-build_mandelkraft_sceneloadkit.ps1 : lignes 40747 a 41172 (v1.5 - SceneLoad - 1 TOOL(s))
-build_mandelkraft_scenemetricskit.ps1 : lignes 41174 a 41509
-build_mandelkraft_sceneparitykit.ps1 : lignes 41511 a 41846
-build_mandelkraft_scenepoolkit.ps1 : lignes 41848 a 42163
-build_mandelkraft_scenesnipkit.ps1 : lignes 42165 a 42743
-build_mandelkraft_sceneunloadkit.ps1 : lignes 42745 a 42979
-build_mandelkraft_scheddrillkit.ps1 : lignes 42981 a 43559
-build_mandelkraft_schedkit.ps1 : lignes 43561 a 44936 (v6.19 - ORDONNANCEUR DE TACHES - 12 TOOL(s))
-build_mandelkraft_schedreportkit.ps1 : lignes 44938 a 45531
-build_mandelkraft_schemacheckkit.ps1 : lignes 45533 a 45795 (v1.4 - SCHEMACHECK - 1 TOOL(s))
-build_mandelkraft_schemadocskit.ps1 : lignes 45797 a 46213
-build_mandelkraft_schemaevolkit.ps1 : lignes 46215 a 46608
-build_mandelkraft_schemafrozekit.ps1 : lignes 46610 a 47004
-build_mandelkraft_schemakit.ps1 : lignes 47006 a 47330
-build_mandelkraft_schemaoutkit.ps1 : lignes 47332 a 47765
-build_mandelkraft_schisteboussolekit.ps1 : lignes 47767 a 48201
-build_mandelkraft_schistecannekit.ps1 : lignes 48203 a 48637
-build_mandelkraft_schistecarpekit.ps1 : lignes 48639 a 49073
-build_mandelkraft_schisteetuikit.ps1 : lignes 49075 a 49509
-build_mandelkraft_schisteferkit.ps1 : lignes 49511 a 49945
-build_mandelkraft_schistemoulinetkit.ps1 : lignes 49947 a 50381
-build_mandelkraft_schistesondekit.ps1 : lignes 50383 a 50817
-build_mandelkraft_schistetamiskit.ps1 : lignes 50819 a 51253
-build_mandelkraft_scilledrillkit.ps1 : lignes 51255 a 51768
-build_mandelkraft_scillefoldkit.ps1 : lignes 51770 a 52283
-build_mandelkraft_scillegatekit.ps1 : lignes 52285 a 52798
-build_mandelkraft_scilleguardkit.ps1 : lignes 52800 a 53313
-build_mandelkraft_scilleledgerkit.ps1 : lignes 53315 a 53828
-build_mandelkraft_scillelogkit.ps1 : lignes 53830 a 54343
-build_mandelkraft_scillemarkkit.ps1 : lignes 54345 a 54858
-build_mandelkraft_scillepickkit.ps1 : lignes 54860 a 55373
-build_mandelkraft_scilleplankkit.ps1 : lignes 55375 a 55888
-build_mandelkraft_scillesealkit.ps1 : lignes 55890 a 56403
-build_mandelkraft_scnegen10kit.ps1 : lignes 56405 a 56791
-build_mandelkraft_scnegen1kit.ps1 : lignes 56793 a 57179
-build_mandelkraft_scnegen2kit.ps1 : lignes 57181 a 57567
-build_mandelkraft_scnegen3kit.ps1 : lignes 57569 a 57955
-build_mandelkraft_scnegen4kit.ps1 : lignes 57957 a 58343
-build_mandelkraft_scnegen5kit.ps1 : lignes 58345 a 58731
-build_mandelkraft_scnegen6kit.ps1 : lignes 58733 a 59119
-build_mandelkraft_scnegen7kit.ps1 : lignes 59121 a 59507
-build_mandelkraft_scnegen8kit.ps1 : lignes 59509 a 59895
-build_mandelkraft_scnegen9kit.ps1 : lignes 59897 a 60283
-build_mandelkraft_scopefoldkit.ps1 : lignes 60285 a 60863
-build_mandelkraft_scopeguardkit.ps1 : lignes 60865 a 61255
-build_mandelkraft_scopekit.ps1 : lignes 61257 a 61546 (v1.4 - SCOPE - 3 TOOL(s))
-build_mandelkraft_scopesearchkit.ps1 : lignes 61548 a 61938
-build_mandelkraft_scorecardkit.ps1 : lignes 61940 a 62269
-build_mandelkraft_scorie_scoriedrillkit.ps1 : lignes 62271 a 62779
-build_mandelkraft_scorie_scorieguardkit.ps1 : lignes 62781 a 63289
-build_mandelkraft_scorie_scorieledgerkit.ps1 : lignes 63291 a 63799
-build_mandelkraft_scorie_scoriemarkkit.ps1 : lignes 63801 a 64309
-build_mandelkraft_scorie_scorieplankkit.ps1 : lignes 64311 a 64819
-build_mandelkraft_scorie_scoriesealkit.ps1 : lignes 64821 a 65329
-build_mandelkraft_scratchkit.ps1 : lignes 65331 a 65725
-build_mandelkraft_scratchpadkit.ps1 : lignes 65727 a 65974 (v1.4 - SCRATCHPAD - 1 TOOL(s))
-build_mandelkraft_screenreadkit.ps1 : lignes 65976 a 66283
-build_mandelkraft_scriptattachkit.ps1 : lignes 66285 a 66622
-build_mandelkraft_scriptgadgetkit.ps1 : lignes 66624 a 67202
-build_mandelkraft_scrollfixkit.ps1 : lignes 67204 a 68428
-build_mandelkraft_scuffdrillkit.ps1 : lignes 68430 a 68866
-build_mandelkraft_scufffoldkit.ps1 : lignes 68868 a 69304
-build_mandelkraft_scuffgatekit.ps1 : lignes 69306 a 69742
-build_mandelkraft_scuffguardkit.ps1 : lignes 69744 a 70180
-build_mandelkraft_scuffledgerkit.ps1 : lignes 70182 a 70618
-build_mandelkraft_scufflogkit.ps1 : lignes 70620 a 71056
-build_mandelkraft_scuffmarkkit.ps1 : lignes 71058 a 71494
-build_mandelkraft_scuffpickkit.ps1 : lignes 71496 a 71932
-build_mandelkraft_scuffplankkit.ps1 : lignes 71934 a 72370
-build_mandelkraft_scuffsealkit.ps1 : lignes 72372 a 72808
-build_mandelkraft_sculpteurdrillkit.ps1 : lignes 72810 a 73323
-build_mandelkraft_sculpteurfoldkit.ps1 : lignes 73325 a 73838
-build_mandelkraft_sculpteurgatekit.ps1 : lignes 73840 a 74353
-build_mandelkraft_sculpteurguardkit.ps1 : lignes 74355 a 74868
-build_mandelkraft_sculpteurledgerkit.ps1 : lignes 74870 a 75383
-build_mandelkraft_sculpteurlogkit.ps1 : lignes 75385 a 75898
-build_mandelkraft_sculpteurmarkkit.ps1 : lignes 75900 a 76413
-build_mandelkraft_sculpteurpickkit.ps1 : lignes 76415 a 76928
-build_mandelkraft_sculpteurplankkit.ps1 : lignes 76930 a 77443
-build_mandelkraft_sculpteursealkit.ps1 : lignes 77445 a 77958
-build_mandelkraft_sdf2dkit.ps1 : lignes 77960 a 78346
-build_mandelkraft_sealbadgekit.ps1 : lignes 78348 a 78926
-build_mandelkraft_sealdriftkit.ps1 : lignes 78928 a 79506
-build_mandelkraft_seallogkit.ps1 : lignes 79508 a 79822
-build_mandelkraft_searchdrillkit.ps1 : lignes 79824 a 80214
-build_mandelkraft_searchhubkit.ps1 : lignes 80216 a 80606
-build_mandelkraft_searchpanelkit.ps1 : lignes 80608 a 80868
-build_mandelkraft_searchperfkit.ps1 : lignes 80870 a 81260
-build_mandelkraft_searchsavekit.ps1 : lignes 81262 a 81652
-build_mandelkraft_searchsynkit.ps1 : lignes 81654 a 82044
-build_mandelkraft_seasonwheelkit.ps1 : lignes 82046 a 82436
-build_mandelkraft_secalarmkit.ps1 : lignes 82438 a 82871
-build_mandelkraft_secateurdrillkit.ps1 : lignes 82873 a 83309
-build_mandelkraft_secateurfoldkit.ps1 : lignes 83311 a 83747
-build_mandelkraft_secateurgatekit.ps1 : lignes 83749 a 84185
-build_mandelkraft_secateurguardkit.ps1 : lignes 84187 a 84623
-build_mandelkraft_secateurledgerkit.ps1 : lignes 84625 a 85061
-build_mandelkraft_secateurlogkit.ps1 : lignes 85063 a 85499
-build_mandelkraft_secateurmarkkit.ps1 : lignes 85501 a 85937
-build_mandelkraft_secateurpickkit.ps1 : lignes 85939 a 86375
-build_mandelkraft_secateurplankkit.ps1 : lignes 86377 a 86813
-build_mandelkraft_secateursealkit.ps1 : lignes 86815 a 87251
-build_mandelkraft_secauditkit.ps1 : lignes 87253 a 87433
-build_mandelkraft_secdiffkit.ps1 : lignes 87435 a 87868
-build_mandelkraft_secdrillkit.ps1 : lignes 87870 a 88303
+build_mandelkraft_sauciere_saucieregatekit.ps1 : lignes 203 a 711
+build_mandelkraft_sauciere_sauciereguardkit.ps1 : lignes 713 a 1221
+build_mandelkraft_sauciere_sauciereledgerkit.ps1 : lignes 1223 a 1731
+build_mandelkraft_sauciere_saucierelogkit.ps1 : lignes 1733 a 2241
+build_mandelkraft_sauciere_saucieremarkkit.ps1 : lignes 2243 a 2751
+build_mandelkraft_sauciere_saucierepickkit.ps1 : lignes 2753 a 3261
+build_mandelkraft_sauciere_sauciereplankkit.ps1 : lignes 3263 a 3771
+build_mandelkraft_sauciere_saucieresealkit.ps1 : lignes 3773 a 4281
+build_mandelkraft_saumon_saumondrillkit.ps1 : lignes 4283 a 4791
+build_mandelkraft_saumon_saumonfoldkit.ps1 : lignes 4793 a 5301
+build_mandelkraft_saumon_saumongatekit.ps1 : lignes 5303 a 5811
+build_mandelkraft_saumon_saumonguardkit.ps1 : lignes 5813 a 6321
+build_mandelkraft_saumon_saumonledgerkit.ps1 : lignes 6323 a 6831
+build_mandelkraft_saumon_saumonlogkit.ps1 : lignes 6833 a 7341
+build_mandelkraft_saumon_saumonmarkkit.ps1 : lignes 7343 a 7851
+build_mandelkraft_saumon_saumonpickkit.ps1 : lignes 7853 a 8361
+build_mandelkraft_saumon_saumonplankkit.ps1 : lignes 8363 a 8871
+build_mandelkraft_saumon_saumonsealkit.ps1 : lignes 8873 a 9381
+build_mandelkraft_savane_savanedrillkit.ps1 : lignes 9383 a 9891
+build_mandelkraft_savane_savanefoldkit.ps1 : lignes 9893 a 10401
+build_mandelkraft_savane_savanegatekit.ps1 : lignes 10403 a 10911
+build_mandelkraft_savane_savaneguardkit.ps1 : lignes 10913 a 11421
+build_mandelkraft_savane_savaneledgerkit.ps1 : lignes 11423 a 11931
+build_mandelkraft_savane_savanelogkit.ps1 : lignes 11933 a 12441
+build_mandelkraft_savane_savanemarkkit.ps1 : lignes 12443 a 12951
+build_mandelkraft_savane_savanepickkit.ps1 : lignes 12953 a 13461
+build_mandelkraft_savane_savaneplankkit.ps1 : lignes 13463 a 13971
+build_mandelkraft_savane_savanesealkit.ps1 : lignes 13973 a 14481
+build_mandelkraft_saveconflictkit.ps1 : lignes 14483 a 14876
+build_mandelkraft_savedsearchkit.ps1 : lignes 14878 a 15268
+build_mandelkraft_saveguardkit.ps1 : lignes 15270 a 15663
+build_mandelkraft_saveinspectkit.ps1 : lignes 15665 a 16058
+build_mandelkraft_saveur_saveurdrillkit.ps1 : lignes 16060 a 16568
+build_mandelkraft_saveur_saveurfoldkit.ps1 : lignes 16570 a 17078
+build_mandelkraft_saveur_saveurgatekit.ps1 : lignes 17080 a 17588
+build_mandelkraft_saveur_saveurguardkit.ps1 : lignes 17590 a 18098
+build_mandelkraft_saveur_saveurledgerkit.ps1 : lignes 18100 a 18608
+build_mandelkraft_saveur_saveurlogkit.ps1 : lignes 18610 a 19118
+build_mandelkraft_saveur_saveurmarkkit.ps1 : lignes 19120 a 19628
+build_mandelkraft_saveur_saveurpickkit.ps1 : lignes 19630 a 20138
+build_mandelkraft_saveur_saveurplankkit.ps1 : lignes 20140 a 20648
+build_mandelkraft_saveur_saveursealkit.ps1 : lignes 20650 a 21158
+build_mandelkraft_savoircheckkit.ps1 : lignes 21160 a 21721
+build_mandelkraft_savoirdiffkit.ps1 : lignes 21723 a 22156
+build_mandelkraft_savoirfinalkit.ps1 : lignes 22158 a 22591
+build_mandelkraft_savoirmapkit.ps1 : lignes 22593 a 23013
+build_mandelkraft_savoirpickkit.ps1 : lignes 23015 a 23448
+build_mandelkraft_savoirringkit.ps1 : lignes 23450 a 23883
+build_mandelkraft_savoirwellkit.ps1 : lignes 23885 a 24318
+build_mandelkraft_savon_savondrillkit.ps1 : lignes 24320 a 24828
+build_mandelkraft_savon_savonfoldkit.ps1 : lignes 24830 a 25338
+build_mandelkraft_savon_savongatekit.ps1 : lignes 25340 a 25848
+build_mandelkraft_savon_savonguardkit.ps1 : lignes 25850 a 26358
+build_mandelkraft_savon_savonledgerkit.ps1 : lignes 26360 a 26868
+build_mandelkraft_savon_savonlogkit.ps1 : lignes 26870 a 27378
+build_mandelkraft_savon_savonmarkkit.ps1 : lignes 27380 a 27888
+build_mandelkraft_savon_savonpickkit.ps1 : lignes 27890 a 28398
+build_mandelkraft_savon_savonplankkit.ps1 : lignes 28400 a 28908
+build_mandelkraft_savon_savonsealkit.ps1 : lignes 28910 a 29418
+build_mandelkraft_sbomkit.ps1 : lignes 29420 a 29810
+build_mandelkraft_scaffold.ps1 : lignes 29812 a 30716 (v6.19 - GENERATEUR DE GABARITS - 7 TOOL(s))
+build_mandelkraft_scaffoldkit.ps1 : lignes 30718 a 31577
+build_mandelkraft_scarabeedrillkit.ps1 : lignes 31579 a 32092
+build_mandelkraft_scarabeefoldkit.ps1 : lignes 32094 a 32607
+build_mandelkraft_scarabeegatekit.ps1 : lignes 32609 a 33122
+build_mandelkraft_scarabeeguardkit.ps1 : lignes 33124 a 33637
+build_mandelkraft_scarabeeledgerkit.ps1 : lignes 33639 a 34152
+build_mandelkraft_scarabeelogkit.ps1 : lignes 34154 a 34667
+build_mandelkraft_scarabeemarkkit.ps1 : lignes 34669 a 35182
+build_mandelkraft_scarabeepickkit.ps1 : lignes 35184 a 35697
+build_mandelkraft_scarabeeplankkit.ps1 : lignes 35699 a 36212
+build_mandelkraft_scarabeesealkit.ps1 : lignes 36214 a 36727
+build_mandelkraft_scatterkit.ps1 : lignes 36729 a 37162
+build_mandelkraft_scenebudgetkit.ps1 : lignes 37164 a 37589 (v1.5 - SceneBudget - 1 TOOL(s))
+build_mandelkraft_scenecomparekit.ps1 : lignes 37591 a 37981
+build_mandelkraft_scenedocskit.ps1 : lignes 37983 a 38561
+build_mandelkraft_scenedrillkit.ps1 : lignes 38563 a 39141
+build_mandelkraft_scenegridkit.ps1 : lignes 39143 a 39721
+build_mandelkraft_scenehealthkit.ps1 : lignes 39723 a 40301
+build_mandelkraft_scenekit.ps1 : lignes 40303 a 40744
+build_mandelkraft_sceneloadkit.ps1 : lignes 40746 a 41171 (v1.5 - SceneLoad - 1 TOOL(s))
+build_mandelkraft_scenemetricskit.ps1 : lignes 41173 a 41508
+build_mandelkraft_sceneparitykit.ps1 : lignes 41510 a 41845
+build_mandelkraft_scenepoolkit.ps1 : lignes 41847 a 42162
+build_mandelkraft_scenesnipkit.ps1 : lignes 42164 a 42742
+build_mandelkraft_sceneunloadkit.ps1 : lignes 42744 a 42978
+build_mandelkraft_scheddrillkit.ps1 : lignes 42980 a 43558
+build_mandelkraft_schedkit.ps1 : lignes 43560 a 44935 (v6.19 - ORDONNANCEUR DE TACHES - 12 TOOL(s))
+build_mandelkraft_schedreportkit.ps1 : lignes 44937 a 45530
+build_mandelkraft_schemacheckkit.ps1 : lignes 45532 a 45794 (v1.4 - SCHEMACHECK - 1 TOOL(s))
+build_mandelkraft_schemadocskit.ps1 : lignes 45796 a 46212
+build_mandelkraft_schemaevolkit.ps1 : lignes 46214 a 46607
+build_mandelkraft_schemafrozekit.ps1 : lignes 46609 a 47003
+build_mandelkraft_schemakit.ps1 : lignes 47005 a 47329
+build_mandelkraft_schemaoutkit.ps1 : lignes 47331 a 47764
+build_mandelkraft_schisteboussolekit.ps1 : lignes 47766 a 48200
+build_mandelkraft_schistecannekit.ps1 : lignes 48202 a 48636
+build_mandelkraft_schistecarpekit.ps1 : lignes 48638 a 49072
+build_mandelkraft_schisteetuikit.ps1 : lignes 49074 a 49508
+build_mandelkraft_schisteferkit.ps1 : lignes 49510 a 49944
+build_mandelkraft_schistemoulinetkit.ps1 : lignes 49946 a 50380
+build_mandelkraft_schistesondekit.ps1 : lignes 50382 a 50816
+build_mandelkraft_schistetamiskit.ps1 : lignes 50818 a 51252
+build_mandelkraft_scilledrillkit.ps1 : lignes 51254 a 51767
+build_mandelkraft_scillefoldkit.ps1 : lignes 51769 a 52282
+build_mandelkraft_scillegatekit.ps1 : lignes 52284 a 52797
+build_mandelkraft_scilleguardkit.ps1 : lignes 52799 a 53312
+build_mandelkraft_scilleledgerkit.ps1 : lignes 53314 a 53827
+build_mandelkraft_scillelogkit.ps1 : lignes 53829 a 54342
+build_mandelkraft_scillemarkkit.ps1 : lignes 54344 a 54857
+build_mandelkraft_scillepickkit.ps1 : lignes 54859 a 55372
+build_mandelkraft_scilleplankkit.ps1 : lignes 55374 a 55887
+build_mandelkraft_scillesealkit.ps1 : lignes 55889 a 56402
+build_mandelkraft_scnegen10kit.ps1 : lignes 56404 a 56790
+build_mandelkraft_scnegen1kit.ps1 : lignes 56792 a 57178
+build_mandelkraft_scnegen2kit.ps1 : lignes 57180 a 57566
+build_mandelkraft_scnegen3kit.ps1 : lignes 57568 a 57954
+build_mandelkraft_scnegen4kit.ps1 : lignes 57956 a 58342
+build_mandelkraft_scnegen5kit.ps1 : lignes 58344 a 58730
+build_mandelkraft_scnegen6kit.ps1 : lignes 58732 a 59118
+build_mandelkraft_scnegen7kit.ps1 : lignes 59120 a 59506
+build_mandelkraft_scnegen8kit.ps1 : lignes 59508 a 59894
+build_mandelkraft_scnegen9kit.ps1 : lignes 59896 a 60282
+build_mandelkraft_scopefoldkit.ps1 : lignes 60284 a 60862
+build_mandelkraft_scopeguardkit.ps1 : lignes 60864 a 61254
+build_mandelkraft_scopekit.ps1 : lignes 61256 a 61545 (v1.4 - SCOPE - 3 TOOL(s))
+build_mandelkraft_scopesearchkit.ps1 : lignes 61547 a 61937
+build_mandelkraft_scorecardkit.ps1 : lignes 61939 a 62268
+build_mandelkraft_scorie_scoriedrillkit.ps1 : lignes 62270 a 62778
+build_mandelkraft_scorie_scorieguardkit.ps1 : lignes 62780 a 63288
+build_mandelkraft_scorie_scorieledgerkit.ps1 : lignes 63290 a 63798
+build_mandelkraft_scorie_scoriemarkkit.ps1 : lignes 63800 a 64308
+build_mandelkraft_scorie_scorieplankkit.ps1 : lignes 64310 a 64818
+build_mandelkraft_scorie_scoriesealkit.ps1 : lignes 64820 a 65328
+build_mandelkraft_scratchkit.ps1 : lignes 65330 a 65724
+build_mandelkraft_scratchpadkit.ps1 : lignes 65726 a 65973 (v1.4 - SCRATCHPAD - 1 TOOL(s))
+build_mandelkraft_screenreadkit.ps1 : lignes 65975 a 66282
+build_mandelkraft_scriptattachkit.ps1 : lignes 66284 a 66621
+build_mandelkraft_scriptgadgetkit.ps1 : lignes 66623 a 67201
+build_mandelkraft_scrollfixkit.ps1 : lignes 67203 a 68427
+build_mandelkraft_scuffdrillkit.ps1 : lignes 68429 a 68865
+build_mandelkraft_scufffoldkit.ps1 : lignes 68867 a 69303
+build_mandelkraft_scuffgatekit.ps1 : lignes 69305 a 69741
+build_mandelkraft_scuffguardkit.ps1 : lignes 69743 a 70179
+build_mandelkraft_scuffledgerkit.ps1 : lignes 70181 a 70617
+build_mandelkraft_scufflogkit.ps1 : lignes 70619 a 71055
+build_mandelkraft_scuffmarkkit.ps1 : lignes 71057 a 71493
+build_mandelkraft_scuffpickkit.ps1 : lignes 71495 a 71931
+build_mandelkraft_scuffplankkit.ps1 : lignes 71933 a 72369
+build_mandelkraft_scuffsealkit.ps1 : lignes 72371 a 72807
+build_mandelkraft_sculpteurdrillkit.ps1 : lignes 72809 a 73322
+build_mandelkraft_sculpteurfoldkit.ps1 : lignes 73324 a 73837
+build_mandelkraft_sculpteurgatekit.ps1 : lignes 73839 a 74352
+build_mandelkraft_sculpteurguardkit.ps1 : lignes 74354 a 74867
+build_mandelkraft_sculpteurledgerkit.ps1 : lignes 74869 a 75382
+build_mandelkraft_sculpteurlogkit.ps1 : lignes 75384 a 75897
+build_mandelkraft_sculpteurmarkkit.ps1 : lignes 75899 a 76412
+build_mandelkraft_sculpteurpickkit.ps1 : lignes 76414 a 76927
+build_mandelkraft_sculpteurplankkit.ps1 : lignes 76929 a 77442
+build_mandelkraft_sculpteursealkit.ps1 : lignes 77444 a 77957
+build_mandelkraft_sdf2dkit.ps1 : lignes 77959 a 78345
+build_mandelkraft_sealbadgekit.ps1 : lignes 78347 a 78925
+build_mandelkraft_sealdriftkit.ps1 : lignes 78927 a 79505
+build_mandelkraft_seallogkit.ps1 : lignes 79507 a 79821
+build_mandelkraft_searchdrillkit.ps1 : lignes 79823 a 80213
+build_mandelkraft_searchhubkit.ps1 : lignes 80215 a 80605
+build_mandelkraft_searchpanelkit.ps1 : lignes 80607 a 80867
+build_mandelkraft_searchperfkit.ps1 : lignes 80869 a 81259
+build_mandelkraft_searchsavekit.ps1 : lignes 81261 a 81651
+build_mandelkraft_searchsynkit.ps1 : lignes 81653 a 82043
+build_mandelkraft_seasonwheelkit.ps1 : lignes 82045 a 82435
+build_mandelkraft_secalarmkit.ps1 : lignes 82437 a 82870
+build_mandelkraft_secateurdrillkit.ps1 : lignes 82872 a 83308
+build_mandelkraft_secateurfoldkit.ps1 : lignes 83310 a 83746
+build_mandelkraft_secateurgatekit.ps1 : lignes 83748 a 84184
+build_mandelkraft_secateurguardkit.ps1 : lignes 84186 a 84622
+build_mandelkraft_secateurledgerkit.ps1 : lignes 84624 a 85060
+build_mandelkraft_secateurlogkit.ps1 : lignes 85062 a 85498
+build_mandelkraft_secateurmarkkit.ps1 : lignes 85500 a 85936
+build_mandelkraft_secateurpickkit.ps1 : lignes 85938 a 86374
+build_mandelkraft_secateurplankkit.ps1 : lignes 86376 a 86812
+build_mandelkraft_secateursealkit.ps1 : lignes 86814 a 87250
+build_mandelkraft_secauditkit.ps1 : lignes 87252 a 87432
+build_mandelkraft_secdiffkit.ps1 : lignes 87434 a 87867
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -87866,439 +87865,4 @@ Write-Log ('[SECDIFFKIT] termine : verification OK v12.00 (' + $Taille + ' octet
 Write-Host ('[SECDIFFKIT] termine : verification OK v12.00 (' + $Taille + ' octets)') -ForegroundColor Cyan
 exit 0
 [build_mandelkraft_secdiffkit.ps1/END]
-
-[START/build_mandelkraft_secdrillkit.ps1]
-# ========================================
-# Mandelkraft - volet 25 - kit 2460/2500 - lot 246
-# Corrige v4 (2026-11-23) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# build_mandelkraft_secdrillkit.ps1 - socle v7.0 - genere
-# ========================================
-param(
-	[switch]$Forcer,
-	[switch]$Liste,
-	[switch]$Purge,
-	[switch]$Verifie,
-	[string]$Repertoire = 'mandelkraft'
-)
-$ErrorActionPreference = 'Stop'
-$RacineSocleV6 = $PSScriptRoot
-Set-Location -LiteralPath $RacineSocleV6
-[System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
-$NomMono = 'build_mandelkraft_secdrillkit'
-$NomFichierGD = 'secdrill.gd'
-$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/final'
-$CheminCompletGD = Join-Path $CheminGD $NomFichierGD
-$CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('secdrill.md')
-$CheminLogs = Join-Path $Repertoire 'logs'
-$CheminJournal = Join-Path $CheminLogs ($NomMono + '.log')
-$CheminManifeste = Join-Path $CheminLogs ('manifest_' + $NomMono + '.txt')
-if ($PSVersionTable.PSVersion.Major -lt 5) { Write-Error 'preflight : PowerShell 5 ou superieur requis'; exit 1 }
-if ([string]::IsNullOrWhiteSpace($Repertoire) -or $Repertoire.Contains('..')) { Write-Error 'preflight : repertoire invalide'; exit 1 }
-function Write-Log {
-	param([string]$Message)
-	$Horodatage = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
-	Add-Content -Path $CheminJournal -Value ('[' + $Horodatage + '] ' + $Message) -Encoding UTF8
-	$Journal = Get-Content -LiteralPath $CheminJournal -ErrorAction SilentlyContinue
-	if ($Journal.Count -gt 500) { $Journal | Select-Object -Last 200 | Set-Content -LiteralPath $CheminJournal -Encoding UTF8 }
-}
-foreach ($D in @($CheminGD, $CheminLogs, (Join-Path $Repertoire 'docs'))) { New-Item -ItemType Directory -Path $D -Force | Out-Null }
-$Chrono = [System.Diagnostics.Stopwatch]::StartNew()
-$FichiersEcrits = 0
-if ($Liste) {
-	Write-Host ('version socle : 7.0')
-	Write-Host ('fichier gd : ' + $NomFichierGD)
-	Write-Host ('outils : secdrill_sync, secdrill_report')
-	exit 0
-}
-Write-Log ('debut ' + $NomMono + ' v7.0')
-if ($Forcer) {
-	foreach ($Cible in @($CheminCompletGD, $CheminDoc)) { if (Test-Path -LiteralPath $Cible) { Remove-Item -LiteralPath $Cible -Force; Write-Log ('forcer : supprime ' + $Cible) } }
-}
-if ($Purge) {
-	foreach ($Cible in @($CheminCompletGD, $CheminDoc, $CheminJournal, $CheminManifeste)) { if (Test-Path -LiteralPath $Cible) { Remove-Item -LiteralPath $Cible -Force } }
-	Write-Host ('[SECDRILLKIT] purge terminee') -ForegroundColor Yellow
-	exit 0
-}
-if ($Verifie) {
-	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { Write-Error 'verifie : fichier gd absent'; exit 1 }
-	$TexteVerifie = [System.IO.File]::ReadAllText($CheminCompletGD)
-	if ($TexteVerifie -match '[^\x00-\x7F]' -or $TexteVerifie -match ':=' -or ([regex]::Matches($TexteVerifie, '\{')).Count -ne ([regex]::Matches($TexteVerifie, '\}')).Count -or -not $TexteVerifie.Contains('func self_test') -or -not $TexteVerifie.Contains('func cles') -or -not $TexteVerifie.Contains('func sauve_etat')) { Write-Host ('[SECDRILLKIT] verifie : ECHEC') -ForegroundColor Red; exit 1 }
-	Write-Host ('[SECDRILLKIT] verifie : OK') -ForegroundColor Green
-	exit 0
-}
-$ContenuGD = @'
-class_name SecDrill
-extends RefCounted
-signal change(kind: String, cle: String)
-const VERSION: String = "7.0"
-const PLAFOND_ENTREES_MAX: int = 64
-const CHERCHE_MAX: int = 32
-const BATCH_MAX: int = 16
-const HISTORIQUE_MAX: int = 32
-const CHEMIN_ETAT: String = "user://mandelkraft/secdrill_etat.json"
-const OUTILS: Array = [{"nom": "secdrill_sync", "genre": "process"}, {"nom": "secdrill_report", "genre": "lit"}]
-var _entrees: Dictionary = {}
-var _batch_en_cours: bool = false
-var _historique: Array = []
-var _nb_ecrits: int = 0
-var _nb_expires: int = 0
-var _nb_evince: int = 0
-func _note(action: String, cle: String) -> void:
-	if not _historique.is_empty() and String(_historique[_historique.size() - 1]["a"]) == action and String(_historique[_historique.size() - 1]["c"]) == cle: return
-	_historique.append({"a": action, "c": cle, "t": Time.get_ticks_msec()})
-	if _historique.size() > HISTORIQUE_MAX: _historique.pop_front()
-func historique() -> Array: return _historique.duplicate(true)
-func ecrit(cle: String, valeur, ttl_ms: int = 0) -> bool:
-	if cle.is_empty(): return false
-	if not _entrees.has(cle) and _entrees.size() >= PLAFOND_ENTREES_MAX: _evince()
-	var entree: Dictionary = {"valeur": valeur, "ms": Time.get_ticks_msec(), "hits": 0, "exp": 0}
-	if ttl_ms > 0: entree["exp"] = Time.get_ticks_msec() + ttl_ms
-	_entrees[cle] = entree
-	_nb_ecrits = _nb_ecrits + 1
-	_note("ecrit", cle)
-	emit_signal("change", "ecrit", cle)
-	return true
-func _evince() -> void:
-	var cible: String = ""
-	var meilleur: int = -1
-	for cle in _entrees.keys():
-		var score: int = int(_entrees[cle]["hits"]) * 1000000000 + int(_entrees[cle]["ms"])
-		if meilleur < 0 or score < meilleur: meilleur = score; cible = String(cle)
-	if cible != "":
-		_entrees.erase(cible)
-		_nb_evince = _nb_evince + 1
-		_note("evince", cible)
-		emit_signal("change", "evince", cible)
-func lit(cle: String):
-	if cle.is_empty(): return _entrees.keys()
-	if not _entrees.has(cle): return null
-	var entree = _entrees[cle]
-	if not (entree is Dictionary) or not entree.has("valeur"):
-		_entrees.erase(cle)
-		_note("corrompu", cle)
-		emit_signal("change", "corrompu", cle)
-		return null
-	var expiration: int = int(entree.get("exp", 0))
-	if expiration > 0 and Time.get_ticks_msec() > expiration:
-		_entrees.erase(cle)
-		_nb_expires = _nb_expires + 1
-		_note("expire", cle)
-		emit_signal("change", "expire", cle)
-		return null
-	entree["hits"] = int(entree["hits"]) + 1
-	_entrees[cle] = entree
-	_note("lit", cle)
-	return entree["valeur"]
-func cherche(motif: String) -> Array:
-	var resultats: Array = []
-	if motif.is_empty(): return resultats
-	for cle in _entrees.keys():
-		if resultats.size() >= CHERCHE_MAX: break
-		if String(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
-	return resultats
-func stats() -> Dictionary:
-	var lectures: int = 0
-	var plus_ancien: int = -1
-	var plus_recent: int = -1
-	var top_cle: String = ""
-	var top_lectures: int = 0
-	var age: int = 0
-	for cle in _entrees.keys():
-		var entree: Dictionary = _entrees[cle]
-		var hits: int = int(entree["hits"])
-		var ms: int = int(entree["ms"])
-		lectures = lectures + hits
-		age = age + (Time.get_ticks_msec() - ms)
-		if plus_ancien < 0 or ms < plus_ancien: plus_ancien = ms
-		if plus_recent < 0 or ms > plus_recent: plus_recent = ms
-		if hits > top_lectures: top_lectures = hits; top_cle = String(cle)
-	return {"total": _entrees.size(), "plafond": PLAFOND_ENTREES_MAX, "lectures": lectures, "ecrits": _nb_ecrits, "expires": _nb_expires, "evince": _nb_evince, "historique": _historique.size(), "plus_ancien_ms": plus_ancien, "plus_recent_ms": plus_recent, "age_moyen_ms": (age / _entrees.size()) if _entrees.size() > 0 else 0, "top_cle": top_cle, "top_lectures": top_lectures}
-func supprime(cle: String) -> bool:
-	if not _entrees.has(cle): return false
-	_entrees.erase(cle)
-	_note("supprime", cle)
-	emit_signal("change", "supprime", cle)
-	return true
-func purge_expirees() -> int:
-	var n: int = 0
-	for cle in _entrees.keys():
-		var exp: int = int(_entrees[cle].get("exp", 0))
-		if exp > 0 and Time.get_ticks_msec() > exp:
-			_entrees.erase(cle)
-			n = n + 1
-	_nb_expires = _nb_expires + n
-	return n
-func batch(operations: Array) -> Array:
-	if _batch_en_cours: return []
-	if operations.size() > BATCH_MAX: return []
-	_batch_en_cours = true
-	var resultats: Array = []
-	for operation in operations:
-		var action: String = String(operation.get("action", ""))
-		var cle: String = String(operation.get("cle", ""))
-		if action == "ecrit": resultats.append(ecrit(cle, operation.get("valeur", null)))
-		elif action == "lit": resultats.append(lit(cle))
-		elif action == "supprime": resultats.append(supprime(cle))
-		else: resultats.append(false)
-	_batch_en_cours = false
-	return resultats
-func compte() -> int: return _entrees.size()
-func cles() -> Array:
-	var noms: Array = _entrees.keys()
-	noms.sort()
-	return noms
-func dump() -> Dictionary: return _entrees.duplicate(true)
-func export_etat() -> String: return JSON.stringify({"version": VERSION, "total": _entrees.size(), "somme": _somme_de(_entrees), "entrees": _entrees})
-func import_etat(texte: String) -> int:
-	var d = JSON.parse_string(texte)
-	if not (d is Dictionary) or not d.has("entrees"): return -1
-	var e: Dictionary = d["entrees"]
-	if int(d.get("total", -1)) != e.size() or int(d.get("somme", -1)) != _somme_de(e) or _entrees.size() + e.size() > PLAFOND_ENTREES_MAX: return -1
-	if not restore(e): return -1
-	return e.size()
-func restore(etat: Dictionary) -> bool:
-	if _entrees.size() + etat.size() > PLAFOND_ENTREES_MAX: return false
-	for cle in etat.keys():
-		var brut = etat[cle]
-		var entree: Dictionary = {}
-		if brut is Dictionary and brut.has("valeur"):
-			entree = {"valeur": brut.get("valeur", null), "ms": int(brut.get("ms", 0)), "hits": int(brut.get("hits", 0)), "exp": int(brut.get("exp", 0))}
-		else:
-			entree = {"valeur": brut, "ms": 0, "hits": 0, "exp": 0}
-		_entrees[cle] = entree
-		emit_signal("change", "restore", String(cle))
-	return true
-func _somme_de(etat: Dictionary) -> int:
-	if etat.is_empty(): return 0
-	var h: int = 2166136261
-	for cle in etat.keys():
-		var brut = etat[cle]
-		var hits: int = 0
-		if brut is Dictionary: hits = int(brut.get("hits", 0))
-		h = ((h ^ (String(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
-	return h
-func sauve_etat() -> bool:
-	DirAccess.make_dir_recursive_absolute("user://mandelkraft")
-	var chemin_tmp: String = CHEMIN_ETAT + ".tmp"
-	var donnees: Dictionary = {"version": VERSION, "total": _entrees.size(), "somme": _somme_de(_entrees), "entrees": _entrees}
-	var fichier = FileAccess.open(chemin_tmp, FileAccess.WRITE)
-	if fichier == null: return false
-	fichier.store_string(JSON.stringify(donnees))
-	fichier.close()
-	DirAccess.remove_absolute(CHEMIN_ETAT)
-	var erreur = DirAccess.rename_absolute(chemin_tmp, CHEMIN_ETAT)
-	return erreur == OK
-func charge_etat() -> int:
-	var fichier = FileAccess.open(CHEMIN_ETAT, FileAccess.READ)
-	if fichier == null: return 0
-	var texte: String = fichier.get_as_text()
-	fichier.close()
-	var donnees = JSON.parse_string(texte)
-	if not (donnees is Dictionary) or not donnees.has("entrees"): return 0
-	var etat: Dictionary = donnees["entrees"]
-	if int(donnees.get("total", -1)) != etat.size() or int(donnees.get("somme", -1)) != _somme_de(etat): return 0
-	if not restore(etat): return 0
-	return etat.size()
-func aide() -> Array:
-	var entrees_aide: Array = [
-		{"nom": "secdrill_sync", "genre": "process", "usage": "outil secdrill_sync"},
-		{"nom": "secdrill_report", "genre": "lit", "usage": "outil secdrill_report"}
-	]
-	return entrees_aide
-func version() -> String: return VERSION
-func secdrill_sync(args: Dictionary = {}) -> Dictionary:
-	var rapport: Dictionary = {"outil": "secdrill_sync", "genre": "process", "ok": false}
-	var brut = lit("secdrill_sync")
-	var etat: Dictionary = {}
-	if brut is Dictionary: etat = brut
-	var passages: int = int(etat.get("passages", 0)) + 1
-	var verrous: Array = []
-	for cle in args.keys():
-		var valeur = args[cle]
-		if valeur == null or (valeur is String and String(valeur).strip_edges().is_empty()):
-			verrous.append(String(cle))
-	var etat2: Dictionary = etat.duplicate()
-	etat2["passages"] = passages
-	etat2["dernier"] = args.duplicate()
-	etat2["verrous"] = verrous.duplicate()
-	ecrit("secdrill_sync", etat2)
-	raport["passage"] = passages
-	raport["verrous"] = verrous
-	rapport["args"] = args.duplicate()
-	rapport["ok"] = verrous.is_empty()
-	return rapport
-func secdrill_report() -> bool: return lit("secdrill_report")
-func test_extension_1() -> bool:
-	var marqueur: String = "ext_mark_1"
-	return ecrit(marqueur, 1) and supprime(marqueur)
-func test_extension_2() -> bool:
-	var marqueur: String = "ext_mark_2"
-	return ecrit(marqueur, 2) and supprime(marqueur)
-func test_extension_3() -> bool:
-	var marqueur: String = "ext_mark_3"
-	return ecrit(marqueur, 3) and supprime(marqueur)
-func test_extension_4() -> bool:
-	var marqueur: String = "ext_mark_4"
-	return ecrit(marqueur, 4) and supprime(marqueur)
-func test_extension_5() -> bool:
-	var marqueur: String = "ext_mark_5"
-	return ecrit(marqueur, 5) and supprime(marqueur)
-func test_extension_6() -> bool:
-	var marqueur: String = "ext_mark_6"
-	return ecrit(marqueur, 6) and supprime(marqueur)
-
-func actions_disponibles() -> Array:
-	var noms: Array = ["ecrit", "lit", "cherche", "stats", "supprime", "batch", "compte", "cles", "dump", "restore", "sauve_etat", "charge_etat", "purge_expirees", "export_etat", "import_etat", "historique", "aide", "version", "run", "self_test"]
-	for outil in OUTILS:
-		noms.append(String(outil["nom"]))
-	return noms
-func run(action: String, args: Dictionary = {}):
-	var simples: Dictionary = {"compte": compte, "cles": cles, "dump": dump, "stats": stats, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "purge_expirees": purge_expirees, "export_etat": export_etat, "historique": historique, "aide": aide, "version": version, "self_test": self_test}
-	if simples.has(action): return simples[action].call()
-	if action == "ecrit": return ecrit(String(args.get("cle", "")), args.get("valeur", null))
-	if action == "lit": return lit(String(args.get("cle", "")))
-	if action == "cherche": return cherche(String(args.get("motif", "")))
-	if action == "supprime": return supprime(String(args.get("cle", "")))
-	if action == "batch": return batch(args.get("operations", []))
-	if action == "restore": return restore(args.get("etat", {}))
-	if action == "import_etat": return import_etat(String(args.get("texte", "")))
-	return _dispatch_outil(action, args)
-func _dispatch_outil(action: String, args: Dictionary):
-	match action:
-		"secdrill_sync":
-			return secdrill_sync(args)
-		"secdrill_report":
-			return secdrill_report()
-		_:
-			return null
-func self_test() -> bool:
-	var ok: bool = true
-	for essai in ["test_cycle", "test_plafonds", "test_stats", "test_persistence", "test_ttl", "test_run", "test_extension_1", "test_extension_2", "test_extension_3", "test_extension_4", "test_extension_5", "test_extension_6"]:
-		ok = ok and call(essai)
-	return ok
-func test_cycle() -> bool:
-	var frache = get_script().new()
-	frache.ecrit("a", 1)
-	var ok: bool = frache.compte() == 1 and not frache.ecrit("", 1) and frache.version() == "7.0"
-	frache.ecrit("a", 9)
-	ok = ok and frache.lit("a") == 9 and frache.lit("inconnu") == null and frache.lit("").size() == 1
-	for i in range(40): frache.ecrit("item_" + str(i), i)
-	ok = ok and frache.cherche("ITEM_1").size() == CHERCHE_MAX and frache.cherche("zz").is_empty() and frache.cherche("").is_empty() and frache.supprime("a") and not frache.supprime("a")
-	var recus: Array = []
-	frache.change.connect(func(kind, cle): recus.append(kind + ":" + cle))
-	frache.ecrit("e", 1)
-	ok = ok and frache.supprime("e") and recus.size() == 2 and String(recus[0]) == "ecrit:e" and String(recus[1]) == "supprime:e"
-	var hist: Array = frache.historique()
-	var petit = get_script().new()
-	petit.ecrit("d", 1)
-	petit.ecrit("d", 2)
-	return ok and hist.size() == HISTORIQUE_MAX and String(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
-func test_plafonds() -> bool:
-	var frache = get_script().new()
-	for i in range(PLAFOND_ENTREES_MAX):
-		if not frache.ecrit("cle_" + str(i), i):
-			return false
-	if not frache.ecrit("trop", 1):
-		return false
-	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
-	var resultats: Array = frache.batch(operations)
-	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	var trop: Array = []
-	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
-	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
-func test_stats() -> bool:
-	var frache = get_script().new()
-	frache.ecrit("x", 1)
-	frache.lit("x")
-	frache.lit("x")
-	var rapport: Dictionary = frache.stats()
-	frache.ecrit("a", 1)
-	var copie: Dictionary = frache.dump()
-	copie["b"] = 2
-	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and String(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
-func test_persistence() -> bool:
-	var frache = get_script().new()
-	frache.restore({"b": 2, "c": {"valeur": 3, "ms": 5, "hits": 1}})
-	var ok: bool = frache.lit("b") == 2 and frache.lit("c") == 3 and int(frache.stats()["top_lectures"]) == 1
-	frache.ecrit("persiste", 42)
-	if not frache.sauve_etat():
-		return false
-	var autre = get_script().new()
-	ok = ok and autre.charge_etat() >= 1 and autre.lit("persiste") == 42 and frache._somme_de({}) == 0
-	var troisieme = get_script().new()
-	return ok and troisieme.import_etat(frache.export_etat()) == 3 and troisieme.lit("persiste") == 42 and troisieme.import_etat("{}") == -1 and troisieme.import_etat("nimporte") == -1 and frache.import_etat("") == -1
-func test_ttl() -> bool:
-	var frache = get_script().new()
-	frache.ecrit("stable", 1)
-	frache.ecrit("fugace", 2, 1)
-	var limite: int = Time.get_ticks_msec() + 10
-	while Time.get_ticks_msec() < limite:
-		pass
-	var ok: bool = int(frache.dump()["stable"]["exp"]) == 0 and frache.lit("fugace") == null and frache.compte() == 1 and int(frache.stats()["expires"]) == 1
-	frache.ecrit("fugace2", 3, 1)
-	ok = ok and frache.purge_expirees() == 1 and frache.compte() == 1
-	frache._entrees["casse"] = 42
-	return ok and frache.lit("casse") == null and frache.compte() == 0
-func test_run() -> bool:
-	var frache = get_script().new()
-	var ok: bool = true
-	for outil in OUTILS:
-		var nom: String = String(outil["nom"])
-		var genre: String = String(outil["genre"])
-		if genre == "ecrit":
-			ok = ok and frache.run(nom, {"valeur": 1})
-		else:
-			frache.ecrit(nom, 1)
-			var resultat = frache.run(nom, {})
-			ok = ok and (genre != "supprime" or resultat == true) and (genre != "lit" or resultat != null) and (genre != "process" or (resultat is Dictionary and resultat.has("ok")))
-	var liste: Array = frache.aide()
-	var noms: Array = frache.actions_disponibles()
-	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(String(OUTILS[0]["nom"]))
-	frache.run("ecrit", {"cle": "disque", "valeur": 9})
-	if not frache.run("sauve_etat", {}):
-		return false
-	var autre = get_script().new()
-	return ok and int(autre.run("charge_etat", {})) >= 1 and autre.lit("disque") == 9 and frache.run("version", {}) == "7.0" and frache.run("purge_expirees", {}) == 0 and frache.run("import_etat", {"texte": "{}"}) == -1
-'@
-$DocMd = @'
-# SecDrill (secdrillkit) - kit 2460/2500, volet 25 lot 246, socle v7.0. Resume : drill de securite finale : familles, pannes, charges
-- ttl, eviction comptee, cles, FNV-1a, export/import ; self_test 6 points, banc 6 test_*
-'@
-$ContenuGD = $ContenuGD.Replace("`r`n", "`n").Replace("`n", "`r`n")
-$DocMd = $DocMd.Replace("`r`n", "`n").Replace("`n", "`r`n")
-$Encodage = New-Object System.Text.UTF8Encoding($false)
-try {
-	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
-	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
-	$FichiersEcrits = $FichiersEcrits + 1
-	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
-	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
-	$Octets = [System.IO.File]::ReadAllBytes($CheminCompletGD)
-	if ($Taille -eq 0 -or $Octets[$Octets.Length - 1] -ne 10) { throw 'v12.00 : fichier vide ou sans fin de ligne' }
-	$TexteGD = [System.IO.File]::ReadAllText($CheminCompletGD)
-	if ($TexteGD -match '[^\x00-\x7F]' -or $TexteGD -match ':=' -or $TexteGD -match '(?m)^ ') { throw 'v12.00 : ascii, walrus ou indentation' }
-	if (-not $TexteGD.Contains('class_name') -or -not $TexteGD.Contains('extends ') -or -not $TexteGD.Contains('signal change') -or -not $TexteGD.Contains('func self_test') -or -not $TexteGD.Contains('func cles')) { throw 'v12.00 : contenu gd incomplet' }
-	if (([regex]::Matches($TexteGD, '\{')).Count -ne ([regex]::Matches($TexteGD, '\}')).Count) { throw 'v12.00 : accolades desequilibrees' }
-	if ((Get-Item -LiteralPath $CheminDoc).Length -eq 0) { throw 'v12.00 : doc vide' }
-	$HashGD = (Get-FileHash -LiteralPath $CheminCompletGD -Algorithm SHA256).Hash
-	$LignesManifeste = @(
-		('date : ' + (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))
-		'version : 7.0'
-		('outils : secdrill_sync, secdrill_report')
-		('fichier gd : ' + $NomFichierGD)
-		('hash gd : ' + $HashGD.Substring(0, 16))
-		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
-	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
-} catch {
-	Write-Log ('erreur : ' + $_.Exception.Message)
-	Write-Host ('[SECDRILLKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
-	exit 1
-}
-$Chrono.Stop()
-Write-Log ('[SECDRILLKIT] termine : verification OK v12.00 (' + $Taille + ' octets)')
-Write-Host ('[SECDRILLKIT] termine : verification OK v12.00 (' + $Taille + ' octets)') -ForegroundColor Cyan
-exit 0
-[build_mandelkraft_secdrillkit.ps1/END]
 
