@@ -30,9 +30,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 #  v6.32 : fusion du monolithe proofkit (accord de Jules) : meme domaine,
 #  la boucle de preuve et le retour arriere (RollbackStore ponte deja
@@ -52,7 +52,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -199,7 +199,7 @@ func report() -> String:
 		pont = "actif"
 	return "rollback (" + str(count()) + " instantanes, pont proofloop " + pont + ") : " + ", ".join(lignes)
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\rollback_store.gd" $RollbackStore
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/rollback_store.gd" $RollbackStore
 
 # ---------------------------------------------------------------------------
 # 2. rollback_store_test.gd : 8 tests headless (pont reel sur ProofLoop)
@@ -361,7 +361,7 @@ func test_plafond_fichiers_et_report() -> String:
 		return "clear_all devrait vider les piles"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\rollback_store_test.gd" $RollbackStoreTest
+Write-FileUtf8 "$TargetDir/tests/rollback_store_test.gd" $RollbackStoreTest
 
 # ---------------------------------------------------------------------------
 # 3. proof_loop.gd : boucle de preuve (class_name ProofLoop)
@@ -452,7 +452,7 @@ func reset() -> void:
 	_proves = {}
 	_history = []
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\proof_loop.gd" $ProofLoop
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/proof_loop.gd" $ProofLoop
 
 # ---------------------------------------------------------------------------
 # 4. tests/proof_loop_test.gd : 8 tests headless.
@@ -571,7 +571,7 @@ func test_stats() -> String:
 		return "1 empreinte en alternative attendue"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\proof_loop_test.gd" $ProofLoopTest
+Write-FileUtf8 "$TargetDir/tests/proof_loop_test.gd" $ProofLoopTest
 
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_backupkit.ps1 (contenu byte-exact, v6.42) ---
@@ -733,7 +733,7 @@ func report() -> String:
 		noms.sort()
 	return "sauvegardes dans " + racine + " : " + (", ".join(noms) if noms.size() > 0 else "aucune")
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\backup_rotator.gd" $BackupRotator
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/backup_rotator.gd" $BackupRotator
 
 # ---------------------------------------------------------------------------
 # 2. tests/backup_rotator_test.gd : 8 tests headless (dossier isole nettoye).
@@ -938,7 +938,7 @@ func test_prune_et_rapport() -> String:
 	_wipe()
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\backup_rotator_test.gd" $BackupRotatorTest
+Write-FileUtf8 "$TargetDir/tests/backup_rotator_test.gd" $BackupRotatorTest
 
 # ---------------------------------------------------------------------------
 # 5. verification du monolithe

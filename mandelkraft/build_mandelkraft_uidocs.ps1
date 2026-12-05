@@ -16,10 +16,10 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
-$AddonDir = "$TargetDir\addons\mandelkrafter"
+$AddonDir = "$TargetDir/addons/mandelkrafter"
 if (-not (Test-Path -LiteralPath $AddonDir)) {
     New-Item -ItemType Directory -Path $AddonDir -Force | Out-Null
 }
@@ -33,7 +33,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 $MkTscn = @'
@@ -50,10 +50,9 @@ grow_vertical = 2
 script = ExtResource("1_mk")
 '@
 $MkTscnPath = "$AddonDir\mandelkrafter.tscn"
-$MkTscnPath = $MkTscnPath.Replace('\','/')
 if ((Test-Path -LiteralPath $MkTscnPath) -and ([System.IO.File]::ReadAllText($MkTscnPath) -ne $MkTscn)) {
     Write-Host "obsolete, mise a jour v6.24 : $MkTscnPath" -ForegroundColor Yellow
-    $__DirE = Split-Path -Parent $MkTscnPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MkTscn -and -not $MkTscn.EndsWith("`n")) { $MkTscn = $MkTscn + "`n" }; [System.IO.File]::WriteAllText($MkTscnPath, $MkTscn, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($MkTscnPath, $MkTscn, $Utf8NoBom)
 } else {
     Write-FileUtf8 $MkTscnPath $MkTscn
 }
@@ -63,9 +62,8 @@ if ((Test-Path -LiteralPath $MkTscnPath) -and ([System.IO.File]::ReadAllText($Mk
 # ---------------------------------------------------------------------------
 $MkUid = 'uid://cmk0mandelkraftgd01'
 $MkUidPath = "$AddonDir\mandelkrafter.uid"
-$MkUidPath = $MkUidPath.Replace('\','/')
 if ((Test-Path -LiteralPath $MkUidPath) -and ([System.IO.File]::ReadAllText($MkUidPath) -ne $MkUid)) {
-    $__DirE = Split-Path -Parent $MkUidPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MkUid -and -not $MkUid.EndsWith("`n")) { $MkUid = $MkUid + "`n" }; [System.IO.File]::WriteAllText($MkUidPath, $MkUid, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($MkUidPath, $MkUid, $Utf8NoBom)
 } else {
     Write-FileUtf8 $MkUidPath $MkUid
 }
@@ -92,11 +90,10 @@ func _ready() -> void:
 	if vue != null:
 		add_child(vue)
 '@
-$MainGdThinPath = "$TargetDir\main.gd"
-$MainGdThinPath = $MainGdThinPath.Replace('\','/')
+$MainGdThinPath = "$TargetDir/main.gd"
 if ((Test-Path -LiteralPath $MainGdThinPath) -and ([System.IO.File]::ReadAllText($MainGdThinPath) -ne $MainGdThin)) {
     Write-Host "obsolete, mise a jour v6.24 : $MainGdThinPath" -ForegroundColor Yellow
-    $__DirE = Split-Path -Parent $MainGdThinPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MainGdThin -and -not $MainGdThin.EndsWith("`n")) { $MainGdThin = $MainGdThin + "`n" }; [System.IO.File]::WriteAllText($MainGdThinPath, $MainGdThin, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($MainGdThinPath, $MainGdThin, $Utf8NoBom)
 } else {
     Write-FileUtf8 $MainGdThinPath $MainGdThin
 }
@@ -117,19 +114,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main")
 '@
-$MainTscnPath = "$TargetDir\main.tscn"
-$MainTscnPath = $MainTscnPath.Replace('\','/')
+$MainTscnPath = "$TargetDir/main.tscn"
 if ((Test-Path -LiteralPath $MainTscnPath) -and ([System.IO.File]::ReadAllText($MainTscnPath) -ne $MainTscn)) {
     Write-Host "obsolete, mise a jour v6.24 : $MainTscnPath" -ForegroundColor Yellow
-    $__DirE = Split-Path -Parent $MainTscnPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MainTscn -and -not $MainTscn.EndsWith("`n")) { $MainTscn = $MainTscn + "`n" }; [System.IO.File]::WriteAllText($MainTscnPath, $MainTscn, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($MainTscnPath, $MainTscn, $Utf8NoBom)
 } else {
     Write-FileUtf8 $MainTscnPath $MainTscn
 }
 $MainUid = 'uid://cmain0thin0001mkgd'
-$MainUidPath = "$TargetDir\main.uid"
-$MainUidPath = $MainUidPath.Replace('\','/')
+$MainUidPath = "$TargetDir/main.uid"
 if ((Test-Path -LiteralPath $MainUidPath) -and ([System.IO.File]::ReadAllText($MainUidPath) -ne $MainUid)) {
-    $__DirE = Split-Path -Parent $MainUidPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($MainUid -and -not $MainUid.EndsWith("`n")) { $MainUid = $MainUid + "`n" }; [System.IO.File]::WriteAllText($MainUidPath, $MainUid, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($MainUidPath, $MainUid, $Utf8NoBom)
 } else {
     Write-FileUtf8 $MainUidPath $MainUid
 }
@@ -198,7 +193,7 @@ $AiContext = @'
 - AIAgentManager (moteur agentique multi-tours)
 - MissionControl (orchestration multi-agents)
 '@
-Write-FileUtf8 "$TargetDir\ai_context.md" $AiContext
+Write-FileUtf8 "$TargetDir/ai_context.md" $AiContext
 
 # ---------------------------------------------------------------------------
 # 4. README.md : guide de demarrage v6
@@ -263,7 +258,7 @@ Chaque module ajoute ses fichiers *_test.gd dans res://tests/ ; chaque methode t
 ## Exports
 Les presets reels (windows, linux, web, macos) compilent via godot --headless ; le preset project empaquette le projet source en zip. Aucune plateforme fictive dans export_presets.cfg.
 '@
-Write-FileUtf8 "$TargetDir\README.md" $Readme
+Write-FileUtf8 "$TargetDir/README.md" $Readme
 
 # ---------------------------------------------------------------------------
 # 2. verification du monolithe

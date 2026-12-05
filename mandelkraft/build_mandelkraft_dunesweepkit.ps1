@@ -1,13 +1,14 @@
 # Mandelkraft - volet 31 - kit 3055/6000 - lot 306
 # Fiche : metier dunesweep : sweep crypte : sweep D : dunesweeps. sweep pluriel sur dune du crypte, fin pour rite, cadence 30.
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : DUNESWEEPKIT et ext_mark_1 attends, CheminGD ia/sweep/dunesweep.gd sans double ia/
+# Endnote r2 : DUNESWEEPKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/sweep/dunesweep.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
+$Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
 # garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
 function Write-FileUtf8Kraft {
 param([string]$Chemin, [string]$Contenu)
@@ -17,7 +18,9 @@ $Contenu = $Contenu + "`n"
 }
 $Ko = [System.Text.UTF8Encoding]::new($false)
 try {
-$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
+[System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
 } catch {
 Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
 throw
@@ -27,13 +30,13 @@ if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
 return $Relu.Length
 }
 # endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "ia/sweep/dunesweep.gd"
-$NomFiche = "fiches/dunesweep.md"
+$CheminGd = "addons/mandelkrafter/ai/kits/sweep/dunesweep.gd"
+$NomFiche = "docs/fiches/dunesweep.md"
 Write-Host "== build dunesweepkit (kit 3055/6000, volet 31, lot 306, r2 6000) =="
-New-Item -ItemType Directory -Force -Path "ia/sweep", "tests", "fiches" | Out-Null
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/sweep", "tests", "docs/fiches" | Out-Null
 $Gd = @'
 # IA locale dunesweep : metier dunesweep : sweep crypte : sweep D : dunesweeps. sweep pluriel sur dune du crypte, fin pour rite, cadence 30.
-# Script genere par build_mandelkraft_dunesweepkit.ps1 (r2 6000) : ia/sweep/dunesweep.gd
+# Script genere par build_mandelkraft_dunesweepkit.ps1 (r2 6000) : addons/mandelkrafter/ai/kits/sweep/dunesweep.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
 
@@ -141,7 +144,7 @@ func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit dunesweepkit volet 31 lot 306 ver 4054")
 	lignes.append("resume : metier dunesweep : sweep crypte : sweep D : dunesweeps. sweep pluriel sur dune du crypte, fin pour rite, cadence 30.")
-	lignes.append("chemin : ia/sweep/dunesweep.gd")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/sweep/dunesweep.gd")
 	lignes.append("commande : /dunesweep")
 	return String(String.chr(10)).join(lignes)
 
@@ -320,7 +323,7 @@ func self_test() -> Dictionary:
 # note r2 14 : statistiques ne change jamais l etat ni le journal
 # note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
 # note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois ia/ sans double ia/
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
 # note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
 # note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
 # note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
@@ -426,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit dunesweepkit volet 31 lot 306`nresume : metier dunesweep : sweep crypte : sweep D : dunesweeps. sweep pluriel sur dune du crypte, fin pour rite, cadence 30.`nchemin : ia/sweep/dunesweep.gd`nversion : 4054`n"
+$TxtFiche = "kit dunesweepkit volet 31 lot 306`nresume : metier dunesweep : sweep crypte : sweep D : dunesweeps. sweep pluriel sur dune du crypte, fin pour rite, cadence 30.`nchemin : addons/mandelkrafter/ai/kits/sweep/dunesweep.gd`nversion : 4054`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 3055 r2 6000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

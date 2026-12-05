@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ColChooser = @'
-# ui/core/col_chooser.gd - classe ColChooser - Kit 1714 colchooserkit - lot 172 - INTERFACE - v18b-2713
+# addons/mandelkrafter/ui/core/col_chooser.gd - classe ColChooser - Kit 1714 colchooserkit - lot 172 - INTERFACE - v18b-2713
 # # filtrage d items par marqueurs texte (MARKS) ; conserves versus
 # # grades alternatifs classes par categorie ; aucun reseau.
 # v18b-2713 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -542,7 +542,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ui/core/col_chooser.gd" $ColChooser
+Write-FileUtf8 "addons/mandelkrafter/ui/core/col_chooser.gd" $ColChooser
 Write-FileUtf8 "tests/colchooserkit_test.gd" $ColChooserTest
 
 $AllScripts = @($ColChooser, $ColChooserTest); $problemes = 0
@@ -552,7 +552,7 @@ if (-not $ColChooser.Contains("class_name ColChooser")) { $problemes++; Write-Ho
 if (-not $ColChooser.Contains("extends RefCounted") -or -not $ColChooserTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[COLCHOOSER] err heritage" }
 if (-not $ColChooser.Contains("func run(") -or -not $ColChooser.Contains("func rapport(") -or -not $ColChooser.Contains("func self_test(")) { $problemes++; Write-Host "[COLCHOOSER] err squelette" }
 $ntests = ([regex]::Matches($ColChooserTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[COLCHOOSER] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ColChooser, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[COLCHOOSER] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ColChooser, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[COLCHOOSER] err meth ($nmeth != 13)" }
 if (-not $ColChooser.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[COLCHOOSER] err plafond" }
 $indm = ([regex]::Matches($ColChooser, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[COLCHOOSER] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ColChooserTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[COLCHOOSER] err indentation test ($indt)" }

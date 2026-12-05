@@ -19,13 +19,11 @@
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
+$TargetDir = "mandelkraft"
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
-$TargetDir = "mandelkraft"
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path -Parent $full; if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 $StateDelta = @'
 class_name StateDelta
 extends RefCounted
@@ -226,8 +224,15 @@ func test_rapport() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\state_delta.gd" $StateDelta
-Write-FileUtf8 "$TargetDir\tests\state_delta_test.gd" $StateDeltaTest
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/state_delta.gd" $StateDelta
+Write-FileUtf8 "$TargetDir/tests/state_delta_test.gd" $StateDeltaTest
 
 Write-Host "[STATEKIT] Module pret v6.52 (state_delta.gd + 9 tests ; TOOLs state_snap et state_apply, commande /statedelta, menu 131)." -ForegroundColor Green
 

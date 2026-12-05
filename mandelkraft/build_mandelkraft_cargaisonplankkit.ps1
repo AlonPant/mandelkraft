@@ -1,15 +1,14 @@
 # Mandelkraft - volet 190 - kit 18982/19000 - lot 1899
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cargaisonplank : Cargaisons de fret : cadre de resultats planifies et revus pour la famille cargaison, acteur direct du volet 190.
-# CheminGD : ia/cargaison/cargaisonplank.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cargaison/cargaisonplank.gd
 # TOOLs : cargaisonplank_run, cargaisonplank_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -18,14 +17,14 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cargaison", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18982`nvolet: 190`nlot: 1899`nnomkit: cargaisonplankkit`ngdb: cargaisonplank`nchemin: ia/cargaison/cargaisonplank.gd`nversion: 19981`nden: 19000`nresume: metier cargaisonplank : Cargaisons de fret : cadre de resultats planifies et revus pour la famille cargaison, acteur direct du volet 190.`noutils: cargaisonplank_run, cargaisonplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cargaisonplank.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cargaison", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18982`nvolet: 190`nlot: 1899`nnomkit: cargaisonplankkit`ngdb: cargaisonplank`nchemin: addons/mandelkrafter/ai/kits/cargaison/cargaisonplank.gd`nversion: 19981`nden: 19000`nresume: metier cargaisonplank : Cargaisons de fret : cadre de resultats planifies et revus pour la famille cargaison, acteur direct du volet 190.`noutils: cargaisonplank_run, cargaisonplank_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cargaisonplank.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -38,7 +37,7 @@ const KIT_TAG: String = "cargaisonplankkit"
 const NOM_KIT: String = "cargaisonplankkit"
 const MODEL_FILE: String = "CARGAISONPLANKKIT"
 const VERSION_KIT: String = "19981"
-const CHEMIN_GD: String = "ia/cargaison/cargaisonplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cargaison/cargaisonplank.gd"
 const OUTIL_T1: String = "cargaisonplank_run"
 const OUTIL_T2: String = "cargaisonplank_report"
 const MAX_JOURNAL: int = 64
@@ -460,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cargaison/cargaisonplank.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cargaison/cargaisonplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -475,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cargaisonplank_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cargaisonplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cargaison/cargaisonplank.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cargaison/cargaisonplank.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cargaisonplank_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cargaisonplank_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -487,11 +486,11 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18982 : " + ($DefautsMono -join ", "))
 	exit 1
 }

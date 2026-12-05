@@ -6,7 +6,7 @@
 # ============================================================
 # Role : audit des chargements ; preload et load declares ; chemins valides verifies ; doublons de chargement
 # Fichiers generes :
-#   - ai/tools/preload_audit.gd (PreloadAudit, class_name PreloadAuditKit)
+#   - addons/mandelkrafter/ai/tools/preload_audit.gd (PreloadAudit, class_name PreloadAuditKit)
 #   - tests/preloadauditkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : preloadaudit_run, preloadaudit_report
 # Commande : /preloadaudit
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[PRELOADAUDITKIT] ecrit : $RelPath"
 }
@@ -312,11 +312,11 @@ func explique() -> Array:
 	lignes.append("preload et load declares ; chemins valides verifies ; doublons de chargement")
 	lignes.append("enregistre via preloadaudit_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("renvoie les ecarts detectes dans les textes declares (filtres facultatifs : cle, theme, sans_casse)")
-	lignes.append("commande /preloadaudit ; fichiers : ai/tools/preload_audit.gd et tests/preloadauditkit_test.gd")
+	lignes.append("commande /preloadaudit ; fichiers : addons/mandelkrafter/ai/tools/preload_audit.gd et tests/preloadauditkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/preload_audit.gd", "tests/preloadauditkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/preload_audit.gd", "tests/preloadauditkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -406,12 +406,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/preload_audit.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/preload_audit.gd" $core
 Write-FileUtf8 "tests/preloadauditkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/preload_audit.gd", "tests/preloadauditkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/preload_audit.gd", "tests/preloadauditkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

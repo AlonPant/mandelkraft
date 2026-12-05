@@ -3,11 +3,10 @@
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -19,7 +18,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -27,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13237"
 $MF = "CARDAMINEPLANKKIT"
-$CheminGd = "ia/cardamine/cardamineplank.gd"
-New-Item -ItemType Directory -Force -Path "ia/cardamine", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/cardamine/cardamineplank.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cardamine", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13237`nver=14236`nden=14000`nlot=1324.6`nvolet=133`nnomkit=cardamineplankkit`ngdb=cardamineplank`ncls=CARDAMINEPLANKKIT`nchemin=$CheminGd`nresume=metier cardamineplank : Cardamines de chaudron : cadre de resultats planifies et revus pour la famille cardamine, acteur direct du volet 133.`n"
-Write-FileUtf8Kraft -Chemin "fiches/cardamineplank.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/cardamineplank.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -43,7 +42,7 @@ const NOM_KIT: String = "cardamineplankkit"
 const MF_KIT: String = "CARDAMINEPLANKKIT"
 const VER_KIT: String = "14236"
 const GDB_KIT: String = "cardamineplank"
-const CHEMIN_GD: String = "ia/cardamine/cardamineplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cardamine/cardamineplank.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -488,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("cardamineplank_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("cardamineplank_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/cardamine/cardamineplank.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/cardamine/cardamineplank.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -504,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13237/14000 - lot 1324.6 - volet 133 - cardamineplankkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/cardamine/cardamineplank.gd + fiches/cardamineplank.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/cardamine/cardamineplank.gd + docs/fiches/cardamineplank.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 133 lot 1324.6, chainage r3 vers le lot suivant.

@@ -13,10 +13,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ColAlign = @'
-# ai/core/colalignkit.gd - classe ColAlign - colalignkit - OUTILS - v18b-2841
+# addons/mandelkrafter/ai/core/colalignkit.gd - classe ColAlign - colalignkit - OUTILS - v18b-2841
 # OUTILS : metier historique conserve en classe interne MetierColAlign,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/colalignkit.gd" $ColAlign
+Write-FileUtf8 "addons/mandelkrafter/ai/core/colalignkit.gd" $ColAlign
 Write-FileUtf8 "tests/colalignkit_test.gd" $ColAlignTest
 
 $AllScripts = @($ColAlign, $ColAlignTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $ColAlign.Contains("func run(") -or -not $ColAlign.Contains("func rappo
 if (-not $ColAlign.Contains("class MetierColAlign:")) { $problemes++; Write-Host "[COLALIGNKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($ColAlign.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[COLALIGNKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($ColAlignTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[COLALIGNKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ColAlign, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[COLALIGNKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ColAlign, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[COLALIGNKIT] err meth ($nmeth != 13)" }
 if (-not $ColAlign.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[COLALIGNKIT] err plafond" }
 $indm = ([regex]::Matches($ColAlign, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[COLALIGNKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ColAlignTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[COLALIGNKIT] err indentation test ($indt)" }

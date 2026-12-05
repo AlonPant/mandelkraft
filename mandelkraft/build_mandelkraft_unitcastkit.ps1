@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $UnitCast = @'
-# tools/fmt/unit_cast.gd - classe UnitCast - Kit 1783 unitcastkit - lot 179 - UTILITAIRES - v18b-2782
+# addons/mandelkrafter/tools/fmt/unit_cast.gd - classe UnitCast - Kit 1783 unitcastkit - lot 179 - UTILITAIRES - v18b-2782
 # # mise en forme de nombres et unites : echelles K/M, deltas, conversions,
 # # pourcentages, montants, octets, durees, separateurs ; aucun reseau.
 # v18b-2782 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -537,7 +537,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/fmt/unit_cast.gd" $UnitCast
+Write-FileUtf8 "addons/mandelkrafter/tools/fmt/unit_cast.gd" $UnitCast
 Write-FileUtf8 "tests/unitcastkit_test.gd" $UnitCastTest
 
 $AllScripts = @($UnitCast, $UnitCastTest); $problemes = 0
@@ -547,7 +547,7 @@ if (-not $UnitCast.Contains("class_name UnitCast")) { $problemes++; Write-Host "
 if (-not $UnitCast.Contains("extends RefCounted") -or -not $UnitCastTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[UNITCAST] err heritage" }
 if (-not $UnitCast.Contains("func run(") -or -not $UnitCast.Contains("func rapport(") -or -not $UnitCast.Contains("func self_test(")) { $problemes++; Write-Host "[UNITCAST] err squelette" }
 $ntests = ([regex]::Matches($UnitCastTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[UNITCAST] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($UnitCast, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[UNITCAST] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($UnitCast, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[UNITCAST] err meth ($nmeth != 13)" }
 if (-not $UnitCast.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[UNITCAST] err plafond" }
 $indm = ([regex]::Matches($UnitCast, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[UNITCAST] err indentation module ($indm)" }
 $indt = ([regex]::Matches($UnitCastTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[UNITCAST] err indentation test ($indt)" }

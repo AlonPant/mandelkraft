@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ChantierCheck = @'
-# gov/parc/chantier_check.gd - classe ChantierCheck - Kit 1798 chantiercheckkit - lot 180 - GOUVERNANCE - v18b-2797
+# addons/mandelkrafter/gov/parc/chantier_check.gd - classe ChantierCheck - Kit 1798 chantiercheckkit - lot 180 - GOUVERNANCE - v18b-2797
 # # notation des items puis selection de la tete de liste (plafond
 # # CIBLE) ; recalcul pur a chaque appel, aucune donnee externe, aucun reseau.
 # v18b-2797 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -571,7 +571,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "gov/parc/chantier_check.gd" $ChantierCheck
+Write-FileUtf8 "addons/mandelkrafter/gov/parc/chantier_check.gd" $ChantierCheck
 Write-FileUtf8 "tests/chantiercheckkit_test.gd" $ChantierCheckTest
 
 $AllScripts = @($ChantierCheck, $ChantierCheckTest); $problemes = 0
@@ -581,7 +581,7 @@ if (-not $ChantierCheck.Contains("class_name ChantierCheck")) { $problemes++; Wr
 if (-not $ChantierCheck.Contains("extends RefCounted") -or -not $ChantierCheckTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[CHANTIERCHECK] err heritage" }
 if (-not $ChantierCheck.Contains("func run(") -or -not $ChantierCheck.Contains("func rapport(") -or -not $ChantierCheck.Contains("func self_test(")) { $problemes++; Write-Host "[CHANTIERCHECK] err squelette" }
 $ntests = ([regex]::Matches($ChantierCheckTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CHANTIERCHECK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ChantierCheck, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CHANTIERCHECK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ChantierCheck, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[CHANTIERCHECK] err meth ($nmeth != 13)" }
 if (-not $ChantierCheck.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[CHANTIERCHECK] err plafond" }
 $indm = ([regex]::Matches($ChantierCheck, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[CHANTIERCHECK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ChantierCheckTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[CHANTIERCHECK] err indentation test ($indt)" }

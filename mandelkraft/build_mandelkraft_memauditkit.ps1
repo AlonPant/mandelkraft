@@ -24,7 +24,7 @@
 #        if not bool(ma_r_res.get("ok", false)):
 #            return "ERROR: " + String(ma_r_res.get("error", ""))
 #        return "OK: " + String(ma_r_res.get("resultat", ""))
-#    "memaudit_diff": (meme pattern avec ai/core/memaudit_diff.gd)
+#    "memaudit_diff": (meme pattern avec addons/mandelkrafter/ai/core/memaudit_diff.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft-memauditkit-v1-0"
@@ -36,9 +36,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[MEMAUDITKIT] installation du module audit memoire v1.0..." -ForegroundColor Cyan
 
@@ -54,7 +54,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -139,7 +139,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "memauditkit", "version": "1.3", "classe": "MemAuditRun", "fichiers": ["ai/core/memaudit_run.gd", "ai/core/memaudit_diff.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "memauditkit", "version": "1.3", "classe": "MemAuditRun", "fichiers": ["addons/mandelkrafter/ai/core/memaudit_run.gd", "addons/mandelkrafter/ai/core/memaudit_diff.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0
@@ -272,7 +272,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "memauditkit", "version": "1.3", "classe": "MemAuditDiff", "fichiers": ["ai/core/memaudit_run.gd", "ai/core/memaudit_diff.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "memauditkit", "version": "1.3", "classe": "MemAuditDiff", "fichiers": ["addons/mandelkrafter/ai/core/memaudit_run.gd", "addons/mandelkrafter/ai/core/memaudit_diff.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var echecs: int = 0

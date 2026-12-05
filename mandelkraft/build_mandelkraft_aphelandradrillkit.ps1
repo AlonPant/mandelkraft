@@ -1,15 +1,14 @@
 # Mandelkraft - volet 172 - kit 17181/18000 - lot 1719
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier aphelandradrill : Aphelandras de capture : exercice complet de bout en bout avec rapport pour la famille aphelandra, acteur direct du volet 172.
-# CheminGD : ia/aphelandra/aphelandradrill.gd
+# CheminGD : addons/mandelkrafter/ai/kits/aphelandra/aphelandradrill.gd
 # TOOLs : aphelandradrill_run, aphelandradrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -18,14 +17,14 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/aphelandra", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17181`nvolet: 172`nlot: 1719`nnomkit: aphelandradrillkit`ngdb: aphelandradrill`nchemin: ia/aphelandra/aphelandradrill.gd`nversion: 18180`nden: 18000`nresume: metier aphelandradrill : Aphelandras de capture : exercice complet de bout en bout avec rapport pour la famille aphelandra, acteur direct du volet 172.`noutils: aphelandradrill_run, aphelandradrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/aphelandradrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/aphelandra", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17181`nvolet: 172`nlot: 1719`nnomkit: aphelandradrillkit`ngdb: aphelandradrill`nchemin: addons/mandelkrafter/ai/kits/aphelandra/aphelandradrill.gd`nversion: 18180`nden: 18000`nresume: metier aphelandradrill : Aphelandras de capture : exercice complet de bout en bout avec rapport pour la famille aphelandra, acteur direct du volet 172.`noutils: aphelandradrill_run, aphelandradrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/aphelandradrill.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -38,7 +37,7 @@ const KIT_TAG: String = "aphelandradrillkit"
 const NOM_KIT: String = "aphelandradrillkit"
 const MODEL_FILE: String = "APHELANDRADRILLKIT"
 const VERSION_KIT: String = "18180"
-const CHEMIN_GD: String = "ia/aphelandra/aphelandradrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/aphelandra/aphelandradrill.gd"
 const OUTIL_T1: String = "aphelandradrill_run"
 const OUTIL_T2: String = "aphelandradrill_report"
 const MAX_JOURNAL: int = 64
@@ -460,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/aphelandra/aphelandradrill.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/aphelandra/aphelandradrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -475,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("aphelandradrill_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("aphelandradrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/aphelandra/aphelandradrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/aphelandra/aphelandradrill.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("aphelandradrill_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("aphelandradrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -487,11 +486,11 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 17181 : " + ($DefautsMono -join ", "))
 	exit 1
 }

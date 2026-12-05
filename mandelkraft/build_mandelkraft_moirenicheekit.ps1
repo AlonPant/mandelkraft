@@ -2,13 +2,10 @@
 # Corrige v4 (2026-11-23) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Metier : MoireNichee - metier moirenichee : garde D1 relecture complete, fin de ligne garantie sur le .gd, .ps1 Set-StrictMode au niveau latest.
 # TOOLs : moirenichee_run, moirenichee_report. Commande : /moirenichee
-# CheminGD : ia/nichee/moirenichee.gd (le monolithe ecrit ce fichier a l execution)
+# CheminGD : addons/mandelkrafter/ai/kits/nichee/moirenichee.gd (le monolithe ecrit ce fichier a l execution)
 # Fiche : monolithe agglomere v4, ascii pur, tabulations, sans pop_front, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 function Write-FileUtf8Kraft {
 	param([string]$Path, [string]$Contenu)
@@ -17,14 +14,15 @@ function Write-FileUtf8Kraft {
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$encUtf8 = New-Object System.Text.UTF8Encoding($false)
 	$plein = [System.IO.Path]::GetFullPath($Path)
-	$__DirE = Split-Path -Parent $plein; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
+	[System.IO.File]::WriteAllText($plein, $Contenu, $encUtf8)
 	$relu = [System.IO.File]::ReadAllText($plein)
 	if ([string]::IsNullOrEmpty($relu)) { throw "garde D1 : relecture vide pour $Path" }
 	if (-not $relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne pour $Path" }
 }
 
-$racineProjet = (Get-Item $PSScriptRoot).Parent.FullName
-$cheminGd = "ia/nichee/moirenichee.gd"
+$racineProjet = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $racineProjet)) { New-Item -ItemType Directory -Path $racineProjet -Force | Out-Null }
+$cheminGd = "addons/mandelkrafter/ai/kits/nichee/moirenichee.gd"
 $dossierGd = Split-Path (Join-Path $racineProjet $cheminGd) -Parent
 if (-not (Test-Path $dossierGd)) { New-Item -ItemType Directory -Force -Path $dossierGd | Out-Null }
 
@@ -39,7 +37,7 @@ const VERSION: String = "v18b-5146"
 const KIT_NOM: String = "moirenicheekit"
 const KIT_TAG: String = "AUROREALIZEKIT"
 const METIER_CLS: String = "MoireNichee"
-const CHEMIN: String = "ia/nichee/moirenichee.gd"
+const CHEMIN: String = "addons/mandelkrafter/ai/kits/nichee/moirenichee.gd"
 const COMMANDE: String = "/moirenichee"
 const OUTIL_1: String = "moirenichee_run"
 const OUTIL_2: String = "moirenichee_report"
@@ -198,7 +196,7 @@ func aide() -> String:
 # Les 12 tests sont strictement egaux d un kit a l autre dans un meme canvas.
 # garde D1 : le .gd doit finir par une fin de ligne, sinon l autoload Godot avale la derniere ligne.
 # pop_front remplace par slice : plus aucune API Godot 3 dans les here-strings.
-# walrus interdit, accents interdits, backslash interdit dans les fiches.
+# walrus interdit, accents interdits, backslash interdit dans les docs/fiches.
 # Les extensions 1 a 6 sont des marqueurs purs, sans effet de bord sur l etat.
 
 func reservation_clef(clef: String, valeur: String) -> String:
@@ -426,7 +424,7 @@ if (-not $reluGd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 abse
 if (-not $reluGd.Contains("const KIT_TAG")) { throw "verificateur : const KIT_TAG absente pour $cheminGd" }
 if (-not $reluGd.Contains("func statistiques")) { throw "verificateur : statistiques absente pour $cheminGd" }
 Write-Host "kit 4147 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalises, garde D1 verifiee."
-# gabarit w31r2 : fiches 10 champs, 12 tests egalises, index contigu pas 432, lot 415.
+# gabarit w31r2 : docs/fiches 10 champs, 12 tests egalises, index contigu pas 432, lot 415.
 # gabarit w31r2 : garde D1 relecture systomatique, statistiques et paliers fournis par le metier.
 # gabarit w31r2 : ascii pur verifie a l audit, tabulations obligatoires, sans magic number nu.
 # gabarit w31r2 : canvas = livrable canonique, frontmatter unique, coordonnees index = lignes canvas.

@@ -30,9 +30,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[SEMSEARCH] installation du module recherche semantique v6.19..." -ForegroundColor Cyan
 
@@ -45,7 +45,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -258,7 +258,7 @@ func _collect_gd(dir_path: String, depth: int) -> Dictionary:
 	dir.list_dir_end()
 	return out
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\sem_index.gd" $SemIndex
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/sem_index.gd" $SemIndex
 
 # ---------------------------------------------------------------------------
 # 2. test headless : tests/test_sem_index.gd
@@ -370,7 +370,7 @@ func test_resume() -> String:
 		return "resume"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\test_sem_index.gd" $TestSem
+Write-FileUtf8 "$TargetDir/tests/test_sem_index.gd" $TestSem
 
 # ---------------------------------------------------------------------------
 # 3. fuzzy_finder.gd : recherche floue des commandes (class_name FuzzyFinder) ; fusion v6.36 : anciennement monolithe fuzzykit
@@ -504,7 +504,7 @@ func _entries() -> Array:
 func _desc_score(a: Variant, b: Variant) -> bool:
 	return float((a as Dictionary)["score"]) > float((b as Dictionary)["score"])
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\fuzzy_finder.gd" $FuzzyFinder
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/fuzzy_finder.gd" $FuzzyFinder
 
 # ---------------------------------------------------------------------------
 # 4. test headless : tests/test_fuzzy_finder.gd
@@ -582,7 +582,7 @@ func test_liste() -> String:
 		return "la liste devrait contenir toutes les commandes"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\test_fuzzy_finder.gd" $TestFuzzy
+Write-FileUtf8 "$TargetDir/tests/test_fuzzy_finder.gd" $TestFuzzy
 # ---------------------------------------------------------------------------
 # 5. async_indexer.gd : indexations en arriere-plan (class_name AsyncIndexer)
 # ---------------------------------------------------------------------------
@@ -710,7 +710,7 @@ func _results() -> Array:
 		return []
 	return raw
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\async_indexer.gd" $AsyncIndexer
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/async_indexer.gd" $AsyncIndexer
 
 # ---------------------------------------------------------------------------
 # 6. test headless : tests/test_async_indexer.gd
@@ -826,7 +826,7 @@ func test_pool_absent() -> String:
 func _double(v: int) -> int:
 	return v * 2
 '@
-Write-FileUtf8 "$TargetDir\tests\test_async_indexer.gd" $TestAsync
+Write-FileUtf8 "$TargetDir/tests/test_async_indexer.gd" $TestAsync
 
 # 1. grep_engine.gd : recherche regex multi-fichiers (class_name GrepEngine)
 # ---------------------------------------------------------------------------
@@ -937,7 +937,7 @@ func report(res: Dictionary) -> String:
 	last_report = "\n".join(lignes)
 	return last_report
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\grep_engine.gd" $GrepEngine
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/grep_engine.gd" $GrepEngine
 
 # ---------------------------------------------------------------------------
 # 2. tests/grep_engine_test.gd : 8 tests headless
@@ -1075,7 +1075,7 @@ func _init() -> void:
 		for e in echecs:
 			print("ECHEC " + e)
 '@
-Write-FileUtf8 "$TargetDir\tests\grep_engine_test.gd" $GrepEngineTest
+Write-FileUtf8 "$TargetDir/tests/grep_engine_test.gd" $GrepEngineTest
 
 # ---------------------------------------------------------------------------
 # 1. vec_index.gd : index vectoriel local (class_name VectorIndex)
@@ -1232,7 +1232,7 @@ func cosinus(a: Dictionary, b: Dictionary) -> float:
 func _desc_score(a: Variant, b: Variant) -> bool:
 	return float((a as Dictionary)["score"]) > float((b as Dictionary)["score"])
 '@
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\core\vec_index.gd" $VectorIndex
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/core/vec_index.gd" $VectorIndex
 
 # ---------------------------------------------------------------------------
 # 2. test headless : tests/test_vec_index.gd
@@ -1349,7 +1349,7 @@ func test_load_sans_fichier() -> String:
 		return "l index devrait rester vide"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir\tests\test_vec_index.gd" $TestVec
+Write-FileUtf8 "$TargetDir/tests/test_vec_index.gd" $TestVec
 
 # 7. verification du monolithe
 # ---------------------------------------------------------------------------

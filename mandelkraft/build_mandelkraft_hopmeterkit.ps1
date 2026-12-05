@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $HopMeter = @'
-# net/monitor/hop_meter.gd - classe HopMeter - Kit 1757 hopmeterkit - lot 176 - RESEAU - v18b-2756
+# addons/mandelkrafter/net/monitor/hop_meter.gd - classe HopMeter - Kit 1757 hopmeterkit - lot 176 - RESEAU - v18b-2756
 # # decompte des jetons et repartition par marqueurs texte (MARKS) ;
 # # totals et uniques restitues ; aucun reseau.
 # v18b-2756 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -574,7 +574,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "net/monitor/hop_meter.gd" $HopMeter
+Write-FileUtf8 "addons/mandelkrafter/net/monitor/hop_meter.gd" $HopMeter
 Write-FileUtf8 "tests/hopmeterkit_test.gd" $HopMeterTest
 
 $AllScripts = @($HopMeter, $HopMeterTest); $problemes = 0
@@ -584,7 +584,7 @@ if (-not $HopMeter.Contains("class_name HopMeter")) { $problemes++; Write-Host "
 if (-not $HopMeter.Contains("extends RefCounted") -or -not $HopMeterTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[HOPMETER] err heritage" }
 if (-not $HopMeter.Contains("func run(") -or -not $HopMeter.Contains("func rapport(") -or -not $HopMeter.Contains("func self_test(")) { $problemes++; Write-Host "[HOPMETER] err squelette" }
 $ntests = ([regex]::Matches($HopMeterTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[HOPMETER] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($HopMeter, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[HOPMETER] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($HopMeter, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[HOPMETER] err meth ($nmeth != 13)" }
 if (-not $HopMeter.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[HOPMETER] err plafond" }
 $indm = ([regex]::Matches($HopMeter, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[HOPMETER] err indentation module ($indm)" }
 $indt = ([regex]::Matches($HopMeterTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[HOPMETER] err indentation test ($indt)" }

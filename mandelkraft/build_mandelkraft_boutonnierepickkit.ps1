@@ -1,15 +1,14 @@
 # Mandelkraft - volet 186 - kit 18595/19000 - lot 1860
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier boutonnierepick : Boutonnieres de revers : echantillonneur selectif pondere pour la famille boutonniere, acteur direct du volet 186.
-# CheminGD : ia/boutonniere/boutonnierepick.gd
+# CheminGD : addons/mandelkrafter/ai/kits/boutonniere/boutonnierepick.gd
 # TOOLs : boutonnierepick_run, boutonnierepick_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -18,14 +17,14 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/boutonniere", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 18595`nvolet: 186`nlot: 1860`nnomkit: boutonnierepickkit`ngdb: boutonnierepick`nchemin: ia/boutonniere/boutonnierepick.gd`nversion: 19594`nden: 19000`nresume: metier boutonnierepick : Boutonnieres de revers : echantillonneur selectif pondere pour la famille boutonniere, acteur direct du volet 186.`noutils: boutonnierepick_run, boutonnierepick_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/boutonnierepick.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/boutonniere", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 18595`nvolet: 186`nlot: 1860`nnomkit: boutonnierepickkit`ngdb: boutonnierepick`nchemin: addons/mandelkrafter/ai/kits/boutonniere/boutonnierepick.gd`nversion: 19594`nden: 19000`nresume: metier boutonnierepick : Boutonnieres de revers : echantillonneur selectif pondere pour la famille boutonniere, acteur direct du volet 186.`noutils: boutonnierepick_run, boutonnierepick_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/boutonnierepick.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -38,7 +37,7 @@ const KIT_TAG: String = "boutonnierepickkit"
 const NOM_KIT: String = "boutonnierepickkit"
 const MODEL_FILE: String = "BOUTONNIEREPICKKIT"
 const VERSION_KIT: String = "19594"
-const CHEMIN_GD: String = "ia/boutonniere/boutonnierepick.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/boutonniere/boutonnierepick.gd"
 const OUTIL_T1: String = "boutonnierepick_run"
 const OUTIL_T2: String = "boutonnierepick_report"
 const MAX_JOURNAL: int = 64
@@ -460,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/boutonniere/boutonnierepick.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/boutonniere/boutonnierepick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -475,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("boutonnierepick_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("boutonnierepick_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/boutonniere/boutonnierepick.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/boutonniere/boutonnierepick.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("boutonnierepick_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("boutonnierepick_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -487,11 +486,11 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 18595 : " + ($DefautsMono -join ", "))
 	exit 1
 }

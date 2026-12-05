@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $PackMigra = @'
-# files/pack/pack_migra.gd - classe PackMigra - Kit 1768 packmigrakit - lot 177 - FICHIERS - v18b-2767
+# addons/mandelkrafter/files/pack/pack_migra.gd - classe PackMigra - Kit 1768 packmigrakit - lot 177 - FICHIERS - v18b-2767
 # # chaine ordonnee d etapes : items relies dans l ordre, premiere et
 # # derniere etape mises en avant ; aucun reseau.
 # v18b-2767 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -509,7 +509,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "files/pack/pack_migra.gd" $PackMigra
+Write-FileUtf8 "addons/mandelkrafter/files/pack/pack_migra.gd" $PackMigra
 Write-FileUtf8 "tests/packmigrakit_test.gd" $PackMigraTest
 
 $AllScripts = @($PackMigra, $PackMigraTest); $problemes = 0
@@ -519,7 +519,7 @@ if (-not $PackMigra.Contains("class_name PackMigra")) { $problemes++; Write-Host
 if (-not $PackMigra.Contains("extends RefCounted") -or -not $PackMigraTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[PACKMIGRA] err heritage" }
 if (-not $PackMigra.Contains("func run(") -or -not $PackMigra.Contains("func rapport(") -or -not $PackMigra.Contains("func self_test(")) { $problemes++; Write-Host "[PACKMIGRA] err squelette" }
 $ntests = ([regex]::Matches($PackMigraTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[PACKMIGRA] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($PackMigra, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKMIGRA] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($PackMigra, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[PACKMIGRA] err meth ($nmeth != 13)" }
 if (-not $PackMigra.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[PACKMIGRA] err plafond" }
 $indm = ([regex]::Matches($PackMigra, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[PACKMIGRA] err indentation module ($indm)" }
 $indt = ([regex]::Matches($PackMigraTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[PACKMIGRA] err indentation test ($indt)" }

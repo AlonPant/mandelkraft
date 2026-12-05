@@ -2,7 +2,7 @@
 #  build_mandelkraft_onboardkit.ps1 - MONOLITHE ONBOARDKIT v6.44
 #  execute par build_mandelkraft_base.ps1. n ecrase jamais un fichier existant.
 #  contenu :
-#   - addons/mandelkrafter/ai/tools/onboarding.gd : Onboarding (class_name,
+#   - addons/mandelkrafter/ai/tools/onboarding.gd : OnboardOnboarding (class_name,
 #     RefCounted) : parcours de premier demarrage : liste d etapes cochrables
 #     persistee user://ia/onboarding.json, progression en pourcentage,
 #     remise a zero, conseils par etape ; pur calcul + fichier ;
@@ -11,15 +11,13 @@
 #  typage strict, ascii sans accents, indentation par tabs, AUCUN walrus.
 # ============================================================================
 
+$TargetDir = "mandelkraft"
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
-$TargetDir = "mandelkraft"
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path -Parent $full; if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
-$Onboarding = @'
-class_name Onboarding
+$OnboardOnboarding = @'
+class_name OnboardOnboarding
 extends RefCounted
 
 ## Parcours de premier demarrage : etapes cochrables, progression,
@@ -110,28 +108,28 @@ func rapport() -> String:
 $OnboardingTest = @'
 extends RefCounted
 
-func _ob() -> Onboarding:
-	var o: Onboarding = Onboarding.new()
+func _ob() -> OnboardOnboarding:
+	var o: OnboardOnboarding = OnboardOnboarding.new()
 	o.chemin = "user://tmp_onboard_test.json"
 	o.faites = {}
 	return o
 
 func test_etape_inconnue() -> String:
-	var o: Onboarding = _ob()
+	var o: OnboardOnboarding = _ob()
 	if o.cocher("voler", true).get("ok", false):
 		return "etape inconnue cochable"
 	return ""
 
 func test_cocher() -> String:
-	var o: Onboarding = _ob()
+	var o: OnboardOnboarding = _ob()
 	if not o.cocher("lancer ollama", true).get("ok", false):
 		return "cochage refuse"
-	if o.progression() != int(100 / Onboarding.ETAPES.size()):
+	if o.progression() != int(100 / OnboardOnboarding.ETAPES.size()):
 		return "progression erronee"
 	return ""
 
 func test_decocher() -> String:
-	var o: Onboarding = _ob()
+	var o: OnboardOnboarding = _ob()
 	o.cocher("lancer ollama", true)
 	o.cocher("lancer ollama", false)
 	if o.progression() != 0:
@@ -139,7 +137,7 @@ func test_decocher() -> String:
 	return ""
 
 func test_prochaine() -> String:
-	var o: Onboarding = _ob()
+	var o: OnboardOnboarding = _ob()
 	if o.prochaine() != "lancer ollama":
 		return "premiere etape erronee"
 	o.cocher("lancer ollama", true)
@@ -148,15 +146,15 @@ func test_prochaine() -> String:
 	return ""
 
 func test_prochaine_vide() -> String:
-	var o: Onboarding = _ob()
-	for etape: String in Onboarding.ETAPES:
+	var o: OnboardOnboarding = _ob()
+	for etape: String in OnboardOnboarding.ETAPES:
 		o.cocher(etape, true)
 	if o.prochaine() != "":
 		return "parcours jamais termine"
 	return ""
 
 func test_conseil() -> String:
-	var o: Onboarding = _ob()
+	var o: OnboardOnboarding = _ob()
 	if o.conseil("lancer ollama").find("ollama") < 0:
 		return "conseil absent"
 	if o.conseil("inconnue") != "":
@@ -164,7 +162,7 @@ func test_conseil() -> String:
 	return ""
 
 func test_reinitialiser() -> String:
-	var o: Onboarding = _ob()
+	var o: OnboardOnboarding = _ob()
 	o.cocher("lancer ollama", true)
 	o.reinitialiser()
 	if o.progression() != 0:
@@ -172,19 +170,26 @@ func test_reinitialiser() -> String:
 	return ""
 
 func test_rapport() -> String:
-	var o: Onboarding = _ob()
+	var o: OnboardOnboarding = _ob()
 	if o.rapport().find("0 %") < 0:
 		return "rapport errone"
 	return ""
 '@
 
-Write-FileUtf8 "$TargetDir\addons\mandelkrafter\ai\tools\onboarding.gd" $Onboarding
-Write-FileUtf8 "$TargetDir\tests\onboarding_test.gd" $OnboardingTest
+function Write-FileUtf8 {
+	param([string]$Path, [string]$Content)
+	$FullPath = Join-Path (Get-Location).Path $Path
+	$Parent = Split-Path $FullPath -Parent
+	if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
+	[System.IO.File]::WriteAllText($FullPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
+}
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/tools/onboarding.gd" $OnboardOnboarding
+Write-FileUtf8 "$TargetDir/tests/onboarding_test.gd" $OnboardingTest
 
 Write-Host "[ONBOARDKIT] Module pret v6.44 (onboarding.gd + 8 tests ; TOOL onboarding, commande /onboard, menu 117)." -ForegroundColor Green
 
 # 8. verification du monolithe
-$AllScripts = @($Onboarding, $OnboardingTest)
+$AllScripts = @($OnboardOnboarding, $OnboardingTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count

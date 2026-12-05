@@ -2,22 +2,18 @@
 # build_mandelkraft_toolseqkit.ps1 v1.7 - IA locale v12 - agents multi-etapes
 # Fiche 1266 - lot 127. sequences d'outils : chaines declarees, reessais, echeances, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : ToolSeq (RefCounted, type strict, zero walrus). Fichier genere : ai/core/tool_seq.gd
+# Classe GDScript : ToolSeq (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/core/tool_seq.gd
 # Evolutions v1.7 lues dans la fiche : complement de toolgraphkit (graphe) par les sequences lineaires, echeances par timeoutlibkit, reessais par retrycapkit
 param([switch]$Forcer, [switch]$Ollama)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = "Stop"
-$ProjetKit = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $ProjetKit)) { New-Item -ItemType Directory -Force -Path $ProjetKit | Out-Null }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 # --- Identite du kit ---
 $NomKit = "toolseqkit"
 $Classe = "ToolSeq"
 $VersionKit = "1.7"
-$CheminGd = "ai/core/tool_seq.gd"
+$CheminGd = "addons/mandelkrafter/ai/core/tool_seq.gd"
 $NomFichierGd = "toolseqkit.gd"
 $NomFichierTest = "toolseqkit_test.gd"
 $RepertoireTst = "tests"
@@ -28,11 +24,9 @@ $NomUp = "TOOLSEQKIT"
 
 # --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
 function Get-RacineProjet {
-	$Local = Get-Location
-	$Chemin = Join-Path $Local.Path "project.godot"
-	if (Test-Path $Chemin) { return $Local.Path }
-	if ($env:USERPROFILE) { return (Join-Path $env:USERPROFILE "mandelkrafter") }
-	return $Local.Path
+	$Local = Join-Path $PSScriptRoot "mandelkraft"
+	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
+	return $Local
 }
 
 # --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
@@ -47,7 +41,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 	}
 	[string]$Temp = $chemin + ".tmp"
 	$Encodage = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Temp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($contenu -and -not $contenu.EndsWith("`n")) { $contenu = $contenu + "`n" }; [System.IO.File]::WriteAllText($Temp, $contenu, $Encodage)
+	[System.IO.File]::WriteAllText($Temp, $contenu, $Encodage)
 	if (Test-Path $chemin) { Remove-Item $chemin -Force }
 	Move-Item $Temp $chemin -Force
 	Write-Output ("ecrit : " + $chemin)
@@ -58,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/core/tool_seq.gd - kit toolseqkit - v1.7
+_T_# addons/mandelkrafter/ai/core/tool_seq.gd - kit toolseqkit - v1.7
 _T_# sequences d'outils : chaines declarees, reessais, echeances, rapport
 _T_# Volet 13, lot 127 : IA locale v12 - agents multi-etapes
 _T_# ToolSeq - TOOLs : toolseq_set, toolseq_run - plafond 256 entrees - longueur max 128
@@ -803,7 +797,8 @@ func _initialize() -> void:
 # --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
 function Convert-GdMarque([string]$brut) {
 	$Nettoye = $brut.Trim("`r", "`n")
-	return $Nettoye.Replace("_T_", [string][char]9)
+	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
+	return $Nettoye.Replace("_T_", "`t") + "`n"
 }
 
 $GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)

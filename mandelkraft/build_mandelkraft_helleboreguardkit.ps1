@@ -3,11 +3,10 @@
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -19,7 +18,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -27,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13543"
 $MF = "HELLEBOREGUARDKIT"
-$CheminGd = "ia/hellebore/helleboreguard.gd"
-New-Item -ItemType Directory -Force -Path "ia/hellebore", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/hellebore/helleboreguard.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/hellebore", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13543`nver=14542`nden=14000`nlot=1355.2`nvolet=136`nnomkit=helleboreguardkit`ngdb=helleboreguard`ncls=HELLEBOREGUARDKIT`nchemin=$CheminGd`nresume=metier helleboreguard : Hellebores de lumiere : sentinelle a seuils avec reprise mesuree pour la famille hellebore, acteur direct du volet 136.`n"
-Write-FileUtf8Kraft -Chemin "fiches/helleboreguard.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/helleboreguard.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -43,7 +42,7 @@ const NOM_KIT: String = "helleboreguardkit"
 const MF_KIT: String = "HELLEBOREGUARDKIT"
 const VER_KIT: String = "14542"
 const GDB_KIT: String = "helleboreguard"
-const CHEMIN_GD: String = "ia/hellebore/helleboreguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/hellebore/helleboreguard.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -488,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("helleboreguard_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("helleboreguard_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/hellebore/helleboreguard.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/hellebore/helleboreguard.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -504,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13543/14000 - lot 1355.2 - volet 136 - helleboreguardkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/hellebore/helleboreguard.gd + fiches/helleboreguard.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/hellebore/helleboreguard.gd + docs/fiches/helleboreguard.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 136 lot 1355.2, chainage r3 vers le lot suivant.

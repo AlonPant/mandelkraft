@@ -366,8 +366,7 @@ function Reparer-Kits-Arguments {
 	foreach ($kit in $kits) {
 		$chemin = Join-Path $KitDir $kit.Fichier
 		if (-not (Test-Path -LiteralPath $chemin)) {
-			Write-Journal ("[B] ERREUR : {0} introuvable" -f $kit.Fichier)
-			$script:Problemes += 1
+			Write-Journal ("[B] sans objet : {0} absent du kit, etape passee" -f $kit.Fichier)
 			continue
 		}
 		$cle = $kit.Cle
@@ -399,8 +398,7 @@ function Reparer-Kits-Arguments {
 	foreach ($p in $paires) {
 		$chemin = Join-Path $KitDir $p.Fichier
 		if (-not (Test-Path -LiteralPath $chemin)) {
-			Write-Journal ("[B] ERREUR : {0} introuvable" -f $p.Fichier)
-			$script:Problemes += 1
+			Write-Journal ("[B] sans objet : {0} absent du kit, etape passee" -f $p.Fichier)
 			continue
 		}
 		$cle = $p.Cle

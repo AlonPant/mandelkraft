@@ -3,11 +3,10 @@
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -19,7 +18,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -27,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K14063"
 $MF = "SARCLOIRDRILLKIT"
-$CheminGd = "ia/sarcloir/sarcloirdrill.gd"
-New-Item -ItemType Directory -Force -Path "ia/sarcloir", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/sarcloir/sarcloirdrill.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/sarcloir", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=14063`nver=15062`nden=15000`nlot=1407.2`nvolet=141`nnomkit=sarcloirdrillkit`ngdb=sarcloirdrill`ncls=SARCLOIRDRILLKIT`nchemin=$CheminGd`nresume=metier sarcloirdrill : Sarcloirs de trou : exercice complet de bout en bout avec rapport pour la famille sarcloir, acteur direct du volet 141.`n"
-Write-FileUtf8Kraft -Chemin "fiches/sarcloirdrill.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/sarcloirdrill.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -43,7 +42,7 @@ const NOM_KIT: String = "sarcloirdrillkit"
 const MF_KIT: String = "SARCLOIRDRILLKIT"
 const VER_KIT: String = "15062"
 const GDB_KIT: String = "sarcloirdrill"
-const CHEMIN_GD: String = "ia/sarcloir/sarcloirdrill.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/sarcloir/sarcloirdrill.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -488,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("sarcloirdrill_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("sarcloirdrill_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/sarcloir/sarcloirdrill.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/sarcloir/sarcloirdrill.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -504,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 14063/15000 - lot 1407.2 - volet 141 - sarcloirdrillkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/sarcloir/sarcloirdrill.gd + fiches/sarcloirdrill.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/sarcloir/sarcloirdrill.gd + docs/fiches/sarcloirdrill.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 141 lot 1407.2, chainage r3 vers le lot suivant.

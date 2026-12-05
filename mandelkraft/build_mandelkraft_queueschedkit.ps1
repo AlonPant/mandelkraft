@@ -10,7 +10,7 @@
 #        de la tache la plus prioritaire la plus ancienne, taille
 #        plafonnee, vidage complet, compte par priorite.
 # Fichiers generes :
-#   - ai/core/queue_sched.gd    (QueueSched, class_name QueueschedKit)
+#   - addons/mandelkrafter/ai/core/queue_sched.gd    (QueueSched, class_name QueueschedKit)
 #   - tests/queue_sched_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : queuesched_pousse, queuesched_tire
 # Commande : /queuesched
@@ -35,9 +35,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -52,7 +52,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[QUEUESCHEDKIT] ecrit : $RelPath"
 }
@@ -126,7 +126,7 @@ func changelog() -> Array:
 	return ["v1.0 : version initiale.", "v1.1 : methode aide() ajoutee.", "v1.2 : methode changelog() ajoutee.", "v1.3 : methode meta() ajoutee.", "v1.4 : aide() retourne les signatures."]
 
 func meta() -> Dictionary:
-	return {"kit": "queueschedkit", "version": "1.3", "classe": "QueueschedKit", "fichiers": ["ai/core/queue_sched.gd", "tests/queue_sched_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": "queueschedkit", "version": "1.3", "classe": "QueueschedKit", "fichiers": ["addons/mandelkrafter/ai/core/queue_sched.gd", "tests/queue_sched_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -254,12 +254,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/queue_sched.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/queue_sched.gd" $core
 Write-FileUtf8 "tests/queue_sched_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/queue_sched.gd", "tests/queue_sched_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/queue_sched.gd", "tests/queue_sched_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

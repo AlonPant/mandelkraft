@@ -6,7 +6,7 @@
 # ============================================================
 # Role : rejeu de conversation ; reconstruction d un historique condense depuis les resumes et points d ancrage ; verification
 # Fichiers generes :
-#   - ai/tools/ctx_replay.gd (CtxReplay, class_name CtxReplayKit)
+#   - addons/mandelkrafter/ai/tools/ctx_replay.gd (CtxReplay, class_name CtxReplayKit)
 #   - tests/ctxreplaykit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxreplay_run, ctxreplay_check
 # Commande : /ctxreplay
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[CTXREPLAYKIT] ecrit : $RelPath"
 }
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("reconstruction d un historique condense depuis les resumes et points d ancrage ; verification")
 	lignes.append("enregistre via ctxreplay_run : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /ctxreplay ; fichiers : ai/tools/ctx_replay.gd et tests/ctxreplaykit_test.gd")
+	lignes.append("commande /ctxreplay ; fichiers : addons/mandelkrafter/ai/tools/ctx_replay.gd et tests/ctxreplaykit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/tools/ctx_replay.gd", "tests/ctxreplaykit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/tools/ctx_replay.gd", "tests/ctxreplaykit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/tools/ctx_replay.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/tools/ctx_replay.gd" $core
 Write-FileUtf8 "tests/ctxreplaykit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/tools/ctx_replay.gd", "tests/ctxreplaykit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/tools/ctx_replay.gd", "tests/ctxreplaykit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

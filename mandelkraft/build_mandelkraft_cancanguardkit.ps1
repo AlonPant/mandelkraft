@@ -1,15 +1,14 @@
 # Mandelkraft - volet 169 - kit 16834/17000 - lot 1684
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier cancanguard : Cancans de tripot : sentinelle a seuils avec reprise mesuree pour la famille cancan, acteur direct du volet 169.
-# CheminGD : ia/cancan/cancanguard.gd
+# CheminGD : addons/mandelkrafter/ai/kits/cancan/cancanguard.gd
 # TOOLs : cancanguard_run, cancanguard_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -18,14 +17,14 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/cancan", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 16834`nvolet: 169`nlot: 1684`nnomkit: cancanguardkit`ngdb: cancanguard`nchemin: ia/cancan/cancanguard.gd`nversion: 17833`nden: 17000`nresume: metier cancanguard : Cancans de tripot : sentinelle a seuils avec reprise mesuree pour la famille cancan, acteur direct du volet 169.`noutils: cancanguard_run, cancanguard_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/cancanguard.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cancan", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16834`nvolet: 169`nlot: 1684`nnomkit: cancanguardkit`ngdb: cancanguard`nchemin: addons/mandelkrafter/ai/kits/cancan/cancanguard.gd`nversion: 17833`nden: 17000`nresume: metier cancanguard : Cancans de tripot : sentinelle a seuils avec reprise mesuree pour la famille cancan, acteur direct du volet 169.`noutils: cancanguard_run, cancanguard_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/cancanguard.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -38,7 +37,7 @@ const KIT_TAG: String = "cancanguardkit"
 const NOM_KIT: String = "cancanguardkit"
 const MODEL_FILE: String = "CANCANGUARDKIT"
 const VERSION_KIT: String = "17833"
-const CHEMIN_GD: String = "ia/cancan/cancanguard.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/cancan/cancanguard.gd"
 const OUTIL_T1: String = "cancanguard_run"
 const OUTIL_T2: String = "cancanguard_report"
 const MAX_JOURNAL: int = 64
@@ -460,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/cancan/cancanguard.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/cancan/cancanguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -475,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("cancanguard_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("cancanguard_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/cancan/cancanguard.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/cancan/cancanguard.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("cancanguard_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("cancanguard_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -487,11 +486,11 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 16834 : " + ($DefautsMono -join ", "))
 	exit 1
 }

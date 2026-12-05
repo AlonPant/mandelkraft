@@ -2,22 +2,18 @@
 # build_mandelkraft_a11ydrillkit.ps1 v1.7 - accessibilite v2 - confort et assistance
 # Fiche 1210 - lot 121. drill accessibilite : parcours clavier seul, lecteur seul, contraste eleve, rapport d'ecarts
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : A11yDrill (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/a11y_drill.gd
+# Classe GDScript : A11yDrill (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/a11y_drill.gd
 # Evolutions v1.7 lues dans la fiche : drills sur le principe de mobiledrillkit et audiodrillkit, parcours par walkthroughkit, ecarts par riskmapkit
 param([switch]$Forcer, [switch]$Ollama)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = "Stop"
-$ProjetKit = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $ProjetKit)) { New-Item -ItemType Directory -Force -Path $ProjetKit | Out-Null }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 # --- Identite du kit ---
 $NomKit = "a11ydrillkit"
 $Classe = "A11yDrill"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/a11y_drill.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/a11y_drill.gd"
 $NomFichierGd = "a11ydrillkit.gd"
 $NomFichierTest = "a11ydrillkit_test.gd"
 $RepertoireTst = "tests"
@@ -28,11 +24,9 @@ $NomUp = "A11YDRILLKIT"
 
 # --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
 function Get-RacineProjet {
-	$Local = Get-Location
-	$Chemin = Join-Path $Local.Path "project.godot"
-	if (Test-Path $Chemin) { return $Local.Path }
-	if ($env:USERPROFILE) { return (Join-Path $env:USERPROFILE "mandelkrafter") }
-	return $Local.Path
+	$Local = Join-Path $PSScriptRoot "mandelkraft"
+	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
+	return $Local
 }
 
 # --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
@@ -47,7 +41,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 	}
 	[string]$Temp = $chemin + ".tmp"
 	$Encodage = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Temp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($contenu -and -not $contenu.EndsWith("`n")) { $contenu = $contenu + "`n" }; [System.IO.File]::WriteAllText($Temp, $contenu, $Encodage)
+	[System.IO.File]::WriteAllText($Temp, $contenu, $Encodage)
 	if (Test-Path $chemin) { Remove-Item $chemin -Force }
 	Move-Item $Temp $chemin -Force
 	Write-Output ("ecrit : " + $chemin)
@@ -58,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/a11y_drill.gd - kit a11ydrillkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/a11y_drill.gd - kit a11ydrillkit - v1.7
 _T_# drill accessibilite : parcours clavier seul, lecteur seul, contraste eleve, rapport d'ecarts
 _T_# Volet 13, lot 121 : accessibilite v2 - confort et assistance
 _T_# A11yDrill - TOOLs : a11ydrill_run, a11ydrill_report - plafond 128 entrees - longueur max 128
@@ -774,7 +768,8 @@ func _initialize() -> void:
 # --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
 function Convert-GdMarque([string]$brut) {
 	$Nettoye = $brut.Trim("`r", "`n")
-	return $Nettoye.Replace("_T_", [string][char]9)
+	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
+	return $Nettoye.Replace("_T_", "`t") + "`n"
 }
 
 $GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)

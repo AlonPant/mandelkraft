@@ -2,22 +2,18 @@
 # build_mandelkraft_tplversionkit.ps1 v1.7 - templates et demarrage de projets
 # Fiche 1279 - lot 128. versions de gabarits : changelog, compatibilite, migration, rapport
 # Genere et ameliore (volet 13, v1.7) : checksum d integrite, _texte_net, export/import CSV, pile d annulation.
-# Classe GDScript : TplVersion (RefCounted, type strict, zero walrus). Fichier genere : ai/tools/tpl_version.gd
+# Classe GDScript : TplVersion (RefCounted, type strict, zero walrus). Fichier genere : addons/mandelkrafter/ai/tools/tpl_version.gd
 # Evolutions v1.7 lues dans la fiche : complement de schemaversionkit (schemas) par les gabarits, migrations par migrunnerkit, compatibilite par compatmatrixkit
 param([switch]$Forcer, [switch]$Ollama)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = "Stop"
-$ProjetKit = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $ProjetKit)) { New-Item -ItemType Directory -Force -Path $ProjetKit | Out-Null }
-Set-Location -LiteralPath $ProjetKit
-[System.Environment]::CurrentDirectory = $ProjetKit
 
 # --- Identite du kit ---
 $NomKit = "tplversionkit"
 $Classe = "TplVersion"
 $VersionKit = "1.7"
-$CheminGd = "ai/tools/tpl_version.gd"
+$CheminGd = "addons/mandelkrafter/ai/tools/tpl_version.gd"
 $NomFichierGd = "tplversionkit.gd"
 $NomFichierTest = "tplversionkit_test.gd"
 $RepertoireTst = "tests"
@@ -28,11 +24,9 @@ $NomUp = "TPLVERSIONKIT"
 
 # --- Racine du projet : dossier courant si project.godot y est, sinon dossier home de l utilisateur ---
 function Get-RacineProjet {
-	$Local = Get-Location
-	$Chemin = Join-Path $Local.Path "project.godot"
-	if (Test-Path $Chemin) { return $Local.Path }
-	if ($env:USERPROFILE) { return (Join-Path $env:USERPROFILE "mandelkrafter") }
-	return $Local.Path
+	$Local = Join-Path $PSScriptRoot "mandelkraft"
+	if (-not (Test-Path -LiteralPath $Local)) { New-Item -ItemType Directory -Path $Local -Force | Out-Null }
+	return $Local
 }
 
 # --- Ecriture UTF-8 sans BOM, jamais ecrasante sauf -Forcer, en tmp puis rename (atomique).
@@ -47,7 +41,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 	}
 	[string]$Temp = $chemin + ".tmp"
 	$Encodage = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Temp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($contenu -and -not $contenu.EndsWith("`n")) { $contenu = $contenu + "`n" }; [System.IO.File]::WriteAllText($Temp, $contenu, $Encodage)
+	[System.IO.File]::WriteAllText($Temp, $contenu, $Encodage)
 	if (Test-Path $chemin) { Remove-Item $chemin -Force }
 	Move-Item $Temp $chemin -Force
 	Write-Output ("ecrit : " + $chemin)
@@ -58,7 +52,7 @@ function Write-FileUtf8([string]$chemin, [string]$contenu) {
 
 $GD_ENTETE_SOURCE = @"
 _T_# ============================================================
-_T_# ai/tools/tpl_version.gd - kit tplversionkit - v1.7
+_T_# addons/mandelkrafter/ai/tools/tpl_version.gd - kit tplversionkit - v1.7
 _T_# versions de gabarits : changelog, compatibilite, migration, rapport
 _T_# Volet 13, lot 128 : templates et demarrage de projets
 _T_# TplVersion - TOOLs : tplversion_set, tplversion_migrate - plafond 256 entrees - longueur max 128
@@ -755,7 +749,8 @@ func _initialize() -> void:
 # --- La marque _T_ devient une tabulation reelle ; les here-strings gardent le source stable.
 function Convert-GdMarque([string]$brut) {
 	$Nettoye = $brut.Trim("`r", "`n")
-	return $Nettoye.Replace("_T_", [string][char]9)
+	$Nettoye = $Nettoye -replace "(?m)^_T_", ""
+	return $Nettoye.Replace("_T_", "`t") + "`n"
 }
 
 $GD_Complet = (Convert-GdMarque $GD_ENTETE_SOURCE) + (Convert-GdMarque $GD_BLOCS_SOURCE) + (Convert-GdMarque $GD_QUEUE_SOURCE)

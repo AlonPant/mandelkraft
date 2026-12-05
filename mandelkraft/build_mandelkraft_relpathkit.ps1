@@ -18,7 +18,7 @@
 #        if not bool(rp_res.get("ok", false)):
 #            return "ERROR: " + String(rp_res.get("error", ""))
 #        return "OK: " + String(rp_res.get("resultat", ""))
-#    "rel_join": (même pattern avec ai/tools/rel_join.gd)
+#    "rel_join": (même pattern avec addons/mandelkrafter/ai/tools/rel_join.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_relpathkit-v1-0"
@@ -32,9 +32,9 @@ $ErrorActionPreference = "Stop"
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 Write-Host "[RELPATHKIT] installation du module chemins relatifs v1.0..." -ForegroundColor Cyan
 
@@ -50,7 +50,7 @@ function Write-FileUtf8([string]$Path, [string]$Content) {
     if (-not (Test-Path -LiteralPath $Parent)) {
         New-Item -ItemType Directory -Path $Parent -Force | Out-Null
     }
-    $__DirE = Split-Path -Parent $Path; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
     Write-Host "installe : $Path" -ForegroundColor Green
 }
 
@@ -184,7 +184,7 @@ func self_test() -> Dictionary:
 	if String(r.get("absolu", "")) != "res://scripts/main.gd":
 		echecs += 1
 		notes.append("attendu res://scripts/main.gd, obtenu " + String(r.get("absolu", "")))
-	var r2: Dictionary = run({"base": "res://addons/mandelkrafter/", "relatif": "ai/tools/x.gd"})
+	var r2: Dictionary = run({"base": "res://addons/mandelkrafter/", "relatif": "addons/mandelkrafter/ai/tools/x.gd"})
 	if String(r2.get("absolu", "")) != "res://addons/mandelkrafter/ai/tools/x.gd":
 		echecs += 1
 		notes.append("base dossier : obtenu " + String(r2.get("absolu", "")))

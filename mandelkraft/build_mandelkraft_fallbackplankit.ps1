@@ -13,10 +13,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $FallbackPlan = @'
-# ai/core/fallbackplankit.gd - classe FallbackPlan - fallbackplankit - OUTILS - v18b-2813
+# addons/mandelkrafter/ai/core/fallbackplankit.gd - classe FallbackPlan - fallbackplankit - OUTILS - v18b-2813
 # OUTILS : metier historique conserve en classe interne MetierFallbackPlan,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/fallbackplankit.gd" $FallbackPlan
+Write-FileUtf8 "addons/mandelkrafter/ai/core/fallbackplankit.gd" $FallbackPlan
 Write-FileUtf8 "tests/fallbackplankit_test.gd" $FallbackPlanTest
 
 $AllScripts = @($FallbackPlan, $FallbackPlanTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $FallbackPlan.Contains("func run(") -or -not $FallbackPlan.Contains("fu
 if (-not $FallbackPlan.Contains("class MetierFallbackPlan:")) { $problemes++; Write-Host "[FALLBACKPLANKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($FallbackPlan.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[FALLBACKPLANKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($FallbackPlanTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[FALLBACKPLANKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($FallbackPlan, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[FALLBACKPLANKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($FallbackPlan, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[FALLBACKPLANKIT] err meth ($nmeth != 13)" }
 if (-not $FallbackPlan.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[FALLBACKPLANKIT] err plafond" }
 $indm = ([regex]::Matches($FallbackPlan, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[FALLBACKPLANKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($FallbackPlanTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[FALLBACKPLANKIT] err indentation test ($indt)" }

@@ -1,15 +1,14 @@
 # Mandelkraft - volet 174 - kit 17306/18000 - lot 1731
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier bassinoiremark : Bassinoires de lissage : marqueur et recherche rapide par empreinte pour la famille bassinoire, acteur direct du volet 174.
-# CheminGD : ia/bassinoire/bassinoiremark.gd
+# CheminGD : addons/mandelkrafter/ai/kits/bassinoire/bassinoiremark.gd
 # TOOLs : bassinoiremark_run, bassinoiremark_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -18,14 +17,14 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/bassinoire", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 17306`nvolet: 174`nlot: 1731`nnomkit: bassinoiremarkkit`ngdb: bassinoiremark`nchemin: ia/bassinoire/bassinoiremark.gd`nversion: 18305`nden: 18000`nresume: metier bassinoiremark : Bassinoires de lissage : marqueur et recherche rapide par empreinte pour la famille bassinoire, acteur direct du volet 174.`noutils: bassinoiremark_run, bassinoiremark_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/bassinoiremark.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bassinoire", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 17306`nvolet: 174`nlot: 1731`nnomkit: bassinoiremarkkit`ngdb: bassinoiremark`nchemin: addons/mandelkrafter/ai/kits/bassinoire/bassinoiremark.gd`nversion: 18305`nden: 18000`nresume: metier bassinoiremark : Bassinoires de lissage : marqueur et recherche rapide par empreinte pour la famille bassinoire, acteur direct du volet 174.`noutils: bassinoiremark_run, bassinoiremark_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bassinoiremark.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -38,7 +37,7 @@ const KIT_TAG: String = "bassinoiremarkkit"
 const NOM_KIT: String = "bassinoiremarkkit"
 const MODEL_FILE: String = "BASSINOIREMARKKIT"
 const VERSION_KIT: String = "18305"
-const CHEMIN_GD: String = "ia/bassinoire/bassinoiremark.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bassinoire/bassinoiremark.gd"
 const OUTIL_T1: String = "bassinoiremark_run"
 const OUTIL_T2: String = "bassinoiremark_report"
 const MAX_JOURNAL: int = 64
@@ -460,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/bassinoire/bassinoiremark.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/bassinoire/bassinoiremark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -475,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("bassinoiremark_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("bassinoiremark_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/bassinoire/bassinoiremark.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bassinoire/bassinoiremark.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("bassinoiremark_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("bassinoiremark_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -487,11 +486,11 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 17306 : " + ($DefautsMono -join ", "))
 	exit 1
 }

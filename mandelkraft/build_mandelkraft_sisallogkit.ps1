@@ -1,15 +1,14 @@
 # Mandelkraft - volet 160 - kit 15940/16000 - lot 1594
 # Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : metier sisallog : Sisals de cordage : journal avec rotation et lecture rejouable pour la famille sisal, acteur direct du volet 160.
-# CheminGD : ia/sisal/sisallog.gd
+# CheminGD : addons/mandelkrafter/ai/kits/sisal/sisallog.gd
 # TOOLs : sisallog_run, sisallog_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location $Racine
 [Environment]::CurrentDirectory = $Racine
 
@@ -18,14 +17,14 @@ function Write-FileUtf8Kraft {
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/sisal", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 15940`nvolet: 160`nlot: 1594`nnomkit: sisallogkit`ngdb: sisallog`nchemin: ia/sisal/sisallog.gd`nversion: 16939`nden: 16000`nresume: metier sisallog : Sisals de cordage : journal avec rotation et lecture rejouable pour la famille sisal, acteur direct du volet 160.`noutils: sisallog_run, sisallog_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/sisallog.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/sisal", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 15940`nvolet: 160`nlot: 1594`nnomkit: sisallogkit`ngdb: sisallog`nchemin: addons/mandelkrafter/ai/kits/sisal/sisallog.gd`nversion: 16939`nden: 16000`nresume: metier sisallog : Sisals de cordage : journal avec rotation et lecture rejouable pour la famille sisal, acteur direct du volet 160.`noutils: sisallog_run, sisallog_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/sisallog.md") $FicheTxt
 
 $GD = @'
 extends Node
@@ -38,7 +37,7 @@ const KIT_TAG: String = "sisallogkit"
 const NOM_KIT: String = "sisallogkit"
 const MODEL_FILE: String = "SISALLOGKIT"
 const VERSION_KIT: String = "16939"
-const CHEMIN_GD: String = "ia/sisal/sisallog.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/sisal/sisallog.gd"
 const OUTIL_T1: String = "sisallog_run"
 const OUTIL_T2: String = "sisallog_report"
 const MAX_JOURNAL: int = 64
@@ -460,7 +459,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/sisal/sisallog.gd"
+$CheminGd = "addons/mandelkrafter/ai/kits/sisal/sisallog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -475,7 +474,7 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
 	if (-not $Contenu.Contains("sisallog_run")) { $Defauts += "outil_t1_absent" }
 	if (-not $Contenu.Contains("sisallog_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/sisal/sisallog.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/sisal/sisallog.gd")) { $Defauts += "chemin_absent" }
 	if (-not $Contenu.Contains("sisallog_run")) { $Defauts += "handler_t1_absent" }
 	if (-not $Contenu.Contains("sisallog_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
@@ -487,11 +486,11 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
+if ($DefautsMono.Count -gt 0) {
 	Write-Host ("verification KO kit 15940 : " + ($DefautsMono -join ", "))
 	exit 1
 }

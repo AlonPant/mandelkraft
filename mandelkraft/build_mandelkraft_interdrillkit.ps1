@@ -13,10 +13,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $InterDrill = @'
-# ai/core/interdrillkit.gd - classe InterDrill - interdrillkit - OUTILS - v18b-2869
+# addons/mandelkrafter/ai/core/interdrillkit.gd - classe InterDrill - interdrillkit - OUTILS - v18b-2869
 # OUTILS : metier historique conserve en classe interne MetierInterDrill,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
@@ -557,7 +557,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/interdrillkit.gd" $InterDrill
+Write-FileUtf8 "addons/mandelkrafter/ai/core/interdrillkit.gd" $InterDrill
 Write-FileUtf8 "tests/interdrillkit_test.gd" $InterDrillTest
 
 $AllScripts = @($InterDrill, $InterDrillTest); $problemes = 0
@@ -569,7 +569,7 @@ if (-not $InterDrill.Contains("func run(") -or -not $InterDrill.Contains("func r
 if (-not $InterDrill.Contains("class MetierInterDrill:")) { $problemes++; Write-Host "[INTERDRILLKIT] err classe metier absente" }
 $nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($InterDrill.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[INTERDRILLKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($InterDrillTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[INTERDRILLKIT] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($InterDrill, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[INTERDRILLKIT] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($InterDrill, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[INTERDRILLKIT] err meth ($nmeth != 13)" }
 if (-not $InterDrill.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[INTERDRILLKIT] err plafond" }
 $indm = ([regex]::Matches($InterDrill, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[INTERDRILLKIT] err indentation module ($indm)" }
 $indt = ([regex]::Matches($InterDrillTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[INTERDRILLKIT] err indentation test ($indt)" }

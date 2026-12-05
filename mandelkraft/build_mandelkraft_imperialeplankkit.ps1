@@ -3,11 +3,10 @@
 # Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
 Set-Location -LiteralPath $Racine
 [System.Environment]::CurrentDirectory = $Racine
 
@@ -19,7 +18,7 @@ function Write-FileUtf8Kraft {
     if (-not [string]::IsNullOrEmpty($Dossier)) {
         if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
     }
-    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
     $Relu = [System.IO.File]::ReadAllText($Chemin)
     if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
     if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
@@ -27,10 +26,10 @@ function Write-FileUtf8Kraft {
 
 $KitTag = "K13019"
 $MF = "IMPERIALEPLANKKIT"
-$CheminGd = "ia/imperiale/imperialeplank.gd"
-New-Item -ItemType Directory -Force -Path "ia/imperiale", "tests", "fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/imperiale/imperialeplank.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/imperiale", "tests", "docs/fiches" | Out-Null
 $FicheTxt = "kit=13019`nver=14018`nden=14000`nlot=1302.8`nvolet=131`nnomkit=imperialeplankkit`ngdb=imperialeplank`ncls=IMPERIALEPLANKKIT`nchemin=$CheminGd`nresume=metier imperialeplank : Imperiales de platre : cadre de resultats planifies et revus pour la famille imperiale, acteur direct du volet 131.`n"
-Write-FileUtf8Kraft -Chemin "fiches/imperialeplank.md" -Contenu $FicheTxt
+Write-FileUtf8Kraft -Chemin "docs/fiches/imperialeplank.md" -Contenu $FicheTxt
 
 $CodeGd = @'
 extends Node
@@ -43,7 +42,7 @@ const NOM_KIT: String = "imperialeplankkit"
 const MF_KIT: String = "IMPERIALEPLANKKIT"
 const VER_KIT: String = "14018"
 const GDB_KIT: String = "imperialeplank"
-const CHEMIN_GD: String = "ia/imperiale/imperialeplank.gd"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/imperiale/imperialeplank.gd"
 const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
@@ -488,7 +487,7 @@ if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 ab
 if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
 if (-not $CodeRelu.Contains("imperialeplank_run")) { throw "verificateur : outil principal absent" }
 if (-not $CodeRelu.Contains("imperialeplank_report")) { throw "verificateur : outil rapport absent" }
-if (-not $CodeRelu.Contains("ia/imperiale/imperialeplank.gd")) { throw "verificateur : chemin GD absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/imperiale/imperialeplank.gd")) { throw "verificateur : chemin GD absent" }
 foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
     if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
 }
@@ -504,7 +503,7 @@ function statistiques-ps {
 $Stats = statistiques-ps -Texte $CodeRelu
 Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
 Write-Host "kit 13019/14000 - lot 1302.8 - volet 131 - imperialeplankkit - verification OK - 2 fichiers"
-Write-Host "livraison : ia/imperiale/imperialeplank.gd + fiches/imperialeplank.md"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/imperiale/imperialeplank.gd + docs/fiches/imperialeplank.md"
 # endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
 # endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
 # endnote r3 3 : volet 131 lot 1302.8, chainage r3 vers le lot suivant.

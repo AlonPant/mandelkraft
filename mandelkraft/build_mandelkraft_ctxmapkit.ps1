@@ -6,7 +6,7 @@
 # ============================================================
 # Role : carte du contexte courant ; sections, tailles, sources et ages affiches ; comparaison de deux cartes ; export plafonne
 # Fichiers generes :
-#   - ai/core/ctx_map.gd (CtxMap, class_name CtxMapKit)
+#   - addons/mandelkrafter/ai/core/ctx_map.gd (CtxMap, class_name CtxMapKit)
 #   - tests/ctxmapkit_test.gd (harnais headless SceneTree, 8 tests)
 # TOOLs dispatch : ctxmap_show, ctxmap_export
 # Commande : /ctxmap
@@ -32,9 +32,9 @@ param([switch]$Forcer)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+Set-Location -LiteralPath $PSScriptRoot
+[Environment]::CurrentDirectory = $PSScriptRoot
 $TargetDir = "mandelkraft"
-Set-Location -LiteralPath $TargetDir
-[System.Environment]::CurrentDirectory = (Get-Location).Path
 
 function Write-FileUtf8 {
 	param([string]$RelPath, [string]$Content)
@@ -49,7 +49,7 @@ function Write-FileUtf8 {
 	}
 	$Tmp = "$FullPath.tmp"
 	$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Tmp; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
+	[System.IO.File]::WriteAllText($Tmp, $Content, $Utf8NoBom)
 	Move-Item -Force $Tmp $FullPath
 	Write-Host "[CTXMAPKIT] ecrit : $RelPath"
 }
@@ -306,11 +306,11 @@ func explique() -> Array:
 	lignes.append("sections, tailles, sources et ages affiches ; comparaison de deux cartes ; export plafonne")
 	lignes.append("inscrit via ctxmap_show : enregistre une entree declaree (cle, texte, theme, horodatage)")
 	lignes.append("restitue les entrees declarees (filtre par cle et theme)")
-	lignes.append("commande /ctxmap ; fichiers : ai/core/ctx_map.gd et tests/ctxmapkit_test.gd")
+	lignes.append("commande /ctxmap ; fichiers : addons/mandelkrafter/ai/core/ctx_map.gd et tests/ctxmapkit_test.gd")
 	return lignes
 
 func meta() -> Dictionary:
-	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["ai/core/ctx_map.gd", "tests/ctxmapkit_test.gd"], "methodes": aide(), "changelog": changelog()}
+	return {"kit": KIT, "version": VERSION, "classe": CLASSE, "fichiers": ["addons/mandelkrafter/ai/core/ctx_map.gd", "tests/ctxmapkit_test.gd"], "methodes": aide(), "changelog": changelog()}
 
 func self_test() -> Dictionary:
 	var resultats: Array = []
@@ -400,12 +400,12 @@ func _initialize() -> void:
 		quit(1)
 '@
 
-Write-FileUtf8 "ai/core/ctx_map.gd" $core
+Write-FileUtf8 "addons/mandelkrafter/ai/core/ctx_map.gd" $core
 Write-FileUtf8 "tests/ctxmapkit_test.gd" $test
 
 # --- Verification standard ---
 $Erreurs = @()
-$Fichiers = @("ai/core/ctx_map.gd", "tests/ctxmapkit_test.gd")
+$Fichiers = @("addons/mandelkrafter/ai/core/ctx_map.gd", "tests/ctxmapkit_test.gd")
 foreach ($F in $Fichiers) {
 	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
 	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }

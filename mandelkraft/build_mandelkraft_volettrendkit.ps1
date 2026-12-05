@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $VoletTrend = @'
-# gov/parc/volet_trend.gd - classe VoletTrend - Kit 1792 volettrendkit - lot 180 - GOUVERNANCE - v18b-2791
+# addons/mandelkrafter/gov/parc/volet_trend.gd - classe VoletTrend - Kit 1792 volettrendkit - lot 180 - GOUVERNANCE - v18b-2791
 # # tri stable ascendant des items au format cle libelle ; ordre final
 # # restitue tel quel ; aucune donnee externe, aucun reseau.
 # v18b-2791 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -555,7 +555,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "gov/parc/volet_trend.gd" $VoletTrend
+Write-FileUtf8 "addons/mandelkrafter/gov/parc/volet_trend.gd" $VoletTrend
 Write-FileUtf8 "tests/volettrendkit_test.gd" $VoletTrendTest
 
 $AllScripts = @($VoletTrend, $VoletTrendTest); $problemes = 0
@@ -565,7 +565,7 @@ if (-not $VoletTrend.Contains("class_name VoletTrend")) { $problemes++; Write-Ho
 if (-not $VoletTrend.Contains("extends RefCounted") -or -not $VoletTrendTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[VOLETTREND] err heritage" }
 if (-not $VoletTrend.Contains("func run(") -or -not $VoletTrend.Contains("func rapport(") -or -not $VoletTrend.Contains("func self_test(")) { $problemes++; Write-Host "[VOLETTREND] err squelette" }
 $ntests = ([regex]::Matches($VoletTrendTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[VOLETTREND] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($VoletTrend, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[VOLETTREND] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($VoletTrend, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[VOLETTREND] err meth ($nmeth != 13)" }
 if (-not $VoletTrend.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[VOLETTREND] err plafond" }
 $indm = ([regex]::Matches($VoletTrend, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[VOLETTREND] err indentation module ($indm)" }
 $indt = ([regex]::Matches($VoletTrendTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[VOLETTREND] err indentation test ($indt)" }

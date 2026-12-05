@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ByteSize = @'
-# tools/fmt/byte_size.gd - classe ByteSize - Kit 1786 bytesizekit - lot 179 - UTILITAIRES - v18b-2785
+# addons/mandelkrafter/tools/fmt/byte_size.gd - classe ByteSize - Kit 1786 bytesizekit - lot 179 - UTILITAIRES - v18b-2785
 # # mise en forme de nombres et unites : echelles K/M, deltas, conversions,
 # # pourcentages, montants, octets, durees, separateurs ; aucun reseau.
 # v18b-2785 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -534,7 +534,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "tools/fmt/byte_size.gd" $ByteSize
+Write-FileUtf8 "addons/mandelkrafter/tools/fmt/byte_size.gd" $ByteSize
 Write-FileUtf8 "tests/bytesizekit_test.gd" $ByteSizeTest
 
 $AllScripts = @($ByteSize, $ByteSizeTest); $problemes = 0
@@ -544,7 +544,7 @@ if (-not $ByteSize.Contains("class_name ByteSize")) { $problemes++; Write-Host "
 if (-not $ByteSize.Contains("extends RefCounted") -or -not $ByteSizeTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[BYTESIZE] err heritage" }
 if (-not $ByteSize.Contains("func run(") -or -not $ByteSize.Contains("func rapport(") -or -not $ByteSize.Contains("func self_test(")) { $problemes++; Write-Host "[BYTESIZE] err squelette" }
 $ntests = ([regex]::Matches($ByteSizeTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[BYTESIZE] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($ByteSize, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[BYTESIZE] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($ByteSize, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[BYTESIZE] err meth ($nmeth != 13)" }
 if (-not $ByteSize.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[BYTESIZE] err plafond" }
 $indm = ([regex]::Matches($ByteSize, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[BYTESIZE] err indentation module ($indm)" }
 $indt = ([regex]::Matches($ByteSizeTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[BYTESIZE] err indentation test ($indt)" }

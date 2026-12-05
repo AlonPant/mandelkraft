@@ -9,10 +9,10 @@ $ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [Syste
 $TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
 
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
+function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $NoteStack = @'
-# ai/core/note_stack.gd - classe NoteStack - Kit 1704 notestackkit - lot 171 - IA - v18b-2703
+# addons/mandelkrafter/ai/core/note_stack.gd - classe NoteStack - Kit 1704 notestackkit - lot 171 - IA - v18b-2703
 # # chaine ordonnee d etapes : items relies dans l ordre, premiere et
 # # derniere etape mises en avant ; aucun reseau.
 # v18b-2703 enrichi : configuration cle/valeur persistee, journal horodate borne (64),
@@ -509,7 +509,7 @@ func test_plafond() -> String:
 	return ""
 '@
 
-Write-FileUtf8 "ai/core/note_stack.gd" $NoteStack
+Write-FileUtf8 "addons/mandelkrafter/ai/core/note_stack.gd" $NoteStack
 Write-FileUtf8 "tests/notestackkit_test.gd" $NoteStackTest
 
 $AllScripts = @($NoteStack, $NoteStackTest); $problemes = 0
@@ -519,7 +519,7 @@ if (-not $NoteStack.Contains("class_name NoteStack")) { $problemes++; Write-Host
 if (-not $NoteStack.Contains("extends RefCounted") -or -not $NoteStackTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[NOTESTACK] err heritage" }
 if (-not $NoteStack.Contains("func run(") -or -not $NoteStack.Contains("func rapport(") -or -not $NoteStack.Contains("func self_test(")) { $problemes++; Write-Host "[NOTESTACK] err squelette" }
 $ntests = ([regex]::Matches($NoteStackTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[NOTESTACK] err tests ($ntests != 25)" }
-$nmeth = ([regex]::Matches($NoteStack, '"_t_[a-z0-9_]+"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NOTESTACK] err meth ($nmeth != 13)" }
+$nmeth = ([regex]::Matches($NoteStack, '\"_t_[a-z0-9_]+\"')).Count; if ($nmeth -ne 13) { $problemes++; Write-Host "[NOTESTACK] err meth ($nmeth != 13)" }
 if (-not $NoteStack.Contains("const PLAFOND: int = 128")) { $problemes++; Write-Host "[NOTESTACK] err plafond" }
 $indm = ([regex]::Matches($NoteStack, "(?m)^    [A-Za-z]")).Count; if ($indm -ne 0) { $problemes++; Write-Host "[NOTESTACK] err indentation module ($indm)" }
 $indt = ([regex]::Matches($NoteStackTest, "(?m)^    [A-Za-z]")).Count; if ($indt -ne 0) { $problemes++; Write-Host "[NOTESTACK] err indentation test ($indt)" }
