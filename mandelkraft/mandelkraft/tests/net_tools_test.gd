@@ -17,8 +17,8 @@ func test_nominal() -> String:
 	k.call("autoriser", "sem_search")
 	var r: Dictionary = k.call("executer", 7, "t1", "sem_search", {"requete": "net"})
 	if not bool(r.get("ok", false)):
-		return "nominal : echec " + String(r.get("error", ""))
-	if not String(r.get("charge", "")).contains("sem_search"):
+		return "nominal : echec " + str(r.get("error", ""))
+	if not str(r.get("charge", "")).contains("sem_search"):
 		return "nominal : charge inattendue"
 	return ""
 
@@ -28,7 +28,7 @@ func test_liste_vide_refuse() -> String:
 	var r: Dictionary = k.call("executer", 7, "t1", "sem_search", {})
 	if bool(r.get("ok", false)):
 		return "liste blanche vide : outil aurait du etre refuse"
-	if not String(r.get("error", "")).contains("non autorise"):
+	if not str(r.get("error", "")).contains("non autorise"):
 		return "liste blanche vide : motif inattendu"
 	return ""
 
@@ -48,7 +48,7 @@ func test_dispatch_ko_transmis() -> String:
 	var r: Dictionary = k.call("executer", 7, "t1", "sem_search", {})
 	if bool(r.get("ok", false)):
 		return "dispatch en echec : ok aurait du etre faux"
-	if String(r.get("error", "")) != "interdit":
+	if str(r.get("error", "")) != "interdit":
 		return "dispatch en echec : motif perdu"
 	return ""
 
@@ -75,7 +75,7 @@ func test_charge_bornee() -> String:
 	k.set("dispatch", Callable(self, "_dispatch_gros"))
 	k.call("autoriser", "sem_search")
 	var r: Dictionary = k.call("executer", 7, "t1", "sem_search", {})
-	if int(String(r.get("charge", "")).length()) > int(k.get("MAX_CHARGE")):
+	if int(str(r.get("charge", "")).length()) > int(k.get("MAX_CHARGE")):
 		return "charge non bornee"
 	return ""
 
