@@ -20268,7 +20268,7 @@ Write-Host ("verification OK - 2 fichiers - kit 26510 lot 2651 volet 266 : " + $
 [START/build_mandelkraft_taille_taillesealkit.ps1]
 # Mandelkraft - volet 266 - kit 26501/27000 - lot 2651
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Tailles de haie : registre canonique signe pour la famille taille, acteur direct du volet 266.
 # CheminGD : ia/taille/tailleseal.gd
 # TOOLs : tailleseal_run, tailleseal_report
 Set-StrictMode -Version Latest
@@ -20294,7 +20294,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/tailleseal.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Tailles de haie : registre canonique signe pour la famille taille, acteur direct du volet 266.
 # kit 26501 / taillesealkit - volet 266 / lot 2651 - version 27500
 const LOT_KIT: String = "2651"
 const VOLET_KIT: String = "266"
