@@ -18,7 +18,7 @@ jobs:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
 
       - name: Configurer Python
         uses: actions/setup-python@v5
