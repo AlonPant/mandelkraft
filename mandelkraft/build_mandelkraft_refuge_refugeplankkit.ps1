@@ -1,6 +1,6 @@
 # Mandelkraft - volet 261 - kit 26019/27000 - lot 2602
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Refuges de verdure : cadre de resultats planifies et revus pour la famille refuge, acteur direct du volet 261.
 # CheminGD : ia/refuge/refugeplank.gd
 # TOOLs : refugeplank_run, refugeplank_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/refugeplank.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Refuges de verdure : cadre de resultats planifies et revus pour la famille refuge, acteur direct du volet 261.
 # kit 26019 / refugeplankkit - volet 261 / lot 2602 - version 27018
 const LOT_KIT: String = "2602"
 const VOLET_KIT: String = "261"

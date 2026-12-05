@@ -50070,7 +50070,7 @@ Write-Host ("verification OK - 2 fichiers - kit 26110 lot 2611 volet 262 : " + $
 [START/build_mandelkraft_sable_sablesealkit.ps1]
 # Mandelkraft - volet 262 - kit 26101/27000 - lot 2611
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Sables de rivage : registre canonique signe pour la famille sable, acteur direct du volet 262.
 # CheminGD : ia/sable/sableseal.gd
 # TOOLs : sableseal_run, sableseal_report
 Set-StrictMode -Version Latest
@@ -50096,7 +50096,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/sableseal.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Sables de rivage : registre canonique signe pour la famille sable, acteur direct du volet 262.
 # kit 26101 / sablesealkit - volet 262 / lot 2611 - version 27100
 const LOT_KIT: String = "2611"
 const VOLET_KIT: String = "262"

@@ -1,6 +1,6 @@
 # Mandelkraft - volet 263 - kit 26219/27000 - lot 2622
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Saumons de fleuve : cadre de resultats planifies et revus pour la famille saumon, acteur direct du volet 263.
 # CheminGD : ia/saumon/saumonplank.gd
 # TOOLs : saumonplank_run, saumonplank_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/saumonplank.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Saumons de fleuve : cadre de resultats planifies et revus pour la famille saumon, acteur direct du volet 263.
 # kit 26219 / saumonplankkit - volet 263 / lot 2622 - version 27218
 const LOT_KIT: String = "2622"
 const VOLET_KIT: String = "263"

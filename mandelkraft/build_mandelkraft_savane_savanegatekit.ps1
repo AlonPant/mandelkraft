@@ -1,6 +1,6 @@
 # Mandelkraft - volet 263 - kit 26230/27000 - lot 2623
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : 
+# Metier : Savanes de baobab : porte d acces avec erreurs explicites et reprise a la barre pour la famille savane, acteur direct du volet 263.
 # CheminGD : ia/savane/savanegate.gd
 # TOOLs : savanegate_run, savanegate_report
 Set-StrictMode -Version Latest
@@ -26,7 +26,7 @@ Write-FileUtf8Kraft (Join-Path $Racine "fiches/savanegate.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : 
+# Metier : Savanes de baobab : porte d acces avec erreurs explicites et reprise a la barre pour la famille savane, acteur direct du volet 263.
 # kit 26230 / savanegatekit - volet 263 / lot 2623 - version 27229
 const LOT_KIT: String = "2623"
 const VOLET_KIT: String = "263"

@@ -1,6 +1,6 @@
 # build_mandelkraft_socle_autoloads.ps1 - v2.0 - Lot 0
 # Socle : implementations reelles des 8 autoloads declares dans project.godot.
-# Remplace definitivement les stubs minimaux du correctif v2.0 (ecriture forcée sans -Forcer
+# Remplace definitivement les stubs minimaux du correctif v2.0 (ecriture forcee sans -Forcer
 # car un stub vide n a aucune valeur a conserver). Execute par _install_mandelkraft.ps1.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
