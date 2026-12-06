@@ -11,10 +11,11 @@ contenu identique ligne a ligne (le txt sans les marqueurs markdown), fins de li
 
 - Titre md : `# Roadmap 100 nouveaux monolithes Mandelkraft v1.0 - volet N (K0 a K1)` avec
   K0 = (N-1)*100+1 et K1 = N*100.
-- Intro : `Volet N : 100 monolithes numerotes de K0 a K1, ... contre les volets 1 a V-1 (volets 1 a V-1), les precints dump et learningkit.`
-  La chaine `V-1` est une convention historique du gabarit presente dans tous les volets : ne pas la
-  remplacer (une correction isolee casserait la coherence avec le corpus fusionne).
-- 9 lignes `Regles : ...` puis `Dependances p10 : ... groupes 51 a V-1 ..., ranges de (N-1)*10 a N*10 ...`.
+- Intro : `Volet N : 100 monolithes numerotes de K0 a K1, ... contre les volets 1 a N-1 (volets 1 a N-1), les precints dump et learningkit.`
+  (Historique : les volets 72 a 171 portaient la chaine litterale `V-1` a la place du numero reel ;
+  cette quirk de gabarit a ete corrigee par un resync global decide par le proprietaire, remplacee
+  par `N-1` partout. Ne plus jamais ecrire `V-1` dans un volet.)
+- 9 lignes `Regles : ...` puis `Dependances p10 : ... groupes 51 a N-1 ..., ranges de (N-1)*10 a N*10 ...`.
 - Bloc `## Createur de familles de themes (prefixe|theme) —` : 10 lignes `prefix|Theme  `
   (deux espaces finales, la derniere ligne sans).
 - 10 sections `## Lot L (Theme) —` avec L = (N-1)*10+i, i de 1 a 10. Dans les volets anciens le lot 10
@@ -72,16 +73,25 @@ filtrer tout nouveau prefixe contre l ensemble des prefixes et noms de kits deja
     kits 17301 a 17400 ; themes `Bassinoires de lissage` ... `Bocaux de scellage`) a ete reconstruit et
     verifie kit par kit contre les 100 scripts `mandelkraft/build_mandelkraft_*.ps1` du volet 174, qui
     font foi. Les ancres du volet 175 (bassinoireplankkit, ..., bocaldrillkit) redeviennent valides.
-- Anomalie heritee NON corrigee volontairement (cluster 80/81/82) : le bloc Createur et les themes de
-  lots du volet 80 listent `hocheton` (famille sans kits) et omettent `moulage` ; le volet 81 est decale
-  d une famille (Createur `moulage, nacare, ...` contre kits `nacare, ..., wavellit`) ; les ancres du
-  volet 82 suivent l ordre Createur du volet 81 et non l ordre des kits. Ce decalage est REPRODUIT A
-  L IDENTIQUE dans les scripts de build, les fiches et le corpus fusionne (exemple verifie : le kit
-  `nacaresealkit` porte le theme `Moulages d atelier` dans les phases, les scripts et les parts).
-  Corriger les phases seules casserait la coherence avec plus de 20 000 blocs : toute realignement du
-  cluster 80/81/82 exige une resynchronisation complete du corpus (phases + scripts + parts + fiches)
-  et doit etre decide par le proprietaire du depot.
-- Quirk de gabarit NON corrige : la chaine `V-1` dans l intro et les regles de tous les volets.
+- Corrige (resync complet decide par le proprietaire) :
+  - Cluster 80/81/82 : le bloc Createur et les themes de lots du volet 80 ont ete alignes sur les
+    noms de kits reels (familles corrida, devinaille, esperance, flamand, gavot, incarnat, jaseur,
+    kermesse, lunetier, moulage ; la famille fantome `hocheton` a ete retiree) ; le volet 81 aligne
+    sur `nacare, outarde, piment, quointeau, ravelin, sorbeeur, toupiller, usure, vanneron, wavellit`
+    (theme invente pour la famille wavellit : `Wavellites de gisement`) ; les ancres du volet 82
+    recalees sur l ordre des blocs de kits du volet 81 (`nacareplankkit, outardesealkit, pimentgatekit,
+    quointeaulogkit, ravelinpickkit, sorbeeurfoldkit, toupillermarkkit, usureguardkit, vanneronledgerkit,
+    wavellitdrillkit`). Les themes des lignes `Role` (50 kits du volet 80, 100 kits du volet 81) ont
+    ete corriges A L IDENTIQUE dans les phases (md+txt), les 150 scripts `build_mandelkraft_*.ps1`
+    et leurs blocs dans le corpus fusionne ; l index global a ete resynchronise (plages et tailles).
+    `ci/valider_corpus.py` et `ci/valider_roundtrip.py` restent verts.
+  - Chaine `V-1` : les volets 72 a 171 portaient la chaine litterale `V-1` dans l intro, les regles
+    et les dependances (4 occurrences par fichier, 199 fichiers, 995 occurrences). Remplacee par le
+    numero reel `N-1` partout ; les volets 172 et suivants portaient deja le numero correct.
+- Ancien etat du cluster 80/81/82 (avant resync, conserve pour memoire) : le bloc Createur et les
+  themes de lots du volet 80 listaient `hocheton` (famille sans kits) et omettaient `moulage` ; le
+  volet 81 etait decale d une famille ; les ancres du volet 82 suivaient l ordre Createur du volet 81
+  et non l ordre des kits. Ce decalage etait reproduit a l identique dans les scripts, fiches et parts.
 
 ## 6. Procedure de correction type
 

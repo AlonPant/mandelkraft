@@ -1,8 +1,8 @@
 # Roadmap 100 nouveaux monolithes Mandelkraft v1.0 - volet 133 (13201 a 13300)
 
-Volet 133 : 100 monolithes numerotes de 13201 a 13300, dependances et noms verifies mecaniquement contre les volets 1 a V-1 (volets 1 a V-1), les precints dump et learningkit.
+Volet 133 : 100 monolithes numerotes de 13201 a 13300, dependances et noms verifies mecaniquement contre les volets 1 a 132 (volets 1 a 132), les precints dump et learningkit.
 Regles : chaque kit est un monolithe .ps1 autonome, ascii pur hors tiret long, sans walrus, sans dependance exterieure, taille sous 1024000 octets.
-Regles : la completion du volet exige la completion totale des volets 1 a V-1, volet par volet, lot par lot, kit par kit.
+Regles : la completion du volet exige la completion totale des volets 1 a 132, volet par volet, lot par lot, kit par kit.
 Regles : toute reference croisee cite un nom reellement livre ; zero auto-reference, zero reference inconnue.
 Regles : la completion du volet exige la completion totale du lot 10 (gouvernance) en dernier.
 Regles : la completion du volet exige la completion totale avant bilan, aucune livraison partielle toleree.
@@ -10,7 +10,7 @@ Regles : la completion du volet exige la completion totale avant bilan des 13300
 Regles : la completion du volet exige la completion totale avec verdict de la porte de sortie kit par kit.
 Regles : chaque kit est livre en un seul fichier body byte-exact, juge aux memes tests que la base v6.57.
 Regles : la completion du volet exige la completion totale avant construction, lot 10 compris.
-Dependances p10 : groupes figes 18 a 50 du gabarit (memoire, autonomie, IA, securite, donnees, interface, tests, orchestration, reseau, fichiers, Godot, agents, utilitaires, gouvernance), groupes 51 a V-1 issus des canvases livres, ranges de 1321 a 1330 avec rappel des volets 1 a V-1 et des precints dump.
+Dependances p10 : groupes figes 18 a 50 du gabarit (memoire, autonomie, IA, securite, donnees, interface, tests, orchestration, reseau, fichiers, Godot, agents, utilitaires, gouvernance), groupes 51 a 132 issus des canvases livres, ranges de 1321 a 1330 avec rappel des volets 1 a 132 et des precints dump.
 
 ## Createur de familles de themes (prefixe|theme) —
 cadmium|Cadmiums de canon
