@@ -6,7 +6,7 @@
 class_name ListFlow
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "40 6 25 12 55"
+const ITEMS: String = "40 6|25 12|55"
 const FENETRE: int = 2
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()

@@ -57188,20 +57188,20 @@ func test_teledrill_run() -> String:
 	var k: TeleDrill = TeleDrill.new()
 	var r: Dictionary = k.run({"action": "teledrill_run"})
 	if not bool(r.get("ok", false)): return "teledrill_run : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("somme 0"):
+	if not str(r.get("resultat", "")).contains("somme 40"):
 		return "teledrill_run : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plage 0"):
+	if not str(r.get("resultat", "")).contains("plage 4"):
 		return "teledrill_run : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("(1 mesure(s))"):
+	if not str(r.get("resultat", "")).contains("(5 mesure(s))"):
 		return "teledrill_run : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_teledrill_report() -> String:
 	var k: TeleDrill = TeleDrill.new()
 	var r: Dictionary = k.run({"action": "teledrill_report"})
 	if not bool(r.get("ok", false)): return "teledrill_report : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("somme : 0"):
+	if not str(r.get("resultat", "")).contains("somme : 40"):
 		return "teledrill_report : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plage : 0"):
+	if not str(r.get("resultat", "")).contains("plage : 4"):
 		return "teledrill_report : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:

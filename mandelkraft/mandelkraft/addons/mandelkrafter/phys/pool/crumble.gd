@@ -6,7 +6,7 @@
 class_name Crumble
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "50 40 30 20"
+const ITEMS: String = "50|40|30 20"
 const FENETRE: int = 2
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()

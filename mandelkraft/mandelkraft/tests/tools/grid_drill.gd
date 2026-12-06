@@ -6,7 +6,7 @@
 class_name GridDrill
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "5 9 2|6 9 3"
+const ITEMS: String = "5 9 2#6 9 3"
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

@@ -20,7 +20,7 @@ $GridDrill = @'
 class_name GridDrill
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "5 9 2|6 9 3"
+const ITEMS: String = "5 9 2#6 9 3"
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
@@ -317,18 +317,18 @@ func test_griddrill_run() -> String:
 	var k: GridDrill = GridDrill.new()
 	var r: Dictionary = k.run({"action": "griddrill_run"})
 	if not bool(r.get("ok", false)): return "griddrill_run : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("hausse 0"):
+	if not str(r.get("resultat", "")).contains("hausse 2"):
 		return "griddrill_run : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("(0 drill(s))"):
+	if not str(r.get("resultat", "")).contains("(3 drill(s))"):
 		return "griddrill_run : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_griddrill_report() -> String:
 	var k: GridDrill = GridDrill.new()
 	var r: Dictionary = k.run({"action": "griddrill_report"})
 	if not bool(r.get("ok", false)): return "griddrill_report : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("hausse : 0"):
+	if not str(r.get("resultat", "")).contains("hausse : 2"):
 		return "griddrill_report : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("total : 0 element(s)"):
+	if not str(r.get("resultat", "")).contains("total : 3 element(s)"):
 		return "griddrill_report : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -473,7 +473,7 @@ func test_calibrage() -> String:
 		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("mots : 5"):
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus long : 2|6"):
+	if not str(r.get("resultat", "")).contains("plus long : 2#6"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus court : 5"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))

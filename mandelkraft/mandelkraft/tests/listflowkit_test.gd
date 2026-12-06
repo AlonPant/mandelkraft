@@ -157,13 +157,13 @@ func test_calibrage() -> String:
 	var k: ListFlow = ListFlow.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
 	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("items : 1"):
+	if not str(r.get("resultat", "")).contains("items : 3"):
 		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("mots : 5"):
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus long : 40 6 25 12 55"):
+	if not str(r.get("resultat", "")).contains("plus long : 25 12"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus court : 40 6 25 12 55"):
+	if not str(r.get("resultat", "")).contains("plus court : 55"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
