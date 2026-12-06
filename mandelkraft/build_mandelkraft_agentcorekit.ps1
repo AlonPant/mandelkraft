@@ -2967,6 +2967,9 @@ class MetierAgentcore:
 			if cn.error_occurred.is_connected(_on_error):
 				cn.error_occurred.disconnect(_on_error)
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierAgentcore : module interne operationnel (actions via le socle)", "error": ""}
+
 class MetierAgentcore2:
 	##  - summarize(history) : nombre d entrees, repartition par type
 	##    (plan, agent, observation, review), volume de caracteres ;

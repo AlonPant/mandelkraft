@@ -4,8 +4,8 @@ extends RefCounted
 
 const DIR_TEST: String = "user://tmp_tooltip_test/"
 
-func _tool() -> RefCounted:
-	var t: RefCounted = load("res://addons/mandelkrafter/ai/core/tooltip_doc.gd").new()
+func _tool() -> Node:
+	var t: Node = load("res://addons/mandelkrafter/ai/core/tooltip_doc.gd").new()
 	t.set("tooltips_path", DIR_TEST + "tooltips.json")
 	return t
 
@@ -17,7 +17,7 @@ func _nettoyer() -> void:
 
 func test_definir() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	var r: String = t.call("definir", "/root/Main/Bouton", "Lancer", "Run")
 	if not r.begins_with("defini"):
@@ -26,7 +26,7 @@ func test_definir() -> String:
 
 func test_definir_vide() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	if not t.call("definir", "", "x", "x").begins_with("chemin ou textes"):
 		return "chemin vide : refus attendu"
@@ -34,7 +34,7 @@ func test_definir_vide() -> String:
 
 func test_texte_fr_en() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	t.call("definir", "/a/b", "Bonjour", "Hello")
 	t.call("set_langue", "fr")
@@ -47,7 +47,7 @@ func test_texte_fr_en() -> String:
 
 func test_repli() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	t.call("definir", "/a/c", "Seul", "")
 	t.call("set_langue", "en")
@@ -57,7 +57,7 @@ func test_repli() -> String:
 
 func test_inconnu() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	if t.call("texte_pour", "/n/importe") != "":
 		return "chemin inconnu : chaine vide attendue"
@@ -65,10 +65,10 @@ func test_inconnu() -> String:
 
 func test_persistance() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	t.call("definir", "/p/q", "Per", "Keep")
-	var t2: RefCounted = _tool()
+	var t2: Node = _tool()
 	t2.call("charger")
 	if str(t2.call("texte_pour", "/p/q")) != "Per":
 		return "persistance : entree attendue"
@@ -76,7 +76,7 @@ func test_persistance() -> String:
 
 func test_retirer() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	t.call("definir", "/r", "x", "y")
 	if not t.call("retirer", "/r").begins_with("retire"):
@@ -87,7 +87,7 @@ func test_retirer() -> String:
 
 func test_langue_invalide() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	t.call("set_langue", "de")
 	if str(t.get("langue")) == "de":

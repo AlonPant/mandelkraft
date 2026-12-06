@@ -112,7 +112,7 @@ const TMP: String = "user://mk_wordcountkit_test/texte.txt"
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/word_count.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/word_count.gd").replace("class_name WordCount\n", "")
 	g.reload()
 	return g.new()
 
@@ -191,6 +191,7 @@ func test_report() -> String:
 	if not str(w.call("report", r)).contains("3 mots"):
 		return "le report devrait citer le nombre de mots : " + str(w.call("report", r))
 	return ""
+
 '@
 Write-FileUtf8 "tests/word_count_test.gd" $WordCountTest
 

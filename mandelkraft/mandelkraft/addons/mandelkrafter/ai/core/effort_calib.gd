@@ -120,7 +120,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	facteurs.clear()
-	mesures.clear()
+	mesures = 0
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"

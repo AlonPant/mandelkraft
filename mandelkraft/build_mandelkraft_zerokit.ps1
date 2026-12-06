@@ -264,7 +264,7 @@ extends RefCounted
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/core/spsc_queue.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/core/spsc_queue.gd").replace("class_name SpscQueue\n", "")
 	g.reload()
 	return g.new()
 
@@ -356,6 +356,7 @@ func test_valeurs_negatives() -> String:
 	if int(q.call("pop").get("valeur", 0)) != -42:
 		return "les valeurs negatives devraient traverser la file"
 	return ""
+
 '@
 Write-FileUtf8 "tests/spsc_queue_test.gd" $SpscQueueTest
 
@@ -610,7 +611,7 @@ extends RefCounted
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/json_inplace.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/json_inplace.gd").replace("class_name JsonInplace\n", "")
 	g.reload()
 	return g.new()
 
@@ -707,6 +708,7 @@ func test_objet_et_tableau_vides() -> String:
 	if not bool(ra.get("ok", false)) or (ra.get("valeur", null) as Array).size() != 0:
 		return "un tableau vide devrait parser en tableau vide : " + str(ra)
 	return ""
+
 '@
 Write-FileUtf8 "tests/json_inplace_test.gd" $JsonInplaceTest
 

@@ -113,7 +113,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	inventaire.clear()
-	dettes.clear()
+	dettes = 0
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"
@@ -175,6 +175,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $PanoramaTest = @'

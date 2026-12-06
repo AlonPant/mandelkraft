@@ -136,6 +136,10 @@ class MetierDebugKit:
 		out["absents"] = absents
 		return out
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = ram_report()
+		return {"ok": true, "resultat": v, "error": ""}
+
 class MetierDebugKit2:
 	## (systeme, version du moteur, processeurs, memoire, disque, ecriture
 	## user://, fichiers critiques) puis les verifications personnalisees

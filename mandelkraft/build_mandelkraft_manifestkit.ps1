@@ -482,6 +482,7 @@ func detail_rapport() -> String:
 
 $ManifestTest = @'
 extends RefCounted
+var tmp: String = OS.get_user_data_dir()
 func test_manifest_run() -> String:
 	var k: Manifest = Manifest.new()
 	var r: Dictionary = k.run({"action": "manifest_run", "dir": tmp, "dest": dest})

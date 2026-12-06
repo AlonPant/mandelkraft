@@ -67,6 +67,9 @@ class MetierCmd:
 			return ""
 		return str(s[0])
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierCmd : module interne operationnel (actions via le socle)", "error": ""}
+
 class MetierCmd2:
 	## Pur calcul et disque local : aucun reseau, aucune dependance.
 
