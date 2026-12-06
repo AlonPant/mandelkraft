@@ -177,25 +177,25 @@ build_mandelkraft_jouetpickkit.ps1 : lignes 81514 a 82023
 build_mandelkraft_jouetplankkit.ps1 : lignes 82025 a 82534
 build_mandelkraft_jouetsealkit.ps1 : lignes 82536 a 83045
 build_mandelkraft_jsondiffkit.ps1 : lignes 83047 a 83349
-build_mandelkraft_jsonkit.ps1 : lignes 83351 a 84183
-build_mandelkraft_jsonlkit.ps1 : lignes 84185 a 84828
-build_mandelkraft_jsonpathkit.ps1 : lignes 84830 a 85206
-build_mandelkraft_jsonschemakit.ps1 : lignes 85208 a 85865
-build_mandelkraft_jubilatedrillkit.ps1 : lignes 85867 a 86303
-build_mandelkraft_jubilatefoldkit.ps1 : lignes 86305 a 86741
-build_mandelkraft_jubilategatekit.ps1 : lignes 86743 a 87179
-build_mandelkraft_jubilateguardkit.ps1 : lignes 87181 a 87617
-build_mandelkraft_jubilateledgerkit.ps1 : lignes 87619 a 88055
-build_mandelkraft_jubilatelogkit.ps1 : lignes 88057 a 88493
-build_mandelkraft_jubilatemarkkit.ps1 : lignes 88495 a 88931
-build_mandelkraft_jubilatepickkit.ps1 : lignes 88933 a 89369
-build_mandelkraft_jubilateplankkit.ps1 : lignes 89371 a 89807
-build_mandelkraft_jubilatesealkit.ps1 : lignes 89809 a 90245
-build_mandelkraft_jujubedrillkit.ps1 : lignes 90247 a 90756
-build_mandelkraft_jujubefoldkit.ps1 : lignes 90758 a 91267
-build_mandelkraft_jujubegatekit.ps1 : lignes 91269 a 91778
-build_mandelkraft_jujubeguardkit.ps1 : lignes 91780 a 92289
-build_mandelkraft_jujubeledgerkit.ps1 : lignes 92291 a 92800
+build_mandelkraft_jsonkit.ps1 : lignes 83351 a 84184
+build_mandelkraft_jsonlkit.ps1 : lignes 84186 a 84829
+build_mandelkraft_jsonpathkit.ps1 : lignes 84831 a 85207
+build_mandelkraft_jsonschemakit.ps1 : lignes 85209 a 85866
+build_mandelkraft_jubilatedrillkit.ps1 : lignes 85868 a 86304
+build_mandelkraft_jubilatefoldkit.ps1 : lignes 86306 a 86742
+build_mandelkraft_jubilategatekit.ps1 : lignes 86744 a 87180
+build_mandelkraft_jubilateguardkit.ps1 : lignes 87182 a 87618
+build_mandelkraft_jubilateledgerkit.ps1 : lignes 87620 a 88056
+build_mandelkraft_jubilatelogkit.ps1 : lignes 88058 a 88494
+build_mandelkraft_jubilatemarkkit.ps1 : lignes 88496 a 88932
+build_mandelkraft_jubilatepickkit.ps1 : lignes 88934 a 89370
+build_mandelkraft_jubilateplankkit.ps1 : lignes 89372 a 89808
+build_mandelkraft_jubilatesealkit.ps1 : lignes 89810 a 90246
+build_mandelkraft_jujubedrillkit.ps1 : lignes 90248 a 90757
+build_mandelkraft_jujubefoldkit.ps1 : lignes 90759 a 91268
+build_mandelkraft_jujubegatekit.ps1 : lignes 91270 a 91779
+build_mandelkraft_jujubeguardkit.ps1 : lignes 91781 a 92290
+build_mandelkraft_jujubeledgerkit.ps1 : lignes 92292 a 92801
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -83701,6 +83701,12 @@ class MetierJsonLite:
 	func run(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": "MetierJsonLite : module interne operationnel (actions via le socle)", "error": ""}
 
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
@@ -83708,11 +83714,6 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 
-	func self_test() -> Dictionary:
-		var r: Dictionary = run({})
-		if bool(r.get("ok", false)):
-			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
-		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_jsonlite_run(args: Dictionary) -> Dictionary:
 	var met: MetierJsonLite = MetierJsonLite.new()
 	var a: Dictionary = {}
