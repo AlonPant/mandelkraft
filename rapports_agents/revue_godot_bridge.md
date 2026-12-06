@@ -69,7 +69,7 @@ previsible, instructions exploitables par les autres agents.
 
 - v1 : version d origine (revue faite, C1-C5 corriges en v2).
 - v2 : corrections C1-C5 (PR du pont, meme periode que cette revue).
-- Reste ouvert (non bloque) : I2 (jeton /stop), I4 (harnais de tests).- Reste ouvert (non bloque) : I2 (jeton /stop), I4 (harnais de tests).
+- Reste ouvert (non bloque) : I2 (jeton /stop), I4 (harnais de tests).
 
 ## Complement CI (post-revue)
 
