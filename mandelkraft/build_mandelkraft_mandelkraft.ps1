@@ -232,12 +232,11 @@ class MetierUndoRedoMgr3:
 			elif int(now[path]) != int(snap[path]):
 				out.append("modifie : " + path)
 		for p in snap.keys():
-			path = str(p)
+			var path: String = str(p)
 			if not now.has(path):
 				out.append("supprime : " + path)
 		out.sort()
 		return out
-
 	func debounce_ok(last_ms: int, now_ms: int, delay_ms: int = DEBOUNCE_MS) -> bool:
 		## fonction pure du temporisateur : vrai si le delai est ecoule.
 		if last_ms < 0:

@@ -94,3 +94,4 @@ func test_summary() -> String:
 	if not s.begins_with("aide : "):
 		return "summary : " + s
 	return ""
+

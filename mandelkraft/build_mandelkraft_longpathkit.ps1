@@ -273,7 +273,7 @@ func test_depassement() -> bool:
 func test_limite_exacte() -> bool:
 	var k: LongPath = _k()
 	var exact: String = ""
-	for i: int in range(LIMITE_WINDOWS):
+	for i: int in range(LongPath.LIMITE_WINDOWS):
 		exact += "x"
 	var r: Dictionary = k.run({"action": "longpath_scan", "chemins": [exact]})
 	if int(r.get("depassements", []).size()) != 0:
@@ -303,7 +303,7 @@ func test_plafond_rapport() -> bool:
 			long += "y"
 		chemins.append(long + str(i))
 	k.run({"action": "longpath_scan", "chemins": chemins})
-	if not k.dernier_rapport.contains("depassements (>" + str(LIMITE_WINDOWS) + ") : " + str(PLAFOND_RAPPORT)):
+	if not k.dernier_rapport.contains("depassements (>" + str(LongPath.LIMITE_WINDOWS) + ") : " + str(LongPath.PLAFOND_RAPPORT)):
 		return false
 	return true
 

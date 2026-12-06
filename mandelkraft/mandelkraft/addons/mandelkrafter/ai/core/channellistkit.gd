@@ -35,6 +35,7 @@ class MetierChannelListKit:
 	var seuil_audit: String = ""
 	var mini_cache: int = -1
 	var maxi_cache: int = 0
+	var nom: String = NOM
 
 	func _en_str(v: Variant) -> String:
 		var s: String = str(v)
@@ -577,6 +578,411 @@ class MetierChannelListKit:
 		return res
 
 	# --- self_test (args) : autoverification anti-toujours-vert ; chaque cas attend un resultat PRECIS ---
+	func _h_append(args: Dictionary) -> Dictionary:
+		var valeur: String = _en_str(args.get("valeur"))
+		var erreur: String = _valeur_valide(valeur, "valeur")
+		if erreur != "":
+			var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
+			return refus
+		var categorie: String = _en_str(args.get("categorie"))
+		if categorie.length() > LIMITE_LONGUEUR or _texte_net(categorie) == false:
+			var trop: Dictionary = {"ok": false, "resultat": {}, "error": "categorie invalide ou trop longue"}
+			return trop
+		var ladate: String = _date_fr(args.get("date"))
+		if _texte_net(ladate) == false or ladate.length() > 40:
+			var hors: Dictionary = {"ok": false, "resultat": {}, "error": "date invalide"}
+			return hors
+		if entrees.size() >= MAX_ITEMS:
+			var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond des entrees atteint"}
+			return plein
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if _en_str(d.get("valeur")) == valeur and _en_str(d.get("categorie")) == categorie:
+					var double: Dictionary = {"ok": false, "resultat": {}, "error": "doublon exact refuse"}
+					return double
+			i += 1
+		_empiler()
+		var item: Dictionary = {
+			"id": entrees.size() + 1,
+			"valeur": valeur,
+			"categorie": categorie,
+			"date": ladate
+		}
+		entrees.append(item)
+		var ok: bool = _sauver()
+		if ok == false:
+			retours.pop_back()
+			var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec
+		var objet: Dictionary = {"id": entrees.size(), "ajoutee": true, "retours": retours.size(), "integrite": _integrite()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- handler _h_set v1.7 : cle bornee, caracteres controles ---
+
+
+
+	func _h_apply(args: Dictionary) -> Dictionary:
+		var plan_fab: Dictionary = _h_plan({})
+		if plan_fab.get("ok") == false:
+			var vide: Dictionary = {"ok": false, "resultat": {}, "error": "aucun plan applicable"}
+			return vide
+		var contenu: Variant = plan_fab.get("resultat")
+		var plan_u: Dictionary = {}
+		if contenu is Dictionary:
+			plan_u = contenu
+		var etapes: Array = plan_u.get("etapes", [])
+		var appliquees: int = etapes.size()
+		var modifiees: int = 0
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if _en_str(d.get("categorie")) == "":
+					modifiees += 1
+			i += 1
+		_empiler()
+		var ok: bool = _sauver()
+		if ok == false:
+			retours.pop_back()
+			var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec
+		var objet: Dictionary = {"appliquees": appliquees, "modifiees": modifiees, "plafond": MAX_ITEMS, "integrite": _integrite()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- handler _h_build v1.7 : os build borne compose depuis les entrees ---
+
+
+
+	func _h_build(args: Dictionary) -> Dictionary:
+		var echafaudage: Array = []
+		var i: int = 0
+		while i < entrees.size() and echafaudage.size() < MAX_ITEMS:
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var brique: Dictionary = {
+					"id": _en_int(d.get("id"), 0),
+					"type": "os brique",
+					"nom": _en_str(d.get("valeur")),
+					"poids": 1.0
+				}
+				if _en_str(d.get("categorie")) != "":
+					brique["type"] = _en_str(d.get("categorie"))
+				echafaudage.append(brique)
+			i += 1
+		var poids_total: float = float(echafaudage.size())
+		var nom_os: String = "os build courante"
+		var nom: String = _en_str(args.get("nom"))
+		if nom != "" and nom.length() <= LIMITE_LONGUEUR:
+			nom_os = nom
+		var objet: Dictionary = {"nom": nom_os, "briques": echafaudage.size(), "poids_total": poids_total, "os": echafaudage}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- handler _h_check v1.7 : audit de coherence sur seuil persiste ---
+
+
+
+	func _h_check(args: Dictionary) -> Dictionary:
+		var mise_a_jour: bool = false
+		var seuil_demande: String = _en_str(args.get("seuil"))
+		if seuil_demande != "":
+			if seuil_demande.length() > 16 or _texte_net(seuil_demande) == false:
+				var refus: Dictionary = {"ok": false, "resultat": {}, "error": "seuil invalide ou trop long"}
+				return refus
+			_empiler()
+			seuil_audit = seuil_demande
+			mise_a_jour = true
+		var nb: int = entrees.size()
+		var ok_seuil: bool = false
+		var seuil_nombre: int = 0
+		if seuil_audit.length() > 0:
+			seuil_nombre = int(seuil_audit) if seuil_audit.is_valid_int() else 0
+		if seuil_nombre > 0 and nb >= seuil_nombre:
+			ok_seuil = true
+		if nb > 0 and mini_cache == -1:
+			mini_cache = nb
+		if nb > maxi_cache:
+			maxi_cache = nb
+		if ok_seuil and mini_cache > nb:
+			mini_cache = nb
+		var doublons: int = 0
+		var vus: Dictionary = {}
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var val: String = _en_str(d.get("valeur"))
+				if vus.has(val):
+					doublons += 1
+				else:
+					vus[val] = true
+			i += 1
+		if mise_a_jour:
+			var ok_s: bool = _sauver()
+			if ok_s == false:
+				retours.pop_back()
+				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+				return echec
+		var objet: Dictionary = {"entrees": nb, "seuil": seuil_audit, "seuil_atteint": ok_seuil, "doublons": doublons, "mini": mini_cache, "maxi": maxi_cache, "integrite": _integrite()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+
+
+
+	func _h_group(args: Dictionary) -> Dictionary:
+		var mode: String = _en_str(args.get("mode"))
+		var initiale: bool = mode == "initiale"
+		var groupes: Dictionary = {}
+		var ordre: Array = []
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var cat: String = _en_str(d.get("categorie"))
+				if initiale:
+					if cat == "":
+						cat = "sans"
+					cat = cat.substr(0, 1)
+				if cat == "":
+					cat = "sans"
+				if groupes.has(cat):
+					groupes[cat] = int(groupes[cat]) + 1
+				else:
+					groupes[cat] = 1
+					if ordre.size() < MAX_ITEMS:
+						ordre.append(cat)
+			i += 1
+		var objet: Dictionary = {"mode": mode, "groupes": groupes.size(), "ordre": ordre, "tailles": groupes}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- handler _h_plan v1.7 : ebauche bornee de plan d action par categories ---
+
+
+
+	func _h_pick(args: Dictionary) -> Dictionary:
+		var cible: int = _en_int(args.get("id"), 0)
+		if cible == 0 and args.get("dernier") == true and entrees.size() > 0:
+			var dfin: Variant = entrees[entrees.size() - 1]
+			if dfin is Dictionary:
+				var dernier: Dictionary = dfin
+				var res_d: Dictionary = {"ok": true, "resultat": dernier.duplicate(true), "error": ""}
+				return res_d
+		if cible <= 0:
+			var sans: Dictionary = {"ok": false, "resultat": {}, "error": "identifiant absent"}
+			return sans
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if _en_int(d.get("id"), 0) == cible:
+					var res: Dictionary = {"ok": true, "resultat": d.duplicate(true), "error": ""}
+					return res
+			i += 1
+		var absent: Dictionary = {"ok": false, "resultat": {}, "error": "entree introuvable : " + str(cible)}
+		return absent
+
+	# --- handler _h_run v1.7 : statistiques bornees avec mediane et ecart type ---
+
+
+
+	func _h_plan(args: Dictionary) -> Dictionary:
+		var etapes: Array = []
+		var regles: Dictionary = {}
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var cat: String = _en_str(d.get("categorie"))
+				if cat == "":
+					cat = "sans"
+				if etapes.size() < 16:
+					if regles.has(cat) == false:
+						regles[cat] = true
+						var titre: String = ""
+						var cible: String = cat
+						if cible != "sans":
+							titre = "regroupement puis traitement de la categorie " + cible
+						else:
+							titre = "traitement des entrees sans categorie"
+						var etape: Dictionary = {
+							"rang": etapes.size() + 1,
+							"titre": titre,
+							"priorite": 1,
+							"plafond": MAX_ITEMS
+						}
+						if etapes.size() % 2 == 0:
+							etape["priorite"] = 2
+						etapes.append(etape)
+			i += 1
+		var objet: Dictionary = {"etapes": etapes, "nb_etapes": etapes.size()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- handler _h_apply v1.7 : application fictive bornee du plan courant ---
+
+
+
+	func _h_run(args: Dictionary) -> Dictionary:
+		var base: Array = entrees
+		var fournies: Variant = args.get("items")
+		if fournies is Array:
+			var liste: Array = fournies
+			if liste.size() > MAX_ITEMS:
+				var plein: Dictionary = {"ok": false, "resultat": {}, "error": "trop d elements fournis"}
+				return plein
+			base = liste
+		var filtre: String = _en_str(args.get("filtre"))
+		var longueurs: Array = []
+		var total: int = 0
+		var somme: int = 0
+		var mini: int = 0
+		var maxi: int = 0
+		var vides: int = 0
+		var categories: Array = []
+		var i: int = 0
+		while i < base.size():
+			var elt: Variant = base[i]
+			var texte: String = ""
+			var cat: String = ""
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				texte = _en_str(d.get("valeur"))
+				cat = _en_str(d.get("categorie"))
+			else:
+				texte = _en_str(elt)
+			if filtre == "" or texte.contains(filtre) or cat.contains(filtre):
+				total += 1
+				if texte == "":
+					vides += 1
+				somme += texte.length()
+				if mini == 0 or texte.length() < mini:
+					mini = texte.length()
+				if texte.length() > maxi:
+					maxi = texte.length()
+				if cat != "" and categories.has(cat) == false:
+					categories.append(cat)
+				if longueurs.size() < MAX_ITEMS:
+					longueurs.append(texte.length())
+			i += 1
+		var moyenne: float = 0.0
+		if total > 0:
+			moyenne = float(somme) / float(total)
+		var variance: float = 0.0
+		var ecart: float = 0.0
+		var mediane: float = 0.0
+		if total > 0:
+			var tri_l: Array = longueurs.duplicate()
+			tri_l.sort()
+			var moi: int = tri_l.size() / 2
+			if tri_l.size() % 2 == 1:
+				mediane = float(tri_l[moi])
+			elif tri_l.size() > 0:
+				mediane = float(tri_l[moi - 1] + tri_l[moi]) / 2.0
+			var j: int = 0
+			while j < tri_l.size():
+				var dif: float = float(tri_l[j]) - moyenne
+				variance += dif * dif
+				j += 1
+			variance = variance / float(tri_l.size())
+			ecart = sqrt(variance)
+		var objet: Dictionary = {
+			"total": total,
+			"somme": somme,
+			"mini": mini,
+			"maxi": maxi,
+			"moyenne": moyenne,
+			"mediane": mediane,
+			"ecart_type": ecart,
+			"vides": vides,
+			"categories": categories.size(),
+			"plafond": MAX_ITEMS
+		}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- handler _h_scan v1.7 : recherche filtree avec compteur de correspondances ---
+
+
+
+	func _h_scan(args: Dictionary) -> Dictionary:
+		var motif: String = _en_str(args.get("motif"))
+		if motif == "":
+			var sans: Dictionary = {"ok": false, "resultat": {}, "error": "motif vide"}
+			return sans
+		var champ: String = _en_str(args.get("champ"))
+		var trouvees: Array = []
+		var total: int = 0
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var cible: String = ""
+				if champ == "categorie":
+					cible = _en_str(d.get("categorie"))
+				else:
+					cible = _en_str(d.get("valeur"))
+				total += 1
+				if cible.contains(motif):
+					var deco: Dictionary = d.duplicate(true)
+					deco["trouve"] = true
+					trouvees.append(deco)
+			i += 1
+		var objet: Dictionary = {"motif": motif, "champ": champ, "total": total, "trouvees": trouvees, "plafond": MAX_ITEMS}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- handler _h_group v1.7 : groupement par categorie (ou initiale) ---
+
+
+
+	func _h_set(args: Dictionary) -> Dictionary:
+		var cle: String = _en_str(args.get("cle"))
+		var valeur: String = _en_str(args.get("valeur"))
+		if cle == "":
+			var sans: Dictionary = {"ok": false, "resultat": {}, "error": "cle vide"}
+			return sans
+		if cle.length() > LIMITE_LONGUEUR or _texte_net(cle) == false:
+			var longue: Dictionary = {"ok": false, "resultat": {}, "error": "cle invalide ou trop longue"}
+			return longue
+		var erreur: String = _valeur_valide(valeur, "valeur")
+		if erreur != "":
+			var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
+			return refus
+		if registre.has(cle) == false and registre.size() >= MAX_ITEMS:
+			var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond du registre atteint"}
+			return plein
+		_empiler()
+		registre[cle] = valeur
+		var ok: bool = _sauver()
+		if ok == false:
+			retours.pop_back()
+			var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec
+		var objet: Dictionary = {"cle": cle, "valeur": valeur, "taille": registre.size()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- handler _h_pick v1.7 : restitution par identifiant ou dernier,ordre trie optionnel ---
+
+
+
+	# --- self_test (args) : autoverification anti-toujours-vert ; chaque cas attend un resultat PRECIS ---
+
 	func self_test() -> Dictionary:
 		var cols: Dictionary = {}
 		# cas 1 : ajout nominal -> ok attendu
@@ -932,3 +1338,4 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+

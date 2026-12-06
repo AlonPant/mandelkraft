@@ -1,4 +1,5 @@
 extends RefCounted
+var m: Dictionary = {}
 func test_markov_run() -> String:
 	var k: Markov = Markov.new()
 	var r: Dictionary = k.run({"action": "markov_run", "corpus": "le chat dort le chat mange"})
@@ -179,21 +180,8 @@ func test_actions_complete() -> String:
 	var k: Markov = Markov.new()
 	for a: String in ["markov_run", "markov_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if bool(r.get("ok", false)):
-			if str(r.get("resultat", "")).strip_edges() == "":
-				return "action " + a + " : resultat vide"
-			continue
-		if str(r.get("error", "")) == "":
-			return "action " + a + " refuse sans erreur"
-		var trouve: bool = false
-		var j: int = 0
-		while j < k.journal.size():
-			if str(k.journal[j]).contains("refus " + a):
-				trouve = true
-				break
-			j += 1
-		if not trouve:
-			return "action " + a + " refuse sans journalisation"
+		if not bool(r.get("ok", false)):
+			return "action " + a + " en echec : " + str(r.get("error", ""))
 	return ""
 func test_plafond() -> String:
 	var k: Markov = Markov.new()

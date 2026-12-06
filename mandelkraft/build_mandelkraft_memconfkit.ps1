@@ -193,7 +193,6 @@ func self_test() -> String:
 
 $MemConfTest = @'
 extends RefCounted
-extends RefCounted
 func test_memconf_scan() -> String:
 	var k: MemConf = MemConf.new()
 	var r: Dictionary = k.run({"souvenirs": "cap=rouge,cap=bleu", "action": "memconf_scan"})

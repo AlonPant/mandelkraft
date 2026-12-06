@@ -275,7 +275,7 @@ func test_port_invalide() -> bool:
 
 func test_latence_hors_plafond() -> bool:
 	var k: NetDiag = _k()
-	var r: Dictionary = k.run({"action": "netdiag_run", "port": 80, "latence": LATENCE_MAX_MS + 1})
+	var r: Dictionary = k.run({"action": "netdiag_run", "port": 80, "latence": NetDiag.LATENCE_MAX_MS + 1})
 	if bool(r.get("ok", true)):
 		return false
 	return true
@@ -298,9 +298,9 @@ func test_pertes() -> bool:
 
 func test_plafond() -> bool:
 	var k: NetDiag = _k()
-	for i: int in range(PLAFOND_SONDES + 10):
+	for i: int in range(NetDiag.PLAFOND_SONDES + 10):
 		k.run({"action": "netdiag_run", "port": 80, "latence": 1})
-	if k.sondes.size() != PLAFOND_SONDES:
+	if k.sondes.size() != NetDiag.PLAFOND_SONDES:
 		return false
 	return true
 

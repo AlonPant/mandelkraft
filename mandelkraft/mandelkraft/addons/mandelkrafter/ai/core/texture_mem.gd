@@ -133,3 +133,4 @@ func self_test() -> String:
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
 	return ""
+

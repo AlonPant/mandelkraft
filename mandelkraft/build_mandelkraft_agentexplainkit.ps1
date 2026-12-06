@@ -296,7 +296,7 @@ func test_journal() -> bool:
 	var k: AgentExplain = _k()
 	k.run({"action": "agentexplain_why", "decision": "d1"})
 	k.run({"action": "agentexplain_why", "decision": "d2"})
-	if not str(rapport()).contains("journal : 2/"):
+	if not str(k.rapport()).contains("journal : 2/"):
 		return false
 	return true
 

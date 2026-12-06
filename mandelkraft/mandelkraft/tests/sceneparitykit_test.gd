@@ -71,7 +71,7 @@ func test_plafond() -> bool:
 	for i: int in range(100):
 		scenes["s" + str(i) + ".tscn"] = {"noeuds": ["R"], "references": [], "connexions": []}
 	var r: Dictionary = k.run({"action": "sceneparity_check", "scenes": scenes})
-	if not str(r.get("resultat", "")).contains("scenes : " + str(PLAFOND_SCENES) + "/"):
+	if not str(r.get("resultat", "")).contains("scenes : " + str(SceneParity.PLAFOND_SCENES) + "/"):
 		return false
 	return true
 

@@ -68,3 +68,4 @@ func test_plafond() -> String:
 	if (d.call("encode", trop) as PackedByteArray).size() != 0:
 		return "un encodage de 4097 elements devrait renvoyer vide (max 4096)"
 	return ""
+

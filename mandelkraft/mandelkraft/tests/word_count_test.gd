@@ -85,3 +85,4 @@ func test_report() -> String:
 	if not str(w.call("report", r)).contains("3 mots"):
 		return "le report devrait citer le nombre de mots : " + str(w.call("report", r))
 	return ""
+

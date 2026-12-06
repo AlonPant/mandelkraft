@@ -32,7 +32,7 @@ func _k() -> Policy:
 
 func test_add_et_check() -> bool:
 	var k: Policy = _k()
-	k.run({"action": "policy_add", "domaine": "ecriture", "condition": "gros", "action": "demander"})
+	k.run({"action": "policy_add", "domaine": "ecriture", "condition": "gros", "action_cible": "demander"})
 	var r: Dictionary = k.run({"action": "policy_check", "domaine": "ecriture", "decision": "patch gros fichier"})
 	if str(r.get("action", "")) != "demander":
 		return false
@@ -40,7 +40,7 @@ func test_add_et_check() -> bool:
 
 func test_check_sans_match() -> bool:
 	var k: Policy = _k()
-	k.run({"action": "policy_add", "domaine": "ecriture", "condition": "gros", "action": "demander"})
+	k.run({"action": "policy_add", "domaine": "ecriture", "condition": "gros", "action_cible": "demander"})
 	var r: Dictionary = k.run({"action": "policy_check", "domaine": "ecriture", "decision": "petit fichier"})
 	if not str(r.get("resultat", "")).contains("aucune politique"):
 		return false
@@ -48,23 +48,23 @@ func test_check_sans_match() -> bool:
 
 func test_versionnement() -> bool:
 	var k: Policy = _k()
-	k.run({"action": "policy_add", "domaine": "d", "condition": "c", "action": "a1"})
-	var r: Dictionary = k.run({"action": "policy_add", "domaine": "d", "condition": "c", "action": "a2"})
+	k.run({"action": "policy_add", "domaine": "d", "condition": "c", "action_cible": "a1"})
+	var r: Dictionary = k.run({"action": "policy_add", "domaine": "d", "condition": "c", "action_cible": "a2"})
 	if not str(r.get("resultat", "")).contains("v2"):
 		return false
 	return true
 
 func test_domaine_vide() -> bool:
 	var k: Policy = _k()
-	var r: Dictionary = k.run({"action": "policy_add", "domaine": "", "condition": "c", "action": "a"})
+	var r: Dictionary = k.run({"action": "policy_add", "domaine": "", "condition": "c", "action_cible": "a"})
 	if bool(r.get("ok", true)):
 		return false
 	return true
 
 func test_liste_filtre() -> bool:
 	var k: Policy = _k()
-	k.run({"action": "policy_add", "domaine": "a", "condition": "c1", "action": "x"})
-	k.run({"action": "policy_add", "domaine": "b", "condition": "c2", "action": "y"})
+	k.run({"action": "policy_add", "domaine": "a", "condition": "c1", "action_cible": "x"})
+	k.run({"action": "policy_add", "domaine": "b", "condition": "c2", "action_cible": "y"})
 	var r: Dictionary = k.run({"action": "policy_list", "domaine": "b"})
 	if not str(r.get("resultat", "")).contains("b:c2"):
 		return false
@@ -74,7 +74,7 @@ func test_liste_filtre() -> bool:
 
 func test_remove() -> bool:
 	var k: Policy = _k()
-	k.run({"action": "policy_add", "domaine": "d", "condition": "c", "action": "a"})
+	k.run({"action": "policy_add", "domaine": "d", "condition": "c", "action_cible": "a"})
 	var r1: Dictionary = k.run({"action": "policy_remove", "cle": "d:c"})
 	if not bool(r1.get("ok", false)):
 		return false
@@ -85,7 +85,7 @@ func test_remove() -> bool:
 
 func test_journal_application() -> bool:
 	var k: Policy = _k()
-	k.run({"action": "policy_add", "domaine": "d", "condition": "c", "action": "a"})
+	k.run({"action": "policy_add", "domaine": "d", "condition": "c", "action_cible": "a"})
 	k.run({"action": "policy_check", "domaine": "d", "decision": "texte c"})
 	if k.applications.size() != 1:
 		return false
@@ -94,7 +94,7 @@ func test_journal_application() -> bool:
 func test_persistence() -> bool:
 	var chemin_etat: String = "user://t_policykit/persist.json"
 	var k1: Policy = Policy.new(chemin_etat, Callable())
-	k1.run({"action": "policy_add", "domaine": "d", "condition": "c", "action": "a"})
+	k1.run({"action": "policy_add", "domaine": "d", "condition": "c", "action_cible": "a"})
 	var k2: Policy = Policy.new(chemin_etat, Callable())
 	if not k2.politiques.has("d:c"):
 		return false

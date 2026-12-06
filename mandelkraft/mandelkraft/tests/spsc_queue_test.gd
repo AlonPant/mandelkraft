@@ -96,3 +96,4 @@ func test_valeurs_negatives() -> String:
 	if int(q.call("pop").get("valeur", 0)) != -42:
 		return "les valeurs negatives devraient traverser la file"
 	return ""
+

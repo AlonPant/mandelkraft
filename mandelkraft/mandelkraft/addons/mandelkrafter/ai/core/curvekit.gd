@@ -4,7 +4,7 @@
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
 # enrichi v18b-1111 : config cle/valeur, journal horodate borne (64), export d etat
 # JSON, recherche interne, audit, calibrage, 25 tests automatiques.
-class_name Curve
+class_name CourbeKit
 extends RefCounted
 const PLAFOND: int = 128
 const PROBE: String = "probe alpha|probe beta gamma|probe delta epsilon"
@@ -382,3 +382,4 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+

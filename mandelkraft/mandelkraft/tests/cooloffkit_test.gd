@@ -1,5 +1,4 @@
 extends RefCounted
-extends RefCounted
 func test_cooloff_start() -> String:
 	var k: CoolOff = CoolOff.new()
 	var r: Dictionary = k.run({"minutes": 5, "action": "cooloff_start"})

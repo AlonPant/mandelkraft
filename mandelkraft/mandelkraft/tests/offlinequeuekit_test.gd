@@ -70,7 +70,7 @@ func test_priorite_invalide() -> bool:
 
 func test_file_pleine() -> bool:
 	var k: OfflineQueue = _k()
-	for i: int in range(PLAFOND_FILE):
+	for i: int in range(OfflineQueue.PLAFOND_FILE):
 		k.run({"action": "offlinequeue_enqueue", "charge": "c" + str(i)})
 	var r: Dictionary = k.run({"action": "offlinequeue_enqueue", "charge": "debord"})
 	if bool(r.get("ok", true)):

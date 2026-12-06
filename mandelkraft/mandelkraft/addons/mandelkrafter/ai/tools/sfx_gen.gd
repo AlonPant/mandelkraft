@@ -7,6 +7,8 @@ extends RefCounted
 const TAUX: int = 22050
 const ENTETE: int = 44
 
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
 func run(args: Dictionary) -> Dictionary:
 	var type: String = str(args.get("type", "bip"))
 	if not ["bip", "explosion", "pickup", "laser"].has(type):
@@ -37,10 +39,6 @@ func run(args: Dictionary) -> Dictionary:
 		return {"ok": false, "error": "sauvegarde impossible : " + dest}
 	var taille: int = ENTETE + donnees.size()
 	return {"ok": true, "dest": dest, "octets": taille, "resultat": "WAV " + type + " ecrit : " + dest + " (" + str(duree_ms) + " ms, " + str(taille) + " octets, graine " + str(_rng.seed) + ")"}
-
-	var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
-
-## ecriture atomique : tmp puis rename.
 func _sauver_wav(pcm: PackedByteArray, dest: String) -> bool:
 	var wav: PackedByteArray = PackedByteArray()
 	_pousse_texte(wav, "RIFF")

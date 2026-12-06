@@ -308,7 +308,7 @@ func test_erreur_comptee() -> bool:
 func test_pause_au_seuil() -> bool:
 	var k: AgentFatigue = _k()
 	var pause: bool = false
-	for i: int in range(SEUIL_PAUSE):
+	for i: int in range(AgentFatigue.SEUIL_PAUSE):
 		var r: Dictionary = k.run({"action": "agentfatigue_track", "erreur": false})
 		pause = bool(r.get("pause", false))
 	if not pause or not k.en_pause:
@@ -324,7 +324,7 @@ func test_pas_de_pause_avant() -> bool:
 
 func test_bloque_en_pause() -> bool:
 	var k: AgentFatigue = _k()
-	for i: int in range(SEUIL_PAUSE):
+	for i: int in range(AgentFatigue.SEUIL_PAUSE):
 		k.run({"action": "agentfatigue_track", "erreur": false})
 	var r: Dictionary = k.run({"action": "agentfatigue_track", "erreur": false})
 	if bool(r.get("ok", true)):
@@ -333,7 +333,7 @@ func test_bloque_en_pause() -> bool:
 
 func test_reprise() -> bool:
 	var k: AgentFatigue = _k()
-	for i: int in range(SEUIL_PAUSE):
+	for i: int in range(AgentFatigue.SEUIL_PAUSE):
 		k.run({"action": "agentfatigue_track", "erreur": false})
 	var r: Dictionary = k.run({"action": "agentfatigue_track", "reprise": true})
 	if not bool(r.get("ok", false)) or k.en_pause or int(k.tours) != 0:

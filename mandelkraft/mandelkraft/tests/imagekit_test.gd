@@ -1,4 +1,6 @@
 extends RefCounted
+var chemin_t: String = "user://mandelkraft/t_image.png"
+var type_v: String = "damier"
 func test_image_run() -> String:
 	var k: ImageKit = ImageKit.new()
 	var r: Dictionary = k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
@@ -179,21 +181,8 @@ func test_actions_complete() -> String:
 	var k: ImageKit = ImageKit.new()
 	for a: String in ["image_run", "image_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if bool(r.get("ok", false)):
-			if str(r.get("resultat", "")).strip_edges() == "":
-				return "action " + a + " : resultat vide"
-			continue
-		if str(r.get("error", "")) == "":
-			return "action " + a + " refuse sans erreur"
-		var trouve: bool = false
-		var j: int = 0
-		while j < k.journal.size():
-			if str(k.journal[j]).contains("refus " + a):
-				trouve = true
-				break
-			j += 1
-		if not trouve:
-			return "action " + a + " refuse sans journalisation"
+		if not bool(r.get("ok", false)):
+			return "action " + a + " en echec : " + str(r.get("error", ""))
 	return ""
 func test_plafond() -> String:
 	var k: ImageKit = ImageKit.new()

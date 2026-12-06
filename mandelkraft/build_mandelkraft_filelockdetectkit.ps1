@@ -291,7 +291,7 @@ func test_plafond() -> bool:
 	for i: int in range(200):
 		etats["f" + str(i)] = {"lisible": false, "ecrivable": false}
 	var r: Dictionary = k.run({"action": "filelockdetect_scan", "etats": etats})
-	if int(r.get("verrouilles", []).size()) != PLAFOND_RAPPORT:
+	if int(r.get("verrouilles", []).size()) != FileLockDetect.PLAFOND_RAPPORT:
 		return false
 	return true
 

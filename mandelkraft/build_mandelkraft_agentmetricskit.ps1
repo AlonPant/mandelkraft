@@ -302,7 +302,7 @@ func test_plafond() -> bool:
 	for i: int in range(50):
 		m["a" + str(i)] = {"succes": 1, "erreurs": 0}
 	var r: Dictionary = k.run({"action": "agentmetrics_report", "metriques": m})
-	if not str(r.get("resultat", "")).contains("agents : " + str(PLAFOND_AGENTS) + "/"):
+	if not str(r.get("resultat", "")).contains("agents : " + str(AgentMetrics.PLAFOND_AGENTS) + "/"):
 		return false
 	return true
 

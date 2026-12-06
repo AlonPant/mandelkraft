@@ -114,14 +114,14 @@ func importe(texte: String, format: String) -> Dictionary:
 			if json.parse(ligne) != OK:
 				return {"ok": false, "resultat": {}, "error": "ligne json invalide"}
 			valeurs.append(json.get_data())
-		var donnees: Array = []
 		return {"ok": true, "resultat": {"donnees": valeurs, "total": valeurs.size()}, "error": ""}
 	if format == "csv":
 		var lignes_csv: PackedStringArray = texte.split("\n")
 		var entetes: Array = []
+		var donnees: Array = []
 		var premiere: bool = true
 		for l in lignes_csv:
-			ligne = l.strip_edges()
+			var ligne: String = l.strip_edges()
 			if ligne.length() < 1:
 				continue
 			var champs: PackedStringArray = ligne.split(",")
@@ -138,7 +138,6 @@ func importe(texte: String, format: String) -> Dictionary:
 			donnees.append(objet)
 		return {"ok": true, "resultat": {"donnees": donnees, "total": donnees.size()}, "error": ""}
 	return {"ok": false, "resultat": {}, "error": "format inconnu : " + format}
-
 func aide() -> Array:
 	var methodes: Array = ["exporte(donnees: Array, format: String) -> Dictionary", "importe(texte: String, format: String) -> Dictionary", "changelog() -> Array", "meta() -> Dictionary"]
 	return methodes

@@ -303,7 +303,7 @@ func test_plafond() -> bool:
 	for i: int in range(100):
 		scenes["s" + str(i)] = {"noeuds": 1, "ressources": 0, "taille": 1, "profondeur": 1}
 	var r: Dictionary = k.run({"action": "scenemetrics_report", "scenes": scenes})
-	if not str(r.get("resultat", "")).contains("scenes : " + str(PLAFOND_SCENES) + "/"):
+	if not str(r.get("resultat", "")).contains("scenes : " + str(SceneMetrics.PLAFOND_SCENES) + "/"):
 		return false
 	return true
 

@@ -288,7 +288,7 @@ func test_creation() -> bool:
 func test_defaut() -> bool:
 	var k: TimeBox = _k()
 	var r: Dictionary = k.run({"action": "timebox_set", "tache": "t"})
-	if not str(r.get("resultat", "")).contains("0/" + str(BUDGET_DEFAUT)):
+	if not str(r.get("resultat", "")).contains("0/" + str(TimeBox.BUDGET_DEFAUT)):
 		return false
 	return true
 

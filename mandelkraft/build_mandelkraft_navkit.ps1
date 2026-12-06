@@ -579,7 +579,7 @@ func test_rapport() -> String:
 
 func _init() -> void:
 	var echecs: Array = []
-	for m in [:
+	for m in [
 		"test_fragment_vide", "test_index_fourni", "test_correspondance_exacte_nom",
 		"test_sous_sequence", "test_insensible_casse", "test_aucun_resultat",
 		"test_top_trie", "test_rapport"

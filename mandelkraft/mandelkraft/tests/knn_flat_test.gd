@@ -75,3 +75,4 @@ func test_parametres_invalides() -> String:
 	if bool(k.call("recherche", PackedFloat32Array([1.0]), [], 1).get("ok", false)):
 		return "un index vide devrait etre refuse"
 	return ""
+

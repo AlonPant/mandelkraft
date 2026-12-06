@@ -93,3 +93,4 @@ func test_langue_invalide() -> String:
 	if str(t.get("langue")) == "de":
 		return "langue invalide : refus attendu"
 	return ""
+

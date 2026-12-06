@@ -106,7 +106,7 @@ func test_rapport() -> String:
 
 func _init() -> void:
 	var echecs: Array = []
-	for m in [:
+	for m in [
 		"test_marque_inconnue", "test_dossier_absent", "test_todo_commentaire_gd",
 		"test_code_gd_ignore", "test_md_tout_scanne", "test_filtre_marque",
 		"test_plusieurs_marques", "test_rapport"

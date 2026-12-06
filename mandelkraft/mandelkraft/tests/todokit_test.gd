@@ -84,9 +84,9 @@ func test_persistence() -> String:
 	return ""
 
 func test_plafond() -> String:
-	for i: int in range(PLAFOND + 2):
+	for i: int in range(TodoUi.PLAFOND + 2):
 		k2.run("todo_add", {"texte": "tache essai"})
-	if k2.entrees.size() > PLAFOND:
+	if k2.entrees.size() > TodoUi.PLAFOND:
 		return "plafond depasse"
 	return ""
 
@@ -114,3 +114,4 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
+

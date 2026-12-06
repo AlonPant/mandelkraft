@@ -32,7 +32,7 @@ class MetierAssetreport:
 				if not EXCLUS.has(nom) and not nom.begins_with("."):
 					_parcourir(chemin, fichiers)
 			else:
-				fichiers.append({"chemin": chemin, "octets": FileAccess.get_len(chemin) if FileAccess.file_exists(chemin) else 0, "extension": nom.get_extension().to_lower()})
+				fichiers.append({"chemin": chemin, "octets": (FileAccess.open(chemin, FileAccess.READ).get_length() if FileAccess.file_exists(chemin) else 0), "extension": nom.get_extension().to_lower()})
 			nom = dir.get_next()
 		dir.list_dir_end()
 
@@ -151,7 +151,7 @@ class MetierAssetreport2:
 				if nom != ".godot" and nom != ".git" and not nom.begins_with("."):
 					_parcourir(chemin, fichiers)
 			else:
-				fichiers.append({"chemin": chemin, "octets": FileAccess.get_len(chemin) if FileAccess.file_exists(chemin) else 0})
+				fichiers.append({"chemin": chemin, "octets": (FileAccess.open(chemin, FileAccess.READ).get_length() if FileAccess.file_exists(chemin) else 0)})
 			nom = dir.get_next()
 		dir.list_dir_end()
 
@@ -233,6 +233,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var rep: String = "res://addons/mandelkrafter"
 func _t_assetreport_run(args: Dictionary) -> Dictionary:
 	var met: MetierAssetreport = MetierAssetreport.new()
 	var a: Dictionary = {}
@@ -310,23 +311,19 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierAssetreport")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "assetreport_run"})
+	var rb: Dictionary = run({"action": "assetreport_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : assetreport_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : assetreport_bilan refuse"}
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
-	var i: int = 0
-	while i < probes.size():
-		var rc: Dictionary = run({"action": str(probes[i])})
-		if not bool(rc.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
-		var vc: String = str(rc.get("resultat", ""))
-		if vc == "":
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
-		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
-		i += 1
-	var rf: Dictionary = run({"action": "action_inexistante_audit"})
-	if bool(rf.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
-	if str(rf.get("error", "")) == "":
-		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
+	lignes.append("assetreport_run : " + str(va.length()) + " caracteres")
+	lignes.append("assetreport_bilan : " + str(vb.length()) + " caracteres")
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:

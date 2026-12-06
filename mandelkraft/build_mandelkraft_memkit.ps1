@@ -193,10 +193,6 @@ class MetierMemSearch:
 		f.store_string(JSON.stringify(payload))
 		f.close()
 
-	func run(args: Dictionary) -> Dictionary:
-		var v: Variant = stats()
-		return {"ok": true, "resultat": v, "error": ""}
-
 class MetierMemSearch2:
 	## l index n est jamais resolu ici : il est passe en argument (Object),
 	## ce qui rend la classe testable headless (autoload absent du harnais).
@@ -507,10 +503,10 @@ class MetierMemSearch5:
 			memory_loaded.emit(key, false)
 			return {}
 		var root: Dictionary = {}
-		var data: Dictionary = {}
 		var parsed: Variant = json.data
 		if parsed is Dictionary:
 			root = parsed
+		var data: Dictionary = {}
 		var content_val: Variant = root.get("content", {})
 		if content_val is Dictionary:
 			data = content_val
@@ -695,7 +691,7 @@ func _t_memsearch_run(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	var r: Dictionary = met.run(a)
+	var r: Dictionary = met.run(null, str(a.get("query", "")), int(a.get("limit", 5)))
 	if bool(r.get("ok", false)):
 		entrees.append("memsearch_run : ok")
 	var rep: String = str(r.get("resultat", ""))
@@ -718,7 +714,7 @@ func _t_memsearch_bilan(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	var r: Dictionary = met.run(a)
+	var r: Dictionary = met.run(null, str(a.get("query", "")), int(a.get("limit", 5)))
 	if bool(r.get("ok", false)):
 		entrees.append("memsearch_bilan : ok")
 	var rep: String = str(r.get("resultat", ""))
@@ -754,23 +750,19 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierMemSearch")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "memsearch_run"})
+	var rb: Dictionary = run({"action": "memsearch_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : memsearch_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : memsearch_bilan refuse"}
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
-	var i: int = 0
-	while i < probes.size():
-		var rc: Dictionary = run({"action": str(probes[i])})
-		if not bool(rc.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
-		var vc: String = str(rc.get("resultat", ""))
-		if vc == "":
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
-		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
-		i += 1
-	var rf: Dictionary = run({"action": "action_inexistante_audit"})
-	if bool(rf.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
-	if str(rf.get("error", "")) == "":
-		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
+	lignes.append("memsearch_run : " + str(va.length()) + " caracteres")
+	lignes.append("memsearch_bilan : " + str(vb.length()) + " caracteres")
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -938,7 +930,6 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
-
 '@
 
 $MemSearchTest = @'

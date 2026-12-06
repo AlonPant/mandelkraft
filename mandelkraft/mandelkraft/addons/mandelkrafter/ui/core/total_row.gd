@@ -6,7 +6,7 @@
 class_name TotalRow
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "2 9 14 21 6 30 8"
+const ITEMS: String = "2|9|14|21|6|30|8"
 const BAC_HAUT: int = 9
 const CATS: Array = ["petits", "moyens", "grands"]
 var chemin_fichier: String = ""
@@ -15,6 +15,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+const CIBLE: int = 5
 func _t_totalrow_set(args: Dictionary) -> Dictionary:
 	var brut: String = str(args.get("items", ITEMS)).strip_edges()
 	if brut == "":

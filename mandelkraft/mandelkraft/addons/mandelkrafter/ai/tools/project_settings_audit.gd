@@ -1,6 +1,6 @@
-# addons/mandelkrafter/ai/tools/project_settings_audit.gd - classe ProjectSettings - Kit 467 projectsettingskit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
+# addons/mandelkrafter/ai/tools/project_settings_audit.gd - classe ProjectSettingsKit - Kit 467 projectsettingskit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
 # audit : cles declarees, cles connues, valeurs par defaut, sections ; inconnues, inutiles, orphelines ; lecture seule.
-class_name ProjectSettings
+class_name ProjectSettingsKit
 extends RefCounted
 
 const MARQUEUR: String = "projectsettingskit-v1-2"
@@ -74,28 +74,6 @@ func _t_projectsettings_audit(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["projectsettings_audit", "projectsettings_export", "projectsettings_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"projectsettings_audit": "_t_projectsettings_audit", "projectsettings_export": "_t_projectsettings_export", "projectsettings_import": "_t_projectsettings_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
-var journal: Array = []
-
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
-	if journal.size() > 64:
-		journal = journal.slice(journal.size() - 64)
-
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-		_journaliser(action)
-	else:
-		_journaliser("refus " + action)
-	return r
-
-
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -114,32 +92,44 @@ func reset_etat() -> String:
 
 func rapport() -> String:
 	var lignes: Array = []
-	lignes.append("ProjectSettings v1-2")
+	lignes.append("ProjectSettingsKit v1-2")
 	lignes.append("plafond cles : " + str(PLAFOND_CLES))
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_projectsettings_audit({"cles": {"application/run/main_scene": "res://main.tscn"}, "connues": ["application/run/main_scene"], "defauts": {}})
+	var r1: Dictionary = run({"action": "projectsettings_audit", "cles": {"application/run/main_scene": "res://main.tscn"}, "connues": ["application/run/main_scene"], "defauts": {}})
 	if not bool(r1.get("ok", false)) or int(r1.get("inconnues", []).size()) != 0:
 		echecs += 1
 		notes.append("cle connue attendue")
-	var r2: Dictionary = _t_projectsettings_audit({"cles": {"inconnue/x": "1"}, "connues": [], "defauts": {}})
+	var r2: Dictionary = run({"action": "projectsettings_audit", "cles": {"inconnue/x": "1"}, "connues": [], "defauts": {}})
 	if not bool(r2.get("ok", false)) or int(r2.get("inconnues", []).size()) != 1:
 		echecs += 1
 		notes.append("cle inconnue attendue")
-	var r3: Dictionary = _t_projectsettings_audit({"cles": {"a/b": "defaut"}, "connues": ["a/b"], "defauts": {"a/b": "defaut"}})
+	var r3: Dictionary = run({"action": "projectsettings_audit", "cles": {"a/b": "defaut"}, "connues": ["a/b"], "defauts": {"a/b": "defaut"}})
 	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("defaut inutiles : 1"):
 		echecs += 1
 		notes.append("valeur par defaut inutile attendue")
-	var rex: Dictionary = _t_projectsettings_export({})
+	var rex: Dictionary = run({"action": "projectsettings_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
 	var vch: Dictionary = vers_dico()
-	var vc: ProjectSettings = ProjectSettings.new()
+	var vc: ProjectSettingsKit = ProjectSettingsKit.new()
 	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
 		echecs += 1
 		notes.append("aller-retour dico en echec")

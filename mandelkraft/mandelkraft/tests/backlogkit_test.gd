@@ -84,9 +84,9 @@ func test_persistence() -> String:
 	return ""
 
 func test_plafond() -> String:
-	for i: int in range(PLAFOND + 2):
+	for i: int in range(BacklogKit.PLAFOND + 2):
 		k2.run("backlog_add", {"idee": "idee essai"})
-	if k2.entrees.size() > PLAFOND:
+	if k2.entrees.size() > BacklogKit.PLAFOND:
 		return "plafond depasse"
 	return ""
 
@@ -114,3 +114,4 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	DirAccess.remove_absolute(k2.chemin_fichier)
+

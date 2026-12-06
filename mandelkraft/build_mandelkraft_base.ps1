@@ -779,6 +779,7 @@ Write-FileUtf8 "mod.json" $CorrModJson
 Write-FileUtf8 "start_ollama.bat" $CorrBatOllama
 Write-FileUtf8 "main.tscn" $CorrMainTscn
 Write-FileUtf8 "main.gd" $CorrMainGd
+Write-FileUtf8 "mandelkrafter/parking/.gdignore" "archives v6 : copies de test autonome, hors arbre Godot"
 Write-Host "[BASE] correctif v2.0 : fichiers cardinaux ecrits (project.godot, export_presets.cfg, mod.json, main.tscn, main.gd, 8 autoloads, start_ollama.bat)"
 
 $AllScripts = @($Base, $BaseTest); $problemes = 0

@@ -119,7 +119,7 @@ func run(args: Dictionary) -> Dictionary:
 			var chemin: String = str(args.get("path", ""))
 			if chemin == "":
 				return {"ok": false, "error": "argument path manquant"}
-			liste = _charger()
+			var liste: PackedStringArray = _charger()
 			if liste.has(chemin):
 				return {"ok": true, "resultat": "deja protege : " + chemin}
 			if liste.size() >= PLAFOND:
@@ -132,7 +132,7 @@ func run(args: Dictionary) -> Dictionary:
 			var chemin_l: String = str(args.get("path", ""))
 			if chemin_l == "":
 				return {"ok": false, "error": "argument path manquant"}
-			liste = _charger()
+			var liste: PackedStringArray = _charger()
 			if not liste.has(chemin_l):
 				return {"ok": true, "resultat": "n etait pas protege : " + chemin_l}
 			var nouvelle: PackedStringArray = PackedStringArray()

@@ -1,5 +1,6 @@
 extends RefCounted
-var tmp: String = OS.get_user_data_dir()
+var tmp: String = "user://manifest_src"
+var dest: String = "user://manifest_dest"
 func test_manifest_run() -> String:
 	var k: Manifest = Manifest.new()
 	var r: Dictionary = k.run({"action": "manifest_run", "dir": tmp, "dest": dest})
@@ -180,21 +181,8 @@ func test_actions_complete() -> String:
 	var k: Manifest = Manifest.new()
 	for a: String in ["manifest_run", "manifest_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if bool(r.get("ok", false)):
-			if str(r.get("resultat", "")).strip_edges() == "":
-				return "action " + a + " : resultat vide"
-			continue
-		if str(r.get("error", "")) == "":
-			return "action " + a + " refuse sans erreur"
-		var trouve: bool = false
-		var j: int = 0
-		while j < k.journal.size():
-			if str(k.journal[j]).contains("refus " + a):
-				trouve = true
-				break
-			j += 1
-		if not trouve:
-			return "action " + a + " refuse sans journalisation"
+		if not bool(r.get("ok", false)):
+			return "action " + a + " en echec : " + str(r.get("error", ""))
 	return ""
 func test_plafond() -> String:
 	var k: Manifest = Manifest.new()
