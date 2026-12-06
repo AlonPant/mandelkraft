@@ -13,182 +13,182 @@ build_mandelkraft_flotteurmarkkit.ps1 : lignes 2259 a 2771
 build_mandelkraft_flotteurpickkit.ps1 : lignes 2773 a 3285
 build_mandelkraft_flotteurplankkit.ps1 : lignes 3287 a 3799
 build_mandelkraft_flotteursealkit.ps1 : lignes 3801 a 4313
-build_mandelkraft_flowmapkit.ps1 : lignes 4315 a 4903
-build_mandelkraft_fluidbudgetkit.ps1 : lignes 4905 a 6109
-build_mandelkraft_fluiddebugkit.ps1 : lignes 6111 a 7360
-build_mandelkraft_fluidgridkit.ps1 : lignes 7362 a 8566
-build_mandelkraft_fluteaudrillkit.ps1 : lignes 8568 a 9004
-build_mandelkraft_fluteaufoldkit.ps1 : lignes 9006 a 9442
-build_mandelkraft_fluteaugatekit.ps1 : lignes 9444 a 9880
-build_mandelkraft_fluteauguardkit.ps1 : lignes 9882 a 10318
-build_mandelkraft_fluteauledgerkit.ps1 : lignes 10320 a 10756
-build_mandelkraft_fluteaulogkit.ps1 : lignes 10758 a 11194
-build_mandelkraft_fluteaumarkkit.ps1 : lignes 11196 a 11632
-build_mandelkraft_fluteaupickkit.ps1 : lignes 11634 a 12070
-build_mandelkraft_fluteauplankkit.ps1 : lignes 12072 a 12508
-build_mandelkraft_fluteausealkit.ps1 : lignes 12510 a 12946
-build_mandelkraft_fluxbankkit.ps1 : lignes 12948 a 13381
-build_mandelkraft_fluxbellkit.ps1 : lignes 13383 a 13816
-build_mandelkraft_fluxdockkit.ps1 : lignes 13818 a 14251
-build_mandelkraft_fluxdrillkit.ps1 : lignes 14253 a 14686
-build_mandelkraft_fluxgaugekit.ps1 : lignes 14688 a 15121
-build_mandelkraft_fluxplankit.ps1 : lignes 15123 a 15556
-build_mandelkraft_fluxreinkit.ps1 : lignes 15558 a 15991
-build_mandelkraft_fluxspatekit.ps1 : lignes 15993 a 16426
-build_mandelkraft_fluxtidekit.ps1 : lignes 16428 a 16861
-build_mandelkraft_fluxwashkit.ps1 : lignes 16863 a 17296
-build_mandelkraft_flyauditkit.ps1 : lignes 17298 a 17731
-build_mandelkraft_flybudgetkit.ps1 : lignes 17733 a 18166
-build_mandelkraft_flycheckkit.ps1 : lignes 18168 a 18601
-build_mandelkraft_flydebugkit.ps1 : lignes 18603 a 19036
-build_mandelkraft_flydrillkit.ps1 : lignes 19038 a 19471
-build_mandelkraft_flyledgerkit.ps1 : lignes 19473 a 19906
-build_mandelkraft_flymeterkit.ps1 : lignes 19908 a 20341
-build_mandelkraft_flyplankit.ps1 : lignes 20343 a 20776
-build_mandelkraft_flyschburinkit.ps1 : lignes 20778 a 21212
-build_mandelkraft_flyschcarnetkit.ps1 : lignes 21214 a 21648
-build_mandelkraft_flyscheschekit.ps1 : lignes 21650 a 22084
-build_mandelkraft_flyschhameconkit.ps1 : lignes 22086 a 22520
-build_mandelkraft_flyschloupekit.ps1 : lignes 22522 a 22956
-build_mandelkraft_flyschmarteaukit.ps1 : lignes 22958 a 23392
-build_mandelkraft_flyschpanierkit.ps1 : lignes 23394 a 23828
-build_mandelkraft_flyschplombeekit.ps1 : lignes 23830 a 24264
-build_mandelkraft_flysimkit.ps1 : lignes 24266 a 24699
-build_mandelkraft_flyturbkit.ps1 : lignes 24701 a 25134
-build_mandelkraft_fmtdrillkit.ps1 : lignes 25136 a 25689
-build_mandelkraft_fmtlintkit.ps1 : lignes 25691 a 26266
-build_mandelkraft_focaffalerkit.ps1 : lignes 26268 a 26702
-build_mandelkraft_focbanchekit.ps1 : lignes 26704 a 27138
-build_mandelkraft_foccapelerkit.ps1 : lignes 27140 a 27574
-build_mandelkraft_foccontrescarpekit.ps1 : lignes 27576 a 28010
-build_mandelkraft_focfilerkit.ps1 : lignes 28012 a 28446
-build_mandelkraft_focgorgettekit.ps1 : lignes 28448 a 28882
-build_mandelkraft_focmouillerkit.ps1 : lignes 28884 a 29318
-build_mandelkraft_foctalutkit.ps1 : lignes 29320 a 29754
-build_mandelkraft_focusauditkit.ps1 : lignes 29756 a 30146
-build_mandelkraft_focuskit.ps1 : lignes 30148 a 30725
-build_mandelkraft_focuslockkit.ps1 : lignes 30727 a 31036
-build_mandelkraft_focusmodekit.ps1 : lignes 31038 a 31298
-build_mandelkraft_focusramkit.ps1 : lignes 31300 a 31899
-build_mandelkraft_focuswalkkit.ps1 : lignes 31901 a 32500
-build_mandelkraft_focuszonekit.ps1 : lignes 32502 a 32935
-build_mandelkraft_fogbarkit.ps1 : lignes 32937 a 33370
-build_mandelkraft_fogblinkkit.ps1 : lignes 33372 a 33805
-build_mandelkraft_fogcastkit.ps1 : lignes 33807 a 34240
-build_mandelkraft_fogdrapekit.ps1 : lignes 34242 a 34675
-build_mandelkraft_fogdrillkit.ps1 : lignes 34677 a 35110
-build_mandelkraft_foghollowkit.ps1 : lignes 35112 a 35545
-build_mandelkraft_foglakekit.ps1 : lignes 35547 a 35980
-build_mandelkraft_fogripplekit.ps1 : lignes 35982 a 36415
-build_mandelkraft_fogstillekit.ps1 : lignes 36417 a 36850
-build_mandelkraft_fogveilkit.ps1 : lignes 36852 a 37285
-build_mandelkraft_fonduedrillkit.ps1 : lignes 37287 a 37723
-build_mandelkraft_fonduefoldkit.ps1 : lignes 37725 a 38161
-build_mandelkraft_fonduegatekit.ps1 : lignes 38163 a 38599
-build_mandelkraft_fondueguardkit.ps1 : lignes 38601 a 39037
-build_mandelkraft_fondueledgerkit.ps1 : lignes 39039 a 39475
-build_mandelkraft_fonduelogkit.ps1 : lignes 39477 a 39913
-build_mandelkraft_fonduemarkkit.ps1 : lignes 39915 a 40351
-build_mandelkraft_fonduepickkit.ps1 : lignes 40353 a 40789
-build_mandelkraft_fondueplankkit.ps1 : lignes 40791 a 41227
-build_mandelkraft_fonduesealkit.ps1 : lignes 41229 a 41665
-build_mandelkraft_fontdrillkit.ps1 : lignes 41667 a 42100
-build_mandelkraft_fontfitkit.ps1 : lignes 42102 a 42535
-build_mandelkraft_fontkit.ps1 : lignes 42537 a 42765
-build_mandelkraft_fontpairkit.ps1 : lignes 42767 a 43157
-build_mandelkraft_fontscalekit.ps1 : lignes 43159 a 43408
-build_mandelkraft_fontstackkit.ps1 : lignes 43410 a 43843
-build_mandelkraft_fontsubsetkit.ps1 : lignes 43845 a 44657
-build_mandelkraft_footprintkit.ps1 : lignes 44659 a 45064
-build_mandelkraft_forbandrillkit.ps1 : lignes 45066 a 45575
-build_mandelkraft_forbanfoldkit.ps1 : lignes 45577 a 46086
-build_mandelkraft_forbangatekit.ps1 : lignes 46088 a 46597
-build_mandelkraft_forbanguardkit.ps1 : lignes 46599 a 47108
-build_mandelkraft_forbanledgerkit.ps1 : lignes 47110 a 47619
-build_mandelkraft_forbanlogkit.ps1 : lignes 47621 a 48130
-build_mandelkraft_forbanmarkkit.ps1 : lignes 48132 a 48641
-build_mandelkraft_forbanpickkit.ps1 : lignes 48643 a 49152
-build_mandelkraft_forbanplankkit.ps1 : lignes 49154 a 49663
-build_mandelkraft_forbansealkit.ps1 : lignes 49665 a 50174
-build_mandelkraft_forensickit.ps1 : lignes 50176 a 50435
-build_mandelkraft_forestierdrillkit.ps1 : lignes 50437 a 50949
-build_mandelkraft_forestierfoldkit.ps1 : lignes 50951 a 51463
-build_mandelkraft_forestiergatekit.ps1 : lignes 51465 a 51977
-build_mandelkraft_forestierguardkit.ps1 : lignes 51979 a 52491
-build_mandelkraft_forestierledgerkit.ps1 : lignes 52493 a 53005
-build_mandelkraft_forestierlogkit.ps1 : lignes 53007 a 53519
-build_mandelkraft_forestiermarkkit.ps1 : lignes 53521 a 54033
-build_mandelkraft_forestierpickkit.ps1 : lignes 54035 a 54547
-build_mandelkraft_forestierplankkit.ps1 : lignes 54549 a 55061
-build_mandelkraft_forestiersealkit.ps1 : lignes 55063 a 55575
-build_mandelkraft_forgetplankit.ps1 : lignes 55577 a 56010
-build_mandelkraft_formatdetectkit.ps1 : lignes 56012 a 56402
-build_mandelkraft_formatlockkit.ps1 : lignes 56404 a 56718
-build_mandelkraft_formkit.ps1 : lignes 56720 a 57056
-build_mandelkraft_fougeredrillkit.ps1 : lignes 57058 a 57570
-build_mandelkraft_fougerefoldkit.ps1 : lignes 57572 a 58084
-build_mandelkraft_fougeregatekit.ps1 : lignes 58086 a 58598
-build_mandelkraft_fougereguardkit.ps1 : lignes 58600 a 59112
-build_mandelkraft_fougereledgerkit.ps1 : lignes 59114 a 59626
-build_mandelkraft_fougerelogkit.ps1 : lignes 59628 a 60140
-build_mandelkraft_fougeremarkkit.ps1 : lignes 60142 a 60654
-build_mandelkraft_fougerepickkit.ps1 : lignes 60656 a 61168
-build_mandelkraft_fougereplankkit.ps1 : lignes 61170 a 61682
-build_mandelkraft_fougeresealkit.ps1 : lignes 61684 a 62196
-build_mandelkraft_fourreaudrillkit.ps1 : lignes 62198 a 62710
-build_mandelkraft_fourreaufoldkit.ps1 : lignes 62712 a 63224
-build_mandelkraft_fourreaugatekit.ps1 : lignes 63226 a 63738
-build_mandelkraft_fourreauguardkit.ps1 : lignes 63740 a 64252
-build_mandelkraft_fourreauledgerkit.ps1 : lignes 64254 a 64766
-build_mandelkraft_fourreaulogkit.ps1 : lignes 64768 a 65280
-build_mandelkraft_fourreaumarkkit.ps1 : lignes 65282 a 65794
-build_mandelkraft_fourreaupickkit.ps1 : lignes 65796 a 66308
-build_mandelkraft_fourreauplankkit.ps1 : lignes 66310 a 66822
-build_mandelkraft_fourreausealkit.ps1 : lignes 66824 a 67336
-build_mandelkraft_fpsprobekit.ps1 : lignes 67338 a 67649
-build_mandelkraft_fractal3dkit.ps1 : lignes 67651 a 68044
-build_mandelkraft_fractalcookkit.ps1 : lignes 68046 a 68439
-build_mandelkraft_fracturekit.ps1 : lignes 68441 a 69048
-build_mandelkraft_fraisierdrillkit.ps1 : lignes 69050 a 69562
-build_mandelkraft_fraisierfoldkit.ps1 : lignes 69564 a 70076
-build_mandelkraft_fraisiergatekit.ps1 : lignes 70078 a 70590
-build_mandelkraft_fraisierguardkit.ps1 : lignes 70592 a 71104
-build_mandelkraft_fraisierledgerkit.ps1 : lignes 71106 a 71618
-build_mandelkraft_fraisierlogkit.ps1 : lignes 71620 a 72132
-build_mandelkraft_fraisiermarkkit.ps1 : lignes 72134 a 72646
-build_mandelkraft_fraisierpickkit.ps1 : lignes 72648 a 73160
-build_mandelkraft_fraisierplankkit.ps1 : lignes 73162 a 73674
-build_mandelkraft_fraisiersealkit.ps1 : lignes 73676 a 74188
-build_mandelkraft_framedrillkit.ps1 : lignes 74190 a 74613
-build_mandelkraft_framegatekit.ps1 : lignes 74615 a 75035
-build_mandelkraft_framekit.ps1 : lignes 75037 a 75328
-build_mandelkraft_framelockkit.ps1 : lignes 75330 a 75753
-build_mandelkraft_framemeterkit.ps1 : lignes 75755 a 76178
-build_mandelkraft_frameprofkit.ps1 : lignes 76180 a 76405
-build_mandelkraft_frametimekit.ps1 : lignes 76407 a 76708
-build_mandelkraft_framewatchkit.ps1 : lignes 76710 a 77133
-build_mandelkraft_francsdrillkit.ps1 : lignes 77135 a 77647
-build_mandelkraft_francsfoldkit.ps1 : lignes 77649 a 78161
-build_mandelkraft_francsgatekit.ps1 : lignes 78163 a 78675
-build_mandelkraft_francsguardkit.ps1 : lignes 78677 a 79189
-build_mandelkraft_francsledgerkit.ps1 : lignes 79191 a 79703
-build_mandelkraft_francslogkit.ps1 : lignes 79705 a 80217
-build_mandelkraft_francsmarkkit.ps1 : lignes 80219 a 80731
-build_mandelkraft_francspickkit.ps1 : lignes 80733 a 81245
-build_mandelkraft_francsplankkit.ps1 : lignes 81247 a 81759
-build_mandelkraft_francssealkit.ps1 : lignes 81761 a 82273
-build_mandelkraft_frappedrillkit.ps1 : lignes 82275 a 82787
-build_mandelkraft_frappefoldkit.ps1 : lignes 82789 a 83301
-build_mandelkraft_frappegatekit.ps1 : lignes 83303 a 83815
-build_mandelkraft_frappeguardkit.ps1 : lignes 83817 a 84329
-build_mandelkraft_frappeledgerkit.ps1 : lignes 84331 a 84843
-build_mandelkraft_frappelogkit.ps1 : lignes 84845 a 85357
-build_mandelkraft_frappemarkkit.ps1 : lignes 85359 a 85871
-build_mandelkraft_frappepickkit.ps1 : lignes 85873 a 86385
-build_mandelkraft_frappeplankkit.ps1 : lignes 86387 a 86899
-build_mandelkraft_frappesealkit.ps1 : lignes 86901 a 87413
-build_mandelkraft_fregate_fregatedrillkit.ps1 : lignes 87415 a 87923
-build_mandelkraft_fregate_fregatefoldkit.ps1 : lignes 87925 a 88433
+build_mandelkraft_flowmapkit.ps1 : lignes 4315 a 4904
+build_mandelkraft_fluidbudgetkit.ps1 : lignes 4906 a 6110
+build_mandelkraft_fluiddebugkit.ps1 : lignes 6112 a 7361
+build_mandelkraft_fluidgridkit.ps1 : lignes 7363 a 8567
+build_mandelkraft_fluteaudrillkit.ps1 : lignes 8569 a 9005
+build_mandelkraft_fluteaufoldkit.ps1 : lignes 9007 a 9443
+build_mandelkraft_fluteaugatekit.ps1 : lignes 9445 a 9881
+build_mandelkraft_fluteauguardkit.ps1 : lignes 9883 a 10319
+build_mandelkraft_fluteauledgerkit.ps1 : lignes 10321 a 10757
+build_mandelkraft_fluteaulogkit.ps1 : lignes 10759 a 11195
+build_mandelkraft_fluteaumarkkit.ps1 : lignes 11197 a 11633
+build_mandelkraft_fluteaupickkit.ps1 : lignes 11635 a 12071
+build_mandelkraft_fluteauplankkit.ps1 : lignes 12073 a 12509
+build_mandelkraft_fluteausealkit.ps1 : lignes 12511 a 12947
+build_mandelkraft_fluxbankkit.ps1 : lignes 12949 a 13382
+build_mandelkraft_fluxbellkit.ps1 : lignes 13384 a 13817
+build_mandelkraft_fluxdockkit.ps1 : lignes 13819 a 14252
+build_mandelkraft_fluxdrillkit.ps1 : lignes 14254 a 14687
+build_mandelkraft_fluxgaugekit.ps1 : lignes 14689 a 15122
+build_mandelkraft_fluxplankit.ps1 : lignes 15124 a 15557
+build_mandelkraft_fluxreinkit.ps1 : lignes 15559 a 15992
+build_mandelkraft_fluxspatekit.ps1 : lignes 15994 a 16427
+build_mandelkraft_fluxtidekit.ps1 : lignes 16429 a 16862
+build_mandelkraft_fluxwashkit.ps1 : lignes 16864 a 17297
+build_mandelkraft_flyauditkit.ps1 : lignes 17299 a 17732
+build_mandelkraft_flybudgetkit.ps1 : lignes 17734 a 18167
+build_mandelkraft_flycheckkit.ps1 : lignes 18169 a 18602
+build_mandelkraft_flydebugkit.ps1 : lignes 18604 a 19037
+build_mandelkraft_flydrillkit.ps1 : lignes 19039 a 19472
+build_mandelkraft_flyledgerkit.ps1 : lignes 19474 a 19907
+build_mandelkraft_flymeterkit.ps1 : lignes 19909 a 20342
+build_mandelkraft_flyplankit.ps1 : lignes 20344 a 20777
+build_mandelkraft_flyschburinkit.ps1 : lignes 20779 a 21213
+build_mandelkraft_flyschcarnetkit.ps1 : lignes 21215 a 21649
+build_mandelkraft_flyscheschekit.ps1 : lignes 21651 a 22085
+build_mandelkraft_flyschhameconkit.ps1 : lignes 22087 a 22521
+build_mandelkraft_flyschloupekit.ps1 : lignes 22523 a 22957
+build_mandelkraft_flyschmarteaukit.ps1 : lignes 22959 a 23393
+build_mandelkraft_flyschpanierkit.ps1 : lignes 23395 a 23829
+build_mandelkraft_flyschplombeekit.ps1 : lignes 23831 a 24265
+build_mandelkraft_flysimkit.ps1 : lignes 24267 a 24700
+build_mandelkraft_flyturbkit.ps1 : lignes 24702 a 25135
+build_mandelkraft_fmtdrillkit.ps1 : lignes 25137 a 25691
+build_mandelkraft_fmtlintkit.ps1 : lignes 25693 a 26269
+build_mandelkraft_focaffalerkit.ps1 : lignes 26271 a 26705
+build_mandelkraft_focbanchekit.ps1 : lignes 26707 a 27141
+build_mandelkraft_foccapelerkit.ps1 : lignes 27143 a 27577
+build_mandelkraft_foccontrescarpekit.ps1 : lignes 27579 a 28013
+build_mandelkraft_focfilerkit.ps1 : lignes 28015 a 28449
+build_mandelkraft_focgorgettekit.ps1 : lignes 28451 a 28885
+build_mandelkraft_focmouillerkit.ps1 : lignes 28887 a 29321
+build_mandelkraft_foctalutkit.ps1 : lignes 29323 a 29757
+build_mandelkraft_focusauditkit.ps1 : lignes 29759 a 30149
+build_mandelkraft_focuskit.ps1 : lignes 30151 a 30728
+build_mandelkraft_focuslockkit.ps1 : lignes 30730 a 31039
+build_mandelkraft_focusmodekit.ps1 : lignes 31041 a 31301
+build_mandelkraft_focusramkit.ps1 : lignes 31303 a 31902
+build_mandelkraft_focuswalkkit.ps1 : lignes 31904 a 32503
+build_mandelkraft_focuszonekit.ps1 : lignes 32505 a 32938
+build_mandelkraft_fogbarkit.ps1 : lignes 32940 a 33373
+build_mandelkraft_fogblinkkit.ps1 : lignes 33375 a 33808
+build_mandelkraft_fogcastkit.ps1 : lignes 33810 a 34243
+build_mandelkraft_fogdrapekit.ps1 : lignes 34245 a 34678
+build_mandelkraft_fogdrillkit.ps1 : lignes 34680 a 35113
+build_mandelkraft_foghollowkit.ps1 : lignes 35115 a 35548
+build_mandelkraft_foglakekit.ps1 : lignes 35550 a 35983
+build_mandelkraft_fogripplekit.ps1 : lignes 35985 a 36418
+build_mandelkraft_fogstillekit.ps1 : lignes 36420 a 36853
+build_mandelkraft_fogveilkit.ps1 : lignes 36855 a 37288
+build_mandelkraft_fonduedrillkit.ps1 : lignes 37290 a 37726
+build_mandelkraft_fonduefoldkit.ps1 : lignes 37728 a 38164
+build_mandelkraft_fonduegatekit.ps1 : lignes 38166 a 38602
+build_mandelkraft_fondueguardkit.ps1 : lignes 38604 a 39040
+build_mandelkraft_fondueledgerkit.ps1 : lignes 39042 a 39478
+build_mandelkraft_fonduelogkit.ps1 : lignes 39480 a 39916
+build_mandelkraft_fonduemarkkit.ps1 : lignes 39918 a 40354
+build_mandelkraft_fonduepickkit.ps1 : lignes 40356 a 40792
+build_mandelkraft_fondueplankkit.ps1 : lignes 40794 a 41230
+build_mandelkraft_fonduesealkit.ps1 : lignes 41232 a 41668
+build_mandelkraft_fontdrillkit.ps1 : lignes 41670 a 42103
+build_mandelkraft_fontfitkit.ps1 : lignes 42105 a 42538
+build_mandelkraft_fontkit.ps1 : lignes 42540 a 42769
+build_mandelkraft_fontpairkit.ps1 : lignes 42771 a 43161
+build_mandelkraft_fontscalekit.ps1 : lignes 43163 a 43412
+build_mandelkraft_fontstackkit.ps1 : lignes 43414 a 43847
+build_mandelkraft_fontsubsetkit.ps1 : lignes 43849 a 44661
+build_mandelkraft_footprintkit.ps1 : lignes 44663 a 45068
+build_mandelkraft_forbandrillkit.ps1 : lignes 45070 a 45579
+build_mandelkraft_forbanfoldkit.ps1 : lignes 45581 a 46090
+build_mandelkraft_forbangatekit.ps1 : lignes 46092 a 46601
+build_mandelkraft_forbanguardkit.ps1 : lignes 46603 a 47112
+build_mandelkraft_forbanledgerkit.ps1 : lignes 47114 a 47623
+build_mandelkraft_forbanlogkit.ps1 : lignes 47625 a 48134
+build_mandelkraft_forbanmarkkit.ps1 : lignes 48136 a 48645
+build_mandelkraft_forbanpickkit.ps1 : lignes 48647 a 49156
+build_mandelkraft_forbanplankkit.ps1 : lignes 49158 a 49667
+build_mandelkraft_forbansealkit.ps1 : lignes 49669 a 50178
+build_mandelkraft_forensickit.ps1 : lignes 50180 a 50439
+build_mandelkraft_forestierdrillkit.ps1 : lignes 50441 a 50953
+build_mandelkraft_forestierfoldkit.ps1 : lignes 50955 a 51467
+build_mandelkraft_forestiergatekit.ps1 : lignes 51469 a 51981
+build_mandelkraft_forestierguardkit.ps1 : lignes 51983 a 52495
+build_mandelkraft_forestierledgerkit.ps1 : lignes 52497 a 53009
+build_mandelkraft_forestierlogkit.ps1 : lignes 53011 a 53523
+build_mandelkraft_forestiermarkkit.ps1 : lignes 53525 a 54037
+build_mandelkraft_forestierpickkit.ps1 : lignes 54039 a 54551
+build_mandelkraft_forestierplankkit.ps1 : lignes 54553 a 55065
+build_mandelkraft_forestiersealkit.ps1 : lignes 55067 a 55579
+build_mandelkraft_forgetplankit.ps1 : lignes 55581 a 56014
+build_mandelkraft_formatdetectkit.ps1 : lignes 56016 a 56406
+build_mandelkraft_formatlockkit.ps1 : lignes 56408 a 56722
+build_mandelkraft_formkit.ps1 : lignes 56724 a 57060
+build_mandelkraft_fougeredrillkit.ps1 : lignes 57062 a 57574
+build_mandelkraft_fougerefoldkit.ps1 : lignes 57576 a 58088
+build_mandelkraft_fougeregatekit.ps1 : lignes 58090 a 58602
+build_mandelkraft_fougereguardkit.ps1 : lignes 58604 a 59116
+build_mandelkraft_fougereledgerkit.ps1 : lignes 59118 a 59630
+build_mandelkraft_fougerelogkit.ps1 : lignes 59632 a 60144
+build_mandelkraft_fougeremarkkit.ps1 : lignes 60146 a 60658
+build_mandelkraft_fougerepickkit.ps1 : lignes 60660 a 61172
+build_mandelkraft_fougereplankkit.ps1 : lignes 61174 a 61686
+build_mandelkraft_fougeresealkit.ps1 : lignes 61688 a 62200
+build_mandelkraft_fourreaudrillkit.ps1 : lignes 62202 a 62714
+build_mandelkraft_fourreaufoldkit.ps1 : lignes 62716 a 63228
+build_mandelkraft_fourreaugatekit.ps1 : lignes 63230 a 63742
+build_mandelkraft_fourreauguardkit.ps1 : lignes 63744 a 64256
+build_mandelkraft_fourreauledgerkit.ps1 : lignes 64258 a 64770
+build_mandelkraft_fourreaulogkit.ps1 : lignes 64772 a 65284
+build_mandelkraft_fourreaumarkkit.ps1 : lignes 65286 a 65798
+build_mandelkraft_fourreaupickkit.ps1 : lignes 65800 a 66312
+build_mandelkraft_fourreauplankkit.ps1 : lignes 66314 a 66826
+build_mandelkraft_fourreausealkit.ps1 : lignes 66828 a 67340
+build_mandelkraft_fpsprobekit.ps1 : lignes 67342 a 67653
+build_mandelkraft_fractal3dkit.ps1 : lignes 67655 a 68048
+build_mandelkraft_fractalcookkit.ps1 : lignes 68050 a 68443
+build_mandelkraft_fracturekit.ps1 : lignes 68445 a 69053
+build_mandelkraft_fraisierdrillkit.ps1 : lignes 69055 a 69567
+build_mandelkraft_fraisierfoldkit.ps1 : lignes 69569 a 70081
+build_mandelkraft_fraisiergatekit.ps1 : lignes 70083 a 70595
+build_mandelkraft_fraisierguardkit.ps1 : lignes 70597 a 71109
+build_mandelkraft_fraisierledgerkit.ps1 : lignes 71111 a 71623
+build_mandelkraft_fraisierlogkit.ps1 : lignes 71625 a 72137
+build_mandelkraft_fraisiermarkkit.ps1 : lignes 72139 a 72651
+build_mandelkraft_fraisierpickkit.ps1 : lignes 72653 a 73165
+build_mandelkraft_fraisierplankkit.ps1 : lignes 73167 a 73679
+build_mandelkraft_fraisiersealkit.ps1 : lignes 73681 a 74193
+build_mandelkraft_framedrillkit.ps1 : lignes 74195 a 74618
+build_mandelkraft_framegatekit.ps1 : lignes 74620 a 75040
+build_mandelkraft_framekit.ps1 : lignes 75042 a 75333
+build_mandelkraft_framelockkit.ps1 : lignes 75335 a 75758
+build_mandelkraft_framemeterkit.ps1 : lignes 75760 a 76183
+build_mandelkraft_frameprofkit.ps1 : lignes 76185 a 76411
+build_mandelkraft_frametimekit.ps1 : lignes 76413 a 76714
+build_mandelkraft_framewatchkit.ps1 : lignes 76716 a 77139
+build_mandelkraft_francsdrillkit.ps1 : lignes 77141 a 77653
+build_mandelkraft_francsfoldkit.ps1 : lignes 77655 a 78167
+build_mandelkraft_francsgatekit.ps1 : lignes 78169 a 78681
+build_mandelkraft_francsguardkit.ps1 : lignes 78683 a 79195
+build_mandelkraft_francsledgerkit.ps1 : lignes 79197 a 79709
+build_mandelkraft_francslogkit.ps1 : lignes 79711 a 80223
+build_mandelkraft_francsmarkkit.ps1 : lignes 80225 a 80737
+build_mandelkraft_francspickkit.ps1 : lignes 80739 a 81251
+build_mandelkraft_francsplankkit.ps1 : lignes 81253 a 81765
+build_mandelkraft_francssealkit.ps1 : lignes 81767 a 82279
+build_mandelkraft_frappedrillkit.ps1 : lignes 82281 a 82793
+build_mandelkraft_frappefoldkit.ps1 : lignes 82795 a 83307
+build_mandelkraft_frappegatekit.ps1 : lignes 83309 a 83821
+build_mandelkraft_frappeguardkit.ps1 : lignes 83823 a 84335
+build_mandelkraft_frappeledgerkit.ps1 : lignes 84337 a 84849
+build_mandelkraft_frappelogkit.ps1 : lignes 84851 a 85363
+build_mandelkraft_frappemarkkit.ps1 : lignes 85365 a 85877
+build_mandelkraft_frappepickkit.ps1 : lignes 85879 a 86391
+build_mandelkraft_frappeplankkit.ps1 : lignes 86393 a 86905
+build_mandelkraft_frappesealkit.ps1 : lignes 86907 a 87419
+build_mandelkraft_fregate_fregatedrillkit.ps1 : lignes 87421 a 87929
+build_mandelkraft_fregate_fregatefoldkit.ps1 : lignes 87931 a 88439
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -4589,6 +4589,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -25375,6 +25376,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -25954,6 +25956,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -42602,6 +42605,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -68734,6 +68738,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -76248,6 +76253,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

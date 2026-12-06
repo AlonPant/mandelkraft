@@ -186,20 +186,20 @@ build_mandelkraft_jazzmottekit.ps1 : lignes 85624 a 86058
 build_mandelkraft_jazznuancekit.ps1 : lignes 86060 a 86494
 build_mandelkraft_jazzpausekit.ps1 : lignes 86496 a 86930
 build_mandelkraft_jazzsoupirkit.ps1 : lignes 86932 a 87366
-build_mandelkraft_jittercapkit.ps1 : lignes 87368 a 87943
-build_mandelkraft_jitterchartkit.ps1 : lignes 87945 a 88498
-build_mandelkraft_jitterkit.ps1 : lignes 88500 a 88926
-build_mandelkraft_jobledgerkit.ps1 : lignes 88928 a 89585
-build_mandelkraft_jointlimitkit.ps1 : lignes 89587 a 89977
-build_mandelkraft_jojobadrillkit.ps1 : lignes 89979 a 90491
-build_mandelkraft_jojobafoldkit.ps1 : lignes 90493 a 91005
-build_mandelkraft_jojobagatekit.ps1 : lignes 91007 a 91519
-build_mandelkraft_jojobaguardkit.ps1 : lignes 91521 a 92033
-build_mandelkraft_jojobaledgerkit.ps1 : lignes 92035 a 92547
-build_mandelkraft_jojobalogkit.ps1 : lignes 92549 a 93061
-build_mandelkraft_jojobamarkkit.ps1 : lignes 93063 a 93575
-build_mandelkraft_jojobapickkit.ps1 : lignes 93577 a 94089
-build_mandelkraft_jojobaplankkit.ps1 : lignes 94091 a 94603
+build_mandelkraft_jittercapkit.ps1 : lignes 87368 a 87944
+build_mandelkraft_jitterchartkit.ps1 : lignes 87946 a 88500
+build_mandelkraft_jitterkit.ps1 : lignes 88502 a 88928
+build_mandelkraft_jobledgerkit.ps1 : lignes 88930 a 89587
+build_mandelkraft_jointlimitkit.ps1 : lignes 89589 a 89979
+build_mandelkraft_jojobadrillkit.ps1 : lignes 89981 a 90493
+build_mandelkraft_jojobafoldkit.ps1 : lignes 90495 a 91007
+build_mandelkraft_jojobagatekit.ps1 : lignes 91009 a 91521
+build_mandelkraft_jojobaguardkit.ps1 : lignes 91523 a 92035
+build_mandelkraft_jojobaledgerkit.ps1 : lignes 92037 a 92549
+build_mandelkraft_jojobalogkit.ps1 : lignes 92551 a 93063
+build_mandelkraft_jojobamarkkit.ps1 : lignes 93065 a 93577
+build_mandelkraft_jojobapickkit.ps1 : lignes 93579 a 94091
+build_mandelkraft_jojobaplankkit.ps1 : lignes 94093 a 94605
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -87631,6 +87631,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -88184,6 +88185,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
