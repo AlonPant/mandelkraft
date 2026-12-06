@@ -1,4 +1,4 @@
-# Mandelkraft - volet 262 - kit 26159/27000 - lot 2616
+﻿# Mandelkraft - volet 262 - kit 26159/27000 - lot 2616
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : Sangliers de hallier : echantillonneur selectif pondere pour la famille sanglier, acteur direct du volet 262.
 # CheminGD : ia/sanglier/sanglierpick.gd
@@ -204,23 +204,16 @@ func aide() -> String:
 	lignes.append("actions : liste des 11 actions")
 	return joindre(lignes)
 
-<<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/alouette/alouetteseal.gd
-func _h_alouetteseal_run(entree: String) -> String:
-	var tampon: String = str(entree)
-========
+
 func _h_sanglierpick_run(entree: String) -> String:
 	var tampon: String = String(entree)
->>>>>>>> origin/main:mandelkraft/build_mandelkraft_sanglier_sanglierpickkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sanglierpick_run:vide")
 		return ""
 	var empreinte: int = hash_probe(tampon)
 	var seau: int = empreinte % 3
-<<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/alouette/alouetteseal.gd
-	var clef: String = "alouetteseal_run_" + str(seau)
-========
+
 	var clef: String = "sanglierpick_run_" + String(seau)
->>>>>>>> origin/main:mandelkraft/build_mandelkraft_sanglier_sanglierpickkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
 	journaliser("action:sanglierpick_run:" + clef)
@@ -230,22 +223,7 @@ func _h_sanglierpick_run(entree: String) -> String:
 		return "B:" + str(empreinte % 1000)
 	return "C:" + str(tampon.length())
 
-<<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/alouette/alouetteseal.gd
-func _h_alouetteseal_report(entree: String) -> String:
-	var empreinte: int = hash_probe(str(entree))
-	etat["alouetteseal_report"] = empreinte
-	tronquer_etat()
-	journaliser("action:alouetteseal_report")
-	return "report:" + str(empreinte) + ":" + str(etat.size())
 
-func run(entree: Dictionary) -> String:
-	var action: String = str(entree.get("action", "run"))
-	var charge: String = str(entree.get("charge", ""))
-	if action == "alouetteseal_run":
-		return _h_alouetteseal_run(charge)
-	if action == "alouetteseal_report":
-		return _h_alouetteseal_report(charge)
-========
 func _h_sanglierpick_report(entree: String) -> String:
 	var empreinte: int = hash_probe(String(entree))
 	etat["sanglierpick_report"] = empreinte
@@ -260,7 +238,6 @@ func run(entree: Dictionary) -> String:
 		return _h_sanglierpick_run(charge)
 	if action == "sanglierpick_report":
 		return _h_sanglierpick_report(charge)
->>>>>>>> origin/main:mandelkraft/build_mandelkraft_sanglier_sanglierpickkit.ps1
 	if action == "journal":
 		return joindre(journal)
 	if action == "statistiques":
@@ -481,9 +458,7 @@ func test_extension_18() -> String:
 
 func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
-<<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/alouette/alouetteseal.gd
-	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
-========
+
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sanglier/sanglierpick.gd"
@@ -513,7 +488,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
@@ -534,4 +509,3 @@ Write-Host ("verification OK - 2 fichiers - kit 26159 lot 2616 volet 262 : " + $
 # endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
 # endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
 # endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
->>>>>>>> origin/main:mandelkraft/build_mandelkraft_sanglier_sanglierpickkit.ps1

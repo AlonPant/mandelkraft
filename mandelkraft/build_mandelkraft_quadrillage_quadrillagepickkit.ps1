@@ -1,4 +1,4 @@
-# Mandelkraft - volet 259 - kit 25859/26000 - lot 2586
+﻿# Mandelkraft - volet 259 - kit 25859/26000 - lot 2586
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : Quadrillages de plan : echantillonneur selectif pondere pour la famille quadrillage, acteur direct du volet 259.
 # CheminGD : ia/quadrillage/quadrillagepick.gd
@@ -484,7 +484,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

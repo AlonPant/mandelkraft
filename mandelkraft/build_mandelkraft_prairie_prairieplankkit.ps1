@@ -1,4 +1,4 @@
-# Mandelkraft - volet 258 - kit 25773/26000 - lot 2578
+﻿# Mandelkraft - volet 258 - kit 25773/26000 - lot 2578
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : Prairies de fauche : cadre de resultats planifies et revus pour la famille prairie, acteur direct du volet 258.
 # CheminGD : ia/prairie/prairieplank.gd
@@ -484,7 +484,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

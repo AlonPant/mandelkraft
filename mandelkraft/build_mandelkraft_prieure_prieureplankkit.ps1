@@ -1,4 +1,4 @@
-# Mandelkraft - volet 258 - kit 25791/26000 - lot 2580
+﻿# Mandelkraft - volet 258 - kit 25791/26000 - lot 2580
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : Prieures de chapitre : cadre de resultats planifies et revus pour la famille prieure, acteur direct du volet 258.
 # CheminGD : ia/prieure/prieureplank.gd
@@ -484,7 +484,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
