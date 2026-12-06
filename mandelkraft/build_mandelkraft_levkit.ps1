@@ -132,6 +132,9 @@ class MetierFuzzyDist:
 		return "distance de levenshtein prete : 2 lignes de " + str(MAX_LEN + 1) + " cellules pre-allouees"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierFuzzyDist : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

@@ -184,6 +184,9 @@ class MetierMerge3:
 		return texte.split("\n")
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierMerge3 : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

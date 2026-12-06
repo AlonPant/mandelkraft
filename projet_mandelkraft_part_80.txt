@@ -178,17 +178,17 @@ build_mandelkraft_pagedrillkit.ps1 : lignes 83074 a 83507
 build_mandelkraft_pageflowkit.ps1 : lignes 83509 a 83942
 build_mandelkraft_pageguardkit.ps1 : lignes 83944 a 84248
 build_mandelkraft_pagelinkkit.ps1 : lignes 84250 a 84683
-build_mandelkraft_pagerkit.ps1 : lignes 84685 a 85050
-build_mandelkraft_pageseekkit.ps1 : lignes 85052 a 85485
-build_mandelkraft_pageshellkit.ps1 : lignes 85487 a 85920
-build_mandelkraft_pagestackkit.ps1 : lignes 85922 a 86355
-build_mandelkraft_pagetagkit.ps1 : lignes 86357 a 86790
-build_mandelkraft_pagewatchkit.ps1 : lignes 86792 a 87225
-build_mandelkraft_pagodadrillkit.ps1 : lignes 87227 a 87739
-build_mandelkraft_pagodafoldkit.ps1 : lignes 87741 a 88253
-build_mandelkraft_pagodagatekit.ps1 : lignes 88255 a 88767
-build_mandelkraft_pagodaguardkit.ps1 : lignes 88769 a 89281
-build_mandelkraft_pagodaledgerkit.ps1 : lignes 89283 a 89795
+build_mandelkraft_pagerkit.ps1 : lignes 84685 a 85072
+build_mandelkraft_pageseekkit.ps1 : lignes 85074 a 85507
+build_mandelkraft_pageshellkit.ps1 : lignes 85509 a 85942
+build_mandelkraft_pagestackkit.ps1 : lignes 85944 a 86377
+build_mandelkraft_pagetagkit.ps1 : lignes 86379 a 86812
+build_mandelkraft_pagewatchkit.ps1 : lignes 86814 a 87247
+build_mandelkraft_pagodadrillkit.ps1 : lignes 87249 a 87761
+build_mandelkraft_pagodafoldkit.ps1 : lignes 87763 a 88275
+build_mandelkraft_pagodagatekit.ps1 : lignes 88277 a 88789
+build_mandelkraft_pagodaguardkit.ps1 : lignes 88791 a 89303
+build_mandelkraft_pagodaledgerkit.ps1 : lignes 89305 a 89817
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -84795,6 +84795,28 @@ func _t_pager_search(args: Dictionary) -> Dictionary:
 
 const ACTIONS: Array = ["pager_open", "pager_search", "pager_export", "pager_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"pager_open": "_t_pager_open", "pager_search": "_t_pager_search", "pager_export": "_t_pager_export", "pager_import": "_t_pager_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+
+var journal: Array = []
+
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
 
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}

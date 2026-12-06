@@ -178,6 +178,9 @@ class MetierAudio:
 		return "audio : " + str(_nb) + " echantillon(s) en tampon, " + str(_notes) + " note(s), crete " + String.num(crete(), 2)
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierAudio : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

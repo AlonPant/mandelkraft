@@ -136,6 +136,9 @@ class MetierBloom:
 		return "bloom : " + str(_inseres) + " cle(s), " + str(_k) + " sonde(s), remplissage " + String.num(taux_remplissage() * 100.0, 1) + " pourcent"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierBloom : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

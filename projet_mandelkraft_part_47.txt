@@ -175,21 +175,21 @@ build_mandelkraft_endivemarkkit.ps1 : lignes 83092 a 83604
 build_mandelkraft_endivepickkit.ps1 : lignes 83606 a 84118
 build_mandelkraft_endiveplankkit.ps1 : lignes 84120 a 84632
 build_mandelkraft_endivesealkit.ps1 : lignes 84634 a 85146
-build_mandelkraft_endpointhealthkit.ps1 : lignes 85148 a 85505
-build_mandelkraft_endurancekit.ps1 : lignes 85507 a 85802
-build_mandelkraft_energymeterkit.ps1 : lignes 85804 a 86113
-build_mandelkraft_energysaverkit.ps1 : lignes 86115 a 86417
-build_mandelkraft_enfeudrillkit.ps1 : lignes 86419 a 86928
-build_mandelkraft_enfeufoldkit.ps1 : lignes 86930 a 87439
-build_mandelkraft_enfeugatekit.ps1 : lignes 87441 a 87950
-build_mandelkraft_enfeuguardkit.ps1 : lignes 87952 a 88461
-build_mandelkraft_enfeuledgerkit.ps1 : lignes 88463 a 88972
-build_mandelkraft_enfeulogkit.ps1 : lignes 88974 a 89483
-build_mandelkraft_enfeumarkkit.ps1 : lignes 89485 a 89994
-build_mandelkraft_enfeupickkit.ps1 : lignes 89996 a 90505
-build_mandelkraft_enfeuplankkit.ps1 : lignes 90507 a 91016
-build_mandelkraft_enfeusealkit.ps1 : lignes 91018 a 91527
-build_mandelkraft_engraindrillkit.ps1 : lignes 91529 a 92038
+build_mandelkraft_endpointhealthkit.ps1 : lignes 85148 a 85527
+build_mandelkraft_endurancekit.ps1 : lignes 85529 a 85824
+build_mandelkraft_energymeterkit.ps1 : lignes 85826 a 86135
+build_mandelkraft_energysaverkit.ps1 : lignes 86137 a 86439
+build_mandelkraft_enfeudrillkit.ps1 : lignes 86441 a 86950
+build_mandelkraft_enfeufoldkit.ps1 : lignes 86952 a 87461
+build_mandelkraft_enfeugatekit.ps1 : lignes 87463 a 87972
+build_mandelkraft_enfeuguardkit.ps1 : lignes 87974 a 88483
+build_mandelkraft_enfeuledgerkit.ps1 : lignes 88485 a 88994
+build_mandelkraft_enfeulogkit.ps1 : lignes 88996 a 89505
+build_mandelkraft_enfeumarkkit.ps1 : lignes 89507 a 90016
+build_mandelkraft_enfeupickkit.ps1 : lignes 90018 a 90527
+build_mandelkraft_enfeuplankkit.ps1 : lignes 90529 a 91038
+build_mandelkraft_enfeusealkit.ps1 : lignes 91040 a 91549
+build_mandelkraft_engraindrillkit.ps1 : lignes 91551 a 92060
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -85252,6 +85252,28 @@ func _t_endpointhealth_report(args: Dictionary) -> Dictionary:
 
 const ACTIONS: Array = ["endpointhealth_status", "endpointhealth_report", "endpointhealth_export", "endpointhealth_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"endpointhealth_status": "_t_endpointhealth_status", "endpointhealth_report": "_t_endpointhealth_report", "endpointhealth_export": "_t_endpointhealth_export", "endpointhealth_import": "_t_endpointhealth_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+
+var journal: Array = []
+
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
 
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}

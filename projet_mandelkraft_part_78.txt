@@ -195,11 +195,11 @@ build_mandelkraft_oenanthepickkit.ps1 : lignes 86384 a 86893
 build_mandelkraft_oenantheplankkit.ps1 : lignes 86895 a 87404
 build_mandelkraft_oenanthesealkit.ps1 : lignes 87406 a 87915
 build_mandelkraft_offlinecheckkit.ps1 : lignes 87917 a 88303
-build_mandelkraft_offlinefirstkit.ps1 : lignes 88305 a 88648
-build_mandelkraft_offlinequeuekit.ps1 : lignes 88650 a 88996
-build_mandelkraft_olifantdrillkit.ps1 : lignes 88998 a 89510
-build_mandelkraft_olifantfoldkit.ps1 : lignes 89512 a 90024
-build_mandelkraft_olifantgatekit.ps1 : lignes 90026 a 90538
+build_mandelkraft_offlinefirstkit.ps1 : lignes 88305 a 88670
+build_mandelkraft_offlinequeuekit.ps1 : lignes 88672 a 89038
+build_mandelkraft_olifantdrillkit.ps1 : lignes 89040 a 89552
+build_mandelkraft_olifantfoldkit.ps1 : lignes 89554 a 90066
+build_mandelkraft_olifantgatekit.ps1 : lignes 90068 a 90580
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -88400,6 +88400,28 @@ func _audit_couverture() -> Dictionary:
 const ACTIONS: Array = ["offlinefirst_audit", "offlinefirst_export", "offlinefirst_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"offlinefirst_audit": "_t_offlinefirst_audit", "offlinefirst_export": "_t_offlinefirst_export", "offlinefirst_import": "_t_offlinefirst_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
+var journal: Array = []
+
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
+
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -88743,6 +88765,26 @@ func _t_offlinequeue_flush(args: Dictionary) -> Dictionary:
 
 const ACTIONS: Array = ["offlinequeue_enqueue", "offlinequeue_flush", "offlinequeue_export", "offlinequeue_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"offlinequeue_enqueue": "_t_offlinequeue_enqueue", "offlinequeue_flush": "_t_offlinequeue_flush", "offlinequeue_export": "_t_offlinequeue_export", "offlinequeue_import": "_t_offlinequeue_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
 
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}

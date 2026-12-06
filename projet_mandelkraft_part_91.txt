@@ -157,35 +157,35 @@ build_mandelkraft_recovergatekit.ps1 : lignes 70992 a 72243
 build_mandelkraft_recoverydrillkit.ps1 : lignes 72245 a 72635
 build_mandelkraft_redactkit.ps1 : lignes 72637 a 72902
 build_mandelkraft_redfirstkit.ps1 : lignes 72904 a 73337
-build_mandelkraft_redteamkit.ps1 : lignes 73339 a 73705
-build_mandelkraft_refactorkit.ps1 : lignes 73707 a 74097
-build_mandelkraft_refactplankit.ps1 : lignes 74099 a 74489
-build_mandelkraft_referintkit.ps1 : lignes 74491 a 74884
-build_mandelkraft_refletbendkit.ps1 : lignes 74886 a 75319
-build_mandelkraft_refletcastkit.ps1 : lignes 75321 a 75754
-build_mandelkraft_refletdrillkit.ps1 : lignes 75756 a 76189
-build_mandelkraft_refletflickkit.ps1 : lignes 76191 a 76624
-build_mandelkraft_refletgaugekit.ps1 : lignes 76626 a 77059
-build_mandelkraft_reflethazekit.ps1 : lignes 77061 a 77494
-build_mandelkraft_refletmirekit.ps1 : lignes 77496 a 77929
-build_mandelkraft_refletpoolkit.ps1 : lignes 77931 a 78364
-build_mandelkraft_refletsheenkit.ps1 : lignes 78366 a 78799
-build_mandelkraft_refletswirlkit.ps1 : lignes 78801 a 79234
-build_mandelkraft_reflexchainkit.ps1 : lignes 79236 a 79669
-build_mandelkraft_reflexdrillkit.ps1 : lignes 79671 a 80104
-build_mandelkraft_reflexledgerkit.ps1 : lignes 80106 a 80539
-build_mandelkraft_reflexlintkit.ps1 : lignes 80541 a 80974
-build_mandelkraft_reflexscopekit.ps1 : lignes 80976 a 81409
-build_mandelkraft_reflexsetkit.ps1 : lignes 81411 a 81844
-build_mandelkraft_refloopkit.ps1 : lignes 81846 a 82266
-build_mandelkraft_refocuskit.ps1 : lignes 82268 a 82661
-build_mandelkraft_refuge_refugedrillkit.ps1 : lignes 82663 a 83171
-build_mandelkraft_refuge_refugefoldkit.ps1 : lignes 83173 a 83681
-build_mandelkraft_refuge_refugegatekit.ps1 : lignes 83683 a 84191
-build_mandelkraft_refuge_refugeguardkit.ps1 : lignes 84193 a 84701
-build_mandelkraft_refuge_refugeledgerkit.ps1 : lignes 84703 a 85211
-build_mandelkraft_refuge_refugelogkit.ps1 : lignes 85213 a 85721
-build_mandelkraft_refuge_refugemarkkit.ps1 : lignes 85723 a 86231
+build_mandelkraft_redteamkit.ps1 : lignes 73339 a 73722
+build_mandelkraft_refactorkit.ps1 : lignes 73724 a 74114
+build_mandelkraft_refactplankit.ps1 : lignes 74116 a 74506
+build_mandelkraft_referintkit.ps1 : lignes 74508 a 74901
+build_mandelkraft_refletbendkit.ps1 : lignes 74903 a 75336
+build_mandelkraft_refletcastkit.ps1 : lignes 75338 a 75771
+build_mandelkraft_refletdrillkit.ps1 : lignes 75773 a 76206
+build_mandelkraft_refletflickkit.ps1 : lignes 76208 a 76641
+build_mandelkraft_refletgaugekit.ps1 : lignes 76643 a 77076
+build_mandelkraft_reflethazekit.ps1 : lignes 77078 a 77511
+build_mandelkraft_refletmirekit.ps1 : lignes 77513 a 77946
+build_mandelkraft_refletpoolkit.ps1 : lignes 77948 a 78381
+build_mandelkraft_refletsheenkit.ps1 : lignes 78383 a 78816
+build_mandelkraft_refletswirlkit.ps1 : lignes 78818 a 79251
+build_mandelkraft_reflexchainkit.ps1 : lignes 79253 a 79686
+build_mandelkraft_reflexdrillkit.ps1 : lignes 79688 a 80121
+build_mandelkraft_reflexledgerkit.ps1 : lignes 80123 a 80556
+build_mandelkraft_reflexlintkit.ps1 : lignes 80558 a 80991
+build_mandelkraft_reflexscopekit.ps1 : lignes 80993 a 81426
+build_mandelkraft_reflexsetkit.ps1 : lignes 81428 a 81861
+build_mandelkraft_refloopkit.ps1 : lignes 81863 a 82283
+build_mandelkraft_refocuskit.ps1 : lignes 82285 a 82678
+build_mandelkraft_refuge_refugedrillkit.ps1 : lignes 82680 a 83188
+build_mandelkraft_refuge_refugefoldkit.ps1 : lignes 83190 a 83698
+build_mandelkraft_refuge_refugegatekit.ps1 : lignes 83700 a 84208
+build_mandelkraft_refuge_refugeguardkit.ps1 : lignes 84210 a 84718
+build_mandelkraft_refuge_refugeledgerkit.ps1 : lignes 84720 a 85228
+build_mandelkraft_refuge_refugelogkit.ps1 : lignes 85230 a 85738
+build_mandelkraft_refuge_refugemarkkit.ps1 : lignes 85740 a 86248
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -73446,6 +73446,23 @@ func _t_redteam_report(args: Dictionary) -> Dictionary:
 
 const ACTIONS: Array = ["redteam_declare", "redteam_run", "redteam_report", "redteam_export", "redteam_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"redteam_declare": "_t_redteam_declare", "redteam_run": "_t_redteam_run", "redteam_report": "_t_redteam_report", "redteam_export": "_t_redteam_export", "redteam_import": "_t_redteam_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+
+var journal: Array = []
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
 
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}

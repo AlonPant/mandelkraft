@@ -207,6 +207,10 @@ class MetierAireportkit:
 			DirAccess.remove_absolute(dossier.path_join(vieux))
 
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = collect()
+		return {"ok": true, "resultat": v, "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

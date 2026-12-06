@@ -183,13 +183,13 @@ build_mandelkraft_imbuiranapickkit.ps1 : lignes 83903 a 84412
 build_mandelkraft_imbuiranaplankkit.ps1 : lignes 84414 a 84923
 build_mandelkraft_imbuiranasealkit.ps1 : lignes 84925 a 85434
 build_mandelkraft_imgbatchkit.ps1 : lignes 85436 a 86093
-build_mandelkraft_imggenkit.ps1 : lignes 86095 a 86738
-build_mandelkraft_imgmemkit.ps1 : lignes 86740 a 87024
-build_mandelkraft_imgquantkit.ps1 : lignes 87026 a 87683
-build_mandelkraft_impactfxkit.ps1 : lignes 87685 a 88075
-build_mandelkraft_impactspawnkit.ps1 : lignes 88077 a 88684
-build_mandelkraft_imperialedrillkit.ps1 : lignes 88686 a 89195
-build_mandelkraft_imperialefoldkit.ps1 : lignes 89197 a 89706
+build_mandelkraft_imggenkit.ps1 : lignes 86095 a 86741
+build_mandelkraft_imgmemkit.ps1 : lignes 86743 a 87027
+build_mandelkraft_imgquantkit.ps1 : lignes 87029 a 87686
+build_mandelkraft_impactfxkit.ps1 : lignes 87688 a 88078
+build_mandelkraft_impactspawnkit.ps1 : lignes 88080 a 88687
+build_mandelkraft_imperialedrillkit.ps1 : lignes 88689 a 89198
+build_mandelkraft_imperialefoldkit.ps1 : lignes 89200 a 89709
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -86168,6 +86168,9 @@ class MetierVoronoiTool:
 						meilleur = s
 				pixels[y * largeur + x] = teintes[meilleur]
 		return {"ok": true, "pixels": pixels, "largeur": largeur, "hauteur": hauteur, "error": ""}
+
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierVoronoiTool : module interne operationnel (actions via le socle)", "error": ""}
 
 class MetierVoronoiTool2:
 	## pur calcul, aucun fichier, aucun reseau, plafond 512x512.

@@ -92,6 +92,9 @@ class MetierFocusMode:
 		return "focus : actif, plafond " + str(tours_max) + " tours, " + str(sessions) + " session(s) archivee(s)"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierFocusMode : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

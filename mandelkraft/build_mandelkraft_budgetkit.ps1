@@ -143,6 +143,10 @@ class MetierBudget:
 			texte += str(lignes[i])
 		return texte
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = report()
+		return {"ok": true, "resultat": v, "error": ""}
+
 class MetierBudget2:
 	## tokens (4 caracteres par token, aucun tokenizer embarque), fenetre
 	## glissante par budget (les tours les plus recents sont conserves en

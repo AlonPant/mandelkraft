@@ -200,6 +200,9 @@ class MetierAgentSoa:
 		return "agents : " + str(vivants) + " vivant(s) / " + str(vivant.size()) + " capacite, " + str(libre.size()) + " emplacement(s) libre(s)"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierAgentSoa : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

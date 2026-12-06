@@ -171,27 +171,27 @@ build_mandelkraft_primeurs_primeursmarkkit.ps1 : lignes 79348 a 79856
 build_mandelkraft_primeurs_primeurspickkit.ps1 : lignes 79858 a 80366
 build_mandelkraft_primeurs_primeursplankkit.ps1 : lignes 80368 a 80876
 build_mandelkraft_primeurs_primeurssealkit.ps1 : lignes 80878 a 81386
-build_mandelkraft_principleskit.ps1 : lignes 81388 a 81731
-build_mandelkraft_printcheckkit.ps1 : lignes 81733 a 82166
-build_mandelkraft_printdrillkit.ps1 : lignes 82168 a 82601
-build_mandelkraft_printfontkit.ps1 : lignes 82603 a 83036
-build_mandelkraft_printledgerkit.ps1 : lignes 83038 a 83471
-build_mandelkraft_printplankit.ps1 : lignes 83473 a 83906
-build_mandelkraft_printprobekit.ps1 : lignes 83908 a 84341
-build_mandelkraft_printstylekit.ps1 : lignes 84343 a 84776
-build_mandelkraft_prioagekit.ps1 : lignes 84778 a 85382
-build_mandelkraft_priokit.ps1 : lignes 85384 a 85689
-build_mandelkraft_prioqueuekit.ps1 : lignes 85691 a 86077
-build_mandelkraft_prioritizekit.ps1 : lignes 86079 a 86465
-build_mandelkraft_priorityrefkit.ps1 : lignes 86467 a 86786
-build_mandelkraft_priowheelkit.ps1 : lignes 86788 a 87387
-build_mandelkraft_prisme_prismedrillkit.ps1 : lignes 87389 a 87897
-build_mandelkraft_prisme_prismefoldkit.ps1 : lignes 87899 a 88407
-build_mandelkraft_prisme_prismegatekit.ps1 : lignes 88409 a 88917
-build_mandelkraft_prisme_prismeguardkit.ps1 : lignes 88919 a 89427
-build_mandelkraft_prisme_prismeledgerkit.ps1 : lignes 89429 a 89937
-build_mandelkraft_prisme_prismelogkit.ps1 : lignes 89939 a 90447
-build_mandelkraft_prisme_prismemarkkit.ps1 : lignes 90449 a 90957
+build_mandelkraft_principleskit.ps1 : lignes 81388 a 81753
+build_mandelkraft_printcheckkit.ps1 : lignes 81755 a 82188
+build_mandelkraft_printdrillkit.ps1 : lignes 82190 a 82623
+build_mandelkraft_printfontkit.ps1 : lignes 82625 a 83058
+build_mandelkraft_printledgerkit.ps1 : lignes 83060 a 83493
+build_mandelkraft_printplankit.ps1 : lignes 83495 a 83928
+build_mandelkraft_printprobekit.ps1 : lignes 83930 a 84363
+build_mandelkraft_printstylekit.ps1 : lignes 84365 a 84798
+build_mandelkraft_prioagekit.ps1 : lignes 84800 a 85404
+build_mandelkraft_priokit.ps1 : lignes 85406 a 85711
+build_mandelkraft_prioqueuekit.ps1 : lignes 85713 a 86099
+build_mandelkraft_prioritizekit.ps1 : lignes 86101 a 86487
+build_mandelkraft_priorityrefkit.ps1 : lignes 86489 a 86808
+build_mandelkraft_priowheelkit.ps1 : lignes 86810 a 87409
+build_mandelkraft_prisme_prismedrillkit.ps1 : lignes 87411 a 87919
+build_mandelkraft_prisme_prismefoldkit.ps1 : lignes 87921 a 88429
+build_mandelkraft_prisme_prismegatekit.ps1 : lignes 88431 a 88939
+build_mandelkraft_prisme_prismeguardkit.ps1 : lignes 88941 a 89449
+build_mandelkraft_prisme_prismeledgerkit.ps1 : lignes 89451 a 89959
+build_mandelkraft_prisme_prismelogkit.ps1 : lignes 89961 a 90469
+build_mandelkraft_prisme_prismemarkkit.ps1 : lignes 90471 a 90979
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -81485,6 +81485,28 @@ func _t_principles_check(args: Dictionary) -> Dictionary:
 
 const ACTIONS: Array = ["principles_check", "principles_list", "principles_export", "principles_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"principles_check": "_t_principles_check", "principles_list": "_t_principles_list", "principles_export": "_t_principles_export", "principles_import": "_t_principles_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+
+var journal: Array = []
+
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
 
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}

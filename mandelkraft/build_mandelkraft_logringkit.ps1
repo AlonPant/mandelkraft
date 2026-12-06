@@ -151,6 +151,9 @@ class MetierLogRing:
 		return "journal circulaire : " + str(_nb) + "/" + str(_tampon.size()) + " entree(s), erreur(s) " + str(c.get("error", 0)) + ", alerte(s) " + str(c.get("warning", 0))
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierLogRing : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

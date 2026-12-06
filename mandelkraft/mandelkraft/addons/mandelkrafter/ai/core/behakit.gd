@@ -246,6 +246,9 @@ class MetierBeha:
 		return "machines : " + str(nb_machines) + ", agents attaches : " + str(agents) + ", transitions historisees : " + str(historique.size())
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierBeha : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

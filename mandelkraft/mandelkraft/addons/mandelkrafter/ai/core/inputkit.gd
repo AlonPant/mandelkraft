@@ -196,6 +196,9 @@ class MetierInputPoller:
 		return "scrutation : " + str(nb_actions()) + " action(s), " + str(taille) + " evenement(s) en attente, " + str(ecrasements) + " ecrasement(s)"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierInputPoller : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

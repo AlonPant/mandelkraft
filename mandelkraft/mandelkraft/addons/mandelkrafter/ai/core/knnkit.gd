@@ -184,6 +184,9 @@ class MetierKnnIndex:
 		return "index knn : " + str(compte) + " vecteur(s) / " + str(vivant.size()) + " capacite, " + str(dims) + " dimensions"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierKnnIndex : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

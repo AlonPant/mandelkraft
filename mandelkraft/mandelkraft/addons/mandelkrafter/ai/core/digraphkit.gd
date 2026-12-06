@@ -83,6 +83,9 @@ class MetierTopoSort:
 		return "topo pret : tri de Kahn, 512 noeuds et 4096 aretes au plus, cycle explique"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierTopoSort : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

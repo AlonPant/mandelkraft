@@ -176,27 +176,27 @@ build_mandelkraft_virolepickkit.ps1 : lignes 79405 a 79917
 build_mandelkraft_viroleplankkit.ps1 : lignes 79919 a 80431
 build_mandelkraft_virolesealkit.ps1 : lignes 80433 a 80945
 build_mandelkraft_visionkit.ps1 : lignes 80947 a 81373
-build_mandelkraft_visionrefreshkit.ps1 : lignes 81375 a 81710
-build_mandelkraft_vizdrillkit.ps1 : lignes 81712 a 82145
-build_mandelkraft_vocabclampkit.ps1 : lignes 82147 a 82416
-build_mandelkraft_voicecarekit.ps1 : lignes 82418 a 82851
-build_mandelkraft_voicecmdkit.ps1 : lignes 82853 a 83246
-build_mandelkraft_voicedrillkit.ps1 : lignes 83248 a 83681
-build_mandelkraft_voicehintkit.ps1 : lignes 83683 a 84271
-build_mandelkraft_voicepadkit.ps1 : lignes 84273 a 84706
-build_mandelkraft_voicetestkit.ps1 : lignes 84708 a 85141
-build_mandelkraft_voicetintkit.ps1 : lignes 85143 a 85563
-build_mandelkraft_voicetrimkit.ps1 : lignes 85565 a 85998
-build_mandelkraft_voilierdrillkit.ps1 : lignes 86000 a 86512
-build_mandelkraft_voilierfoldkit.ps1 : lignes 86514 a 87026
-build_mandelkraft_voiliergatekit.ps1 : lignes 87028 a 87540
-build_mandelkraft_voilierguardkit.ps1 : lignes 87542 a 88054
-build_mandelkraft_voilierledgerkit.ps1 : lignes 88056 a 88568
-build_mandelkraft_voilierlogkit.ps1 : lignes 88570 a 89082
-build_mandelkraft_voiliermarkkit.ps1 : lignes 89084 a 89596
-build_mandelkraft_voilierpickkit.ps1 : lignes 89598 a 90110
-build_mandelkraft_voilierplankkit.ps1 : lignes 90112 a 90624
-build_mandelkraft_voiliersealkit.ps1 : lignes 90626 a 91138
+build_mandelkraft_visionrefreshkit.ps1 : lignes 81375 a 81732
+build_mandelkraft_vizdrillkit.ps1 : lignes 81734 a 82167
+build_mandelkraft_vocabclampkit.ps1 : lignes 82169 a 82438
+build_mandelkraft_voicecarekit.ps1 : lignes 82440 a 82873
+build_mandelkraft_voicecmdkit.ps1 : lignes 82875 a 83268
+build_mandelkraft_voicedrillkit.ps1 : lignes 83270 a 83703
+build_mandelkraft_voicehintkit.ps1 : lignes 83705 a 84293
+build_mandelkraft_voicepadkit.ps1 : lignes 84295 a 84728
+build_mandelkraft_voicetestkit.ps1 : lignes 84730 a 85163
+build_mandelkraft_voicetintkit.ps1 : lignes 85165 a 85585
+build_mandelkraft_voicetrimkit.ps1 : lignes 85587 a 86020
+build_mandelkraft_voilierdrillkit.ps1 : lignes 86022 a 86534
+build_mandelkraft_voilierfoldkit.ps1 : lignes 86536 a 87048
+build_mandelkraft_voiliergatekit.ps1 : lignes 87050 a 87562
+build_mandelkraft_voilierguardkit.ps1 : lignes 87564 a 88076
+build_mandelkraft_voilierledgerkit.ps1 : lignes 88078 a 88590
+build_mandelkraft_voilierlogkit.ps1 : lignes 88592 a 89104
+build_mandelkraft_voiliermarkkit.ps1 : lignes 89106 a 89618
+build_mandelkraft_voilierpickkit.ps1 : lignes 89620 a 90132
+build_mandelkraft_voilierplankkit.ps1 : lignes 90134 a 90646
+build_mandelkraft_voiliersealkit.ps1 : lignes 90648 a 91160
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -81462,6 +81462,28 @@ func _t_visionrefresh_run(args: Dictionary) -> Dictionary:
 
 const ACTIONS: Array = ["visionrefresh_run", "visionrefresh_export", "visionrefresh_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"visionrefresh_run": "_t_visionrefresh_run", "visionrefresh_export": "_t_visionrefresh_export", "visionrefresh_import": "_t_visionrefresh_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+
+var journal: Array = []
+
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
 
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}

@@ -84,6 +84,9 @@ class MetierBasen:
 		return "basen pret : bases 2 a 36, chiffres 0-9 et A-Z, aides binaire et hexa"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierBasen : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

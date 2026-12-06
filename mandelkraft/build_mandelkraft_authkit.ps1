@@ -89,6 +89,9 @@ class MetierAuth:
 		return "auth : pin defini, essais " + str(essais)
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierAuth : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

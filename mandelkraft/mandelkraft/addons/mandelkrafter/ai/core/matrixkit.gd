@@ -136,6 +136,9 @@ class MetierMatriceTool:
 		return "matrices pret : identite, somme, produit, transposee, determinant 2x2 et 3x3, trace"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierMatriceTool : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

@@ -129,6 +129,9 @@ class MetierDateMath:
 		return "dates pret : annees 1970 a 9999, jours depuis l epoch, ecart, jour de semaine"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierDateMath : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

@@ -92,101 +92,101 @@ build_mandelkraft_statdrillkit.ps1 : lignes 39790 a 40379
 build_mandelkraft_statekit.ps1 : lignes 40381 a 40651
 build_mandelkraft_staticdepkit.ps1 : lignes 40653 a 40850
 build_mandelkraft_statmath.ps1 : lignes 40852 a 41055
-build_mandelkraft_statscenterkit.ps1 : lignes 41057 a 41400
-build_mandelkraft_statusbarkit.ps1 : lignes 41402 a 41625
-build_mandelkraft_stdoutparsekit.ps1 : lignes 41627 a 42013
-build_mandelkraft_stealkit.ps1 : lignes 42015 a 42333
-build_mandelkraft_stemmerkit.ps1 : lignes 42335 a 42721
-build_mandelkraft_stepdebugkit.ps1 : lignes 42723 a 43113
-build_mandelkraft_stepguardkit.ps1 : lignes 43115 a 43977
-build_mandelkraft_steplimitkit.ps1 : lignes 43979 a 44412
-build_mandelkraft_steprankkit.ps1 : lignes 44414 a 45013
-build_mandelkraft_stepverifkit.ps1 : lignes 45015 a 45847
-build_mandelkraft_stewarchkit.ps1 : lignes 45849 a 46282
-build_mandelkraft_stewardcalkit.ps1 : lignes 46284 a 46678
-build_mandelkraft_stewarddimkit.ps1 : lignes 46680 a 47279
-build_mandelkraft_stewardfairkit.ps1 : lignes 47281 a 47714
-build_mandelkraft_stewardkit.ps1 : lignes 47716 a 48528
-build_mandelkraft_stewardpulsekit.ps1 : lignes 48530 a 48963
-build_mandelkraft_stewardringkit.ps1 : lignes 48965 a 49398
-build_mandelkraft_stickyheadkit.ps1 : lignes 49400 a 49942
-build_mandelkraft_stopseqkit.ps1 : lignes 49944 a 50245
-build_mandelkraft_stopwatchkit.ps1 : lignes 50247 a 50633
-build_mandelkraft_storemetakit.ps1 : lignes 50635 a 51028
-build_mandelkraft_storepitchkit.ps1 : lignes 51030 a 51423
-build_mandelkraft_stratkit.ps1 : lignes 51425 a 51718
-build_mandelkraft_streakkit.ps1 : lignes 51720 a 52097
-build_mandelkraft_streamcurlkit.ps1 : lignes 52099 a 52532
-build_mandelkraft_streamdrillkit.ps1 : lignes 52534 a 52967
-build_mandelkraft_streameddykit.ps1 : lignes 52969 a 53402
-build_mandelkraft_streamfoamkit.ps1 : lignes 53404 a 53837
-build_mandelkraft_streamguardkit.ps1 : lignes 53839 a 54229
-build_mandelkraft_streamjetkit.ps1 : lignes 54231 a 54664
-build_mandelkraft_streamlifekit.ps1 : lignes 54666 a 55099
-build_mandelkraft_streamloadkit.ps1 : lignes 55101 a 55529
-build_mandelkraft_streamparsekit.ps1 : lignes 55531 a 55798
-build_mandelkraft_streamresumekit.ps1 : lignes 55800 a 56186
-build_mandelkraft_streamspraykit.ps1 : lignes 56188 a 56621
-build_mandelkraft_streamsurgekit.ps1 : lignes 56623 a 57056
-build_mandelkraft_streamtapkit.ps1 : lignes 57058 a 57491
-build_mandelkraft_streamtidekit.ps1 : lignes 57493 a 57926
-build_mandelkraft_streamwavekit.ps1 : lignes 57928 a 58361
-build_mandelkraft_stressbeltkit.ps1 : lignes 58363 a 58796
-build_mandelkraft_strpoolkit.ps1 : lignes 58798 a 59184
-build_mandelkraft_structuredoutkit.ps1 : lignes 59186 a 59483
-build_mandelkraft_strumbracekit.ps1 : lignes 59485 a 59918
-build_mandelkraft_strumdrillkit.ps1 : lignes 59920 a 60353
-build_mandelkraft_strumfretkit.ps1 : lignes 60355 a 60788
-build_mandelkraft_strumhushkit.ps1 : lignes 60790 a 61223
-build_mandelkraft_strumpluckkit.ps1 : lignes 61225 a 61658
-build_mandelkraft_strumpurrkit.ps1 : lignes 61660 a 62093
-build_mandelkraft_strumrosetkit.ps1 : lignes 62095 a 62528
-build_mandelkraft_strumslackkit.ps1 : lignes 62530 a 62963
-build_mandelkraft_strumtinekit.ps1 : lignes 62965 a 63398
-build_mandelkraft_strumwavkit.ps1 : lignes 63400 a 63833
-build_mandelkraft_stuckmeterkit.ps1 : lignes 63835 a 64268
-build_mandelkraft_studio_studiodrillkit.ps1 : lignes 64270 a 64778
-build_mandelkraft_studio_studiofoldkit.ps1 : lignes 64780 a 65288
-build_mandelkraft_studio_studiogatekit.ps1 : lignes 65290 a 65798
-build_mandelkraft_studio_studioguardkit.ps1 : lignes 65800 a 66308
-build_mandelkraft_studio_studioledgerkit.ps1 : lignes 66310 a 66818
-build_mandelkraft_studio_studiologkit.ps1 : lignes 66820 a 67328
-build_mandelkraft_studio_studiomarkkit.ps1 : lignes 67330 a 67838
-build_mandelkraft_studio_studiopickkit.ps1 : lignes 67840 a 68348
-build_mandelkraft_studio_studioplankkit.ps1 : lignes 68350 a 68858
-build_mandelkraft_studio_studiosealkit.ps1 : lignes 68860 a 69368
-build_mandelkraft_styledrillkit.ps1 : lignes 69370 a 69760
-build_mandelkraft_stylefixkit.ps1 : lignes 69762 a 70025
-build_mandelkraft_stylelintkit.ps1 : lignes 70027 a 70459
-build_mandelkraft_styletunekit.ps1 : lignes 70461 a 70855
-build_mandelkraft_subgoalkit.ps1 : lignes 70857 a 71677
-build_mandelkraft_subtaskkit.ps1 : lignes 71679 a 72105
-build_mandelkraft_subtitlekit.ps1 : lignes 72107 a 72919
-build_mandelkraft_successionkit.ps1 : lignes 72921 a 73791
-build_mandelkraft_successpatternkit.ps1 : lignes 73793 a 74163
-build_mandelkraft_sucre_sucredrillkit.ps1 : lignes 74165 a 74673
-build_mandelkraft_sucre_sucrefoldkit.ps1 : lignes 74675 a 75183
-build_mandelkraft_sucre_sucregatekit.ps1 : lignes 75185 a 75693
-build_mandelkraft_sucre_sucreguardkit.ps1 : lignes 75695 a 76203
-build_mandelkraft_sucre_sucreledgerkit.ps1 : lignes 76205 a 76713
-build_mandelkraft_sucre_sucrelogkit.ps1 : lignes 76715 a 77223
-build_mandelkraft_sucre_sucremarkkit.ps1 : lignes 77225 a 77733
-build_mandelkraft_sucre_sucrepickkit.ps1 : lignes 77735 a 78243
-build_mandelkraft_sucre_sucreplankkit.ps1 : lignes 78245 a 78753
-build_mandelkraft_sucre_sucresealkit.ps1 : lignes 78755 a 79263
-build_mandelkraft_sucrier_sucrierdrillkit.ps1 : lignes 79265 a 79773
-build_mandelkraft_sucrier_sucrierguardkit.ps1 : lignes 79775 a 80283
-build_mandelkraft_sucrier_sucrierledgerkit.ps1 : lignes 80285 a 80793
-build_mandelkraft_sucrier_sucriermarkkit.ps1 : lignes 80795 a 81303
-build_mandelkraft_sucrier_sucrierplankkit.ps1 : lignes 81305 a 81813
-build_mandelkraft_sucrier_sucriersealkit.ps1 : lignes 81815 a 82323
-build_mandelkraft_suggauditkit.ps1 : lignes 82325 a 82758
-build_mandelkraft_suggbudgetkit.ps1 : lignes 82760 a 83193
-build_mandelkraft_suggcachekit.ps1 : lignes 83195 a 83628
-build_mandelkraft_suggdrillkit.ps1 : lignes 83630 a 84063
-build_mandelkraft_suggfeelkit.ps1 : lignes 84065 a 84498
-build_mandelkraft_sugglintkit.ps1 : lignes 84500 a 84933
-build_mandelkraft_suggmapkit.ps1 : lignes 84935 a 85368
+build_mandelkraft_statscenterkit.ps1 : lignes 41057 a 41422
+build_mandelkraft_statusbarkit.ps1 : lignes 41424 a 41647
+build_mandelkraft_stdoutparsekit.ps1 : lignes 41649 a 42035
+build_mandelkraft_stealkit.ps1 : lignes 42037 a 42355
+build_mandelkraft_stemmerkit.ps1 : lignes 42357 a 42743
+build_mandelkraft_stepdebugkit.ps1 : lignes 42745 a 43135
+build_mandelkraft_stepguardkit.ps1 : lignes 43137 a 43999
+build_mandelkraft_steplimitkit.ps1 : lignes 44001 a 44434
+build_mandelkraft_steprankkit.ps1 : lignes 44436 a 45035
+build_mandelkraft_stepverifkit.ps1 : lignes 45037 a 45869
+build_mandelkraft_stewarchkit.ps1 : lignes 45871 a 46304
+build_mandelkraft_stewardcalkit.ps1 : lignes 46306 a 46700
+build_mandelkraft_stewarddimkit.ps1 : lignes 46702 a 47301
+build_mandelkraft_stewardfairkit.ps1 : lignes 47303 a 47736
+build_mandelkraft_stewardkit.ps1 : lignes 47738 a 48550
+build_mandelkraft_stewardpulsekit.ps1 : lignes 48552 a 48985
+build_mandelkraft_stewardringkit.ps1 : lignes 48987 a 49420
+build_mandelkraft_stickyheadkit.ps1 : lignes 49422 a 49964
+build_mandelkraft_stopseqkit.ps1 : lignes 49966 a 50267
+build_mandelkraft_stopwatchkit.ps1 : lignes 50269 a 50655
+build_mandelkraft_storemetakit.ps1 : lignes 50657 a 51050
+build_mandelkraft_storepitchkit.ps1 : lignes 51052 a 51445
+build_mandelkraft_stratkit.ps1 : lignes 51447 a 51740
+build_mandelkraft_streakkit.ps1 : lignes 51742 a 52141
+build_mandelkraft_streamcurlkit.ps1 : lignes 52143 a 52576
+build_mandelkraft_streamdrillkit.ps1 : lignes 52578 a 53011
+build_mandelkraft_streameddykit.ps1 : lignes 53013 a 53446
+build_mandelkraft_streamfoamkit.ps1 : lignes 53448 a 53881
+build_mandelkraft_streamguardkit.ps1 : lignes 53883 a 54273
+build_mandelkraft_streamjetkit.ps1 : lignes 54275 a 54708
+build_mandelkraft_streamlifekit.ps1 : lignes 54710 a 55143
+build_mandelkraft_streamloadkit.ps1 : lignes 55145 a 55573
+build_mandelkraft_streamparsekit.ps1 : lignes 55575 a 55842
+build_mandelkraft_streamresumekit.ps1 : lignes 55844 a 56230
+build_mandelkraft_streamspraykit.ps1 : lignes 56232 a 56665
+build_mandelkraft_streamsurgekit.ps1 : lignes 56667 a 57100
+build_mandelkraft_streamtapkit.ps1 : lignes 57102 a 57535
+build_mandelkraft_streamtidekit.ps1 : lignes 57537 a 57970
+build_mandelkraft_streamwavekit.ps1 : lignes 57972 a 58405
+build_mandelkraft_stressbeltkit.ps1 : lignes 58407 a 58840
+build_mandelkraft_strpoolkit.ps1 : lignes 58842 a 59228
+build_mandelkraft_structuredoutkit.ps1 : lignes 59230 a 59527
+build_mandelkraft_strumbracekit.ps1 : lignes 59529 a 59962
+build_mandelkraft_strumdrillkit.ps1 : lignes 59964 a 60397
+build_mandelkraft_strumfretkit.ps1 : lignes 60399 a 60832
+build_mandelkraft_strumhushkit.ps1 : lignes 60834 a 61267
+build_mandelkraft_strumpluckkit.ps1 : lignes 61269 a 61702
+build_mandelkraft_strumpurrkit.ps1 : lignes 61704 a 62137
+build_mandelkraft_strumrosetkit.ps1 : lignes 62139 a 62572
+build_mandelkraft_strumslackkit.ps1 : lignes 62574 a 63007
+build_mandelkraft_strumtinekit.ps1 : lignes 63009 a 63442
+build_mandelkraft_strumwavkit.ps1 : lignes 63444 a 63877
+build_mandelkraft_stuckmeterkit.ps1 : lignes 63879 a 64312
+build_mandelkraft_studio_studiodrillkit.ps1 : lignes 64314 a 64822
+build_mandelkraft_studio_studiofoldkit.ps1 : lignes 64824 a 65332
+build_mandelkraft_studio_studiogatekit.ps1 : lignes 65334 a 65842
+build_mandelkraft_studio_studioguardkit.ps1 : lignes 65844 a 66352
+build_mandelkraft_studio_studioledgerkit.ps1 : lignes 66354 a 66862
+build_mandelkraft_studio_studiologkit.ps1 : lignes 66864 a 67372
+build_mandelkraft_studio_studiomarkkit.ps1 : lignes 67374 a 67882
+build_mandelkraft_studio_studiopickkit.ps1 : lignes 67884 a 68392
+build_mandelkraft_studio_studioplankkit.ps1 : lignes 68394 a 68902
+build_mandelkraft_studio_studiosealkit.ps1 : lignes 68904 a 69412
+build_mandelkraft_styledrillkit.ps1 : lignes 69414 a 69804
+build_mandelkraft_stylefixkit.ps1 : lignes 69806 a 70069
+build_mandelkraft_stylelintkit.ps1 : lignes 70071 a 70503
+build_mandelkraft_styletunekit.ps1 : lignes 70505 a 70899
+build_mandelkraft_subgoalkit.ps1 : lignes 70901 a 71721
+build_mandelkraft_subtaskkit.ps1 : lignes 71723 a 72149
+build_mandelkraft_subtitlekit.ps1 : lignes 72151 a 72963
+build_mandelkraft_successionkit.ps1 : lignes 72965 a 73835
+build_mandelkraft_successpatternkit.ps1 : lignes 73837 a 74229
+build_mandelkraft_sucre_sucredrillkit.ps1 : lignes 74231 a 74739
+build_mandelkraft_sucre_sucrefoldkit.ps1 : lignes 74741 a 75249
+build_mandelkraft_sucre_sucregatekit.ps1 : lignes 75251 a 75759
+build_mandelkraft_sucre_sucreguardkit.ps1 : lignes 75761 a 76269
+build_mandelkraft_sucre_sucreledgerkit.ps1 : lignes 76271 a 76779
+build_mandelkraft_sucre_sucrelogkit.ps1 : lignes 76781 a 77289
+build_mandelkraft_sucre_sucremarkkit.ps1 : lignes 77291 a 77799
+build_mandelkraft_sucre_sucrepickkit.ps1 : lignes 77801 a 78309
+build_mandelkraft_sucre_sucreplankkit.ps1 : lignes 78311 a 78819
+build_mandelkraft_sucre_sucresealkit.ps1 : lignes 78821 a 79329
+build_mandelkraft_sucrier_sucrierdrillkit.ps1 : lignes 79331 a 79839
+build_mandelkraft_sucrier_sucrierguardkit.ps1 : lignes 79841 a 80349
+build_mandelkraft_sucrier_sucrierledgerkit.ps1 : lignes 80351 a 80859
+build_mandelkraft_sucrier_sucriermarkkit.ps1 : lignes 80861 a 81369
+build_mandelkraft_sucrier_sucrierplankkit.ps1 : lignes 81371 a 81879
+build_mandelkraft_sucrier_sucriersealkit.ps1 : lignes 81881 a 82389
+build_mandelkraft_suggauditkit.ps1 : lignes 82391 a 82824
+build_mandelkraft_suggbudgetkit.ps1 : lignes 82826 a 83259
+build_mandelkraft_suggcachekit.ps1 : lignes 83261 a 83694
+build_mandelkraft_suggdrillkit.ps1 : lignes 83696 a 84129
+build_mandelkraft_suggfeelkit.ps1 : lignes 84131 a 84564
+build_mandelkraft_sugglintkit.ps1 : lignes 84566 a 84999
+build_mandelkraft_suggmapkit.ps1 : lignes 85001 a 85434
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -41153,6 +41153,28 @@ func _t_statscenter_show(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["statscenter_show", "statscenter_record", "statscenter_export", "statscenter_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"statscenter_show": "_t_statscenter_show", "statscenter_record": "_t_statscenter_record", "statscenter_export": "_t_statscenter_export", "statscenter_import": "_t_statscenter_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
+var journal: Array = []
+
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
+
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -51827,6 +51849,28 @@ func _t_streak_reset(args: Dictionary) -> Dictionary:
 
 const ACTIONS: Array = ["streak_record", "streak_report", "streak_reset", "streak_export", "streak_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"streak_record": "_t_streak_record", "streak_report": "_t_streak_report", "streak_reset": "_t_streak_reset", "streak_export": "_t_streak_export", "streak_import": "_t_streak_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+
+var journal: Array = []
+
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
 
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
@@ -73908,6 +73952,28 @@ func _t_successpattern_list(args: Dictionary) -> Dictionary:
 
 const ACTIONS: Array = ["successpattern_record", "successpattern_scan", "successpattern_list", "successpattern_export", "successpattern_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"successpattern_record": "_t_successpattern_record", "successpattern_scan": "_t_successpattern_scan", "successpattern_list": "_t_successpattern_list", "successpattern_export": "_t_successpattern_export", "successpattern_import": "_t_successpattern_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
+
+var journal: Array = []
+
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
 
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}

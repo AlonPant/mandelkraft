@@ -200,6 +200,9 @@ class MetierBinser:
 		return {"ok": true, "erreur": "", "etat": etat, "checksum": checksum(tampon)}
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierBinser : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

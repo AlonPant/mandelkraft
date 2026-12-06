@@ -198,6 +198,9 @@ class MetierBlackboard:
 		return "tableau noir : " + str(compter()) + " cle(s) / " + str(cles.size()) + " emplacements, " + str(ecritures) + " ecriture(s)"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierBlackboard : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

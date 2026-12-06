@@ -118,6 +118,9 @@ class MetierIpTool:
 		return "ipv4 pret : validation, entier 32 bits, masque cidr, reseaux, plages privees"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierIpTool : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

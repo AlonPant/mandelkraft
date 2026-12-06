@@ -282,6 +282,9 @@ class MetierLruCacheFlat:
 		return "cache lru : " + str(utilise) + " / " + str(capacite) + " slot(s), touches " + str(touches) + ", manques " + str(manques) + ", taux " + String.num(taux_touche() * 100.0, 1) + " %"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierLruCacheFlat : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

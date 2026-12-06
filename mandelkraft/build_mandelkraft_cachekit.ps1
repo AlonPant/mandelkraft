@@ -236,6 +236,10 @@ class MetierCache:
 		return meilleure
 
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = list_cles()
+		return {"ok": true, "resultat": v, "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

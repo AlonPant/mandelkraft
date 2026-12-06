@@ -135,6 +135,9 @@ class MetierArena:
 		return "arene : " + str(pointeur) + " / " + str(bloc.size()) + " floats occupes (" + str(snappedf(taux() * 100.0, 0.1)) + " %), " + str(allocations) + " allocation(s)"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierArena : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
