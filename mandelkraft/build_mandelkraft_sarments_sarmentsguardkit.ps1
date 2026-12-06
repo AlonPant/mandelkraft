@@ -488,7 +488,7 @@ function Verifier-MonoKraft {
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if ($DefautsMono.Count -gt 0) {
+if ($null -ne $DefautsMono -and @($DefautsMono).Count -gt 0) {
 	Write-Host ("verification KO kit 26198 : " + ($DefautsMono -join ", "))
 	exit 1
 }

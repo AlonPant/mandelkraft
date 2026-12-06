@@ -88,6 +88,20 @@ filtrer tout nouveau prefixe contre l ensemble des prefixes et noms de kits deja
   - Chaine `V-1` : les volets 72 a 171 portaient la chaine litterale `V-1` dans l intro, les regles
     et les dependances (4 occurrences par fichier, 199 fichiers, 995 occurrences). Remplacee par le
     numero reel `N-1` partout ; les volets 172 et suivants portaient deja le numero correct.
+  - Marqueurs de conflit git dans 129 monolithes (commit de fusion `57578598a`) : les monolithes
+    nouveaux de main (volets 262-263, familles rente a viande) ont ete commits avec des blocs
+    `<<<<<<<<` / `========` / `>>>>>>>>` incrustes (marqueurs a 8 caracteres), le cote HEAD citant un
+    fichier etranger (`addons/mandelkrafter/ai/kits/echeveau/echeveauledger.gd`). Contenu correct
+    restaure depuis le parent main de la fusion (`683f46ec5`), blocs re-injectes dans les parts,
+    resumes internes et index global resynchronises. PIEGE A NE PAS REPRODUIRE : lors d une fusion,
+    ne jamais committer un fichier qui contient encore un marqueur de conflit ; verifier par
+    `grep -l '^<<<<<<<' mandelkraft/` avant tout commit.
+  - Garde de verification `if ($DefautsMono.Count -gt 0)` incompatible `Set-StrictMode -Version
+    Latest` (132 monolithes) : quand `Verifier-MonoKraft` retourne 0 defaut, `return @()` se deploie
+    en `$null` et `.Count` leve `PropertyNotFoundException` (idem sur un defaut unique retourne en
+    scalaire). Corrige en `if ($null -ne $DefautsMono -and @($DefautsMono).Count -gt 0)`. PIEGE :
+    toute garde `.Count` sur le retour d une fonction doit etre protegee ainsi sous StrictMode.
+    Installation complete re-jouee ensuite avec `-Reprendre` jusqu a 0 echec.
 - Ancien etat du cluster 80/81/82 (avant resync, conserve pour memoire) : le bloc Createur et les
   themes de lots du volet 80 listaient `hocheton` (famille sans kits) et omettaient `moulage` ; le
   volet 81 etait decale d une famille ; les ancres du volet 82 suivaient l ordre Createur du volet 81
