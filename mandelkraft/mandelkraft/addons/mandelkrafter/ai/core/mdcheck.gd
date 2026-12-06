@@ -185,6 +185,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var tmp: String = "res://docs/fiches/ancredrill.md"
 func _t_mdcheck_run(args: Dictionary) -> Dictionary:
 	var met: MetierMdcheck = MetierMdcheck.new()
 	var a: Dictionary = {}
@@ -446,3 +447,4 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+

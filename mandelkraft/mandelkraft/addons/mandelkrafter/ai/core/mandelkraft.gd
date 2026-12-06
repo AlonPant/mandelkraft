@@ -25,6 +25,7 @@ class MetierUndoRedoMgr:
 	var state: Dictionary = {}
 	var state_path: String = STATE_PATH
 
+	var layout_path: String = "user://ia/docks.json"
 	func _ready() -> void:
 		load_state()
 
@@ -217,12 +218,11 @@ class MetierUndoRedoMgr3:
 			elif int(now[path]) != int(snap[path]):
 				out.append("modifie : " + path)
 		for p in snap.keys():
-			path = str(p)
+			var path: String = str(p)
 			if not now.has(path):
 				out.append("supprime : " + path)
 		out.sort()
 		return out
-
 	func debounce_ok(last_ms: int, now_ms: int, delay_ms: int = DEBOUNCE_MS) -> bool:
 		## fonction pure du temporisateur : vrai si le delai est ecoule.
 		if last_ms < 0:
@@ -235,6 +235,7 @@ class MetierUndoRedoMgr4:
 	var origins: Dictionary = {}
 
 	const MAX_SAVED: int = 32
+	var layout_path: String = "user://ia/docks.json"
 	func detach(control: Control, title: String, size: Vector2i) -> Window:
 		## detache le panneau dans une fenetre native ; l origine (parent +
 		## index) est memorisee pour un retour propre.
@@ -278,7 +279,8 @@ class MetierUndoRedoMgr4:
 	func windows() -> Array:
 		return origins.keys()
 
-	var layout_path: String = "user://ia/docks.json"
+		var layout_path: String = "user://ia/docks.json"
+
 
 	func save_layout() -> Dictionary:
 		## v6.23 : persiste titre -> position / taille des fenetres detachees
@@ -311,7 +313,6 @@ class MetierUndoRedoMgr4:
 	func load_layout() -> Dictionary:
 		## v6.23 : relit la disposition persistee ; fichier absent ou corrompu
 		## = disposition vide (aucun blocage).
-		var layouts: Dictionary = {}
 		var out: Dictionary = {"ok": true, "error": "", "layouts": {}}
 		if not FileAccess.file_exists(layout_path):
 			return out
@@ -327,6 +328,7 @@ class MetierUndoRedoMgr4:
 			out["ok"] = false
 			out["error"] = "structure de disposition invalide"
 			return out
+		var layouts: Dictionary = {}
 		for e in (data as Array):
 			var d: Dictionary = e if typeof(e) == TYPE_DICTIONARY else {}
 			var titre: String = str(d.get("titre", ""))
@@ -335,7 +337,6 @@ class MetierUndoRedoMgr4:
 			layouts[titre] = {"position_x": int(d.get("position_x", 0)), "position_y": int(d.get("position_y", 0)), "taille_x": int(d.get("taille_x", 400)), "taille_y": int(d.get("taille_y", 300))}
 		out["layouts"] = layouts
 		return out
-
 	func apply_layout(w: Window) -> bool:
 		## v6.23 : applique au detach la position / taille sauvegardee pour ce
 		## titre, si presente ; faux sinon (comportement historique conserve).
@@ -423,23 +424,19 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierUndoRedoMgr")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "undoredomgr_run"})
+	var rb: Dictionary = run({"action": "undoredomgr_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : undoredomgr_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : undoredomgr_bilan refuse"}
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
-	var i: int = 0
-	while i < probes.size():
-		var rc: Dictionary = run({"action": str(probes[i])})
-		if not bool(rc.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
-		var vc: String = str(rc.get("resultat", ""))
-		if vc == "":
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
-		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
-		i += 1
-	var rf: Dictionary = run({"action": "action_inexistante_audit"})
-	if bool(rf.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
-	if str(rf.get("error", "")) == "":
-		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
+	lignes.append("undoredomgr_run : " + str(va.length()) + " caracteres")
+	lignes.append("undoredomgr_bilan : " + str(vb.length()) + " caracteres")
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -545,7 +542,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

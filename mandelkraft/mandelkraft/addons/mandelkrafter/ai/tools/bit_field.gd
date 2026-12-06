@@ -16,6 +16,7 @@ const CHEMIN: String = "user://mandelkraft/bitfieldkit.json"
 var _entrees: Array = []
 var _horloge: int = 0
 
+var _masque: int = 0
 func _init(horloge: int = 0) -> void:
 	if horloge < 0:
 		horloge = 0

@@ -32,7 +32,7 @@ class MetierAssetreport:
 				if not EXCLUS.has(nom) and not nom.begins_with("."):
 					_parcourir(chemin, fichiers)
 			else:
-				fichiers.append({"chemin": chemin, "octets": FileAccess.get_len(chemin) if FileAccess.file_exists(chemin) else 0, "extension": nom.get_extension().to_lower()})
+				fichiers.append({"chemin": chemin, "octets": (FileAccess.open(chemin, FileAccess.READ).get_length() if FileAccess.file_exists(chemin) else 0), "extension": nom.get_extension().to_lower()})
 			nom = dir.get_next()
 		dir.list_dir_end()
 
@@ -151,7 +151,7 @@ class MetierAssetreport2:
 				if nom != ".godot" and nom != ".git" and not nom.begins_with("."):
 					_parcourir(chemin, fichiers)
 			else:
-				fichiers.append({"chemin": chemin, "octets": FileAccess.get_len(chemin) if FileAccess.file_exists(chemin) else 0})
+				fichiers.append({"chemin": chemin, "octets": (FileAccess.open(chemin, FileAccess.READ).get_length() if FileAccess.file_exists(chemin) else 0)})
 			nom = dir.get_next()
 		dir.list_dir_end()
 
@@ -233,6 +233,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var rep: String = "res://addons/mandelkrafter"
 func _t_assetreport_run(args: Dictionary) -> Dictionary:
 	var met: MetierAssetreport = MetierAssetreport.new()
 	var a: Dictionary = {}
@@ -494,3 +495,4 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+

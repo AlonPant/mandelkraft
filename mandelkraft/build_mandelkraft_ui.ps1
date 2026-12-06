@@ -2058,7 +2058,7 @@ func _send() -> void:
 				_log("[plan] module absent : executez build_mandelkraft_schedkit.ps1.")
 			elif parts.size() >= 3 and str(parts[1]).to_lower() == "add":
 				var tb_add: RefCounted = load(tb_path).new()
-				add_res = tb_add.call("add_task", txt.substr(txt.find("add") + 4))
+				var add_res: Dictionary = tb_add.call("add_task", txt.substr(txt.find("add") + 4))
 				if bool(add_res.get("ok", false)):
 					_log("[plan] tache ajoutee (" + str(int(add_res.get("total", 0))) + " au total).")
 				else:
@@ -2157,6 +2157,10 @@ func _send() -> void:
 				for k in st.keys():
 					s_rep += "- " + str(k) + " = " + str(st[k]) + "\n"
 				if st.is_empty():
+					var onglet: String = ""
+					var cur_o: Node = tabs.get_current_tab_control()
+					if cur_o != null:
+						onglet = str(cur_o.name)
 					var etat: Dictionary = {"commande": txt, "onglet": onglet, "horodatage": Time.get_datetime_string_from_system(false, true)}
 					s_rep += "(etat vide)"
 				_show_text_window("etat global (CoreStore)", s_rep)
@@ -2190,7 +2194,7 @@ func _send() -> void:
 			if dock_mgr == null:
 				_log("[detach] module absent : executez build_mandelkraft_mandelkraft.ps1.")
 			else:
-				dw = dock_mgr.call("detach", agent_out.get_parent(), "console detachee", Vector2i(700, 420))
+				var dw: Node = dock_mgr.call("detach", agent_out.get_parent(), "console detachee", Vector2i(700, 420))
 				if dw == null:
 					_log("[detach] impossible (panneau deja detache).")
 				else:
@@ -2824,7 +2828,7 @@ func _send() -> void:
 				for e in cg_items:
 					if cg_n >= 20:
 						break
-					ed = e
+					var ed: Dictionary = e
 					cg_lignes.append("[" + str(ed.get("version", "")) + "] " + str(ed.get("date", "")) + " " + str(ed.get("titre", "")))
 					cg_n += 1
 				_log("[changelog] " + str(cg_items.size()) + " entree(s) affichees.")
@@ -2841,11 +2845,11 @@ func _send() -> void:
 				_show_text_window("export mermaid", str(me_r.get("mermaid", "")))
 		"/backoff":
 			## v6.31 : replis exponentiels (monolithe routerkit, fusion v6.33).
-			bk_u_path = "res://addons/mandelkrafter/ai/net/backoff_policy.gd"
+			var bk_u_path: String = "res://addons/mandelkrafter/ai/net/backoff_policy.gd"
 			if not ResourceLoader.exists(bk_u_path):
 				_log("[backoff] module absent : executez build_mandelkraft_routerkit.ps1.")
 			else:
-				bk_u = load(bk_u_path).new()
+				var bk_u: RefCounted = load(bk_u_path).new()
 				var bk_plan: Array = bk_u.call("plan", 6, 500, 30000)
 				var bk_txt: Array = [str(bk_u.call("report", 6, 500, 30000))]
 				var bk_ligne: String = ""
@@ -2939,7 +2943,7 @@ func _send() -> void:
 			if not ResourceLoader.exists(st_path):
 				_log("[stats] module absent : executez build_mandelkraft_statkit.ps1.")
 			else:
-				st = load(st_path).new()
+				var st: RefCounted = load(st_path).new()
 				if parts.size() >= 4 and parts[1] == "rec":
 					var st_r: Dictionary = st.call("record", str(parts[2]), float(str(parts[3])))
 					if bool(st_r.get("ok", false)):
@@ -3161,11 +3165,11 @@ func _send() -> void:
 				_show_text_window("temps passe par tache", str(tt_u3.call("report")))
 		"/color":
 			## v6.38 : contraste et lisibilite de couleurs (monolithe colorkit).
-			cl_u_path = "res://addons/mandelkrafter/ai/tools/color_tool.gd"
+			var cl_u_path: String = "res://addons/mandelkrafter/ai/tools/color_tool.gd"
 			if not ResourceLoader.exists(cl_u_path):
 				_log("[color] module absent : executez build_mandelkraft_colorkit.ps1.")
 			elif parts.size() >= 3:
-				cl_u = load(cl_u_path).new()
+				var cl_u: RefCounted = load(cl_u_path).new()
 				_log(str(cl_u.call("report", str(parts[1]), str(parts[2]))))
 			else:
 				_log("[color] usage : /color <hex_a> <hex_b> (exemple : /color #ffffff #1a1a2e).")
@@ -3422,7 +3426,7 @@ func _send() -> void:
 				_log("[enet] actif=" + str(bool(eh_e.get("actif", false))) + " serveur=" + str(bool(eh_e.get("serveur", false))) + " pairs=" + str(int(eh_e.get("pairs", 0))))
 		"/chunk":
 			## v6.41 : transfert par blocs base64 (monolithe chunkkit).
-			ck_path = "res://addons/mandelkrafter/ai/tools/chunk_tool.gd"
+			var ck_path: String = "res://addons/mandelkrafter/ai/tools/chunk_tool.gd"
 			if parts.size() < 2:
 				_log("[chunk] usage : /chunk decoupe <texte> | /chunk reassemble <json blocs>.")
 			elif not ResourceLoader.exists(ck_path):
@@ -3463,13 +3467,13 @@ func _send() -> void:
 				_log("[locks] " + str(lk_u.call("summary")))
 		"/ctx":
 			## v6.42 : anti-derive (monolithe contextkit).
-			cc_u_path = "res://addons/mandelkrafter/ai/tools/context_compactor.gd"
+			var cc_u_path: String = "res://addons/mandelkrafter/ai/tools/context_compactor.gd"
 			if parts.size() < 2:
 				_log("[ctx] usage : /ctx <objectif> (compaction anti-derive).")
 			elif not ResourceLoader.exists(cc_u_path):
 				_log("[ctx] module absent : executez build_mandelkraft_contextkit.ps1.")
 			else:
-				cc_u = load(cc_u_path).new()
+				var cc_u: RefCounted = load(cc_u_path).new()
 				_show_text_window("contexte compacte", str(cc_u.call("report", cc_u.call("compacte", " ".join(parts.slice(1)), []))))
 		"/ttsq":
 			## v6.42 : file vocale (monolithe ttsqueuekit).
@@ -3508,11 +3512,11 @@ func _send() -> void:
 				_log("[auth] usage : /auth definir <pin> | /auth verifier <pin> | /auth etat.")
 		"/binds":
 			## v6.43 : raccourcis clavier (monolithe keybindkit).
-			kb_u_path = "res://addons/mandelkrafter/ai/core/keybinds.gd"
+			var kb_u_path: String = "res://addons/mandelkrafter/ai/core/keybinds.gd"
 			if not ResourceLoader.exists(kb_u_path):
 				_log("[binds] module absent : executez build_mandelkraft_keybindkit.ps1.")
 			elif parts.size() >= 4 and parts[1] == "definir":
-				kb_u = load(kb_u_path).new()
+				var kb_u: RefCounted = load(kb_u_path).new()
 				var kb_ur: Dictionary = kb_u.call("definir", parts[2], parts[3])
 				_log("[binds] " + str(kb_ur.get("erreur", "")))
 			else:
@@ -3768,9 +3772,11 @@ func _send() -> void:
 				var sm: RefCounted = load(sm_path).new()
 				var sub_s: String = str(parts[1]).to_lower()
 				if sub_s == "save":
+					var onglet: String = ""
 					var cur_s: Node = tabs.get_current_tab_control()
 					if cur_s != null:
 						onglet = str(cur_s.name)
+					var etat: Dictionary = {"onglet": onglet, "horodatage": Time.get_datetime_string_from_system(false, true)}
 					var sres: Dictionary = sm.call("save_session", etat)
 					if bool(sres.get("ok", false)):
 						_log("[session] etat sauvegarde dans user://session_state.json.")

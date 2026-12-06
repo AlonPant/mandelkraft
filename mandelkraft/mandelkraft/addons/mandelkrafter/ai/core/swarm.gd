@@ -13,6 +13,7 @@ var journal: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var taches: Array = []
 var roles: Array = ["planificateur", "executant", "verificateur"]
+var journal: Array = []
 func _t_swarm_start(args: Dictionary) -> Dictionary:
 	var liste: String = str(args.get("taches", "")).strip_edges()
 	if liste == "":
@@ -67,6 +68,10 @@ func run(args: Dictionary) -> Dictionary:
 	else:
 		_journaliser("refus " + action)
 	return r
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func rapport() -> String:
 	var lignes: Array = []
 	lignes.append("Swarm v6-63")
@@ -127,3 +132,4 @@ func self_test() -> String:
 	var r2: Dictionary = run({"action": "action_inexistante"})
 	if bool(r2.get("ok", true)): return "action inconnue acceptee"
 	return ""
+

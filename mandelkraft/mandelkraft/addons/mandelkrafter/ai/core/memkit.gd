@@ -492,10 +492,10 @@ class MetierMemSearch5:
 			memory_loaded.emit(key, false)
 			return {}
 		var root: Dictionary = {}
-		var data: Dictionary = {}
 		var parsed: Variant = json.data
 		if parsed is Dictionary:
 			root = parsed
+		var data: Dictionary = {}
 		var content_val: Variant = root.get("content", {})
 		if content_val is Dictionary:
 			data = content_val
@@ -680,7 +680,7 @@ func _t_memsearch_run(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	var r: Dictionary = met.run(a)
+	var r: Dictionary = met.run(null, str(a.get("query", "")), int(a.get("limit", 5)))
 	if bool(r.get("ok", false)):
 		entrees.append("memsearch_run : ok")
 	var rep: String = str(r.get("resultat", ""))
@@ -703,7 +703,7 @@ func _t_memsearch_bilan(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	var r: Dictionary = met.run(a)
+	var r: Dictionary = met.run(null, str(a.get("query", "")), int(a.get("limit", 5)))
 	if bool(r.get("ok", false)):
 		entrees.append("memsearch_bilan : ok")
 	var rep: String = str(r.get("resultat", ""))
@@ -923,3 +923,4 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+

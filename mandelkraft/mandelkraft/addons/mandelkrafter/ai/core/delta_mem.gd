@@ -27,7 +27,7 @@ func _est_etat_valide(etat: Dictionary) -> bool:
 		if valeur is String:
 			if (valeur as String).length() > PLAFOND_VALEUR:
 				return false
-		elif not (valeur is int) and not (valeur is float) and not (valeur is bool) and (valeur == null):
+		elif not (valeur is int) and not (valeur is float) and not (valeur is bool) and not (valeur == null):
 			return false
 	return true
 

@@ -386,7 +386,7 @@ func _t_liveops_run(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	var r: Dictionary = met.run(a)
+	var r: Dictionary = met.run(a.get("ops", []) as Array, {} as Dictionary)
 	if bool(r.get("ok", false)):
 		entrees.append("liveops_run : ok")
 	var rep: String = str(r.get("resultat", ""))
@@ -409,7 +409,7 @@ func _t_liveops_bilan(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	var r: Dictionary = met.run(a)
+	var r: Dictionary = met.run(a.get("ops", []) as Array, {} as Dictionary)
 	if bool(r.get("ok", false)):
 		entrees.append("liveops_bilan : ok")
 	var rep: String = str(r.get("resultat", ""))
@@ -629,3 +629,4 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+

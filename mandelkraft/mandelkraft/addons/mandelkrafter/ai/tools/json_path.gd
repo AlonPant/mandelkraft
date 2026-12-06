@@ -54,17 +54,17 @@ func _t_jsonpath_query(args: Dictionary) -> Dictionary:
 			match str(etape["type"]):
 				"cle":
 					if c is Dictionary and (c as Dictionary).has(str(etape["valeur"])):
-					suivants.append((c as Dictionary)[str(etape["valeur"])])
+						suivants.append((c as Dictionary)[str(etape["valeur"])])
 				"indice":
 					if c is Array and int(etape["valeur"]) < (c as Array).size():
-					suivants.append((c as Array)[int(etape["valeur"])])
+						suivants.append((c as Array)[int(etape["valeur"])])
 				"joker":
 					if c is Dictionary:
-					for v: Variant in (c as Dictionary).values():
-					suivants.append(v)
+						for v: Variant in (c as Dictionary).values():
+							suivants.append(v)
 					elif c is Array:
-					for v: Variant in (c as Array):
-					suivants.append(v)
+						for v: Variant in (c as Array):
+							suivants.append(v)
 		courants = suivants
 		if courants.is_empty():
 			break
@@ -219,3 +219,4 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+

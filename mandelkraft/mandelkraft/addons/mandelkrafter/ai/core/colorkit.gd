@@ -378,7 +378,7 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_color_run(args: Dictionary) -> Dictionary:
-	var met: MetierColor = MetierColorKit.new()
+	var met: MetierColor = MetierColor.new()
 	var a: Dictionary = {}
 	var defauts: Dictionary = {"couleur1": "#000000", "couleur2": "#ffffff"}
 	var cles: Array = ["couleur1", "couleur2"]
@@ -638,3 +638,4 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+

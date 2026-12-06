@@ -1246,10 +1246,10 @@ class MetierAgentcore:
 				return "OK: rapport des benchmarks :\n" + str(bs2.call("report"))
 			"theme_list":
 				## v6.22 : liste les themes disponibles (module themekit).
-				tm_path = "res://addons/mandelkrafter/ai/ui/theme_manager.gd"
+				var tm_path: String = "res://addons/mandelkrafter/ai/ui/theme_manager.gd"
 				if not ResourceLoader.exists(tm_path):
 					return "ERROR: module themekit absent (executez build_mandelkraft_themekit.ps1)."
-				tm = load(tm_path).call("shared")
+				var tm: RefCounted = load(tm_path).call("shared")
 				var noms_tm: Array = tm.call("list_themes")
 				return "OK: themes disponibles : " + ", ".join(noms_tm)
 			"doc_extract":
@@ -1444,7 +1444,7 @@ class MetierAgentcore:
 				return "OK: " + str(hs_versions.size()) + " version(s) : " + ", ".join(hs_lignes) + " ; TOOL history_restore chemin= horodatage= pour restituer"
 			"history_restore":
 				## v6.26 : restitue le contenu d une version SANS ecrire (historykit).
-				hr_path = "res://addons/mandelkrafter/ai/tools/history_store.gd"
+				var hr_path: String = "res://addons/mandelkrafter/ai/tools/history_store.gd"
 				if not ResourceLoader.exists(hr_path):
 					return "ERROR: module historykit absent (executez build_mandelkraft_historykit.ps1)."
 				var hr_mod: RefCounted = load(hr_path).new()
@@ -1458,7 +1458,7 @@ class MetierAgentcore:
 				return "OK: contenu de la version (a reinjecter via write_file si besoin) :\n" + str(hr_r.get("contenu", ""))
 			"csv_parse":
 				## v6.26 : analyse CSV machine a etats (module csvkit).
-				ck_path = "res://addons/mandelkrafter/ai/tools/csv_kit.gd"
+				var ck_path: String = "res://addons/mandelkrafter/ai/tools/csv_kit.gd"
 				if not ResourceLoader.exists(ck_path):
 					return "ERROR: module csvkit absent (executez build_mandelkraft_csvkit.ps1)."
 				var ck_mod: RefCounted = load(ck_path).new()
@@ -1544,7 +1544,7 @@ class MetierAgentcore:
 				return "OK: " + str(bm2_items.size()) + " signet(s) :\n" + "\n".join(bm2_lignes)
 			"bookmark_search":
 				## v6.26 : recherche dans les notes de signets (bookmarkkit).
-				bs_path = "res://addons/mandelkrafter/ai/core/bookmark_store.gd"
+				var bs_path: String = "res://addons/mandelkrafter/ai/core/bookmark_store.gd"
 				if not ResourceLoader.exists(bs_path):
 					return "ERROR: module bookmarkkit absent (executez build_mandelkraft_promptkit.ps1)."
 				var bs_mod: RefCounted = load(bs_path).new()
@@ -1571,7 +1571,7 @@ class MetierAgentcore:
 					return "OK: aucun evenement enregistre."
 				var ms_lignes: Array = []
 				for e in ms_top:
-					ed = e as Dictionary
+					var ed: Dictionary = e as Dictionary
 					ms_lignes.append(str(ed.get("evenement", "")) + " : " + str(int(ed.get("compte", 0))))
 				return "OK: metriques d activite (top 10) :\n" + "\n".join(ms_lignes)
 			"schema_check":
@@ -1629,7 +1629,7 @@ class MetierAgentcore:
 				return "OK: nouvel etat : " + str(ft_mod.call("state")) + " ; " + str(ft_mod.call("report"))
 			"build_presets":
 				## v6.27 : liste des presets d export (module buildkit).
-				bp_path = "res://addons/mandelkrafter/ai/tools/export_runner.gd"
+				var bp_path: String = "res://addons/mandelkrafter/ai/tools/export_runner.gd"
 				if not ResourceLoader.exists(bp_path):
 					return "ERROR: module buildkit absent (executez build_mandelkraft_buildkit.ps1)."
 				var bp_mod: RefCounted = load(bp_path).new()
@@ -1907,7 +1907,7 @@ class MetierAgentcore:
 					return "OK: presse-papiers vide pour ce filtre ; " + str(cl2_mod.call("report"))
 				var cl2_txt: Array = []
 				for e in cl2_items:
-					ed = e
+					var ed: Dictionary = e
 					cl2_txt.append("#" + str(int(ed.get("id", 0))) + " " + str(ed.get("texte", "")).substr(0, 120))
 				return "OK: " + str(cl2_items.size()) + " bloc(s) ; " + " | ".join(cl2_txt)
 			"changelog_add":
@@ -1943,7 +1943,7 @@ class MetierAgentcore:
 				for e in cg2_items:
 					if cg2_n >= 10:
 						break
-					ed = e
+					var ed: Dictionary = e
 					cg2_txt.append("[" + str(ed.get("version", "")) + "] " + str(ed.get("date", "")) + " " + str(ed.get("titre", "")))
 					cg2_n += 1
 				return "OK: " + str(cg2_items.size()) + " entree(s) (10 premieres) ; " + " | ".join(cg2_txt)
@@ -2012,14 +2012,14 @@ class MetierAgentcore:
 				## v6.35 : restauration d un snapshot (module backupkit).
 				var br_nom: String = str(args.get("nom", "mandelkrafter"))
 				var br_stamp: String = str(args.get("stamp", ""))
-				br_dest = str(args.get("dest", "res://"))
-				br_path = "res://addons/mandelkrafter/ai/tools/backup_rotator.gd"
+				var br_dest: String = str(args.get("dest", "res://"))
+				var br_path: String = "res://addons/mandelkrafter/ai/tools/backup_rotator.gd"
 				if br_stamp == "":
 					return "ERROR: backup_restore exige stamp=<horodatage> (voir TOOL backup_list)"
 				if not ResourceLoader.exists(br_path):
 					return "ERROR: module backupkit absent (executez build_mandelkraft_backupkit.ps1)."
-				br_mod = load(br_path).new()
-				br_r = br_mod.call("restore", br_nom, br_stamp, br_dest)
+				var br_mod: RefCounted = load(br_path).new()
+				var br_r: Dictionary = br_mod.call("restore", br_nom, br_stamp, br_dest)
 				if not bool(br_r.get("ok", false)):
 					return "ERROR: " + str(br_r.get("error", ""))
 				return "OK: snapshot " + br_stamp + " restaure vers " + br_dest
@@ -2092,7 +2092,7 @@ class MetierAgentcore:
 				## v6.35 : rendu d un gabarit a variables (module templatekit).
 				var tr_nom: String = str(args.get("nom", ""))
 				var tr_vars: String = str(args.get("vars", ""))
-				tr_path = "res://addons/mandelkrafter/ai/tools/template_store.gd"
+				var tr_path: String = "res://addons/mandelkrafter/ai/tools/template_store.gd"
 				if tr_nom == "":
 					return "ERROR: tpl_render exige nom=<gabarit> [vars=cle1=val1;cle2=val2]"
 				if not ResourceLoader.exists(tr_path):
@@ -2271,12 +2271,12 @@ class MetierAgentcore:
 				## v6.38 : contraste et lisibilite de couleurs (module colorkit).
 				var cl_a: String = str(args.get("hex_a", ""))
 				var cl_b: String = str(args.get("hex_b", ""))
-				cl_path = "res://addons/mandelkrafter/ai/tools/color_tool.gd"
+				var cl_path: String = "res://addons/mandelkrafter/ai/tools/color_tool.gd"
 				if cl_a == "" or cl_b == "":
 					return "ERROR: color_contrast exige hex_a=<hex> hex_b=<hex>"
 				if not ResourceLoader.exists(cl_path):
 					return "ERROR: module colorkit absent (executez build_mandelkraft_colorkit.ps1)."
-				cl_mod = load(cl_path).new()
+				var cl_mod: RefCounted = load(cl_path).new()
 				return "OK: " + str(cl_mod.call("report", cl_a, cl_b))
 			"pass_gen":
 				## v6.38 : jeton deterministe par graine (module passkit).
@@ -2324,7 +2324,7 @@ class MetierAgentcore:
 				var sl_txt: String = str(args.get("texte", ""))
 				var sl_max: int = int(args.get("max_len", 64))
 				var sl_sep: String = str(args.get("sep", "-"))
-				sl_path = "res://addons/mandelkrafter/ai/tools/slug_tool.gd"
+				var sl_path: String = "res://addons/mandelkrafter/ai/tools/slug_tool.gd"
 				if sl_txt == "":
 					return "ERROR: slugify exige texte=<texte>"
 				if not ResourceLoader.exists(sl_path):
@@ -2513,7 +2513,7 @@ class MetierAgentcore:
 				return hq_out
 			"tooltip_set":
 				## v6.41 : infobulle localisee (autoload TooltipDoc, monolithe tooltipkit).
-				tt_path = str(args.get("chemin", ""))
+				var tt_path: String = str(args.get("chemin", ""))
 				var tt_fr: String = str(args.get("fr", ""))
 				var tt_en: String = str(args.get("en", ""))
 				var tt_doc: Node = get_node_or_null("/root/TooltipDoc")
@@ -2526,13 +2526,13 @@ class MetierAgentcore:
 				## v6.41 : verdict du banc headless (module testreportkit).
 				var tr_out: String = str(args.get("sortie", "")).replace("\\n", "\n")
 				var tr_cle: String = str(args.get("cle", "patch_courant"))
-				tr_path = "res://addons/mandelkrafter/ai/tools/test_report.gd"
+				var tr_path: String = "res://addons/mandelkrafter/ai/tools/test_report.gd"
 				if tr_out == "":
 					return "ERROR: test_report exige sortie=<sortie du banc>"
 				if not ResourceLoader.exists(tr_path):
 					return "ERROR: module testreportkit absent (executez build_mandelkraft_testreportkit.ps1)."
-				tr_mod = load(tr_path).new()
-				tr_r = tr_mod.call("parse", tr_out)
+				var tr_mod: RefCounted = load(tr_path).new()
+				var tr_r: Dictionary = tr_mod.call("parse", tr_out)
 				var tr_n: int = tr_mod.call("enregistrer", tr_cle, bool(tr_r.get("ok", false)))
 				var tr_txt: String = str(tr_mod.call("verdict_texte", tr_r))
 				if bool(tr_r.get("ok", false)):
@@ -2610,11 +2610,11 @@ class MetierAgentcore:
 					return "ERROR: context_compact exige objectif=<objectif de la mission>"
 				if not ResourceLoader.exists(cc_mod_path):
 					return "ERROR: module vaultkit absent (executez build_mandelkraft_vaultkit.ps1, qui genere context_compactor)."
-				cc_mod = load(cc_mod_path).new()
+				var cc_mod: RefCounted = load(cc_mod_path).new()
 				var cc_hist_arr: Array = []
 				if cc_hist != "":
 					cc_hist_arr = cc_hist.split("\n")
-				cc_r = cc_mod.call("compacte", cc_obj, cc_hist_arr)
+				var cc_r: Dictionary = cc_mod.call("compacte", cc_obj, cc_hist_arr)
 				if not bool(cc_r.get("ok", false)):
 					return "ERROR: " + str(cc_r.get("erreur", ""))
 				return "OK: " + str(cc_mod.call("report", cc_r)) + "\n" + str(cc_r.get("texte", ""))
@@ -2658,10 +2658,10 @@ class MetierAgentcore:
 				return "OK: " + str(au_mod.call("rapport"))
 			"binds_manage":
 				## v6.43 : raccourcis clavier (module keybindkit).
-				kb2_path = "res://addons/mandelkrafter/ai/core/keybinds.gd"
+				var kb2_path: String = "res://addons/mandelkrafter/ai/core/keybinds.gd"
 				if not ResourceLoader.exists(kb2_path):
 					return "ERROR: module keybindkit absent (executez build_mandelkraft_keybindkit.ps1)."
-				kb2_mod = load(kb2_path).new()
+				var kb2_mod: RefCounted = load(kb2_path).new()
 				var kb2_action: String = str(args.get("action", "liste"))
 				if kb2_action == "definir":
 					var kb2_r: Dictionary = kb2_mod.call("definir", str(args.get("action_cle", "")), str(args.get("raccourci", "")))
@@ -2880,12 +2880,12 @@ class MetierAgentcore:
 				if fs_modele == "" and str(call["block"]) != "":
 					fs_modele = str(call["block"]).replace("\\n", "\n")
 				var fs_evts: String = str(args.get("evenements", "")).replace("\\n", "\n")
-				fs_path = "res://addons/mandelkrafter/ai/tools/fsm_sim.gd"
+				var fs_path: String = "res://addons/mandelkrafter/ai/tools/fsm_sim.gd"
 				if fs_modele == "" or fs_evts == "":
 					return "ERROR: fsm_simulate exige modele=<texte ou bloc> evenements=<evt1,evt2,...>"
 				if not ResourceLoader.exists(fs_path):
 					return "ERROR: module automatakit absent (executez build_mandelkraft_automatakit.ps1)."
-				fs_mod = load(fs_path).new()
+				var fs_mod: RefCounted = load(fs_path).new()
 				var fs_r: Dictionary = fs_mod.call("simule_texte", fs_modele, fs_evts)
 				if not bool(fs_r.get("ok", false)):
 					return "ERROR: " + str(fs_r.get("error", ""))
@@ -2935,7 +2935,6 @@ class MetierAgentcore:
 				return "ERROR: outil inconnu : " + tool
 
 	# --- fin de tache ----------------------------------------------------------------
-
 	func _finish_task(final_result: String) -> void:
 		var id: String = str(active_task.get("id", ""))
 		_disconnect_clients()

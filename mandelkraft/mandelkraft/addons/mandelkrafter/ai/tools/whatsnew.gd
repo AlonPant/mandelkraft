@@ -58,7 +58,7 @@ func run(args: Dictionary) -> Dictionary:
 				return {"ok": false, "error": "aucun changelog trouve dans : " + dossier}
 			var par_version: Dictionary = {}
 			for e_v in tous:
-				ed = e_v
+				var ed: Dictionary = e_v
 				var v: String = str(ed["version"])
 				if not par_version.has(v):
 					par_version[v] = []
@@ -75,7 +75,6 @@ func run(args: Dictionary) -> Dictionary:
 			return {"ok": true, "versions": versions, "entrees": tous, "resultat": "\n".join(lignes_v)}
 		_:
 			return {"ok": false, "error": "action inconnue : " + action + " (fichier, dossier)"}
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()

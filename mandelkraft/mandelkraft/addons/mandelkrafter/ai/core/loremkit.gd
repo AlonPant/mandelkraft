@@ -23,6 +23,7 @@ class MetierLorem:
 	const OBJETS: PackedStringArray = ["noyau", "panneau", "module", "tampon", "relais", "capteur", "verrou", "sonde", "circuit", "reseau"]
 	const ADJ_PHRASE: PackedStringArray = ["Le module", "Cette scene", "Le tampon", "Ce panneau", "La boucle", "Le signal"]
 
+	var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	func run(args: Dictionary) -> Dictionary:
 		var type: String = str(args.get("type", "nom"))
 		var n: int = int(args.get("n", 5))
@@ -403,3 +404,4 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
