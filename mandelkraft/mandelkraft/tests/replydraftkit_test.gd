@@ -17,7 +17,7 @@ func test_replydraft_pick() -> String:
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "replydraft_pick : resultat vide"
 	if not str(r.get("resultat", "")).contains("effet"):
-		return "replydraft_pick : effet absent : " + str(r2.get("resultat", ""))
+		return "replydraft_pick : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: ReplyDraftKit = ReplyDraftKit.new()

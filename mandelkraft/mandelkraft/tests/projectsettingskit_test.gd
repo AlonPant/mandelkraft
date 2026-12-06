@@ -27,46 +27,46 @@ func _preparer() -> void:
 		for f: String in DirAccess.get_files_at(dossier):
 			DirAccess.remove_absolute(dossier + "/" + f)
 
-func _k() -> ProjectSettings:
-	return ProjectSettings.new("user://t_projectsettingskit/etat.json", Callable())
+func _k() -> ProjectSettingsKit:
+	return ProjectSettingsKit.new("user://t_projectsettingskit/etat.json", Callable())
 
 func test_cle_connue() -> bool:
-	var k: ProjectSettings = _k()
+	var k: ProjectSettingsKit = _k()
 	var r: Dictionary = k.run({"action": "projectsettings_audit", "cles": {"a/b": "1"}, "connues": ["a/b"], "defauts": {}})
 	if int(r.get("inconnues", []).size()) != 0:
 		return false
 	return true
 
 func test_cle_inconnue() -> bool:
-	var k: ProjectSettings = _k()
+	var k: ProjectSettingsKit = _k()
 	var r: Dictionary = k.run({"action": "projectsettings_audit", "cles": {"x/y": "1"}, "connues": [], "defauts": {}})
 	if int(r.get("inconnues", []).size()) != 1:
 		return false
 	return true
 
 func test_defaut_inutile() -> bool:
-	var k: ProjectSettings = _k()
+	var k: ProjectSettingsKit = _k()
 	var r: Dictionary = k.run({"action": "projectsettings_audit", "cles": {"a/b": "v"}, "connues": ["a/b"], "defauts": {"a/b": "v"}})
 	if not str(r.get("resultat", "")).contains("defaut inutiles : 1"):
 		return false
 	return true
 
 func test_section_orpheline() -> bool:
-	var k: ProjectSettings = _k()
+	var k: ProjectSettingsKit = _k()
 	var r: Dictionary = k.run({"action": "projectsettings_audit", "cles": {"zone/cle": "1"}, "connues": [], "defauts": {}})
 	if int(r.get("orphelines", []).size()) != 1:
 		return false
 	return true
 
 func test_section_vivante() -> bool:
-	var k: ProjectSettings = _k()
+	var k: ProjectSettingsKit = _k()
 	var r: Dictionary = k.run({"action": "projectsettings_audit", "cles": {"zone/cle": "1"}, "connues": ["zone/cle"], "defauts": {}})
 	if int(r.get("orphelines", []).size()) != 0:
 		return false
 	return true
 
 func test_audit_vide() -> bool:
-	var k: ProjectSettings = _k()
+	var k: ProjectSettingsKit = _k()
 	var r: Dictionary = k.run({"action": "projectsettings_audit", "cles": {}, "connues": [], "defauts": {}})
 	if bool(r.get("ok", true)):
 		return false
@@ -74,27 +74,27 @@ func test_audit_vide() -> bool:
 
 func test_persistence() -> bool:
 	var chemin_etat: String = "user://t_projectsettingskit/persist.json"
-	var k1: ProjectSettings = ProjectSettings.new(chemin_etat, Callable())
+	var k1: ProjectSettingsKit = ProjectSettingsKit.new(chemin_etat, Callable())
 	k1.run({"action": "projectsettings_audit", "cles": {"a/b": "1"}, "connues": [], "defauts": {}})
-	var k2: ProjectSettings = ProjectSettings.new(chemin_etat, Callable())
+	var k2: ProjectSettingsKit = ProjectSettingsKit.new(chemin_etat, Callable())
 	if k2.dernier_rapport == "":
 		return false
 	return true
 
 func test_self_test() -> bool:
-	var k: ProjectSettings = ProjectSettings.new("user://t_projectsettingskit/selftest.json", Callable())
+	var k: ProjectSettingsKit = ProjectSettingsKit.new("user://t_projectsettingskit/selftest.json", Callable())
 	var r: Dictionary = k.self_test()
 	if not bool(r.get("ok", false)):
 		return false
 	return true
 
 func test_export_import() -> bool:
-	var k1: ProjectSettings = ProjectSettings.new("user://t_projectsettingskit/roundtrip.json", Callable())
+	var k1: ProjectSettingsKit = ProjectSettingsKit.new("user://t_projectsettingskit/roundtrip.json", Callable())
 	var r1: Dictionary = k1.run({"action": "projectsettings_export"})
 	if not bool(r1.get("ok", false)):
 		return false
 	var instantane: String = str(r1.get("resultat", ""))
-	var k2: ProjectSettings = ProjectSettings.new("user://t_projectsettingskit/roundtrip2.json", Callable())
+	var k2: ProjectSettingsKit = ProjectSettingsKit.new("user://t_projectsettingskit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "projectsettings_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "projectsettings_export"})
@@ -103,7 +103,7 @@ func test_export_import() -> bool:
 	return true
 
 func test_import_invalide() -> bool:
-	var k: ProjectSettings = ProjectSettings.new("user://t_projectsettingskit/invalide.json", Callable())
+	var k: ProjectSettingsKit = ProjectSettingsKit.new("user://t_projectsettingskit/invalide.json", Callable())
 	var r1: Dictionary = k.run({"action": "projectsettings_import", "instantane": "pas du json"})
 	if bool(r1.get("ok", true)):
 		return false

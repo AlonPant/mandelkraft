@@ -1,4 +1,6 @@
 extends RefCounted
+var tmp: String = "res://addons/mandelkrafter/ai/core"
+var dest: String = "user://zk_manifestkit_manifest.json"
 func test_manifest_run() -> String:
 	var k: Manifest = Manifest.new()
 	var r: Dictionary = k.run({"action": "manifest_run", "dir": tmp, "dest": dest})

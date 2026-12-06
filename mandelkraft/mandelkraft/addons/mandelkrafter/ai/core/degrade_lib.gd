@@ -12,6 +12,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var services: Dictionary = {}
 
 func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
@@ -21,6 +22,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid():
 		return str(horloge.call())
@@ -109,22 +114,35 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_degradelib_declare({"service": "recherche", "normal": "index complet", "degrade": "index partiel"})
+	var r1: Dictionary = run({"action": "degradelib_declare", "service": "recherche", "normal": "index complet", "degrade": "index partiel"})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("declare en echec")
-	var r2: Dictionary = _t_degradelib_declencher({"service": "recherche"})
+	var r2: Dictionary = run({"action": "degradelib_declencher", "service": "recherche"})
 	if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).begins_with("ANNONCE"):
 		echecs += 1
 		notes.append("annonce attendue")
-	var r3: Dictionary = _t_degradelib_declencher({"service": "inconnu"})
+	var r3: Dictionary = run({"action": "degradelib_declencher", "service": "inconnu"})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("service inconnu accepte")
-	var rex: Dictionary = _t_degradelib_export({})
+	var rex: Dictionary = run({"action": "degradelib_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")

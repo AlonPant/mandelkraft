@@ -61,7 +61,7 @@ func _t_policy_add(args: Dictionary) -> Dictionary:
 	## declare une politique : domaine + condition + action.
 	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	var condition: String = str(args.get("condition", "")).strip_edges()
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("reponse", args.get("action", ""))).strip_edges()
 	if domaine == "" or condition == "" or action == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "domaine, condition et action requis"}

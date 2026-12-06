@@ -65,7 +65,7 @@ func test_plafond() -> bool:
 	var k: ToolInspect = _k()
 	for i: int in range(140):
 		k.enregistrer_appel("t", {"i": i}, "OK", 1)
-	if k.historique.size() != PLAFOND_HISTORIQUE:
+	if k.historique.size() != ToolInspect.PLAFOND_HISTORIQUE:
 		return false
 	var r: Dictionary = k.run({"action": "toolinspect_show", "tool": "t"})
 	if not str(r.get("resultat", "")).contains("139"):

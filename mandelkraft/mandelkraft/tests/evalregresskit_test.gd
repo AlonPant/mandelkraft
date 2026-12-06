@@ -1,5 +1,4 @@
 extends RefCounted
-extends RefCounted
 func test_evalregress_run() -> String:
 	var k: EvalRegress = EvalRegress.new()
 	var r: Dictionary = k.run({"avant": "resume:80,traduction:70", "apres": "resume:75,traduction:72", "action": "evalregress_run"})

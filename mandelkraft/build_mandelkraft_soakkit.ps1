@@ -104,9 +104,9 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	journal.clear()
-	charge.clear()
-	minutes.clear()
-	derive.clear()
+	charge = 0
+	minutes = 0
+	derive = 0
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"

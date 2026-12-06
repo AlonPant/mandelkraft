@@ -27,7 +27,7 @@ func _t_energymeter_add(args: Dictionary) -> Dictionary:
 	cumuls[activite] = int(cumuls.get(activite, 0)) + watts
 	total = mini(int(total) + watts, 1000000)
 	entrees.append("add@" + activite)
-	return {"ok": true, "resultat": "consommation ajoutee : " + activite + " = " + str(int(cumuls[activite])) + " W (total " + str(int(total)) + " W")", "error": ""}
+	return {"ok": true, "resultat": "consommation ajoutee : " + activite + " = " + str(int(cumuls[activite])) + " W (total " + str(int(total)) + " W", "error": ""}
 func _t_energymeter_report(args: Dictionary) -> Dictionary:
 	if cumuls.is_empty():
 		return {"ok": true, "resultat": "aucune consommation : lancer energymeter_add", "error": ""}
@@ -37,7 +37,7 @@ func _t_energymeter_report(args: Dictionary) -> Dictionary:
 	for c: String in cles:
 		parties.append(c + "=" + str(int(cumuls[c])) + " W")
 	entrees.append("report@total")
-	return {"ok": true, "resultat": "rapport energie : " + ", ".join(parties) + " (total " + str(int(total)) + " W")", "error": ""}
+	return {"ok": true, "resultat": "rapport energie : " + ", ".join(parties) + " (total " + str(int(total)) + " W", "error": ""}
 func _t_configurer(args: Dictionary) -> Dictionary:
 	var cle: String = str(args.get("cle", "")).strip_edges()
 	var valeur: String = str(args.get("valeur", "")).strip_edges()
@@ -104,7 +104,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	cumuls.clear()
-	total.clear()
+	total = 0
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"

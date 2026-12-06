@@ -39,7 +39,7 @@ func test_saine() -> bool:
 
 func test_trop_longue() -> bool:
 	var k: BiasGuard = _k()
-	var long: String = "x".repeat(LONGUEUR_MAX + 1)
+	var long: String = "x".repeat(BiasGuard.LONGUEUR_MAX + 1)
 	var r: Dictionary = k.run({"action": "biasguard_check", "texte": long})
 	if not str(r.get("resultat", "")).contains("trop longue"):
 		return false

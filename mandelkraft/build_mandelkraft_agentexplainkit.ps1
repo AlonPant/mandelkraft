@@ -50,6 +50,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid():
 		return str(horloge.call())
@@ -105,22 +109,34 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_agentexplain_why({"decision": "tri des fichiers", "outil": "fileclasskit", "fichier": "a.gd"})
+	var r1: Dictionary = run({"action": "agentexplain_why", "decision": "tri des fichiers", "outil": "fileclasskit", "fichier": "a.gd"})
 	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("POURQUOI : tri des fichiers"):
 		echecs += 1
 		notes.append("explication attendue")
-	var r2: Dictionary = _t_agentexplain_why({"decision": ""})
+	var r2: Dictionary = run({"action": "agentexplain_why", "decision": ""})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("decision vide acceptee")
-	var r3: Dictionary = _t_agentexplain_why({"decision": "d"})
+	var r3: Dictionary = run({"action": "agentexplain_why", "decision": "d"})
 	if not bool(r3.get("ok", false)) or journal.size() != 2:
 		echecs += 1
 		notes.append("journal attendu")
-	var rex: Dictionary = _t_agentexplain_export({})
+	var rex: Dictionary = run({"action": "agentexplain_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
@@ -196,7 +212,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-
 '@
 
 $AgentExplainTest = @'

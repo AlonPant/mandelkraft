@@ -75,7 +75,7 @@ func test_journal_plafond() -> bool:
 	var k: ToolEcho = _k()
 	for i: int in range(70):
 		k.run({"action": "toolecho_call", "tool": "t" + str(i), "arguments": {}, "attendus": []})
-	if k.journal.size() != PLAFOND_JOURNAL:
+	if k.journal.size() != ToolEcho.PLAFOND_JOURNAL:
 		return false
 	return true
 

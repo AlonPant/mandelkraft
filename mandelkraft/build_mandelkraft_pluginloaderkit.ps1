@@ -15,7 +15,7 @@ Set-Location -LiteralPath $ProjetKit
 
 # --- Identite du kit ---
 $NomKit = "pluginloaderkit"
-$Classe = "PluginLoader"
+$Classe = "PluginLoaderKit"
 $VersionKit = "1.7"
 $CheminGd = "addons/mandelkrafter/ai/tools/plugin_loader.gd"
 $NomFichierGd = "pluginloaderkit.gd"
@@ -62,7 +62,7 @@ _T_# Volet 13, lot 125 : plugins et extensions utilisateur
 _T_# PluginLoader - TOOLs : pluginloader_load, pluginloader_report - plafond 128 entrees - longueur max 128
 _T_# Dependances : complement de agentcorekit (TOOLs internes) par les plugins externes, gardes par ResourceLoader.exists selon les conventions, journal par evlogkit
 _T_# ============================================================
-_T_class_name PluginLoader extends RefCounted
+_T_class_name PluginLoaderKit extends RefCounted
 
 _T_const NOM: String = "pluginloaderkit"
 _T_const VERSION_KIT: String = "1.7"
@@ -716,7 +716,7 @@ extends SceneTree
 
 func _initialize() -> void:
 	var echecs: Array = []
-	var kit: PluginLoader = PluginLoader.new()
+	var kit: PluginLoaderKit = PluginLoaderKit.new()
 	var acid: Dictionary = kit.self_test()
 	var cols: Dictionary = acid.get("resultat", {})
 	# verification 1 : self_test globalement ok, jamais toujours-vert par construction
@@ -810,7 +810,7 @@ function Test-Gabarit {
 	$NbPA = ([regex]::Matches($GD_Complet, "\(")).Count
 	$NbPF = ([regex]::Matches($GD_Complet, "\)")).Count
 	if ($NbPA -ne $NbPF) { $ok = $false; $errs = $errs + ("parentheses " + $NbPA + "/" + $NbPF) }
-	if ($GD_Complet.Contains("class_name PluginLoader extends RefCounted") -eq $false) { $ok = $false; $errs = $errs + "class_name" }
+	if ($GD_Complet.Contains("class_name PluginLoaderKit extends RefCounted") -eq $false) { $ok = $false; $errs = $errs + "class_name" }
 	if ($GD_Complet.Contains("func run(") -eq $false -or $GD_Complet.Contains("func self_test(") -eq $false) { $ok = $false; $errs = $errs + "run ou self_test absents" }
 	if ($GD_Complet.Contains("_h_run") -eq $false -or $GD_Complet.Contains("_h_report") -eq $false) { $ok = $false; $errs = $errs + "handlers absents" }
 	if ($GD_Test.Contains("extends SceneTree") -eq $false) { $ok = $false; $errs = $errs + "harnais sans SceneTree" }

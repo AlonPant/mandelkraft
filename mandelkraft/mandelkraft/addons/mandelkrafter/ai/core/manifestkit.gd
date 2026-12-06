@@ -201,6 +201,8 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var tmp: String = "res://addons/mandelkrafter/ai/core"
+var dest: String = "user://zk_manifestkit_manifest.json"
 func _t_manifest_run(args: Dictionary) -> Dictionary:
 	var met: MetierManifest = MetierManifest.new()
 	var a: Dictionary = {}

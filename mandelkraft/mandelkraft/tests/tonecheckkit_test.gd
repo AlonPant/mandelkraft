@@ -17,7 +17,7 @@ func test_tonecheck_report() -> String:
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "tonecheck_report : resultat vide"
 	if not str(r.get("resultat", "")).contains("effet"):
-		return "tonecheck_report : effet absent : " + str(r2.get("resultat", ""))
+		return "tonecheck_report : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: ToneCheckKit = ToneCheckKit.new()

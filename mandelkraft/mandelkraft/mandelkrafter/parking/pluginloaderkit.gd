@@ -5,7 +5,7 @@
 # PluginLoader - TOOLs : pluginloader_load, pluginloader_report - plafond 128 entrees - longueur max 128
 # Dependances : complement de agentcorekit (TOOLs internes) par les plugins externes, gardes par ResourceLoader.exists selon les conventions, journal par evlogkit
 # ============================================================
-class_name PluginLoader extends RefCounted
+class_name PluginLoaderKit extends RefCounted
 
 const NOM: String = "pluginloaderkit"
 const VERSION_KIT: String = "1.7"

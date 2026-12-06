@@ -19,7 +19,7 @@
 #        if not bool(ls_res.get("ok", false)):
 #            return "ERROR: " + str(ls_res.get("error", ""))
 #        return "OK: " + str(ls_res.get("resultat", ""))
-#    "layout_diff": (même pattern avec addons/mandelkrafter/ai/tools/layout_diff.gd)
+#    "layout_diff": (meme pattern avec addons/mandelkrafter/ai/tools/layout_diff.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_panelayoutkit-v1-1"
@@ -110,7 +110,7 @@ func run(args: Dictionary) -> Dictionary:
 			var serialise: String = JSON.stringify(disposition)
 			if serialise.length() > DISPO_MAX:
 				return {"ok": false, "error": "disposition trop grande (max " + str(DISPO_MAX) + " caracteres serialises)"}
-			donnees = _charger()
+			var donnees: Dictionary = _charger()
 			if not donnees.has(nom) and donnees.size() >= PLAFOND:
 				return {"ok": false, "error": "plafond de " + str(PLAFOND) + " dispositions atteint"}
 			donnees[nom] = disposition
@@ -121,7 +121,7 @@ func run(args: Dictionary) -> Dictionary:
 			var nom_l: String = str(args.get("nom", "")).strip_edges()
 			if nom_l == "":
 				return {"ok": false, "error": "argument nom manquant"}
-			donnees = _charger()
+			var donnees: Dictionary = _charger()
 			if not donnees.has(nom_l):
 				return {"ok": false, "error": "disposition inconnue : " + nom_l}
 			return {"ok": true, "disposition": donnees[nom_l], "resultat": "disposition \"" + nom_l + "\" chargee"}
@@ -129,7 +129,7 @@ func run(args: Dictionary) -> Dictionary:
 			var nom_s: String = str(args.get("nom", "")).strip_edges()
 			if nom_s == "":
 				return {"ok": false, "error": "argument nom manquant"}
-			donnees = _charger()
+			var donnees: Dictionary = _charger()
 			if donnees.erase(nom_s):
 				if not _sauver(donnees):
 					return {"ok": false, "error": "sauvegarde impossible : " + FICHIER}
@@ -137,7 +137,6 @@ func run(args: Dictionary) -> Dictionary:
 			return {"ok": true, "resultat": "disposition inconnue : " + nom_s}
 		_:
 			return {"ok": false, "error": "action inconnue : " + action + " (save, load, lister, supprimer)"}
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()

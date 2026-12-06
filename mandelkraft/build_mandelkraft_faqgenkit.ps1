@@ -41,6 +41,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var faq: Dictionary = {}
 
 func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
@@ -50,6 +51,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid():
 		return str(horloge.call())
@@ -99,22 +104,34 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_faqgen_build({"question": "Comment trier ?", "reponse": "avec fileclasskit"})
+	var r1: Dictionary = run({"action": "faqgen_build", "question": "Comment trier ?", "reponse": "avec fileclasskit"})
 	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("freq 1"):
 		echecs += 1
 		notes.append("entree attendue")
-	var r2: Dictionary = _t_faqgen_build({"question": "", "reponse": ""})
+	var r2: Dictionary = run({"action": "faqgen_build", "question": "", "reponse": ""})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("entree vide acceptee")
-	var r3: Dictionary = _t_faqgen_build({"question": "Comment trier ?", "reponse": "avec fileclasskit"})
+	var r3: Dictionary = run({"action": "faqgen_build", "question": "Comment trier ?", "reponse": "avec fileclasskit"})
 	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("freq 2"):
 		echecs += 1
 		notes.append("frequence attendue")
-	var rex: Dictionary = _t_faqgen_export({})
+	var rex: Dictionary = run({"action": "faqgen_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
@@ -190,7 +207,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-
 '@
 
 $FaqGenTest = @'

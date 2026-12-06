@@ -1,4 +1,5 @@
 extends RefCounted
+var tmp: String = "res://addons/mandelkrafter/ai/core"
 func test_lic_run() -> String:
 	var k: Lic = Lic.new()
 	var r: Dictionary = k.run({"action": "lic_run", "dir": tmp, "marqueur": "Licence"})

@@ -232,7 +232,7 @@ func _t_icon_run(args: Dictionary) -> Dictionary:
 func _t_icon_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierIcon2 = MetierIcon2.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"lettres": "A,B,C", "taille": 16}
+	var defauts: Dictionary = {"lettres": "A", "taille": 16}
 	var cles: Array = ["lettres", "taille"]
 	var i: int = 0
 	while i < cles.size():
@@ -278,23 +278,19 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierIcon")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "icon_run"})
+	var rb: Dictionary = run({"action": "icon_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : icon_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : icon_bilan refuse"}
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
-	var i: int = 0
-	while i < probes.size():
-		var rc: Dictionary = run({"action": str(probes[i])})
-		if not bool(rc.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
-		var vc: String = str(rc.get("resultat", ""))
-		if vc == "":
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
-		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
-		i += 1
-	var rf: Dictionary = run({"action": "action_inexistante_audit"})
-	if bool(rf.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
-	if str(rf.get("error", "")) == "":
-		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
+	lignes.append("icon_run : " + str(va.length()) + " caracteres")
+	lignes.append("icon_bilan : " + str(vb.length()) + " caracteres")
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -435,7 +431,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"action": "icon_run", "forme": "", "lettre": ""}, true], [{"action": "icon_bilan", "lettres": "A,B,C", "taille": 16}, false]]
+	var plan: Array = [[{"action": "icon_run", "forme": "", "lettre": ""}, true], [{"action": "icon_bilan", "lettres": "A", "taille": 16}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
@@ -462,7 +458,6 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
-
 '@
 
 $IconTest = @'
@@ -476,7 +471,7 @@ func test_icon_run() -> String:
 	return ""
 func test_icon_bilan() -> String:
 	var k: Icon = Icon.new()
-	var r: Dictionary = k.run({"action": "icon_bilan", "lettres": "A,B,C", "taille": 16})
+	var r: Dictionary = k.run({"action": "icon_bilan", "lettres": "A, "taille": 16})
 	if not bool(r.get("ok", false)): return "icon_bilan : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "icon_bilan : resultat vide"

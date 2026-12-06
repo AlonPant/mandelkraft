@@ -40,6 +40,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var dernier_rapport: String = ""
 
 func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
@@ -49,6 +50,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid():
 		return str(horloge.call())
@@ -116,22 +121,34 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_inputcheck_audit({"declarees": ["saut", "tir"], "utilisees": ["saut", "tir"], "touches": {"saut": "Espace", "tir": "Clic"}})
+	var r1: Dictionary = run({"action": "inputcheck_audit", "declarees": ["saut", "tir"], "utilisees": ["saut", "tir"], "touches": {"saut": "Espace", "tir": "Clic"}})
 	if not bool(r1.get("ok", false)) or int(r1.get("orphelins", []).size()) != 0 or int(r1.get("doublons", []).size()) != 0:
 		echecs += 1
 		notes.append("audit sain attendu")
-	var r2: Dictionary = _t_inputcheck_audit({"declarees": ["saut", "inutile"], "utilisees": ["saut"], "touches": {}})
+	var r2: Dictionary = run({"action": "inputcheck_audit", "declarees": ["saut", "inutile"], "utilisees": ["saut"], "touches": {}})
 	if not bool(r2.get("ok", false)) or int(r2.get("orphelins", []).size()) != 1:
 		echecs += 1
 		notes.append("orphelin attendu")
-	var r3: Dictionary = _t_inputcheck_audit({"declarees": ["a", "b"], "utilisees": ["a", "b"], "touches": {"a": "X", "b": "X"}})
+	var r3: Dictionary = run({"action": "inputcheck_audit", "declarees": ["a", "b"], "utilisees": ["a", "b"], "touches": {"a": "X", "b": "X"}})
 	if not bool(r3.get("ok", false)) or int(r3.get("doublons", []).size()) != 1:
 		echecs += 1
 		notes.append("doublon de touche attendu")
-	var rex: Dictionary = _t_inputcheck_export({})
+	var rex: Dictionary = run({"action": "inputcheck_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
@@ -205,7 +222,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-
 '@
 
 $InputCheckTest = @'

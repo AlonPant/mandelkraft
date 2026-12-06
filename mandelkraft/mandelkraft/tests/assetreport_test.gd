@@ -1,4 +1,5 @@
 extends RefCounted
+var rep: String = "res://addons/mandelkrafter"
 func test_assetreport_run() -> String:
 	var k: Assetreport = Assetreport.new()
 	var r: Dictionary = k.run({"action": "assetreport_run", "dossier": rep})

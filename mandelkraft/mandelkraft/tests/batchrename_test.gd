@@ -1,4 +1,5 @@
 extends RefCounted
+var rep: String = "res://addons/mandelkrafter/ai/core"
 func test_batchrename_run() -> String:
 	var k: Batchrename = Batchrename.new()
 	var r: Dictionary = k.run({"action": "batchrename_run", "dossier": rep, "remplacer_de": "rapport_", "remplacer_vers": "doc_"})

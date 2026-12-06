@@ -133,22 +133,35 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus", action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_redteam_declare({"nom": "st_scenario", "protection": true})
+	var r1: Dictionary = run({"action": "redteam_declare", "nom": "st_scenario", "protection": true})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("declare en echec")
-	var r2: Dictionary = _t_redteam_run({"nom": "st_scenario"})
+	var r2: Dictionary = run({"action": "redteam_run", "nom": "st_scenario"})
 	if not bool(r2.get("ok", false)) or str(r2.get("verdict", "")) != "bloque":
 		echecs += 1
 		notes.append("verdict bloque attendu")
-	var r3: Dictionary = _t_redteam_run({"nom": "inconnu"})
+	var r3: Dictionary = run({"action": "redteam_run", "nom": "inconnu"})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("scenario inconnu accepte")
-	var rex: Dictionary = _t_redteam_export({})
+	var rex: Dictionary = run({"action": "redteam_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
@@ -226,7 +239,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-
 '@
 
 $RedTeamTest = @'

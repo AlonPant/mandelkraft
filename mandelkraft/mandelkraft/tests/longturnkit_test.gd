@@ -17,7 +17,7 @@ func test_longturn_report() -> String:
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "longturn_report : resultat vide"
 	if not str(r.get("resultat", "")).contains("effet"):
-		return "longturn_report : effet absent : " + str(r2.get("resultat", ""))
+		return "longturn_report : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: LongTurnKit = LongTurnKit.new()

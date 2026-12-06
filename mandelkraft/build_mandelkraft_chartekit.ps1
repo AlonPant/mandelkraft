@@ -25,12 +25,12 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var principes: Array = ["qualite", "securite", "style"]
-var version: int = 1
+var version_charte: int = 1
 var verdicts: Dictionary = {}
 var journal: Array = []
 func _t_charte_show(args: Dictionary) -> Dictionary:
-	entrees.append("show@v" + str(version))
-	return {"ok": true, "resultat": "charte v" + str(version) + " : " + ", ".join(principes), "error": ""}
+	entrees.append("show@v" + str(version_charte))
+	return {"ok": true, "resultat": "charte v" + str(version_charte) + " : " + ", ".join(principes), "error": ""}
 func _t_charte_check(args: Dictionary) -> Dictionary:
 	var principe: String = str(args.get("principe", "")).strip_edges()
 	if not principes.has(principe):
@@ -89,7 +89,7 @@ func _t_recherche(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": "recherche " + motif + " : " + str(trouves.size()) + " correspondance(s)" + suite, "error": ""}
 func detail_rapport() -> String:
 	var lignes: Array = []
-	lignes.append("charte v" + str(version) + ", principes : " + str(principes.size()) + ", verdicts : " + str(verdicts.size()))
+	lignes.append("charte v" + str(version_charte) + ", principes : " + str(principes.size()) + ", verdicts : " + str(verdicts.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
 const ACTIONS: Array = ["charte_show", "charte_check", "configurer", "journal", "export_etat", "recherche", "aide", "reset", "version"]
@@ -109,7 +109,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	principes.clear()
-	version.clear()
+	version_charte = 0
 	verdicts.clear()
 	if has_method("_sauver"):
 		_sauver()

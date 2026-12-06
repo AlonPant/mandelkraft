@@ -13,6 +13,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var rendus: Array = []
 
 func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
@@ -22,6 +23,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid():
 		return str(horloge.call())
@@ -77,22 +82,35 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_dotexport_render({"noeuds": ["a", "b"], "aretes": ["a->b"]})
+	var r1: Dictionary = run({"action": "dotexport_render", "noeuds": ["a", "b"], "aretes": ["a->b"]})
 	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("digraph G"):
 		echecs += 1
 		notes.append("rendu DOT attendu")
-	var r2: Dictionary = _t_dotexport_render({"noeuds": [], "aretes": []})
+	var r2: Dictionary = run({"action": "dotexport_render", "noeuds": [], "aretes": []})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("graphe vide accepte")
-	var r3: Dictionary = _t_dotexport_render({"noeuds": ["a"], "aretes": ["mauvaise"]})
+	var r3: Dictionary = run({"action": "dotexport_render", "noeuds": ["a"], "aretes": ["mauvaise"]})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("arete invalide acceptee")
-	var rex: Dictionary = _t_dotexport_export({})
+	var rex: Dictionary = run({"action": "dotexport_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")

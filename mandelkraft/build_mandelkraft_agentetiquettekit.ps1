@@ -49,6 +49,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var regles: Dictionary = {"longueur_max": LONGUEUR_MAX_DEFAUT, "langue": "fr"}
 var dernier_rapport: String = ""
 
@@ -59,6 +60,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid():
 		return str(horloge.call())
@@ -126,23 +131,35 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_agentetiquette_check({"message": "bonjour"})
+	var r1: Dictionary = run({"action": "agentetiquette_check", "message": "bonjour"})
 	if not bool(r1.get("ok", false)) or int(r1.get("violations", []).size()) != 0:
 		echecs += 1
 		notes.append("message conforme attendu")
-	var r2: Dictionary = _t_agentetiquette_set({"regle": "longueur_max", "valeur": "10"})
-	var r4: Dictionary = _t_agentetiquette_check({"message": "message beaucoup trop long pour la regle"})
+	var r2: Dictionary = run({"action": "agentetiquette_set", "regle": "longueur_max", "valeur": "10"})
+	var r4: Dictionary = run({"action": "agentetiquette_check", "message": "message beaucoup trop long pour la regle"})
 	if not bool(r4.get("ok", false)) or int(r4.get("violations", []).size()) != 1:
 		echecs += 1
 		notes.append("violation de longueur attendue")
-	var r3: Dictionary = _t_agentetiquette_set({"regle": "inconnue", "valeur": "x"})
+	var r3: Dictionary = run({"action": "agentetiquette_set", "regle": "inconnue", "valeur": "x"})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("regle inconnue acceptee")
-	var rex: Dictionary = _t_agentetiquette_export({})
+	var rex: Dictionary = run({"action": "agentetiquette_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
@@ -218,7 +235,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-
 '@
 
 $AgentEtiquetteTest = @'

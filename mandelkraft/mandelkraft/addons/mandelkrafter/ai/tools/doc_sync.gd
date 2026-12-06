@@ -102,7 +102,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	ecarts.clear()
-	documents.clear()
+	documents = 0
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"

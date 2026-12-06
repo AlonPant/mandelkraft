@@ -17,7 +17,7 @@ func test_previewpane_report() -> String:
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "previewpane_report : resultat vide"
 	if not str(r.get("resultat", "")).contains("effet"):
-		return "previewpane_report : effet absent : " + str(r2.get("resultat", ""))
+		return "previewpane_report : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: PreviewPaneKit = PreviewPaneKit.new()
