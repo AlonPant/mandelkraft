@@ -114,34 +114,22 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "exception_declare", "id": "x1", "module": "m", "cas": "vide", "attendu": "refus"})
+	var r1: Dictionary = _t_exception_declare({"id": "x1", "module": "m", "cas": "vide", "attendu": "refus"})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("declare en echec")
-	var r2: Dictionary = run({"action": "exception_declare", "id": "", "module": "m", "cas": "a", "attendu": "b"})
+	var r2: Dictionary = _t_exception_declare({"id": "", "module": "m", "cas": "a", "attendu": "b"})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("id vide accepte")
-	var r3: Dictionary = run({"action": "exception_report"})
+	var r3: Dictionary = _t_exception_report({})
 	if not bool(r3.get("ok", false)):
 		echecs += 1
 		notes.append("report en echec")
-	var rex: Dictionary = run({"action": "exception_export"})
+	var rex: Dictionary = _t_exception_export({})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")

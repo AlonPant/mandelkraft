@@ -128,34 +128,22 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "trustscore_record", "action_faite": "patch", "approuvee": true})
+	var r1: Dictionary = _t_trustscore_record({"action_faite": "patch", "approuvee": true})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("record en echec")
-	var r2: Dictionary = run({"action": "trustscore_report"})
+	var r2: Dictionary = _t_trustscore_report({})
 	if not bool(r2.get("ok", false)) or absf(float(r2.get("taux", 0.0)) - 100.0) > 0.01:
 		echecs += 1
 		notes.append("taux approbation attendu")
-	var r3: Dictionary = run({"action": "trustscore_record", "action_faite": ""})
+	var r3: Dictionary = _t_trustscore_record({"action_faite": ""})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("action vide acceptee")
-	var rex: Dictionary = run({"action": "trustscore_export"})
+	var rex: Dictionary = _t_trustscore_export({})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
@@ -231,6 +219,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $TrustScoreTest = @'

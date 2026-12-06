@@ -401,7 +401,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/vote_quorum.gd" $core
 Write-FileUtf8 "tests/votequorumkit_test.gd" $test

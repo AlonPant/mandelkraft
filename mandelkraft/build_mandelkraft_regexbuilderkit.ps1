@@ -125,34 +125,22 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "regexbuilder_build", "motifs": ["nombre"]})
+	var r1: Dictionary = _t_regexbuilder_build({"motifs": ["nombre"]})
 	if not bool(r1.get("ok", false)) or str(r1.get("regex", "")) != "^[0-9]+$":
 		echecs += 1
 		notes.append("motif nombre attendu")
-	var r2: Dictionary = run({"action": "regexbuilder_build", "motifs": ["inconnu"]})
+	var r2: Dictionary = _t_regexbuilder_build({"motifs": ["inconnu"]})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("motif inconnu accepte")
-	var r3: Dictionary = run({"action": "regexbuilder_test", "regex": "^[0-9]+$", "exemples": ["42", "abc"]})
+	var r3: Dictionary = _t_regexbuilder_test({"regex": "^[0-9]+$", "exemples": ["42", "abc"]})
 	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("42 : ok"):
 		echecs += 1
 		notes.append("test regex attendu")
-	var rex: Dictionary = run({"action": "regexbuilder_export"})
+	var rex: Dictionary = _t_regexbuilder_export({})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
@@ -228,6 +216,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $RegexBuilderTest = @'

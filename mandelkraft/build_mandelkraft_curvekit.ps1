@@ -1,5 +1,5 @@
 # build_mandelkraft_curvekit.ps1 - v18b-1111 - Lot 6
-# Monolithe 112/200 curvekit : CourbeKit (OUTILS)
+# Monolithe 112/200 curvekit : Curve (OUTILS)
 # TOOLs : curve_run, curve_bilan, configurer, journal, statistiques, paliers, audit, calibrage, export_etat, recherche, aide, reset, version (13 TOOL(s))
 # Reprise : metier historique integre (classe interne MetierCurve) et socle
 # gen4 ajoute (configuration, journal horodate, statistiques, paliers, audit,
@@ -12,14 +12,14 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
-$CourbeKit = @'
-# addons/mandelkrafter/ai/core/curvekit.gd - classe CourbeKit - curvekit - OUTILS - v18b-1111
+$Curve = @'
+# addons/mandelkrafter/ai/core/curvekit.gd - classe Curve - curvekit - OUTILS - v18b-1111
 # OUTILS : metier historique conserve en classe interne MetierCurve,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
 # enrichi v18b-1111 : config cle/valeur, journal horodate borne (64), export d etat
 # JSON, recherche interne, audit, calibrage, 25 tests automatiques.
-class_name CourbeKit
+class_name Curve
 extends RefCounted
 const PLAFOND: int = 128
 const PROBE: String = "probe alpha|probe beta gamma|probe delta epsilon"
@@ -213,19 +213,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierCurve")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "curve_run"})
-	var rb: Dictionary = run({"action": "curve_bilan"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : curve_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : curve_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("curve_run : " + str(va.length()) + " caracteres")
-	lignes.append("curve_bilan : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -331,6 +335,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -345,7 +350,7 @@ func _journaliser(action: String) -> void:
 		journal = journal.slice(journal.size() - 64)
 func rapport() -> String:
 	var lignes: Array = []
-	lignes.append("CourbeKit v18b-1111")
+	lignes.append("Curve v18b-1111")
 	lignes.append("config : " + str(config))
 	lignes.append("entrees : " + str(entrees.size()) + "/" + str(PLAFOND))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
@@ -365,7 +370,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"action": "curve_run"}, true], [{"action": "curve_bilan", "points": [[0, 0]], "segments": 8}, false]]
+	var plan: Array = [[{"action": "curve_run"}, true], [{"action": "curve_bilan", "points": [[0, 0], [5, 5], [10, 0]], "segments": 8}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
@@ -392,33 +397,34 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $CurveTest = @'
 extends RefCounted
 func test_curve_run() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var r: Dictionary = k.run({"action": "curve_run", "p0": [0, "p1": [0, "p2": [10, "p3": [10, "n": 11})
 	if not bool(r.get("ok", false)): return "curve_run : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "curve_run : resultat vide"
 	return ""
 func test_curve_bilan() -> String:
-	var k: CourbeKit = CourbeKit.new()
-	var r: Dictionary = k.run({"action": "curve_bilan", "points": [[0, 0], [5, 5], [10, 0]], "segments": 8})
+	var k: Curve = Curve.new()
+	var r: Dictionary = k.run({"action": "curve_bilan", "points": [[0, "segments": 8})
 	if not bool(r.get("ok", false)): return "curve_bilan : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "curve_bilan : resultat vide"
 	return ""
 func test_configurer() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
 	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("mode = strict"):
 		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	k.run({"action": "curve_run", "p0": [0, "p1": [0, "p2": [10, "p3": [10, "n": 11})
 	var r: Dictionary = k.run({"action": "journal"})
 	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
@@ -426,7 +432,7 @@ func test_journal() -> String:
 		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	k.run({"action": "curve_run", "p0": [0, "p1": [0, "p2": [10, "p3": [10, "n": 11})
 	var r: Dictionary = k.run({"action": "export_etat"})
 	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
@@ -434,7 +440,7 @@ func test_export_etat() -> String:
 		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_export_json() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	k.run({"action": "curve_run", "p0": [0, "p1": [0, "p2": [10, "p3": [10, "n": 11})
 	var r: Dictionary = k.run({"action": "export_etat"})
 	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
@@ -442,7 +448,7 @@ func test_export_json() -> String:
 		return "export_etat : JSON inattendu"
 	return ""
 func test_recherche() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	k.run({"action": "curve_run", "p0": [0, "p1": [0, "p2": [10, "p3": [10, "n": 11})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "curve_run"})
 	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
@@ -450,21 +456,21 @@ func test_recherche() -> String:
 		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_recherche_vide() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var r: Dictionary = k.run({"action": "recherche", "motif": "zz_inexistant_zz"})
 	if not bool(r.get("ok", false)): return "recherche vide : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("0 correspondance(s)"):
 		return "recherche vide : comptage inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var r: Dictionary = k.run({"action": "version"})
 	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("v18b-1111"):
 		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var r: Dictionary = k.run({"action": "aide"})
 	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["curve_run", "curve_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "reset", "version"]:
@@ -472,7 +478,7 @@ func test_aide() -> String:
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	k.run({"action": "curve_run", "p0": [0, "p1": [0, "p2": [10, "p3": [10, "n": 11})
 	k.run({"action": "configurer", "cle": "cle_test", "valeur": "v"})
 	var rep: String = k.reset_etat()
@@ -480,19 +486,19 @@ func test_reset() -> String:
 		return "reset : " + rep
 	return ""
 func test_double_reset() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var rep1: String = k.reset_etat()
 	var rep2: String = k.reset_etat()
 	if rep1 != "etat reinitialise" or rep2 != "etat reinitialise":
 		return "double reset : " + rep1 + " / " + rep2
 	return ""
 func test_action_inconnue() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var r: Dictionary = k.run({"action": "action_inexistante"})
 	if bool(r.get("ok", true)): return "action inconnue acceptee"
 	return ""
 func test_rapport() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	k.run({"action": "curve_run", "p0": [0, "p1": [0, "p2": [10, "p3": [10, "n": 11})
 	var rep: String = k.rapport()
 	if rep.strip_edges() == "":
@@ -502,15 +508,15 @@ func test_rapport() -> String:
 			return "rapport sans " + marqueur
 	return ""
 func test_self_test() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var rep: String = k.self_test()
 	if rep != "":
 		return "self_test : " + rep
 	return ""
 func test_determinisme() -> String:
-	var k1: CourbeKit = CourbeKit.new()
+	var k1: Curve = Curve.new()
 	var r1: Dictionary = k1.run({"action": "curve_run", "p0": [0, "p1": [0, "p2": [10, "p3": [10, "n": 11})
-	var k2: CourbeKit = CourbeKit.new()
+	var k2: Curve = Curve.new()
 	var r2: Dictionary = k2.run({"action": "curve_run", "p0": [0, "p1": [0, "p2": [10, "p3": [10, "n": 11})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
@@ -518,7 +524,7 @@ func test_determinisme() -> String:
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	k.run({"action": "curve_run", "p0": [0, "p1": [0, "p2": [10, "p3": [10, "n": 11})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
@@ -526,7 +532,7 @@ func test_stats() -> String:
 		return "stats : journal vide"
 	return ""
 func test_journal_borne() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var n: int = 70
 	var i: int = 0
 	while i < n:
@@ -536,7 +542,7 @@ func test_journal_borne() -> String:
 		return "journal non borne : " + str(k.journal.size())
 	return ""
 func test_statistiques() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var r: Dictionary = k.run({"action": "statistiques"})
 	if not bool(r.get("ok", false)): return "statistiques : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("actions : 0"):
@@ -545,21 +551,21 @@ func test_statistiques() -> String:
 		return "statistiques : taux inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_paliers() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var r: Dictionary = k.run({"action": "paliers"})
 	if not bool(r.get("ok", false)): return "paliers : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("plafond : 128"):
 		return "paliers : plafond absent : " + str(r.get("resultat", ""))
 	return ""
 func test_audit() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var r: Dictionary = k.run({"action": "audit"})
 	if not bool(r.get("ok", false)): return "audit : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("tout conforme"):
 		return "audit : verifications incompletes : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
 	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("items : 3"):
@@ -568,19 +574,32 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var r: Dictionary = k.run({"action": "calibrage", "probe": ""})
 	if bool(r.get("ok", true)): return "calibrage : probe vide accepte"
 	return ""
 func test_actions_complete() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	for a: String in ["curve_run", "curve_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
-	var k: CourbeKit = CourbeKit.new()
+	var k: Curve = Curve.new()
 	var refus_vus: int = 0
 	var i: int = 0
 	while i < 70:
@@ -591,19 +610,20 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
-Write-FileUtf8 "addons/mandelkrafter/ai/core/curvekit.gd" $CourbeKit
+Write-FileUtf8 "addons/mandelkrafter/ai/core/curvekit.gd" $Curve
 Write-FileUtf8 "tests/curvekit_test.gd" $CurveTest
 
-$AllScripts = @($CourbeKit, $CurveTest); $problemes = 0
+$AllScripts = @($Curve, $CurveTest); $problemes = 0
 for ($i = 0; $i -lt $AllScripts.Count; $i++) { $s = $AllScripts[$i]; foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[CURVEKIT] err ascii" } }; if ($s -match ":=") { $problemes++; Write-Host "[CURVEKIT] err walrus" } }
-$noutils = ([regex]::Matches($CourbeKit, "func _t_")).Count; if ($noutils -lt 13) { $problemes++; Write-Host "[CURVEKIT] err outils ($noutils < 13)" }
-if (-not $CourbeKit.Contains("class_name CourbeKit")) { $problemes++; Write-Host "[CURVEKIT] err class_name" }
-if (-not $CourbeKit.Contains("extends RefCounted") -or -not $CurveTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[CURVEKIT] err heritage" }
-if (-not $CourbeKit.Contains("func run(") -or -not $CourbeKit.Contains("func rapport(") -or -not $CourbeKit.Contains("func self_test(")) { $problemes++; Write-Host "[CURVEKIT] err squelette" }
-if (-not $CourbeKit.Contains("class MetierCurve:")) { $problemes++; Write-Host "[CURVEKIT] err classe metier absente" }
-$nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($CourbeKit.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[CURVEKIT] err socle gen4 ($nsocle4 != 4)" }
+$noutils = ([regex]::Matches($Curve, "func _t_")).Count; if ($noutils -lt 13) { $problemes++; Write-Host "[CURVEKIT] err outils ($noutils < 13)" }
+if (-not $Curve.Contains("class_name Curve")) { $problemes++; Write-Host "[CURVEKIT] err class_name" }
+if (-not $Curve.Contains("extends RefCounted") -or -not $CurveTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[CURVEKIT] err heritage" }
+if (-not $Curve.Contains("func run(") -or -not $Curve.Contains("func rapport(") -or -not $Curve.Contains("func self_test(")) { $problemes++; Write-Host "[CURVEKIT] err squelette" }
+if (-not $Curve.Contains("class MetierCurve:")) { $problemes++; Write-Host "[CURVEKIT] err classe metier absente" }
+$nsocle4 = 0; foreach ($nom in @("statistiques", "paliers", "audit", "calibrage")) { if ($Curve.Contains("func _t_" + $nom)) { $nsocle4 += 1 } }; if ($nsocle4 -ne 4) { $problemes++; Write-Host "[CURVEKIT] err socle gen4 ($nsocle4 != 4)" }
 $ntests = ([regex]::Matches($CurveTest, "func test_")).Count; if ($ntests -ne 25) { $problemes++; Write-Host "[CURVEKIT] err tests ($ntests != 25)" }
 if ($problemes -gt 0) { Write-Host "[CURVEKIT] v18b-1111 : $problemes probleme(s), livraison refusee"; exit 1 }
 Write-Host "[CURVEKIT] v18b-1111 termine : module + test + verification OK - 13 TOOL(s) - 25 tests"

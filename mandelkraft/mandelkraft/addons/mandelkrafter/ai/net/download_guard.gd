@@ -89,35 +89,23 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
 	hotes["registry.ollama.ai"] = true
-	var r1: Dictionary = run({"action": "downloadguard_check", "url": "https://registry.ollama.ai/modele", "taille_mo": 500})
+	var r1: Dictionary = _t_downloadguard_check({"url": "https://registry.ollama.ai/modele", "taille_mo": 500})
 	if not bool(r1.get("ok", false)) or str(r1.get("decision", "")) != "autorise":
 		echecs += 1
 		notes.append("telechargement liste attendu autorise")
-	var r2: Dictionary = run({"action": "downloadguard_check", "url": "https://inconnu.example/x", "taille_mo": 1})
+	var r2: Dictionary = _t_downloadguard_check({"url": "https://inconnu.example/x", "taille_mo": 1})
 	if str(r2.get("decision", "autorise")) != "refuse":
 		echecs += 1
 		notes.append("hote non liste accepte")
-	var r3: Dictionary = run({"action": "downloadguard_check", "url": ""})
+	var r3: Dictionary = _t_downloadguard_check({"url": ""})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("url vide acceptee")
-	var rex: Dictionary = run({"action": "downloadguard_export"})
+	var rex: Dictionary = _t_downloadguard_export({})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")

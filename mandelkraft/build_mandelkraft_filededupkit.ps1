@@ -401,7 +401,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/file_dedup.gd" $core
 Write-FileUtf8 "tests/filededupkit_test.gd" $test

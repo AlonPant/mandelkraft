@@ -407,7 +407,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/dead_code.gd" $core
 Write-FileUtf8 "tests/deadcodekit_test.gd" $test

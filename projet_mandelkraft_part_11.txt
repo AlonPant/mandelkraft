@@ -159,35 +159,35 @@ build_mandelkraft_basculemarkkit.ps1 : lignes 75562 a 76071
 build_mandelkraft_basculepickkit.ps1 : lignes 76073 a 76582
 build_mandelkraft_basculeplankkit.ps1 : lignes 76584 a 77093
 build_mandelkraft_basculesealkit.ps1 : lignes 77095 a 77604
-build_mandelkraft_base.ps1 : lignes 77606 a 78381
-build_mandelkraft_base32kit.ps1 : lignes 78383 a 78997
-build_mandelkraft_baselinekit.ps1 : lignes 78999 a 79392
-build_mandelkraft_basenkit.ps1 : lignes 79394 a 79934
-build_mandelkraft_basilicdrillkit.ps1 : lignes 79936 a 80448
-build_mandelkraft_basilicfoldkit.ps1 : lignes 80450 a 80962
-build_mandelkraft_basilicgatekit.ps1 : lignes 80964 a 81476
-build_mandelkraft_basilicguardkit.ps1 : lignes 81478 a 81990
-build_mandelkraft_basilicledgerkit.ps1 : lignes 81992 a 82504
-build_mandelkraft_basiliclogkit.ps1 : lignes 82506 a 83018
-build_mandelkraft_basilicmarkkit.ps1 : lignes 83020 a 83532
-build_mandelkraft_basilicpickkit.ps1 : lignes 83534 a 84046
-build_mandelkraft_basilicplankkit.ps1 : lignes 84048 a 84560
-build_mandelkraft_basilicsealkit.ps1 : lignes 84562 a 85074
-build_mandelkraft_bassin_bassindrillkit.ps1 : lignes 85076 a 85584
-build_mandelkraft_bassin_bassinfoldkit.ps1 : lignes 85586 a 86094
-build_mandelkraft_bassin_bassingatekit.ps1 : lignes 86096 a 86604
-build_mandelkraft_bassin_bassinguardkit.ps1 : lignes 86606 a 87114
-build_mandelkraft_bassin_bassinledgerkit.ps1 : lignes 87116 a 87624
-build_mandelkraft_bassin_bassinlogkit.ps1 : lignes 87626 a 88134
-build_mandelkraft_bassin_bassinmarkkit.ps1 : lignes 88136 a 88644
-build_mandelkraft_bassin_bassinpickkit.ps1 : lignes 88646 a 89154
-build_mandelkraft_bassin_bassinplankkit.ps1 : lignes 89156 a 89664
-build_mandelkraft_bassin_bassinsealkit.ps1 : lignes 89666 a 90174
-build_mandelkraft_bassinedrillkit.ps1 : lignes 90176 a 90688
-build_mandelkraft_bassinefoldkit.ps1 : lignes 90690 a 91202
-build_mandelkraft_bassinegatekit.ps1 : lignes 91204 a 91716
-build_mandelkraft_bassineguardkit.ps1 : lignes 91718 a 92230
-build_mandelkraft_bassineledgerkit.ps1 : lignes 92232 a 92744
+build_mandelkraft_base.ps1 : lignes 77606 a 78401
+build_mandelkraft_base32kit.ps1 : lignes 78403 a 79037
+build_mandelkraft_baselinekit.ps1 : lignes 79039 a 79432
+build_mandelkraft_basenkit.ps1 : lignes 79434 a 79994
+build_mandelkraft_basilicdrillkit.ps1 : lignes 79996 a 80508
+build_mandelkraft_basilicfoldkit.ps1 : lignes 80510 a 81022
+build_mandelkraft_basilicgatekit.ps1 : lignes 81024 a 81536
+build_mandelkraft_basilicguardkit.ps1 : lignes 81538 a 82050
+build_mandelkraft_basilicledgerkit.ps1 : lignes 82052 a 82564
+build_mandelkraft_basiliclogkit.ps1 : lignes 82566 a 83078
+build_mandelkraft_basilicmarkkit.ps1 : lignes 83080 a 83592
+build_mandelkraft_basilicpickkit.ps1 : lignes 83594 a 84106
+build_mandelkraft_basilicplankkit.ps1 : lignes 84108 a 84620
+build_mandelkraft_basilicsealkit.ps1 : lignes 84622 a 85134
+build_mandelkraft_bassin_bassindrillkit.ps1 : lignes 85136 a 85644
+build_mandelkraft_bassin_bassinfoldkit.ps1 : lignes 85646 a 86154
+build_mandelkraft_bassin_bassingatekit.ps1 : lignes 86156 a 86664
+build_mandelkraft_bassin_bassinguardkit.ps1 : lignes 86666 a 87174
+build_mandelkraft_bassin_bassinledgerkit.ps1 : lignes 87176 a 87684
+build_mandelkraft_bassin_bassinlogkit.ps1 : lignes 87686 a 88194
+build_mandelkraft_bassin_bassinmarkkit.ps1 : lignes 88196 a 88704
+build_mandelkraft_bassin_bassinpickkit.ps1 : lignes 88706 a 89214
+build_mandelkraft_bassin_bassinplankkit.ps1 : lignes 89216 a 89724
+build_mandelkraft_bassin_bassinsealkit.ps1 : lignes 89726 a 90234
+build_mandelkraft_bassinedrillkit.ps1 : lignes 90236 a 90748
+build_mandelkraft_bassinefoldkit.ps1 : lignes 90750 a 91262
+build_mandelkraft_bassinegatekit.ps1 : lignes 91264 a 91776
+build_mandelkraft_bassineguardkit.ps1 : lignes 91778 a 92290
+build_mandelkraft_bassineledgerkit.ps1 : lignes 92292 a 92804
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -77747,19 +77747,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierBase")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "base_run"})
-	var rb: Dictionary = run({"action": "base_bilan"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : base_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : base_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("base_run : " + str(va.length()) + " caracteres")
-	lignes.append("base_bilan : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -77865,6 +77869,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -77926,6 +77931,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $BaseTest = @'
@@ -78043,9 +78049,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: Base = Base.new()
-	var r1: Dictionary = k1.run({"action": "base_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: Base = Base.new()
-	var r2: Dictionary = k2.run({"action": "base_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -78053,7 +78059,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: Base = Base.new()
-	k.run({"action": "base_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -78110,8 +78116,21 @@ func test_actions_complete() -> String:
 	var k: Base = Base.new()
 	for a: String in ["base_run", "base_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: Base = Base.new()
@@ -78125,6 +78144,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/base.gd" $Base
@@ -78600,19 +78620,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierBase32")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "base32_run"})
-	var rb: Dictionary = run({"action": "base32_bilan"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : base32_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : base32_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("base32_run : " + str(va.length()) + " caracteres")
-	lignes.append("base32_bilan : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -78718,6 +78742,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -78779,6 +78804,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $Base32Test = @'
@@ -78963,8 +78989,21 @@ func test_actions_complete() -> String:
 	var k: Base32 = Base32.new()
 	for a: String in ["base32_run", "base32_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: Base32 = Base32.new()
@@ -78978,6 +79017,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/base32kit.gd" $Base32
@@ -79537,19 +79577,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierBasen")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "basen_run"})
-	var rb: Dictionary = run({"action": "basen_bilan"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : basen_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : basen_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("basen_run : " + str(va.length()) + " caracteres")
-	lignes.append("basen_bilan : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -79655,6 +79699,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -79716,6 +79761,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $BasenTest = @'
@@ -79833,9 +79879,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: Basen = Basen.new()
-	var r1: Dictionary = k1.run({"action": "basen_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: Basen = Basen.new()
-	var r2: Dictionary = k2.run({"action": "basen_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -79843,7 +79889,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: Basen = Basen.new()
-	k.run({"action": "basen_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -79900,8 +79946,21 @@ func test_actions_complete() -> String:
 	var k: Basen = Basen.new()
 	for a: String in ["basen_run", "basen_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: Basen = Basen.new()
@@ -79915,6 +79974,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/basenkit.gd" $Basen

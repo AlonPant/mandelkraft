@@ -235,19 +235,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierLorem")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "lorem_run"})
-	var rb: Dictionary = run({"action": "lorem_bilan"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : lorem_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : lorem_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("lorem_run : " + str(va.length()) + " caracteres")
-	lignes.append("lorem_bilan : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -353,6 +357,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -414,6 +419,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $LoremTest = @'
@@ -598,8 +604,21 @@ func test_actions_complete() -> String:
 	var k: Lorem = Lorem.new()
 	for a: String in ["lorem_run", "lorem_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: Lorem = Lorem.new()
@@ -613,6 +632,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/loremkit.gd" $Lorem

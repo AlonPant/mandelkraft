@@ -26,9 +26,9 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ProjectSettings = @'
-# addons/mandelkrafter/ai/tools/project_settings_audit.gd - classe ProjectSettingsKit - Kit 467 projectsettingskit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
+# addons/mandelkrafter/ai/tools/project_settings_audit.gd - classe ProjectSettings - Kit 467 projectsettingskit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
 # audit : cles declarees, cles connues, valeurs par defaut, sections ; inconnues, inutiles, orphelines ; lecture seule.
-class_name ProjectSettingsKit
+class_name ProjectSettings
 extends RefCounted
 
 const MARQUEUR: String = "projectsettingskit-v1-2"
@@ -120,44 +120,32 @@ func reset_etat() -> String:
 
 func rapport() -> String:
 	var lignes: Array = []
-	lignes.append("ProjectSettingsKit v1-2")
+	lignes.append("ProjectSettings v1-2")
 	lignes.append("plafond cles : " + str(PLAFOND_CLES))
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "projectsettings_audit", "cles": {"application/run/main_scene": "res://main.tscn"}, "connues": ["application/run/main_scene"], "defauts": {}})
+	var r1: Dictionary = _t_projectsettings_audit({"cles": {"application/run/main_scene": "res://main.tscn"}, "connues": ["application/run/main_scene"], "defauts": {}})
 	if not bool(r1.get("ok", false)) or int(r1.get("inconnues", []).size()) != 0:
 		echecs += 1
 		notes.append("cle connue attendue")
-	var r2: Dictionary = run({"action": "projectsettings_audit", "cles": {"inconnue/x": "1"}, "connues": [], "defauts": {}})
+	var r2: Dictionary = _t_projectsettings_audit({"cles": {"inconnue/x": "1"}, "connues": [], "defauts": {}})
 	if not bool(r2.get("ok", false)) or int(r2.get("inconnues", []).size()) != 1:
 		echecs += 1
 		notes.append("cle inconnue attendue")
-	var r3: Dictionary = run({"action": "projectsettings_audit", "cles": {"a/b": "defaut"}, "connues": ["a/b"], "defauts": {"a/b": "defaut"}})
+	var r3: Dictionary = _t_projectsettings_audit({"cles": {"a/b": "defaut"}, "connues": ["a/b"], "defauts": {"a/b": "defaut"}})
 	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("defaut inutiles : 1"):
 		echecs += 1
 		notes.append("valeur par defaut inutile attendue")
-	var rex: Dictionary = run({"action": "projectsettings_export"})
+	var rex: Dictionary = _t_projectsettings_export({})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
 	var vch: Dictionary = vers_dico()
-	var vc: ProjectSettingsKit = ProjectSettingsKit.new()
+	var vc: ProjectSettings = ProjectSettings.new()
 	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
 		echecs += 1
 		notes.append("aller-retour dico en echec")
@@ -226,6 +214,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $ProjectSettingsTest = @'

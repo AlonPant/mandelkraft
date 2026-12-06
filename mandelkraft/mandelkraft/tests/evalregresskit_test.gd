@@ -108,18 +108,3 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-
-
-Write-FileUtf8 "addons/mandelkrafter/ai/tools/eval_regress.gd" $EvalRegress
-Write-FileUtf8 "tests/evalregresskit_test.gd" $EvalRegressTest
-
-$AllScripts = @($EvalRegress, $EvalRegressTest); $problemes = 0
-for ($i = 0; $i -lt $AllScripts.Count; $i++) { $s = $AllScripts[$i]; foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[EVALREGRESS] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[EVALREGRESS] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[EVALREGRESS] err accolades ($ouvrantes / $fermantes)" } }
-$noutils = ([regex]::Matches($EvalRegress, 'func _t_')).Count; if ($noutils -lt 9) { $problemes++; Write-Host "[EVALREGRESS] err outils ($noutils < 9)" }
-if (-not $EvalRegress.Contains("class_name EvalRegress")) { $problemes++; Write-Host "[EVALREGRESS] err class_name" }
-if (-not $EvalRegress.Contains("extends RefCounted") -or -not $EvalRegressTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[EVALREGRESS] err heritage" }
-if (-not $EvalRegress.Contains("func run(") -or -not $EvalRegress.Contains("func rapport(") -or -not $EvalRegress.Contains("func self_test(")) { $problemes++; Write-Host "[EVALREGRESS] err squelette" }
-$ntests = ([regex]::Matches($EvalRegressTest, 'func test_')).Count; if ($ntests -ne 14) { $problemes++; Write-Host "[EVALREGRESS] err tests ($ntests != 14)" }
-if ($problemes -gt 0) { Write-Host "[EVALREGRESS] v9-830 : $problemes probleme(s), livraison refusee"; exit 1 }
-Write-Host "[EVALREGRESS] v9-830 termine : module + test + verification OK - 14 tests"
-

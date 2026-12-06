@@ -108,18 +108,3 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-
-
-Write-FileUtf8 "addons/mandelkrafter/ai/core/thermal_budget.gd" $ThermalBudget
-Write-FileUtf8 "tests/thermalbudgetkit_test.gd" $ThermalBudgetTest
-
-$AllScripts = @($ThermalBudget, $ThermalBudgetTest); $problemes = 0
-for ($i = 0; $i -lt $AllScripts.Count; $i++) { $s = $AllScripts[$i]; foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[THERMALBUDGET] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[THERMALBUDGET] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[THERMALBUDGET] err accolades ($ouvrantes / $fermantes)" } }
-$noutils = ([regex]::Matches($ThermalBudget, 'func _t_')).Count; if ($noutils -lt 9) { $problemes++; Write-Host "[THERMALBUDGET] err outils ($noutils < 9)" }
-if (-not $ThermalBudget.Contains("class_name ThermalBudget")) { $problemes++; Write-Host "[THERMALBUDGET] err class_name" }
-if (-not $ThermalBudget.Contains("extends RefCounted") -or -not $ThermalBudgetTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[THERMALBUDGET] err heritage" }
-if (-not $ThermalBudget.Contains("func run(") -or -not $ThermalBudget.Contains("func rapport(") -or -not $ThermalBudget.Contains("func self_test(")) { $problemes++; Write-Host "[THERMALBUDGET] err squelette" }
-$ntests = ([regex]::Matches($ThermalBudgetTest, 'func test_')).Count; if ($ntests -ne 14) { $problemes++; Write-Host "[THERMALBUDGET] err tests ($ntests != 14)" }
-if ($problemes -gt 0) { Write-Host "[THERMALBUDGET] v9-874 : $problemes probleme(s), livraison refusee"; exit 1 }
-Write-Host "[THERMALBUDGET] v9-874 termine : module + test + verification OK - 14 tests"
-

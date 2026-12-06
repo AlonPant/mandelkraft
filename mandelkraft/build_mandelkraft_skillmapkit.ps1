@@ -401,7 +401,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/skill_map.gd" $core
 Write-FileUtf8 "tests/skillmapkit_test.gd" $test

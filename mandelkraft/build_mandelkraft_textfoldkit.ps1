@@ -401,7 +401,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/text_fold.gd" $core
 Write-FileUtf8 "tests/textfoldkit_test.gd" $test

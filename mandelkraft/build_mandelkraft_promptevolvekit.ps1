@@ -154,34 +154,22 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "promptevolve_propose", "prompt": "a\nb", "mutation": "reformulation"})
+	var r1: Dictionary = _t_promptevolve_propose({"prompt": "a\nb", "mutation": "reformulation"})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("propose en echec")
-	var r2: Dictionary = run({"action": "promptevolve_propose", "mutation": "inconnue"})
+	var r2: Dictionary = _t_promptevolve_propose({"mutation": "inconnue"})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("mutation inconnue acceptee")
-	var r3: Dictionary = run({"action": "promptevolve_test", "id": "c1", "score_base": 1, "score_variante": 2, "valide": true})
+	var r3: Dictionary = _t_promptevolve_test({"id": "c1", "score_base": 1, "score_variante": 2, "valide": true})
 	if not bool(r3.get("ok", false)) or str(r3.get("etat", "")) != "gagnant":
 		echecs += 1
 		notes.append("gagnant attendu")
-	var rex: Dictionary = run({"action": "promptevolve_export"})
+	var rex: Dictionary = _t_promptevolve_export({})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
@@ -263,6 +251,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $PromptEvolveTest = @'

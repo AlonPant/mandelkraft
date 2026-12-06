@@ -83,34 +83,22 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "respathcheck_scan", "references": {"a.gd": ["res://x.tscn"]}, "existantes": ["res://x.tscn"]})
+	var r1: Dictionary = _t_respathcheck_scan({"references": {"a.gd": ["res://x.tscn"]}, "existantes": ["res://x.tscn"]})
 	if not bool(r1.get("ok", false)) or int(r1.get("manquantes", []).size()) != 0:
 		echecs += 1
 		notes.append("reference valide attendue")
-	var r2: Dictionary = run({"action": "respathcheck_scan", "references": {"a.gd": ["res://y.tscn"]}, "existantes": []})
+	var r2: Dictionary = _t_respathcheck_scan({"references": {"a.gd": ["res://y.tscn"]}, "existantes": []})
 	if not bool(r2.get("ok", false)) or int(r2.get("manquantes", []).size()) != 1:
 		echecs += 1
 		notes.append("manquante attendue")
-	var r3: Dictionary = run({"action": "respathcheck_scan", "references": {"a.gd": ["chemin/nu"]}, "existantes": []})
+	var r3: Dictionary = _t_respathcheck_scan({"references": {"a.gd": ["chemin/nu"]}, "existantes": []})
 	if not bool(r3.get("ok", false)) or int(r3.get("cassees", []).size()) != 1:
 		echecs += 1
 		notes.append("reference cassee attendue")
-	var rex: Dictionary = run({"action": "respathcheck_export"})
+	var rex: Dictionary = _t_respathcheck_export({})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")

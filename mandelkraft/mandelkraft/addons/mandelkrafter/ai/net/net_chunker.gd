@@ -22,7 +22,6 @@ func _sha256_hex(donnees: PackedByteArray) -> String:
 	return ctx.finish().hex_encode()
 
 func encode_file(path: String, chunk_size: int = DEFAULT_CHUNK) -> Dictionary:
-	var chunks: PackedStringArray = PackedStringArray()
 	var out: Dictionary = {"ok": false, "error": "", "chunks": PackedStringArray(), "total": 0, "hash": ""}
 	if not FileAccess.file_exists(path):
 		out["error"] = "fichier introuvable : " + path
@@ -33,6 +32,7 @@ func encode_file(path: String, chunk_size: int = DEFAULT_CHUNK) -> Dictionary:
 		return out
 	var cs: int = clampi(chunk_size, 1024, 262144)
 	out["hash"] = _sha256_hex(bytes)
+	var chunks: PackedStringArray = PackedStringArray()
 	var i: int = 0
 	while i < bytes.size():
 		var end: int = mini(i + cs, bytes.size())
@@ -49,7 +49,7 @@ func assemble(parts: Dictionary, total: int, expected_hash: String) -> Dictionar
 		out["error"] = "total de fragments invalide"
 		return out
 	if parts.size() != total:
-		out["error"] = "fragments incomplets (" + str(parts.size()) + "/" + str(total) + ")"
+		out["error"] = "fragments manquants (" + str(parts.size()) + "/" + str(total) + ")"
 		return out
 	var all: PackedByteArray = PackedByteArray()
 	var i: int = 0

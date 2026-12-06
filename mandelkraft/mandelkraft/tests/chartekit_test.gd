@@ -91,9 +91,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: Charte = Charte.new()
-	var r1: Dictionary = k1.run({"action": "charte_show"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: Charte = Charte.new()
-	var r2: Dictionary = k2.run({"action": "charte_show"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -101,7 +101,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: Charte = Charte.new()
-	k.run({"action": "charte_show"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():

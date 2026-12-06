@@ -103,34 +103,22 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-	else:
-		stats["refus"] = int(stats["refus"]) + 1
-	return r
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = run({"action": "toolecho_call", "tool": "patch", "arguments": {"fichier": "a"}, "attendus": ["fichier"]})
+	var r1: Dictionary = _t_toolecho_call({"tool": "patch", "arguments": {"fichier": "a"}, "attendus": ["fichier"]})
 	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("conforme"):
 		echecs += 1
 		notes.append("echo conforme attendu")
-	var r2: Dictionary = run({"action": "toolecho_call", "tool": ""})
+	var r2: Dictionary = _t_toolecho_call({"tool": ""})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("tool vide accepte")
-	var r3: Dictionary = run({"action": "toolecho_call", "tool": "x", "arguments": {}, "attendus": ["a"]})
+	var r3: Dictionary = _t_toolecho_call({"tool": "x", "arguments": {}, "attendus": ["a"]})
 	if str(r3.get("resultat", "")).contains("conforme"):
 		echecs += 1
 		notes.append("cle manquante non detectee")
-	var rex: Dictionary = run({"action": "toolecho_export"})
+	var rex: Dictionary = _t_toolecho_export({})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
@@ -206,6 +194,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $ToolEchoTest = @'

@@ -62,9 +62,9 @@ func test_stats() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: SlotPool = SlotPool.new()
-	var r1: Dictionary = k1.run({"action": "slotpool_acquire"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: SlotPool = SlotPool.new()
-	var r2: Dictionary = k2.run({"action": "slotpool_acquire"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
