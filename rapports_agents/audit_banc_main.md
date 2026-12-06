@@ -153,7 +153,7 @@ Etat apres les PR fusionnees (Lot A, reparation gabarits) :
   kits concernes + resync parts + projet versionne.
 
 Installateur (`_install_mandelkraft.ps1`, racine + copie kit) :
-- bug multiplateforme corrige : `$env:TEMP` est indéfini sous Linux/pwsh
+- bug multiplateforme corrige : `$env:TEMP` est indefini sous Linux/pwsh
   (TMP/TMPDIR), ce qui rendait `$Vide` null et faisait echouer CHAQUE
   lancement de monolithe (`RedirectStandardInput` null). Le script utilise
   desormais TEMP, puis TMPDIR, puis `[System.IO.Path]::GetTempPath()`.
