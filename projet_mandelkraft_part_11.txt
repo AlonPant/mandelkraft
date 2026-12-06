@@ -162,32 +162,32 @@ build_mandelkraft_basculesealkit.ps1 : lignes 77095 a 77604
 build_mandelkraft_base.ps1 : lignes 77606 a 78401
 build_mandelkraft_base32kit.ps1 : lignes 78403 a 79037
 build_mandelkraft_baselinekit.ps1 : lignes 79039 a 79432
-build_mandelkraft_basenkit.ps1 : lignes 79434 a 79997
-build_mandelkraft_basilicdrillkit.ps1 : lignes 79999 a 80511
-build_mandelkraft_basilicfoldkit.ps1 : lignes 80513 a 81025
-build_mandelkraft_basilicgatekit.ps1 : lignes 81027 a 81539
-build_mandelkraft_basilicguardkit.ps1 : lignes 81541 a 82053
-build_mandelkraft_basilicledgerkit.ps1 : lignes 82055 a 82567
-build_mandelkraft_basiliclogkit.ps1 : lignes 82569 a 83081
-build_mandelkraft_basilicmarkkit.ps1 : lignes 83083 a 83595
-build_mandelkraft_basilicpickkit.ps1 : lignes 83597 a 84109
-build_mandelkraft_basilicplankkit.ps1 : lignes 84111 a 84623
-build_mandelkraft_basilicsealkit.ps1 : lignes 84625 a 85137
-build_mandelkraft_bassin_bassindrillkit.ps1 : lignes 85139 a 85647
-build_mandelkraft_bassin_bassinfoldkit.ps1 : lignes 85649 a 86157
-build_mandelkraft_bassin_bassingatekit.ps1 : lignes 86159 a 86667
-build_mandelkraft_bassin_bassinguardkit.ps1 : lignes 86669 a 87177
-build_mandelkraft_bassin_bassinledgerkit.ps1 : lignes 87179 a 87687
-build_mandelkraft_bassin_bassinlogkit.ps1 : lignes 87689 a 88197
-build_mandelkraft_bassin_bassinmarkkit.ps1 : lignes 88199 a 88707
-build_mandelkraft_bassin_bassinpickkit.ps1 : lignes 88709 a 89217
-build_mandelkraft_bassin_bassinplankkit.ps1 : lignes 89219 a 89727
-build_mandelkraft_bassin_bassinsealkit.ps1 : lignes 89729 a 90237
-build_mandelkraft_bassinedrillkit.ps1 : lignes 90239 a 90751
-build_mandelkraft_bassinefoldkit.ps1 : lignes 90753 a 91265
-build_mandelkraft_bassinegatekit.ps1 : lignes 91267 a 91779
-build_mandelkraft_bassineguardkit.ps1 : lignes 91781 a 92293
-build_mandelkraft_bassineledgerkit.ps1 : lignes 92295 a 92807
+build_mandelkraft_basenkit.ps1 : lignes 79434 a 80003
+build_mandelkraft_basilicdrillkit.ps1 : lignes 80005 a 80517
+build_mandelkraft_basilicfoldkit.ps1 : lignes 80519 a 81031
+build_mandelkraft_basilicgatekit.ps1 : lignes 81033 a 81545
+build_mandelkraft_basilicguardkit.ps1 : lignes 81547 a 82059
+build_mandelkraft_basilicledgerkit.ps1 : lignes 82061 a 82573
+build_mandelkraft_basiliclogkit.ps1 : lignes 82575 a 83087
+build_mandelkraft_basilicmarkkit.ps1 : lignes 83089 a 83601
+build_mandelkraft_basilicpickkit.ps1 : lignes 83603 a 84115
+build_mandelkraft_basilicplankkit.ps1 : lignes 84117 a 84629
+build_mandelkraft_basilicsealkit.ps1 : lignes 84631 a 85143
+build_mandelkraft_bassin_bassindrillkit.ps1 : lignes 85145 a 85653
+build_mandelkraft_bassin_bassinfoldkit.ps1 : lignes 85655 a 86163
+build_mandelkraft_bassin_bassingatekit.ps1 : lignes 86165 a 86673
+build_mandelkraft_bassin_bassinguardkit.ps1 : lignes 86675 a 87183
+build_mandelkraft_bassin_bassinledgerkit.ps1 : lignes 87185 a 87693
+build_mandelkraft_bassin_bassinlogkit.ps1 : lignes 87695 a 88203
+build_mandelkraft_bassin_bassinmarkkit.ps1 : lignes 88205 a 88713
+build_mandelkraft_bassin_bassinpickkit.ps1 : lignes 88715 a 89223
+build_mandelkraft_bassin_bassinplankkit.ps1 : lignes 89225 a 89733
+build_mandelkraft_bassin_bassinsealkit.ps1 : lignes 89735 a 90243
+build_mandelkraft_bassinedrillkit.ps1 : lignes 90245 a 90757
+build_mandelkraft_bassinefoldkit.ps1 : lignes 90759 a 91271
+build_mandelkraft_bassinegatekit.ps1 : lignes 91273 a 91785
+build_mandelkraft_bassineguardkit.ps1 : lignes 91787 a 92299
+build_mandelkraft_bassineledgerkit.ps1 : lignes 92301 a 92813
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -79527,6 +79527,12 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_basen_run(args: Dictionary) -> Dictionary:
 	var met: MetierBasen = MetierBasen.new()
 	var a: Dictionary = {}

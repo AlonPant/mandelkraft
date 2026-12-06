@@ -220,6 +220,12 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_inputpoller_run(args: Dictionary) -> Dictionary:
 	var met: MetierInputPoller = MetierInputPoller.new()
 	var a: Dictionary = {}

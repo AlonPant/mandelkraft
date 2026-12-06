@@ -167,20 +167,20 @@ build_mandelkraft_flanellesealkit.ps1 : lignes 76611 a 77123
 build_mandelkraft_flapsimkit.ps1 : lignes 77125 a 77558
 build_mandelkraft_flatfilekit.ps1 : lignes 77560 a 77830
 build_mandelkraft_flatgraphkit.ps1 : lignes 77832 a 78489
-build_mandelkraft_flatkit.ps1 : lignes 78491 a 79239
-build_mandelkraft_flipseedkit.ps1 : lignes 79241 a 79674
-build_mandelkraft_flottagedrillkit.ps1 : lignes 79676 a 80185
-build_mandelkraft_flottagefoldkit.ps1 : lignes 80187 a 80696
-build_mandelkraft_flottagegatekit.ps1 : lignes 80698 a 81207
-build_mandelkraft_flottageguardkit.ps1 : lignes 81209 a 81718
-build_mandelkraft_flottageledgerkit.ps1 : lignes 81720 a 82229
-build_mandelkraft_flottagelogkit.ps1 : lignes 82231 a 82740
-build_mandelkraft_flottagemarkkit.ps1 : lignes 82742 a 83251
-build_mandelkraft_flottagepickkit.ps1 : lignes 83253 a 83762
-build_mandelkraft_flottageplankkit.ps1 : lignes 83764 a 84273
-build_mandelkraft_flottagesealkit.ps1 : lignes 84275 a 84784
-build_mandelkraft_flotteurdrillkit.ps1 : lignes 84786 a 85298
-build_mandelkraft_flotteurfoldkit.ps1 : lignes 85300 a 85812
+build_mandelkraft_flatkit.ps1 : lignes 78491 a 79245
+build_mandelkraft_flipseedkit.ps1 : lignes 79247 a 79680
+build_mandelkraft_flottagedrillkit.ps1 : lignes 79682 a 80191
+build_mandelkraft_flottagefoldkit.ps1 : lignes 80193 a 80702
+build_mandelkraft_flottagegatekit.ps1 : lignes 80704 a 81213
+build_mandelkraft_flottageguardkit.ps1 : lignes 81215 a 81724
+build_mandelkraft_flottageledgerkit.ps1 : lignes 81726 a 82235
+build_mandelkraft_flottagelogkit.ps1 : lignes 82237 a 82746
+build_mandelkraft_flottagemarkkit.ps1 : lignes 82748 a 83257
+build_mandelkraft_flottagepickkit.ps1 : lignes 83259 a 83768
+build_mandelkraft_flottageplankkit.ps1 : lignes 83770 a 84279
+build_mandelkraft_flottagesealkit.ps1 : lignes 84281 a 84790
+build_mandelkraft_flotteurdrillkit.ps1 : lignes 84792 a 85304
+build_mandelkraft_flotteurfoldkit.ps1 : lignes 85306 a 85818
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -78769,6 +78769,12 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_flatkit_run(args: Dictionary) -> Dictionary:
 	var met: MetierFlatKit = MetierFlatKit.new()
 	var a: Dictionary = {}
