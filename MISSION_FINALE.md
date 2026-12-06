@@ -10,6 +10,32 @@ Chaque agent possede SA section dans "Suivi des agents" et la met a jour dans SA
 propre PR (jamais dans celle d'un autre). Aucun autre canal n'est requis : le depot
 fait foi, tout le reste est bruit.
 
+## Coordination des PR ouvertes (lire avant de pousser - EVITE LES CONFLITS)
+
+Etat constate : 10 PR ouvertes, dont PLUSIEURS reparent le meme index global
+independamment. Regle de fusion recommandee (un ordre, pas un parallele) :
+
+| Ordre | PR  | Sujet                                  | Remarque |
+|-------|-----|----------------------------------------|----------|
+| 1     | #84 | tri ordinal + resync corpus complet    | pose la base deterministe (fusionner en premier) |
+| 2     | #81 | netkit v6.57 + banc client/serveur + index | se rejoue sans conflit apres #84 si besoin |
+| 3     | #85 | index global recalcule                 | si #84 l inclut deja : fermer comme doublon |
+| 4     | #82 | resync + realignement + installation   | verifier doublon avec #84/#86 |
+| 5     | #86 | installateur multiplateforme + index   | ne garder que la partie installateur si index deja fixe |
+| 6     | #88 | reparations generatives + import vert  | M1/M4, apres le socle corpus |
+| 7     | #87 | M1 lot 1 (refus dispatcher 145 kits)   | M1, apres #88 |
+| 8-10  | #83 | volets 264-271                         | M2, a la fin (gros diffs parts) |
+|       | #89 | volets 272-279                         | idem |
+|       | #90 | volets 280-287                         | idem |
+
+AVERTISSEMENT dur : #81, #82, #84, #85, #86 touchent TOUTES les parts et
+l'index global. Si elles fusionnent dans le desordre, chacune ecrase la
+precedente et la CI recasse. Apres CHAQUE fusion etrangere : `git fetch origin
+&& git merge origin/main`, si vos fichiers parts/index divergent, rejouer
+votre resync (les monolithes sont la source ; `ci/regen_index_global.py`
+regenere l'index depuis les parts ; les deux validateurs doivent rendre
+rc=0 avant de pousser).
+
 ## Etat consolide du depot (mise a jour : mission M3, PR client/serveur reel)
 
 - Branche unique : `main`. Toutes les branches fusionnees ont ete supprimees.
@@ -17,7 +43,7 @@ fait foi, tout le reste est bruit.
   L'index global a de nouveau diverge apres les fusions massives (13 660 plages
   inexactes) : il a ete regenere depuis les parts reelles avec le nouvel outil
   `ci/regen_index_global.py` (voir M5). Validateurs : rc=0.
-- Reseau : netkit v6.56 + UI v6.53 - client/serveur ENet operationnel, TOOLs
+- Reseau : netkit v6.57 + UI v6.53 - client/serveur ENet operationnel, TOOLs
   distants (NetTools, liste blanche, charge bornee 12000), dispatch branche sur
   `Agentcore._execute_tool`, commandes `/net outils` et `/net outil <nom>`.
   v6.56 : bug socle corrige (`_on_server_lost(_id: int)` : le signal
@@ -25,10 +51,15 @@ fait foi, tout le reste est bruit.
   client jamais purge) ; monolithe remis en miroir de l'arbre extrait ; patch
   `project.godot` : autoload EnetHub en forme quotee (l'ancienne forme cassait
   le parseur) ; autoload declare dans le `project.godot` reel.
-- M3 avance : `tests/client_serveur_reel_test.gd` (5 tests bout en bout : cycle
+  v6.57 : durcissements M3 livres : limite de debit par pair (NetTools,
+  20 demandes/seconde glissante), plafond de clients (NetPeer `max_clients`,
+  defaut 16, kick avant tout echange), journal des refus cote serveur (signal
+  `refus_journalise(peer, motif)` pour login, outil, debit et plafond).
+- M3 avance : `tests/client_serveur_reel_test.gd` (7 tests bout en bout : cycle
   outil distant, refus hors liste, mauvais jeton, fichier par blocs 30 Ko,
-  deux clients + deconnexion) et `tests/net_tools_test.gd` (10 tests) sont
-  verts en local (34 tests reseau, 0 echec).
+  deux clients + deconnexion, limite de clients, debit + journal) et
+  `tests/net_tools_test.gd` (13 tests) sont verts en local (39 tests reseau,
+  0 echec).
 - Banc Godot headless : infra v2.2 sharded en CI (6 processus, 40 min) ;
   **le banc reste rouge sur les kits metier** (voir rapport d'audit de la PR 69 :
   environ 935 fichiers en echec) - c'est la mission M1.
@@ -78,10 +109,14 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
   manuels synchrones, ports 8095-8099. Pattern a reutiliser pour tout test
   reseau futur (jamais de second processus).
 - Reste a faire : rejouer le cycle hors banc (UI, `/net server`, deux
-  `/net join`, journal propre), puis durcissements candidats : limite de
-  connexions, rate-limit par pair, jetons par compte uniquement (comptes IA
-  v1.1), journalisation des refus de TOOL.
+  `/net join`, journal propre), brancher l'affichage du signal
+  `refus_journalise` dans l'interface (trace de securite), exposer `max_clients`
+  et la limite de debit dans les reglages `/net`, puis durcissements suivants :
+  jetons par compte uniquement (comptes IA v1.1).
 - Rappel : port 8080, ecoute locale uniquement, authentification obligatoire.
+- Pour l'agent UI : connecter `NetPeer.refus_journalise` a une ligne de console
+  dediee (une PR UI v6.54) ; pour l'agent banc : les tests reseau montent a 39,
+  verifier le shard qui les porte.
 
 ### M4 - Socle Godot sans defaut - agent socle
 
@@ -119,7 +154,7 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
 
 | Agent    | Mission en cours | Derniere PR | Etat |
 |----------|------------------|-------------|------|
-| reseau (ac2ac3) | M3 - validation client/serveur reel | PR M3 en cours | netkit v6.56 + banc client/serveur vert (34 tests reseau) |
+| reseau (ac2ac3) | M3 - durcissements livres (v6.57) | #81 (ouverte) | 39 tests reseau verts ; reste : UI + jetons par compte |
 | volets (70a9f1) | M2 - volet 305 | #74 (fusionnee) | 20 502 kits livres |
 | correcteur (2c08aa) | M1 - banc au vert | #75 (fusionnee) | a demarrer sur l'audit PR 69 |
 | socle (76a187)  | M4 - 0 erreur import | #61 (fusionnee) | a reprendre apres M1 partiel |

@@ -1,4 +1,11 @@
 ﻿# ============================================================================
+#  v6.57 : durcissements M3 : NetTools : limite de debit par pair (20
+#  demandes / seconde glissante, refus "debit depasse") ; NetPeer : plafond
+#  de clients (max_clients, defaut 16, kick avant tout echange) et signal
+#  refus_journalise(peer, motif) alimente pour chaque refus (login jeton,
+#  login compte, outil sans authentification, erreur d execution, debit,
+#  plafond) ; tests : net_tools_test 13 tests, client_serveur_reel_test 7
+#  tests (limite de clients, debit + journal serveur).
 #  v6.56 : NetPeer : _on_server_lost accepte desormais l identifiant du pair
 #  (le signal peer_disconnected passe un argument, l appel etait avorte et
 #  l etat client jamais purge) ; NetTools mirroire de l arbre (liste blanche
@@ -228,6 +235,9 @@ signal fichier_recu(chemin: String, destination: String)
 signal job_resultat(tag: String, ok: bool, charge: String)
 signal erreur_net(message: String)
 signal outil_resultat(tag: String, ok: bool, charge: String)
+## v6.57 : journal serveur des refus (login, outil, debit, plafond) :
+## observable par l interface pour afficher une trace de securite.
+signal refus_journalise(peer: int, motif: String)
 
 ## v6.20 : battement de coeur optionnel (monolithe heartkit, injecte par
 ## l interface) : pings periodiques vers tous les pairs authentifies,
@@ -246,10 +256,15 @@ var _compte_mdp: String = ""
 const PORT_DEFAUT: int = 8080
 const INBOX: String = "user://net_inbox/"
 const SERVER_ID: int = 1
+## v6.57 : plafond de clients simultanes acceptes par le serveur.
+const MAX_CLIENTS: int = 16
 
 var mode: String = "client"
 var port: int = PORT_DEFAUT
 var token: String = ""
+## v6.57 : plafond de clients, reglable avant start_server (0 = illimite,
+## deconseille hors banc).
+var max_clients: int = MAX_CLIENTS
 var _peer: ENetMultiplayerPeer = null
 var _auth: Dictionary = {}
 var _parts: Dictionary = {}
@@ -430,6 +445,12 @@ func autoriser_outil(nom: String) -> int:
 # --- connexions -------------------------------------------------------------
 
 func _on_peer_connected(id: int) -> void:
+	if mode == "server" and max_clients > 0 and _auth.size() >= max_clients:
+		## v6.57 : au-dela du plafond, le pair est deconnecte avant tout
+		## echange : ni authentification, ni rpc ne lui sera accessible.
+		multiplayer.multiplayer_peer.disconnect_peer(id)
+		refus_journalise.emit(id, "plafond de clients atteint")
+		return
 	_auth[id] = false
 
 func _on_peer_disconnected(id: int) -> void:
@@ -462,9 +483,11 @@ func rpc_login(jeton: String) -> void:
 	if comptes != null:
 		## v6.28 : comptes actives -> le jeton seul ne suffit plus.
 		rpc_id(sender, "rpc_login_ko", "comptes actives : login par compte obligatoire")
+		refus_journalise.emit(sender, "login jeton : comptes actives")
 		return
 	if token == "" or str(jeton) != token:
 		rpc_id(sender, "rpc_login_ko", "jeton refuse")
+		refus_journalise.emit(sender, "login : jeton refuse")
 		return
 	_auth[sender] = true
 	peer_authentifie.emit(sender)
@@ -488,6 +511,7 @@ func rpc_login_account(nom: String, motdepasse: String) -> void:
 		ok = bool(comptes.call("verify", str(nom), str(motdepasse)))
 	if not ok:
 		rpc_id(sender, "rpc_login_ko", "compte inconnu ou mot de passe refuse")
+		refus_journalise.emit(sender, "login compte refuse : " + str(nom))
 		return
 	_auth[sender] = true
 	peer_authentifie.emit(sender)
@@ -619,6 +643,7 @@ func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
 	var sender: int = multiplayer.get_remote_sender_id()
 	if not bool(_auth.get(sender, false)):
 		rpc_id(sender, "rpc_erreur", "outil refuse : authentification requise")
+		refus_journalise.emit(sender, "outil sans authentification")
 		return
 	if _outils == null:
 		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
@@ -629,6 +654,7 @@ func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
 	rpc_id(sender, "rpc_tool_result", str(tag), bool(res.get("ok", false)), str(res.get("charge", "")))
 	if not bool(res.get("ok", false)) and str(res.get("error", "")) != "":
 		rpc_id(sender, "rpc_erreur", "outil refuse : " + str(res.get("error", "")))
+		refus_journalise.emit(sender, str(res.get("error", "")))
 
 @rpc("authority", "reliable")
 func rpc_tool_result(tag: String, ok: bool, charge: String) -> void:
@@ -724,11 +750,39 @@ const MAX_TAG: int = 64
 const MAX_OUTIL: int = 48
 const MAX_AUTORISES: int = 64
 const MAX_CHARGE: int = 12000
+## v6.57 : limite de debit par pair : MAX_DEBIT demandes par fenetre de
+## FENETRE_DEBIT millisecondes (glissante). protege le fil principal du
+## serveur contre un pair qui inonde rpc_tool_request.
+const MAX_DEBIT: int = 20
+const FENETRE_DEBIT: int = 1000
 
 ## liste blanche des outils executables a distance (vide = tout refuser).
 var autorises: Array = []
 ## dispatch injectable : func(outil: String, args: Dictionary) -> Variant.
 var dispatch: Callable = Callable()
+## v6.57 : historique d estampilles (msec) par pair pour la fenetre glissante.
+var debit: Dictionary = {}
+
+func autorise_debit(peer: int) -> bool:
+	## v6.57 : vrai si le pair n a pas depasse MAX_DEBIT demandes pendant
+	## la fenetre glissante. enregistre la demande courante si autorisee.
+	var maintenant: int = Time.get_ticks_msec()
+	var historique: Array = debit.get(peer, [])
+	var fenetre: Array = []
+	for estampille in historique:
+		if int(estampille) > maintenant - FENETRE_DEBIT:
+			fenetre.append(int(estampille))
+	if fenetre.size() >= MAX_DEBIT:
+		debit[peer] = fenetre
+		return false
+	fenetre.append(maintenant)
+	debit[peer] = fenetre
+	return true
+
+func reinitialiser_debit() -> void:
+	## v6.57 : vide l historique de debit (usage : tests, reprise apres
+	## incident). ne touche ni a la liste blanche ni au dispatch.
+	debit = {}
 
 func autoriser(nom: String) -> int:
 	## ajoute un outil a la liste blanche (deduplique, plafond 64).
@@ -754,6 +808,9 @@ func executer(peer: int, tag: String, outil: String, args: Dictionary) -> Dictio
 	var o: String = str(outil).strip_edges()
 	if o == "" or o.length() > MAX_OUTIL:
 		out["error"] = "nom d outil invalide"
+		return out
+	if not autorise_debit(int(peer)):
+		out["error"] = "debit depasse"
 		return out
 	if not autorises.has(o):
 		out["error"] = "outil non autorise : " + o
@@ -1913,6 +1970,42 @@ func test_executer_echec_dispatch() -> String:
 
 func _dispatch_rate(outil: String, args: Dictionary) -> Variant:
 	return {"ok": false, "error": "cible introuvable"}
+func test_debit_limite() -> String:
+	var k: RefCounted = _make_kit()
+	var i: int = 0
+	while i < 20:
+		if not bool(k.call("autorise_debit", 5)):
+			return "la demande " + str(i) + " devrait passer dans le plafond"
+		i += 1
+	if bool(k.call("autorise_debit", 5)):
+		return "la 21e demande d affilee devrait etre refusee"
+	return ""
+
+func test_debit_par_pair() -> String:
+	var k: RefCounted = _make_kit()
+	var i: int = 0
+	while i < 20:
+		if not bool(k.call("autorise_debit", 7)):
+			return "le pair 7 devrait avoir son propre plafond"
+		i += 1
+	if not bool(k.call("autorise_debit", 8)):
+		return "le pair 8 ne devrait pas etre penalise par le pair 7"
+	if bool(k.call("autorise_debit", 7)):
+		return "le pair 7 devrait etre limite"
+	return ""
+
+func test_debit_reinitialisation() -> String:
+	var k: RefCounted = _make_kit()
+	var i: int = 0
+	while i < 25:
+		k.call("autorise_debit", 9)
+		i += 1
+	if bool(k.call("autorise_debit", 9)):
+		return "le pair devrait etre limite"
+	k.call("reinitialiser_debit")
+	if not bool(k.call("autorise_debit", 9)):
+		return "apres reinitialisation la demande devrait passer"
+	return ""
 '@
 Write-FileUtf8 "$TargetDir/tests/net_tools_test.gd" $NetToolsTest
 # ---------------------------------------------------------------------------
@@ -1940,6 +2033,7 @@ var rec_outils: Array = []
 var rec_erreurs: Array = []
 var rec_fichiers: Array = []
 var rec_partis: Array = []
+var rec_refus: Array = []
 
 func _init() -> void:
 	_nettoie()
@@ -1961,6 +2055,9 @@ func _sur_fichier(chemin: String, destination: String) -> void:
 
 func _sur_parti(id: int) -> void:
 	rec_partis.append(int(id))
+
+func _sur_refus(peer: int, motif: String) -> void:
+	rec_refus.append({"peer": int(peer), "motif": str(motif)})
 
 func _racine(nom: String) -> Node:
 	var ml: Variant = Engine.get_main_loop()
@@ -1987,6 +2084,7 @@ func _paire(rac_srv: Node, rac_cli: Node, jeton: String, port: int) -> Dictionar
 	srv.outil_resultat.connect(_sur_outil)
 	srv.erreur_net.connect(_sur_erreur)
 	srv.peer_parti.connect(_sur_parti)
+	srv.refus_journalise.connect(_sur_refus)
 	cli.outil_resultat.connect(_sur_outil)
 	cli.erreur_net.connect(_sur_erreur)
 	cli.fichier_recu.connect(_sur_fichier)
@@ -2227,6 +2325,100 @@ func test_deux_clients_et_deconnexion() -> String:
 	if rec_partis.is_empty():
 		return "la deconnexion du client 1 devrait emettre peer_parti cote serveur"
 	return ""
+
+func test_limite_clients() -> String:
+	rec_partis = []
+	rec_refus = []
+	var srv_rac: Node = _racine("M3Srv6")
+	var cli_rac: Node = _racine("M3Cli6")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-f", 8097)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	var srv: Node = p["srv"]
+	srv.set("max_clients", 1)
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var mp_cli2: SceneMultiplayer = SceneMultiplayer.new()
+	var cli2_rac: Node = _racine("M3Cli6b")
+	tree.set_multiplayer(mp_cli2, cli2_rac.get_path())
+	var cli2: Node = load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+	cli2.name = "NetPeer"
+	cli2_rac.add_child(cli2)
+	cli2.erreur_net.connect(_sur_erreur)
+	var r: Dictionary = cli2.call("connect_client", "jeton-m3-f", "127.0.0.1", 8097)
+	if not bool(r.get("ok", false)):
+		cli2.call("stop")
+		cli2.queue_free()
+		_libere(p)
+		_libere_racines(srv_rac, cli_rac, cli2_rac)
+		return "la 3e connexion devrait partir : " + str(r.get("error", ""))
+	var tours: int = 0
+	while tours < 150 and rec_partis.is_empty():
+		(p["mp_srv"] as SceneMultiplayer).poll()
+		(p["mp_cli"] as SceneMultiplayer).poll()
+		mp_cli2.poll()
+		OS.delay_msec(8)
+		tours += 1
+	var auth2: bool = bool(cli2.call("is_authentifie", 1))
+	cli2.call("stop")
+	cli2.queue_free()
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac, cli2_rac)
+	if rec_partis.is_empty():
+		return "le client au-dela du plafond aurait du etre deconnecte"
+	if auth2:
+		return "le client rejete ne devrait jamais etre authentifie"
+	if rec_refus.is_empty() or not str(rec_refus[0].get("motif", "")).contains("plafond"):
+		return "le refus de plafond devrait etre journalise : " + str(rec_refus)
+	return ""
+
+func test_debit_et_journal() -> String:
+	rec_outils = []
+	rec_erreurs = []
+	rec_refus = []
+	var srv_rac: Node = _racine("M3Srv7")
+	var cli_rac: Node = _racine("M3Cli7")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-g", 8098)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	(p["srv"] as Node).set("outils_autorises", ["sem_search"])
+	(p["srv"] as Node).set("dispatch_outils", Callable(self, "_dispatch_test"))
+	if not _attendre_auth(p):
+		_libere(p)
+		_libere_racines(srv_rac, cli_rac)
+		return "authentification attendue"
+	var envois: int = 0
+	while envois < 25:
+		(p["cli"] as Node).call("request_tool", "d" + str(envois), "sem_search", {"requete": str(envois)})
+		envois += 1
+	var tours: int = 0
+	while tours < 400 and (_compte_outils_ok() < 20 or _compte_erreurs_debit() < 5):
+		_poll(p, 1)
+		tours += 1
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac)
+	if _compte_outils_ok() != 20:
+		return "20 outils auraient du passer, recus : " + str(_compte_outils_ok())
+	if _compte_erreurs_debit() < 5:
+		return "5 refus de debit attendus, recus : " + str(_compte_erreurs_debit())
+	if rec_refus.size() < 5:
+		return "les refus de debit devraient etre journalises cote serveur : " + str(rec_refus.size())
+	return ""
+
+func _compte_outils_ok() -> int:
+	var n: int = 0
+	for r in rec_outils:
+		if bool((r as Dictionary).get("ok", false)):
+			n += 1
+	return n
+
+func _compte_erreurs_debit() -> int:
+	var n: int = 0
+	for e in rec_erreurs:
+		if str(e).contains("debit depasse"):
+			n += 1
+	return n
 
 func _serveur_stop(srv: Node, c1: Node, c2: Node, mp_srv: SceneMultiplayer, mp_c1: SceneMultiplayer, mp_c2: SceneMultiplayer) -> void:
 	srv.call("stop")

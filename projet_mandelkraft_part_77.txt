@@ -1,200 +1,199 @@
 ﻿[START/PROJECT_CONTEXT]
 Projet : Godot 4.7 Mandelkrafter (clone Antigravity de Google)
-Nombre total de fichiers .ps1 parses dans cette partie : 190
+Nombre total de fichiers .ps1 parses dans cette partie : 189
 [PROJECT_CONTEXT/END]
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_neneledgerkit.ps1 : lignes 209 a 721
-build_mandelkraft_nenelogkit.ps1 : lignes 723 a 1235
-build_mandelkraft_nenemarkkit.ps1 : lignes 1237 a 1749
-build_mandelkraft_nenepickkit.ps1 : lignes 1751 a 2263
-build_mandelkraft_neneplankkit.ps1 : lignes 2265 a 2777
-build_mandelkraft_nenesealkit.ps1 : lignes 2779 a 3291
-build_mandelkraft_nenuphardrillkit.ps1 : lignes 3293 a 3805
-build_mandelkraft_nenupharfoldkit.ps1 : lignes 3807 a 4319
-build_mandelkraft_nenuphargatekit.ps1 : lignes 4321 a 4833
-build_mandelkraft_nenupharguardkit.ps1 : lignes 4835 a 5347
-build_mandelkraft_nenupharledgerkit.ps1 : lignes 5349 a 5861
-build_mandelkraft_nenupharlogkit.ps1 : lignes 5863 a 6375
-build_mandelkraft_nenupharmarkkit.ps1 : lignes 6377 a 6889
-build_mandelkraft_nenupharpickkit.ps1 : lignes 6891 a 7403
-build_mandelkraft_nenupharplankkit.ps1 : lignes 7405 a 7917
-build_mandelkraft_nenupharsealkit.ps1 : lignes 7919 a 8431
-build_mandelkraft_nepenthedrillkit.ps1 : lignes 8433 a 8869
-build_mandelkraft_nepenthefoldkit.ps1 : lignes 8871 a 9307
-build_mandelkraft_nepenthegatekit.ps1 : lignes 9309 a 9745
-build_mandelkraft_nepentheguardkit.ps1 : lignes 9747 a 10183
-build_mandelkraft_nepentheledgerkit.ps1 : lignes 10185 a 10621
-build_mandelkraft_nepenthelogkit.ps1 : lignes 10623 a 11059
-build_mandelkraft_nepenthemarkkit.ps1 : lignes 11061 a 11497
-build_mandelkraft_nepenthepickkit.ps1 : lignes 11499 a 11935
-build_mandelkraft_nepentheplankkit.ps1 : lignes 11937 a 12373
-build_mandelkraft_nepenthesealkit.ps1 : lignes 12375 a 12811
-build_mandelkraft_nerprundrillkit.ps1 : lignes 12813 a 13322
-build_mandelkraft_nerprunfoldkit.ps1 : lignes 13324 a 13833
-build_mandelkraft_nerprungatekit.ps1 : lignes 13835 a 14344
-build_mandelkraft_nerprunguardkit.ps1 : lignes 14346 a 14855
-build_mandelkraft_nerprunledgerkit.ps1 : lignes 14857 a 15366
-build_mandelkraft_nerprunlogkit.ps1 : lignes 15368 a 15877
-build_mandelkraft_nerprunmarkkit.ps1 : lignes 15879 a 16388
-build_mandelkraft_nerprunpickkit.ps1 : lignes 16390 a 16899
-build_mandelkraft_nerprunplankkit.ps1 : lignes 16901 a 17410
-build_mandelkraft_nerprunsealkit.ps1 : lignes 17412 a 17921
-build_mandelkraft_nestdepthkit.ps1 : lignes 17923 a 18313
-build_mandelkraft_netconfigkit.ps1 : lignes 18315 a 18664
-build_mandelkraft_netdegradekit.ps1 : lignes 18666 a 19092
-build_mandelkraft_netdiagkit.ps1 : lignes 19094 a 19427
-build_mandelkraft_netdrillkit.ps1 : lignes 19429 a 19855
-build_mandelkraft_netfaultkit.ps1 : lignes 19857 a 21102
-build_mandelkraft_netgaugekit.ps1 : lignes 21104 a 21678
-build_mandelkraft_netisolationkit.ps1 : lignes 21680 a 22020
-build_mandelkraft_netkit.ps1 : lignes 22022 a 24294
-build_mandelkraft_netmockkit.ps1 : lignes 24296 a 24686
-build_mandelkraft_netprofilekit.ps1 : lignes 24688 a 25552
-build_mandelkraft_netsimkit.ps1 : lignes 25554 a 25944
-build_mandelkraft_netthrottlekit.ps1 : lignes 25946 a 26336
-build_mandelkraft_nettracekit.ps1 : lignes 26338 a 26913
-build_mandelkraft_netwallkit.ps1 : lignes 26915 a 27229
-build_mandelkraft_nextgenkit.ps1 : lignes 27231 a 27762
-build_mandelkraft_nextstepskit.ps1 : lignes 27764 a 28190
-build_mandelkraft_ngramkit.ps1 : lignes 28192 a 28372
-build_mandelkraft_niaoulidrillkit.ps1 : lignes 28374 a 28883
-build_mandelkraft_niaoulifoldkit.ps1 : lignes 28885 a 29394
-build_mandelkraft_niaouligatekit.ps1 : lignes 29396 a 29905
-build_mandelkraft_niaouliguardkit.ps1 : lignes 29907 a 30416
-build_mandelkraft_niaouliledgerkit.ps1 : lignes 30418 a 30927
-build_mandelkraft_niaoulilogkit.ps1 : lignes 30929 a 31438
-build_mandelkraft_niaoulimarkkit.ps1 : lignes 31440 a 31949
-build_mandelkraft_niaoulipickkit.ps1 : lignes 31951 a 32460
-build_mandelkraft_niaouliplankkit.ps1 : lignes 32462 a 32971
-build_mandelkraft_niaoulisealkit.ps1 : lignes 32973 a 33482
-build_mandelkraft_nickeldrillkit.ps1 : lignes 33484 a 33993
-build_mandelkraft_nickelfoldkit.ps1 : lignes 33995 a 34504
-build_mandelkraft_nickelgatekit.ps1 : lignes 34506 a 35015
-build_mandelkraft_nickelguardkit.ps1 : lignes 35017 a 35526
-build_mandelkraft_nickelledgerkit.ps1 : lignes 35528 a 36037
-build_mandelkraft_nickellogkit.ps1 : lignes 36039 a 36548
-build_mandelkraft_nickelmarkkit.ps1 : lignes 36550 a 37059
-build_mandelkraft_nickelpickkit.ps1 : lignes 37061 a 37570
-build_mandelkraft_nickelplankkit.ps1 : lignes 37572 a 38081
-build_mandelkraft_nickelsealkit.ps1 : lignes 38083 a 38592
-build_mandelkraft_nigelledrillkit.ps1 : lignes 38594 a 39030
-build_mandelkraft_nigellefoldkit.ps1 : lignes 39032 a 39468
-build_mandelkraft_nigellegatekit.ps1 : lignes 39470 a 39906
-build_mandelkraft_nigelleguardkit.ps1 : lignes 39908 a 40344
-build_mandelkraft_nigelleledgerkit.ps1 : lignes 40346 a 40782
-build_mandelkraft_nigellelogkit.ps1 : lignes 40784 a 41220
-build_mandelkraft_nigellemarkkit.ps1 : lignes 41222 a 41658
-build_mandelkraft_nigellepickkit.ps1 : lignes 41660 a 42096
-build_mandelkraft_nigelleplankkit.ps1 : lignes 42098 a 42534
-build_mandelkraft_nigellesealkit.ps1 : lignes 42536 a 42972
-build_mandelkraft_nightgridkit.ps1 : lignes 42974 a 43283
-build_mandelkraft_nightingaledrillkit.ps1 : lignes 43285 a 43797
-build_mandelkraft_nightingalefoldkit.ps1 : lignes 43799 a 44311
-build_mandelkraft_nightingalegatekit.ps1 : lignes 44313 a 44825
-build_mandelkraft_nightingaleguardkit.ps1 : lignes 44827 a 45339
-build_mandelkraft_nightingaleledgerkit.ps1 : lignes 45341 a 45853
-build_mandelkraft_nightingalelogkit.ps1 : lignes 45855 a 46367
-build_mandelkraft_nightingalemarkkit.ps1 : lignes 46369 a 46881
-build_mandelkraft_nightingalepickkit.ps1 : lignes 46883 a 47395
-build_mandelkraft_nightingaleplankkit.ps1 : lignes 47397 a 47909
-build_mandelkraft_nightingalesealkit.ps1 : lignes 47911 a 48423
-build_mandelkraft_nightlykit.ps1 : lignes 48425 a 48815
-build_mandelkraft_nightreportkit.ps1 : lignes 48817 a 49206
-build_mandelkraft_nightwindowkit.ps1 : lignes 49208 a 49456
-build_mandelkraft_nitratedrillkit.ps1 : lignes 49458 a 49967
-build_mandelkraft_nitratefoldkit.ps1 : lignes 49969 a 50478
-build_mandelkraft_nitrategatekit.ps1 : lignes 50480 a 50989
-build_mandelkraft_nitrateguardkit.ps1 : lignes 50991 a 51500
-build_mandelkraft_nitrateledgerkit.ps1 : lignes 51502 a 52011
-build_mandelkraft_nitratelogkit.ps1 : lignes 52013 a 52522
-build_mandelkraft_nitratemarkkit.ps1 : lignes 52524 a 53033
-build_mandelkraft_nitratepickkit.ps1 : lignes 53035 a 53544
-build_mandelkraft_nitrateplankkit.ps1 : lignes 53546 a 54055
-build_mandelkraft_nitratesealkit.ps1 : lignes 54057 a 54566
-build_mandelkraft_noctdrillkit.ps1 : lignes 54568 a 55004
-build_mandelkraft_noctfoldkit.ps1 : lignes 55006 a 55442
-build_mandelkraft_noctgatekit.ps1 : lignes 55444 a 55880
-build_mandelkraft_noctguardkit.ps1 : lignes 55882 a 56318
-build_mandelkraft_noctledgerkit.ps1 : lignes 56320 a 56756
-build_mandelkraft_noctlogkit.ps1 : lignes 56758 a 57194
-build_mandelkraft_noctmarkkit.ps1 : lignes 57196 a 57632
-build_mandelkraft_noctpickkit.ps1 : lignes 57634 a 58070
-build_mandelkraft_noctplankkit.ps1 : lignes 58072 a 58508
-build_mandelkraft_noctsealkit.ps1 : lignes 58510 a 58946
-build_mandelkraft_nocturnebandekit.ps1 : lignes 58948 a 59382
-build_mandelkraft_nocturneherbuekit.ps1 : lignes 59384 a 59818
-build_mandelkraft_nocturnejetkit.ps1 : lignes 59820 a 60254
-build_mandelkraft_nocturnemesurekit.ps1 : lignes 60256 a 60690
-build_mandelkraft_nocturnemottekit.ps1 : lignes 60692 a 61126
-build_mandelkraft_nocturnenuancekit.ps1 : lignes 61128 a 61562
-build_mandelkraft_nocturnepausekit.ps1 : lignes 61564 a 61998
-build_mandelkraft_nocturnesoupirkit.ps1 : lignes 62000 a 62434
-build_mandelkraft_nodeauditkit.ps1 : lignes 62436 a 62868
-build_mandelkraft_nodebudgetkit.ps1 : lignes 62870 a 63099
-build_mandelkraft_nodeclonekit.ps1 : lignes 63101 a 63700
-build_mandelkraft_nodelinkkit.ps1 : lignes 63702 a 64052
-build_mandelkraft_nodepoolkit.ps1 : lignes 64054 a 64371
-build_mandelkraft_noise2dkit.ps1 : lignes 64373 a 64759
-build_mandelkraft_noiseextkit.ps1 : lignes 64761 a 65154
-build_mandelkraft_noisettedrillkit.ps1 : lignes 65156 a 65665
-build_mandelkraft_noisettefoldkit.ps1 : lignes 65667 a 66176
-build_mandelkraft_noisettegatekit.ps1 : lignes 66178 a 66687
-build_mandelkraft_noisetteguardkit.ps1 : lignes 66689 a 67198
-build_mandelkraft_noisetteledgerkit.ps1 : lignes 67200 a 67709
-build_mandelkraft_noisettelogkit.ps1 : lignes 67711 a 68220
-build_mandelkraft_noisettemarkkit.ps1 : lignes 68222 a 68731
-build_mandelkraft_noisettepickkit.ps1 : lignes 68733 a 69242
-build_mandelkraft_noisetteplankkit.ps1 : lignes 69244 a 69753
-build_mandelkraft_noisettesealkit.ps1 : lignes 69755 a 70264
-build_mandelkraft_noriadrillkit.ps1 : lignes 70266 a 70702
-build_mandelkraft_noriafoldkit.ps1 : lignes 70704 a 71140
-build_mandelkraft_noriagatekit.ps1 : lignes 71142 a 71578
-build_mandelkraft_noriaguardkit.ps1 : lignes 71580 a 72016
-build_mandelkraft_norialedgerkit.ps1 : lignes 72018 a 72454
-build_mandelkraft_norialogkit.ps1 : lignes 72456 a 72892
-build_mandelkraft_noriamarkkit.ps1 : lignes 72894 a 73330
-build_mandelkraft_noriapickkit.ps1 : lignes 73332 a 73768
-build_mandelkraft_noriaplankkit.ps1 : lignes 73770 a 74206
-build_mandelkraft_noriasealkit.ps1 : lignes 74208 a 74644
-build_mandelkraft_noriteboussolekit.ps1 : lignes 74646 a 75080
-build_mandelkraft_noritecannekit.ps1 : lignes 75082 a 75516
-build_mandelkraft_noritecarpekit.ps1 : lignes 75518 a 75952
-build_mandelkraft_noriteetuikit.ps1 : lignes 75954 a 76388
-build_mandelkraft_noriteferkit.ps1 : lignes 76390 a 76824
-build_mandelkraft_noritemoulinetkit.ps1 : lignes 76826 a 77260
-build_mandelkraft_noritesondekit.ps1 : lignes 77262 a 77696
-build_mandelkraft_noritetamiskit.ps1 : lignes 77698 a 78132
-build_mandelkraft_normdrillkit.ps1 : lignes 78134 a 78733
-build_mandelkraft_normruleskit.ps1 : lignes 78735 a 79334
-build_mandelkraft_notekit.ps1 : lignes 79336 a 79541
-build_mandelkraft_notestackkit.ps1 : lignes 79543 a 80091
-build_mandelkraft_notifcenterkit.ps1 : lignes 80093 a 80483
-build_mandelkraft_notifdrillkit.ps1 : lignes 80485 a 80875
-build_mandelkraft_notifhistorykit.ps1 : lignes 80877 a 81267
-build_mandelkraft_notifmutekit.ps1 : lignes 81269 a 81659
-build_mandelkraft_notifruleskit.ps1 : lignes 81661 a 82051
-build_mandelkraft_nouetierdrillkit.ps1 : lignes 82053 a 82489
-build_mandelkraft_nouetierfoldkit.ps1 : lignes 82491 a 82927
-build_mandelkraft_nouetiergatekit.ps1 : lignes 82929 a 83365
-build_mandelkraft_nouetierguardkit.ps1 : lignes 83367 a 83803
-build_mandelkraft_nouetierledgerkit.ps1 : lignes 83805 a 84241
-build_mandelkraft_nouetierlogkit.ps1 : lignes 84243 a 84679
-build_mandelkraft_nouetiermarkkit.ps1 : lignes 84681 a 85117
-build_mandelkraft_nouetierpickkit.ps1 : lignes 85119 a 85555
-build_mandelkraft_nouetierplankkit.ps1 : lignes 85557 a 85993
-build_mandelkraft_nouetiersealkit.ps1 : lignes 85995 a 86431
-build_mandelkraft_nourraindrillkit.ps1 : lignes 86433 a 86869
-build_mandelkraft_nourrainfoldkit.ps1 : lignes 86871 a 87307
-build_mandelkraft_nourraingatekit.ps1 : lignes 87309 a 87745
-build_mandelkraft_nourrainguardkit.ps1 : lignes 87747 a 88183
-build_mandelkraft_nourrainledgerkit.ps1 : lignes 88185 a 88621
-build_mandelkraft_nourrainlogkit.ps1 : lignes 88623 a 89059
-build_mandelkraft_nourrainmarkkit.ps1 : lignes 89061 a 89497
-build_mandelkraft_nourrainpickkit.ps1 : lignes 89499 a 89935
-build_mandelkraft_nourrainplankkit.ps1 : lignes 89937 a 90373
-build_mandelkraft_nourrainsealkit.ps1 : lignes 90375 a 90811
+build_mandelkraft_neneledgerkit.ps1 : lignes 208 a 720
+build_mandelkraft_nenelogkit.ps1 : lignes 722 a 1234
+build_mandelkraft_nenemarkkit.ps1 : lignes 1236 a 1748
+build_mandelkraft_nenepickkit.ps1 : lignes 1750 a 2262
+build_mandelkraft_neneplankkit.ps1 : lignes 2264 a 2776
+build_mandelkraft_nenesealkit.ps1 : lignes 2778 a 3290
+build_mandelkraft_nenuphardrillkit.ps1 : lignes 3292 a 3804
+build_mandelkraft_nenupharfoldkit.ps1 : lignes 3806 a 4318
+build_mandelkraft_nenuphargatekit.ps1 : lignes 4320 a 4832
+build_mandelkraft_nenupharguardkit.ps1 : lignes 4834 a 5346
+build_mandelkraft_nenupharledgerkit.ps1 : lignes 5348 a 5860
+build_mandelkraft_nenupharlogkit.ps1 : lignes 5862 a 6374
+build_mandelkraft_nenupharmarkkit.ps1 : lignes 6376 a 6888
+build_mandelkraft_nenupharpickkit.ps1 : lignes 6890 a 7402
+build_mandelkraft_nenupharplankkit.ps1 : lignes 7404 a 7916
+build_mandelkraft_nenupharsealkit.ps1 : lignes 7918 a 8430
+build_mandelkraft_nepenthedrillkit.ps1 : lignes 8432 a 8868
+build_mandelkraft_nepenthefoldkit.ps1 : lignes 8870 a 9306
+build_mandelkraft_nepenthegatekit.ps1 : lignes 9308 a 9744
+build_mandelkraft_nepentheguardkit.ps1 : lignes 9746 a 10182
+build_mandelkraft_nepentheledgerkit.ps1 : lignes 10184 a 10620
+build_mandelkraft_nepenthelogkit.ps1 : lignes 10622 a 11058
+build_mandelkraft_nepenthemarkkit.ps1 : lignes 11060 a 11496
+build_mandelkraft_nepenthepickkit.ps1 : lignes 11498 a 11934
+build_mandelkraft_nepentheplankkit.ps1 : lignes 11936 a 12372
+build_mandelkraft_nepenthesealkit.ps1 : lignes 12374 a 12810
+build_mandelkraft_nerprundrillkit.ps1 : lignes 12812 a 13321
+build_mandelkraft_nerprunfoldkit.ps1 : lignes 13323 a 13832
+build_mandelkraft_nerprungatekit.ps1 : lignes 13834 a 14343
+build_mandelkraft_nerprunguardkit.ps1 : lignes 14345 a 14854
+build_mandelkraft_nerprunledgerkit.ps1 : lignes 14856 a 15365
+build_mandelkraft_nerprunlogkit.ps1 : lignes 15367 a 15876
+build_mandelkraft_nerprunmarkkit.ps1 : lignes 15878 a 16387
+build_mandelkraft_nerprunpickkit.ps1 : lignes 16389 a 16898
+build_mandelkraft_nerprunplankkit.ps1 : lignes 16900 a 17409
+build_mandelkraft_nerprunsealkit.ps1 : lignes 17411 a 17920
+build_mandelkraft_nestdepthkit.ps1 : lignes 17922 a 18312
+build_mandelkraft_netconfigkit.ps1 : lignes 18314 a 18663
+build_mandelkraft_netdegradekit.ps1 : lignes 18665 a 19091
+build_mandelkraft_netdiagkit.ps1 : lignes 19093 a 19426
+build_mandelkraft_netdrillkit.ps1 : lignes 19428 a 19854
+build_mandelkraft_netfaultkit.ps1 : lignes 19856 a 21101
+build_mandelkraft_netgaugekit.ps1 : lignes 21103 a 21677
+build_mandelkraft_netisolationkit.ps1 : lignes 21679 a 22019
+build_mandelkraft_netkit.ps1 : lignes 22021 a 24485
+build_mandelkraft_netmockkit.ps1 : lignes 24487 a 24877
+build_mandelkraft_netprofilekit.ps1 : lignes 24879 a 25743
+build_mandelkraft_netsimkit.ps1 : lignes 25745 a 26135
+build_mandelkraft_netthrottlekit.ps1 : lignes 26137 a 26527
+build_mandelkraft_nettracekit.ps1 : lignes 26529 a 27104
+build_mandelkraft_netwallkit.ps1 : lignes 27106 a 27420
+build_mandelkraft_nextgenkit.ps1 : lignes 27422 a 27953
+build_mandelkraft_nextstepskit.ps1 : lignes 27955 a 28381
+build_mandelkraft_ngramkit.ps1 : lignes 28383 a 28563
+build_mandelkraft_niaoulidrillkit.ps1 : lignes 28565 a 29074
+build_mandelkraft_niaoulifoldkit.ps1 : lignes 29076 a 29585
+build_mandelkraft_niaouligatekit.ps1 : lignes 29587 a 30096
+build_mandelkraft_niaouliguardkit.ps1 : lignes 30098 a 30607
+build_mandelkraft_niaouliledgerkit.ps1 : lignes 30609 a 31118
+build_mandelkraft_niaoulilogkit.ps1 : lignes 31120 a 31629
+build_mandelkraft_niaoulimarkkit.ps1 : lignes 31631 a 32140
+build_mandelkraft_niaoulipickkit.ps1 : lignes 32142 a 32651
+build_mandelkraft_niaouliplankkit.ps1 : lignes 32653 a 33162
+build_mandelkraft_niaoulisealkit.ps1 : lignes 33164 a 33673
+build_mandelkraft_nickeldrillkit.ps1 : lignes 33675 a 34184
+build_mandelkraft_nickelfoldkit.ps1 : lignes 34186 a 34695
+build_mandelkraft_nickelgatekit.ps1 : lignes 34697 a 35206
+build_mandelkraft_nickelguardkit.ps1 : lignes 35208 a 35717
+build_mandelkraft_nickelledgerkit.ps1 : lignes 35719 a 36228
+build_mandelkraft_nickellogkit.ps1 : lignes 36230 a 36739
+build_mandelkraft_nickelmarkkit.ps1 : lignes 36741 a 37250
+build_mandelkraft_nickelpickkit.ps1 : lignes 37252 a 37761
+build_mandelkraft_nickelplankkit.ps1 : lignes 37763 a 38272
+build_mandelkraft_nickelsealkit.ps1 : lignes 38274 a 38783
+build_mandelkraft_nigelledrillkit.ps1 : lignes 38785 a 39221
+build_mandelkraft_nigellefoldkit.ps1 : lignes 39223 a 39659
+build_mandelkraft_nigellegatekit.ps1 : lignes 39661 a 40097
+build_mandelkraft_nigelleguardkit.ps1 : lignes 40099 a 40535
+build_mandelkraft_nigelleledgerkit.ps1 : lignes 40537 a 40973
+build_mandelkraft_nigellelogkit.ps1 : lignes 40975 a 41411
+build_mandelkraft_nigellemarkkit.ps1 : lignes 41413 a 41849
+build_mandelkraft_nigellepickkit.ps1 : lignes 41851 a 42287
+build_mandelkraft_nigelleplankkit.ps1 : lignes 42289 a 42725
+build_mandelkraft_nigellesealkit.ps1 : lignes 42727 a 43163
+build_mandelkraft_nightgridkit.ps1 : lignes 43165 a 43474
+build_mandelkraft_nightingaledrillkit.ps1 : lignes 43476 a 43988
+build_mandelkraft_nightingalefoldkit.ps1 : lignes 43990 a 44502
+build_mandelkraft_nightingalegatekit.ps1 : lignes 44504 a 45016
+build_mandelkraft_nightingaleguardkit.ps1 : lignes 45018 a 45530
+build_mandelkraft_nightingaleledgerkit.ps1 : lignes 45532 a 46044
+build_mandelkraft_nightingalelogkit.ps1 : lignes 46046 a 46558
+build_mandelkraft_nightingalemarkkit.ps1 : lignes 46560 a 47072
+build_mandelkraft_nightingalepickkit.ps1 : lignes 47074 a 47586
+build_mandelkraft_nightingaleplankkit.ps1 : lignes 47588 a 48100
+build_mandelkraft_nightingalesealkit.ps1 : lignes 48102 a 48614
+build_mandelkraft_nightlykit.ps1 : lignes 48616 a 49006
+build_mandelkraft_nightreportkit.ps1 : lignes 49008 a 49397
+build_mandelkraft_nightwindowkit.ps1 : lignes 49399 a 49647
+build_mandelkraft_nitratedrillkit.ps1 : lignes 49649 a 50158
+build_mandelkraft_nitratefoldkit.ps1 : lignes 50160 a 50669
+build_mandelkraft_nitrategatekit.ps1 : lignes 50671 a 51180
+build_mandelkraft_nitrateguardkit.ps1 : lignes 51182 a 51691
+build_mandelkraft_nitrateledgerkit.ps1 : lignes 51693 a 52202
+build_mandelkraft_nitratelogkit.ps1 : lignes 52204 a 52713
+build_mandelkraft_nitratemarkkit.ps1 : lignes 52715 a 53224
+build_mandelkraft_nitratepickkit.ps1 : lignes 53226 a 53735
+build_mandelkraft_nitrateplankkit.ps1 : lignes 53737 a 54246
+build_mandelkraft_nitratesealkit.ps1 : lignes 54248 a 54757
+build_mandelkraft_noctdrillkit.ps1 : lignes 54759 a 55195
+build_mandelkraft_noctfoldkit.ps1 : lignes 55197 a 55633
+build_mandelkraft_noctgatekit.ps1 : lignes 55635 a 56071
+build_mandelkraft_noctguardkit.ps1 : lignes 56073 a 56509
+build_mandelkraft_noctledgerkit.ps1 : lignes 56511 a 56947
+build_mandelkraft_noctlogkit.ps1 : lignes 56949 a 57385
+build_mandelkraft_noctmarkkit.ps1 : lignes 57387 a 57823
+build_mandelkraft_noctpickkit.ps1 : lignes 57825 a 58261
+build_mandelkraft_noctplankkit.ps1 : lignes 58263 a 58699
+build_mandelkraft_noctsealkit.ps1 : lignes 58701 a 59137
+build_mandelkraft_nocturnebandekit.ps1 : lignes 59139 a 59573
+build_mandelkraft_nocturneherbuekit.ps1 : lignes 59575 a 60009
+build_mandelkraft_nocturnejetkit.ps1 : lignes 60011 a 60445
+build_mandelkraft_nocturnemesurekit.ps1 : lignes 60447 a 60881
+build_mandelkraft_nocturnemottekit.ps1 : lignes 60883 a 61317
+build_mandelkraft_nocturnenuancekit.ps1 : lignes 61319 a 61753
+build_mandelkraft_nocturnepausekit.ps1 : lignes 61755 a 62189
+build_mandelkraft_nocturnesoupirkit.ps1 : lignes 62191 a 62625
+build_mandelkraft_nodeauditkit.ps1 : lignes 62627 a 63059
+build_mandelkraft_nodebudgetkit.ps1 : lignes 63061 a 63290
+build_mandelkraft_nodeclonekit.ps1 : lignes 63292 a 63891
+build_mandelkraft_nodelinkkit.ps1 : lignes 63893 a 64243
+build_mandelkraft_nodepoolkit.ps1 : lignes 64245 a 64562
+build_mandelkraft_noise2dkit.ps1 : lignes 64564 a 64950
+build_mandelkraft_noiseextkit.ps1 : lignes 64952 a 65345
+build_mandelkraft_noisettedrillkit.ps1 : lignes 65347 a 65856
+build_mandelkraft_noisettefoldkit.ps1 : lignes 65858 a 66367
+build_mandelkraft_noisettegatekit.ps1 : lignes 66369 a 66878
+build_mandelkraft_noisetteguardkit.ps1 : lignes 66880 a 67389
+build_mandelkraft_noisetteledgerkit.ps1 : lignes 67391 a 67900
+build_mandelkraft_noisettelogkit.ps1 : lignes 67902 a 68411
+build_mandelkraft_noisettemarkkit.ps1 : lignes 68413 a 68922
+build_mandelkraft_noisettepickkit.ps1 : lignes 68924 a 69433
+build_mandelkraft_noisetteplankkit.ps1 : lignes 69435 a 69944
+build_mandelkraft_noisettesealkit.ps1 : lignes 69946 a 70455
+build_mandelkraft_noriadrillkit.ps1 : lignes 70457 a 70893
+build_mandelkraft_noriafoldkit.ps1 : lignes 70895 a 71331
+build_mandelkraft_noriagatekit.ps1 : lignes 71333 a 71769
+build_mandelkraft_noriaguardkit.ps1 : lignes 71771 a 72207
+build_mandelkraft_norialedgerkit.ps1 : lignes 72209 a 72645
+build_mandelkraft_norialogkit.ps1 : lignes 72647 a 73083
+build_mandelkraft_noriamarkkit.ps1 : lignes 73085 a 73521
+build_mandelkraft_noriapickkit.ps1 : lignes 73523 a 73959
+build_mandelkraft_noriaplankkit.ps1 : lignes 73961 a 74397
+build_mandelkraft_noriasealkit.ps1 : lignes 74399 a 74835
+build_mandelkraft_noriteboussolekit.ps1 : lignes 74837 a 75271
+build_mandelkraft_noritecannekit.ps1 : lignes 75273 a 75707
+build_mandelkraft_noritecarpekit.ps1 : lignes 75709 a 76143
+build_mandelkraft_noriteetuikit.ps1 : lignes 76145 a 76579
+build_mandelkraft_noriteferkit.ps1 : lignes 76581 a 77015
+build_mandelkraft_noritemoulinetkit.ps1 : lignes 77017 a 77451
+build_mandelkraft_noritesondekit.ps1 : lignes 77453 a 77887
+build_mandelkraft_noritetamiskit.ps1 : lignes 77889 a 78323
+build_mandelkraft_normdrillkit.ps1 : lignes 78325 a 78924
+build_mandelkraft_normruleskit.ps1 : lignes 78926 a 79525
+build_mandelkraft_notekit.ps1 : lignes 79527 a 79732
+build_mandelkraft_notestackkit.ps1 : lignes 79734 a 80282
+build_mandelkraft_notifcenterkit.ps1 : lignes 80284 a 80674
+build_mandelkraft_notifdrillkit.ps1 : lignes 80676 a 81066
+build_mandelkraft_notifhistorykit.ps1 : lignes 81068 a 81458
+build_mandelkraft_notifmutekit.ps1 : lignes 81460 a 81850
+build_mandelkraft_notifruleskit.ps1 : lignes 81852 a 82242
+build_mandelkraft_nouetierdrillkit.ps1 : lignes 82244 a 82680
+build_mandelkraft_nouetierfoldkit.ps1 : lignes 82682 a 83118
+build_mandelkraft_nouetiergatekit.ps1 : lignes 83120 a 83556
+build_mandelkraft_nouetierguardkit.ps1 : lignes 83558 a 83994
+build_mandelkraft_nouetierledgerkit.ps1 : lignes 83996 a 84432
+build_mandelkraft_nouetierlogkit.ps1 : lignes 84434 a 84870
+build_mandelkraft_nouetiermarkkit.ps1 : lignes 84872 a 85308
+build_mandelkraft_nouetierpickkit.ps1 : lignes 85310 a 85746
+build_mandelkraft_nouetierplankkit.ps1 : lignes 85748 a 86184
+build_mandelkraft_nouetiersealkit.ps1 : lignes 86186 a 86622
+build_mandelkraft_nourraindrillkit.ps1 : lignes 86624 a 87060
+build_mandelkraft_nourrainfoldkit.ps1 : lignes 87062 a 87498
+build_mandelkraft_nourraingatekit.ps1 : lignes 87500 a 87936
+build_mandelkraft_nourrainguardkit.ps1 : lignes 87938 a 88374
+build_mandelkraft_nourrainledgerkit.ps1 : lignes 88376 a 88812
+build_mandelkraft_nourrainlogkit.ps1 : lignes 88814 a 89250
+build_mandelkraft_nourrainmarkkit.ps1 : lignes 89252 a 89688
+build_mandelkraft_nourrainpickkit.ps1 : lignes 89690 a 90126
+build_mandelkraft_nourrainplankkit.ps1 : lignes 90128 a 90564
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -22021,6 +22020,13 @@ Write-Host "[NETISOLATIONKIT] v1-2 termine : module + test + verification OK - 1
 
 [START/build_mandelkraft_netkit.ps1]
 # ============================================================================
+#  v6.57 : durcissements M3 : NetTools : limite de debit par pair (20
+#  demandes / seconde glissante, refus "debit depasse") ; NetPeer : plafond
+#  de clients (max_clients, defaut 16, kick avant tout echange) et signal
+#  refus_journalise(peer, motif) alimente pour chaque refus (login jeton,
+#  login compte, outil sans authentification, erreur d execution, debit,
+#  plafond) ; tests : net_tools_test 13 tests, client_serveur_reel_test 7
+#  tests (limite de clients, debit + journal serveur).
 #  v6.56 : NetPeer : _on_server_lost accepte desormais l identifiant du pair
 #  (le signal peer_disconnected passe un argument, l appel etait avorte et
 #  l etat client jamais purge) ; NetTools mirroire de l arbre (liste blanche
@@ -22250,6 +22256,9 @@ signal fichier_recu(chemin: String, destination: String)
 signal job_resultat(tag: String, ok: bool, charge: String)
 signal erreur_net(message: String)
 signal outil_resultat(tag: String, ok: bool, charge: String)
+## v6.57 : journal serveur des refus (login, outil, debit, plafond) :
+## observable par l interface pour afficher une trace de securite.
+signal refus_journalise(peer: int, motif: String)
 
 ## v6.20 : battement de coeur optionnel (monolithe heartkit, injecte par
 ## l interface) : pings periodiques vers tous les pairs authentifies,
@@ -22268,10 +22277,15 @@ var _compte_mdp: String = ""
 const PORT_DEFAUT: int = 8080
 const INBOX: String = "user://net_inbox/"
 const SERVER_ID: int = 1
+## v6.57 : plafond de clients simultanes acceptes par le serveur.
+const MAX_CLIENTS: int = 16
 
 var mode: String = "client"
 var port: int = PORT_DEFAUT
 var token: String = ""
+## v6.57 : plafond de clients, reglable avant start_server (0 = illimite,
+## deconseille hors banc).
+var max_clients: int = MAX_CLIENTS
 var _peer: ENetMultiplayerPeer = null
 var _auth: Dictionary = {}
 var _parts: Dictionary = {}
@@ -22452,6 +22466,12 @@ func autoriser_outil(nom: String) -> int:
 # --- connexions -------------------------------------------------------------
 
 func _on_peer_connected(id: int) -> void:
+	if mode == "server" and max_clients > 0 and _auth.size() >= max_clients:
+		## v6.57 : au-dela du plafond, le pair est deconnecte avant tout
+		## echange : ni authentification, ni rpc ne lui sera accessible.
+		multiplayer.multiplayer_peer.disconnect_peer(id)
+		refus_journalise.emit(id, "plafond de clients atteint")
+		return
 	_auth[id] = false
 
 func _on_peer_disconnected(id: int) -> void:
@@ -22484,9 +22504,11 @@ func rpc_login(jeton: String) -> void:
 	if comptes != null:
 		## v6.28 : comptes actives -> le jeton seul ne suffit plus.
 		rpc_id(sender, "rpc_login_ko", "comptes actives : login par compte obligatoire")
+		refus_journalise.emit(sender, "login jeton : comptes actives")
 		return
 	if token == "" or str(jeton) != token:
 		rpc_id(sender, "rpc_login_ko", "jeton refuse")
+		refus_journalise.emit(sender, "login : jeton refuse")
 		return
 	_auth[sender] = true
 	peer_authentifie.emit(sender)
@@ -22510,6 +22532,7 @@ func rpc_login_account(nom: String, motdepasse: String) -> void:
 		ok = bool(comptes.call("verify", str(nom), str(motdepasse)))
 	if not ok:
 		rpc_id(sender, "rpc_login_ko", "compte inconnu ou mot de passe refuse")
+		refus_journalise.emit(sender, "login compte refuse : " + str(nom))
 		return
 	_auth[sender] = true
 	peer_authentifie.emit(sender)
@@ -22641,6 +22664,7 @@ func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
 	var sender: int = multiplayer.get_remote_sender_id()
 	if not bool(_auth.get(sender, false)):
 		rpc_id(sender, "rpc_erreur", "outil refuse : authentification requise")
+		refus_journalise.emit(sender, "outil sans authentification")
 		return
 	if _outils == null:
 		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
@@ -22651,6 +22675,7 @@ func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
 	rpc_id(sender, "rpc_tool_result", str(tag), bool(res.get("ok", false)), str(res.get("charge", "")))
 	if not bool(res.get("ok", false)) and str(res.get("error", "")) != "":
 		rpc_id(sender, "rpc_erreur", "outil refuse : " + str(res.get("error", "")))
+		refus_journalise.emit(sender, str(res.get("error", "")))
 
 @rpc("authority", "reliable")
 func rpc_tool_result(tag: String, ok: bool, charge: String) -> void:
@@ -22746,11 +22771,39 @@ const MAX_TAG: int = 64
 const MAX_OUTIL: int = 48
 const MAX_AUTORISES: int = 64
 const MAX_CHARGE: int = 12000
+## v6.57 : limite de debit par pair : MAX_DEBIT demandes par fenetre de
+## FENETRE_DEBIT millisecondes (glissante). protege le fil principal du
+## serveur contre un pair qui inonde rpc_tool_request.
+const MAX_DEBIT: int = 20
+const FENETRE_DEBIT: int = 1000
 
 ## liste blanche des outils executables a distance (vide = tout refuser).
 var autorises: Array = []
 ## dispatch injectable : func(outil: String, args: Dictionary) -> Variant.
 var dispatch: Callable = Callable()
+## v6.57 : historique d estampilles (msec) par pair pour la fenetre glissante.
+var debit: Dictionary = {}
+
+func autorise_debit(peer: int) -> bool:
+	## v6.57 : vrai si le pair n a pas depasse MAX_DEBIT demandes pendant
+	## la fenetre glissante. enregistre la demande courante si autorisee.
+	var maintenant: int = Time.get_ticks_msec()
+	var historique: Array = debit.get(peer, [])
+	var fenetre: Array = []
+	for estampille in historique:
+		if int(estampille) > maintenant - FENETRE_DEBIT:
+			fenetre.append(int(estampille))
+	if fenetre.size() >= MAX_DEBIT:
+		debit[peer] = fenetre
+		return false
+	fenetre.append(maintenant)
+	debit[peer] = fenetre
+	return true
+
+func reinitialiser_debit() -> void:
+	## v6.57 : vide l historique de debit (usage : tests, reprise apres
+	## incident). ne touche ni a la liste blanche ni au dispatch.
+	debit = {}
 
 func autoriser(nom: String) -> int:
 	## ajoute un outil a la liste blanche (deduplique, plafond 64).
@@ -22776,6 +22829,9 @@ func executer(peer: int, tag: String, outil: String, args: Dictionary) -> Dictio
 	var o: String = str(outil).strip_edges()
 	if o == "" or o.length() > MAX_OUTIL:
 		out["error"] = "nom d outil invalide"
+		return out
+	if not autorise_debit(int(peer)):
+		out["error"] = "debit depasse"
 		return out
 	if not autorises.has(o):
 		out["error"] = "outil non autorise : " + o
@@ -23935,6 +23991,42 @@ func test_executer_echec_dispatch() -> String:
 
 func _dispatch_rate(outil: String, args: Dictionary) -> Variant:
 	return {"ok": false, "error": "cible introuvable"}
+func test_debit_limite() -> String:
+	var k: RefCounted = _make_kit()
+	var i: int = 0
+	while i < 20:
+		if not bool(k.call("autorise_debit", 5)):
+			return "la demande " + str(i) + " devrait passer dans le plafond"
+		i += 1
+	if bool(k.call("autorise_debit", 5)):
+		return "la 21e demande d affilee devrait etre refusee"
+	return ""
+
+func test_debit_par_pair() -> String:
+	var k: RefCounted = _make_kit()
+	var i: int = 0
+	while i < 20:
+		if not bool(k.call("autorise_debit", 7)):
+			return "le pair 7 devrait avoir son propre plafond"
+		i += 1
+	if not bool(k.call("autorise_debit", 8)):
+		return "le pair 8 ne devrait pas etre penalise par le pair 7"
+	if bool(k.call("autorise_debit", 7)):
+		return "le pair 7 devrait etre limite"
+	return ""
+
+func test_debit_reinitialisation() -> String:
+	var k: RefCounted = _make_kit()
+	var i: int = 0
+	while i < 25:
+		k.call("autorise_debit", 9)
+		i += 1
+	if bool(k.call("autorise_debit", 9)):
+		return "le pair devrait etre limite"
+	k.call("reinitialiser_debit")
+	if not bool(k.call("autorise_debit", 9)):
+		return "apres reinitialisation la demande devrait passer"
+	return ""
 '@
 Write-FileUtf8 "$TargetDir/tests/net_tools_test.gd" $NetToolsTest
 # ---------------------------------------------------------------------------
@@ -23962,6 +24054,7 @@ var rec_outils: Array = []
 var rec_erreurs: Array = []
 var rec_fichiers: Array = []
 var rec_partis: Array = []
+var rec_refus: Array = []
 
 func _init() -> void:
 	_nettoie()
@@ -23983,6 +24076,9 @@ func _sur_fichier(chemin: String, destination: String) -> void:
 
 func _sur_parti(id: int) -> void:
 	rec_partis.append(int(id))
+
+func _sur_refus(peer: int, motif: String) -> void:
+	rec_refus.append({"peer": int(peer), "motif": str(motif)})
 
 func _racine(nom: String) -> Node:
 	var ml: Variant = Engine.get_main_loop()
@@ -24009,6 +24105,7 @@ func _paire(rac_srv: Node, rac_cli: Node, jeton: String, port: int) -> Dictionar
 	srv.outil_resultat.connect(_sur_outil)
 	srv.erreur_net.connect(_sur_erreur)
 	srv.peer_parti.connect(_sur_parti)
+	srv.refus_journalise.connect(_sur_refus)
 	cli.outil_resultat.connect(_sur_outil)
 	cli.erreur_net.connect(_sur_erreur)
 	cli.fichier_recu.connect(_sur_fichier)
@@ -24249,6 +24346,100 @@ func test_deux_clients_et_deconnexion() -> String:
 	if rec_partis.is_empty():
 		return "la deconnexion du client 1 devrait emettre peer_parti cote serveur"
 	return ""
+
+func test_limite_clients() -> String:
+	rec_partis = []
+	rec_refus = []
+	var srv_rac: Node = _racine("M3Srv6")
+	var cli_rac: Node = _racine("M3Cli6")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-f", 8097)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	var srv: Node = p["srv"]
+	srv.set("max_clients", 1)
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var mp_cli2: SceneMultiplayer = SceneMultiplayer.new()
+	var cli2_rac: Node = _racine("M3Cli6b")
+	tree.set_multiplayer(mp_cli2, cli2_rac.get_path())
+	var cli2: Node = load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+	cli2.name = "NetPeer"
+	cli2_rac.add_child(cli2)
+	cli2.erreur_net.connect(_sur_erreur)
+	var r: Dictionary = cli2.call("connect_client", "jeton-m3-f", "127.0.0.1", 8097)
+	if not bool(r.get("ok", false)):
+		cli2.call("stop")
+		cli2.queue_free()
+		_libere(p)
+		_libere_racines(srv_rac, cli_rac, cli2_rac)
+		return "la 3e connexion devrait partir : " + str(r.get("error", ""))
+	var tours: int = 0
+	while tours < 150 and rec_partis.is_empty():
+		(p["mp_srv"] as SceneMultiplayer).poll()
+		(p["mp_cli"] as SceneMultiplayer).poll()
+		mp_cli2.poll()
+		OS.delay_msec(8)
+		tours += 1
+	var auth2: bool = bool(cli2.call("is_authentifie", 1))
+	cli2.call("stop")
+	cli2.queue_free()
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac, cli2_rac)
+	if rec_partis.is_empty():
+		return "le client au-dela du plafond aurait du etre deconnecte"
+	if auth2:
+		return "le client rejete ne devrait jamais etre authentifie"
+	if rec_refus.is_empty() or not str(rec_refus[0].get("motif", "")).contains("plafond"):
+		return "le refus de plafond devrait etre journalise : " + str(rec_refus)
+	return ""
+
+func test_debit_et_journal() -> String:
+	rec_outils = []
+	rec_erreurs = []
+	rec_refus = []
+	var srv_rac: Node = _racine("M3Srv7")
+	var cli_rac: Node = _racine("M3Cli7")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-g", 8098)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	(p["srv"] as Node).set("outils_autorises", ["sem_search"])
+	(p["srv"] as Node).set("dispatch_outils", Callable(self, "_dispatch_test"))
+	if not _attendre_auth(p):
+		_libere(p)
+		_libere_racines(srv_rac, cli_rac)
+		return "authentification attendue"
+	var envois: int = 0
+	while envois < 25:
+		(p["cli"] as Node).call("request_tool", "d" + str(envois), "sem_search", {"requete": str(envois)})
+		envois += 1
+	var tours: int = 0
+	while tours < 400 and (_compte_outils_ok() < 20 or _compte_erreurs_debit() < 5):
+		_poll(p, 1)
+		tours += 1
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac)
+	if _compte_outils_ok() != 20:
+		return "20 outils auraient du passer, recus : " + str(_compte_outils_ok())
+	if _compte_erreurs_debit() < 5:
+		return "5 refus de debit attendus, recus : " + str(_compte_erreurs_debit())
+	if rec_refus.size() < 5:
+		return "les refus de debit devraient etre journalises cote serveur : " + str(rec_refus.size())
+	return ""
+
+func _compte_outils_ok() -> int:
+	var n: int = 0
+	for r in rec_outils:
+		if bool((r as Dictionary).get("ok", false)):
+			n += 1
+	return n
+
+func _compte_erreurs_debit() -> int:
+	var n: int = 0
+	for e in rec_erreurs:
+		if str(e).contains("debit depasse"):
+			n += 1
+	return n
 
 func _serveur_stop(srv: Node, c1: Node, c2: Node, mp_srv: SceneMultiplayer, mp_c1: SceneMultiplayer, mp_c2: SceneMultiplayer) -> void:
 	srv.call("stop")
@@ -90371,442 +90562,4 @@ Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 5237 r2 6236 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
 [build_mandelkraft_nourrainplankkit.ps1/END]
-
-[START/build_mandelkraft_nourrainsealkit.ps1]
-# Mandelkraft - volet 53 - kit 5238/6000 - lot 524
-# Fiche : metier nourrainseal : sceaux pastel : sceaux D : nourraingates. sceau pluriel sur nourrains du voisin
-# Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : NOURRAINSEALKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/vue/nourrainseal.gd sans double addons/mandelkrafter/ai/kits/
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-$Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.IO.Directory]::SetCurrentDirectory($Racine)
-# garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
-function Write-FileUtf8Kraft {
-param([string]$Chemin, [string]$Contenu)
-if ([string]::IsNullOrEmpty($Contenu) -or -not $Contenu.EndsWith("`n")) {
-# garde D1 levee : fichier vide ou sans fin de ligne => correction puis relecture
-$Contenu = $Contenu + "`n"
-}
-$Ko = [System.Text.UTF8Encoding]::new($false)
-try {
-$DossierParent = Split-Path -Parent $Chemin
-if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
-[System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
-} catch {
-Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
-throw
-}
-$Relu = [System.IO.File]::ReadAllText($Chemin)
-if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
-return $Relu.Length
-}
-# endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "addons/mandelkrafter/ai/kits/vue/nourrainseal.gd"
-$NomFiche = "docs/fiches/nourrainseal.md"
-Write-Host "== build nourrainsealkit (kit 5238/6000, volet 53, lot 524, r2 6237) =="
-New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
-$Gd = @'
-# IA locale nourrainseal : metier nourrainseal : sceaux pastel : sceaux D : nourraingates. sceau pluriel sur nourrains du voisin
-# Script genere par build_mandelkraft_nourrainsealkit.ps1 (r2 6237) : addons/mandelkrafter/ai/kits/vue/nourrainseal.gd
-# Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
-extends Node
-
-const LOT_KIT: int = 524
-const VOLET_KIT: int = 53
-const DEN_KIT: int = 6000
-const KIT_TAG: String = "NOURRAINSEALKIT"
-const PROBE_BOUCLE_ETAT: String = "probe_boucle_nourrainsealkit"
-const MAX_JOURNAL: int = 64
-const MAX_ETAT: int = 128
-const MIN_EXPORT_CLEFS: int = 4
-const PALIER_A: int = 16
-const PALIER_B: int = 48
-const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = ["nourrainseal_set", "nourrainseal_report", "plafond", "journal", "recherche", "reset"]
-
-enum EGlilogue { SAIN, TRONQUE, VIDE }
-enum EDetail { COMPLET, RESUME, MINIMAL }
-
-var journal: Array = []
-var etat: Dictionary = {}
-var horloge: Callable = Callable()
-var version: String = "6237"
-
-func _horodatage() -> String:
-	var utick: int = int(Time.get_ticks_msec())
-	if not horloge.is_null():
-		utick = int(horloge.call())
-	return str(utick)
-
-# journal borne 64 : la tranche retire les evenements les plus anciens
-func journaliser(message: String, detail: String) -> void:
-	var marqueur: String = _horodatage()
-	journal.append({"m": marqueur, "message": message, "detail": detail})
-	if journal.size() > int(MAX_JOURNAL):
-		journal = journal.slice(journal.size() - int(MAX_JOURNAL))
-
-# etat borne 128 : on retire les cles les plus anciennes une par une
-func tronquer_etat() -> void:
-	while int(etat.size()) > int(MAX_ETAT):
-		var cles: Array = etat.keys()
-		var premiere: String = str(cles[0])
-		if not etat.has(premiere):
-			return
-		etat.erase(premiere)
-		journaliser("etat tronque", premiere)
-
-# hash deterministic : base 31, modulo premier 999983
-func hash_probe(texte: String) -> int:
-	var somme: int = 0
-	for i in range(texte.length()):
-		somme = (somme * 31 + int(texte.unicode_at(i))) % 999983
-	return int(somme)
-
-func plafond(valeur: int, plafondmax: int) -> int:
-	if valeur > plafondmax:
-		return int(plafondmax)
-	if valeur < 0:
-		return 0
-	return int(valeur)
-
-# statistiques r2 : vue chiffree du metier nourrainseal, jamais vide
-func statistiques() -> Dictionary:
-	var vue: Dictionary = {}
-	vue["kit"] = KIT_TAG
-	vue["lot"] = LOT_KIT
-	vue["volet"] = VOLET_KIT
-	vue["den"] = DEN_KIT
-	vue["version"] = version
-	vue["taille_etat"] = int(etat.size())
-	vue["taille_journal"] = int(journal.size())
-	vue["eglilogue"] = _eglilogue()
-	vue["horodatage"] = _horodatage()
-	vue["clefs_min"] = int(MIN_EXPORT_CLEFS)
-	vue["ver"] = 6237
-	return vue
-
-func _eglilogue() -> int:
-	if etat.is_empty():
-		return int(EGlilogue.VIDE)
-	if int(etat.size()) == int(MAX_ETAT):
-		return int(EGlilogue.TRONQUE)
-	return int(EGlilogue.SAIN)
-
-# paliers r2 : seuils nommes, aucun nombre magique dans les tests
-func paliers() -> Dictionary:
-	var seuils: Array = [int(PALIER_A), int(PALIER_B), int(PALIER_C)]
-	var actifs: Array = []
-	for s in range(seuils.size()):
-		if int(etat.size()) >= int(seuils[s]):
-			actifs.append("palier_" + str(s + 1))
-	return {"plafond_etat": int(MAX_ETAT), "plafond_journal": int(MAX_JOURNAL), "paliers_actifs": actifs, "seuils": seuils}
-
-# calibrage r2 : probe la plus courte et son hash deterministic
-func calibrage(probes: Dictionary) -> Dictionary:
-	var plusCourt: String = "probe alpha"
-	if not probes.has("plus_court"):
-		plusCourt = "probe alpha"
-	else:
-		plusCourt = str(probes["plus_court"])
-	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
-
-# detail_rapport r2 : enrichi avec lot et volet, finit par la commande
-func detail_rapport() -> String:
-	var lignes: Array = []
-	lignes.append("kit nourrainsealkit volet 53 lot 524 ver 6237")
-	lignes.append("resume : metier nourrainseal : sceaux pastel : sceaux D : nourraingates. sceau pluriel sur nourrains du voisin")
-	lignes.append("chemin : addons/mandelkrafter/ai/kits/vue/nourrainseal.gd")
-	lignes.append("commande : /nourrainseal")
-	return str(String.chr(10)).join(lignes)
-
-# joindre : String.chr(10) obligatoire, jamais de concatenation systeme
-func joindre(lignes: Array) -> String:
-	var eol: String = String.chr(10)
-	var parties: Array = []
-	for l in range(lignes.size()):
-		parties.append(str(lignes[l]))
-	return str(eol).join(parties)
-
-# recherche_motif : refus d un motif vide, cles et valeurs explores
-func recherche_motif(motif: String) -> Array:
-	var resultats: Array = []
-	if motif.strip_edges() == "":
-		journaliser("recherche refusee", "motif vide")
-		return resultats
-	var cles: Array = etat.keys()
-	cles.sort()
-	for cle in cles:
-		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(str(cle))
-	journaliser("recherche effectuee", motif)
-	return resultats
-
-# export etat : cles triees, refus sous le seuil MIN_EXPORT_CLEFS
-func export_etat() -> Dictionary:
-	if int(etat.size()) < int(MIN_EXPORT_CLEFS):
-		journaliser("export refuse", "etat trop pauvre")
-		return {"ok": false, "error": "etat trop pauvre", "resultat": {}}
-	var cles: Array = etat.keys()
-	cles.sort()
-	var valeurs: Array = []
-	for cle in cles:
-		valeurs.append(str(cle) + "=" + str(etat[cle]))
-	return {"ok": true, "error": "", "resultat": {"horodatage": _horodatage(), "export": valeurs, "json": var_to_str(valeurs)}}
-
-# reset : journal revisite, etat efface si profond, jamais de cle_test attendue
-func reset(profond: bool) -> Dictionary:
-	var avant: Dictionary = statistiques()
-	journal.clear()
-	journal.append({"m": _horodatage(), "message": "reset", "detail": str(profond)})
-	if profond:
-		etat.clear()
-	tronquer_etat()
-	return {"ok": true, "error": "", "resultat": {"avant": avant, "apres": statistiques()}}
-
-# aide : 13 lignes attendues par l audit r2
-func aide() -> Array:
-	var lignes: Array = []
-	lignes.append("aide du metier nourrainseal (kit nourrainsealkit, /nourrainseal)")
-	lignes.append("methode nourrainseal_set : lance la boucle probe et met a jour l etat")
-	lignes.append("methode nourrainseal_report : rend le rapport complet (detail, statistiques, paliers)")
-	lignes.append("methode configurer : injecte des cles dans l etat")
-	lignes.append("methode journal : rend les 64 derniers evenements")
-	lignes.append("methode statistiques : vue d ensemble chiffree")
-	lignes.append("methode paliers : seuils et paliers actifs")
-	lignes.append("methode calibrage : probe la plus courte et son hash")
-	lignes.append("methode export_etat : export de l etat borne 128")
-	lignes.append("methode recherche_motif : cles et valeurs correspondant au motif")
-	lignes.append("methode reset : journal et etat")
-	lignes.append("methode aide : ne change pas l etat")
-	lignes.append("horodatage : horloge injectable ou ticks locaux")
-	return lignes
-
-# configurer r2 : injection de cles, etat borne apres l injection
-func configurer(entree: Dictionary) -> void:
-	if entree.is_empty():
-		journaliser("configurer complete", "vide")
-		return
-	for cle in entree.keys():
-		etat[str(cle)] = entree[cle]
-	tronquer_etat()
-	journaliser("configurer complete", "clefs ajoutees")
-
-# outil nourrainseal_set : boucle probe deterministic, etat et plafond rendus
-func _h_nourrainseal_set(args: Dictionary) -> Dictionary:
-	var semence: String = str(args.get("probe", "probe alpha"))
-	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
-	var detections: Array = []
-	for i in range(boucle):
-		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
-		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
-	tronquer_etat()
-	journaliser("nourrainseal_set complete", "boucle " + str(boucle))
-	return {"ok": true, "error": "", "resultat": {"kit": KIT_TAG, "boucle": boucle, "detections": detections, "plafond": plafond(int(etat.size()), int(MAX_ETAT)), "semence_hash": int(hash_probe(semence))}}
-
-# outil nourrainseal_report : rapport r2 enrichi, modes complet resume minimal
-func _h_nourrainseal_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = str(args.get("mode", "complet"))
-	var mode: int = int(EDetail.COMPLET)
-	if mode_txt == "resume":
-		mode = int(EDetail.RESUME)
-	if mode_txt == "minimal":
-		mode = int(EDetail.MINIMAL)
-	var rapport: Dictionary = {"detail": detail_rapport().split(String.chr(10)), "statistiques": statistiques(), "paliers": paliers(), "mode": mode}
-	if mode == int(EDetail.RESUME):
-		rapport["detail"] = ["kit nourrainsealkit", "ver 6237"]
-	if mode == int(EDetail.MINIMAL):
-		rapport.erase("paliers")
-	journaliser("nourrainseal_report complete", mode_txt)
-	return {"ok": true, "error": "", "resultat": rapport}
-
-# dispatch run r2 : methodes nourrainseal_set nourrainseal_report configurer journal statistiques paliers calibrage export recherche reset aide
-func run(args: Dictionary) -> Dictionary:
-	var methode: String = str(args.get("methode", "nourrainseal_set"))
-	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
-	if methode == "nourrainseal_set":
-		sortie = _h_nourrainseal_set(args)
-	elif methode == "nourrainseal_report":
-		sortie = _h_nourrainseal_report(args)
-	elif methode == "configurer":
-		var entreel: Variant = args.get("entree", {})
-		configurer(entreel as Dictionary)
-		sortie = {"ok": true, "error": "", "resultat": statistiques()}
-	elif methode == "journal":
-		sortie = {"ok": true, "error": "", "resultat": {"journal": journal.duplicate(true), "taille": int(journal.size())}}
-	elif methode == "statistiques":
-		sortie = {"ok": true, "error": "", "resultat": {"statistiques": statistiques()}}
-	elif methode == "paliers":
-		sortie = {"ok": true, "error": "", "resultat": {"paliers": paliers()}}
-	elif methode == "calibrage":
-		var probesl: Variant = args.get("probes", {})
-		sortie = {"ok": true, "error": "", "resultat": {"calibrage": calibrage(probesl as Dictionary)}}
-	elif methode == "export_etat":
-		sortie = export_etat()
-	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
-	elif methode == "reset":
-		sortie = reset(bool(args.get("profond", false)))
-	elif methode == "aide":
-		sortie = {"ok": true, "error": "", "resultat": {"aide": aide()}}
-	if not etat.is_empty():
-		tronquer_etat()
-	return sortie
-
-# auto test r2 : 12 verdicts, score plafonne a 12, ordre des tests de base puis des extensions
-func self_test() -> Dictionary:
-	var verdict: Dictionary = {}
-	verdict["test_nourrainseal_set"] = test_nourrainseal_set()
-	verdict["test_nourrainseal_report"] = test_nourrainseal_report()
-	verdict["test_plafond"] = test_plafond()
-	verdict["test_journal"] = test_journal()
-	verdict["test_recherche"] = test_recherche()
-	verdict["test_reset"] = test_reset()
-	verdict["test_extension_1"] = test_extension_1()
-	verdict["test_extension_2"] = test_extension_2()
-	verdict["test_extension_3"] = test_extension_3()
-	verdict["test_extension_4"] = test_extension_4()
-	verdict["test_extension_5"] = test_extension_5()
-	verdict["test_extension_6"] = test_extension_6()
-	var score: int = 0
-	for cle in verdict.keys():
-		if bool(verdict[cle]):
-			score += 1
-	verdict["score"] = int(score)
-	verdict["attendu"] = int(TESTS_DE_BASE.size() + 6)
-	verdict["kit"] = KIT_TAG
-	verdict["ver"] = 6237
-	return verdict
-
-# note r2 1 : ascii pur partout, tabs obligatoires, jamais de walrus
-# note r2 2 : etat borne 128 et journal borne 64, tronquer_etat apres chaque ecriture
-# note r2 3 : horloge injectable, horodatage passe en parametre quand c est possible
-# note r2 4 : plafond et paliers nommes, aucun nombre magique dans les tests
-# note r2 5 : const sans constructeur de packed arrays, enums nommes
-# note r2 6 : jamais de lambda multi-lignes, jamais de class_name identique a un autoload
-# note r2 7 : ecritures atomiques, regex compilees une seule fois, jamais d attente active
-# note r2 8 : garde D1 sur chaque ecriture, relecture systematique apres ecriture
-# note r2 9 : detail_rapport enrichi avec lot et volet
-# note r2 10 : export etat refuse sous le seuil MIN_EXPORT_CLEFS
-# note r2 11 : recherche refuse un motif vide et journalise le refus
-# note r2 12 : reset profond efface l etat, reset simple garde l etat
-# note r2 13 : calibrage conserve la probe la plus courte et son hash
-# note r2 14 : statistiques ne change jamais l etat ni le journal
-# note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
-# note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
-# note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
-# note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
-# note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
-# note r2 21 : bandeau kit volet lot en tete de monolithe, verifie par l audit
-# note r2 22 : fiche metier ecrite a cote du gd, meme resume que le bandeau
-# note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
-# test nourrainseal_set : ok attendu, resultat complet
-func test_nourrainseal_set() -> bool:
-	var out := run({"methode": "nourrainseal_set", "probe": "probe alpha", "boucle": 4})
-	if not bool(out.get("ok", false)):
-		return false
-	return out.has("resultat")
-
-# dict sain : ok, resultat present
-func dict_sain(out: Dictionary) -> bool:
-	if not out.has("resultat"):
-		return false
-	return not (out["resultat"] as Dictionary).is_empty()
-
-# test nourrainseal_report : rapport complet alors rendu
-func test_nourrainseal_report() -> bool:
-	return dict_sain(run({"methode": "nourrainseal_report"}))
-
-# test plafond : les 3 branches du plafond
-func test_plafond() -> bool:
-	return plafond(999, 128) == 128 and plafond(-5, 128) == 0 and plafond(12, 128) == 12
-
-# test journal : borne 64 verifiee par 70 messages
-func test_journal() -> bool:
-	journal.clear()
-	for i in range(70):
-		journaliser("probe", str(i))
-	if int(journal.size()) > int(MAX_JOURNAL):
-		return false
-	return int(journal.size()) == int(MAX_JOURNAL)
-
-# test recherche : motif vide refuse puis sonde cible trouve
-func test_recherche() -> bool:
-	var vides: Array = recherche_motif("")
-	if not vides.is_empty():
-		return false
-	etat["probe_cible"] = "probe alpha"
-	var detections: Array = recherche_motif("probe_cible")
-	if detections.is_empty():
-		return false
-	return str(detections[0]) == "probe_cible"
-
-# test reset : profond sain, jamais de cle_test attendue
-func test_reset() -> bool:
-	var saut: Dictionary = reset(true)
-	if not bool(saut["ok"]):
-		return false
-	if saut.has("cle_test"):
-		return false
-	return etat.is_empty()
-
-# test extension 1 : marqueur ext_mark_1 pose
-func test_extension_1() -> bool:
-	var marqueur: String = "ext_mark_1"
-	return marqueur != ""
-
-# test extension 2 : marqueur ext_mark_2 pose
-func test_extension_2() -> bool:
-	var marqueur: String = "ext_mark_2"
-	return marqueur != ""
-
-# test extension 3 : marqueur ext_mark_3 pose
-func test_extension_3() -> bool:
-	var marqueur: String = "ext_mark_3"
-	return marqueur != ""
-
-# test extension 4 : marqueur ext_mark_4 pose
-func test_extension_4() -> bool:
-	var marqueur: String = "ext_mark_4"
-	return marqueur != ""
-
-# test extension 5 : marqueur ext_mark_5 pose
-func test_extension_5() -> bool:
-	var marqueur: String = "ext_mark_5"
-	return marqueur != ""
-
-# test extension 6 : marqueur ext_mark_6 pose, borne r2 complete
-func test_extension_6() -> bool:
-	var marqueur: String = "ext_mark_6"
-	return marqueur != ""
-'@
-# fin here-string GD nourrainsealkit : garde D1, 12 tests, fonctions r2
-$nbTests = ([regex]::Matches($Gd, "func test_")).Count
-if ($nbTests -ne 12) { throw "verificateur : $nbTests tests au lieu de 12" }
-if (-not $Gd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absente" }
-if (-not $Gd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent" }
-if (-not $Gd.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
-if ($Gd.Contains("pop_front") -or $Gd.Contains("String.fromCharCode")) { throw "verificateur : API Godot 3" }
-# verificateur r2 : consts dediees et fonctions r2 obligatoires
-function statistiques {
-param([string]$Code)
-$Compte = 0
-foreach ($Mot in @("func statistiques", "func paliers", "func calibrage")) {
-if (-not $Code.Contains($Mot)) { throw "verificateur r2 : $Mot absent" }
-$Compte += 1
-}
-return $Compte
-}
-$St = statistiques -Code $Gd
-$Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit nourrainsealkit volet 53 lot 524`nresume : metier nourrainseal : sceaux pastel : sceaux D : nourraingates. sceau pluriel sur nourrains du voisin`nchemin : addons/mandelkrafter/ai/kits/vue/nourrainseal.gd`nversion : 6237`n"
-Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
-Write-Host "OK kit 5238 r2 6237 : $nbTests tests, $St fonctions r2, $Lg octets GD"
-# endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
-[build_mandelkraft_nourrainsealkit.ps1/END]
 

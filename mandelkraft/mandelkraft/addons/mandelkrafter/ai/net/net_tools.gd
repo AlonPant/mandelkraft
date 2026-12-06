@@ -15,11 +15,39 @@ const MAX_TAG: int = 64
 const MAX_OUTIL: int = 48
 const MAX_AUTORISES: int = 64
 const MAX_CHARGE: int = 12000
+## v6.57 : limite de debit par pair : MAX_DEBIT demandes par fenetre de
+## FENETRE_DEBIT millisecondes (glissante). protege le fil principal du
+## serveur contre un pair qui inonde rpc_tool_request.
+const MAX_DEBIT: int = 20
+const FENETRE_DEBIT: int = 1000
 
 ## liste blanche des outils executables a distance (vide = tout refuser).
 var autorises: Array = []
 ## dispatch injectable : func(outil: String, args: Dictionary) -> Variant.
 var dispatch: Callable = Callable()
+## v6.57 : historique d estampilles (msec) par pair pour la fenetre glissante.
+var debit: Dictionary = {}
+
+func autorise_debit(peer: int) -> bool:
+	## v6.57 : vrai si le pair n a pas depasse MAX_DEBIT demandes pendant
+	## la fenetre glissante. enregistre la demande courante si autorisee.
+	var maintenant: int = Time.get_ticks_msec()
+	var historique: Array = debit.get(peer, [])
+	var fenetre: Array = []
+	for estampille in historique:
+		if int(estampille) > maintenant - FENETRE_DEBIT:
+			fenetre.append(int(estampille))
+	if fenetre.size() >= MAX_DEBIT:
+		debit[peer] = fenetre
+		return false
+	fenetre.append(maintenant)
+	debit[peer] = fenetre
+	return true
+
+func reinitialiser_debit() -> void:
+	## v6.57 : vide l historique de debit (usage : tests, reprise apres
+	## incident). ne touche ni a la liste blanche ni au dispatch.
+	debit = {}
 
 func autoriser(nom: String) -> int:
 	## ajoute un outil a la liste blanche (deduplique, plafond 64).
@@ -45,6 +73,9 @@ func executer(peer: int, tag: String, outil: String, args: Dictionary) -> Dictio
 	var o: String = str(outil).strip_edges()
 	if o == "" or o.length() > MAX_OUTIL:
 		out["error"] = "nom d outil invalide"
+		return out
+	if not autorise_debit(int(peer)):
+		out["error"] = "debit depasse"
 		return out
 	if not autorises.has(o):
 		out["error"] = "outil non autorise : " + o

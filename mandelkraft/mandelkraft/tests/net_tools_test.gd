@@ -114,3 +114,39 @@ func test_executer_echec_dispatch() -> String:
 
 func _dispatch_rate(outil: String, args: Dictionary) -> Variant:
 	return {"ok": false, "error": "cible introuvable"}
+func test_debit_limite() -> String:
+	var k: RefCounted = _make_kit()
+	var i: int = 0
+	while i < 20:
+		if not bool(k.call("autorise_debit", 5)):
+			return "la demande " + str(i) + " devrait passer dans le plafond"
+		i += 1
+	if bool(k.call("autorise_debit", 5)):
+		return "la 21e demande d affilee devrait etre refusee"
+	return ""
+
+func test_debit_par_pair() -> String:
+	var k: RefCounted = _make_kit()
+	var i: int = 0
+	while i < 20:
+		if not bool(k.call("autorise_debit", 7)):
+			return "le pair 7 devrait avoir son propre plafond"
+		i += 1
+	if not bool(k.call("autorise_debit", 8)):
+		return "le pair 8 ne devrait pas etre penalise par le pair 7"
+	if bool(k.call("autorise_debit", 7)):
+		return "le pair 7 devrait etre limite"
+	return ""
+
+func test_debit_reinitialisation() -> String:
+	var k: RefCounted = _make_kit()
+	var i: int = 0
+	while i < 25:
+		k.call("autorise_debit", 9)
+		i += 1
+	if bool(k.call("autorise_debit", 9)):
+		return "le pair devrait etre limite"
+	k.call("reinitialiser_debit")
+	if not bool(k.call("autorise_debit", 9)):
+		return "apres reinitialisation la demande devrait passer"
+	return ""

@@ -16,6 +16,7 @@ var rec_outils: Array = []
 var rec_erreurs: Array = []
 var rec_fichiers: Array = []
 var rec_partis: Array = []
+var rec_refus: Array = []
 
 func _init() -> void:
 	_nettoie()
@@ -37,6 +38,9 @@ func _sur_fichier(chemin: String, destination: String) -> void:
 
 func _sur_parti(id: int) -> void:
 	rec_partis.append(int(id))
+
+func _sur_refus(peer: int, motif: String) -> void:
+	rec_refus.append({"peer": int(peer), "motif": str(motif)})
 
 func _racine(nom: String) -> Node:
 	var ml: Variant = Engine.get_main_loop()
@@ -63,6 +67,7 @@ func _paire(rac_srv: Node, rac_cli: Node, jeton: String, port: int) -> Dictionar
 	srv.outil_resultat.connect(_sur_outil)
 	srv.erreur_net.connect(_sur_erreur)
 	srv.peer_parti.connect(_sur_parti)
+	srv.refus_journalise.connect(_sur_refus)
 	cli.outil_resultat.connect(_sur_outil)
 	cli.erreur_net.connect(_sur_erreur)
 	cli.fichier_recu.connect(_sur_fichier)
@@ -303,6 +308,100 @@ func test_deux_clients_et_deconnexion() -> String:
 	if rec_partis.is_empty():
 		return "la deconnexion du client 1 devrait emettre peer_parti cote serveur"
 	return ""
+
+func test_limite_clients() -> String:
+	rec_partis = []
+	rec_refus = []
+	var srv_rac: Node = _racine("M3Srv6")
+	var cli_rac: Node = _racine("M3Cli6")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-f", 8097)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	var srv: Node = p["srv"]
+	srv.set("max_clients", 1)
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var mp_cli2: SceneMultiplayer = SceneMultiplayer.new()
+	var cli2_rac: Node = _racine("M3Cli6b")
+	tree.set_multiplayer(mp_cli2, cli2_rac.get_path())
+	var cli2: Node = load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+	cli2.name = "NetPeer"
+	cli2_rac.add_child(cli2)
+	cli2.erreur_net.connect(_sur_erreur)
+	var r: Dictionary = cli2.call("connect_client", "jeton-m3-f", "127.0.0.1", 8097)
+	if not bool(r.get("ok", false)):
+		cli2.call("stop")
+		cli2.queue_free()
+		_libere(p)
+		_libere_racines(srv_rac, cli_rac, cli2_rac)
+		return "la 3e connexion devrait partir : " + str(r.get("error", ""))
+	var tours: int = 0
+	while tours < 150 and rec_partis.is_empty():
+		(p["mp_srv"] as SceneMultiplayer).poll()
+		(p["mp_cli"] as SceneMultiplayer).poll()
+		mp_cli2.poll()
+		OS.delay_msec(8)
+		tours += 1
+	var auth2: bool = bool(cli2.call("is_authentifie", 1))
+	cli2.call("stop")
+	cli2.queue_free()
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac, cli2_rac)
+	if rec_partis.is_empty():
+		return "le client au-dela du plafond aurait du etre deconnecte"
+	if auth2:
+		return "le client rejete ne devrait jamais etre authentifie"
+	if rec_refus.is_empty() or not str(rec_refus[0].get("motif", "")).contains("plafond"):
+		return "le refus de plafond devrait etre journalise : " + str(rec_refus)
+	return ""
+
+func test_debit_et_journal() -> String:
+	rec_outils = []
+	rec_erreurs = []
+	rec_refus = []
+	var srv_rac: Node = _racine("M3Srv7")
+	var cli_rac: Node = _racine("M3Cli7")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-g", 8098)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	(p["srv"] as Node).set("outils_autorises", ["sem_search"])
+	(p["srv"] as Node).set("dispatch_outils", Callable(self, "_dispatch_test"))
+	if not _attendre_auth(p):
+		_libere(p)
+		_libere_racines(srv_rac, cli_rac)
+		return "authentification attendue"
+	var envois: int = 0
+	while envois < 25:
+		(p["cli"] as Node).call("request_tool", "d" + str(envois), "sem_search", {"requete": str(envois)})
+		envois += 1
+	var tours: int = 0
+	while tours < 400 and (_compte_outils_ok() < 20 or _compte_erreurs_debit() < 5):
+		_poll(p, 1)
+		tours += 1
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac)
+	if _compte_outils_ok() != 20:
+		return "20 outils auraient du passer, recus : " + str(_compte_outils_ok())
+	if _compte_erreurs_debit() < 5:
+		return "5 refus de debit attendus, recus : " + str(_compte_erreurs_debit())
+	if rec_refus.size() < 5:
+		return "les refus de debit devraient etre journalises cote serveur : " + str(rec_refus.size())
+	return ""
+
+func _compte_outils_ok() -> int:
+	var n: int = 0
+	for r in rec_outils:
+		if bool((r as Dictionary).get("ok", false)):
+			n += 1
+	return n
+
+func _compte_erreurs_debit() -> int:
+	var n: int = 0
+	for e in rec_erreurs:
+		if str(e).contains("debit depasse"):
+			n += 1
+	return n
 
 func _serveur_stop(srv: Node, c1: Node, c2: Node, mp_srv: SceneMultiplayer, mp_c1: SceneMultiplayer, mp_c2: SceneMultiplayer) -> void:
 	srv.call("stop")
