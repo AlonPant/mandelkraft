@@ -72,6 +72,13 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
+	if tool_name.contains(";"):
+		var inline_args: PackedStringArray = tool_name.split(";", true)
+		tool_name = inline_args[0].strip_edges()
+		for idw in range(1, inline_args.size()):
+			var paire: PackedStringArray = inline_args[idw].split("=", true, 1)
+			if paire.size() == 2 and not args.has(paire[0]):
+				args[paire[0]] = paire[1]
 	stats["runs"] = int(stats["runs"]) + 1
 	return _dispatch(tool_name, args)
 

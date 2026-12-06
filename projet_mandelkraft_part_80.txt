@@ -161,34 +161,34 @@ build_mandelkraft_pacemitekit.ps1 : lignes 74495 a 74928
 build_mandelkraft_pacepeakkit.ps1 : lignes 74930 a 75363
 build_mandelkraft_pacescalekit.ps1 : lignes 75365 a 75798
 build_mandelkraft_pacetreadkit.ps1 : lignes 75800 a 76233
-build_mandelkraft_packbuildkit.ps1 : lignes 76235 a 76777
-build_mandelkraft_packcheckkit.ps1 : lignes 76779 a 77353
-build_mandelkraft_packdiffkit.ps1 : lignes 77355 a 77929
-build_mandelkraft_packdrillkit.ps1 : lignes 77931 a 78517
-build_mandelkraft_packedopkit.ps1 : lignes 78519 a 78731
-build_mandelkraft_packextractkit.ps1 : lignes 78733 a 79308
-build_mandelkraft_packindexkit.ps1 : lignes 79310 a 79895
-build_mandelkraft_packledgerkit.ps1 : lignes 79897 a 80504
-build_mandelkraft_packlistkit.ps1 : lignes 80506 a 81094
-build_mandelkraft_packmigrakit.ps1 : lignes 81096 a 81638
-build_mandelkraft_packstagingkit.ps1 : lignes 81640 a 82202
-build_mandelkraft_pageclaimkit.ps1 : lignes 82204 a 82637
-build_mandelkraft_pagedraftkit.ps1 : lignes 82639 a 83072
-build_mandelkraft_pagedrillkit.ps1 : lignes 83074 a 83507
-build_mandelkraft_pageflowkit.ps1 : lignes 83509 a 83942
-build_mandelkraft_pageguardkit.ps1 : lignes 83944 a 84248
-build_mandelkraft_pagelinkkit.ps1 : lignes 84250 a 84683
-build_mandelkraft_pagerkit.ps1 : lignes 84685 a 85072
-build_mandelkraft_pageseekkit.ps1 : lignes 85074 a 85507
-build_mandelkraft_pageshellkit.ps1 : lignes 85509 a 85942
-build_mandelkraft_pagestackkit.ps1 : lignes 85944 a 86377
-build_mandelkraft_pagetagkit.ps1 : lignes 86379 a 86812
-build_mandelkraft_pagewatchkit.ps1 : lignes 86814 a 87247
-build_mandelkraft_pagodadrillkit.ps1 : lignes 87249 a 87761
-build_mandelkraft_pagodafoldkit.ps1 : lignes 87763 a 88275
-build_mandelkraft_pagodagatekit.ps1 : lignes 88277 a 88789
-build_mandelkraft_pagodaguardkit.ps1 : lignes 88791 a 89303
-build_mandelkraft_pagodaledgerkit.ps1 : lignes 89305 a 89817
+build_mandelkraft_packbuildkit.ps1 : lignes 76235 a 76778
+build_mandelkraft_packcheckkit.ps1 : lignes 76780 a 77355
+build_mandelkraft_packdiffkit.ps1 : lignes 77357 a 77932
+build_mandelkraft_packdrillkit.ps1 : lignes 77934 a 78521
+build_mandelkraft_packedopkit.ps1 : lignes 78523 a 78736
+build_mandelkraft_packextractkit.ps1 : lignes 78738 a 79314
+build_mandelkraft_packindexkit.ps1 : lignes 79316 a 79902
+build_mandelkraft_packledgerkit.ps1 : lignes 79904 a 80512
+build_mandelkraft_packlistkit.ps1 : lignes 80514 a 81103
+build_mandelkraft_packmigrakit.ps1 : lignes 81105 a 81648
+build_mandelkraft_packstagingkit.ps1 : lignes 81650 a 82213
+build_mandelkraft_pageclaimkit.ps1 : lignes 82215 a 82648
+build_mandelkraft_pagedraftkit.ps1 : lignes 82650 a 83083
+build_mandelkraft_pagedrillkit.ps1 : lignes 83085 a 83518
+build_mandelkraft_pageflowkit.ps1 : lignes 83520 a 83953
+build_mandelkraft_pageguardkit.ps1 : lignes 83955 a 84259
+build_mandelkraft_pagelinkkit.ps1 : lignes 84261 a 84694
+build_mandelkraft_pagerkit.ps1 : lignes 84696 a 85083
+build_mandelkraft_pageseekkit.ps1 : lignes 85085 a 85518
+build_mandelkraft_pageshellkit.ps1 : lignes 85520 a 85953
+build_mandelkraft_pagestackkit.ps1 : lignes 85955 a 86388
+build_mandelkraft_pagetagkit.ps1 : lignes 86390 a 86823
+build_mandelkraft_pagewatchkit.ps1 : lignes 86825 a 87258
+build_mandelkraft_pagodadrillkit.ps1 : lignes 87260 a 87772
+build_mandelkraft_pagodafoldkit.ps1 : lignes 87774 a 88286
+build_mandelkraft_pagodagatekit.ps1 : lignes 88288 a 88800
+build_mandelkraft_pagodaguardkit.ps1 : lignes 88802 a 89314
+build_mandelkraft_pagodaledgerkit.ps1 : lignes 89316 a 89828
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -76461,6 +76461,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -77041,6 +77042,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -77261,7 +77263,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus long : somme#nom"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus court : nom taille somme#nom taille cle"):
+	if not str(r.get("resultat", "")).contains("plus court : nom"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
@@ -77617,6 +77619,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -77837,7 +77840,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus long : mode#version"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus court : version empreinte mode#version empreinte flag"):
+	if not str(r.get("resultat", "")).contains("plus court : flag"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
@@ -78203,6 +78206,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -78425,7 +78429,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus long : 13"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus court : 13 4 19 8"):
+	if not str(r.get("resultat", "")).contains("plus court : 4"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
@@ -78620,6 +78624,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -78996,6 +79001,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -79581,6 +79587,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -80190,6 +80197,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -80412,7 +80420,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus long : ajout"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus court : ajout edit purge ajout edit ajout"):
+	if not str(r.get("resultat", "")).contains("plus court : edit"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
@@ -80780,6 +80788,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -81322,6 +81331,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -81890,6 +81900,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

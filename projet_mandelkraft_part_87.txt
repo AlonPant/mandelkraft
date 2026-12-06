@@ -179,19 +179,19 @@ build_mandelkraft_printledgerkit.ps1 : lignes 83060 a 83493
 build_mandelkraft_printplankit.ps1 : lignes 83495 a 83928
 build_mandelkraft_printprobekit.ps1 : lignes 83930 a 84363
 build_mandelkraft_printstylekit.ps1 : lignes 84365 a 84798
-build_mandelkraft_prioagekit.ps1 : lignes 84800 a 85404
-build_mandelkraft_priokit.ps1 : lignes 85406 a 85711
-build_mandelkraft_prioqueuekit.ps1 : lignes 85713 a 86099
-build_mandelkraft_prioritizekit.ps1 : lignes 86101 a 86487
-build_mandelkraft_priorityrefkit.ps1 : lignes 86489 a 86808
-build_mandelkraft_priowheelkit.ps1 : lignes 86810 a 87409
-build_mandelkraft_prisme_prismedrillkit.ps1 : lignes 87411 a 87919
-build_mandelkraft_prisme_prismefoldkit.ps1 : lignes 87921 a 88429
-build_mandelkraft_prisme_prismegatekit.ps1 : lignes 88431 a 88939
-build_mandelkraft_prisme_prismeguardkit.ps1 : lignes 88941 a 89449
-build_mandelkraft_prisme_prismeledgerkit.ps1 : lignes 89451 a 89959
-build_mandelkraft_prisme_prismelogkit.ps1 : lignes 89961 a 90469
-build_mandelkraft_prisme_prismemarkkit.ps1 : lignes 90471 a 90979
+build_mandelkraft_prioagekit.ps1 : lignes 84800 a 85405
+build_mandelkraft_priokit.ps1 : lignes 85407 a 85712
+build_mandelkraft_prioqueuekit.ps1 : lignes 85714 a 86100
+build_mandelkraft_prioritizekit.ps1 : lignes 86102 a 86488
+build_mandelkraft_priorityrefkit.ps1 : lignes 86490 a 86809
+build_mandelkraft_priowheelkit.ps1 : lignes 86811 a 87410
+build_mandelkraft_prisme_prismedrillkit.ps1 : lignes 87412 a 87920
+build_mandelkraft_prisme_prismefoldkit.ps1 : lignes 87922 a 88430
+build_mandelkraft_prisme_prismegatekit.ps1 : lignes 88432 a 88940
+build_mandelkraft_prisme_prismeguardkit.ps1 : lignes 88942 a 89450
+build_mandelkraft_prisme_prismeledgerkit.ps1 : lignes 89452 a 89960
+build_mandelkraft_prisme_prismelogkit.ps1 : lignes 89962 a 90470
+build_mandelkraft_prisme_prismemarkkit.ps1 : lignes 90472 a 90980
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -85092,6 +85092,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
