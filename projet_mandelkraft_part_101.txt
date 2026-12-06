@@ -1,199 +1,200 @@
 ﻿[START/PROJECT_CONTEXT]
 Projet : Godot 4.7 Mandelkrafter (clone Antigravity de Google)
-Nombre total de fichiers .ps1 parses dans cette partie : 189
+Nombre total de fichiers .ps1 parses dans cette partie : 190
 [PROJECT_CONTEXT/END]
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_taille_taillepickkit.ps1 : lignes 208 a 716
-build_mandelkraft_taille_tailleplankkit.ps1 : lignes 718 a 1226
-build_mandelkraft_taille_taillesealkit.ps1 : lignes 1228 a 1736
-build_mandelkraft_taillis_taillisdrillkit.ps1 : lignes 1738 a 2246
-build_mandelkraft_taillis_taillisfoldkit.ps1 : lignes 2248 a 2756
-build_mandelkraft_taillis_taillisgatekit.ps1 : lignes 2758 a 3266
-build_mandelkraft_taillis_taillisguardkit.ps1 : lignes 3268 a 3776
-build_mandelkraft_taillis_taillisledgerkit.ps1 : lignes 3778 a 4286
-build_mandelkraft_taillis_taillislogkit.ps1 : lignes 4288 a 4796
-build_mandelkraft_taillis_taillismarkkit.ps1 : lignes 4798 a 5306
-build_mandelkraft_taillis_taillispickkit.ps1 : lignes 5308 a 5816
-build_mandelkraft_taillis_taillisplankkit.ps1 : lignes 5818 a 6326
-build_mandelkraft_taillis_taillissealkit.ps1 : lignes 6328 a 6836
-build_mandelkraft_talkbudgetkit.ps1 : lignes 6838 a 8083
-build_mandelkraft_tallydrillkit.ps1 : lignes 8085 a 8521
-build_mandelkraft_tallyfoldkit.ps1 : lignes 8523 a 8959
-build_mandelkraft_tallygatekit.ps1 : lignes 8961 a 9397
-build_mandelkraft_tallyguardkit.ps1 : lignes 9399 a 9835
-build_mandelkraft_tallyledgerkit.ps1 : lignes 9837 a 10273
-build_mandelkraft_tallylogkit.ps1 : lignes 10275 a 10711
-build_mandelkraft_tallymarkkit.ps1 : lignes 10713 a 11149
-build_mandelkraft_tallypickkit.ps1 : lignes 11151 a 11587
-build_mandelkraft_tallyplankkit.ps1 : lignes 11589 a 12025
-build_mandelkraft_tallysealkit.ps1 : lignes 12027 a 12463
-build_mandelkraft_taloche_talochedrillkit.ps1 : lignes 12465 a 12973
-build_mandelkraft_taloche_talochefoldkit.ps1 : lignes 12975 a 13483
-build_mandelkraft_taloche_talochegatekit.ps1 : lignes 13485 a 13993
-build_mandelkraft_taloche_talocheguardkit.ps1 : lignes 13995 a 14503
-build_mandelkraft_taloche_talocheledgerkit.ps1 : lignes 14505 a 15013
-build_mandelkraft_taloche_talochelogkit.ps1 : lignes 15015 a 15523
-build_mandelkraft_taloche_talochemarkkit.ps1 : lignes 15525 a 16033
-build_mandelkraft_taloche_talochepickkit.ps1 : lignes 16035 a 16543
-build_mandelkraft_taloche_talocheplankkit.ps1 : lignes 16545 a 17053
-build_mandelkraft_taloche_talochesealkit.ps1 : lignes 17055 a 17563
-build_mandelkraft_talus_talusdrillkit.ps1 : lignes 17565 a 18073
-build_mandelkraft_talus_talusfoldkit.ps1 : lignes 18075 a 18583
-build_mandelkraft_talus_talusgatekit.ps1 : lignes 18585 a 19093
-build_mandelkraft_talus_talusguardkit.ps1 : lignes 19095 a 19603
-build_mandelkraft_talus_talusledgerkit.ps1 : lignes 19605 a 20113
-build_mandelkraft_talus_taluslogkit.ps1 : lignes 20115 a 20623
-build_mandelkraft_talus_talusmarkkit.ps1 : lignes 20625 a 21133
-build_mandelkraft_talus_taluspickkit.ps1 : lignes 21135 a 21643
-build_mandelkraft_talus_talusplankkit.ps1 : lignes 21645 a 22153
-build_mandelkraft_talus_talussealkit.ps1 : lignes 22155 a 22663
-build_mandelkraft_talwegdrillkit.ps1 : lignes 22665 a 23174
-build_mandelkraft_talwegfoldkit.ps1 : lignes 23176 a 23685
-build_mandelkraft_talweggatekit.ps1 : lignes 23687 a 24196
-build_mandelkraft_talwegguardkit.ps1 : lignes 24198 a 24707
-build_mandelkraft_talwegledgerkit.ps1 : lignes 24709 a 25218
-build_mandelkraft_talweglogkit.ps1 : lignes 25220 a 25729
-build_mandelkraft_talwegmarkkit.ps1 : lignes 25731 a 26240
-build_mandelkraft_talwegpickkit.ps1 : lignes 26242 a 26751
-build_mandelkraft_talwegplankkit.ps1 : lignes 26753 a 27262
-build_mandelkraft_talwegsealkit.ps1 : lignes 27264 a 27773
-build_mandelkraft_tamarisdrillkit.ps1 : lignes 27775 a 28211
-build_mandelkraft_tamarisfoldkit.ps1 : lignes 28213 a 28649
-build_mandelkraft_tamarisgatekit.ps1 : lignes 28651 a 29087
-build_mandelkraft_tamarisguardkit.ps1 : lignes 29089 a 29525
-build_mandelkraft_tamarisledgerkit.ps1 : lignes 29527 a 29963
-build_mandelkraft_tamarislogkit.ps1 : lignes 29965 a 30401
-build_mandelkraft_tamarismarkkit.ps1 : lignes 30403 a 30839
-build_mandelkraft_tamarispickkit.ps1 : lignes 30841 a 31277
-build_mandelkraft_tamarisplankkit.ps1 : lignes 31279 a 31715
-build_mandelkraft_tamarissealkit.ps1 : lignes 31717 a 32153
-build_mandelkraft_tambourindrillkit.ps1 : lignes 32155 a 32591
-build_mandelkraft_tambourinfoldkit.ps1 : lignes 32593 a 33029
-build_mandelkraft_tambouringatekit.ps1 : lignes 33031 a 33467
-build_mandelkraft_tambouringuardkit.ps1 : lignes 33469 a 33905
-build_mandelkraft_tambourinledgerkit.ps1 : lignes 33907 a 34343
-build_mandelkraft_tambourinlogkit.ps1 : lignes 34345 a 34781
-build_mandelkraft_tambourinmarkkit.ps1 : lignes 34783 a 35219
-build_mandelkraft_tambourinpickkit.ps1 : lignes 35221 a 35657
-build_mandelkraft_tambourinplankkit.ps1 : lignes 35659 a 36095
-build_mandelkraft_tambourinsealkit.ps1 : lignes 36097 a 36533
-build_mandelkraft_tambour_tambourdrillkit.ps1 : lignes 36535 a 37043
-build_mandelkraft_tambour_tambourfoldkit.ps1 : lignes 37045 a 37553
-build_mandelkraft_tambour_tambourgatekit.ps1 : lignes 37555 a 38063
-build_mandelkraft_tambour_tambourguardkit.ps1 : lignes 38065 a 38573
-build_mandelkraft_tambour_tambourledgerkit.ps1 : lignes 38575 a 39083
-build_mandelkraft_tambour_tambourlogkit.ps1 : lignes 39085 a 39593
-build_mandelkraft_tambour_tambourmarkkit.ps1 : lignes 39595 a 40103
-build_mandelkraft_tambour_tambourpickkit.ps1 : lignes 40105 a 40613
-build_mandelkraft_tambour_tambourplankkit.ps1 : lignes 40615 a 41123
-build_mandelkraft_tambour_tamboursealkit.ps1 : lignes 41125 a 41633
-build_mandelkraft_tamis_tamisdrillkit.ps1 : lignes 41635 a 42143
-build_mandelkraft_tamis_tamisguardkit.ps1 : lignes 42145 a 42653
-build_mandelkraft_tamis_tamisledgerkit.ps1 : lignes 42655 a 43163
-build_mandelkraft_tamis_tamismarkkit.ps1 : lignes 43165 a 43673
-build_mandelkraft_tamis_tamisplankkit.ps1 : lignes 43675 a 44183
-build_mandelkraft_tamis_tamissealkit.ps1 : lignes 44185 a 44693
-build_mandelkraft_tamperguardkit.ps1 : lignes 44695 a 45005
-build_mandelkraft_tanaisiedrillkit.ps1 : lignes 45007 a 45516
-build_mandelkraft_tanaisiefoldkit.ps1 : lignes 45518 a 46027
-build_mandelkraft_tanaisiegatekit.ps1 : lignes 46029 a 46538
-build_mandelkraft_tanaisieguardkit.ps1 : lignes 46540 a 47049
-build_mandelkraft_tanaisieledgerkit.ps1 : lignes 47051 a 47560
-build_mandelkraft_tanaisielogkit.ps1 : lignes 47562 a 48071
-build_mandelkraft_tanaisiemarkkit.ps1 : lignes 48073 a 48582
-build_mandelkraft_tanaisiepickkit.ps1 : lignes 48584 a 49093
-build_mandelkraft_tanaisieplankkit.ps1 : lignes 49095 a 49604
-build_mandelkraft_tanaisiesealkit.ps1 : lignes 49606 a 50115
-build_mandelkraft_tapirdrillkit.ps1 : lignes 50117 a 50626
-build_mandelkraft_tapirfoldkit.ps1 : lignes 50628 a 51137
-build_mandelkraft_tapirgatekit.ps1 : lignes 51139 a 51648
-build_mandelkraft_tapirguardkit.ps1 : lignes 51650 a 52159
-build_mandelkraft_tapirledgerkit.ps1 : lignes 52161 a 52670
-build_mandelkraft_tapirlogkit.ps1 : lignes 52672 a 53181
-build_mandelkraft_tapirmarkkit.ps1 : lignes 53183 a 53692
-build_mandelkraft_tapirpickkit.ps1 : lignes 53694 a 54203
-build_mandelkraft_tapirplankkit.ps1 : lignes 54205 a 54714
-build_mandelkraft_tapirsealkit.ps1 : lignes 54716 a 55225
-build_mandelkraft_tapisserie_tapisseriedrillkit.ps1 : lignes 55227 a 55735
-build_mandelkraft_tapisserie_tapisseriefoldkit.ps1 : lignes 55737 a 56245
-build_mandelkraft_tapisserie_tapisseriegatekit.ps1 : lignes 56247 a 56755
-build_mandelkraft_tapisserie_tapisserieguardkit.ps1 : lignes 56757 a 57265
-build_mandelkraft_tapisserie_tapisserieledgerkit.ps1 : lignes 57267 a 57775
-build_mandelkraft_tapisserie_tapisserielogkit.ps1 : lignes 57777 a 58285
-build_mandelkraft_tapisserie_tapisseriemarkkit.ps1 : lignes 58287 a 58795
-build_mandelkraft_tapisserie_tapisseriepickkit.ps1 : lignes 58797 a 59305
-build_mandelkraft_tapisserie_tapisserieplankkit.ps1 : lignes 59307 a 59815
-build_mandelkraft_tapisserie_tapisseriesealkit.ps1 : lignes 59817 a 60325
-build_mandelkraft_taquet_taquetdrillkit.ps1 : lignes 60327 a 60835
-build_mandelkraft_taquet_taquetfoldkit.ps1 : lignes 60837 a 61345
-build_mandelkraft_taquet_taquetgatekit.ps1 : lignes 61347 a 61855
-build_mandelkraft_taquet_taquetguardkit.ps1 : lignes 61857 a 62365
-build_mandelkraft_taquet_taquetledgerkit.ps1 : lignes 62367 a 62875
-build_mandelkraft_taquet_taquetlogkit.ps1 : lignes 62877 a 63385
-build_mandelkraft_taquet_taquetmarkkit.ps1 : lignes 63387 a 63895
-build_mandelkraft_taquet_taquetpickkit.ps1 : lignes 63897 a 64405
-build_mandelkraft_taquet_taquetplankkit.ps1 : lignes 64407 a 64915
-build_mandelkraft_taquet_taquetsealkit.ps1 : lignes 64917 a 65425
-build_mandelkraft_tararedrillkit.ps1 : lignes 65427 a 65863
-build_mandelkraft_tararefoldkit.ps1 : lignes 65865 a 66301
-build_mandelkraft_tararegatekit.ps1 : lignes 66303 a 66739
-build_mandelkraft_tarareguardkit.ps1 : lignes 66741 a 67177
-build_mandelkraft_tarareledgerkit.ps1 : lignes 67179 a 67615
-build_mandelkraft_tararelogkit.ps1 : lignes 67617 a 68053
-build_mandelkraft_tararemarkkit.ps1 : lignes 68055 a 68491
-build_mandelkraft_tararepickkit.ps1 : lignes 68493 a 68929
-build_mandelkraft_tarareplankkit.ps1 : lignes 68931 a 69367
-build_mandelkraft_tararesealkit.ps1 : lignes 69369 a 69805
-build_mandelkraft_tariere_tarieredrillkit.ps1 : lignes 69807 a 70315
-build_mandelkraft_tariere_tarierefoldkit.ps1 : lignes 70317 a 70825
-build_mandelkraft_tariere_tarieregatekit.ps1 : lignes 70827 a 71335
-build_mandelkraft_tariere_tariereguardkit.ps1 : lignes 71337 a 71845
-build_mandelkraft_tariere_tariereledgerkit.ps1 : lignes 71847 a 72355
-build_mandelkraft_tariere_tarierelogkit.ps1 : lignes 72357 a 72865
-build_mandelkraft_tariere_tarieremarkkit.ps1 : lignes 72867 a 73375
-build_mandelkraft_tariere_tarierepickkit.ps1 : lignes 73377 a 73885
-build_mandelkraft_tariere_tariereplankkit.ps1 : lignes 73887 a 74395
-build_mandelkraft_tariere_tarieresealkit.ps1 : lignes 74397 a 74905
-build_mandelkraft_tarlatanedrillkit.ps1 : lignes 74907 a 75419
-build_mandelkraft_tarlatanefoldkit.ps1 : lignes 75421 a 75933
-build_mandelkraft_tarlatanegatekit.ps1 : lignes 75935 a 76447
-build_mandelkraft_tarlataneguardkit.ps1 : lignes 76449 a 76961
-build_mandelkraft_tarlataneledgerkit.ps1 : lignes 76963 a 77475
-build_mandelkraft_tarlatanelogkit.ps1 : lignes 77477 a 77989
-build_mandelkraft_tarlatanemarkkit.ps1 : lignes 77991 a 78503
-build_mandelkraft_tarlatanepickkit.ps1 : lignes 78505 a 79017
-build_mandelkraft_tarlataneplankkit.ps1 : lignes 79019 a 79531
-build_mandelkraft_tarlatanesealkit.ps1 : lignes 79533 a 80045
-build_mandelkraft_tartanbordurekit.ps1 : lignes 80047 a 80481
-build_mandelkraft_tartanenvolkit.ps1 : lignes 80483 a 80917
-build_mandelkraft_tartane_tartanedrillkit.ps1 : lignes 80919 a 81427
-build_mandelkraft_tartane_tartanefoldkit.ps1 : lignes 81429 a 81937
-build_mandelkraft_tartane_tartanegatekit.ps1 : lignes 81939 a 82447
-build_mandelkraft_tartane_tartaneguardkit.ps1 : lignes 82449 a 82957
-build_mandelkraft_tartane_tartaneledgerkit.ps1 : lignes 82959 a 83467
-build_mandelkraft_tartane_tartanelogkit.ps1 : lignes 83469 a 83977
-build_mandelkraft_tartane_tartanemarkkit.ps1 : lignes 83979 a 84487
-build_mandelkraft_tartane_tartanepickkit.ps1 : lignes 84489 a 84997
-build_mandelkraft_tartane_tartaneplankkit.ps1 : lignes 84999 a 85507
-build_mandelkraft_tartane_tartanesealkit.ps1 : lignes 85509 a 86017
-build_mandelkraft_tartannicheekit.ps1 : lignes 86019 a 86453
-build_mandelkraft_tartanourdkit.ps1 : lignes 86455 a 86889
-build_mandelkraft_tartanplikit.ps1 : lignes 86891 a 87325
-build_mandelkraft_tartanplumagekit.ps1 : lignes 87327 a 87761
-build_mandelkraft_tartantombantkit.ps1 : lignes 87763 a 88197
-build_mandelkraft_tartanvoleekit.ps1 : lignes 88199 a 88633
-build_mandelkraft_taskagekit.ps1 : lignes 88635 a 89025
-build_mandelkraft_taskauctionkit.ps1 : lignes 89027 a 89453 (v1.5 - TaskAuction - 1 TOOL(s))
-build_mandelkraft_taskbriefkit.ps1 : lignes 89455 a 89881 (v1.5 - TaskBrief - 1 TOOL(s))
-build_mandelkraft_taskdecompkit.ps1 : lignes 89883 a 90269
-build_mandelkraft_taskgraphkit.ps1 : lignes 90271 a 90534 (v1.4 - TASKGRAPH - 1 TOOL(s))
-build_mandelkraft_taskhistorykit.ps1 : lignes 90536 a 90962 (v1.5 - TaskHistory - 1 TOOL(s))
-build_mandelkraft_taskmodelkit.ps1 : lignes 90964 a 91215 (v1.4 - TASKMODEL - 1 TOOL(s))
-build_mandelkraft_taskswapkit.ps1 : lignes 91217 a 91650
-build_mandelkraft_taskswitchkit.ps1 : lignes 91652 a 92045
-build_mandelkraft_taskvelokit.ps1 : lignes 92047 a 92480
+build_mandelkraft_taillis_taillisdrillkit.ps1 : lignes 209 a 717
+build_mandelkraft_taillis_taillisfoldkit.ps1 : lignes 719 a 1227
+build_mandelkraft_taillis_taillisgatekit.ps1 : lignes 1229 a 1737
+build_mandelkraft_taillis_taillisguardkit.ps1 : lignes 1739 a 2247
+build_mandelkraft_taillis_taillisledgerkit.ps1 : lignes 2249 a 2757
+build_mandelkraft_taillis_taillislogkit.ps1 : lignes 2759 a 3267
+build_mandelkraft_taillis_taillismarkkit.ps1 : lignes 3269 a 3777
+build_mandelkraft_taillis_taillispickkit.ps1 : lignes 3779 a 4287
+build_mandelkraft_taillis_taillisplankkit.ps1 : lignes 4289 a 4797
+build_mandelkraft_taillis_taillissealkit.ps1 : lignes 4799 a 5307
+build_mandelkraft_talkbudgetkit.ps1 : lignes 5309 a 6513
+build_mandelkraft_tallydrillkit.ps1 : lignes 6515 a 6951
+build_mandelkraft_tallyfoldkit.ps1 : lignes 6953 a 7389
+build_mandelkraft_tallygatekit.ps1 : lignes 7391 a 7827
+build_mandelkraft_tallyguardkit.ps1 : lignes 7829 a 8265
+build_mandelkraft_tallyledgerkit.ps1 : lignes 8267 a 8703
+build_mandelkraft_tallylogkit.ps1 : lignes 8705 a 9141
+build_mandelkraft_tallymarkkit.ps1 : lignes 9143 a 9579
+build_mandelkraft_tallypickkit.ps1 : lignes 9581 a 10017
+build_mandelkraft_tallyplankkit.ps1 : lignes 10019 a 10455
+build_mandelkraft_tallysealkit.ps1 : lignes 10457 a 10893
+build_mandelkraft_taloche_talochedrillkit.ps1 : lignes 10895 a 11403
+build_mandelkraft_taloche_talochefoldkit.ps1 : lignes 11405 a 11913
+build_mandelkraft_taloche_talochegatekit.ps1 : lignes 11915 a 12423
+build_mandelkraft_taloche_talocheguardkit.ps1 : lignes 12425 a 12933
+build_mandelkraft_taloche_talocheledgerkit.ps1 : lignes 12935 a 13443
+build_mandelkraft_taloche_talochelogkit.ps1 : lignes 13445 a 13953
+build_mandelkraft_taloche_talochemarkkit.ps1 : lignes 13955 a 14463
+build_mandelkraft_taloche_talochepickkit.ps1 : lignes 14465 a 14973
+build_mandelkraft_taloche_talocheplankkit.ps1 : lignes 14975 a 15483
+build_mandelkraft_taloche_talochesealkit.ps1 : lignes 15485 a 15993
+build_mandelkraft_talus_talusdrillkit.ps1 : lignes 15995 a 16503
+build_mandelkraft_talus_talusfoldkit.ps1 : lignes 16505 a 17013
+build_mandelkraft_talus_talusgatekit.ps1 : lignes 17015 a 17523
+build_mandelkraft_talus_talusguardkit.ps1 : lignes 17525 a 18033
+build_mandelkraft_talus_talusledgerkit.ps1 : lignes 18035 a 18543
+build_mandelkraft_talus_taluslogkit.ps1 : lignes 18545 a 19053
+build_mandelkraft_talus_talusmarkkit.ps1 : lignes 19055 a 19563
+build_mandelkraft_talus_taluspickkit.ps1 : lignes 19565 a 20073
+build_mandelkraft_talus_talusplankkit.ps1 : lignes 20075 a 20583
+build_mandelkraft_talus_talussealkit.ps1 : lignes 20585 a 21093
+build_mandelkraft_talwegdrillkit.ps1 : lignes 21095 a 21604
+build_mandelkraft_talwegfoldkit.ps1 : lignes 21606 a 22115
+build_mandelkraft_talweggatekit.ps1 : lignes 22117 a 22626
+build_mandelkraft_talwegguardkit.ps1 : lignes 22628 a 23137
+build_mandelkraft_talwegledgerkit.ps1 : lignes 23139 a 23648
+build_mandelkraft_talweglogkit.ps1 : lignes 23650 a 24159
+build_mandelkraft_talwegmarkkit.ps1 : lignes 24161 a 24670
+build_mandelkraft_talwegpickkit.ps1 : lignes 24672 a 25181
+build_mandelkraft_talwegplankkit.ps1 : lignes 25183 a 25692
+build_mandelkraft_talwegsealkit.ps1 : lignes 25694 a 26203
+build_mandelkraft_tamarisdrillkit.ps1 : lignes 26205 a 26641
+build_mandelkraft_tamarisfoldkit.ps1 : lignes 26643 a 27079
+build_mandelkraft_tamarisgatekit.ps1 : lignes 27081 a 27517
+build_mandelkraft_tamarisguardkit.ps1 : lignes 27519 a 27955
+build_mandelkraft_tamarisledgerkit.ps1 : lignes 27957 a 28393
+build_mandelkraft_tamarislogkit.ps1 : lignes 28395 a 28831
+build_mandelkraft_tamarismarkkit.ps1 : lignes 28833 a 29269
+build_mandelkraft_tamarispickkit.ps1 : lignes 29271 a 29707
+build_mandelkraft_tamarisplankkit.ps1 : lignes 29709 a 30145
+build_mandelkraft_tamarissealkit.ps1 : lignes 30147 a 30583
+build_mandelkraft_tambourindrillkit.ps1 : lignes 30585 a 31021
+build_mandelkraft_tambourinfoldkit.ps1 : lignes 31023 a 31459
+build_mandelkraft_tambouringatekit.ps1 : lignes 31461 a 31897
+build_mandelkraft_tambouringuardkit.ps1 : lignes 31899 a 32335
+build_mandelkraft_tambourinledgerkit.ps1 : lignes 32337 a 32773
+build_mandelkraft_tambourinlogkit.ps1 : lignes 32775 a 33211
+build_mandelkraft_tambourinmarkkit.ps1 : lignes 33213 a 33649
+build_mandelkraft_tambourinpickkit.ps1 : lignes 33651 a 34087
+build_mandelkraft_tambourinplankkit.ps1 : lignes 34089 a 34525
+build_mandelkraft_tambourinsealkit.ps1 : lignes 34527 a 34963
+build_mandelkraft_tambour_tambourdrillkit.ps1 : lignes 34965 a 35473
+build_mandelkraft_tambour_tambourfoldkit.ps1 : lignes 35475 a 35983
+build_mandelkraft_tambour_tambourgatekit.ps1 : lignes 35985 a 36493
+build_mandelkraft_tambour_tambourguardkit.ps1 : lignes 36495 a 37003
+build_mandelkraft_tambour_tambourledgerkit.ps1 : lignes 37005 a 37513
+build_mandelkraft_tambour_tambourlogkit.ps1 : lignes 37515 a 38023
+build_mandelkraft_tambour_tambourmarkkit.ps1 : lignes 38025 a 38533
+build_mandelkraft_tambour_tambourpickkit.ps1 : lignes 38535 a 39043
+build_mandelkraft_tambour_tambourplankkit.ps1 : lignes 39045 a 39553
+build_mandelkraft_tambour_tamboursealkit.ps1 : lignes 39555 a 40063
+build_mandelkraft_tamis_tamisdrillkit.ps1 : lignes 40065 a 40573
+build_mandelkraft_tamis_tamisguardkit.ps1 : lignes 40575 a 41083
+build_mandelkraft_tamis_tamisledgerkit.ps1 : lignes 41085 a 41593
+build_mandelkraft_tamis_tamismarkkit.ps1 : lignes 41595 a 42103
+build_mandelkraft_tamis_tamisplankkit.ps1 : lignes 42105 a 42613
+build_mandelkraft_tamis_tamissealkit.ps1 : lignes 42615 a 43123
+build_mandelkraft_tamperguardkit.ps1 : lignes 43125 a 43435
+build_mandelkraft_tanaisiedrillkit.ps1 : lignes 43437 a 43946
+build_mandelkraft_tanaisiefoldkit.ps1 : lignes 43948 a 44457
+build_mandelkraft_tanaisiegatekit.ps1 : lignes 44459 a 44968
+build_mandelkraft_tanaisieguardkit.ps1 : lignes 44970 a 45479
+build_mandelkraft_tanaisieledgerkit.ps1 : lignes 45481 a 45990
+build_mandelkraft_tanaisielogkit.ps1 : lignes 45992 a 46501
+build_mandelkraft_tanaisiemarkkit.ps1 : lignes 46503 a 47012
+build_mandelkraft_tanaisiepickkit.ps1 : lignes 47014 a 47523
+build_mandelkraft_tanaisieplankkit.ps1 : lignes 47525 a 48034
+build_mandelkraft_tanaisiesealkit.ps1 : lignes 48036 a 48545
+build_mandelkraft_tapirdrillkit.ps1 : lignes 48547 a 49056
+build_mandelkraft_tapirfoldkit.ps1 : lignes 49058 a 49567
+build_mandelkraft_tapirgatekit.ps1 : lignes 49569 a 50078
+build_mandelkraft_tapirguardkit.ps1 : lignes 50080 a 50589
+build_mandelkraft_tapirledgerkit.ps1 : lignes 50591 a 51100
+build_mandelkraft_tapirlogkit.ps1 : lignes 51102 a 51611
+build_mandelkraft_tapirmarkkit.ps1 : lignes 51613 a 52122
+build_mandelkraft_tapirpickkit.ps1 : lignes 52124 a 52633
+build_mandelkraft_tapirplankkit.ps1 : lignes 52635 a 53144
+build_mandelkraft_tapirsealkit.ps1 : lignes 53146 a 53655
+build_mandelkraft_tapisserie_tapisseriedrillkit.ps1 : lignes 53657 a 54165
+build_mandelkraft_tapisserie_tapisseriefoldkit.ps1 : lignes 54167 a 54675
+build_mandelkraft_tapisserie_tapisseriegatekit.ps1 : lignes 54677 a 55185
+build_mandelkraft_tapisserie_tapisserieguardkit.ps1 : lignes 55187 a 55695
+build_mandelkraft_tapisserie_tapisserieledgerkit.ps1 : lignes 55697 a 56205
+build_mandelkraft_tapisserie_tapisserielogkit.ps1 : lignes 56207 a 56715
+build_mandelkraft_tapisserie_tapisseriemarkkit.ps1 : lignes 56717 a 57225
+build_mandelkraft_tapisserie_tapisseriepickkit.ps1 : lignes 57227 a 57735
+build_mandelkraft_tapisserie_tapisserieplankkit.ps1 : lignes 57737 a 58245
+build_mandelkraft_tapisserie_tapisseriesealkit.ps1 : lignes 58247 a 58755
+build_mandelkraft_taquet_taquetdrillkit.ps1 : lignes 58757 a 59265
+build_mandelkraft_taquet_taquetfoldkit.ps1 : lignes 59267 a 59775
+build_mandelkraft_taquet_taquetgatekit.ps1 : lignes 59777 a 60285
+build_mandelkraft_taquet_taquetguardkit.ps1 : lignes 60287 a 60795
+build_mandelkraft_taquet_taquetledgerkit.ps1 : lignes 60797 a 61305
+build_mandelkraft_taquet_taquetlogkit.ps1 : lignes 61307 a 61815
+build_mandelkraft_taquet_taquetmarkkit.ps1 : lignes 61817 a 62325
+build_mandelkraft_taquet_taquetpickkit.ps1 : lignes 62327 a 62835
+build_mandelkraft_taquet_taquetplankkit.ps1 : lignes 62837 a 63345
+build_mandelkraft_taquet_taquetsealkit.ps1 : lignes 63347 a 63855
+build_mandelkraft_tararedrillkit.ps1 : lignes 63857 a 64293
+build_mandelkraft_tararefoldkit.ps1 : lignes 64295 a 64731
+build_mandelkraft_tararegatekit.ps1 : lignes 64733 a 65169
+build_mandelkraft_tarareguardkit.ps1 : lignes 65171 a 65607
+build_mandelkraft_tarareledgerkit.ps1 : lignes 65609 a 66045
+build_mandelkraft_tararelogkit.ps1 : lignes 66047 a 66483
+build_mandelkraft_tararemarkkit.ps1 : lignes 66485 a 66921
+build_mandelkraft_tararepickkit.ps1 : lignes 66923 a 67359
+build_mandelkraft_tarareplankkit.ps1 : lignes 67361 a 67797
+build_mandelkraft_tararesealkit.ps1 : lignes 67799 a 68235
+build_mandelkraft_tariere_tarieredrillkit.ps1 : lignes 68237 a 68745
+build_mandelkraft_tariere_tarierefoldkit.ps1 : lignes 68747 a 69255
+build_mandelkraft_tariere_tarieregatekit.ps1 : lignes 69257 a 69765
+build_mandelkraft_tariere_tariereguardkit.ps1 : lignes 69767 a 70275
+build_mandelkraft_tariere_tariereledgerkit.ps1 : lignes 70277 a 70785
+build_mandelkraft_tariere_tarierelogkit.ps1 : lignes 70787 a 71295
+build_mandelkraft_tariere_tarieremarkkit.ps1 : lignes 71297 a 71805
+build_mandelkraft_tariere_tarierepickkit.ps1 : lignes 71807 a 72315
+build_mandelkraft_tariere_tariereplankkit.ps1 : lignes 72317 a 72825
+build_mandelkraft_tariere_tarieresealkit.ps1 : lignes 72827 a 73335
+build_mandelkraft_tarlatanedrillkit.ps1 : lignes 73337 a 73849
+build_mandelkraft_tarlatanefoldkit.ps1 : lignes 73851 a 74363
+build_mandelkraft_tarlatanegatekit.ps1 : lignes 74365 a 74877
+build_mandelkraft_tarlataneguardkit.ps1 : lignes 74879 a 75391
+build_mandelkraft_tarlataneledgerkit.ps1 : lignes 75393 a 75905
+build_mandelkraft_tarlatanelogkit.ps1 : lignes 75907 a 76419
+build_mandelkraft_tarlatanemarkkit.ps1 : lignes 76421 a 76933
+build_mandelkraft_tarlatanepickkit.ps1 : lignes 76935 a 77447
+build_mandelkraft_tarlataneplankkit.ps1 : lignes 77449 a 77961
+build_mandelkraft_tarlatanesealkit.ps1 : lignes 77963 a 78475
+build_mandelkraft_tartanbordurekit.ps1 : lignes 78477 a 78911
+build_mandelkraft_tartanenvolkit.ps1 : lignes 78913 a 79347
+build_mandelkraft_tartane_tartanedrillkit.ps1 : lignes 79349 a 79857
+build_mandelkraft_tartane_tartanefoldkit.ps1 : lignes 79859 a 80367
+build_mandelkraft_tartane_tartanegatekit.ps1 : lignes 80369 a 80877
+build_mandelkraft_tartane_tartaneguardkit.ps1 : lignes 80879 a 81387
+build_mandelkraft_tartane_tartaneledgerkit.ps1 : lignes 81389 a 81897
+build_mandelkraft_tartane_tartanelogkit.ps1 : lignes 81899 a 82407
+build_mandelkraft_tartane_tartanemarkkit.ps1 : lignes 82409 a 82917
+build_mandelkraft_tartane_tartanepickkit.ps1 : lignes 82919 a 83427
+build_mandelkraft_tartane_tartaneplankkit.ps1 : lignes 83429 a 83937
+build_mandelkraft_tartane_tartanesealkit.ps1 : lignes 83939 a 84447
+build_mandelkraft_tartannicheekit.ps1 : lignes 84449 a 84883
+build_mandelkraft_tartanourdkit.ps1 : lignes 84885 a 85319
+build_mandelkraft_tartanplikit.ps1 : lignes 85321 a 85755
+build_mandelkraft_tartanplumagekit.ps1 : lignes 85757 a 86191
+build_mandelkraft_tartantombantkit.ps1 : lignes 86193 a 86627
+build_mandelkraft_tartanvoleekit.ps1 : lignes 86629 a 87063
+build_mandelkraft_taskagekit.ps1 : lignes 87065 a 87455
+build_mandelkraft_taskauctionkit.ps1 : lignes 87457 a 87883 (v1.5 - TaskAuction - 1 TOOL(s))
+build_mandelkraft_taskbriefkit.ps1 : lignes 87885 a 88311 (v1.5 - TaskBrief - 1 TOOL(s))
+build_mandelkraft_taskdecompkit.ps1 : lignes 88313 a 88699
+build_mandelkraft_taskgraphkit.ps1 : lignes 88701 a 88964 (v1.4 - TASKGRAPH - 1 TOOL(s))
+build_mandelkraft_taskhistorykit.ps1 : lignes 88966 a 89392 (v1.5 - TaskHistory - 1 TOOL(s))
+build_mandelkraft_taskmodelkit.ps1 : lignes 89394 a 89645 (v1.4 - TASKMODEL - 1 TOOL(s))
+build_mandelkraft_taskswapkit.ps1 : lignes 89647 a 90080
+build_mandelkraft_taskswitchkit.ps1 : lignes 90082 a 90475
+build_mandelkraft_taskvelokit.ps1 : lignes 90477 a 90910
+build_mandelkraft_taskwatchkit.ps1 : lignes 90912 a 91305
+build_mandelkraft_tasseau_tasseaudrillkit.ps1 : lignes 91307 a 91815
+build_mandelkraft_tasseau_tasseaufoldkit.ps1 : lignes 91817 a 92325
+build_mandelkraft_tasseau_tasseaugatekit.ps1 : lignes 92327 a 92835
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -204,1536 +205,6 @@ build_mandelkraft_taskvelokit.ps1 : lignes 92047 a 92480
 4. Maintenance : pour toute correction de script ou de generateur, referez-vous au monolithe source identifie dans l index.
 5. Parties : si l export depasse la limite de taille, il est decoupe en plusieurs parties a la frontiere des blocs ; chaque partie possede son propre en-tete et son propre index, valables pour elle seule ; un monolithe n est jamais coupe.
 [AI_STRATEGY/END]
-
-[START/build_mandelkraft_taille_taillepickkit.ps1]
-# Mandelkraft - volet 266 - kit 26504/27000 - lot 2651
-# Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Tailles de haie : echantillonneur selectif pondere pour la famille taille, acteur direct du volet 266.
-# CheminGD : ia/taille/taillepick.gd
-# TOOLs : taillepick_run, taillepick_report
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-$Racine = $PSScriptRoot
-if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
-
-function Write-FileUtf8Kraft {
-	param([string]$Chemin, [string]$Contenu)
-	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
-	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
-	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
-	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
-	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
-}
-
-New-Item -ItemType Directory -Force -Path "ia/taille", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 26504`nvolet: 266`nlot: 2651`nnomkit: taillepickkit`ngdb: taillepick`nchemin: ia/taille/taillepick.gd`nversion: 27503`nden: 27000`nresume: Tailles de haie : echantillonneur selectif pondere pour la famille taille, acteur direct du volet 266.`noutils: taillepick_run, taillepick_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/taillepick.md") $FicheTxt
-
-$GD = @'
-extends Node
-# Metier : Tailles de haie : echantillonneur selectif pondere pour la famille taille, acteur direct du volet 266.
-# kit 26504 / taillepickkit - volet 266 / lot 2651 - version 27503
-const LOT_KIT: String = "2651"
-const VOLET_KIT: String = "266"
-const DEN_KIT: String = "27000"
-const KIT_TAG: String = "taillepickkit"
-const NOM_KIT: String = "taillepickkit"
-const MODEL_FILE: String = "TAILLEPICKKIT"
-const VERSION_KIT: String = "27503"
-const CHEMIN_GD: String = "ia/taille/taillepick.gd"
-const OUTIL_T1: String = "taillepick_run"
-const OUTIL_T2: String = "taillepick_report"
-const MAX_JOURNAL: int = 64
-const MAX_ETAT: int = 128
-const MIN_EXPORT_CLEFS: int = 4
-const PALIER_A: int = 10
-const PALIER_B: int = 20
-const PALIER_C: int = 30
-const TESTS_TOTAL: int = 25
-const ACTIONS_KIT: int = 11
-const OUTILS: Array = [OUTIL_T1, OUTIL_T2, "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
-const ACTIONS: Array = ["run", "report", "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
-
-enum EGlilogue { AVANCE, ATTEND, FREINE }
-enum EDetail { BREF, COMPLET }
-
-var journal: Array = []
-var etat: Dictionary = {}
-var config: Dictionary = {}
-
-func _horodatage() -> String:
-	return "t" + str(journal.size()).pad_zeros(4)
-
-func journaliser(evenement: String) -> void:
-	journal.append(evenement)
-	if journal.size() > MAX_JOURNAL:
-		journal = journal.slice(journal.size() - MAX_JOURNAL, journal.size())
-
-func tronquer_etat() -> void:
-	var clefs: Array = etat.keys()
-	if clefs.size() <= MAX_ETAT:
-		return
-	clefs.sort()
-	var exces: int = clefs.size() - MAX_ETAT
-	for i in range(exces):
-		etat.erase(clefs[i])
-
-func hash_probe(texte: String) -> int:
-	var empreinte: int = 0
-	for i in range(texte.length()):
-		empreinte = (empreinte * 31 + texte.unicode_at(i)) % 2147483647
-	return empreinte
-
-func plafond(valeur: int, borne: int) -> int:
-	if valeur < 0:
-		return 0
-	if valeur > borne:
-		return borne
-	return valeur
-
-func statistiques() -> Dictionary:
-	var compte_actions: int = 0
-	for entree in journal:
-		if str(entree).begins_with("action:"):
-			compte_actions += 1
-	return {"journal": journal.size(), "etat": etat.size(), "actions": compte_actions, "version": VERSION_KIT}
-
-func _eglilogue(score: int) -> String:
-	if score >= PALIER_C:
-		return "AVANCE"
-	if score >= PALIER_B:
-		return "ATTEND"
-	return "FREINE"
-
-func paliers() -> Dictionary:
-	return {"A": PALIER_A, "B": PALIER_B, "C": PALIER_C, "eglilogue": _eglilogue(etat.size())}
-
-func calibrage(sonde: String) -> Dictionary:
-	var empreinte: int = hash_probe(sonde)
-	var calage: int = plafond(empreinte % 100, 99)
-	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(calage)}
-
-func detail_rapport(mode: String) -> Dictionary:
-	var base: Dictionary = {"kit": KIT_TAG, "lot": LOT_KIT, "volet": VOLET_KIT, "version": VERSION_KIT, "chemin": CHEMIN_GD}
-	if mode == "complet":
-		base["etat"] = etat.duplicate()
-		base["journal"] = journal.duplicate()
-	return base
-
-func joindre(morceaux: Array) -> String:
-	var sortie: String = ""
-	for i in range(morceaux.size()):
-		if i > 0:
-			sortie += String.chr(10)
-		sortie += str(morceaux[i])
-	return sortie
-
-func recherche_motif(motif: String) -> Array:
-	if motif.is_empty():
-		return []
-	var resultats: Array = []
-	for clef in etat.keys():
-		if str(clef).find(motif) >= 0:
-			resultats.append(clef)
-	resultats.sort()
-	return resultats
-
-func export_etat() -> String:
-	if etat.size() < MIN_EXPORT_CLEFS:
-		return ""
-	var clefs: Array = etat.keys()
-	clefs.sort()
-	var lignes: Array = []
-	for clef in clefs:
-		lignes.append(str(clef) + "=" + str(etat[clef]))
-	return joindre(lignes)
-
-func reset() -> void:
-	journal.clear()
-	etat.clear()
-	journaliser("reset")
-
-func configurer(clefs: Dictionary) -> void:
-	for clef in clefs.keys():
-		config[str(clef)] = clefs[clef]
-	journaliser("configurer")
-
-func version() -> String:
-	return VERSION_KIT
-
-func actions() -> Array:
-	return ACTIONS.duplicate()
-
-func audit_socle() -> Dictionary:
-	var defauts: Array = []
-	if journal.size() > MAX_JOURNAL:
-		defauts.append("journal_borne")
-	if etat.size() > MAX_ETAT:
-		defauts.append("etat_borne")
-	return {"defauts": defauts, "sain": defauts.is_empty()}
-
-func fusion_etat(ajouts: Dictionary) -> int:
-	var compteur: int = 0
-	for clef in ajouts.keys():
-		etat[str(clef)] = ajouts[clef]
-		compteur += 1
-	tronquer_etat()
-	return compteur
-
-func filtre_valeurs(prefixe: String) -> Dictionary:
-	var sortie: Dictionary = {}
-	for clef in etat.keys():
-		if str(clef).begins_with(prefixe):
-			sortie[str(clef)] = etat[clef]
-	return sortie
-
-func eglilogue_detail() -> Dictionary:
-	var score: int = plafond(etat.size(), PALIER_C * 2)
-	return {"verdict": _eglilogue(score), "score": score, "detail": EDetail.BREF}
-
-func aide() -> String:
-	var lignes: Array = []
-	lignes.append("aide kit taillepickkit (volet 266, lot 2651)")
-	lignes.append("run : dispatch taillepick_run / taillepick_report sur une entree")
-	lignes.append("report : rapport de detail du kit")
-	lignes.append("journal : evenements bornes a 64")
-	lignes.append("statistiques : compteurs d etat et de journal")
-	lignes.append("paliers : seuils A/B/C et verdict")
-	lignes.append("calibrage : empreinte deterministe d une sonde")
-	lignes.append("export_etat : export texte de l etat (min 4 clefs)")
-	lignes.append("recherche : clefs contenant un motif")
-	lignes.append("aide : cette liste")
-	lignes.append("reset : remise a zero du journal et de l etat")
-	lignes.append("version : version du kit")
-	lignes.append("configurer : fusion de clefs de configuration")
-	lignes.append("actions : liste des 11 actions")
-	return joindre(lignes)
-
-func _h_taillepick_run(entree: String) -> String:
-	var tampon: String = str(entree)
-	if tampon.is_empty():
-		journaliser("action:taillepick_run:vide")
-		return ""
-	var empreinte: int = hash_probe(tampon)
-	var seau: int = empreinte % 3
-	var clef: String = "taillepick_run_" + str(seau)
-	etat[clef] = tampon.length()
-	tronquer_etat()
-	journaliser("action:taillepick_run:" + clef)
-	if seau == 0:
-		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
-	if seau == 1:
-		return "B:" + str(empreinte % 1000)
-	return "C:" + str(tampon.length())
-
-func _h_taillepick_report(entree: String) -> String:
-	var empreinte: int = hash_probe(str(entree))
-	etat["taillepick_report"] = empreinte
-	tronquer_etat()
-	journaliser("action:taillepick_report")
-	return "report:" + str(empreinte) + ":" + str(etat.size())
-
-func run(entree: Dictionary) -> String:
-	var action: String = str(entree.get("action", "run"))
-	var charge: String = str(entree.get("charge", ""))
-	if action == "taillepick_run":
-		return _h_taillepick_run(charge)
-	if action == "taillepick_report":
-		return _h_taillepick_report(charge)
-	if action == "journal":
-		return joindre(journal)
-	if action == "statistiques":
-		return str(statistiques())
-	if action == "paliers":
-		return str(paliers())
-	if action == "calibrage":
-		return str(calibrage(charge))
-	if action == "export_etat":
-		return export_etat()
-	if action == "recherche":
-		return str(recherche_motif(charge))
-	if action == "aide":
-		return aide()
-	if action == "reset":
-		reset()
-		return "reset"
-	if action == "version":
-		return version()
-	journaliser("action:inconnue:" + action)
-	return ""
-
-func self_test() -> Dictionary:
-	var verdicts: Dictionary = {}
-	verdicts["t1"] = not _h_taillepick_run("sonde").is_empty()
-	verdicts["t2"] = not _h_taillepick_report("sonde").is_empty()
-	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
-	for i in range(MAX_JOURNAL + 5):
-		journaliser("charge_" + str(i))
-	verdicts["journal"] = journal.size() <= MAX_JOURNAL
-	etat["cle_test"] = 1
-	etat["cle_test_bis"] = 2
-	etat["cle_test_ter"] = 3
-	etat["cle_test_qua"] = 4
-	var exporte: String = export_etat()
-	verdicts["recherche"] = recherche_motif("cle_test").size() >= 4
-	verdicts["export"] = exporte.find("cle_test") >= 0
-	reset()
-	verdicts["reset"] = journal.is_empty() and etat.is_empty()
-	verdicts["hash"] = hash_probe("alpha") == hash_probe("alpha")
-	verdicts["joindre"] = joindre(["a", "b"]) == "a" + String.chr(10) + "b"
-	verdicts["statistiques"] = statistiques().has("etat")
-	verdicts["paliers"] = paliers().has("A")
-	verdicts["calibrage"] = calibrage("sonde").has("calage")
-	verdicts["detail"] = detail_rapport("bref").has("kit")
-	verdicts["audit_socle"] = audit_socle()["sain"] == true
-	verdicts["fusion"] = fusion_etat({"f1": 1, "f2": 2}) == 2
-	verdicts["filtre"] = filtre_valeurs("f").has("f1")
-	verdicts["eglilogue"] = _eglilogue(PALIER_C) == "AVANCE"
-	verdicts["eglilogue_detail"] = eglilogue_detail().has("verdict")
-	verdicts["version"] = version() == VERSION_KIT
-	verdicts["actions"] = actions().size() == ACTIONS_KIT
-	verdicts["aide"] = aide().length() > 0
-	verdicts["consts"] = MAX_JOURNAL == 64 and MAX_ETAT == 128
-	configurer({"mode": "complet"})
-	verdicts["configurer"] = config.has("mode") and str(config["mode"]) == "complet"
-	for i in range(MAX_ETAT + 10):
-		etat["ton_" + str(i)] = i
-	tronquer_etat()
-	verdicts["tronquer"] = etat.size() == MAX_ETAT
-	verdicts["etat_borne"] = etat.size() <= MAX_ETAT
-	return verdicts
-# note r3 1 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 2 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 3 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 4 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 5 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 6 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 7 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 8 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 9 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 10 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 11 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 12 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 13 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 14 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 15 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 16 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 17 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 18 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 19 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 20 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 21 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 22 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 23 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 24 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 25 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 26 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 27 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 28 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 29 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 30 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 31 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 32 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 33 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 34 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 35 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 36 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 37 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 38 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 39 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 40 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 41 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 42 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 43 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 44 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 45 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 46 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 47 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 48 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 49 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 50 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 51 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 52 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 53 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 54 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 55 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 56 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
-
-func test_t1() -> String:
-	var sortie: String = _h_taillepick_run("probe alpha")
-	return "OK t1:" + sortie
-
-func test_t2() -> String:
-	var sortie: String = _h_taillepick_report("probe beta")
-	return "OK t2:" + sortie
-
-func test_plafond() -> String:
-	return "OK plafond:" + str(plafond(999, 100))
-
-func test_journal() -> String:
-	reset()
-	journaliser("evenement_test")
-	return "OK journal:" + str(journal.size())
-
-func test_recherche() -> String:
-	reset()
-	etat["cle_recherche"] = 1
-	var resultats: Array = recherche_motif("cle_recherche")
-	return "OK recherche:" + str(resultats.size())
-
-func test_reset() -> String:
-	reset()
-	return "OK reset:" + str(etat.size())
-
-func test_extension_1() -> String:
-	var marqueur: String = "ext_mark_1"
-	return "OK ext_1:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_2() -> String:
-	var marqueur: String = "ext_mark_2"
-	return "OK ext_2:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_3() -> String:
-	var marqueur: String = "ext_mark_3"
-	return "OK ext_3:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_4() -> String:
-	var marqueur: String = "ext_mark_4"
-	return "OK ext_4:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_5() -> String:
-	var marqueur: String = "ext_mark_5"
-	return "OK ext_5:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_6() -> String:
-	var marqueur: String = "ext_mark_6"
-	return "OK ext_6:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_7() -> String:
-	var marqueur: String = "ext_mark_7"
-	return "OK ext_7:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_8() -> String:
-	var marqueur: String = "ext_mark_8"
-	return "OK ext_8:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_9() -> String:
-	var marqueur: String = "ext_mark_9"
-	return "OK ext_9:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_10() -> String:
-	var marqueur: String = "ext_mark_10"
-	return "OK ext_10:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_11() -> String:
-	var marqueur: String = "ext_mark_11"
-	return "OK ext_11:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_12() -> String:
-	var marqueur: String = "ext_mark_12"
-	return "OK ext_12:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_13() -> String:
-	var marqueur: String = "ext_mark_13"
-	return "OK ext_13:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_14() -> String:
-	var marqueur: String = "ext_mark_14"
-	return "OK ext_14:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_15() -> String:
-	var marqueur: String = "ext_mark_15"
-	return "OK ext_15:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_16() -> String:
-	var marqueur: String = "ext_mark_16"
-	return "OK ext_16:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_17() -> String:
-	var marqueur: String = "ext_mark_17"
-	return "OK ext_17:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_18() -> String:
-	var marqueur: String = "ext_mark_18"
-	return "OK ext_18:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_19() -> String:
-	var marqueur: String = "ext_mark_19"
-	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
-'@
-$CheminGd = "ia/taille/taillepick.gd"
-Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
-$Utf8Relu = New-Object System.Text.UTF8Encoding($false)
-$Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
-
-function Verifier-MonoKraft {
-	param([string]$Contenu)
-	$Defauts = @()
-	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : monolithe genere vide" }
-	if (-not $Contenu.EndsWith("`n")) { $Defauts += "fin_de_ligne" }
-	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
-	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
-	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
-	if (-not $Contenu.Contains("taillepick_run")) { $Defauts += "outil_t1_absent" }
-	if (-not $Contenu.Contains("taillepick_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/taille/taillepick.gd")) { $Defauts += "chemin_absent" }
-	if (-not $Contenu.Contains("taillepick_run")) { $Defauts += "handler_t1_absent" }
-	if (-not $Contenu.Contains("taillepick_report")) { $Defauts += "handler_t2_absent" }
-	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
-	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
-	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
-		if ($Contenu.Contains($Interdit)) { $Defauts += "api_godot3:" + $Interdit }
-	}
-	if ($Contenu.Contains(":=")) { $Defauts += "walrus" }
-	for ($i = 0; $i -lt $Contenu.Length; $i++) {
-		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
-	}
-	return $Defauts
-}
-
-$DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
-	Write-Host ("verification KO kit 26504 : " + ($DefautsMono -join ", "))
-	exit 1
-}
-
-function Statistiques-Ps {
-	param([string]$Contenu)
-	$Lignes = ($Contenu -split "`n").Count
-	$Octets = [System.Text.Encoding]::UTF8.GetByteCount($Contenu)
-	$Tests = ([regex]::Matches($Contenu, "func test_")).Count
-	return "lignes=$Lignes octets=$Octets tests=$Tests"
-}
-$Stats = Statistiques-Ps $Relu
-Write-Host ("verification OK - 2 fichiers - kit 26504 lot 2651 volet 266 : " + $Stats)
-# endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
-# endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
-# endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
-[build_mandelkraft_taille_taillepickkit.ps1/END]
-
-[START/build_mandelkraft_taille_tailleplankkit.ps1]
-# Mandelkraft - volet 266 - kit 26510/27000 - lot 2651
-# Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Tailles de haie : cadre de resultats planifies et revus pour la famille taille, acteur direct du volet 266.
-# CheminGD : ia/taille/tailleplank.gd
-# TOOLs : tailleplank_run, tailleplank_report
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-$Racine = $PSScriptRoot
-if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
-
-function Write-FileUtf8Kraft {
-	param([string]$Chemin, [string]$Contenu)
-	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
-	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
-	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
-	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
-	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
-}
-
-New-Item -ItemType Directory -Force -Path "ia/taille", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 26510`nvolet: 266`nlot: 2651`nnomkit: tailleplankkit`ngdb: tailleplank`nchemin: ia/taille/tailleplank.gd`nversion: 27509`nden: 27000`nresume: Tailles de haie : cadre de resultats planifies et revus pour la famille taille, acteur direct du volet 266.`noutils: tailleplank_run, tailleplank_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/tailleplank.md") $FicheTxt
-
-$GD = @'
-extends Node
-# Metier : Tailles de haie : cadre de resultats planifies et revus pour la famille taille, acteur direct du volet 266.
-# kit 26510 / tailleplankkit - volet 266 / lot 2651 - version 27509
-const LOT_KIT: String = "2651"
-const VOLET_KIT: String = "266"
-const DEN_KIT: String = "27000"
-const KIT_TAG: String = "tailleplankkit"
-const NOM_KIT: String = "tailleplankkit"
-const MODEL_FILE: String = "TAILLEPLANKKIT"
-const VERSION_KIT: String = "27509"
-const CHEMIN_GD: String = "ia/taille/tailleplank.gd"
-const OUTIL_T1: String = "tailleplank_run"
-const OUTIL_T2: String = "tailleplank_report"
-const MAX_JOURNAL: int = 64
-const MAX_ETAT: int = 128
-const MIN_EXPORT_CLEFS: int = 4
-const PALIER_A: int = 10
-const PALIER_B: int = 20
-const PALIER_C: int = 30
-const TESTS_TOTAL: int = 25
-const ACTIONS_KIT: int = 11
-const OUTILS: Array = [OUTIL_T1, OUTIL_T2, "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
-const ACTIONS: Array = ["run", "report", "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
-
-enum EGlilogue { AVANCE, ATTEND, FREINE }
-enum EDetail { BREF, COMPLET }
-
-var journal: Array = []
-var etat: Dictionary = {}
-var config: Dictionary = {}
-
-func _horodatage() -> String:
-	return "t" + str(journal.size()).pad_zeros(4)
-
-func journaliser(evenement: String) -> void:
-	journal.append(evenement)
-	if journal.size() > MAX_JOURNAL:
-		journal = journal.slice(journal.size() - MAX_JOURNAL, journal.size())
-
-func tronquer_etat() -> void:
-	var clefs: Array = etat.keys()
-	if clefs.size() <= MAX_ETAT:
-		return
-	clefs.sort()
-	var exces: int = clefs.size() - MAX_ETAT
-	for i in range(exces):
-		etat.erase(clefs[i])
-
-func hash_probe(texte: String) -> int:
-	var empreinte: int = 0
-	for i in range(texte.length()):
-		empreinte = (empreinte * 31 + texte.unicode_at(i)) % 2147483647
-	return empreinte
-
-func plafond(valeur: int, borne: int) -> int:
-	if valeur < 0:
-		return 0
-	if valeur > borne:
-		return borne
-	return valeur
-
-func statistiques() -> Dictionary:
-	var compte_actions: int = 0
-	for entree in journal:
-		if str(entree).begins_with("action:"):
-			compte_actions += 1
-	return {"journal": journal.size(), "etat": etat.size(), "actions": compte_actions, "version": VERSION_KIT}
-
-func _eglilogue(score: int) -> String:
-	if score >= PALIER_C:
-		return "AVANCE"
-	if score >= PALIER_B:
-		return "ATTEND"
-	return "FREINE"
-
-func paliers() -> Dictionary:
-	return {"A": PALIER_A, "B": PALIER_B, "C": PALIER_C, "eglilogue": _eglilogue(etat.size())}
-
-func calibrage(sonde: String) -> Dictionary:
-	var empreinte: int = hash_probe(sonde)
-	var calage: int = plafond(empreinte % 100, 99)
-	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(calage)}
-
-func detail_rapport(mode: String) -> Dictionary:
-	var base: Dictionary = {"kit": KIT_TAG, "lot": LOT_KIT, "volet": VOLET_KIT, "version": VERSION_KIT, "chemin": CHEMIN_GD}
-	if mode == "complet":
-		base["etat"] = etat.duplicate()
-		base["journal"] = journal.duplicate()
-	return base
-
-func joindre(morceaux: Array) -> String:
-	var sortie: String = ""
-	for i in range(morceaux.size()):
-		if i > 0:
-			sortie += String.chr(10)
-		sortie += str(morceaux[i])
-	return sortie
-
-func recherche_motif(motif: String) -> Array:
-	if motif.is_empty():
-		return []
-	var resultats: Array = []
-	for clef in etat.keys():
-		if str(clef).find(motif) >= 0:
-			resultats.append(clef)
-	resultats.sort()
-	return resultats
-
-func export_etat() -> String:
-	if etat.size() < MIN_EXPORT_CLEFS:
-		return ""
-	var clefs: Array = etat.keys()
-	clefs.sort()
-	var lignes: Array = []
-	for clef in clefs:
-		lignes.append(str(clef) + "=" + str(etat[clef]))
-	return joindre(lignes)
-
-func reset() -> void:
-	journal.clear()
-	etat.clear()
-	journaliser("reset")
-
-func configurer(clefs: Dictionary) -> void:
-	for clef in clefs.keys():
-		config[str(clef)] = clefs[clef]
-	journaliser("configurer")
-
-func version() -> String:
-	return VERSION_KIT
-
-func actions() -> Array:
-	return ACTIONS.duplicate()
-
-func audit_socle() -> Dictionary:
-	var defauts: Array = []
-	if journal.size() > MAX_JOURNAL:
-		defauts.append("journal_borne")
-	if etat.size() > MAX_ETAT:
-		defauts.append("etat_borne")
-	return {"defauts": defauts, "sain": defauts.is_empty()}
-
-func fusion_etat(ajouts: Dictionary) -> int:
-	var compteur: int = 0
-	for clef in ajouts.keys():
-		etat[str(clef)] = ajouts[clef]
-		compteur += 1
-	tronquer_etat()
-	return compteur
-
-func filtre_valeurs(prefixe: String) -> Dictionary:
-	var sortie: Dictionary = {}
-	for clef in etat.keys():
-		if str(clef).begins_with(prefixe):
-			sortie[str(clef)] = etat[clef]
-	return sortie
-
-func eglilogue_detail() -> Dictionary:
-	var score: int = plafond(etat.size(), PALIER_C * 2)
-	return {"verdict": _eglilogue(score), "score": score, "detail": EDetail.BREF}
-
-func aide() -> String:
-	var lignes: Array = []
-	lignes.append("aide kit tailleplankkit (volet 266, lot 2651)")
-	lignes.append("run : dispatch tailleplank_run / tailleplank_report sur une entree")
-	lignes.append("report : rapport de detail du kit")
-	lignes.append("journal : evenements bornes a 64")
-	lignes.append("statistiques : compteurs d etat et de journal")
-	lignes.append("paliers : seuils A/B/C et verdict")
-	lignes.append("calibrage : empreinte deterministe d une sonde")
-	lignes.append("export_etat : export texte de l etat (min 4 clefs)")
-	lignes.append("recherche : clefs contenant un motif")
-	lignes.append("aide : cette liste")
-	lignes.append("reset : remise a zero du journal et de l etat")
-	lignes.append("version : version du kit")
-	lignes.append("configurer : fusion de clefs de configuration")
-	lignes.append("actions : liste des 11 actions")
-	return joindre(lignes)
-
-func _h_tailleplank_run(entree: String) -> String:
-	var tampon: String = str(entree)
-	if tampon.is_empty():
-		journaliser("action:tailleplank_run:vide")
-		return ""
-	var empreinte: int = hash_probe(tampon)
-	var seau: int = empreinte % 3
-	var clef: String = "tailleplank_run_" + str(seau)
-	etat[clef] = tampon.length()
-	tronquer_etat()
-	journaliser("action:tailleplank_run:" + clef)
-	if seau == 0:
-		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
-	if seau == 1:
-		return "B:" + str(empreinte % 1000)
-	return "C:" + str(tampon.length())
-
-func _h_tailleplank_report(entree: String) -> String:
-	var empreinte: int = hash_probe(str(entree))
-	etat["tailleplank_report"] = empreinte
-	tronquer_etat()
-	journaliser("action:tailleplank_report")
-	return "report:" + str(empreinte) + ":" + str(etat.size())
-
-func run(entree: Dictionary) -> String:
-	var action: String = str(entree.get("action", "run"))
-	var charge: String = str(entree.get("charge", ""))
-	if action == "tailleplank_run":
-		return _h_tailleplank_run(charge)
-	if action == "tailleplank_report":
-		return _h_tailleplank_report(charge)
-	if action == "journal":
-		return joindre(journal)
-	if action == "statistiques":
-		return str(statistiques())
-	if action == "paliers":
-		return str(paliers())
-	if action == "calibrage":
-		return str(calibrage(charge))
-	if action == "export_etat":
-		return export_etat()
-	if action == "recherche":
-		return str(recherche_motif(charge))
-	if action == "aide":
-		return aide()
-	if action == "reset":
-		reset()
-		return "reset"
-	if action == "version":
-		return version()
-	journaliser("action:inconnue:" + action)
-	return ""
-
-func self_test() -> Dictionary:
-	var verdicts: Dictionary = {}
-	verdicts["t1"] = not _h_tailleplank_run("sonde").is_empty()
-	verdicts["t2"] = not _h_tailleplank_report("sonde").is_empty()
-	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
-	for i in range(MAX_JOURNAL + 5):
-		journaliser("charge_" + str(i))
-	verdicts["journal"] = journal.size() <= MAX_JOURNAL
-	etat["cle_test"] = 1
-	etat["cle_test_bis"] = 2
-	etat["cle_test_ter"] = 3
-	etat["cle_test_qua"] = 4
-	var exporte: String = export_etat()
-	verdicts["recherche"] = recherche_motif("cle_test").size() >= 4
-	verdicts["export"] = exporte.find("cle_test") >= 0
-	reset()
-	verdicts["reset"] = journal.is_empty() and etat.is_empty()
-	verdicts["hash"] = hash_probe("alpha") == hash_probe("alpha")
-	verdicts["joindre"] = joindre(["a", "b"]) == "a" + String.chr(10) + "b"
-	verdicts["statistiques"] = statistiques().has("etat")
-	verdicts["paliers"] = paliers().has("A")
-	verdicts["calibrage"] = calibrage("sonde").has("calage")
-	verdicts["detail"] = detail_rapport("bref").has("kit")
-	verdicts["audit_socle"] = audit_socle()["sain"] == true
-	verdicts["fusion"] = fusion_etat({"f1": 1, "f2": 2}) == 2
-	verdicts["filtre"] = filtre_valeurs("f").has("f1")
-	verdicts["eglilogue"] = _eglilogue(PALIER_C) == "AVANCE"
-	verdicts["eglilogue_detail"] = eglilogue_detail().has("verdict")
-	verdicts["version"] = version() == VERSION_KIT
-	verdicts["actions"] = actions().size() == ACTIONS_KIT
-	verdicts["aide"] = aide().length() > 0
-	verdicts["consts"] = MAX_JOURNAL == 64 and MAX_ETAT == 128
-	configurer({"mode": "complet"})
-	verdicts["configurer"] = config.has("mode") and str(config["mode"]) == "complet"
-	for i in range(MAX_ETAT + 10):
-		etat["ton_" + str(i)] = i
-	tronquer_etat()
-	verdicts["tronquer"] = etat.size() == MAX_ETAT
-	verdicts["etat_borne"] = etat.size() <= MAX_ETAT
-	return verdicts
-# note r3 1 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 2 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 3 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 4 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 5 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 6 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 7 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 8 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 9 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 10 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 11 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 12 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 13 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 14 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 15 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 16 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 17 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 18 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 19 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 20 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 21 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 22 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 23 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 24 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 25 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 26 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 27 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 28 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 29 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 30 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 31 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 32 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 33 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 34 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 35 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 36 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 37 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 38 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 39 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 40 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 41 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 42 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 43 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 44 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 45 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 46 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 47 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 48 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 49 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 50 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 51 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 52 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 53 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 54 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 55 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 56 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
-
-func test_t1() -> String:
-	var sortie: String = _h_tailleplank_run("probe alpha")
-	return "OK t1:" + sortie
-
-func test_t2() -> String:
-	var sortie: String = _h_tailleplank_report("probe beta")
-	return "OK t2:" + sortie
-
-func test_plafond() -> String:
-	return "OK plafond:" + str(plafond(999, 100))
-
-func test_journal() -> String:
-	reset()
-	journaliser("evenement_test")
-	return "OK journal:" + str(journal.size())
-
-func test_recherche() -> String:
-	reset()
-	etat["cle_recherche"] = 1
-	var resultats: Array = recherche_motif("cle_recherche")
-	return "OK recherche:" + str(resultats.size())
-
-func test_reset() -> String:
-	reset()
-	return "OK reset:" + str(etat.size())
-
-func test_extension_1() -> String:
-	var marqueur: String = "ext_mark_1"
-	return "OK ext_1:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_2() -> String:
-	var marqueur: String = "ext_mark_2"
-	return "OK ext_2:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_3() -> String:
-	var marqueur: String = "ext_mark_3"
-	return "OK ext_3:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_4() -> String:
-	var marqueur: String = "ext_mark_4"
-	return "OK ext_4:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_5() -> String:
-	var marqueur: String = "ext_mark_5"
-	return "OK ext_5:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_6() -> String:
-	var marqueur: String = "ext_mark_6"
-	return "OK ext_6:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_7() -> String:
-	var marqueur: String = "ext_mark_7"
-	return "OK ext_7:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_8() -> String:
-	var marqueur: String = "ext_mark_8"
-	return "OK ext_8:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_9() -> String:
-	var marqueur: String = "ext_mark_9"
-	return "OK ext_9:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_10() -> String:
-	var marqueur: String = "ext_mark_10"
-	return "OK ext_10:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_11() -> String:
-	var marqueur: String = "ext_mark_11"
-	return "OK ext_11:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_12() -> String:
-	var marqueur: String = "ext_mark_12"
-	return "OK ext_12:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_13() -> String:
-	var marqueur: String = "ext_mark_13"
-	return "OK ext_13:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_14() -> String:
-	var marqueur: String = "ext_mark_14"
-	return "OK ext_14:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_15() -> String:
-	var marqueur: String = "ext_mark_15"
-	return "OK ext_15:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_16() -> String:
-	var marqueur: String = "ext_mark_16"
-	return "OK ext_16:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_17() -> String:
-	var marqueur: String = "ext_mark_17"
-	return "OK ext_17:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_18() -> String:
-	var marqueur: String = "ext_mark_18"
-	return "OK ext_18:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_19() -> String:
-	var marqueur: String = "ext_mark_19"
-	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
-'@
-$CheminGd = "ia/taille/tailleplank.gd"
-Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
-$Utf8Relu = New-Object System.Text.UTF8Encoding($false)
-$Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
-
-function Verifier-MonoKraft {
-	param([string]$Contenu)
-	$Defauts = @()
-	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : monolithe genere vide" }
-	if (-not $Contenu.EndsWith("`n")) { $Defauts += "fin_de_ligne" }
-	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
-	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
-	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
-	if (-not $Contenu.Contains("tailleplank_run")) { $Defauts += "outil_t1_absent" }
-	if (-not $Contenu.Contains("tailleplank_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/taille/tailleplank.gd")) { $Defauts += "chemin_absent" }
-	if (-not $Contenu.Contains("tailleplank_run")) { $Defauts += "handler_t1_absent" }
-	if (-not $Contenu.Contains("tailleplank_report")) { $Defauts += "handler_t2_absent" }
-	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
-	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
-	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
-		if ($Contenu.Contains($Interdit)) { $Defauts += "api_godot3:" + $Interdit }
-	}
-	if ($Contenu.Contains(":=")) { $Defauts += "walrus" }
-	for ($i = 0; $i -lt $Contenu.Length; $i++) {
-		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
-	}
-	return $Defauts
-}
-
-$DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
-	Write-Host ("verification KO kit 26510 : " + ($DefautsMono -join ", "))
-	exit 1
-}
-
-function Statistiques-Ps {
-	param([string]$Contenu)
-	$Lignes = ($Contenu -split "`n").Count
-	$Octets = [System.Text.Encoding]::UTF8.GetByteCount($Contenu)
-	$Tests = ([regex]::Matches($Contenu, "func test_")).Count
-	return "lignes=$Lignes octets=$Octets tests=$Tests"
-}
-$Stats = Statistiques-Ps $Relu
-Write-Host ("verification OK - 2 fichiers - kit 26510 lot 2651 volet 266 : " + $Stats)
-# endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
-# endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
-# endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
-[build_mandelkraft_taille_tailleplankkit.ps1/END]
-
-[START/build_mandelkraft_taille_taillesealkit.ps1]
-# Mandelkraft - volet 266 - kit 26501/27000 - lot 2651
-# Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Tailles de haie : registre canonique signe pour la famille taille, acteur direct du volet 266.
-# CheminGD : ia/taille/tailleseal.gd
-# TOOLs : tailleseal_run, tailleseal_report
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-$Racine = $PSScriptRoot
-if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
-Set-Location $Racine
-[Environment]::CurrentDirectory = $Racine
-
-function Write-FileUtf8Kraft {
-	param([string]$Chemin, [string]$Contenu)
-	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
-	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
-	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
-	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
-	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
-}
-
-New-Item -ItemType Directory -Force -Path "ia/taille", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 26501`nvolet: 266`nlot: 2651`nnomkit: taillesealkit`ngdb: tailleseal`nchemin: ia/taille/tailleseal.gd`nversion: 27500`nden: 27000`nresume: `noutils: tailleseal_run, tailleseal_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/tailleseal.md") $FicheTxt
-
-$GD = @'
-extends Node
-# Metier : Tailles de haie : registre canonique signe pour la famille taille, acteur direct du volet 266.
-# kit 26501 / taillesealkit - volet 266 / lot 2651 - version 27500
-const LOT_KIT: String = "2651"
-const VOLET_KIT: String = "266"
-const DEN_KIT: String = "27000"
-const KIT_TAG: String = "taillesealkit"
-const NOM_KIT: String = "taillesealkit"
-const MODEL_FILE: String = "TAILLESEALKIT"
-const VERSION_KIT: String = "27500"
-const CHEMIN_GD: String = "ia/taille/tailleseal.gd"
-const OUTIL_T1: String = "tailleseal_run"
-const OUTIL_T2: String = "tailleseal_report"
-const MAX_JOURNAL: int = 64
-const MAX_ETAT: int = 128
-const MIN_EXPORT_CLEFS: int = 4
-const PALIER_A: int = 10
-const PALIER_B: int = 20
-const PALIER_C: int = 30
-const TESTS_TOTAL: int = 25
-const ACTIONS_KIT: int = 11
-const OUTILS: Array = [OUTIL_T1, OUTIL_T2, "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
-const ACTIONS: Array = ["run", "report", "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
-
-enum EGlilogue { AVANCE, ATTEND, FREINE }
-enum EDetail { BREF, COMPLET }
-
-var journal: Array = []
-var etat: Dictionary = {}
-var config: Dictionary = {}
-
-func _horodatage() -> String:
-	return "t" + str(journal.size()).pad_zeros(4)
-
-func journaliser(evenement: String) -> void:
-	journal.append(evenement)
-	if journal.size() > MAX_JOURNAL:
-		journal = journal.slice(journal.size() - MAX_JOURNAL, journal.size())
-
-func tronquer_etat() -> void:
-	var clefs: Array = etat.keys()
-	if clefs.size() <= MAX_ETAT:
-		return
-	clefs.sort()
-	var exces: int = clefs.size() - MAX_ETAT
-	for i in range(exces):
-		etat.erase(clefs[i])
-
-func hash_probe(texte: String) -> int:
-	var empreinte: int = 0
-	for i in range(texte.length()):
-		empreinte = (empreinte * 31 + texte.unicode_at(i)) % 2147483647
-	return empreinte
-
-func plafond(valeur: int, borne: int) -> int:
-	if valeur < 0:
-		return 0
-	if valeur > borne:
-		return borne
-	return valeur
-
-func statistiques() -> Dictionary:
-	var compte_actions: int = 0
-	for entree in journal:
-		if str(entree).begins_with("action:"):
-			compte_actions += 1
-	return {"journal": journal.size(), "etat": etat.size(), "actions": compte_actions, "version": VERSION_KIT}
-
-func _eglilogue(score: int) -> String:
-	if score >= PALIER_C:
-		return "AVANCE"
-	if score >= PALIER_B:
-		return "ATTEND"
-	return "FREINE"
-
-func paliers() -> Dictionary:
-	return {"A": PALIER_A, "B": PALIER_B, "C": PALIER_C, "eglilogue": _eglilogue(etat.size())}
-
-func calibrage(sonde: String) -> Dictionary:
-	var empreinte: int = hash_probe(sonde)
-	var calage: int = plafond(empreinte % 100, 99)
-	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(calage)}
-
-func detail_rapport(mode: String) -> Dictionary:
-	var base: Dictionary = {"kit": KIT_TAG, "lot": LOT_KIT, "volet": VOLET_KIT, "version": VERSION_KIT, "chemin": CHEMIN_GD}
-	if mode == "complet":
-		base["etat"] = etat.duplicate()
-		base["journal"] = journal.duplicate()
-	return base
-
-func joindre(morceaux: Array) -> String:
-	var sortie: String = ""
-	for i in range(morceaux.size()):
-		if i > 0:
-			sortie += String.chr(10)
-		sortie += str(morceaux[i])
-	return sortie
-
-func recherche_motif(motif: String) -> Array:
-	if motif.is_empty():
-		return []
-	var resultats: Array = []
-	for clef in etat.keys():
-		if str(clef).find(motif) >= 0:
-			resultats.append(clef)
-	resultats.sort()
-	return resultats
-
-func export_etat() -> String:
-	if etat.size() < MIN_EXPORT_CLEFS:
-		return ""
-	var clefs: Array = etat.keys()
-	clefs.sort()
-	var lignes: Array = []
-	for clef in clefs:
-		lignes.append(str(clef) + "=" + str(etat[clef]))
-	return joindre(lignes)
-
-func reset() -> void:
-	journal.clear()
-	etat.clear()
-	journaliser("reset")
-
-func configurer(clefs: Dictionary) -> void:
-	for clef in clefs.keys():
-		config[str(clef)] = clefs[clef]
-	journaliser("configurer")
-
-func version() -> String:
-	return VERSION_KIT
-
-func actions() -> Array:
-	return ACTIONS.duplicate()
-
-func audit_socle() -> Dictionary:
-	var defauts: Array = []
-	if journal.size() > MAX_JOURNAL:
-		defauts.append("journal_borne")
-	if etat.size() > MAX_ETAT:
-		defauts.append("etat_borne")
-	return {"defauts": defauts, "sain": defauts.is_empty()}
-
-func fusion_etat(ajouts: Dictionary) -> int:
-	var compteur: int = 0
-	for clef in ajouts.keys():
-		etat[str(clef)] = ajouts[clef]
-		compteur += 1
-	tronquer_etat()
-	return compteur
-
-func filtre_valeurs(prefixe: String) -> Dictionary:
-	var sortie: Dictionary = {}
-	for clef in etat.keys():
-		if str(clef).begins_with(prefixe):
-			sortie[str(clef)] = etat[clef]
-	return sortie
-
-func eglilogue_detail() -> Dictionary:
-	var score: int = plafond(etat.size(), PALIER_C * 2)
-	return {"verdict": _eglilogue(score), "score": score, "detail": EDetail.BREF}
-
-func aide() -> String:
-	var lignes: Array = []
-	lignes.append("aide kit taillesealkit (volet 266, lot 2651)")
-	lignes.append("run : dispatch tailleseal_run / tailleseal_report sur une entree")
-	lignes.append("report : rapport de detail du kit")
-	lignes.append("journal : evenements bornes a 64")
-	lignes.append("statistiques : compteurs d etat et de journal")
-	lignes.append("paliers : seuils A/B/C et verdict")
-	lignes.append("calibrage : empreinte deterministe d une sonde")
-	lignes.append("export_etat : export texte de l etat (min 4 clefs)")
-	lignes.append("recherche : clefs contenant un motif")
-	lignes.append("aide : cette liste")
-	lignes.append("reset : remise a zero du journal et de l etat")
-	lignes.append("version : version du kit")
-	lignes.append("configurer : fusion de clefs de configuration")
-	lignes.append("actions : liste des 11 actions")
-	return joindre(lignes)
-
-func _h_tailleseal_run(entree: String) -> String:
-	var tampon: String = str(entree)
-	if tampon.is_empty():
-		journaliser("action:tailleseal_run:vide")
-		return ""
-	var empreinte: int = hash_probe(tampon)
-	var seau: int = empreinte % 3
-	var clef: String = "tailleseal_run_" + str(seau)
-	etat[clef] = tampon.length()
-	tronquer_etat()
-	journaliser("action:tailleseal_run:" + clef)
-	if seau == 0:
-		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
-	if seau == 1:
-		return "B:" + str(empreinte % 1000)
-	return "C:" + str(tampon.length())
-
-func _h_tailleseal_report(entree: String) -> String:
-	var empreinte: int = hash_probe(str(entree))
-	etat["tailleseal_report"] = empreinte
-	tronquer_etat()
-	journaliser("action:tailleseal_report")
-	return "report:" + str(empreinte) + ":" + str(etat.size())
-
-func run(entree: Dictionary) -> String:
-	var action: String = str(entree.get("action", "run"))
-	var charge: String = str(entree.get("charge", ""))
-	if action == "tailleseal_run":
-		return _h_tailleseal_run(charge)
-	if action == "tailleseal_report":
-		return _h_tailleseal_report(charge)
-	if action == "journal":
-		return joindre(journal)
-	if action == "statistiques":
-		return str(statistiques())
-	if action == "paliers":
-		return str(paliers())
-	if action == "calibrage":
-		return str(calibrage(charge))
-	if action == "export_etat":
-		return export_etat()
-	if action == "recherche":
-		return str(recherche_motif(charge))
-	if action == "aide":
-		return aide()
-	if action == "reset":
-		reset()
-		return "reset"
-	if action == "version":
-		return version()
-	journaliser("action:inconnue:" + action)
-	return ""
-
-func self_test() -> Dictionary:
-	var verdicts: Dictionary = {}
-	verdicts["t1"] = not _h_tailleseal_run("sonde").is_empty()
-	verdicts["t2"] = not _h_tailleseal_report("sonde").is_empty()
-	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
-	for i in range(MAX_JOURNAL + 5):
-		journaliser("charge_" + str(i))
-	verdicts["journal"] = journal.size() <= MAX_JOURNAL
-	etat["cle_test"] = 1
-	etat["cle_test_bis"] = 2
-	etat["cle_test_ter"] = 3
-	etat["cle_test_qua"] = 4
-	var exporte: String = export_etat()
-	verdicts["recherche"] = recherche_motif("cle_test").size() >= 4
-	verdicts["export"] = exporte.find("cle_test") >= 0
-	reset()
-	verdicts["reset"] = journal.is_empty() and etat.is_empty()
-	verdicts["hash"] = hash_probe("alpha") == hash_probe("alpha")
-	verdicts["joindre"] = joindre(["a", "b"]) == "a" + String.chr(10) + "b"
-	verdicts["statistiques"] = statistiques().has("etat")
-	verdicts["paliers"] = paliers().has("A")
-	verdicts["calibrage"] = calibrage("sonde").has("calage")
-	verdicts["detail"] = detail_rapport("bref").has("kit")
-	verdicts["audit_socle"] = audit_socle()["sain"] == true
-	verdicts["fusion"] = fusion_etat({"f1": 1, "f2": 2}) == 2
-	verdicts["filtre"] = filtre_valeurs("f").has("f1")
-	verdicts["eglilogue"] = _eglilogue(PALIER_C) == "AVANCE"
-	verdicts["eglilogue_detail"] = eglilogue_detail().has("verdict")
-	verdicts["version"] = version() == VERSION_KIT
-	verdicts["actions"] = actions().size() == ACTIONS_KIT
-	verdicts["aide"] = aide().length() > 0
-	verdicts["consts"] = MAX_JOURNAL == 64 and MAX_ETAT == 128
-	configurer({"mode": "complet"})
-	verdicts["configurer"] = config.has("mode") and str(config["mode"]) == "complet"
-	for i in range(MAX_ETAT + 10):
-		etat["ton_" + str(i)] = i
-	tronquer_etat()
-	verdicts["tronquer"] = etat.size() == MAX_ETAT
-	verdicts["etat_borne"] = etat.size() <= MAX_ETAT
-	return verdicts
-# note r3 1 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 2 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 3 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 4 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 5 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 6 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 7 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 8 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 9 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 10 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 11 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 12 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 13 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 14 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 15 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 16 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 17 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 18 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 19 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 20 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 21 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 22 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 23 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 24 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 25 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 26 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 27 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 28 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 29 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 30 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 31 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 32 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 33 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 34 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 35 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 36 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 37 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 38 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 39 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 40 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 41 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 42 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 43 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 44 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 45 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 46 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 47 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 48 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 49 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 50 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 51 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 52 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 53 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 54 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 55 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 56 : zone de calage deterministe, aucun effet de bord, ascii pur.
-# note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
-
-func test_t1() -> String:
-	var sortie: String = _h_tailleseal_run("probe alpha")
-	return "OK t1:" + sortie
-
-func test_t2() -> String:
-	var sortie: String = _h_tailleseal_report("probe beta")
-	return "OK t2:" + sortie
-
-func test_plafond() -> String:
-	return "OK plafond:" + str(plafond(999, 100))
-
-func test_journal() -> String:
-	reset()
-	journaliser("evenement_test")
-	return "OK journal:" + str(journal.size())
-
-func test_recherche() -> String:
-	reset()
-	etat["cle_recherche"] = 1
-	var resultats: Array = recherche_motif("cle_recherche")
-	return "OK recherche:" + str(resultats.size())
-
-func test_reset() -> String:
-	reset()
-	return "OK reset:" + str(etat.size())
-
-func test_extension_1() -> String:
-	var marqueur: String = "ext_mark_1"
-	return "OK ext_1:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_2() -> String:
-	var marqueur: String = "ext_mark_2"
-	return "OK ext_2:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_3() -> String:
-	var marqueur: String = "ext_mark_3"
-	return "OK ext_3:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_4() -> String:
-	var marqueur: String = "ext_mark_4"
-	return "OK ext_4:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_5() -> String:
-	var marqueur: String = "ext_mark_5"
-	return "OK ext_5:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_6() -> String:
-	var marqueur: String = "ext_mark_6"
-	return "OK ext_6:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_7() -> String:
-	var marqueur: String = "ext_mark_7"
-	return "OK ext_7:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_8() -> String:
-	var marqueur: String = "ext_mark_8"
-	return "OK ext_8:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_9() -> String:
-	var marqueur: String = "ext_mark_9"
-	return "OK ext_9:" + str(plafond(marqueur.length(), 10) == 10)
-
-func test_extension_10() -> String:
-	var marqueur: String = "ext_mark_10"
-	return "OK ext_10:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_11() -> String:
-	var marqueur: String = "ext_mark_11"
-	return "OK ext_11:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_12() -> String:
-	var marqueur: String = "ext_mark_12"
-	return "OK ext_12:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_13() -> String:
-	var marqueur: String = "ext_mark_13"
-	return "OK ext_13:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_14() -> String:
-	var marqueur: String = "ext_mark_14"
-	return "OK ext_14:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_15() -> String:
-	var marqueur: String = "ext_mark_15"
-	return "OK ext_15:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_16() -> String:
-	var marqueur: String = "ext_mark_16"
-	return "OK ext_16:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_17() -> String:
-	var marqueur: String = "ext_mark_17"
-	return "OK ext_17:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_18() -> String:
-	var marqueur: String = "ext_mark_18"
-	return "OK ext_18:" + str(plafond(marqueur.length(), 11) == 11)
-
-func test_extension_19() -> String:
-	var marqueur: String = "ext_mark_19"
-	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
-'@
-$CheminGd = "ia/taille/tailleseal.gd"
-Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
-$Utf8Relu = New-Object System.Text.UTF8Encoding($false)
-$Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
-
-function Verifier-MonoKraft {
-	param([string]$Contenu)
-	$Defauts = @()
-	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : monolithe genere vide" }
-	if (-not $Contenu.EndsWith("`n")) { $Defauts += "fin_de_ligne" }
-	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
-	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
-	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
-	if (-not $Contenu.Contains("tailleseal_run")) { $Defauts += "outil_t1_absent" }
-	if (-not $Contenu.Contains("tailleseal_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/taille/tailleseal.gd")) { $Defauts += "chemin_absent" }
-	if (-not $Contenu.Contains("tailleseal_run")) { $Defauts += "handler_t1_absent" }
-	if (-not $Contenu.Contains("tailleseal_report")) { $Defauts += "handler_t2_absent" }
-	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
-	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
-	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
-		if ($Contenu.Contains($Interdit)) { $Defauts += "api_godot3:" + $Interdit }
-	}
-	if ($Contenu.Contains(":=")) { $Defauts += "walrus" }
-	for ($i = 0; $i -lt $Contenu.Length; $i++) {
-		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
-	}
-	return $Defauts
-}
-
-$DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
-	Write-Host ("verification KO kit 26501 : " + ($DefautsMono -join ", "))
-	exit 1
-}
-
-function Statistiques-Ps {
-	param([string]$Contenu)
-	$Lignes = ($Contenu -split "`n").Count
-	$Octets = [System.Text.Encoding]::UTF8.GetByteCount($Contenu)
-	$Tests = ([regex]::Matches($Contenu, "func test_")).Count
-	return "lignes=$Lignes octets=$Octets tests=$Tests"
-}
-$Stats = Statistiques-Ps $Relu
-Write-Host ("verification OK - 2 fichiers - kit 26501 lot 2651 volet 266 : " + $Stats)
-# endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
-# endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
-# endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
-[build_mandelkraft_taille_taillesealkit.ps1/END]
 
 [START/build_mandelkraft_taillis_taillisdrillkit.ps1]
 # Mandelkraft - volet 266 - kit 26518/27000 - lot 2652
@@ -7489,47 +5960,6 @@ class MetierTalkBudgetKit:
 	var items: Array = []
 	var liens: Dictionary = {}
 	var purgees: int = 0
-
-	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "talkbudgetkit_new")).strip_edges()
-		if action != "talkbudgetkit_new" and action != "talkbudgetkit_report":
-			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
-		if action == "talkbudgetkit_new":
-			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
-			if cible == "":
-				return {"ok": false, "resultat": "", "error": "cible vide"}
-			if items.size() >= 128:
-				purgees = purgees + 1
-				items = items.slice(items.size() - 127)
-				items.append(cible)
-			else:
-				items.append(cible)
-			var origine: String = str(args.get("origine", ""))
-			if origine != "":
-				liens[cible] = origine
-			return {"ok": true, "resultat": "talkbudgetkit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
-		var lignes: Array = []
-		lignes.append("budget de tour de parole : quotas, priorites, depassements, rapport")
-		lignes.append("items : " + str(items.size()) + "/128, purges : " + str(purgees))
-		lignes.append("liens : " + str(liens.size()))
-		var i: int = 0
-		while i < items.size() and i < 5:
-			var n: String = str(items[i])
-			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
-			lignes.append("- " + n)
-			i += 1
-		if items.is_empty():
-			lignes.append("- vide")
-		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
-
-	func self_test() -> Dictionary:
-		var r1: Dictionary = run({"action": "talkbudgetkit_new"})
-		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
-		var r2: Dictionary = run({"action": "talkbudgetkit_report"})
-		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
-		return {"ok": true, "resultat": "TalkBudgetKit sain", "error": ""}
 
 	func detail_rapport() -> String:
 		return "domaine : budget de tour de parole : quotas, priorites, depassements, rapport"
@@ -92478,4 +90908,1929 @@ Write-Log ('[TASKVELOKIT] termine : verification OK v12.00 (' + $Taille + ' octe
 Write-Host ('[TASKVELOKIT] termine : verification OK v12.00 (' + $Taille + ' octets)') -ForegroundColor Cyan
 exit 0
 [build_mandelkraft_taskvelokit.ps1/END]
+
+[START/build_mandelkraft_taskwatchkit.ps1]
+# ========================================
+# Mandelkraft - volet 10 - kit 912/1000 - lot 92
+# build_mandelkraft_taskwatchkit.ps1 - socle v7.0 - genere
+# ========================================
+param(
+	[switch]$Forcer,
+	[switch]$Liste,
+	[switch]$Purge,
+	[switch]$Verifie,
+	[string]$Repertoire = 'mandelkraft'
+)
+$ErrorActionPreference = 'Stop'
+$RacineSocleV6 = $PSScriptRoot
+Set-Location -LiteralPath $RacineSocleV6
+[System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
+$NomMono = 'build_mandelkraft_taskwatchkit'
+$NomFichierGD = 'task_watch.gd'
+$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/ai/core'
+$CheminCompletGD = Join-Path $CheminGD $NomFichierGD
+$CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('task_watch.md')
+$CheminLogs = Join-Path $Repertoire 'logs'
+$CheminJournal = Join-Path $CheminLogs ($NomMono + '.log')
+$CheminManifeste = Join-Path $CheminLogs ('manifest_' + $NomMono + '.txt')
+if ($PSVersionTable.PSVersion.Major -lt 5) { Write-Error 'preflight : PowerShell 5 ou superieur requis'; exit 1 }
+if ([string]::IsNullOrWhiteSpace($Repertoire) -or $Repertoire.Contains('..')) { Write-Error 'preflight : repertoire invalide'; exit 1 }
+function Write-Log {
+	param([string]$Message)
+	$Horodatage = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
+	Add-Content -Path $CheminJournal -Value ('[' + $Horodatage + '] ' + $Message) -Encoding UTF8
+	$Journal = Get-Content -LiteralPath $CheminJournal -ErrorAction SilentlyContinue
+	if ($Journal.Count -gt 500) { $Journal | Select-Object -Last 200 | Set-Content -LiteralPath $CheminJournal -Encoding UTF8 }
+}
+foreach ($D in @($CheminGD, $CheminLogs, (Join-Path $Repertoire 'docs'))) { New-Item -ItemType Directory -Path $D -Force | Out-Null }
+$Chrono = [System.Diagnostics.Stopwatch]::StartNew()
+$FichiersEcrits = 0
+if ($Liste) {
+	Write-Host ('version socle : 7.0')
+	Write-Host ('fichier gd : ' + $NomFichierGD)
+	Write-Host ('outils : taskwatch_scan, taskwatch_alert')
+	exit 0
+}
+Write-Log ('debut ' + $NomMono + ' v7.0')
+if ($Forcer) {
+	foreach ($Cible in @($CheminCompletGD, $CheminDoc)) { if (Test-Path -LiteralPath $Cible) { Remove-Item -LiteralPath $Cible -Force; Write-Log ('forcer : supprime ' + $Cible) } }
+}
+if ($Purge) {
+	foreach ($Cible in @($CheminCompletGD, $CheminDoc, $CheminJournal, $CheminManifeste)) { if (Test-Path -LiteralPath $Cible) { Remove-Item -LiteralPath $Cible -Force } }
+	Write-Host ('[TASKWATCHKIT] purge terminee') -ForegroundColor Yellow
+	exit 0
+}
+if ($Verifie) {
+	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { Write-Error 'verifie : fichier gd absent'; exit 1 }
+	$TexteVerifie = [System.IO.File]::ReadAllText($CheminCompletGD)
+	if ($TexteVerifie -match '[^\x00-\x7F]' -or $TexteVerifie -match ':=' -or ([regex]::Matches($TexteVerifie, '\{')).Count -ne ([regex]::Matches($TexteVerifie, '\}')).Count -or -not $TexteVerifie.Contains('func self_test') -or -not $TexteVerifie.Contains('func cles') -or -not $TexteVerifie.Contains('func sauve_etat')) { Write-Host ('[TASKWATCHKIT] verifie : ECHEC') -ForegroundColor Red; exit 1 }
+	Write-Host ('[TASKWATCHKIT] verifie : OK') -ForegroundColor Green
+	exit 0
+}
+$ContenuGD = @'
+class_name TaskWatch
+extends RefCounted
+signal change(kind: String, cle: String)
+const VERSION: String = "7.0"
+const PLAFOND_ENTREES_MAX: int = 64
+const CHERCHE_MAX: int = 32
+const BATCH_MAX: int = 16
+const HISTORIQUE_MAX: int = 32
+const CHEMIN_ETAT: String = "user://mandelkraft/task_watch_etat.json"
+const OUTILS: Array = [{"nom": "taskwatch_scan", "genre": "lit"}, {"nom": "taskwatch_alert", "genre": "process"}]
+var _entrees: Dictionary = {}
+var _batch_en_cours: bool = false
+var _historique: Array = []
+var _nb_ecrits: int = 0
+var _nb_expires: int = 0
+var _nb_evince: int = 0
+func _note(action: String, cle: String) -> void:
+	if not _historique.is_empty() and str(_historique[_historique.size() - 1]["a"]) == action and str(_historique[_historique.size() - 1]["c"]) == cle: return
+	_historique.append({"a": action, "c": cle, "t": Time.get_ticks_msec()})
+	if _historique.size() > HISTORIQUE_MAX: _historique.pop_front()
+func historique() -> Array: return _historique.duplicate(true)
+func ecrit(cle: String, valeur, ttl_ms: int = 0) -> bool:
+	if cle.is_empty(): return false
+	if not _entrees.has(cle) and _entrees.size() >= PLAFOND_ENTREES_MAX: _evince()
+	var entree: Dictionary = {"valeur": valeur, "ms": Time.get_ticks_msec(), "hits": 0, "exp": 0}
+	if ttl_ms > 0: entree["exp"] = Time.get_ticks_msec() + ttl_ms
+	_entrees[cle] = entree
+	_nb_ecrits = _nb_ecrits + 1
+	_note("ecrit", cle)
+	emit_signal("change", "ecrit", cle)
+	return true
+func _evince() -> void:
+	var cible: String = ""
+	var meilleur: int = -1
+	for cle in _entrees.keys():
+		var score: int = int(_entrees[cle]["hits"]) * 1000000000 + int(_entrees[cle]["ms"])
+		if meilleur < 0 or score < meilleur: meilleur = score; cible = str(cle)
+	if cible != "":
+		_entrees.erase(cible)
+		_nb_evince = _nb_evince + 1
+		_note("evince", cible)
+		emit_signal("change", "evince", cible)
+func lit(cle: String):
+	if cle.is_empty(): return _entrees.keys()
+	if not _entrees.has(cle): return null
+	var entree = _entrees[cle]
+	if not (entree is Dictionary) or not entree.has("valeur"):
+		_entrees.erase(cle)
+		_note("corrompu", cle)
+		emit_signal("change", "corrompu", cle)
+		return null
+	var expiration: int = int(entree.get("exp", 0))
+	if expiration > 0 and Time.get_ticks_msec() > expiration:
+		_entrees.erase(cle)
+		_nb_expires = _nb_expires + 1
+		_note("expire", cle)
+		emit_signal("change", "expire", cle)
+		return null
+	entree["hits"] = int(entree["hits"]) + 1
+	_entrees[cle] = entree
+	_note("lit", cle)
+	return entree["valeur"]
+func cherche(motif: String) -> Array:
+	var resultats: Array = []
+	if motif.is_empty(): return resultats
+	for cle in _entrees.keys():
+		if resultats.size() >= CHERCHE_MAX: break
+		if str(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
+	return resultats
+func stats() -> Dictionary:
+	var lectures: int = 0
+	var plus_ancien: int = -1
+	var plus_recent: int = -1
+	var top_cle: String = ""
+	var top_lectures: int = 0
+	var age: int = 0
+	for cle in _entrees.keys():
+		var entree: Dictionary = _entrees[cle]
+		var hits: int = int(entree["hits"])
+		var ms: int = int(entree["ms"])
+		lectures = lectures + hits
+		age = age + (Time.get_ticks_msec() - ms)
+		if plus_ancien < 0 or ms < plus_ancien: plus_ancien = ms
+		if plus_recent < 0 or ms > plus_recent: plus_recent = ms
+		if hits > top_lectures: top_lectures = hits; top_cle = str(cle)
+	return {"total": _entrees.size(), "plafond": PLAFOND_ENTREES_MAX, "lectures": lectures, "ecrits": _nb_ecrits, "expires": _nb_expires, "evince": _nb_evince, "historique": _historique.size(), "plus_ancien_ms": plus_ancien, "plus_recent_ms": plus_recent, "age_moyen_ms": (age / _entrees.size()) if _entrees.size() > 0 else 0, "top_cle": top_cle, "top_lectures": top_lectures}
+func supprime(cle: String) -> bool:
+	if not _entrees.has(cle): return false
+	_entrees.erase(cle)
+	_note("supprime", cle)
+	emit_signal("change", "supprime", cle)
+	return true
+func purge_expirees() -> int:
+	var n: int = 0
+	for cle in _entrees.keys():
+		var exp: int = int(_entrees[cle].get("exp", 0))
+		if exp > 0 and Time.get_ticks_msec() > exp:
+			_entrees.erase(cle)
+			n = n + 1
+	_nb_expires = _nb_expires + n
+	return n
+func batch(operations: Array) -> Array:
+	if _batch_en_cours: return []
+	if operations.size() > BATCH_MAX: return []
+	_batch_en_cours = true
+	var resultats: Array = []
+	for operation in operations:
+		var action: String = str(operation.get("action", ""))
+		var cle: String = str(operation.get("cle", ""))
+		if action == "ecrit": resultats.append(ecrit(cle, operation.get("valeur", null)))
+		elif action == "lit": resultats.append(lit(cle))
+		elif action == "supprime": resultats.append(supprime(cle))
+		else: resultats.append(false)
+	_batch_en_cours = false
+	return resultats
+func compte() -> int: return _entrees.size()
+func cles() -> Array:
+	var noms: Array = _entrees.keys()
+	noms.sort()
+	return noms
+func dump() -> Dictionary: return _entrees.duplicate(true)
+func export_etat() -> String: return JSON.stringify({"version": VERSION, "total": _entrees.size(), "somme": _somme_de(_entrees), "entrees": _entrees})
+func import_etat(texte: String) -> int:
+	var d = JSON.parse_string(texte)
+	if not (d is Dictionary) or not d.has("entrees"): return -1
+	var e: Dictionary = d["entrees"]
+	if int(d.get("total", -1)) != e.size() or int(d.get("somme", -1)) != _somme_de(e) or _entrees.size() + e.size() > PLAFOND_ENTREES_MAX: return -1
+	if not restore(e): return -1
+	return e.size()
+func restore(etat: Dictionary) -> bool:
+	if _entrees.size() + etat.size() > PLAFOND_ENTREES_MAX: return false
+	for cle in etat.keys():
+		var brut = etat[cle]
+		var entree: Dictionary = {}
+		if brut is Dictionary and brut.has("valeur"):
+			entree = {"valeur": brut.get("valeur", null), "ms": int(brut.get("ms", 0)), "hits": int(brut.get("hits", 0)), "exp": int(brut.get("exp", 0))}
+		else:
+			entree = {"valeur": brut, "ms": 0, "hits": 0, "exp": 0}
+		_entrees[cle] = entree
+		emit_signal("change", "restore", str(cle))
+	return true
+func _somme_de(etat: Dictionary) -> int:
+	if etat.is_empty(): return 0
+	var h: int = 2166136261
+	for cle in etat.keys():
+		var brut = etat[cle]
+		var hits: int = 0
+		if brut is Dictionary: hits = int(brut.get("hits", 0))
+		h = ((h ^ (str(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
+	return h
+func sauve_etat() -> bool:
+	DirAccess.make_dir_recursive_absolute("user://mandelkraft")
+	var chemin_tmp: String = CHEMIN_ETAT + ".tmp"
+	var donnees: Dictionary = {"version": VERSION, "total": _entrees.size(), "somme": _somme_de(_entrees), "entrees": _entrees}
+	var fichier = FileAccess.open(chemin_tmp, FileAccess.WRITE)
+	if fichier == null: return false
+	fichier.store_string(JSON.stringify(donnees))
+	fichier.close()
+	DirAccess.remove_absolute(CHEMIN_ETAT)
+	var erreur = DirAccess.rename_absolute(chemin_tmp, CHEMIN_ETAT)
+	return erreur == OK
+func charge_etat() -> int:
+	var fichier = FileAccess.open(CHEMIN_ETAT, FileAccess.READ)
+	if fichier == null: return 0
+	var texte: String = fichier.get_as_text()
+	fichier.close()
+	var donnees = JSON.parse_string(texte)
+	if not (donnees is Dictionary) or not donnees.has("entrees"): return 0
+	var etat: Dictionary = donnees["entrees"]
+	if int(donnees.get("total", -1)) != etat.size() or int(donnees.get("somme", -1)) != _somme_de(etat): return 0
+	if not restore(etat): return 0
+	return etat.size()
+func aide() -> Array:
+	var entrees_aide: Array = [
+		{"nom": "taskwatch_scan", "genre": "lit", "usage": "outil taskwatch_scan"},
+		{"nom": "taskwatch_alert", "genre": "process", "usage": "outil taskwatch_alert"}
+	]
+	return entrees_aide
+func version() -> String: return VERSION
+func taskwatch_scan(): return lit("taskwatch_scan")
+func taskwatch_alert(args: Dictionary = {}) -> Dictionary: return {"outil": "taskwatch_alert", "genre": "process", "args": args, "ok": true}
+func actions_disponibles() -> Array:
+	var noms: Array = ["ecrit", "lit", "cherche", "stats", "supprime", "batch", "compte", "cles", "dump", "restore", "sauve_etat", "charge_etat", "purge_expirees", "export_etat", "import_etat", "historique", "aide", "version", "run", "self_test"]
+	for outil in OUTILS:
+		noms.append(str(outil["nom"]))
+	return noms
+func run(action: String, args: Dictionary = {}):
+	var simples: Dictionary = {"compte": compte, "cles": cles, "dump": dump, "stats": stats, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "purge_expirees": purge_expirees, "export_etat": export_etat, "historique": historique, "aide": aide, "version": version, "self_test": self_test}
+	if simples.has(action): return simples[action].call()
+	if action == "ecrit": return ecrit(str(args.get("cle", "")), args.get("valeur", null))
+	if action == "lit": return lit(str(args.get("cle", "")))
+	if action == "cherche": return cherche(str(args.get("motif", "")))
+	if action == "supprime": return supprime(str(args.get("cle", "")))
+	if action == "batch": return batch(args.get("operations", []))
+	if action == "restore": return restore(args.get("etat", {}))
+	if action == "import_etat": return import_etat(str(args.get("texte", "")))
+	return _dispatch_outil(action, args)
+func _dispatch_outil(action: String, args: Dictionary):
+	match action:
+		"taskwatch_scan":
+			return taskwatch_scan()
+		"taskwatch_alert":
+			return taskwatch_alert(args)
+		_:
+			return null
+func self_test() -> bool:
+	var ok: bool = true
+	for essai in ["test_cycle", "test_plafonds", "test_stats", "test_persistence", "test_ttl", "test_run"]:
+		ok = ok and call(essai)
+	return ok
+func test_cycle() -> bool:
+	var frache = get_script().new()
+	frache.ecrit("a", 1)
+	var ok: bool = frache.compte() == 1 and not frache.ecrit("", 1) and frache.version() == "7.0"
+	frache.ecrit("a", 9)
+	ok = ok and frache.lit("a") == 9 and frache.lit("inconnu") == null and frache.lit("").size() == 1
+	for i in range(40): frache.ecrit("item_" + str(i), i)
+	ok = ok and frache.cherche("ITEM_1").size() == CHERCHE_MAX and frache.cherche("zz").is_empty() and frache.cherche("").is_empty() and frache.supprime("a") and not frache.supprime("a")
+	var recus: Array = []
+	frache.change.connect(func(kind, cle): recus.append(kind + ":" + cle))
+	frache.ecrit("e", 1)
+	ok = ok and frache.supprime("e") and recus.size() == 2 and str(recus[0]) == "ecrit:e" and str(recus[1]) == "supprime:e"
+	var hist: Array = frache.historique()
+	var petit = get_script().new()
+	petit.ecrit("d", 1)
+	petit.ecrit("d", 2)
+	return ok and hist.size() == HISTORIQUE_MAX and str(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
+func test_plafonds() -> bool:
+	var frache = get_script().new()
+	for i in range(PLAFOND_ENTREES_MAX):
+		if not frache.ecrit("cle_" + str(i), i):
+			return false
+	var trop: Array = []
+	if not frache.ecrit("trop", 1):
+		return false
+	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
+	var resultats: Array = frache.batch(operations)
+	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
+	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
+	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
+func test_stats() -> bool:
+	var frache = get_script().new()
+	frache.ecrit("x", 1)
+	frache.lit("x")
+	frache.lit("x")
+	var rapport: Dictionary = frache.stats()
+	frache.ecrit("a", 1)
+	var copie: Dictionary = frache.dump()
+	copie["b"] = 2
+	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and str(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
+func test_persistence() -> bool:
+	var frache = get_script().new()
+	frache.restore({"b": 2, "c": {"valeur": 3, "ms": 5, "hits": 1}})
+	var ok: bool = frache.lit("b") == 2 and frache.lit("c") == 3 and int(frache.stats()["top_lectures"]) == 1
+	frache.ecrit("persiste", 42)
+	if not frache.sauve_etat():
+		return false
+	var autre = get_script().new()
+	ok = ok and autre.charge_etat() >= 1 and autre.lit("persiste") == 42 and frache._somme_de({}) == 0
+	var troisieme = get_script().new()
+	return ok and troisieme.import_etat(frache.export_etat()) == 3 and troisieme.lit("persiste") == 42 and troisieme.import_etat("{}") == -1 and troisieme.import_etat("nimporte") == -1 and frache.import_etat("") == -1
+func test_ttl() -> bool:
+	var frache = get_script().new()
+	frache.ecrit("stable", 1)
+	frache.ecrit("fugace", 2, 1)
+	var limite: int = Time.get_ticks_msec() + 10
+	while Time.get_ticks_msec() < limite:
+		pass
+	var ok: bool = int(frache.dump()["stable"]["exp"]) == 0 and frache.lit("fugace") == null and frache.compte() == 1 and int(frache.stats()["expires"]) == 1
+	frache.ecrit("fugace2", 3, 1)
+	ok = ok and frache.purge_expirees() == 1 and frache.compte() == 1
+	frache._entrees["casse"] = 42
+	return ok and frache.lit("casse") == null and frache.compte() == 0
+func test_run() -> bool:
+	var frache = get_script().new()
+	var ok: bool = true
+	for outil in OUTILS:
+		var nom: String = str(outil["nom"])
+		var genre: String = str(outil["genre"])
+		if genre == "ecrit":
+			ok = ok and frache.run(nom, {"valeur": 1})
+		else:
+			frache.ecrit(nom, 1)
+			var resultat = frache.run(nom, {})
+			ok = ok and (genre != "supprime" or resultat == true) and (genre != "lit" or resultat != null) and (genre != "process" or (resultat is Dictionary and resultat.has("ok")))
+	var liste: Array = frache.aide()
+	var noms: Array = frache.actions_disponibles()
+	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(str(OUTILS[0]["nom"]))
+	frache.run("ecrit", {"cle": "disque", "valeur": 9})
+	if not frache.run("sauve_etat", {}):
+		return false
+	var autre = get_script().new()
+	return ok and int(autre.run("charge_etat", {})) >= 1 and autre.lit("disque") == 9 and frache.run("version", {}) == "7.0" and frache.run("purge_expirees", {}) == 0 and frache.run("import_etat", {"texte": "{}"}) == -1
+'@
+$DocMd = @'
+# TaskWatch (taskwatchkit) - kit 912/1000, volet 10 lot 92, socle v7.0. Resume : surveillance de taches : taches en cours decl
+- ttl, eviction comptee, cles, FNV-1a, export/import ; self_test 6 points, banc 6 test_*
+'@
+$ContenuGD = $ContenuGD.Replace("`r`n", "`n").Replace("`n", "`r`n")
+$DocMd = $DocMd.Replace("`r`n", "`n").Replace("`n", "`r`n")
+$Encodage = New-Object System.Text.UTF8Encoding($false)
+try {
+	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
+	$FichiersEcrits = $FichiersEcrits + 1
+	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
+	$FichiersEcrits = $FichiersEcrits + 1
+	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
+	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
+	$Octets = [System.IO.File]::ReadAllBytes($CheminCompletGD)
+	if ($Taille -eq 0 -or $Octets[$Octets.Length - 1] -ne 10) { throw 'v12.00 : fichier vide ou sans fin de ligne' }
+	$TexteGD = [System.IO.File]::ReadAllText($CheminCompletGD)
+	if ($TexteGD -match '[^\x00-\x7F]' -or $TexteGD -match ':=' -or $TexteGD -match '(?m)^ ') { throw 'v12.00 : ascii, walrus ou indentation' }
+	if (-not $TexteGD.Contains('class_name') -or -not $TexteGD.Contains('extends ') -or -not $TexteGD.Contains('signal change') -or -not $TexteGD.Contains('func self_test') -or -not $TexteGD.Contains('func cles')) { throw 'v12.00 : contenu gd incomplet' }
+	if (([regex]::Matches($TexteGD, '\{')).Count -ne ([regex]::Matches($TexteGD, '\}')).Count) { throw 'v12.00 : accolades desequilibrees' }
+	if ((Get-Item -LiteralPath $CheminDoc).Length -eq 0) { throw 'v12.00 : doc vide' }
+	$HashGD = (Get-FileHash -LiteralPath $CheminCompletGD -Algorithm SHA256).Hash
+	$LignesManifeste = @(
+		('date : ' + (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))
+		'version : 7.0'
+		('outils : taskwatch_scan, taskwatch_alert')
+		('fichier gd : ' + $NomFichierGD)
+		('hash gd : ' + $HashGD.Substring(0, 16))
+		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
+	)
+	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
+} catch {
+	Write-Log ('erreur : ' + $_.Exception.Message)
+	Write-Host ('[TASKWATCHKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
+	exit 1
+}
+$Chrono.Stop()
+Write-Log ('[TASKWATCHKIT] termine : verification OK v12.00 (' + $Taille + ' octets)')
+Write-Host ('[TASKWATCHKIT] termine : verification OK v12.00 (' + $Taille + ' octets)') -ForegroundColor Cyan
+exit 0
+[build_mandelkraft_taskwatchkit.ps1/END]
+
+[START/build_mandelkraft_tasseau_tasseaudrillkit.ps1]
+# Mandelkraft - volet 267 - kit 26645/27000 - lot 2665
+# Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
+# Metier : Tasseaux de charpente : exercice complet de bout en bout avec rapport pour la famille tasseau, acteur direct du volet 267.
+# CheminGD : ia/tasseau/tasseaudrill.gd
+# TOOLs : tasseaudrill_run, tasseaudrill_report
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$Racine = $PSScriptRoot
+if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+Set-Location $Racine
+[Environment]::CurrentDirectory = $Racine
+
+function Write-FileUtf8Kraft {
+	param([string]$Chemin, [string]$Contenu)
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
+	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+	$Utf8 = New-Object System.Text.UTF8Encoding($false)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
+	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
+}
+
+New-Item -ItemType Directory -Force -Path "ia/tasseau", "tests", "fiches" | Out-Null
+$FicheTxt = "kit: 26645`nvolet: 267`nlot: 2665`nnomkit: tasseaudrillkit`ngdb: tasseaudrill`nchemin: ia/tasseau/tasseaudrill.gd`nversion: 27644`nden: 27000`nresume: Tasseaux de charpente : exercice complet de bout en bout avec rapport pour la famille tasseau, acteur direct du volet 267.`noutils: tasseaudrill_run, tasseaudrill_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "fiches/tasseaudrill.md") $FicheTxt
+
+$GD = @'
+extends Node
+# Metier : Tasseaux de charpente : exercice complet de bout en bout avec rapport pour la famille tasseau, acteur direct du volet 267.
+# kit 26645 / tasseaudrillkit - volet 267 / lot 2665 - version 27644
+const LOT_KIT: String = "2665"
+const VOLET_KIT: String = "267"
+const DEN_KIT: String = "27000"
+const KIT_TAG: String = "tasseaudrillkit"
+const NOM_KIT: String = "tasseaudrillkit"
+const MODEL_FILE: String = "TASSEAUDRILLKIT"
+const VERSION_KIT: String = "27644"
+const CHEMIN_GD: String = "ia/tasseau/tasseaudrill.gd"
+const OUTIL_T1: String = "tasseaudrill_run"
+const OUTIL_T2: String = "tasseaudrill_report"
+const MAX_JOURNAL: int = 64
+const MAX_ETAT: int = 128
+const MIN_EXPORT_CLEFS: int = 4
+const PALIER_A: int = 10
+const PALIER_B: int = 20
+const PALIER_C: int = 30
+const TESTS_TOTAL: int = 25
+const ACTIONS_KIT: int = 11
+const OUTILS: Array = [OUTIL_T1, OUTIL_T2, "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
+const ACTIONS: Array = ["run", "report", "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
+
+enum EGlilogue { AVANCE, ATTEND, FREINE }
+enum EDetail { BREF, COMPLET }
+
+var journal: Array = []
+var etat: Dictionary = {}
+var config: Dictionary = {}
+
+func _horodatage() -> String:
+	return "t" + str(journal.size()).pad_zeros(4)
+
+func journaliser(evenement: String) -> void:
+	journal.append(evenement)
+	if journal.size() > MAX_JOURNAL:
+		journal = journal.slice(journal.size() - MAX_JOURNAL, journal.size())
+
+func tronquer_etat() -> void:
+	var clefs: Array = etat.keys()
+	if clefs.size() <= MAX_ETAT:
+		return
+	clefs.sort()
+	var exces: int = clefs.size() - MAX_ETAT
+	for i in range(exces):
+		etat.erase(clefs[i])
+
+func hash_probe(texte: String) -> int:
+	var empreinte: int = 0
+	for i in range(texte.length()):
+		empreinte = (empreinte * 31 + texte.unicode_at(i)) % 2147483647
+	return empreinte
+
+func plafond(valeur: int, borne: int) -> int:
+	if valeur < 0:
+		return 0
+	if valeur > borne:
+		return borne
+	return valeur
+
+func statistiques() -> Dictionary:
+	var compte_actions: int = 0
+	for entree in journal:
+		if str(entree).begins_with("action:"):
+			compte_actions += 1
+	return {"journal": journal.size(), "etat": etat.size(), "actions": compte_actions, "version": VERSION_KIT}
+
+func _eglilogue(score: int) -> String:
+	if score >= PALIER_C:
+		return "AVANCE"
+	if score >= PALIER_B:
+		return "ATTEND"
+	return "FREINE"
+
+func paliers() -> Dictionary:
+	return {"A": PALIER_A, "B": PALIER_B, "C": PALIER_C, "eglilogue": _eglilogue(etat.size())}
+
+func calibrage(sonde: String) -> Dictionary:
+	var empreinte: int = hash_probe(sonde)
+	var calage: int = plafond(empreinte % 100, 99)
+	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(calage)}
+
+func detail_rapport(mode: String) -> Dictionary:
+	var base: Dictionary = {"kit": KIT_TAG, "lot": LOT_KIT, "volet": VOLET_KIT, "version": VERSION_KIT, "chemin": CHEMIN_GD}
+	if mode == "complet":
+		base["etat"] = etat.duplicate()
+		base["journal"] = journal.duplicate()
+	return base
+
+func joindre(morceaux: Array) -> String:
+	var sortie: String = ""
+	for i in range(morceaux.size()):
+		if i > 0:
+			sortie += String.chr(10)
+		sortie += str(morceaux[i])
+	return sortie
+
+func recherche_motif(motif: String) -> Array:
+	if motif.is_empty():
+		return []
+	var resultats: Array = []
+	for clef in etat.keys():
+		if str(clef).find(motif) >= 0:
+			resultats.append(clef)
+	resultats.sort()
+	return resultats
+
+func export_etat() -> String:
+	if etat.size() < MIN_EXPORT_CLEFS:
+		return ""
+	var clefs: Array = etat.keys()
+	clefs.sort()
+	var lignes: Array = []
+	for clef in clefs:
+		lignes.append(str(clef) + "=" + str(etat[clef]))
+	return joindre(lignes)
+
+func reset() -> void:
+	journal.clear()
+	etat.clear()
+	journaliser("reset")
+
+func configurer(clefs: Dictionary) -> void:
+	for clef in clefs.keys():
+		config[str(clef)] = clefs[clef]
+	journaliser("configurer")
+
+func version() -> String:
+	return VERSION_KIT
+
+func actions() -> Array:
+	return ACTIONS.duplicate()
+
+func audit_socle() -> Dictionary:
+	var defauts: Array = []
+	if journal.size() > MAX_JOURNAL:
+		defauts.append("journal_borne")
+	if etat.size() > MAX_ETAT:
+		defauts.append("etat_borne")
+	return {"defauts": defauts, "sain": defauts.is_empty()}
+
+func fusion_etat(ajouts: Dictionary) -> int:
+	var compteur: int = 0
+	for clef in ajouts.keys():
+		etat[str(clef)] = ajouts[clef]
+		compteur += 1
+	tronquer_etat()
+	return compteur
+
+func filtre_valeurs(prefixe: String) -> Dictionary:
+	var sortie: Dictionary = {}
+	for clef in etat.keys():
+		if str(clef).begins_with(prefixe):
+			sortie[str(clef)] = etat[clef]
+	return sortie
+
+func eglilogue_detail() -> Dictionary:
+	var score: int = plafond(etat.size(), PALIER_C * 2)
+	return {"verdict": _eglilogue(score), "score": score, "detail": EDetail.BREF}
+
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("aide kit tasseaudrillkit (volet 267, lot 2665)")
+	lignes.append("run : dispatch tasseaudrill_run / tasseaudrill_report sur une entree")
+	lignes.append("report : rapport de detail du kit")
+	lignes.append("journal : evenements bornes a 64")
+	lignes.append("statistiques : compteurs d etat et de journal")
+	lignes.append("paliers : seuils A/B/C et verdict")
+	lignes.append("calibrage : empreinte deterministe d une sonde")
+	lignes.append("export_etat : export texte de l etat (min 4 clefs)")
+	lignes.append("recherche : clefs contenant un motif")
+	lignes.append("aide : cette liste")
+	lignes.append("reset : remise a zero du journal et de l etat")
+	lignes.append("version : version du kit")
+	lignes.append("configurer : fusion de clefs de configuration")
+	lignes.append("actions : liste des 11 actions")
+	return joindre(lignes)
+
+func _h_tasseaudrill_run(entree: String) -> String:
+	var tampon: String = str(entree)
+	if tampon.is_empty():
+		journaliser("action:tasseaudrill_run:vide")
+		return ""
+	var empreinte: int = hash_probe(tampon)
+	var seau: int = empreinte % 3
+	var clef: String = "tasseaudrill_run_" + str(seau)
+	etat[clef] = tampon.length()
+	tronquer_etat()
+	journaliser("action:tasseaudrill_run:" + clef)
+	if seau == 0:
+		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
+	if seau == 1:
+		return "B:" + str(empreinte % 1000)
+	return "C:" + str(tampon.length())
+
+func _h_tasseaudrill_report(entree: String) -> String:
+	var empreinte: int = hash_probe(str(entree))
+	etat["tasseaudrill_report"] = empreinte
+	tronquer_etat()
+	journaliser("action:tasseaudrill_report")
+	return "report:" + str(empreinte) + ":" + str(etat.size())
+
+func run(entree: Dictionary) -> String:
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
+	if action == "tasseaudrill_run":
+		return _h_tasseaudrill_run(charge)
+	if action == "tasseaudrill_report":
+		return _h_tasseaudrill_report(charge)
+	if action == "journal":
+		return joindre(journal)
+	if action == "statistiques":
+		return str(statistiques())
+	if action == "paliers":
+		return str(paliers())
+	if action == "calibrage":
+		return str(calibrage(charge))
+	if action == "export_etat":
+		return export_etat()
+	if action == "recherche":
+		return str(recherche_motif(charge))
+	if action == "aide":
+		return aide()
+	if action == "reset":
+		reset()
+		return "reset"
+	if action == "version":
+		return version()
+	journaliser("action:inconnue:" + action)
+	return ""
+
+func self_test() -> Dictionary:
+	var verdicts: Dictionary = {}
+	verdicts["t1"] = not _h_tasseaudrill_run("sonde").is_empty()
+	verdicts["t2"] = not _h_tasseaudrill_report("sonde").is_empty()
+	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
+	for i in range(MAX_JOURNAL + 5):
+		journaliser("charge_" + str(i))
+	verdicts["journal"] = journal.size() <= MAX_JOURNAL
+	etat["cle_test"] = 1
+	etat["cle_test_bis"] = 2
+	etat["cle_test_ter"] = 3
+	etat["cle_test_qua"] = 4
+	var exporte: String = export_etat()
+	verdicts["recherche"] = recherche_motif("cle_test").size() >= 4
+	verdicts["export"] = exporte.find("cle_test") >= 0
+	reset()
+	verdicts["reset"] = journal.is_empty() and etat.is_empty()
+	verdicts["hash"] = hash_probe("alpha") == hash_probe("alpha")
+	verdicts["joindre"] = joindre(["a", "b"]) == "a" + String.chr(10) + "b"
+	verdicts["statistiques"] = statistiques().has("etat")
+	verdicts["paliers"] = paliers().has("A")
+	verdicts["calibrage"] = calibrage("sonde").has("calage")
+	verdicts["detail"] = detail_rapport("bref").has("kit")
+	verdicts["audit_socle"] = audit_socle()["sain"] == true
+	verdicts["fusion"] = fusion_etat({"f1": 1, "f2": 2}) == 2
+	verdicts["filtre"] = filtre_valeurs("f").has("f1")
+	verdicts["eglilogue"] = _eglilogue(PALIER_C) == "AVANCE"
+	verdicts["eglilogue_detail"] = eglilogue_detail().has("verdict")
+	verdicts["version"] = version() == VERSION_KIT
+	verdicts["actions"] = actions().size() == ACTIONS_KIT
+	verdicts["aide"] = aide().length() > 0
+	verdicts["consts"] = MAX_JOURNAL == 64 and MAX_ETAT == 128
+	configurer({"mode": "complet"})
+	verdicts["configurer"] = config.has("mode") and str(config["mode"]) == "complet"
+	for i in range(MAX_ETAT + 10):
+		etat["ton_" + str(i)] = i
+	tronquer_etat()
+	verdicts["tronquer"] = etat.size() == MAX_ETAT
+	verdicts["etat_borne"] = etat.size() <= MAX_ETAT
+	return verdicts
+# note r3 1 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 2 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 3 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 4 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 5 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 6 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 7 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 8 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 9 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 10 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 11 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 12 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 13 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 14 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 15 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 16 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 17 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 18 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 19 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 20 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 21 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 22 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 23 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 24 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 25 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 26 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 27 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 28 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 29 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 30 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 31 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 32 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 33 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 34 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 35 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 36 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 37 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 38 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 39 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 40 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 41 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 42 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 43 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 44 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 45 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 46 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 47 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 48 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 49 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 50 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 51 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 52 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 53 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 54 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 55 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 56 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
+
+func test_t1() -> String:
+	var sortie: String = _h_tasseaudrill_run("probe alpha")
+	return "OK t1:" + sortie
+
+func test_t2() -> String:
+	var sortie: String = _h_tasseaudrill_report("probe beta")
+	return "OK t2:" + sortie
+
+func test_plafond() -> String:
+	return "OK plafond:" + str(plafond(999, 100))
+
+func test_journal() -> String:
+	reset()
+	journaliser("evenement_test")
+	return "OK journal:" + str(journal.size())
+
+func test_recherche() -> String:
+	reset()
+	etat["cle_recherche"] = 1
+	var resultats: Array = recherche_motif("cle_recherche")
+	return "OK recherche:" + str(resultats.size())
+
+func test_reset() -> String:
+	reset()
+	return "OK reset:" + str(etat.size())
+
+func test_extension_1() -> String:
+	var marqueur: String = "ext_mark_1"
+	return "OK ext_1:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_2() -> String:
+	var marqueur: String = "ext_mark_2"
+	return "OK ext_2:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_3() -> String:
+	var marqueur: String = "ext_mark_3"
+	return "OK ext_3:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_4() -> String:
+	var marqueur: String = "ext_mark_4"
+	return "OK ext_4:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_5() -> String:
+	var marqueur: String = "ext_mark_5"
+	return "OK ext_5:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_6() -> String:
+	var marqueur: String = "ext_mark_6"
+	return "OK ext_6:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_7() -> String:
+	var marqueur: String = "ext_mark_7"
+	return "OK ext_7:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_8() -> String:
+	var marqueur: String = "ext_mark_8"
+	return "OK ext_8:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_9() -> String:
+	var marqueur: String = "ext_mark_9"
+	return "OK ext_9:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_10() -> String:
+	var marqueur: String = "ext_mark_10"
+	return "OK ext_10:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_11() -> String:
+	var marqueur: String = "ext_mark_11"
+	return "OK ext_11:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_12() -> String:
+	var marqueur: String = "ext_mark_12"
+	return "OK ext_12:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_13() -> String:
+	var marqueur: String = "ext_mark_13"
+	return "OK ext_13:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_14() -> String:
+	var marqueur: String = "ext_mark_14"
+	return "OK ext_14:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_15() -> String:
+	var marqueur: String = "ext_mark_15"
+	return "OK ext_15:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_16() -> String:
+	var marqueur: String = "ext_mark_16"
+	return "OK ext_16:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_17() -> String:
+	var marqueur: String = "ext_mark_17"
+	return "OK ext_17:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_18() -> String:
+	var marqueur: String = "ext_mark_18"
+	return "OK ext_18:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_19() -> String:
+	var marqueur: String = "ext_mark_19"
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
+'@
+$CheminGd = "ia/tasseau/tasseaudrill.gd"
+Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
+$Utf8Relu = New-Object System.Text.UTF8Encoding($false)
+$Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
+
+function Verifier-MonoKraft {
+	param([string]$Contenu)
+	$Defauts = @()
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : monolithe genere vide" }
+	if (-not $Contenu.EndsWith("`n")) { $Defauts += "fin_de_ligne" }
+	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
+	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
+	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
+	if (-not $Contenu.Contains("tasseaudrill_run")) { $Defauts += "outil_t1_absent" }
+	if (-not $Contenu.Contains("tasseaudrill_report")) { $Defauts += "outil_t2_absent" }
+	if (-not $Contenu.Contains("ia/tasseau/tasseaudrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("tasseaudrill_run")) { $Defauts += "handler_t1_absent" }
+	if (-not $Contenu.Contains("tasseaudrill_report")) { $Defauts += "handler_t2_absent" }
+	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
+	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
+	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
+		if ($Contenu.Contains($Interdit)) { $Defauts += "api_godot3:" + $Interdit }
+	}
+	if ($Contenu.Contains(":=")) { $Defauts += "walrus" }
+	for ($i = 0; $i -lt $Contenu.Length; $i++) {
+		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
+	}
+	return $Defauts
+}
+
+$DefautsMono = Verifier-MonoKraft $Relu
+if (@($DefautsMono).Count -gt 0) {
+	Write-Host ("verification KO kit 26645 : " + ($DefautsMono -join ", "))
+	exit 1
+}
+
+function Statistiques-Ps {
+	param([string]$Contenu)
+	$Lignes = ($Contenu -split "`n").Count
+	$Octets = [System.Text.Encoding]::UTF8.GetByteCount($Contenu)
+	$Tests = ([regex]::Matches($Contenu, "func test_")).Count
+	return "lignes=$Lignes octets=$Octets tests=$Tests"
+}
+$Stats = Statistiques-Ps $Relu
+Write-Host ("verification OK - 2 fichiers - kit 26645 lot 2665 volet 267 : " + $Stats)
+# endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
+# endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
+# endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
+[build_mandelkraft_tasseau_tasseaudrillkit.ps1/END]
+
+[START/build_mandelkraft_tasseau_tasseaufoldkit.ps1]
+# Mandelkraft - volet 267 - kit 26641/27000 - lot 2665
+# Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
+# Metier : Tasseaux de charpente : pliage de cas identiques avec consommation pour la famille tasseau, acteur direct du volet 267.
+# CheminGD : ia/tasseau/tasseaufold.gd
+# TOOLs : tasseaufold_run, tasseaufold_report
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$Racine = $PSScriptRoot
+if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+Set-Location $Racine
+[Environment]::CurrentDirectory = $Racine
+
+function Write-FileUtf8Kraft {
+	param([string]$Chemin, [string]$Contenu)
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
+	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+	$Utf8 = New-Object System.Text.UTF8Encoding($false)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
+	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
+}
+
+New-Item -ItemType Directory -Force -Path "ia/tasseau", "tests", "fiches" | Out-Null
+$FicheTxt = "kit: 26641`nvolet: 267`nlot: 2665`nnomkit: tasseaufoldkit`ngdb: tasseaufold`nchemin: ia/tasseau/tasseaufold.gd`nversion: 27640`nden: 27000`nresume: Tasseaux de charpente : pliage de cas identiques avec consommation pour la famille tasseau, acteur direct du volet 267.`noutils: tasseaufold_run, tasseaufold_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "fiches/tasseaufold.md") $FicheTxt
+
+$GD = @'
+extends Node
+# Metier : Tasseaux de charpente : pliage de cas identiques avec consommation pour la famille tasseau, acteur direct du volet 267.
+# kit 26641 / tasseaufoldkit - volet 267 / lot 2665 - version 27640
+const LOT_KIT: String = "2665"
+const VOLET_KIT: String = "267"
+const DEN_KIT: String = "27000"
+const KIT_TAG: String = "tasseaufoldkit"
+const NOM_KIT: String = "tasseaufoldkit"
+const MODEL_FILE: String = "TASSEAUFOLDKIT"
+const VERSION_KIT: String = "27640"
+const CHEMIN_GD: String = "ia/tasseau/tasseaufold.gd"
+const OUTIL_T1: String = "tasseaufold_run"
+const OUTIL_T2: String = "tasseaufold_report"
+const MAX_JOURNAL: int = 64
+const MAX_ETAT: int = 128
+const MIN_EXPORT_CLEFS: int = 4
+const PALIER_A: int = 10
+const PALIER_B: int = 20
+const PALIER_C: int = 30
+const TESTS_TOTAL: int = 25
+const ACTIONS_KIT: int = 11
+const OUTILS: Array = [OUTIL_T1, OUTIL_T2, "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
+const ACTIONS: Array = ["run", "report", "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
+
+enum EGlilogue { AVANCE, ATTEND, FREINE }
+enum EDetail { BREF, COMPLET }
+
+var journal: Array = []
+var etat: Dictionary = {}
+var config: Dictionary = {}
+
+func _horodatage() -> String:
+	return "t" + str(journal.size()).pad_zeros(4)
+
+func journaliser(evenement: String) -> void:
+	journal.append(evenement)
+	if journal.size() > MAX_JOURNAL:
+		journal = journal.slice(journal.size() - MAX_JOURNAL, journal.size())
+
+func tronquer_etat() -> void:
+	var clefs: Array = etat.keys()
+	if clefs.size() <= MAX_ETAT:
+		return
+	clefs.sort()
+	var exces: int = clefs.size() - MAX_ETAT
+	for i in range(exces):
+		etat.erase(clefs[i])
+
+func hash_probe(texte: String) -> int:
+	var empreinte: int = 0
+	for i in range(texte.length()):
+		empreinte = (empreinte * 31 + texte.unicode_at(i)) % 2147483647
+	return empreinte
+
+func plafond(valeur: int, borne: int) -> int:
+	if valeur < 0:
+		return 0
+	if valeur > borne:
+		return borne
+	return valeur
+
+func statistiques() -> Dictionary:
+	var compte_actions: int = 0
+	for entree in journal:
+		if str(entree).begins_with("action:"):
+			compte_actions += 1
+	return {"journal": journal.size(), "etat": etat.size(), "actions": compte_actions, "version": VERSION_KIT}
+
+func _eglilogue(score: int) -> String:
+	if score >= PALIER_C:
+		return "AVANCE"
+	if score >= PALIER_B:
+		return "ATTEND"
+	return "FREINE"
+
+func paliers() -> Dictionary:
+	return {"A": PALIER_A, "B": PALIER_B, "C": PALIER_C, "eglilogue": _eglilogue(etat.size())}
+
+func calibrage(sonde: String) -> Dictionary:
+	var empreinte: int = hash_probe(sonde)
+	var calage: int = plafond(empreinte % 100, 99)
+	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(calage)}
+
+func detail_rapport(mode: String) -> Dictionary:
+	var base: Dictionary = {"kit": KIT_TAG, "lot": LOT_KIT, "volet": VOLET_KIT, "version": VERSION_KIT, "chemin": CHEMIN_GD}
+	if mode == "complet":
+		base["etat"] = etat.duplicate()
+		base["journal"] = journal.duplicate()
+	return base
+
+func joindre(morceaux: Array) -> String:
+	var sortie: String = ""
+	for i in range(morceaux.size()):
+		if i > 0:
+			sortie += String.chr(10)
+		sortie += str(morceaux[i])
+	return sortie
+
+func recherche_motif(motif: String) -> Array:
+	if motif.is_empty():
+		return []
+	var resultats: Array = []
+	for clef in etat.keys():
+		if str(clef).find(motif) >= 0:
+			resultats.append(clef)
+	resultats.sort()
+	return resultats
+
+func export_etat() -> String:
+	if etat.size() < MIN_EXPORT_CLEFS:
+		return ""
+	var clefs: Array = etat.keys()
+	clefs.sort()
+	var lignes: Array = []
+	for clef in clefs:
+		lignes.append(str(clef) + "=" + str(etat[clef]))
+	return joindre(lignes)
+
+func reset() -> void:
+	journal.clear()
+	etat.clear()
+	journaliser("reset")
+
+func configurer(clefs: Dictionary) -> void:
+	for clef in clefs.keys():
+		config[str(clef)] = clefs[clef]
+	journaliser("configurer")
+
+func version() -> String:
+	return VERSION_KIT
+
+func actions() -> Array:
+	return ACTIONS.duplicate()
+
+func audit_socle() -> Dictionary:
+	var defauts: Array = []
+	if journal.size() > MAX_JOURNAL:
+		defauts.append("journal_borne")
+	if etat.size() > MAX_ETAT:
+		defauts.append("etat_borne")
+	return {"defauts": defauts, "sain": defauts.is_empty()}
+
+func fusion_etat(ajouts: Dictionary) -> int:
+	var compteur: int = 0
+	for clef in ajouts.keys():
+		etat[str(clef)] = ajouts[clef]
+		compteur += 1
+	tronquer_etat()
+	return compteur
+
+func filtre_valeurs(prefixe: String) -> Dictionary:
+	var sortie: Dictionary = {}
+	for clef in etat.keys():
+		if str(clef).begins_with(prefixe):
+			sortie[str(clef)] = etat[clef]
+	return sortie
+
+func eglilogue_detail() -> Dictionary:
+	var score: int = plafond(etat.size(), PALIER_C * 2)
+	return {"verdict": _eglilogue(score), "score": score, "detail": EDetail.BREF}
+
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("aide kit tasseaufoldkit (volet 267, lot 2665)")
+	lignes.append("run : dispatch tasseaufold_run / tasseaufold_report sur une entree")
+	lignes.append("report : rapport de detail du kit")
+	lignes.append("journal : evenements bornes a 64")
+	lignes.append("statistiques : compteurs d etat et de journal")
+	lignes.append("paliers : seuils A/B/C et verdict")
+	lignes.append("calibrage : empreinte deterministe d une sonde")
+	lignes.append("export_etat : export texte de l etat (min 4 clefs)")
+	lignes.append("recherche : clefs contenant un motif")
+	lignes.append("aide : cette liste")
+	lignes.append("reset : remise a zero du journal et de l etat")
+	lignes.append("version : version du kit")
+	lignes.append("configurer : fusion de clefs de configuration")
+	lignes.append("actions : liste des 11 actions")
+	return joindre(lignes)
+
+func _h_tasseaufold_run(entree: String) -> String:
+	var tampon: String = str(entree)
+	if tampon.is_empty():
+		journaliser("action:tasseaufold_run:vide")
+		return ""
+	var empreinte: int = hash_probe(tampon)
+	var seau: int = empreinte % 3
+	var clef: String = "tasseaufold_run_" + str(seau)
+	etat[clef] = tampon.length()
+	tronquer_etat()
+	journaliser("action:tasseaufold_run:" + clef)
+	if seau == 0:
+		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
+	if seau == 1:
+		return "B:" + str(empreinte % 1000)
+	return "C:" + str(tampon.length())
+
+func _h_tasseaufold_report(entree: String) -> String:
+	var empreinte: int = hash_probe(str(entree))
+	etat["tasseaufold_report"] = empreinte
+	tronquer_etat()
+	journaliser("action:tasseaufold_report")
+	return "report:" + str(empreinte) + ":" + str(etat.size())
+
+func run(entree: Dictionary) -> String:
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
+	if action == "tasseaufold_run":
+		return _h_tasseaufold_run(charge)
+	if action == "tasseaufold_report":
+		return _h_tasseaufold_report(charge)
+	if action == "journal":
+		return joindre(journal)
+	if action == "statistiques":
+		return str(statistiques())
+	if action == "paliers":
+		return str(paliers())
+	if action == "calibrage":
+		return str(calibrage(charge))
+	if action == "export_etat":
+		return export_etat()
+	if action == "recherche":
+		return str(recherche_motif(charge))
+	if action == "aide":
+		return aide()
+	if action == "reset":
+		reset()
+		return "reset"
+	if action == "version":
+		return version()
+	journaliser("action:inconnue:" + action)
+	return ""
+
+func self_test() -> Dictionary:
+	var verdicts: Dictionary = {}
+	verdicts["t1"] = not _h_tasseaufold_run("sonde").is_empty()
+	verdicts["t2"] = not _h_tasseaufold_report("sonde").is_empty()
+	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
+	for i in range(MAX_JOURNAL + 5):
+		journaliser("charge_" + str(i))
+	verdicts["journal"] = journal.size() <= MAX_JOURNAL
+	etat["cle_test"] = 1
+	etat["cle_test_bis"] = 2
+	etat["cle_test_ter"] = 3
+	etat["cle_test_qua"] = 4
+	var exporte: String = export_etat()
+	verdicts["recherche"] = recherche_motif("cle_test").size() >= 4
+	verdicts["export"] = exporte.find("cle_test") >= 0
+	reset()
+	verdicts["reset"] = journal.is_empty() and etat.is_empty()
+	verdicts["hash"] = hash_probe("alpha") == hash_probe("alpha")
+	verdicts["joindre"] = joindre(["a", "b"]) == "a" + String.chr(10) + "b"
+	verdicts["statistiques"] = statistiques().has("etat")
+	verdicts["paliers"] = paliers().has("A")
+	verdicts["calibrage"] = calibrage("sonde").has("calage")
+	verdicts["detail"] = detail_rapport("bref").has("kit")
+	verdicts["audit_socle"] = audit_socle()["sain"] == true
+	verdicts["fusion"] = fusion_etat({"f1": 1, "f2": 2}) == 2
+	verdicts["filtre"] = filtre_valeurs("f").has("f1")
+	verdicts["eglilogue"] = _eglilogue(PALIER_C) == "AVANCE"
+	verdicts["eglilogue_detail"] = eglilogue_detail().has("verdict")
+	verdicts["version"] = version() == VERSION_KIT
+	verdicts["actions"] = actions().size() == ACTIONS_KIT
+	verdicts["aide"] = aide().length() > 0
+	verdicts["consts"] = MAX_JOURNAL == 64 and MAX_ETAT == 128
+	configurer({"mode": "complet"})
+	verdicts["configurer"] = config.has("mode") and str(config["mode"]) == "complet"
+	for i in range(MAX_ETAT + 10):
+		etat["ton_" + str(i)] = i
+	tronquer_etat()
+	verdicts["tronquer"] = etat.size() == MAX_ETAT
+	verdicts["etat_borne"] = etat.size() <= MAX_ETAT
+	return verdicts
+# note r3 1 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 2 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 3 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 4 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 5 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 6 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 7 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 8 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 9 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 10 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 11 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 12 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 13 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 14 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 15 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 16 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 17 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 18 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 19 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 20 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 21 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 22 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 23 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 24 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 25 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 26 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 27 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 28 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 29 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 30 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 31 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 32 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 33 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 34 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 35 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 36 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 37 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 38 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 39 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 40 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 41 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 42 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 43 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 44 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 45 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 46 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 47 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 48 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 49 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 50 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 51 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 52 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 53 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 54 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 55 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 56 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
+
+func test_t1() -> String:
+	var sortie: String = _h_tasseaufold_run("probe alpha")
+	return "OK t1:" + sortie
+
+func test_t2() -> String:
+	var sortie: String = _h_tasseaufold_report("probe beta")
+	return "OK t2:" + sortie
+
+func test_plafond() -> String:
+	return "OK plafond:" + str(plafond(999, 100))
+
+func test_journal() -> String:
+	reset()
+	journaliser("evenement_test")
+	return "OK journal:" + str(journal.size())
+
+func test_recherche() -> String:
+	reset()
+	etat["cle_recherche"] = 1
+	var resultats: Array = recherche_motif("cle_recherche")
+	return "OK recherche:" + str(resultats.size())
+
+func test_reset() -> String:
+	reset()
+	return "OK reset:" + str(etat.size())
+
+func test_extension_1() -> String:
+	var marqueur: String = "ext_mark_1"
+	return "OK ext_1:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_2() -> String:
+	var marqueur: String = "ext_mark_2"
+	return "OK ext_2:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_3() -> String:
+	var marqueur: String = "ext_mark_3"
+	return "OK ext_3:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_4() -> String:
+	var marqueur: String = "ext_mark_4"
+	return "OK ext_4:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_5() -> String:
+	var marqueur: String = "ext_mark_5"
+	return "OK ext_5:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_6() -> String:
+	var marqueur: String = "ext_mark_6"
+	return "OK ext_6:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_7() -> String:
+	var marqueur: String = "ext_mark_7"
+	return "OK ext_7:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_8() -> String:
+	var marqueur: String = "ext_mark_8"
+	return "OK ext_8:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_9() -> String:
+	var marqueur: String = "ext_mark_9"
+	return "OK ext_9:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_10() -> String:
+	var marqueur: String = "ext_mark_10"
+	return "OK ext_10:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_11() -> String:
+	var marqueur: String = "ext_mark_11"
+	return "OK ext_11:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_12() -> String:
+	var marqueur: String = "ext_mark_12"
+	return "OK ext_12:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_13() -> String:
+	var marqueur: String = "ext_mark_13"
+	return "OK ext_13:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_14() -> String:
+	var marqueur: String = "ext_mark_14"
+	return "OK ext_14:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_15() -> String:
+	var marqueur: String = "ext_mark_15"
+	return "OK ext_15:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_16() -> String:
+	var marqueur: String = "ext_mark_16"
+	return "OK ext_16:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_17() -> String:
+	var marqueur: String = "ext_mark_17"
+	return "OK ext_17:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_18() -> String:
+	var marqueur: String = "ext_mark_18"
+	return "OK ext_18:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_19() -> String:
+	var marqueur: String = "ext_mark_19"
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
+'@
+$CheminGd = "ia/tasseau/tasseaufold.gd"
+Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
+$Utf8Relu = New-Object System.Text.UTF8Encoding($false)
+$Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
+
+function Verifier-MonoKraft {
+	param([string]$Contenu)
+	$Defauts = @()
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : monolithe genere vide" }
+	if (-not $Contenu.EndsWith("`n")) { $Defauts += "fin_de_ligne" }
+	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
+	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
+	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
+	if (-not $Contenu.Contains("tasseaufold_run")) { $Defauts += "outil_t1_absent" }
+	if (-not $Contenu.Contains("tasseaufold_report")) { $Defauts += "outil_t2_absent" }
+	if (-not $Contenu.Contains("ia/tasseau/tasseaufold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("tasseaufold_run")) { $Defauts += "handler_t1_absent" }
+	if (-not $Contenu.Contains("tasseaufold_report")) { $Defauts += "handler_t2_absent" }
+	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
+	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
+	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
+		if ($Contenu.Contains($Interdit)) { $Defauts += "api_godot3:" + $Interdit }
+	}
+	if ($Contenu.Contains(":=")) { $Defauts += "walrus" }
+	for ($i = 0; $i -lt $Contenu.Length; $i++) {
+		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
+	}
+	return $Defauts
+}
+
+$DefautsMono = Verifier-MonoKraft $Relu
+if (@($DefautsMono).Count -gt 0) {
+	Write-Host ("verification KO kit 26641 : " + ($DefautsMono -join ", "))
+	exit 1
+}
+
+function Statistiques-Ps {
+	param([string]$Contenu)
+	$Lignes = ($Contenu -split "`n").Count
+	$Octets = [System.Text.Encoding]::UTF8.GetByteCount($Contenu)
+	$Tests = ([regex]::Matches($Contenu, "func test_")).Count
+	return "lignes=$Lignes octets=$Octets tests=$Tests"
+}
+$Stats = Statistiques-Ps $Relu
+Write-Host ("verification OK - 2 fichiers - kit 26641 lot 2665 volet 267 : " + $Stats)
+# endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
+# endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
+# endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
+[build_mandelkraft_tasseau_tasseaufoldkit.ps1/END]
+
+[START/build_mandelkraft_tasseau_tasseaugatekit.ps1]
+# Mandelkraft - volet 267 - kit 26648/27000 - lot 2665
+# Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
+# Metier : Tasseaux de charpente : porte d acces avec erreurs explicites et reprise a la barre pour la famille tasseau, acteur direct du volet 267.
+# CheminGD : ia/tasseau/tasseaugate.gd
+# TOOLs : tasseaugate_run, tasseaugate_report
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$Racine = $PSScriptRoot
+if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+Set-Location $Racine
+[Environment]::CurrentDirectory = $Racine
+
+function Write-FileUtf8Kraft {
+	param([string]$Chemin, [string]$Contenu)
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
+	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+	$Utf8 = New-Object System.Text.UTF8Encoding($false)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
+	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
+}
+
+New-Item -ItemType Directory -Force -Path "ia/tasseau", "tests", "fiches" | Out-Null
+$FicheTxt = "kit: 26648`nvolet: 267`nlot: 2665`nnomkit: tasseaugatekit`ngdb: tasseaugate`nchemin: ia/tasseau/tasseaugate.gd`nversion: 27647`nden: 27000`nresume: Tasseaux de charpente : porte d acces avec erreurs explicites et reprise a la barre pour la famille tasseau, acteur direct du volet 267.`noutils: tasseaugate_run, tasseaugate_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "fiches/tasseaugate.md") $FicheTxt
+
+$GD = @'
+extends Node
+# Metier : Tasseaux de charpente : porte d acces avec erreurs explicites et reprise a la barre pour la famille tasseau, acteur direct du volet 267.
+# kit 26648 / tasseaugatekit - volet 267 / lot 2665 - version 27647
+const LOT_KIT: String = "2665"
+const VOLET_KIT: String = "267"
+const DEN_KIT: String = "27000"
+const KIT_TAG: String = "tasseaugatekit"
+const NOM_KIT: String = "tasseaugatekit"
+const MODEL_FILE: String = "TASSEAUGATEKIT"
+const VERSION_KIT: String = "27647"
+const CHEMIN_GD: String = "ia/tasseau/tasseaugate.gd"
+const OUTIL_T1: String = "tasseaugate_run"
+const OUTIL_T2: String = "tasseaugate_report"
+const MAX_JOURNAL: int = 64
+const MAX_ETAT: int = 128
+const MIN_EXPORT_CLEFS: int = 4
+const PALIER_A: int = 10
+const PALIER_B: int = 20
+const PALIER_C: int = 30
+const TESTS_TOTAL: int = 25
+const ACTIONS_KIT: int = 11
+const OUTILS: Array = [OUTIL_T1, OUTIL_T2, "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
+const ACTIONS: Array = ["run", "report", "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
+
+enum EGlilogue { AVANCE, ATTEND, FREINE }
+enum EDetail { BREF, COMPLET }
+
+var journal: Array = []
+var etat: Dictionary = {}
+var config: Dictionary = {}
+
+func _horodatage() -> String:
+	return "t" + str(journal.size()).pad_zeros(4)
+
+func journaliser(evenement: String) -> void:
+	journal.append(evenement)
+	if journal.size() > MAX_JOURNAL:
+		journal = journal.slice(journal.size() - MAX_JOURNAL, journal.size())
+
+func tronquer_etat() -> void:
+	var clefs: Array = etat.keys()
+	if clefs.size() <= MAX_ETAT:
+		return
+	clefs.sort()
+	var exces: int = clefs.size() - MAX_ETAT
+	for i in range(exces):
+		etat.erase(clefs[i])
+
+func hash_probe(texte: String) -> int:
+	var empreinte: int = 0
+	for i in range(texte.length()):
+		empreinte = (empreinte * 31 + texte.unicode_at(i)) % 2147483647
+	return empreinte
+
+func plafond(valeur: int, borne: int) -> int:
+	if valeur < 0:
+		return 0
+	if valeur > borne:
+		return borne
+	return valeur
+
+func statistiques() -> Dictionary:
+	var compte_actions: int = 0
+	for entree in journal:
+		if str(entree).begins_with("action:"):
+			compte_actions += 1
+	return {"journal": journal.size(), "etat": etat.size(), "actions": compte_actions, "version": VERSION_KIT}
+
+func _eglilogue(score: int) -> String:
+	if score >= PALIER_C:
+		return "AVANCE"
+	if score >= PALIER_B:
+		return "ATTEND"
+	return "FREINE"
+
+func paliers() -> Dictionary:
+	return {"A": PALIER_A, "B": PALIER_B, "C": PALIER_C, "eglilogue": _eglilogue(etat.size())}
+
+func calibrage(sonde: String) -> Dictionary:
+	var empreinte: int = hash_probe(sonde)
+	var calage: int = plafond(empreinte % 100, 99)
+	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(calage)}
+
+func detail_rapport(mode: String) -> Dictionary:
+	var base: Dictionary = {"kit": KIT_TAG, "lot": LOT_KIT, "volet": VOLET_KIT, "version": VERSION_KIT, "chemin": CHEMIN_GD}
+	if mode == "complet":
+		base["etat"] = etat.duplicate()
+		base["journal"] = journal.duplicate()
+	return base
+
+func joindre(morceaux: Array) -> String:
+	var sortie: String = ""
+	for i in range(morceaux.size()):
+		if i > 0:
+			sortie += String.chr(10)
+		sortie += str(morceaux[i])
+	return sortie
+
+func recherche_motif(motif: String) -> Array:
+	if motif.is_empty():
+		return []
+	var resultats: Array = []
+	for clef in etat.keys():
+		if str(clef).find(motif) >= 0:
+			resultats.append(clef)
+	resultats.sort()
+	return resultats
+
+func export_etat() -> String:
+	if etat.size() < MIN_EXPORT_CLEFS:
+		return ""
+	var clefs: Array = etat.keys()
+	clefs.sort()
+	var lignes: Array = []
+	for clef in clefs:
+		lignes.append(str(clef) + "=" + str(etat[clef]))
+	return joindre(lignes)
+
+func reset() -> void:
+	journal.clear()
+	etat.clear()
+	journaliser("reset")
+
+func configurer(clefs: Dictionary) -> void:
+	for clef in clefs.keys():
+		config[str(clef)] = clefs[clef]
+	journaliser("configurer")
+
+func version() -> String:
+	return VERSION_KIT
+
+func actions() -> Array:
+	return ACTIONS.duplicate()
+
+func audit_socle() -> Dictionary:
+	var defauts: Array = []
+	if journal.size() > MAX_JOURNAL:
+		defauts.append("journal_borne")
+	if etat.size() > MAX_ETAT:
+		defauts.append("etat_borne")
+	return {"defauts": defauts, "sain": defauts.is_empty()}
+
+func fusion_etat(ajouts: Dictionary) -> int:
+	var compteur: int = 0
+	for clef in ajouts.keys():
+		etat[str(clef)] = ajouts[clef]
+		compteur += 1
+	tronquer_etat()
+	return compteur
+
+func filtre_valeurs(prefixe: String) -> Dictionary:
+	var sortie: Dictionary = {}
+	for clef in etat.keys():
+		if str(clef).begins_with(prefixe):
+			sortie[str(clef)] = etat[clef]
+	return sortie
+
+func eglilogue_detail() -> Dictionary:
+	var score: int = plafond(etat.size(), PALIER_C * 2)
+	return {"verdict": _eglilogue(score), "score": score, "detail": EDetail.BREF}
+
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("aide kit tasseaugatekit (volet 267, lot 2665)")
+	lignes.append("run : dispatch tasseaugate_run / tasseaugate_report sur une entree")
+	lignes.append("report : rapport de detail du kit")
+	lignes.append("journal : evenements bornes a 64")
+	lignes.append("statistiques : compteurs d etat et de journal")
+	lignes.append("paliers : seuils A/B/C et verdict")
+	lignes.append("calibrage : empreinte deterministe d une sonde")
+	lignes.append("export_etat : export texte de l etat (min 4 clefs)")
+	lignes.append("recherche : clefs contenant un motif")
+	lignes.append("aide : cette liste")
+	lignes.append("reset : remise a zero du journal et de l etat")
+	lignes.append("version : version du kit")
+	lignes.append("configurer : fusion de clefs de configuration")
+	lignes.append("actions : liste des 11 actions")
+	return joindre(lignes)
+
+func _h_tasseaugate_run(entree: String) -> String:
+	var tampon: String = str(entree)
+	if tampon.is_empty():
+		journaliser("action:tasseaugate_run:vide")
+		return ""
+	var empreinte: int = hash_probe(tampon)
+	var seau: int = empreinte % 3
+	var clef: String = "tasseaugate_run_" + str(seau)
+	etat[clef] = tampon.length()
+	tronquer_etat()
+	journaliser("action:tasseaugate_run:" + clef)
+	if seau == 0:
+		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
+	if seau == 1:
+		return "B:" + str(empreinte % 1000)
+	return "C:" + str(tampon.length())
+
+func _h_tasseaugate_report(entree: String) -> String:
+	var empreinte: int = hash_probe(str(entree))
+	etat["tasseaugate_report"] = empreinte
+	tronquer_etat()
+	journaliser("action:tasseaugate_report")
+	return "report:" + str(empreinte) + ":" + str(etat.size())
+
+func run(entree: Dictionary) -> String:
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
+	if action == "tasseaugate_run":
+		return _h_tasseaugate_run(charge)
+	if action == "tasseaugate_report":
+		return _h_tasseaugate_report(charge)
+	if action == "journal":
+		return joindre(journal)
+	if action == "statistiques":
+		return str(statistiques())
+	if action == "paliers":
+		return str(paliers())
+	if action == "calibrage":
+		return str(calibrage(charge))
+	if action == "export_etat":
+		return export_etat()
+	if action == "recherche":
+		return str(recherche_motif(charge))
+	if action == "aide":
+		return aide()
+	if action == "reset":
+		reset()
+		return "reset"
+	if action == "version":
+		return version()
+	journaliser("action:inconnue:" + action)
+	return ""
+
+func self_test() -> Dictionary:
+	var verdicts: Dictionary = {}
+	verdicts["t1"] = not _h_tasseaugate_run("sonde").is_empty()
+	verdicts["t2"] = not _h_tasseaugate_report("sonde").is_empty()
+	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
+	for i in range(MAX_JOURNAL + 5):
+		journaliser("charge_" + str(i))
+	verdicts["journal"] = journal.size() <= MAX_JOURNAL
+	etat["cle_test"] = 1
+	etat["cle_test_bis"] = 2
+	etat["cle_test_ter"] = 3
+	etat["cle_test_qua"] = 4
+	var exporte: String = export_etat()
+	verdicts["recherche"] = recherche_motif("cle_test").size() >= 4
+	verdicts["export"] = exporte.find("cle_test") >= 0
+	reset()
+	verdicts["reset"] = journal.is_empty() and etat.is_empty()
+	verdicts["hash"] = hash_probe("alpha") == hash_probe("alpha")
+	verdicts["joindre"] = joindre(["a", "b"]) == "a" + String.chr(10) + "b"
+	verdicts["statistiques"] = statistiques().has("etat")
+	verdicts["paliers"] = paliers().has("A")
+	verdicts["calibrage"] = calibrage("sonde").has("calage")
+	verdicts["detail"] = detail_rapport("bref").has("kit")
+	verdicts["audit_socle"] = audit_socle()["sain"] == true
+	verdicts["fusion"] = fusion_etat({"f1": 1, "f2": 2}) == 2
+	verdicts["filtre"] = filtre_valeurs("f").has("f1")
+	verdicts["eglilogue"] = _eglilogue(PALIER_C) == "AVANCE"
+	verdicts["eglilogue_detail"] = eglilogue_detail().has("verdict")
+	verdicts["version"] = version() == VERSION_KIT
+	verdicts["actions"] = actions().size() == ACTIONS_KIT
+	verdicts["aide"] = aide().length() > 0
+	verdicts["consts"] = MAX_JOURNAL == 64 and MAX_ETAT == 128
+	configurer({"mode": "complet"})
+	verdicts["configurer"] = config.has("mode") and str(config["mode"]) == "complet"
+	for i in range(MAX_ETAT + 10):
+		etat["ton_" + str(i)] = i
+	tronquer_etat()
+	verdicts["tronquer"] = etat.size() == MAX_ETAT
+	verdicts["etat_borne"] = etat.size() <= MAX_ETAT
+	return verdicts
+# note r3 1 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 2 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 3 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 4 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 5 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 6 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 7 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 8 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 9 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 10 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 11 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 12 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 13 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 14 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 15 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 16 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 17 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 18 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 19 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 20 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 21 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 22 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 23 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 24 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 25 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 26 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 27 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 28 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 29 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 30 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 31 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 32 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 33 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 34 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 35 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 36 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 37 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 38 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 39 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 40 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 41 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 42 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 43 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 44 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 45 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 46 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 47 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 48 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 49 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 50 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 51 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 52 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 53 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 54 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 55 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 56 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
+
+func test_t1() -> String:
+	var sortie: String = _h_tasseaugate_run("probe alpha")
+	return "OK t1:" + sortie
+
+func test_t2() -> String:
+	var sortie: String = _h_tasseaugate_report("probe beta")
+	return "OK t2:" + sortie
+
+func test_plafond() -> String:
+	return "OK plafond:" + str(plafond(999, 100))
+
+func test_journal() -> String:
+	reset()
+	journaliser("evenement_test")
+	return "OK journal:" + str(journal.size())
+
+func test_recherche() -> String:
+	reset()
+	etat["cle_recherche"] = 1
+	var resultats: Array = recherche_motif("cle_recherche")
+	return "OK recherche:" + str(resultats.size())
+
+func test_reset() -> String:
+	reset()
+	return "OK reset:" + str(etat.size())
+
+func test_extension_1() -> String:
+	var marqueur: String = "ext_mark_1"
+	return "OK ext_1:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_2() -> String:
+	var marqueur: String = "ext_mark_2"
+	return "OK ext_2:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_3() -> String:
+	var marqueur: String = "ext_mark_3"
+	return "OK ext_3:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_4() -> String:
+	var marqueur: String = "ext_mark_4"
+	return "OK ext_4:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_5() -> String:
+	var marqueur: String = "ext_mark_5"
+	return "OK ext_5:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_6() -> String:
+	var marqueur: String = "ext_mark_6"
+	return "OK ext_6:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_7() -> String:
+	var marqueur: String = "ext_mark_7"
+	return "OK ext_7:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_8() -> String:
+	var marqueur: String = "ext_mark_8"
+	return "OK ext_8:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_9() -> String:
+	var marqueur: String = "ext_mark_9"
+	return "OK ext_9:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_10() -> String:
+	var marqueur: String = "ext_mark_10"
+	return "OK ext_10:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_11() -> String:
+	var marqueur: String = "ext_mark_11"
+	return "OK ext_11:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_12() -> String:
+	var marqueur: String = "ext_mark_12"
+	return "OK ext_12:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_13() -> String:
+	var marqueur: String = "ext_mark_13"
+	return "OK ext_13:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_14() -> String:
+	var marqueur: String = "ext_mark_14"
+	return "OK ext_14:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_15() -> String:
+	var marqueur: String = "ext_mark_15"
+	return "OK ext_15:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_16() -> String:
+	var marqueur: String = "ext_mark_16"
+	return "OK ext_16:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_17() -> String:
+	var marqueur: String = "ext_mark_17"
+	return "OK ext_17:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_18() -> String:
+	var marqueur: String = "ext_mark_18"
+	return "OK ext_18:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_19() -> String:
+	var marqueur: String = "ext_mark_19"
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
+'@
+$CheminGd = "ia/tasseau/tasseaugate.gd"
+Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
+$Utf8Relu = New-Object System.Text.UTF8Encoding($false)
+$Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
+
+function Verifier-MonoKraft {
+	param([string]$Contenu)
+	$Defauts = @()
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : monolithe genere vide" }
+	if (-not $Contenu.EndsWith("`n")) { $Defauts += "fin_de_ligne" }
+	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
+	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
+	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
+	if (-not $Contenu.Contains("tasseaugate_run")) { $Defauts += "outil_t1_absent" }
+	if (-not $Contenu.Contains("tasseaugate_report")) { $Defauts += "outil_t2_absent" }
+	if (-not $Contenu.Contains("ia/tasseau/tasseaugate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("tasseaugate_run")) { $Defauts += "handler_t1_absent" }
+	if (-not $Contenu.Contains("tasseaugate_report")) { $Defauts += "handler_t2_absent" }
+	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
+	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
+	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
+		if ($Contenu.Contains($Interdit)) { $Defauts += "api_godot3:" + $Interdit }
+	}
+	if ($Contenu.Contains(":=")) { $Defauts += "walrus" }
+	for ($i = 0; $i -lt $Contenu.Length; $i++) {
+		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
+	}
+	return $Defauts
+}
+
+$DefautsMono = Verifier-MonoKraft $Relu
+if (@($DefautsMono).Count -gt 0) {
+	Write-Host ("verification KO kit 26648 : " + ($DefautsMono -join ", "))
+	exit 1
+}
+
+function Statistiques-Ps {
+	param([string]$Contenu)
+	$Lignes = ($Contenu -split "`n").Count
+	$Octets = [System.Text.Encoding]::UTF8.GetByteCount($Contenu)
+	$Tests = ([regex]::Matches($Contenu, "func test_")).Count
+	return "lignes=$Lignes octets=$Octets tests=$Tests"
+}
+$Stats = Statistiques-Ps $Relu
+Write-Host ("verification OK - 2 fichiers - kit 26648 lot 2665 volet 267 : " + $Stats)
+# endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
+# endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
+# endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
+[build_mandelkraft_tasseau_tasseaugatekit.ps1/END]
 

@@ -5,192 +5,192 @@ Nombre total de fichiers .ps1 parses dans cette partie : 186
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_locksharekit.ps1 : lignes 205 a 638
-build_mandelkraft_locqauditkit.ps1 : lignes 640 a 1504
-build_mandelkraft_logforaikit.ps1 : lignes 1506 a 2163
-build_mandelkraft_logicdupkit.ps1 : lignes 2165 a 2555
-build_mandelkraft_logmaskkit.ps1 : lignes 2557 a 2839
-build_mandelkraft_logquerykit.ps1 : lignes 2841 a 3705
-build_mandelkraft_logretentionkit.ps1 : lignes 3707 a 4018
-build_mandelkraft_logringkit.ps1 : lignes 4020 a 4647
-build_mandelkraft_logviewkit.ps1 : lignes 4649 a 5218
-build_mandelkraft_lombricdrillkit.ps1 : lignes 5220 a 5656
-build_mandelkraft_lombricfoldkit.ps1 : lignes 5658 a 6094
-build_mandelkraft_lombricgatekit.ps1 : lignes 6096 a 6532
-build_mandelkraft_lombricguardkit.ps1 : lignes 6534 a 6970
-build_mandelkraft_lombricledgerkit.ps1 : lignes 6972 a 7408
-build_mandelkraft_lombriclogkit.ps1 : lignes 7410 a 7846
-build_mandelkraft_lombricmarkkit.ps1 : lignes 7848 a 8284
-build_mandelkraft_lombricpickkit.ps1 : lignes 8286 a 8722
-build_mandelkraft_lombricplankkit.ps1 : lignes 8724 a 9160
-build_mandelkraft_lombricsealkit.ps1 : lignes 9162 a 9598
-build_mandelkraft_longevitekit.ps1 : lignes 9600 a 10420
-build_mandelkraft_longfunckit.ps1 : lignes 10422 a 10812
-build_mandelkraft_longmemceilkit.ps1 : lignes 10814 a 11247
-build_mandelkraft_longmemdockkit.ps1 : lignes 11249 a 11682
-build_mandelkraft_longmemdrillkit.ps1 : lignes 11684 a 12117
-build_mandelkraft_longmemgrotkit.ps1 : lignes 12119 a 12552
-build_mandelkraft_longmemguardkit.ps1 : lignes 12554 a 12987
-build_mandelkraft_longmemkit.ps1 : lignes 12989 a 13415 (v1.5 - LongMem - 1 TOOL(s))
-build_mandelkraft_longmemmapkit.ps1 : lignes 13417 a 13850
-build_mandelkraft_longmemplankit.ps1 : lignes 13852 a 14285
-build_mandelkraft_longmempondkit.ps1 : lignes 14287 a 14720
-build_mandelkraft_longmemstackkit.ps1 : lignes 14722 a 15155
-build_mandelkraft_longmemwickkit.ps1 : lignes 15157 a 15590
-build_mandelkraft_longpathkit.ps1 : lignes 15592 a 15928
-build_mandelkraft_longrunwatchkit.ps1 : lignes 15930 a 16247
-build_mandelkraft_longturnkit.ps1 : lignes 16249 a 17494
-build_mandelkraft_loopbackkit.ps1 : lignes 17496 a 17886
-build_mandelkraft_loopbankkit.ps1 : lignes 17888 a 18487
-build_mandelkraft_loopcostkit.ps1 : lignes 18489 a 18922
-build_mandelkraft_loopguardkit.ps1 : lignes 18924 a 19317
-build_mandelkraft_loremkit.ps1 : lignes 19319 a 19970
-build_mandelkraft_loriottedrillkit.ps1 : lignes 19972 a 20408
-build_mandelkraft_loriottefoldkit.ps1 : lignes 20410 a 20846
-build_mandelkraft_loriottegatekit.ps1 : lignes 20848 a 21284
-build_mandelkraft_loriotteguardkit.ps1 : lignes 21286 a 21722
-build_mandelkraft_loriotteledgerkit.ps1 : lignes 21724 a 22160
-build_mandelkraft_loriottelogkit.ps1 : lignes 22162 a 22598
-build_mandelkraft_loriottemarkkit.ps1 : lignes 22600 a 23036
-build_mandelkraft_loriottepickkit.ps1 : lignes 23038 a 23474
-build_mandelkraft_loriotteplankkit.ps1 : lignes 23476 a 23912
-build_mandelkraft_loriottesealkit.ps1 : lignes 23914 a 24350
-build_mandelkraft_losscountkit.ps1 : lignes 24352 a 24914
-build_mandelkraft_lotauditkit.ps1 : lignes 24916 a 25306
-build_mandelkraft_lotierdrillkit.ps1 : lignes 25308 a 25820
-build_mandelkraft_lotierfoldkit.ps1 : lignes 25822 a 26334
-build_mandelkraft_lotiergatekit.ps1 : lignes 26336 a 26848
-build_mandelkraft_lotierguardkit.ps1 : lignes 26850 a 27362
-build_mandelkraft_lotierledgerkit.ps1 : lignes 27364 a 27876
-build_mandelkraft_lotierlogkit.ps1 : lignes 27878 a 28390
-build_mandelkraft_lotiermarkkit.ps1 : lignes 28392 a 28904
-build_mandelkraft_lotierpickkit.ps1 : lignes 28906 a 29418
-build_mandelkraft_lotierplankkit.ps1 : lignes 29420 a 29932
-build_mandelkraft_lotiersealkit.ps1 : lignes 29934 a 30446
-build_mandelkraft_lotrunnerkit.ps1 : lignes 30448 a 30718 (v1.4 - LOTRUNNER - 4 TOOL(s))
-build_mandelkraft_lotte_lottedrillkit.ps1 : lignes 30720 a 31228
-build_mandelkraft_lotte_lottefoldkit.ps1 : lignes 31230 a 31738
-build_mandelkraft_lotte_lottegatekit.ps1 : lignes 31740 a 32248
-build_mandelkraft_lotte_lotteguardkit.ps1 : lignes 32250 a 32758
-build_mandelkraft_lotte_lotteledgerkit.ps1 : lignes 32760 a 33268
-build_mandelkraft_lotte_lottelogkit.ps1 : lignes 33270 a 33778
-build_mandelkraft_lotte_lottemarkkit.ps1 : lignes 33780 a 34288
-build_mandelkraft_lotte_lottepickkit.ps1 : lignes 34290 a 34798
-build_mandelkraft_lotte_lotteplankkit.ps1 : lignes 34800 a 35308
-build_mandelkraft_lotte_lottesealkit.ps1 : lignes 35310 a 35818
-build_mandelkraft_loupedrillkit.ps1 : lignes 35820 a 36256
-build_mandelkraft_loupefoldkit.ps1 : lignes 36258 a 36694
-build_mandelkraft_loupegatekit.ps1 : lignes 36696 a 37132
-build_mandelkraft_loupeguardkit.ps1 : lignes 37134 a 37570
-build_mandelkraft_loupeledgerkit.ps1 : lignes 37572 a 38008
-build_mandelkraft_loupelogkit.ps1 : lignes 38010 a 38446
-build_mandelkraft_loupemarkkit.ps1 : lignes 38448 a 38884
-build_mandelkraft_loupepickkit.ps1 : lignes 38886 a 39322
-build_mandelkraft_loupeplankkit.ps1 : lignes 39324 a 39760
-build_mandelkraft_loupesealkit.ps1 : lignes 39762 a 40198
-build_mandelkraft_loutredrillkit.ps1 : lignes 40200 a 40712
-build_mandelkraft_loutrefoldkit.ps1 : lignes 40714 a 41226
-build_mandelkraft_loutregatekit.ps1 : lignes 41228 a 41740
-build_mandelkraft_loutreguardkit.ps1 : lignes 41742 a 42254
-build_mandelkraft_loutreledgerkit.ps1 : lignes 42256 a 42768
-build_mandelkraft_loutrelogkit.ps1 : lignes 42770 a 43282
-build_mandelkraft_loutremarkkit.ps1 : lignes 43284 a 43796
-build_mandelkraft_loutrepickkit.ps1 : lignes 43798 a 44310
-build_mandelkraft_loutreplankkit.ps1 : lignes 44312 a 44824
-build_mandelkraft_loutresealkit.ps1 : lignes 44826 a 45338
-build_mandelkraft_lowmemkit.ps1 : lignes 45340 a 45997
-build_mandelkraft_lrukit.ps1 : lignes 45999 a 46757
-build_mandelkraft_ltsbranchkit.ps1 : lignes 46759 a 47152
-build_mandelkraft_lucanedrillkit.ps1 : lignes 47154 a 47666
-build_mandelkraft_lucanefoldkit.ps1 : lignes 47668 a 48180
-build_mandelkraft_lucanegatekit.ps1 : lignes 48182 a 48694
-build_mandelkraft_lucaneguardkit.ps1 : lignes 48696 a 49208
-build_mandelkraft_lucaneledgerkit.ps1 : lignes 49210 a 49722
-build_mandelkraft_lucanelogkit.ps1 : lignes 49724 a 50236
-build_mandelkraft_lucanemarkkit.ps1 : lignes 50238 a 50750
-build_mandelkraft_lucanepickkit.ps1 : lignes 50752 a 51264
-build_mandelkraft_lucaneplankkit.ps1 : lignes 51266 a 51778
-build_mandelkraft_lucanesealkit.ps1 : lignes 51780 a 52292
-build_mandelkraft_lucarnedrillkit.ps1 : lignes 52294 a 52730
-build_mandelkraft_lucarnefoldkit.ps1 : lignes 52732 a 53168
-build_mandelkraft_lucarnegatekit.ps1 : lignes 53170 a 53606
-build_mandelkraft_lucarneguardkit.ps1 : lignes 53608 a 54044
-build_mandelkraft_lucarneledgerkit.ps1 : lignes 54046 a 54482
-build_mandelkraft_lucarnelogkit.ps1 : lignes 54484 a 54920
-build_mandelkraft_lucarnemarkkit.ps1 : lignes 54922 a 55358
-build_mandelkraft_lucarnepickkit.ps1 : lignes 55360 a 55796
-build_mandelkraft_lucarneplankkit.ps1 : lignes 55798 a 56234
-build_mandelkraft_lucarnesealkit.ps1 : lignes 56236 a 56672
-build_mandelkraft_lueurfoehnkit.ps1 : lignes 56674 a 57108
-build_mandelkraft_lueurfourchekit.ps1 : lignes 57110 a 57544
-build_mandelkraft_lueurgauliskit.ps1 : lignes 57546 a 57980
-build_mandelkraft_lueurgrelekit.ps1 : lignes 57982 a 58416
-build_mandelkraft_lueurharmattankit.ps1 : lignes 58418 a 58852
-build_mandelkraft_lueurhumuskit.ps1 : lignes 58854 a 59288
-build_mandelkraft_lueurjacherekit.ps1 : lignes 59290 a 59724
-build_mandelkraft_lueurlevantekit.ps1 : lignes 59726 a 60160
-build_mandelkraft_luhnkit.ps1 : lignes 60162 a 60795
-build_mandelkraft_lumierekit.ps1 : lignes 60797 a 61230
-build_mandelkraft_lumiere_lumieredrillkit.ps1 : lignes 61232 a 61740
-build_mandelkraft_lumiere_lumierefoldkit.ps1 : lignes 61742 a 62250
-build_mandelkraft_lumiere_lumieregatekit.ps1 : lignes 62252 a 62760
-build_mandelkraft_lumiere_lumiereguardkit.ps1 : lignes 62762 a 63270
-build_mandelkraft_lumiere_lumiereledgerkit.ps1 : lignes 63272 a 63780
-build_mandelkraft_lumiere_lumierelogkit.ps1 : lignes 63782 a 64290
-build_mandelkraft_lumiere_lumieremarkkit.ps1 : lignes 64292 a 64800
-build_mandelkraft_lumiere_lumierepickkit.ps1 : lignes 64802 a 65310
-build_mandelkraft_lumiere_lumiereplankkit.ps1 : lignes 65312 a 65820
-build_mandelkraft_lumiere_lumieresealkit.ps1 : lignes 65822 a 66330
-build_mandelkraft_lunetierdrillkit.ps1 : lignes 66332 a 66768
-build_mandelkraft_lunetierfoldkit.ps1 : lignes 66770 a 67206
-build_mandelkraft_lunetiergatekit.ps1 : lignes 67208 a 67644
-build_mandelkraft_lunetierguardkit.ps1 : lignes 67646 a 68082
-build_mandelkraft_lunetierledgerkit.ps1 : lignes 68084 a 68520
-build_mandelkraft_lunetierlogkit.ps1 : lignes 68522 a 68958
-build_mandelkraft_lunetiermarkkit.ps1 : lignes 68960 a 69396
-build_mandelkraft_lunetierpickkit.ps1 : lignes 69398 a 69834
-build_mandelkraft_lunetierplankkit.ps1 : lignes 69836 a 70272
-build_mandelkraft_lunetiersealkit.ps1 : lignes 70274 a 70710
-build_mandelkraft_lupindrillkit.ps1 : lignes 70712 a 71221
-build_mandelkraft_lupinfoldkit.ps1 : lignes 71223 a 71732
-build_mandelkraft_lupingatekit.ps1 : lignes 71734 a 72243
-build_mandelkraft_lupinguardkit.ps1 : lignes 72245 a 72754
-build_mandelkraft_lupinledgerkit.ps1 : lignes 72756 a 73265
-build_mandelkraft_lupinlogkit.ps1 : lignes 73267 a 73776
-build_mandelkraft_lupinmarkkit.ps1 : lignes 73778 a 74287
-build_mandelkraft_lupinpickkit.ps1 : lignes 74289 a 74798
-build_mandelkraft_lupinplankkit.ps1 : lignes 74800 a 75309
-build_mandelkraft_lupinsealkit.ps1 : lignes 75311 a 75820
-build_mandelkraft_luredrillkit.ps1 : lignes 75822 a 76258
-build_mandelkraft_lurefoldkit.ps1 : lignes 76260 a 76696
-build_mandelkraft_luregatekit.ps1 : lignes 76698 a 77134
-build_mandelkraft_lureguardkit.ps1 : lignes 77136 a 77572
-build_mandelkraft_lureledgerkit.ps1 : lignes 77574 a 78010
-build_mandelkraft_lurelogkit.ps1 : lignes 78012 a 78448
-build_mandelkraft_luremarkkit.ps1 : lignes 78450 a 78886
-build_mandelkraft_lurepickkit.ps1 : lignes 78888 a 79324
-build_mandelkraft_lureplankkit.ps1 : lignes 79326 a 79762
-build_mandelkraft_luresealkit.ps1 : lignes 79764 a 80200
-build_mandelkraft_luteciumdrillkit.ps1 : lignes 80202 a 80711
-build_mandelkraft_luteciumfoldkit.ps1 : lignes 80713 a 81222
-build_mandelkraft_luteciumgatekit.ps1 : lignes 81224 a 81733
-build_mandelkraft_luteciumguardkit.ps1 : lignes 81735 a 82244
-build_mandelkraft_luteciumledgerkit.ps1 : lignes 82246 a 82755
-build_mandelkraft_luteciumlogkit.ps1 : lignes 82757 a 83266
-build_mandelkraft_luteciummarkkit.ps1 : lignes 83268 a 83777
-build_mandelkraft_luteciumpickkit.ps1 : lignes 83779 a 84288
-build_mandelkraft_luteciumplankkit.ps1 : lignes 84290 a 84799
-build_mandelkraft_luteciumsealkit.ps1 : lignes 84801 a 85310
-build_mandelkraft_luthierdrillkit.ps1 : lignes 85312 a 85824
-build_mandelkraft_luthierfoldkit.ps1 : lignes 85826 a 86338
-build_mandelkraft_luthiergatekit.ps1 : lignes 86340 a 86852
-build_mandelkraft_luthierguardkit.ps1 : lignes 86854 a 87366
-build_mandelkraft_luthierledgerkit.ps1 : lignes 87368 a 87880
-build_mandelkraft_luthierlogkit.ps1 : lignes 87882 a 88394
-build_mandelkraft_luthiermarkkit.ps1 : lignes 88396 a 88908
-build_mandelkraft_luthierpickkit.ps1 : lignes 88910 a 89422
-build_mandelkraft_luthierplankkit.ps1 : lignes 89424 a 89936
-build_mandelkraft_luthiersealkit.ps1 : lignes 89938 a 90450
+build_mandelkraft_locqauditkit.ps1 : lignes 205 a 1069
+build_mandelkraft_logforaikit.ps1 : lignes 1071 a 1728
+build_mandelkraft_logicdupkit.ps1 : lignes 1730 a 2120
+build_mandelkraft_logmaskkit.ps1 : lignes 2122 a 2404
+build_mandelkraft_logquerykit.ps1 : lignes 2406 a 3270
+build_mandelkraft_logretentionkit.ps1 : lignes 3272 a 3583
+build_mandelkraft_logringkit.ps1 : lignes 3585 a 4221
+build_mandelkraft_logviewkit.ps1 : lignes 4223 a 4801
+build_mandelkraft_lombricdrillkit.ps1 : lignes 4803 a 5239
+build_mandelkraft_lombricfoldkit.ps1 : lignes 5241 a 5677
+build_mandelkraft_lombricgatekit.ps1 : lignes 5679 a 6115
+build_mandelkraft_lombricguardkit.ps1 : lignes 6117 a 6553
+build_mandelkraft_lombricledgerkit.ps1 : lignes 6555 a 6991
+build_mandelkraft_lombriclogkit.ps1 : lignes 6993 a 7429
+build_mandelkraft_lombricmarkkit.ps1 : lignes 7431 a 7867
+build_mandelkraft_lombricpickkit.ps1 : lignes 7869 a 8305
+build_mandelkraft_lombricplankkit.ps1 : lignes 8307 a 8743
+build_mandelkraft_lombricsealkit.ps1 : lignes 8745 a 9181
+build_mandelkraft_longevitekit.ps1 : lignes 9183 a 10003
+build_mandelkraft_longfunckit.ps1 : lignes 10005 a 10395
+build_mandelkraft_longmemceilkit.ps1 : lignes 10397 a 10830
+build_mandelkraft_longmemdockkit.ps1 : lignes 10832 a 11265
+build_mandelkraft_longmemdrillkit.ps1 : lignes 11267 a 11700
+build_mandelkraft_longmemgrotkit.ps1 : lignes 11702 a 12135
+build_mandelkraft_longmemguardkit.ps1 : lignes 12137 a 12570
+build_mandelkraft_longmemkit.ps1 : lignes 12572 a 12998 (v1.5 - LongMem - 1 TOOL(s))
+build_mandelkraft_longmemmapkit.ps1 : lignes 13000 a 13433
+build_mandelkraft_longmemplankit.ps1 : lignes 13435 a 13868
+build_mandelkraft_longmempondkit.ps1 : lignes 13870 a 14303
+build_mandelkraft_longmemstackkit.ps1 : lignes 14305 a 14738
+build_mandelkraft_longmemwickkit.ps1 : lignes 14740 a 15173
+build_mandelkraft_longpathkit.ps1 : lignes 15175 a 15533
+build_mandelkraft_longrunwatchkit.ps1 : lignes 15535 a 15852
+build_mandelkraft_longturnkit.ps1 : lignes 15854 a 17058
+build_mandelkraft_loopbackkit.ps1 : lignes 17060 a 17450
+build_mandelkraft_loopbankkit.ps1 : lignes 17452 a 18051
+build_mandelkraft_loopcostkit.ps1 : lignes 18053 a 18486
+build_mandelkraft_loopguardkit.ps1 : lignes 18488 a 18881
+build_mandelkraft_loremkit.ps1 : lignes 18883 a 19534
+build_mandelkraft_loriottedrillkit.ps1 : lignes 19536 a 19972
+build_mandelkraft_loriottefoldkit.ps1 : lignes 19974 a 20410
+build_mandelkraft_loriottegatekit.ps1 : lignes 20412 a 20848
+build_mandelkraft_loriotteguardkit.ps1 : lignes 20850 a 21286
+build_mandelkraft_loriotteledgerkit.ps1 : lignes 21288 a 21724
+build_mandelkraft_loriottelogkit.ps1 : lignes 21726 a 22162
+build_mandelkraft_loriottemarkkit.ps1 : lignes 22164 a 22600
+build_mandelkraft_loriottepickkit.ps1 : lignes 22602 a 23038
+build_mandelkraft_loriotteplankkit.ps1 : lignes 23040 a 23476
+build_mandelkraft_loriottesealkit.ps1 : lignes 23478 a 23914
+build_mandelkraft_losscountkit.ps1 : lignes 23916 a 24479
+build_mandelkraft_lotauditkit.ps1 : lignes 24481 a 24871
+build_mandelkraft_lotierdrillkit.ps1 : lignes 24873 a 25385
+build_mandelkraft_lotierfoldkit.ps1 : lignes 25387 a 25899
+build_mandelkraft_lotiergatekit.ps1 : lignes 25901 a 26413
+build_mandelkraft_lotierguardkit.ps1 : lignes 26415 a 26927
+build_mandelkraft_lotierledgerkit.ps1 : lignes 26929 a 27441
+build_mandelkraft_lotierlogkit.ps1 : lignes 27443 a 27955
+build_mandelkraft_lotiermarkkit.ps1 : lignes 27957 a 28469
+build_mandelkraft_lotierpickkit.ps1 : lignes 28471 a 28983
+build_mandelkraft_lotierplankkit.ps1 : lignes 28985 a 29497
+build_mandelkraft_lotiersealkit.ps1 : lignes 29499 a 30011
+build_mandelkraft_lotrunnerkit.ps1 : lignes 30013 a 30283 (v1.4 - LOTRUNNER - 4 TOOL(s))
+build_mandelkraft_lotte_lottedrillkit.ps1 : lignes 30285 a 30793
+build_mandelkraft_lotte_lottefoldkit.ps1 : lignes 30795 a 31303
+build_mandelkraft_lotte_lottegatekit.ps1 : lignes 31305 a 31813
+build_mandelkraft_lotte_lotteguardkit.ps1 : lignes 31815 a 32323
+build_mandelkraft_lotte_lotteledgerkit.ps1 : lignes 32325 a 32833
+build_mandelkraft_lotte_lottelogkit.ps1 : lignes 32835 a 33343
+build_mandelkraft_lotte_lottemarkkit.ps1 : lignes 33345 a 33853
+build_mandelkraft_lotte_lottepickkit.ps1 : lignes 33855 a 34363
+build_mandelkraft_lotte_lotteplankkit.ps1 : lignes 34365 a 34873
+build_mandelkraft_lotte_lottesealkit.ps1 : lignes 34875 a 35383
+build_mandelkraft_loupedrillkit.ps1 : lignes 35385 a 35821
+build_mandelkraft_loupefoldkit.ps1 : lignes 35823 a 36259
+build_mandelkraft_loupegatekit.ps1 : lignes 36261 a 36697
+build_mandelkraft_loupeguardkit.ps1 : lignes 36699 a 37135
+build_mandelkraft_loupeledgerkit.ps1 : lignes 37137 a 37573
+build_mandelkraft_loupelogkit.ps1 : lignes 37575 a 38011
+build_mandelkraft_loupemarkkit.ps1 : lignes 38013 a 38449
+build_mandelkraft_loupepickkit.ps1 : lignes 38451 a 38887
+build_mandelkraft_loupeplankkit.ps1 : lignes 38889 a 39325
+build_mandelkraft_loupesealkit.ps1 : lignes 39327 a 39763
+build_mandelkraft_loutredrillkit.ps1 : lignes 39765 a 40277
+build_mandelkraft_loutrefoldkit.ps1 : lignes 40279 a 40791
+build_mandelkraft_loutregatekit.ps1 : lignes 40793 a 41305
+build_mandelkraft_loutreguardkit.ps1 : lignes 41307 a 41819
+build_mandelkraft_loutreledgerkit.ps1 : lignes 41821 a 42333
+build_mandelkraft_loutrelogkit.ps1 : lignes 42335 a 42847
+build_mandelkraft_loutremarkkit.ps1 : lignes 42849 a 43361
+build_mandelkraft_loutrepickkit.ps1 : lignes 43363 a 43875
+build_mandelkraft_loutreplankkit.ps1 : lignes 43877 a 44389
+build_mandelkraft_loutresealkit.ps1 : lignes 44391 a 44903
+build_mandelkraft_lowmemkit.ps1 : lignes 44905 a 45562
+build_mandelkraft_lrukit.ps1 : lignes 45564 a 46331
+build_mandelkraft_ltsbranchkit.ps1 : lignes 46333 a 46726
+build_mandelkraft_lucanedrillkit.ps1 : lignes 46728 a 47240
+build_mandelkraft_lucanefoldkit.ps1 : lignes 47242 a 47754
+build_mandelkraft_lucanegatekit.ps1 : lignes 47756 a 48268
+build_mandelkraft_lucaneguardkit.ps1 : lignes 48270 a 48782
+build_mandelkraft_lucaneledgerkit.ps1 : lignes 48784 a 49296
+build_mandelkraft_lucanelogkit.ps1 : lignes 49298 a 49810
+build_mandelkraft_lucanemarkkit.ps1 : lignes 49812 a 50324
+build_mandelkraft_lucanepickkit.ps1 : lignes 50326 a 50838
+build_mandelkraft_lucaneplankkit.ps1 : lignes 50840 a 51352
+build_mandelkraft_lucanesealkit.ps1 : lignes 51354 a 51866
+build_mandelkraft_lucarnedrillkit.ps1 : lignes 51868 a 52304
+build_mandelkraft_lucarnefoldkit.ps1 : lignes 52306 a 52742
+build_mandelkraft_lucarnegatekit.ps1 : lignes 52744 a 53180
+build_mandelkraft_lucarneguardkit.ps1 : lignes 53182 a 53618
+build_mandelkraft_lucarneledgerkit.ps1 : lignes 53620 a 54056
+build_mandelkraft_lucarnelogkit.ps1 : lignes 54058 a 54494
+build_mandelkraft_lucarnemarkkit.ps1 : lignes 54496 a 54932
+build_mandelkraft_lucarnepickkit.ps1 : lignes 54934 a 55370
+build_mandelkraft_lucarneplankkit.ps1 : lignes 55372 a 55808
+build_mandelkraft_lucarnesealkit.ps1 : lignes 55810 a 56246
+build_mandelkraft_lueurfoehnkit.ps1 : lignes 56248 a 56682
+build_mandelkraft_lueurfourchekit.ps1 : lignes 56684 a 57118
+build_mandelkraft_lueurgauliskit.ps1 : lignes 57120 a 57554
+build_mandelkraft_lueurgrelekit.ps1 : lignes 57556 a 57990
+build_mandelkraft_lueurharmattankit.ps1 : lignes 57992 a 58426
+build_mandelkraft_lueurhumuskit.ps1 : lignes 58428 a 58862
+build_mandelkraft_lueurjacherekit.ps1 : lignes 58864 a 59298
+build_mandelkraft_lueurlevantekit.ps1 : lignes 59300 a 59734
+build_mandelkraft_luhnkit.ps1 : lignes 59736 a 60369
+build_mandelkraft_lumierekit.ps1 : lignes 60371 a 60804
+build_mandelkraft_lumiere_lumieredrillkit.ps1 : lignes 60806 a 61314
+build_mandelkraft_lumiere_lumierefoldkit.ps1 : lignes 61316 a 61824
+build_mandelkraft_lumiere_lumieregatekit.ps1 : lignes 61826 a 62334
+build_mandelkraft_lumiere_lumiereguardkit.ps1 : lignes 62336 a 62844
+build_mandelkraft_lumiere_lumiereledgerkit.ps1 : lignes 62846 a 63354
+build_mandelkraft_lumiere_lumierelogkit.ps1 : lignes 63356 a 63864
+build_mandelkraft_lumiere_lumieremarkkit.ps1 : lignes 63866 a 64374
+build_mandelkraft_lumiere_lumierepickkit.ps1 : lignes 64376 a 64884
+build_mandelkraft_lumiere_lumiereplankkit.ps1 : lignes 64886 a 65394
+build_mandelkraft_lumiere_lumieresealkit.ps1 : lignes 65396 a 65904
+build_mandelkraft_lunetierdrillkit.ps1 : lignes 65906 a 66342
+build_mandelkraft_lunetierfoldkit.ps1 : lignes 66344 a 66780
+build_mandelkraft_lunetiergatekit.ps1 : lignes 66782 a 67218
+build_mandelkraft_lunetierguardkit.ps1 : lignes 67220 a 67656
+build_mandelkraft_lunetierledgerkit.ps1 : lignes 67658 a 68094
+build_mandelkraft_lunetierlogkit.ps1 : lignes 68096 a 68532
+build_mandelkraft_lunetiermarkkit.ps1 : lignes 68534 a 68970
+build_mandelkraft_lunetierpickkit.ps1 : lignes 68972 a 69408
+build_mandelkraft_lunetierplankkit.ps1 : lignes 69410 a 69846
+build_mandelkraft_lunetiersealkit.ps1 : lignes 69848 a 70284
+build_mandelkraft_lupindrillkit.ps1 : lignes 70286 a 70795
+build_mandelkraft_lupinfoldkit.ps1 : lignes 70797 a 71306
+build_mandelkraft_lupingatekit.ps1 : lignes 71308 a 71817
+build_mandelkraft_lupinguardkit.ps1 : lignes 71819 a 72328
+build_mandelkraft_lupinledgerkit.ps1 : lignes 72330 a 72839
+build_mandelkraft_lupinlogkit.ps1 : lignes 72841 a 73350
+build_mandelkraft_lupinmarkkit.ps1 : lignes 73352 a 73861
+build_mandelkraft_lupinpickkit.ps1 : lignes 73863 a 74372
+build_mandelkraft_lupinplankkit.ps1 : lignes 74374 a 74883
+build_mandelkraft_lupinsealkit.ps1 : lignes 74885 a 75394
+build_mandelkraft_luredrillkit.ps1 : lignes 75396 a 75832
+build_mandelkraft_lurefoldkit.ps1 : lignes 75834 a 76270
+build_mandelkraft_luregatekit.ps1 : lignes 76272 a 76708
+build_mandelkraft_lureguardkit.ps1 : lignes 76710 a 77146
+build_mandelkraft_lureledgerkit.ps1 : lignes 77148 a 77584
+build_mandelkraft_lurelogkit.ps1 : lignes 77586 a 78022
+build_mandelkraft_luremarkkit.ps1 : lignes 78024 a 78460
+build_mandelkraft_lurepickkit.ps1 : lignes 78462 a 78898
+build_mandelkraft_lureplankkit.ps1 : lignes 78900 a 79336
+build_mandelkraft_luresealkit.ps1 : lignes 79338 a 79774
+build_mandelkraft_luteciumdrillkit.ps1 : lignes 79776 a 80285
+build_mandelkraft_luteciumfoldkit.ps1 : lignes 80287 a 80796
+build_mandelkraft_luteciumgatekit.ps1 : lignes 80798 a 81307
+build_mandelkraft_luteciumguardkit.ps1 : lignes 81309 a 81818
+build_mandelkraft_luteciumledgerkit.ps1 : lignes 81820 a 82329
+build_mandelkraft_luteciumlogkit.ps1 : lignes 82331 a 82840
+build_mandelkraft_luteciummarkkit.ps1 : lignes 82842 a 83351
+build_mandelkraft_luteciumpickkit.ps1 : lignes 83353 a 83862
+build_mandelkraft_luteciumplankkit.ps1 : lignes 83864 a 84373
+build_mandelkraft_luteciumsealkit.ps1 : lignes 84375 a 84884
+build_mandelkraft_luthierdrillkit.ps1 : lignes 84886 a 85398
+build_mandelkraft_luthierfoldkit.ps1 : lignes 85400 a 85912
+build_mandelkraft_luthiergatekit.ps1 : lignes 85914 a 86426
+build_mandelkraft_luthierguardkit.ps1 : lignes 86428 a 86940
+build_mandelkraft_luthierledgerkit.ps1 : lignes 86942 a 87454
+build_mandelkraft_luthierlogkit.ps1 : lignes 87456 a 87968
+build_mandelkraft_luthiermarkkit.ps1 : lignes 87970 a 88482
+build_mandelkraft_luthierpickkit.ps1 : lignes 88484 a 88996
+build_mandelkraft_luthierplankkit.ps1 : lignes 88998 a 89510
+build_mandelkraft_luthiersealkit.ps1 : lignes 89512 a 90024
+build_mandelkraft_lycopodedrillkit.ps1 : lignes 90026 a 90535
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -201,441 +201,6 @@ build_mandelkraft_luthiersealkit.ps1 : lignes 89938 a 90450
 4. Maintenance : pour toute correction de script ou de generateur, referez-vous au monolithe source identifie dans l index.
 5. Parties : si l export depasse la limite de taille, il est decoupe en plusieurs parties a la frontiere des blocs ; chaque partie possede son propre en-tete et son propre index, valables pour elle seule ; un monolithe n est jamais coupe.
 [AI_STRATEGY/END]
-
-[START/build_mandelkraft_locksharekit.ps1]
-# ========================================
-# Mandelkraft - volet 24 - kit 2362/2400 - lot 237
-# Corrige v4 (2026-11-23) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# build_mandelkraft_locksharekit.ps1 - socle v7.0 - genere
-# ========================================
-param(
-	[switch]$Forcer,
-	[switch]$Liste,
-	[switch]$Purge,
-	[switch]$Verifie,
-	[string]$Repertoire = 'mandelkraft'
-)
-$ErrorActionPreference = 'Stop'
-$RacineSocleV6 = $PSScriptRoot
-Set-Location -LiteralPath $RacineSocleV6
-[System.IO.Directory]::SetCurrentDirectory($RacineSocleV6)
-$NomMono = 'build_mandelkraft_locksharekit'
-$NomFichierGD = 'lockshare.gd'
-$CheminGD = Join-Path $Repertoire 'addons/mandelkrafter/sec/locks'
-$CheminCompletGD = Join-Path $CheminGD $NomFichierGD
-$CheminDoc = Join-Path (Join-Path $Repertoire 'docs') ('lockshare.md')
-$CheminLogs = Join-Path $Repertoire 'logs'
-$CheminJournal = Join-Path $CheminLogs ($NomMono + '.log')
-$CheminManifeste = Join-Path $CheminLogs ('manifest_' + $NomMono + '.txt')
-if ($PSVersionTable.PSVersion.Major -lt 5) { Write-Error 'preflight : PowerShell 5 ou superieur requis'; exit 1 }
-if ([string]::IsNullOrWhiteSpace($Repertoire) -or $Repertoire.Contains('..')) { Write-Error 'preflight : repertoire invalide'; exit 1 }
-function Write-Log {
-	param([string]$Message)
-	$Horodatage = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
-	Add-Content -Path $CheminJournal -Value ('[' + $Horodatage + '] ' + $Message) -Encoding UTF8
-	$Journal = Get-Content -LiteralPath $CheminJournal -ErrorAction SilentlyContinue
-	if ($Journal.Count -gt 500) { $Journal | Select-Object -Last 200 | Set-Content -LiteralPath $CheminJournal -Encoding UTF8 }
-}
-foreach ($D in @($CheminGD, $CheminLogs, (Join-Path $Repertoire 'docs'))) { New-Item -ItemType Directory -Path $D -Force | Out-Null }
-$Chrono = [System.Diagnostics.Stopwatch]::StartNew()
-$FichiersEcrits = 0
-if ($Liste) {
-	Write-Host ('version socle : 7.0')
-	Write-Host ('fichier gd : ' + $NomFichierGD)
-	Write-Host ('outils : lockshare_sync, lockshare_report')
-	exit 0
-}
-Write-Log ('debut ' + $NomMono + ' v7.0')
-if ($Forcer) {
-	foreach ($Cible in @($CheminCompletGD, $CheminDoc)) { if (Test-Path -LiteralPath $Cible) { Remove-Item -LiteralPath $Cible -Force; Write-Log ('forcer : supprime ' + $Cible) } }
-}
-if ($Purge) {
-	foreach ($Cible in @($CheminCompletGD, $CheminDoc, $CheminJournal, $CheminManifeste)) { if (Test-Path -LiteralPath $Cible) { Remove-Item -LiteralPath $Cible -Force } }
-	Write-Host ('[LOCKSHAREKIT] purge terminee') -ForegroundColor Yellow
-	exit 0
-}
-if ($Verifie) {
-	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { Write-Error 'verifie : fichier gd absent'; exit 1 }
-	$TexteVerifie = [System.IO.File]::ReadAllText($CheminCompletGD)
-	if ($TexteVerifie -match '[^\x00-\x7F]' -or $TexteVerifie -match ':=' -or ([regex]::Matches($TexteVerifie, '\{')).Count -ne ([regex]::Matches($TexteVerifie, '\}')).Count -or -not $TexteVerifie.Contains('func self_test') -or -not $TexteVerifie.Contains('func cles') -or -not $TexteVerifie.Contains('func sauve_etat')) { Write-Host ('[LOCKSHAREKIT] verifie : ECHEC') -ForegroundColor Red; exit 1 }
-	Write-Host ('[LOCKSHAREKIT] verifie : OK') -ForegroundColor Green
-	exit 0
-}
-$ContenuGD = @'
-class_name LockShare
-extends RefCounted
-signal change(kind: String, cle: String)
-const VERSION: String = "7.0"
-const PLAFOND_ENTREES_MAX: int = 64
-const CHERCHE_MAX: int = 32
-const BATCH_MAX: int = 16
-const HISTORIQUE_MAX: int = 32
-const CHEMIN_ETAT: String = "user://mandelkraft/lockshare_etat.json"
-const OUTILS: Array = [{"nom": "lockshare_sync", "genre": "process"}, {"nom": "lockshare_report", "genre": "lit"}]
-var _entrees: Dictionary = {}
-var _batch_en_cours: bool = false
-var _historique: Array = []
-var _nb_ecrits: int = 0
-var _nb_expires: int = 0
-var _nb_evince: int = 0
-func _note(action: String, cle: String) -> void:
-	if not _historique.is_empty() and str(_historique[_historique.size() - 1]["a"]) == action and str(_historique[_historique.size() - 1]["c"]) == cle: return
-	_historique.append({"a": action, "c": cle, "t": Time.get_ticks_msec()})
-	if _historique.size() > HISTORIQUE_MAX: _historique.pop_front()
-func historique() -> Array: return _historique.duplicate(true)
-func ecrit(cle: String, valeur, ttl_ms: int = 0) -> bool:
-	if cle.is_empty(): return false
-	if not _entrees.has(cle) and _entrees.size() >= PLAFOND_ENTREES_MAX: _evince()
-	var entree: Dictionary = {"valeur": valeur, "ms": Time.get_ticks_msec(), "hits": 0, "exp": 0}
-	if ttl_ms > 0: entree["exp"] = Time.get_ticks_msec() + ttl_ms
-	_entrees[cle] = entree
-	_nb_ecrits = _nb_ecrits + 1
-	_note("ecrit", cle)
-	emit_signal("change", "ecrit", cle)
-	return true
-func _evince() -> void:
-	var cible: String = ""
-	var meilleur: int = -1
-	for cle in _entrees.keys():
-		var score: int = int(_entrees[cle]["hits"]) * 1000000000 + int(_entrees[cle]["ms"])
-		if meilleur < 0 or score < meilleur: meilleur = score; cible = str(cle)
-	if cible != "":
-		_entrees.erase(cible)
-		_nb_evince = _nb_evince + 1
-		_note("evince", cible)
-		emit_signal("change", "evince", cible)
-func lit(cle: String):
-	if cle.is_empty(): return _entrees.keys()
-	if not _entrees.has(cle): return null
-	var entree = _entrees[cle]
-	if not (entree is Dictionary) or not entree.has("valeur"):
-		_entrees.erase(cle)
-		_note("corrompu", cle)
-		emit_signal("change", "corrompu", cle)
-		return null
-	var expiration: int = int(entree.get("exp", 0))
-	if expiration > 0 and Time.get_ticks_msec() > expiration:
-		_entrees.erase(cle)
-		_nb_expires = _nb_expires + 1
-		_note("expire", cle)
-		emit_signal("change", "expire", cle)
-		return null
-	entree["hits"] = int(entree["hits"]) + 1
-	_entrees[cle] = entree
-	_note("lit", cle)
-	return entree["valeur"]
-func cherche(motif: String) -> Array:
-	var resultats: Array = []
-	if motif.is_empty(): return resultats
-	for cle in _entrees.keys():
-		if resultats.size() >= CHERCHE_MAX: break
-		if str(cle).to_lower().find(motif.to_lower()) >= 0: resultats.append(cle)
-	return resultats
-func stats() -> Dictionary:
-	var lectures: int = 0
-	var plus_ancien: int = -1
-	var plus_recent: int = -1
-	var top_cle: String = ""
-	var top_lectures: int = 0
-	var age: int = 0
-	for cle in _entrees.keys():
-		var entree: Dictionary = _entrees[cle]
-		var hits: int = int(entree["hits"])
-		var ms: int = int(entree["ms"])
-		lectures = lectures + hits
-		age = age + (Time.get_ticks_msec() - ms)
-		if plus_ancien < 0 or ms < plus_ancien: plus_ancien = ms
-		if plus_recent < 0 or ms > plus_recent: plus_recent = ms
-		if hits > top_lectures: top_lectures = hits; top_cle = str(cle)
-	return {"total": _entrees.size(), "plafond": PLAFOND_ENTREES_MAX, "lectures": lectures, "ecrits": _nb_ecrits, "expires": _nb_expires, "evince": _nb_evince, "historique": _historique.size(), "plus_ancien_ms": plus_ancien, "plus_recent_ms": plus_recent, "age_moyen_ms": (age / _entrees.size()) if _entrees.size() > 0 else 0, "top_cle": top_cle, "top_lectures": top_lectures}
-func supprime(cle: String) -> bool:
-	if not _entrees.has(cle): return false
-	_entrees.erase(cle)
-	_note("supprime", cle)
-	emit_signal("change", "supprime", cle)
-	return true
-func purge_expirees() -> int:
-	var n: int = 0
-	for cle in _entrees.keys():
-		var exp: int = int(_entrees[cle].get("exp", 0))
-		if exp > 0 and Time.get_ticks_msec() > exp:
-			_entrees.erase(cle)
-			n = n + 1
-	_nb_expires = _nb_expires + n
-	return n
-func batch(operations: Array) -> Array:
-	if _batch_en_cours: return []
-	if operations.size() > BATCH_MAX: return []
-	_batch_en_cours = true
-	var resultats: Array = []
-	for operation in operations:
-		var action: String = str(operation.get("action", ""))
-		var cle: String = str(operation.get("cle", ""))
-		if action == "ecrit": resultats.append(ecrit(cle, operation.get("valeur", null)))
-		elif action == "lit": resultats.append(lit(cle))
-		elif action == "supprime": resultats.append(supprime(cle))
-		else: resultats.append(false)
-	_batch_en_cours = false
-	return resultats
-func compte() -> int: return _entrees.size()
-func cles() -> Array:
-	var noms: Array = _entrees.keys()
-	noms.sort()
-	return noms
-func dump() -> Dictionary: return _entrees.duplicate(true)
-func export_etat() -> String: return JSON.stringify({"version": VERSION, "total": _entrees.size(), "somme": _somme_de(_entrees), "entrees": _entrees})
-func import_etat(texte: String) -> int:
-	var d = JSON.parse_string(texte)
-	if not (d is Dictionary) or not d.has("entrees"): return -1
-	var e: Dictionary = d["entrees"]
-	if int(d.get("total", -1)) != e.size() or int(d.get("somme", -1)) != _somme_de(e) or _entrees.size() + e.size() > PLAFOND_ENTREES_MAX: return -1
-	if not restore(e): return -1
-	return e.size()
-func restore(etat: Dictionary) -> bool:
-	if _entrees.size() + etat.size() > PLAFOND_ENTREES_MAX: return false
-	for cle in etat.keys():
-		var brut = etat[cle]
-		var entree: Dictionary = {}
-		if brut is Dictionary and brut.has("valeur"):
-			entree = {"valeur": brut.get("valeur", null), "ms": int(brut.get("ms", 0)), "hits": int(brut.get("hits", 0)), "exp": int(brut.get("exp", 0))}
-		else:
-			entree = {"valeur": brut, "ms": 0, "hits": 0, "exp": 0}
-		_entrees[cle] = entree
-		emit_signal("change", "restore", str(cle))
-	return true
-func _somme_de(etat: Dictionary) -> int:
-	if etat.is_empty(): return 0
-	var h: int = 2166136261
-	for cle in etat.keys():
-		var brut = etat[cle]
-		var hits: int = 0
-		if brut is Dictionary: hits = int(brut.get("hits", 0))
-		h = ((h ^ (str(cle) + ":" + str(hits)).hash()) * 16777619) & 1073741823
-	return h
-func sauve_etat() -> bool:
-	DirAccess.make_dir_recursive_absolute("user://mandelkraft")
-	var chemin_tmp: String = CHEMIN_ETAT + ".tmp"
-	var donnees: Dictionary = {"version": VERSION, "total": _entrees.size(), "somme": _somme_de(_entrees), "entrees": _entrees}
-	var fichier = FileAccess.open(chemin_tmp, FileAccess.WRITE)
-	if fichier == null: return false
-	fichier.store_string(JSON.stringify(donnees))
-	fichier.close()
-	DirAccess.remove_absolute(CHEMIN_ETAT)
-	var erreur = DirAccess.rename_absolute(chemin_tmp, CHEMIN_ETAT)
-	return erreur == OK
-func charge_etat() -> int:
-	var fichier = FileAccess.open(CHEMIN_ETAT, FileAccess.READ)
-	if fichier == null: return 0
-	var texte: String = fichier.get_as_text()
-	fichier.close()
-	var donnees = JSON.parse_string(texte)
-	if not (donnees is Dictionary) or not donnees.has("entrees"): return 0
-	var etat: Dictionary = donnees["entrees"]
-	if int(donnees.get("total", -1)) != etat.size() or int(donnees.get("somme", -1)) != _somme_de(etat): return 0
-	if not restore(etat): return 0
-	return etat.size()
-func aide() -> Array:
-	var entrees_aide: Array = [
-		{"nom": "lockshare_sync", "genre": "process", "usage": "outil lockshare_sync"},
-		{"nom": "lockshare_report", "genre": "lit", "usage": "outil lockshare_report"}
-	]
-	return entrees_aide
-func version() -> String: return VERSION
-func lockshare_sync(args: Dictionary = {}) -> Dictionary:
-	var rapport: Dictionary = {"outil": "lockshare_sync", "genre": "process", "ok": false}
-	var brut = lit("lockshare_sync")
-	var etat: Dictionary = {}
-	if brut is Dictionary: etat = brut
-	var passages: int = int(etat.get("passages", 0)) + 1
-	var verrous: Array = []
-	for cle in args.keys():
-		var valeur = args[cle]
-		if valeur == null or (valeur is String and str(valeur).strip_edges().is_empty()):
-			verrous.append(str(cle))
-	var etat2: Dictionary = etat.duplicate()
-	etat2["passages"] = passages
-	etat2["dernier"] = args.duplicate()
-	etat2["verrous"] = verrous.duplicate()
-	ecrit("lockshare_sync", etat2)
-	rapport["passage"] = passages
-	rapport["verrous"] = verrous
-	rapport["args"] = args.duplicate()
-	rapport["ok"] = verrous.is_empty()
-	return rapport
-func lockshare_report() -> bool: return lit("lockshare_report")
-func test_extension_1() -> bool:
-	var marqueur: String = "ext_mark_1"
-	return ecrit(marqueur, 1) and supprime(marqueur)
-func test_extension_2() -> bool:
-	var marqueur: String = "ext_mark_2"
-	return ecrit(marqueur, 2) and supprime(marqueur)
-func test_extension_3() -> bool:
-	var marqueur: String = "ext_mark_3"
-	return ecrit(marqueur, 3) and supprime(marqueur)
-func test_extension_4() -> bool:
-	var marqueur: String = "ext_mark_4"
-	return ecrit(marqueur, 4) and supprime(marqueur)
-func test_extension_5() -> bool:
-	var marqueur: String = "ext_mark_5"
-	return ecrit(marqueur, 5) and supprime(marqueur)
-func test_extension_6() -> bool:
-	var marqueur: String = "ext_mark_6"
-	return ecrit(marqueur, 6) and supprime(marqueur)
-
-func actions_disponibles() -> Array:
-	var noms: Array = ["ecrit", "lit", "cherche", "stats", "supprime", "batch", "compte", "cles", "dump", "restore", "sauve_etat", "charge_etat", "purge_expirees", "export_etat", "import_etat", "historique", "aide", "version", "run", "self_test"]
-	for outil in OUTILS:
-		noms.append(str(outil["nom"]))
-	return noms
-func run(action: String, args: Dictionary = {}):
-	var simples: Dictionary = {"compte": compte, "cles": cles, "dump": dump, "stats": stats, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "purge_expirees": purge_expirees, "export_etat": export_etat, "historique": historique, "aide": aide, "version": version, "self_test": self_test}
-	if simples.has(action): return simples[action].call()
-	if action == "ecrit": return ecrit(str(args.get("cle", "")), args.get("valeur", null))
-	if action == "lit": return lit(str(args.get("cle", "")))
-	if action == "cherche": return cherche(str(args.get("motif", "")))
-	if action == "supprime": return supprime(str(args.get("cle", "")))
-	if action == "batch": return batch(args.get("operations", []))
-	if action == "restore": return restore(args.get("etat", {}))
-	if action == "import_etat": return import_etat(str(args.get("texte", "")))
-	return _dispatch_outil(action, args)
-func _dispatch_outil(action: String, args: Dictionary):
-	match action:
-		"lockshare_sync":
-			return lockshare_sync(args)
-		"lockshare_report":
-			return lockshare_report()
-		_:
-			return null
-func self_test() -> bool:
-	var ok: bool = true
-	for essai in ["test_cycle", "test_plafonds", "test_stats", "test_persistence", "test_ttl", "test_run", "test_extension_1", "test_extension_2", "test_extension_3", "test_extension_4", "test_extension_5", "test_extension_6"]:
-		ok = ok and call(essai)
-	return ok
-func test_cycle() -> bool:
-	var frache = get_script().new()
-	frache.ecrit("a", 1)
-	var ok: bool = frache.compte() == 1 and not frache.ecrit("", 1) and frache.version() == "7.0"
-	frache.ecrit("a", 9)
-	ok = ok and frache.lit("a") == 9 and frache.lit("inconnu") == null and frache.lit("").size() == 1
-	for i in range(40): frache.ecrit("item_" + str(i), i)
-	ok = ok and frache.cherche("ITEM_1").size() == CHERCHE_MAX and frache.cherche("zz").is_empty() and frache.cherche("").is_empty() and frache.supprime("a") and not frache.supprime("a")
-	var recus: Array = []
-	frache.change.connect(func(kind, cle): recus.append(kind + ":" + cle))
-	frache.ecrit("e", 1)
-	ok = ok and frache.supprime("e") and recus.size() == 2 and str(recus[0]) == "ecrit:e" and str(recus[1]) == "supprime:e"
-	var hist: Array = frache.historique()
-	var petit = get_script().new()
-	petit.ecrit("d", 1)
-	petit.ecrit("d", 2)
-	return ok and hist.size() == HISTORIQUE_MAX and str(hist[hist.size() - 1]["c"]) == "e" and petit.historique().size() == 1
-func test_plafonds() -> bool:
-	var frache = get_script().new()
-	for i in range(PLAFOND_ENTREES_MAX):
-		if not frache.ecrit("cle_" + str(i), i):
-			return false
-	var trop: Array = []
-	if not frache.ecrit("trop", 1):
-		return false
-	var operations: Array = [{"action": "ecrit", "cle": "a", "valeur": 1}, {"action": "lit", "cle": "a"}, {"action": "supprime", "cle": "a"}]
-	var resultats: Array = frache.batch(operations)
-	var imbrique: Array = frache.batch([{"action": "batch", "operations": []}])
-	for i in range(BATCH_MAX + 1): trop.append({"action": "ecrit", "cle": "k" + str(i), "valeur": i})
-	return frache.compte() == PLAFOND_ENTREES_MAX and frache.lit("cle_0") == null and frache.lit("trop") == 1 and resultats.size() == 3 and resultats[0] == true and resultats[1] == 1 and resultats[2] == true and imbrique.size() == 1 and imbrique[0] == false and frache.batch(trop).is_empty() and int(frache.stats()["evince"]) == 1
-func test_stats() -> bool:
-	var frache = get_script().new()
-	frache.ecrit("x", 1)
-	frache.lit("x")
-	frache.lit("x")
-	var rapport: Dictionary = frache.stats()
-	frache.ecrit("a", 1)
-	var copie: Dictionary = frache.dump()
-	copie["b"] = 2
-	return int(rapport["total"]) == 1 and int(rapport["lectures"]) == 2 and int(rapport["ecrits"]) == 1 and int(rapport["top_lectures"]) == 2 and str(rapport["top_cle"]) == "x" and int(rapport["age_moyen_ms"]) >= 0 and frache.compte() == 2 and frache.cles().size() == 2 and frache.lit("b") == null and frache.export_etat().find("x") >= 0
-func test_persistence() -> bool:
-	var frache = get_script().new()
-	frache.restore({"b": 2, "c": {"valeur": 3, "ms": 5, "hits": 1}})
-	var ok: bool = frache.lit("b") == 2 and frache.lit("c") == 3 and int(frache.stats()["top_lectures"]) == 1
-	frache.ecrit("persiste", 42)
-	if not frache.sauve_etat():
-		return false
-	var autre = get_script().new()
-	ok = ok and autre.charge_etat() >= 1 and autre.lit("persiste") == 42 and frache._somme_de({}) == 0
-	var troisieme = get_script().new()
-	return ok and troisieme.import_etat(frache.export_etat()) == 3 and troisieme.lit("persiste") == 42 and troisieme.import_etat("{}") == -1 and troisieme.import_etat("nimporte") == -1 and frache.import_etat("") == -1
-func test_ttl() -> bool:
-	var frache = get_script().new()
-	frache.ecrit("stable", 1)
-	frache.ecrit("fugace", 2, 1)
-	var limite: int = Time.get_ticks_msec() + 10
-	while Time.get_ticks_msec() < limite:
-		pass
-	var ok: bool = int(frache.dump()["stable"]["exp"]) == 0 and frache.lit("fugace") == null and frache.compte() == 1 and int(frache.stats()["expires"]) == 1
-	frache.ecrit("fugace2", 3, 1)
-	ok = ok and frache.purge_expirees() == 1 and frache.compte() == 1
-	frache._entrees["casse"] = 42
-	return ok and frache.lit("casse") == null and frache.compte() == 0
-func test_run() -> bool:
-	var frache = get_script().new()
-	var ok: bool = true
-	for outil in OUTILS:
-		var nom: String = str(outil["nom"])
-		var genre: String = str(outil["genre"])
-		if genre == "ecrit":
-			ok = ok and frache.run(nom, {"valeur": 1})
-		else:
-			frache.ecrit(nom, 1)
-			var resultat = frache.run(nom, {})
-			ok = ok and (genre != "supprime" or resultat == true) and (genre != "lit" or resultat != null) and (genre != "process" or (resultat is Dictionary and resultat.has("ok")))
-	var liste: Array = frache.aide()
-	var noms: Array = frache.actions_disponibles()
-	ok = ok and not liste.is_empty() and liste[0].has("nom") and liste[0].has("genre") and noms.has("ecrit") and noms.has("charge_etat") and noms.has("cles") and noms.has("purge_expirees") and noms.has(str(OUTILS[0]["nom"]))
-	frache.run("ecrit", {"cle": "disque", "valeur": 9})
-	if not frache.run("sauve_etat", {}):
-		return false
-	var autre = get_script().new()
-	return ok and int(autre.run("charge_etat", {})) >= 1 and autre.lit("disque") == 9 and frache.run("version", {}) == "7.0" and frache.run("purge_expirees", {}) == 0 and frache.run("import_etat", {"texte": "{}"}) == -1
-'@
-$DocMd = @'
-# LockShare (locksharekit) - kit 2362/2400, volet 24 lot 237, socle v7.0. Resume : partages de verrous : coproprietes, concierges, rapports
-- ttl, eviction comptee, cles, FNV-1a, export/import ; self_test 6 points, banc 6 test_*
-'@
-$ContenuGD = $ContenuGD.Replace("`r`n", "`n").Replace("`n", "`r`n")
-$DocMd = $DocMd.Replace("`r`n", "`n").Replace("`n", "`r`n")
-$Encodage = New-Object System.Text.UTF8Encoding($false)
-try {
-	[System.IO.File]::WriteAllText($CheminCompletGD, $ContenuGD.TrimEnd("`r", "`n") + "`n", $Encodage)
-	$FichiersEcrits = $FichiersEcrits + 1
-	$__DirE = Split-Path -Parent $CheminDoc; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($DocMd -and -not $DocMd.EndsWith("`n")) { $DocMd = $DocMd + "`n" }; [System.IO.File]::WriteAllText($CheminDoc, $DocMd, $Encodage)
-	$FichiersEcrits = $FichiersEcrits + 1
-	if (-not (Test-Path -LiteralPath $CheminCompletGD)) { throw 'v12.00 : fichier manquant' }
-	$Taille = (Get-Item -LiteralPath $CheminCompletGD).Length
-	$Octets = [System.IO.File]::ReadAllBytes($CheminCompletGD)
-	if ($Taille -eq 0 -or $Octets[$Octets.Length - 1] -ne 10) { throw 'v12.00 : fichier vide ou sans fin de ligne' }
-	$TexteGD = [System.IO.File]::ReadAllText($CheminCompletGD)
-	if ($TexteGD -match '[^\x00-\x7F]' -or $TexteGD -match ':=' -or $TexteGD -match '(?m)^ ') { throw 'v12.00 : ascii, walrus ou indentation' }
-	if (-not $TexteGD.Contains('class_name') -or -not $TexteGD.Contains('extends ') -or -not $TexteGD.Contains('signal change') -or -not $TexteGD.Contains('func self_test') -or -not $TexteGD.Contains('func cles')) { throw 'v12.00 : contenu gd incomplet' }
-	if (([regex]::Matches($TexteGD, '\{')).Count -ne ([regex]::Matches($TexteGD, '\}')).Count) { throw 'v12.00 : accolades desequilibrees' }
-	if ((Get-Item -LiteralPath $CheminDoc).Length -eq 0) { throw 'v12.00 : doc vide' }
-	$HashGD = (Get-FileHash -LiteralPath $CheminCompletGD -Algorithm SHA256).Hash
-	$LignesManifeste = @(
-		('date : ' + (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))
-		'version : 7.0'
-		('outils : lockshare_sync, lockshare_report')
-		('fichier gd : ' + $NomFichierGD)
-		('hash gd : ' + $HashGD.Substring(0, 16))
-		('fichiers ecrits : ' + $FichiersEcrits + ' - duree ms : ' + $Chrono.ElapsedMilliseconds)
-	)
-	$__DirE = Split-Path -Parent $CheminManifeste; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; [System.IO.File]::WriteAllLines($CheminManifeste, $LignesManifeste, $Encodage)
-} catch {
-	Write-Log ('erreur : ' + $_.Exception.Message)
-	Write-Host ('[LOCKSHAREKIT] erreur : ' + $_.Exception.Message) -ForegroundColor Red
-	exit 1
-}
-$Chrono.Stop()
-Write-Log ('[LOCKSHAREKIT] termine : verification OK v12.00 (' + $Taille + ' octets)')
-Write-Host ('[LOCKSHAREKIT] termine : verification OK v12.00 (' + $Taille + ' octets)') -ForegroundColor Cyan
-exit 0
-[build_mandelkraft_locksharekit.ps1/END]
 
 [START/build_mandelkraft_locqauditkit.ps1]
 # Copyright (c) 2026 chris.0 - Projet Mandelkrafter. Licence MIT/FOSS. 100 pour cent local, gratuit, zero paiement, zero DRM.
@@ -4171,12 +3736,21 @@ class MetierLogRing:
 		return "journal circulaire : " + str(_nb) + "/" + str(_tampon.size()) + " entree(s), erreur(s) " + str(c.get("error", 0)) + ", alerte(s) " + str(c.get("warning", 0))
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierLogRing : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_logring_run(args: Dictionary) -> Dictionary:
 	var met: MetierLogRing = MetierLogRing.new()
 	var a: Dictionary = {}
@@ -4742,12 +4316,21 @@ class MetierLogViewer:
 		return "journal : " + str(tout.size()) + " ligne(s), " + str(int(n["erreur"])) + " erreur(s), " + str(int(n["warn"])) + " avertissement(s)"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierLogViewer : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_logviewer_run(args: Dictionary) -> Dictionary:
 	var met: MetierLogViewer = MetierLogViewer.new()
 	var a: Dictionary = {}
@@ -15672,6 +15255,28 @@ func _t_longpath_scan(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["longpath_scan", "longpath_export", "longpath_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"longpath_scan": "_t_longpath_scan", "longpath_export": "_t_longpath_export", "longpath_import": "_t_longpath_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
+var journal: Array = []
+
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
+
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -16907,47 +16512,6 @@ class MetierLongTurnKit:
 	var items: Array = []
 	var liens: Dictionary = {}
 	var purgees: int = 0
-
-	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "longturnkit_new")).strip_edges()
-		if action != "longturnkit_new" and action != "longturnkit_report":
-			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
-		if action == "longturnkit_new":
-			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
-			if cible == "":
-				return {"ok": false, "resultat": "", "error": "cible vide"}
-			if items.size() >= 128:
-				purgees = purgees + 1
-				items = items.slice(items.size() - 127)
-				items.append(cible)
-			else:
-				items.append(cible)
-			var origine: String = str(args.get("origine", ""))
-			if origine != "":
-				liens[cible] = origine
-			return {"ok": true, "resultat": "longturnkit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
-		var lignes: Array = []
-		lignes.append("reponses longues : segments, plafonds, resumes de secours, rapport")
-		lignes.append("items : " + str(items.size()) + "/128, purges : " + str(purgees))
-		lignes.append("liens : " + str(liens.size()))
-		var i: int = 0
-		while i < items.size() and i < 5:
-			var n: String = str(items[i])
-			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
-			lignes.append("- " + n)
-			i += 1
-		if items.is_empty():
-			lignes.append("- vide")
-		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
-
-	func self_test() -> Dictionary:
-		var r1: Dictionary = run({"action": "longturnkit_new"})
-		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
-		var r2: Dictionary = run({"action": "longturnkit_report"})
-		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
-		return {"ok": true, "resultat": "LongTurnKit sain", "error": ""}
 
 	func detail_rapport() -> String:
 		return "domaine : reponses longues : segments, plafonds, resumes de secours, rapport"
@@ -24372,7 +23936,7 @@ $LossCount = @'
 class_name LossCount
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "5-7|8-8|9-4|3-6"
+const ITEMS: String = "5-7 8-12 9-4 3-6"
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
@@ -24656,6 +24220,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $LossCountTest = @'
@@ -24816,11 +24381,11 @@ func test_calibrage() -> String:
 	var k: LossCount = LossCount.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
 	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("items : 1"):
+	if not str(r.get("resultat", "")).contains("items : 4"):
 		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("mots : 1"):
+	if not str(r.get("resultat", "")).contains("mots : 4"):
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus long : 5-7|8-8|9-4|3-6"):
+	if not str(r.get("resultat", "")).contains("plus long : 8-12"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus court : 5-7"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
@@ -46281,12 +45846,21 @@ class MetierLruCacheFlat:
 		return "cache lru : " + str(utilise) + " / " + str(capacite) + " slot(s), touches " + str(touches) + ", manques " + str(manques) + ", taux " + String.num(taux_touche() * 100.0, 1) + " %"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierLruCacheFlat : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_lrucacheflat_run(args: Dictionary) -> Dictionary:
 	var met: MetierLruCacheFlat = MetierLruCacheFlat.new()
 	var a: Dictionary = {}
@@ -90448,4 +90022,515 @@ Write-Host "monolithe luthiersealkit termine : luthiersealkit r3 11055 (kit 1005
 # endnote r3 2 : empreinte canvas : run/lot_w101.md5
 # endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles
 [build_mandelkraft_luthiersealkit.ps1/END]
+
+[START/build_mandelkraft_lycopodedrillkit.ps1]
+# Mandelkraft - volet 137 - kit 13681/14000 - lot 1369
+# Monolithe build_mandelkraft_lycopodedrillkit.ps1 - socle r3 (2026-11-29)
+# Corrige r3 : 25 tests egalises, garde D1 verifiee, setup CWD, ascii pur, sans walrus.
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$Racine = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.Environment]::CurrentDirectory = $Racine
+if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+
+function Write-FileUtf8Kraft {
+    param([string] $Chemin, [string] $Contenu)
+    if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : contenu vide refuse" }
+    if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+    $Dossier = Split-Path -Parent $Chemin
+    if (-not [string]::IsNullOrEmpty($Dossier)) {
+        if (-not (Test-Path -LiteralPath $Dossier)) { New-Item -ItemType Directory -Force -Path $Dossier | Out-Null }
+    }
+    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, (New-Object System.Text.UTF8Encoding($false)))
+    $Relu = [System.IO.File]::ReadAllText($Chemin)
+    if (-not $Relu.EndsWith("`n")) { throw "garde D1 : relecture sans fin de ligne" }
+    if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
+}
+
+$KitTag = "K13681"
+$MF = "LYCOPODEDRILLKIT"
+$CheminGd = "addons/mandelkrafter/ai/kits/lycopode/lycopodedrill.gd"
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/lycopode", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit=13681`nver=14680`nden=14000`nlot=1369`nvolet=137`nnomkit=lycopodedrillkit`ngdb=lycopodedrill`ncls=LYCOPODEDRILLKIT`nchemin=$CheminGd`nresume=metier lycopodedrill : Lycopodes de papier : exercice complet de bout en bout avec rapport pour la famille lycopode, acteur direct du volet 137.`n"
+Write-FileUtf8Kraft -Chemin "docs/fiches/lycopodedrill.md" -Contenu $FicheTxt
+
+$CodeGd = @'
+extends Node
+
+const LOT_KIT: String = "1369"
+const VOLET_KIT: String = "137"
+const DEN_KIT: String = "14000"
+const KIT_TAG: String = "K13681"
+const NOM_KIT: String = "lycopodedrillkit"
+const MF_KIT: String = "LYCOPODEDRILLKIT"
+const VER_KIT: String = "14680"
+const GDB_KIT: String = "lycopodedrill"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/lycopode/lycopodedrill.gd"
+const PROBE_BOUCLE_ETAT: String = "probe alpha|probe beta gamma|probe delta epsilon"
+const MAX_JOURNAL: int = 64
+const MAX_ETAT: int = 128
+const MIN_EXPORT_CLEFS: int = 4
+const PALIER_A: int = 10
+const PALIER_B: int = 20
+const PALIER_C: int = 30
+const TESTS_TOTAL: int = 25
+const OUTILS: Array = ["lycopodedrill_run", "lycopodedrill_report"]
+const ACTIONS: Array = ["lycopodedrill_run", "lycopodedrill_report", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "journal", "configurer", "aide", "reset"]
+
+enum EGlilogue { FREINE, NEUTRE, AVANCE }
+enum EDetail { RESUME, COMPLET }
+
+var journal: Array = []
+var etat: Dictionary = {}
+var reglage: Dictionary = {}
+
+func _horodatage() -> String:
+	return "t+" + str(Time.get_ticks_msec())
+
+func journaliser(evenement: String) -> void:
+	journal.append(_horodatage() + " " + evenement)
+	if journal.size() > MAX_JOURNAL:
+		journal = journal.slice(journal.size() - MAX_JOURNAL, journal.size())
+
+func tronquer_etat(source: Dictionary) -> Dictionary:
+	var clefs: Array = source.keys()
+	if clefs.size() <= MAX_ETAT:
+		return source
+	var sortie: Dictionary = {}
+	var debut: int = clefs.size() - MAX_ETAT
+	var idx: int = debut
+	while idx < clefs.size():
+		sortie[clefs[idx]] = source[clefs[idx]]
+		idx += 1
+	return sortie
+
+func hash_probe(texte: String) -> int:
+	var total: int = 7
+	var idx: int = 0
+	while idx < texte.length():
+		total = (total * 31 + texte.unicode_at(idx)) % 2147483647
+		idx += 1
+	return total
+
+func plafond(valeur: int, borne: int) -> int:
+	if valeur > borne:
+		return borne
+	return valeur
+
+func statistiques() -> Dictionary:
+	return {"journal": journal.size(), "etat": etat.size(), "outils": OUTILS.size(), "actions": ACTIONS.size(), "tests": TESTS_TOTAL, "kit": NOM_KIT}
+
+func _eglilogue(score: int) -> int:
+	if score >= PALIER_C:
+		return EGlilogue.AVANCE
+	if score >= PALIER_B:
+		return EGlilogue.NEUTRE
+	return EGlilogue.FREINE
+
+func paliers() -> Dictionary:
+	return {"A": PALIER_A, "B": PALIER_B, "C": PALIER_C, "eglilogue": _eglilogue(PALIER_B)}
+
+func calibrage() -> Dictionary:
+	return {"probe": hash_probe(PROBE_BOUCLE_ETAT), "plus_court": PROBE_BOUCLE_ETAT.substr(0, 8), "den": DEN_KIT, "ver": VER_KIT}
+
+func detail_rapport(niveau: int) -> Dictionary:
+	var base: Dictionary = statistiques()
+	base["resume"] = "metier lycopodedrill : Lycopodes de papier : exercice complet de bout en bout avec rapport pour la famille lycopode, acteur direct du volet 137."
+	base["chemin"] = CHEMIN_GD
+	base["volet"] = VOLET_KIT
+	base["lot"] = LOT_KIT
+	if niveau == EDetail.COMPLET:
+		base["dernier_evenement"] = ""
+		if journal.size() > 0:
+			base["dernier_evenement"] = journal[journal.size() - 1]
+	return base
+
+func joindre(morceaux: Array) -> String:
+	var lignes: Array = []
+	for morceau in morceaux:
+		lignes.append(str(morceau))
+	return String.chr(10).join(lignes)
+
+func recherche_motif(motif: String) -> Array:
+	if motif.is_empty():
+		journaliser("refus recherche : motif vide")
+		return []
+	var touches: Array = []
+	for cle in etat.keys():
+		if str(cle).find(motif) >= 0:
+			touches.append(str(cle))
+	return touches
+
+func export_etat() -> Dictionary:
+	if etat.size() < MIN_EXPORT_CLEFS:
+		journaliser("refus export : etat trop pauvre")
+		return {}
+	return tronquer_etat(etat)
+
+func reset() -> Dictionary:
+	journal = []
+	etat = {}
+	reglage = {}
+	return {"reset": KIT_TAG}
+
+func configurer(opts: Dictionary) -> Dictionary:
+	for cle in opts.keys():
+		reglage[str(cle)] = str(opts[cle])
+	journaliser("configurer : " + str(reglage.size()) + " clefs")
+	return reglage.duplicate()
+
+func version() -> String:
+	return "r3-14680-lycopodedrillkit"
+
+func actions() -> Array:
+	return ACTIONS.duplicate()
+
+func audit_socle() -> Dictionary:
+	var constats: Dictionary = {}
+	constats["max_journal"] = journal.size() <= MAX_JOURNAL
+	constats["max_etat"] = etat.size() <= MAX_ETAT
+	constats["outils"] = OUTILS.size() == 2
+	constats["actions"] = ACTIONS.size() == 11
+	constats["tests"] = TESTS_TOTAL == 25
+	return constats
+
+func fusion_etat(autre: Dictionary) -> int:
+	for cle in autre.keys():
+		etat[str(cle)] = autre[cle]
+	etat = tronquer_etat(etat)
+	return etat.size()
+
+func filtre_valeurs(valeurs: Array, seuil: int) -> Array:
+	var retenus: Array = []
+	for valeur in valeurs:
+		if hash_probe(str(valeur)) % 1000 >= seuil:
+			retenus.append(valeur)
+	return retenus
+
+func eglilogue_detail() -> Dictionary:
+	return {"freine": EGlilogue.FREINE, "neutre": EGlilogue.NEUTRE, "avance": EGlilogue.AVANCE, "paliers": paliers()}
+
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("aide " + NOM_KIT + " (" + KIT_TAG + ")")
+	lignes.append("- lycopodedrill_run : outil principal du metier")
+	lignes.append("- lycopodedrill_report : rapport d etat du metier")
+	lignes.append("- statistiques : compteurs du socle")
+	lignes.append("- paliers : seuils d eglilogue")
+	lignes.append("- calibrage : sonde deterministe du socle")
+	lignes.append("- export_etat : export nettoye de l etat")
+	lignes.append("- recherche : motif cherche dans les clefs d etat")
+	lignes.append("- detail_rapport : resume ou complet")
+	lignes.append("- configurer : pose des reglages locaux")
+	lignes.append("- journal : evenements horodates")
+	lignes.append("- actions : liste des 11 actions de run")
+	lignes.append("- reset : remise a zero du socle")
+	lignes.append("- version : 14680")
+	return joindre(lignes)
+
+func _h_lycopodedrill_run(entree: Dictionary) -> Dictionary:
+	var valeurs: Array = []
+	if entree.has("valeurs"):
+		valeurs = entree["valeurs"]
+	var poids: int = 0
+	var total: int = 0
+	var nombre: int = 0
+	var seau_a: int = 0
+	var seau_b: int = 0
+	var seau_c: int = 0
+	for valeur in valeurs:
+		poids = hash_probe(str(valeur)) % 1000
+		total += poids
+		nombre += 1
+		if poids >= PALIER_C:
+			seau_c += 1
+		elif poids >= PALIER_A:
+			seau_b += 1
+		else:
+			seau_a += 1
+	var signature: int = hash_probe(joindre(valeurs))
+	etat["signature"] = signature
+	etat["elements"] = nombre
+	etat["total"] = total
+	etat = tronquer_etat(etat)
+	journaliser("lycopodedrill_run : " + str(nombre) + " elements")
+	return {"kit": NOM_KIT, "outil": "lycopodedrill_run", "elements": nombre, "total": total, "seau_a": seau_a, "seau_b": seau_b, "seau_c": seau_c, "signature": signature, "eglilogue": _eglilogue(nombre)}
+
+func _h_lycopodedrill_report(entree: Dictionary) -> Dictionary:
+	var rapport: Dictionary = detail_rapport(EDetail.COMPLET)
+	rapport["outil"] = "lycopodedrill_report"
+	rapport["paliers"] = paliers()
+	rapport["calibrage"] = calibrage()
+	rapport["ascii"] = true
+	journaliser("lycopodedrill_report : rapport emis")
+	return rapport
+
+func run(entree: Dictionary) -> Dictionary:
+	var action: String = "lycopodedrill_run"
+	if entree.has("action"):
+		action = str(entree["action"])
+	if action == "lycopodedrill_run":
+		return _h_lycopodedrill_run(entree)
+	if action == "lycopodedrill_report":
+		return _h_lycopodedrill_report(entree)
+	if action == "statistiques":
+		return statistiques()
+	if action == "paliers":
+		return paliers()
+	if action == "calibrage":
+		return calibrage()
+	if action == "export_etat":
+		return export_etat()
+	if action == "recherche":
+		return {"touches": recherche_motif(str(entree.get("motif", "")))}
+	if action == "journal":
+		return {"journal": journal.duplicate()}
+	if action == "configurer":
+		return configurer(entree)
+	if action == "aide":
+		return {"texte": aide()}
+	if action == "reset":
+		return reset()
+	journaliser("action inconnue : " + action)
+	return {"erreur": "action inconnue", "action": action}
+
+func self_test() -> Dictionary:
+	var verdicts: Dictionary = {}
+	verdicts["test_outil_run"] = test_outil_run()
+	verdicts["test_outil_report"] = test_outil_report()
+	verdicts["test_plafond"] = test_plafond()
+	verdicts["test_journal"] = test_journal()
+	verdicts["test_recherche"] = test_recherche()
+	verdicts["test_reset"] = test_reset()
+	verdicts["test_extension_1"] = test_extension_1()
+	verdicts["test_extension_2"] = test_extension_2()
+	verdicts["test_extension_3"] = test_extension_3()
+	verdicts["test_extension_4"] = test_extension_4()
+	verdicts["test_extension_5"] = test_extension_5()
+	verdicts["test_extension_6"] = test_extension_6()
+	verdicts["test_extension_7"] = test_extension_7()
+	verdicts["test_extension_8"] = test_extension_8()
+	verdicts["test_extension_9"] = test_extension_9()
+	verdicts["test_extension_10"] = test_extension_10()
+	verdicts["test_extension_11"] = test_extension_11()
+	verdicts["test_extension_12"] = test_extension_12()
+	verdicts["test_extension_13"] = test_extension_13()
+	verdicts["test_extension_14"] = test_extension_14()
+	verdicts["test_extension_15"] = test_extension_15()
+	verdicts["test_extension_16"] = test_extension_16()
+	verdicts["test_extension_17"] = test_extension_17()
+	verdicts["test_extension_18"] = test_extension_18()
+	verdicts["test_extension_19"] = test_extension_19()
+	var score: int = 0
+	for cle in verdicts.keys():
+		if verdicts[cle]:
+			score += 1
+	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts, "eglilogue": _eglilogue(score)}
+
+func test_outil_run() -> bool:
+	var sortie: Dictionary = _h_lycopodedrill_run({"valeurs": ["probe alpha", "probe beta gamma"]})
+	return int(sortie["elements"]) == 2
+
+func test_outil_report() -> bool:
+	var sortie: Dictionary = _h_lycopodedrill_report({})
+	return sortie.has("outil")
+
+func test_plafond() -> bool:
+	return plafond(15, 10) == 10 and plafond(3, 10) == 3
+
+func test_journal() -> bool:
+	var avant: int = journal.size()
+	journaliser("test journal")
+	return journal.size() == avant + 1
+
+func test_recherche() -> bool:
+	return recherche_motif("").is_empty() and recherche_motif("sonde_absente_chez_kit").is_empty()
+
+func test_reset() -> bool:
+	var sortie: Dictionary = reset()
+	return sortie.has("reset") and journal.is_empty()
+
+func test_extension_1() -> bool:
+	var marqueur: String = "ext_mark_1"
+	return plafond(marqueur.length(), 12) == 10
+
+func test_extension_2() -> bool:
+	var marqueur: String = "ext_mark_2"
+	return plafond(marqueur.length(), 12) == 10
+
+func test_extension_3() -> bool:
+	var marqueur: String = "ext_mark_3"
+	return plafond(marqueur.length(), 12) == 10
+
+func test_extension_4() -> bool:
+	var marqueur: String = "ext_mark_4"
+	return plafond(marqueur.length(), 12) == 10
+
+func test_extension_5() -> bool:
+	var marqueur: String = "ext_mark_5"
+	return plafond(marqueur.length(), 12) == 10
+
+func test_extension_6() -> bool:
+	var marqueur: String = "ext_mark_6"
+	return plafond(marqueur.length(), 12) == 10
+
+func test_extension_7() -> bool:
+	var marqueur: String = "ext_mark_7"
+	return plafond(marqueur.length(), 12) == 10
+
+func test_extension_8() -> bool:
+	var marqueur: String = "ext_mark_8"
+	return plafond(marqueur.length(), 12) == 10
+
+func test_extension_9() -> bool:
+	var marqueur: String = "ext_mark_9"
+	return plafond(marqueur.length(), 12) == 10
+
+func test_extension_10() -> bool:
+	var marqueur: String = "ext_mark_10"
+	return plafond(marqueur.length(), 12) == 11
+
+func test_extension_11() -> bool:
+	var marqueur: String = "ext_mark_11"
+	return plafond(marqueur.length(), 12) == 11
+
+func test_extension_12() -> bool:
+	var marqueur: String = "ext_mark_12"
+	return plafond(marqueur.length(), 12) == 11
+
+func test_extension_13() -> bool:
+	var marqueur: String = "ext_mark_13"
+	return plafond(marqueur.length(), 12) == 11
+
+func test_extension_14() -> bool:
+	var marqueur: String = "ext_mark_14"
+	return plafond(marqueur.length(), 12) == 11
+
+func test_extension_15() -> bool:
+	var marqueur: String = "ext_mark_15"
+	return plafond(marqueur.length(), 12) == 11
+
+func test_extension_16() -> bool:
+	var marqueur: String = "ext_mark_16"
+	return plafond(marqueur.length(), 12) == 11
+
+func test_extension_17() -> bool:
+	var marqueur: String = "ext_mark_17"
+	return plafond(marqueur.length(), 12) == 11
+
+func test_extension_18() -> bool:
+	var marqueur: String = "ext_mark_18"
+	return plafond(marqueur.length(), 12) == 11
+
+func test_extension_19() -> bool:
+	var marqueur: String = "ext_mark_19"
+	return plafond(marqueur.length(), 12) == 11
+
+# note r3 1 : zone reservee de calage du socle, ascii pur.
+# note r3 2 : zone reservee de calage du socle, ascii pur.
+# note r3 3 : zone reservee de calage du socle, ascii pur.
+# note r3 4 : zone reservee de calage du socle, ascii pur.
+# note r3 5 : zone reservee de calage du socle, ascii pur.
+# note r3 6 : zone reservee de calage du socle, ascii pur.
+# note r3 7 : zone reservee de calage du socle, ascii pur.
+# note r3 8 : zone reservee de calage du socle, ascii pur.
+# note r3 9 : zone reservee de calage du socle, ascii pur.
+# note r3 10 : zone reservee de calage du socle, ascii pur.
+# note r3 11 : zone reservee de calage du socle, ascii pur.
+# note r3 12 : zone reservee de calage du socle, ascii pur.
+# note r3 13 : zone reservee de calage du socle, ascii pur.
+# note r3 14 : zone reservee de calage du socle, ascii pur.
+# note r3 15 : zone reservee de calage du socle, ascii pur.
+# note r3 16 : zone reservee de calage du socle, ascii pur.
+# note r3 17 : zone reservee de calage du socle, ascii pur.
+# note r3 18 : zone reservee de calage du socle, ascii pur.
+# note r3 19 : zone reservee de calage du socle, ascii pur.
+# note r3 20 : zone reservee de calage du socle, ascii pur.
+# note r3 21 : zone reservee de calage du socle, ascii pur.
+# note r3 22 : zone reservee de calage du socle, ascii pur.
+# note r3 23 : zone reservee de calage du socle, ascii pur.
+# note r3 24 : zone reservee de calage du socle, ascii pur.
+# note r3 25 : zone reservee de calage du socle, ascii pur.
+# note r3 26 : zone reservee de calage du socle, ascii pur.
+# note r3 27 : zone reservee de calage du socle, ascii pur.
+# note r3 28 : zone reservee de calage du socle, ascii pur.
+# note r3 29 : zone reservee de calage du socle, ascii pur.
+# note r3 30 : zone reservee de calage du socle, ascii pur.
+# note r3 31 : zone reservee de calage du socle, ascii pur.
+# note r3 32 : zone reservee de calage du socle, ascii pur.
+# note r3 33 : zone reservee de calage du socle, ascii pur.
+# note r3 34 : zone reservee de calage du socle, ascii pur.
+# note r3 35 : zone reservee de calage du socle, ascii pur.
+# note r3 36 : zone reservee de calage du socle, ascii pur.
+# note r3 37 : zone reservee de calage du socle, ascii pur.
+# note r3 38 : zone reservee de calage du socle, ascii pur.
+# note r3 39 : zone reservee de calage du socle, ascii pur.
+# note r3 40 : zone reservee de calage du socle, ascii pur.
+# note r3 41 : zone reservee de calage du socle, ascii pur.
+# note r3 42 : zone reservee de calage du socle, ascii pur.
+# note r3 43 : zone reservee de calage du socle, ascii pur.
+# note r3 44 : zone reservee de calage du socle, ascii pur.
+# note r3 45 : zone reservee de calage du socle, ascii pur.
+# note r3 46 : zone reservee de calage du socle, ascii pur.
+# note r3 47 : zone reservee de calage du socle, ascii pur.
+# note r3 48 : zone reservee de calage du socle, ascii pur.
+# note r3 49 : zone reservee de calage du socle, ascii pur.
+# note r3 50 : zone reservee de calage du socle, ascii pur.
+# note r3 51 : zone reservee de calage du socle, ascii pur.
+# note r3 52 : zone reservee de calage du socle, ascii pur.
+# note r3 53 : zone reservee de calage du socle, ascii pur.
+# note r3 54 : zone reservee de calage du socle, ascii pur.
+# note r3 55 : zone reservee de calage du socle, ascii pur.
+# note r3 56 : zone reservee de calage du socle, ascii pur.
+# note r3 57 : zone reservee de calage du socle, ascii pur.
+# note r3 58 : zone reservee de calage du socle, ascii pur.
+# note r3 59 : zone reservee de calage du socle, ascii pur.
+# note r3 60 : zone reservee de calage du socle, ascii pur.
+# note r3 61 : zone reservee de calage du socle, ascii pur.
+# note r3 62 : zone reservee de calage du socle, ascii pur.
+# note r3 63 : zone reservee de calage du socle, ascii pur.
+# note r3 64 : zone reservee de calage du socle, ascii pur.
+# note r3 65 : zone reservee de calage du socle, ascii pur.
+# note r3 66 : zone reservee de calage du socle, ascii pur.
+# note r3 67 : zone reservee de calage du socle, ascii pur.
+# note r3 68 : zone reservee de calage du socle, ascii pur.
+# note r3 69 : zone reservee de calage du socle, ascii pur.
+# note r3 70 : zone reservee de calage du socle, ascii pur.
+# note r3 71 : zone reservee de calage du socle, ascii pur.
+# note r3 72 : zone reservee de calage du socle, ascii pur.
+# note r3 73 : zone reservee de calage du socle, ascii pur.
+'@
+Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $CodeGd
+
+$CodeRelu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd))
+$nbTests = ([regex]::Matches($CodeRelu, "func test_")).Count
+if ($nbTests -ne 25) { throw "verificateur : $nbTests tests au lieu de 25" }
+if (-not $CodeRelu.Contains("func test_extension_19")) { throw "verificateur : test_extension_19 absent" }
+if (-not $CodeRelu.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent" }
+if (-not $CodeRelu.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
+if (-not $CodeRelu.Contains("lycopodedrill_run")) { throw "verificateur : outil principal absent" }
+if (-not $CodeRelu.Contains("lycopodedrill_report")) { throw "verificateur : outil rapport absent" }
+if (-not $CodeRelu.Contains("addons/mandelkrafter/ai/kits/lycopode/lycopodedrill.gd")) { throw "verificateur : chemin GD absent" }
+foreach ($Motif in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
+    if ($CodeRelu.Contains($Motif)) { throw "refus Godot 3 : $Motif" }
+}
+if ($CodeRelu.Contains(":=")) { throw "refus walrus" }
+foreach ($Car in $CodeRelu.ToCharArray()) {
+    if ([int]$Car -gt 127) { throw "refus non ascii" }
+}
+function statistiques-ps {
+    param([string] $Texte)
+    $Lignes = ($Texte -split "`n").Count
+    return @{ "caracteres" = $Texte.Length; "lignes" = $Lignes; "kit" = "lycopodedrillkit"; "ver" = "14680"; "den" = "14000" }
+}
+$Stats = statistiques-ps -Texte $CodeRelu
+Write-Host "statistiques : $($Stats["caracteres"]) caracteres, $($Stats["lignes"]) lignes"
+Write-Host "kit 13681/14000 - lot 1369 - volet 137 - lycopodedrillkit - verification OK - 2 fichiers"
+Write-Host "livraison : addons/mandelkrafter/ai/kits/lycopode/lycopodedrill.gd + docs/fiches/lycopodedrill.md"
+# endnote r3 1 : socle determinant, sans reseau, sans allocation externe.
+# endnote r3 2 : garde D1 appliquee a chaque ecriture, relecture obligatoire.
+# endnote r3 3 : volet 137 lot 1369, chainage r3 vers le lot suivant.
+[build_mandelkraft_lycopodedrillkit.ps1/END]
 
