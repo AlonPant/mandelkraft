@@ -38,161 +38,161 @@ build_mandelkraft_toolgraphkit.ps1 : lignes 13818 a 14159
 build_mandelkraft_toolinspectkit.ps1 : lignes 14161 a 14507
 build_mandelkraft_toolperfkit.ps1 : lignes 14509 a 14851
 build_mandelkraft_toolresultkit.ps1 : lignes 14853 a 15184
-build_mandelkraft_toolrouterkit.ps1 : lignes 15186 a 15423
-build_mandelkraft_toolseqkit.ps1 : lignes 15425 a 16319
-build_mandelkraft_tooltipdeckkit.ps1 : lignes 16321 a 17566
-build_mandelkraft_toolversionkit.ps1 : lignes 17568 a 17921
-build_mandelkraft_topiaire_topiairedrillkit.ps1 : lignes 17923 a 18431
-build_mandelkraft_topiaire_topiairefoldkit.ps1 : lignes 18433 a 18941
-build_mandelkraft_topiaire_topiairegatekit.ps1 : lignes 18943 a 19451
-build_mandelkraft_topiaire_topiaireguardkit.ps1 : lignes 19453 a 19961
-build_mandelkraft_topiaire_topiaireledgerkit.ps1 : lignes 19963 a 20471
-build_mandelkraft_topiaire_topiairelogkit.ps1 : lignes 20473 a 20981
-build_mandelkraft_topiaire_topiairemarkkit.ps1 : lignes 20983 a 21491
-build_mandelkraft_topiaire_topiairepickkit.ps1 : lignes 21493 a 22001
-build_mandelkraft_topiaire_topiaireplankkit.ps1 : lignes 22003 a 22511
-build_mandelkraft_topiaire_topiairesealkit.ps1 : lignes 22513 a 23021
-build_mandelkraft_topinambourdrillkit.ps1 : lignes 23023 a 23535
-build_mandelkraft_topinambourfoldkit.ps1 : lignes 23537 a 24049
-build_mandelkraft_topinambourgatekit.ps1 : lignes 24051 a 24563
-build_mandelkraft_topinambourguardkit.ps1 : lignes 24565 a 25077
-build_mandelkraft_topinambourledgerkit.ps1 : lignes 25079 a 25591
-build_mandelkraft_topinambourlogkit.ps1 : lignes 25593 a 26105
-build_mandelkraft_topinambourmarkkit.ps1 : lignes 26107 a 26619
-build_mandelkraft_topinambourpickkit.ps1 : lignes 26621 a 27133
-build_mandelkraft_topinambourplankkit.ps1 : lignes 27135 a 27647
-build_mandelkraft_topinamboursealkit.ps1 : lignes 27649 a 28161
-build_mandelkraft_topodrillkit.ps1 : lignes 28163 a 28599
-build_mandelkraft_topofoldkit.ps1 : lignes 28601 a 29037
-build_mandelkraft_topogatekit.ps1 : lignes 29039 a 29475
-build_mandelkraft_topoguardkit.ps1 : lignes 29477 a 29913
-build_mandelkraft_topoledgerkit.ps1 : lignes 29915 a 30351
-build_mandelkraft_topologkit.ps1 : lignes 30353 a 30789
-build_mandelkraft_topomarkkit.ps1 : lignes 30791 a 31227
-build_mandelkraft_topopickkit.ps1 : lignes 31229 a 31665
-build_mandelkraft_topoplankkit.ps1 : lignes 31667 a 32103
-build_mandelkraft_toposealkit.ps1 : lignes 32105 a 32541
-build_mandelkraft_torchedrillkit.ps1 : lignes 32543 a 32979
-build_mandelkraft_torchefoldkit.ps1 : lignes 32981 a 33417
-build_mandelkraft_torchegatekit.ps1 : lignes 33419 a 33855
-build_mandelkraft_torcheguardkit.ps1 : lignes 33857 a 34293
-build_mandelkraft_torcheledgerkit.ps1 : lignes 34295 a 34731
-build_mandelkraft_torchelogkit.ps1 : lignes 34733 a 35169
-build_mandelkraft_torchemarkkit.ps1 : lignes 35171 a 35607
-build_mandelkraft_torchepickkit.ps1 : lignes 35609 a 36045
-build_mandelkraft_torcheplankkit.ps1 : lignes 36047 a 36483
-build_mandelkraft_torchesealkit.ps1 : lignes 36485 a 36921
-build_mandelkraft_torchon_torchondrillkit.ps1 : lignes 36923 a 37431
-build_mandelkraft_torchon_torchonfoldkit.ps1 : lignes 37433 a 37941
-build_mandelkraft_torchon_torchongatekit.ps1 : lignes 37943 a 38451
-build_mandelkraft_torchon_torchonguardkit.ps1 : lignes 38453 a 38961
-build_mandelkraft_torchon_torchonledgerkit.ps1 : lignes 38963 a 39471
-build_mandelkraft_torchon_torchonlogkit.ps1 : lignes 39473 a 39981
-build_mandelkraft_torchon_torchonmarkkit.ps1 : lignes 39983 a 40491
-build_mandelkraft_torchon_torchonpickkit.ps1 : lignes 40493 a 41001
-build_mandelkraft_torchon_torchonplankkit.ps1 : lignes 41003 a 41511
-build_mandelkraft_torchon_torchonsealkit.ps1 : lignes 41513 a 42021
-build_mandelkraft_torchondrillkit.ps1 : lignes 42023 a 42459
-build_mandelkraft_torchonfoldkit.ps1 : lignes 42461 a 42897
-build_mandelkraft_torchongatekit.ps1 : lignes 42899 a 43335
-build_mandelkraft_torchonguardkit.ps1 : lignes 43337 a 43773
-build_mandelkraft_torchonledgerkit.ps1 : lignes 43775 a 44211
-build_mandelkraft_torchonlogkit.ps1 : lignes 44213 a 44649
-build_mandelkraft_torchonmarkkit.ps1 : lignes 44651 a 45087
-build_mandelkraft_torchonpickkit.ps1 : lignes 45089 a 45525
-build_mandelkraft_torchonplankkit.ps1 : lignes 45527 a 45963
-build_mandelkraft_torchonsealkit.ps1 : lignes 45965 a 46401
-build_mandelkraft_torcoldrillkit.ps1 : lignes 46403 a 46915
-build_mandelkraft_torcolfoldkit.ps1 : lignes 46917 a 47429
-build_mandelkraft_torcolgatekit.ps1 : lignes 47431 a 47943
-build_mandelkraft_torcolguardkit.ps1 : lignes 47945 a 48457
-build_mandelkraft_torcolledgerkit.ps1 : lignes 48459 a 48971
-build_mandelkraft_torcollogkit.ps1 : lignes 48973 a 49485
-build_mandelkraft_torcolmarkkit.ps1 : lignes 49487 a 49999
-build_mandelkraft_torcolpickkit.ps1 : lignes 50001 a 50513
-build_mandelkraft_torcolplankkit.ps1 : lignes 50515 a 51027
-build_mandelkraft_torcolsealkit.ps1 : lignes 51029 a 51541
-build_mandelkraft_torpilledrillkit.ps1 : lignes 51543 a 51979
-build_mandelkraft_torpillefoldkit.ps1 : lignes 51981 a 52417
-build_mandelkraft_torpillegatekit.ps1 : lignes 52419 a 52855
-build_mandelkraft_torpilleguardkit.ps1 : lignes 52857 a 53293
-build_mandelkraft_torpilleledgerkit.ps1 : lignes 53295 a 53731
-build_mandelkraft_torpillelogkit.ps1 : lignes 53733 a 54169
-build_mandelkraft_torpillemarkkit.ps1 : lignes 54171 a 54607
-build_mandelkraft_torpillepickkit.ps1 : lignes 54609 a 55045
-build_mandelkraft_torpilleplankkit.ps1 : lignes 55047 a 55483
-build_mandelkraft_torpillesealkit.ps1 : lignes 55485 a 55921
-build_mandelkraft_torrent_torrentdrillkit.ps1 : lignes 55923 a 56431
-build_mandelkraft_torrent_torrentfoldkit.ps1 : lignes 56433 a 56941
-build_mandelkraft_torrent_torrentgatekit.ps1 : lignes 56943 a 57451
-build_mandelkraft_torrent_torrentguardkit.ps1 : lignes 57453 a 57961
-build_mandelkraft_torrent_torrentledgerkit.ps1 : lignes 57963 a 58471
-build_mandelkraft_torrent_torrentlogkit.ps1 : lignes 58473 a 58981
-build_mandelkraft_torrent_torrentmarkkit.ps1 : lignes 58983 a 59491
-build_mandelkraft_torrent_torrentpickkit.ps1 : lignes 59493 a 60001
-build_mandelkraft_torrent_torrentplankkit.ps1 : lignes 60003 a 60511
-build_mandelkraft_torrent_torrentsealkit.ps1 : lignes 60513 a 61021
-build_mandelkraft_torsadedrillkit.ps1 : lignes 61023 a 61459
-build_mandelkraft_torsadefoldkit.ps1 : lignes 61461 a 61897
-build_mandelkraft_torsadegatekit.ps1 : lignes 61899 a 62335
-build_mandelkraft_torsadeguardkit.ps1 : lignes 62337 a 62773
-build_mandelkraft_torsadeledgerkit.ps1 : lignes 62775 a 63211
-build_mandelkraft_torsadelogkit.ps1 : lignes 63213 a 63649
-build_mandelkraft_torsademarkkit.ps1 : lignes 63651 a 64087
-build_mandelkraft_torsadepickkit.ps1 : lignes 64089 a 64525
-build_mandelkraft_torsadeplankkit.ps1 : lignes 64527 a 64963
-build_mandelkraft_torsadesealkit.ps1 : lignes 64965 a 65401
-build_mandelkraft_tortue_tortuedrillkit.ps1 : lignes 65403 a 65911
-build_mandelkraft_tortue_tortuefoldkit.ps1 : lignes 65913 a 66421
-build_mandelkraft_tortue_tortuegatekit.ps1 : lignes 66423 a 66931
-build_mandelkraft_tortue_tortueguardkit.ps1 : lignes 66933 a 67441
-build_mandelkraft_tortue_tortueledgerkit.ps1 : lignes 67443 a 67951
-build_mandelkraft_tortue_tortuelogkit.ps1 : lignes 67953 a 68461
-build_mandelkraft_tortue_tortuemarkkit.ps1 : lignes 68463 a 68971
-build_mandelkraft_tortue_tortuepickkit.ps1 : lignes 68973 a 69481
-build_mandelkraft_tortue_tortueplankkit.ps1 : lignes 69483 a 69991
-build_mandelkraft_tortue_tortuesealkit.ps1 : lignes 69993 a 70501
-build_mandelkraft_totalrowkit.ps1 : lignes 70503 a 71079
-build_mandelkraft_touche_touchedrillkit.ps1 : lignes 71081 a 71589
-build_mandelkraft_touche_toucheguardkit.ps1 : lignes 71591 a 72099
-build_mandelkraft_touche_toucheledgerkit.ps1 : lignes 72101 a 72609
-build_mandelkraft_touche_touchemarkkit.ps1 : lignes 72611 a 73119
-build_mandelkraft_touche_toucheplankkit.ps1 : lignes 73121 a 73629
-build_mandelkraft_touchgesturekit.ps1 : lignes 73631 a 74024
-build_mandelkraft_touchmapkit.ps1 : lignes 74026 a 74419
-build_mandelkraft_touchtargetkit.ps1 : lignes 74421 a 75283
-build_mandelkraft_toupillerdrillkit.ps1 : lignes 75285 a 75797
-build_mandelkraft_toupillerfoldkit.ps1 : lignes 75799 a 76311
-build_mandelkraft_toupillergatekit.ps1 : lignes 76313 a 76825
-build_mandelkraft_toupillerguardkit.ps1 : lignes 76827 a 77339
-build_mandelkraft_toupillerledgerkit.ps1 : lignes 77341 a 77853
-build_mandelkraft_toupillerlogkit.ps1 : lignes 77855 a 78367
-build_mandelkraft_toupillermarkkit.ps1 : lignes 78369 a 78881
-build_mandelkraft_toupillerpickkit.ps1 : lignes 78883 a 79395
-build_mandelkraft_toupillerplankkit.ps1 : lignes 79397 a 79909
-build_mandelkraft_toupillersealkit.ps1 : lignes 79911 a 80423
-build_mandelkraft_tournevisdrillkit.ps1 : lignes 80425 a 80937
-build_mandelkraft_tournevisfoldkit.ps1 : lignes 80939 a 81451
-build_mandelkraft_tournevisgatekit.ps1 : lignes 81453 a 81965
-build_mandelkraft_tournevisguardkit.ps1 : lignes 81967 a 82479
-build_mandelkraft_tournevisledgerkit.ps1 : lignes 82481 a 82993
-build_mandelkraft_tournevislogkit.ps1 : lignes 82995 a 83507
-build_mandelkraft_tournevismarkkit.ps1 : lignes 83509 a 84021
-build_mandelkraft_tournevispickkit.ps1 : lignes 84023 a 84535
-build_mandelkraft_tournevisplankkit.ps1 : lignes 84537 a 85049
-build_mandelkraft_tournevissealkit.ps1 : lignes 85051 a 85563
-build_mandelkraft_towpathdrillkit.ps1 : lignes 85565 a 86077
-build_mandelkraft_towpathfoldkit.ps1 : lignes 86079 a 86591
-build_mandelkraft_towpathgatekit.ps1 : lignes 86593 a 87105
-build_mandelkraft_towpathguardkit.ps1 : lignes 87107 a 87619
-build_mandelkraft_towpathledgerkit.ps1 : lignes 87621 a 88133
-build_mandelkraft_towpathlogkit.ps1 : lignes 88135 a 88647
-build_mandelkraft_towpathmarkkit.ps1 : lignes 88649 a 89161
-build_mandelkraft_towpathpickkit.ps1 : lignes 89163 a 89675
-build_mandelkraft_towpathplankkit.ps1 : lignes 89677 a 90189
-build_mandelkraft_towpathsealkit.ps1 : lignes 90191 a 90703
-build_mandelkraft_tpldrillkit.ps1 : lignes 90705 a 91569
-build_mandelkraft_tplversionkit.ps1 : lignes 91571 a 92417
+build_mandelkraft_toolrouterkit.ps1 : lignes 15186 a 15428
+build_mandelkraft_toolseqkit.ps1 : lignes 15430 a 16324
+build_mandelkraft_tooltipdeckkit.ps1 : lignes 16326 a 17571
+build_mandelkraft_toolversionkit.ps1 : lignes 17573 a 17926
+build_mandelkraft_topiaire_topiairedrillkit.ps1 : lignes 17928 a 18436
+build_mandelkraft_topiaire_topiairefoldkit.ps1 : lignes 18438 a 18946
+build_mandelkraft_topiaire_topiairegatekit.ps1 : lignes 18948 a 19456
+build_mandelkraft_topiaire_topiaireguardkit.ps1 : lignes 19458 a 19966
+build_mandelkraft_topiaire_topiaireledgerkit.ps1 : lignes 19968 a 20476
+build_mandelkraft_topiaire_topiairelogkit.ps1 : lignes 20478 a 20986
+build_mandelkraft_topiaire_topiairemarkkit.ps1 : lignes 20988 a 21496
+build_mandelkraft_topiaire_topiairepickkit.ps1 : lignes 21498 a 22006
+build_mandelkraft_topiaire_topiaireplankkit.ps1 : lignes 22008 a 22516
+build_mandelkraft_topiaire_topiairesealkit.ps1 : lignes 22518 a 23026
+build_mandelkraft_topinambourdrillkit.ps1 : lignes 23028 a 23540
+build_mandelkraft_topinambourfoldkit.ps1 : lignes 23542 a 24054
+build_mandelkraft_topinambourgatekit.ps1 : lignes 24056 a 24568
+build_mandelkraft_topinambourguardkit.ps1 : lignes 24570 a 25082
+build_mandelkraft_topinambourledgerkit.ps1 : lignes 25084 a 25596
+build_mandelkraft_topinambourlogkit.ps1 : lignes 25598 a 26110
+build_mandelkraft_topinambourmarkkit.ps1 : lignes 26112 a 26624
+build_mandelkraft_topinambourpickkit.ps1 : lignes 26626 a 27138
+build_mandelkraft_topinambourplankkit.ps1 : lignes 27140 a 27652
+build_mandelkraft_topinamboursealkit.ps1 : lignes 27654 a 28166
+build_mandelkraft_topodrillkit.ps1 : lignes 28168 a 28604
+build_mandelkraft_topofoldkit.ps1 : lignes 28606 a 29042
+build_mandelkraft_topogatekit.ps1 : lignes 29044 a 29480
+build_mandelkraft_topoguardkit.ps1 : lignes 29482 a 29918
+build_mandelkraft_topoledgerkit.ps1 : lignes 29920 a 30356
+build_mandelkraft_topologkit.ps1 : lignes 30358 a 30794
+build_mandelkraft_topomarkkit.ps1 : lignes 30796 a 31232
+build_mandelkraft_topopickkit.ps1 : lignes 31234 a 31670
+build_mandelkraft_topoplankkit.ps1 : lignes 31672 a 32108
+build_mandelkraft_toposealkit.ps1 : lignes 32110 a 32546
+build_mandelkraft_torchedrillkit.ps1 : lignes 32548 a 32984
+build_mandelkraft_torchefoldkit.ps1 : lignes 32986 a 33422
+build_mandelkraft_torchegatekit.ps1 : lignes 33424 a 33860
+build_mandelkraft_torcheguardkit.ps1 : lignes 33862 a 34298
+build_mandelkraft_torcheledgerkit.ps1 : lignes 34300 a 34736
+build_mandelkraft_torchelogkit.ps1 : lignes 34738 a 35174
+build_mandelkraft_torchemarkkit.ps1 : lignes 35176 a 35612
+build_mandelkraft_torchepickkit.ps1 : lignes 35614 a 36050
+build_mandelkraft_torcheplankkit.ps1 : lignes 36052 a 36488
+build_mandelkraft_torchesealkit.ps1 : lignes 36490 a 36926
+build_mandelkraft_torchon_torchondrillkit.ps1 : lignes 36928 a 37436
+build_mandelkraft_torchon_torchonfoldkit.ps1 : lignes 37438 a 37946
+build_mandelkraft_torchon_torchongatekit.ps1 : lignes 37948 a 38456
+build_mandelkraft_torchon_torchonguardkit.ps1 : lignes 38458 a 38966
+build_mandelkraft_torchon_torchonledgerkit.ps1 : lignes 38968 a 39476
+build_mandelkraft_torchon_torchonlogkit.ps1 : lignes 39478 a 39986
+build_mandelkraft_torchon_torchonmarkkit.ps1 : lignes 39988 a 40496
+build_mandelkraft_torchon_torchonpickkit.ps1 : lignes 40498 a 41006
+build_mandelkraft_torchon_torchonplankkit.ps1 : lignes 41008 a 41516
+build_mandelkraft_torchon_torchonsealkit.ps1 : lignes 41518 a 42026
+build_mandelkraft_torchondrillkit.ps1 : lignes 42028 a 42464
+build_mandelkraft_torchonfoldkit.ps1 : lignes 42466 a 42902
+build_mandelkraft_torchongatekit.ps1 : lignes 42904 a 43340
+build_mandelkraft_torchonguardkit.ps1 : lignes 43342 a 43778
+build_mandelkraft_torchonledgerkit.ps1 : lignes 43780 a 44216
+build_mandelkraft_torchonlogkit.ps1 : lignes 44218 a 44654
+build_mandelkraft_torchonmarkkit.ps1 : lignes 44656 a 45092
+build_mandelkraft_torchonpickkit.ps1 : lignes 45094 a 45530
+build_mandelkraft_torchonplankkit.ps1 : lignes 45532 a 45968
+build_mandelkraft_torchonsealkit.ps1 : lignes 45970 a 46406
+build_mandelkraft_torcoldrillkit.ps1 : lignes 46408 a 46920
+build_mandelkraft_torcolfoldkit.ps1 : lignes 46922 a 47434
+build_mandelkraft_torcolgatekit.ps1 : lignes 47436 a 47948
+build_mandelkraft_torcolguardkit.ps1 : lignes 47950 a 48462
+build_mandelkraft_torcolledgerkit.ps1 : lignes 48464 a 48976
+build_mandelkraft_torcollogkit.ps1 : lignes 48978 a 49490
+build_mandelkraft_torcolmarkkit.ps1 : lignes 49492 a 50004
+build_mandelkraft_torcolpickkit.ps1 : lignes 50006 a 50518
+build_mandelkraft_torcolplankkit.ps1 : lignes 50520 a 51032
+build_mandelkraft_torcolsealkit.ps1 : lignes 51034 a 51546
+build_mandelkraft_torpilledrillkit.ps1 : lignes 51548 a 51984
+build_mandelkraft_torpillefoldkit.ps1 : lignes 51986 a 52422
+build_mandelkraft_torpillegatekit.ps1 : lignes 52424 a 52860
+build_mandelkraft_torpilleguardkit.ps1 : lignes 52862 a 53298
+build_mandelkraft_torpilleledgerkit.ps1 : lignes 53300 a 53736
+build_mandelkraft_torpillelogkit.ps1 : lignes 53738 a 54174
+build_mandelkraft_torpillemarkkit.ps1 : lignes 54176 a 54612
+build_mandelkraft_torpillepickkit.ps1 : lignes 54614 a 55050
+build_mandelkraft_torpilleplankkit.ps1 : lignes 55052 a 55488
+build_mandelkraft_torpillesealkit.ps1 : lignes 55490 a 55926
+build_mandelkraft_torrent_torrentdrillkit.ps1 : lignes 55928 a 56436
+build_mandelkraft_torrent_torrentfoldkit.ps1 : lignes 56438 a 56946
+build_mandelkraft_torrent_torrentgatekit.ps1 : lignes 56948 a 57456
+build_mandelkraft_torrent_torrentguardkit.ps1 : lignes 57458 a 57966
+build_mandelkraft_torrent_torrentledgerkit.ps1 : lignes 57968 a 58476
+build_mandelkraft_torrent_torrentlogkit.ps1 : lignes 58478 a 58986
+build_mandelkraft_torrent_torrentmarkkit.ps1 : lignes 58988 a 59496
+build_mandelkraft_torrent_torrentpickkit.ps1 : lignes 59498 a 60006
+build_mandelkraft_torrent_torrentplankkit.ps1 : lignes 60008 a 60516
+build_mandelkraft_torrent_torrentsealkit.ps1 : lignes 60518 a 61026
+build_mandelkraft_torsadedrillkit.ps1 : lignes 61028 a 61464
+build_mandelkraft_torsadefoldkit.ps1 : lignes 61466 a 61902
+build_mandelkraft_torsadegatekit.ps1 : lignes 61904 a 62340
+build_mandelkraft_torsadeguardkit.ps1 : lignes 62342 a 62778
+build_mandelkraft_torsadeledgerkit.ps1 : lignes 62780 a 63216
+build_mandelkraft_torsadelogkit.ps1 : lignes 63218 a 63654
+build_mandelkraft_torsademarkkit.ps1 : lignes 63656 a 64092
+build_mandelkraft_torsadepickkit.ps1 : lignes 64094 a 64530
+build_mandelkraft_torsadeplankkit.ps1 : lignes 64532 a 64968
+build_mandelkraft_torsadesealkit.ps1 : lignes 64970 a 65406
+build_mandelkraft_tortue_tortuedrillkit.ps1 : lignes 65408 a 65916
+build_mandelkraft_tortue_tortuefoldkit.ps1 : lignes 65918 a 66426
+build_mandelkraft_tortue_tortuegatekit.ps1 : lignes 66428 a 66936
+build_mandelkraft_tortue_tortueguardkit.ps1 : lignes 66938 a 67446
+build_mandelkraft_tortue_tortueledgerkit.ps1 : lignes 67448 a 67956
+build_mandelkraft_tortue_tortuelogkit.ps1 : lignes 67958 a 68466
+build_mandelkraft_tortue_tortuemarkkit.ps1 : lignes 68468 a 68976
+build_mandelkraft_tortue_tortuepickkit.ps1 : lignes 68978 a 69486
+build_mandelkraft_tortue_tortueplankkit.ps1 : lignes 69488 a 69996
+build_mandelkraft_tortue_tortuesealkit.ps1 : lignes 69998 a 70506
+build_mandelkraft_totalrowkit.ps1 : lignes 70508 a 71085
+build_mandelkraft_touche_touchedrillkit.ps1 : lignes 71087 a 71595
+build_mandelkraft_touche_toucheguardkit.ps1 : lignes 71597 a 72105
+build_mandelkraft_touche_toucheledgerkit.ps1 : lignes 72107 a 72615
+build_mandelkraft_touche_touchemarkkit.ps1 : lignes 72617 a 73125
+build_mandelkraft_touche_toucheplankkit.ps1 : lignes 73127 a 73635
+build_mandelkraft_touchgesturekit.ps1 : lignes 73637 a 74030
+build_mandelkraft_touchmapkit.ps1 : lignes 74032 a 74425
+build_mandelkraft_touchtargetkit.ps1 : lignes 74427 a 75289
+build_mandelkraft_toupillerdrillkit.ps1 : lignes 75291 a 75803
+build_mandelkraft_toupillerfoldkit.ps1 : lignes 75805 a 76317
+build_mandelkraft_toupillergatekit.ps1 : lignes 76319 a 76831
+build_mandelkraft_toupillerguardkit.ps1 : lignes 76833 a 77345
+build_mandelkraft_toupillerledgerkit.ps1 : lignes 77347 a 77859
+build_mandelkraft_toupillerlogkit.ps1 : lignes 77861 a 78373
+build_mandelkraft_toupillermarkkit.ps1 : lignes 78375 a 78887
+build_mandelkraft_toupillerpickkit.ps1 : lignes 78889 a 79401
+build_mandelkraft_toupillerplankkit.ps1 : lignes 79403 a 79915
+build_mandelkraft_toupillersealkit.ps1 : lignes 79917 a 80429
+build_mandelkraft_tournevisdrillkit.ps1 : lignes 80431 a 80943
+build_mandelkraft_tournevisfoldkit.ps1 : lignes 80945 a 81457
+build_mandelkraft_tournevisgatekit.ps1 : lignes 81459 a 81971
+build_mandelkraft_tournevisguardkit.ps1 : lignes 81973 a 82485
+build_mandelkraft_tournevisledgerkit.ps1 : lignes 82487 a 82999
+build_mandelkraft_tournevislogkit.ps1 : lignes 83001 a 83513
+build_mandelkraft_tournevismarkkit.ps1 : lignes 83515 a 84027
+build_mandelkraft_tournevispickkit.ps1 : lignes 84029 a 84541
+build_mandelkraft_tournevisplankkit.ps1 : lignes 84543 a 85055
+build_mandelkraft_tournevissealkit.ps1 : lignes 85057 a 85569
+build_mandelkraft_towpathdrillkit.ps1 : lignes 85571 a 86083
+build_mandelkraft_towpathfoldkit.ps1 : lignes 86085 a 86597
+build_mandelkraft_towpathgatekit.ps1 : lignes 86599 a 87111
+build_mandelkraft_towpathguardkit.ps1 : lignes 87113 a 87625
+build_mandelkraft_towpathledgerkit.ps1 : lignes 87627 a 88139
+build_mandelkraft_towpathlogkit.ps1 : lignes 88141 a 88653
+build_mandelkraft_towpathmarkkit.ps1 : lignes 88655 a 89167
+build_mandelkraft_towpathpickkit.ps1 : lignes 89169 a 89681
+build_mandelkraft_towpathplankkit.ps1 : lignes 89683 a 90195
+build_mandelkraft_towpathsealkit.ps1 : lignes 90197 a 90709
+build_mandelkraft_tpldrillkit.ps1 : lignes 90711 a 91575
+build_mandelkraft_tplversionkit.ps1 : lignes 91577 a 92423
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -15207,6 +15207,7 @@ var chemin_fichier: String = "user://ia/toolrouterkit.json"
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
+var journal: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var table: Dictionary = {"corriger": "quickfix_suggest", "test": "run_tests", "patch": "apply_unified", "memoire": "mem_search", "plan": "plan_set"}
 var apprentissage: Dictionary = {}
@@ -15256,6 +15257,10 @@ func reset_etat() -> String:
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
@@ -70523,7 +70528,7 @@ $TotalRow = @'
 class_name TotalRow
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "2|9|14|21|6|30|8"
+const ITEMS: String = "2 9 14 21 6 30 8"
 const BAC_HAUT: int = 9
 const CATS: Array = ["petits", "moyens", "grands"]
 var chemin_fichier: String = ""
@@ -70819,6 +70824,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $TotalRowTest = @'
@@ -70981,11 +70987,11 @@ func test_calibrage() -> String:
 	var k: TotalRow = TotalRow.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
 	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("items : 1"):
+	if not str(r.get("resultat", "")).contains("items : 7"):
 		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("mots : 1"):
+	if not str(r.get("resultat", "")).contains("mots : 7"):
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus long : 2|9|14|21|6|30|8"):
+	if not str(r.get("resultat", "")).contains("plus long : 14"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus court : 2"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))

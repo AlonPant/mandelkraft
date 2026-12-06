@@ -66195,7 +66195,7 @@ func _t_compressmem_load(args: Dictionary) -> Dictionary:
 		return {"ok": false, "resultat": "", "error": "decompression impossible ou plafond atteint"}
 	return {"ok": true, "resultat": "decompresse : " + cle, "error": "", "donnees": donnees}
 
-func _journaliser(operation: String, cle: String) -> void:
+func _journaliser(operation: String, cle: String = "") -> void:
 	entrees.append({"horodatage": _horodatage(), "operation": operation, "cle": cle})
 	while entrees.size() > PLAFOND_JOURNAL:
 		entrees.pop_front()

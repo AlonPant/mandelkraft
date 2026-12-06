@@ -124,7 +124,7 @@ func _t_loadlevelling_reset_fenetre(args: Dictionary) -> Dictionary:
 	_sauver()
 	return {"ok": true, "resultat": "compteur remis a zero : " + nom, "error": ""}
 
-func _journaliser(operation: String, cle: String) -> void:
+func _journaliser(operation: String, cle: String = "") -> void:
 	entrees.append({"horodatage": _horodatage(), "operation": operation, "cle": cle})
 	while entrees.size() > PLAFOND_JOURNAL:
 		entrees.pop_front()

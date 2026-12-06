@@ -242,7 +242,7 @@ extends RefCounted
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/core/delta_ser.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/core/delta_ser.gd").replace("class_name DeltaSer\n", "")
 	g.reload()
 	return g.new()
 
@@ -306,6 +306,7 @@ func test_plafond() -> String:
 	if (d.call("encode", trop) as PackedByteArray).size() != 0:
 		return "un encodage de 4097 elements devrait renvoyer vide (max 4096)"
 	return ""
+
 '@
 Write-FileUtf8 "tests/delta_ser_test.gd" $DeltaSerTest
 
@@ -373,7 +374,7 @@ extends RefCounted
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/knn_flat.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/knn_flat.gd").replace("class_name KnnFlat\n", "")
 	g.reload()
 	return g.new()
 
@@ -444,6 +445,7 @@ func test_parametres_invalides() -> String:
 	if bool(k.call("recherche", PackedFloat32Array([1.0]), [], 1).get("ok", false)):
 		return "un index vide devrait etre refuse"
 	return ""
+
 '@
 Write-FileUtf8 "tests/knn_flat_test.gd" $KnnFlatTest
 

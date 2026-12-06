@@ -171,26 +171,26 @@ build_mandelkraft_retroskit.ps1 : lignes 77892 a 78201
 build_mandelkraft_retrycapkit.ps1 : lignes 78203 a 78593
 build_mandelkraft_retrydiverskit.ps1 : lignes 78595 a 78862
 build_mandelkraft_retryplankit.ps1 : lignes 78864 a 79114
-build_mandelkraft_retrystratkit.ps1 : lignes 79116 a 79303
-build_mandelkraft_reverbkit.ps1 : lignes 79305 a 79738
-build_mandelkraft_reviewcadencekit.ps1 : lignes 79740 a 80166
-build_mandelkraft_reviewkit.ps1 : lignes 80168 a 80558
-build_mandelkraft_rhapontiquedrillkit.ps1 : lignes 80560 a 81069
-build_mandelkraft_rhapontiquefoldkit.ps1 : lignes 81071 a 81580
-build_mandelkraft_rhapontiquegatekit.ps1 : lignes 81582 a 82091
-build_mandelkraft_rhapontiqueguardkit.ps1 : lignes 82093 a 82602
-build_mandelkraft_rhapontiqueledgerkit.ps1 : lignes 82604 a 83113
-build_mandelkraft_rhapontiquelogkit.ps1 : lignes 83115 a 83624
-build_mandelkraft_rhapontiquemarkkit.ps1 : lignes 83626 a 84135
-build_mandelkraft_rhapontiquepickkit.ps1 : lignes 84137 a 84646
-build_mandelkraft_rhapontiqueplankkit.ps1 : lignes 84648 a 85157
-build_mandelkraft_rhapontiquesealkit.ps1 : lignes 85159 a 85668
-build_mandelkraft_rhubarbdrillkit.ps1 : lignes 85670 a 86182
-build_mandelkraft_rhubarbfoldkit.ps1 : lignes 86184 a 86696
-build_mandelkraft_rhubarbgatekit.ps1 : lignes 86698 a 87210
-build_mandelkraft_rhubarbguardkit.ps1 : lignes 87212 a 87724
-build_mandelkraft_rhubarbledgerkit.ps1 : lignes 87726 a 88238
-build_mandelkraft_rhubarblogkit.ps1 : lignes 88240 a 88752
+build_mandelkraft_retrystratkit.ps1 : lignes 79116 a 79308
+build_mandelkraft_reverbkit.ps1 : lignes 79310 a 79743
+build_mandelkraft_reviewcadencekit.ps1 : lignes 79745 a 80171
+build_mandelkraft_reviewkit.ps1 : lignes 80173 a 80563
+build_mandelkraft_rhapontiquedrillkit.ps1 : lignes 80565 a 81074
+build_mandelkraft_rhapontiquefoldkit.ps1 : lignes 81076 a 81585
+build_mandelkraft_rhapontiquegatekit.ps1 : lignes 81587 a 82096
+build_mandelkraft_rhapontiqueguardkit.ps1 : lignes 82098 a 82607
+build_mandelkraft_rhapontiqueledgerkit.ps1 : lignes 82609 a 83118
+build_mandelkraft_rhapontiquelogkit.ps1 : lignes 83120 a 83629
+build_mandelkraft_rhapontiquemarkkit.ps1 : lignes 83631 a 84140
+build_mandelkraft_rhapontiquepickkit.ps1 : lignes 84142 a 84651
+build_mandelkraft_rhapontiqueplankkit.ps1 : lignes 84653 a 85162
+build_mandelkraft_rhapontiquesealkit.ps1 : lignes 85164 a 85673
+build_mandelkraft_rhubarbdrillkit.ps1 : lignes 85675 a 86187
+build_mandelkraft_rhubarbfoldkit.ps1 : lignes 86189 a 86701
+build_mandelkraft_rhubarbgatekit.ps1 : lignes 86703 a 87215
+build_mandelkraft_rhubarbguardkit.ps1 : lignes 87217 a 87729
+build_mandelkraft_rhubarbledgerkit.ps1 : lignes 87731 a 88243
+build_mandelkraft_rhubarblogkit.ps1 : lignes 88245 a 88757
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -79137,6 +79137,7 @@ var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
+var journal: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var bases: Dictionary = {"reseau": 500, "format": 200, "semantique": 1000, "budget": 0}
 var relances: Dictionary = {}
@@ -79181,6 +79182,10 @@ func reset_etat() -> String:
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
