@@ -120,6 +120,10 @@ class MetierLiveops:
 		DirAccess.remove_absolute(chemin_test)
 		return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = sources()
+		return {"ok": true, "resultat": v, "error": ""}
+
 class MetierLiveops2:
 	## v2.0 : garde-fous (64 operations max, champ outil obligatoire), mode
 	## dry_run et mode continuer via un premier element {"_options": {...}},

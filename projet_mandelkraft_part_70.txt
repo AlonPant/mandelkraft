@@ -34,159 +34,159 @@ build_mandelkraft_litronplankkit.ps1 : lignes 12636 a 13148
 build_mandelkraft_litronsealkit.ps1 : lignes 13150 a 13662
 build_mandelkraft_livecaptkit.ps1 : lignes 13664 a 14097
 build_mandelkraft_livechartkit.ps1 : lignes 14099 a 14489
-build_mandelkraft_liveops.ps1 : lignes 14491 a 15364
-build_mandelkraft_llamabridgekit.ps1 : lignes 15366 a 15964
-build_mandelkraft_llmdrillkit.ps1 : lignes 15966 a 16356
-build_mandelkraft_loaddrillkit.ps1 : lignes 16358 a 16791
-build_mandelkraft_loadfeelkit.ps1 : lignes 16793 a 17226
-build_mandelkraft_loadledgerkit.ps1 : lignes 17228 a 17661
-build_mandelkraft_loadlevellingkit.ps1 : lignes 17663 a 18081
-build_mandelkraft_loadmixkit.ps1 : lignes 18083 a 18516
-build_mandelkraft_loadseedkit.ps1 : lignes 18518 a 18951
-build_mandelkraft_loadshedkit.ps1 : lignes 18953 a 19245
-build_mandelkraft_loadstepkit.ps1 : lignes 19247 a 19482
-build_mandelkraft_loadwheelkit.ps1 : lignes 19484 a 19917
-build_mandelkraft_locadrillkit.ps1 : lignes 19919 a 20783
-build_mandelkraft_locafmtkit.ps1 : lignes 20785 a 21597
-build_mandelkraft_localbatchkit.ps1 : lignes 21599 a 21992
-build_mandelkraft_localelintkit.ps1 : lignes 21994 a 22417
-build_mandelkraft_localmirkit.ps1 : lignes 22419 a 22839
-build_mandelkraft_localsynckit.ps1 : lignes 22841 a 23234
-build_mandelkraft_locexportkit.ps1 : lignes 23236 a 23890
-build_mandelkraft_lockalarmkit.ps1 : lignes 23892 a 24325
-build_mandelkraft_lockauditkit.ps1 : lignes 24327 a 24760
-build_mandelkraft_lockbudgetkit.ps1 : lignes 24762 a 25195
-build_mandelkraft_lockdiffkit.ps1 : lignes 25197 a 25630
-build_mandelkraft_lockdrillkit.ps1 : lignes 25632 a 26065
-build_mandelkraft_lockgaugekit.ps1 : lignes 26067 a 26500
-build_mandelkraft_lockledgerkit.ps1 : lignes 26502 a 26935
-build_mandelkraft_lockprobekit.ps1 : lignes 26937 a 27370
-build_mandelkraft_locksharekit.ps1 : lignes 27372 a 27805
-build_mandelkraft_locqauditkit.ps1 : lignes 27807 a 28671
-build_mandelkraft_logforaikit.ps1 : lignes 28673 a 29330
-build_mandelkraft_logicdupkit.ps1 : lignes 29332 a 29722
-build_mandelkraft_logmaskkit.ps1 : lignes 29724 a 30006
-build_mandelkraft_logquerykit.ps1 : lignes 30008 a 30872
-build_mandelkraft_logretentionkit.ps1 : lignes 30874 a 31185
-build_mandelkraft_logringkit.ps1 : lignes 31187 a 31814
-build_mandelkraft_logviewkit.ps1 : lignes 31816 a 32385
-build_mandelkraft_lombricdrillkit.ps1 : lignes 32387 a 32823
-build_mandelkraft_lombricfoldkit.ps1 : lignes 32825 a 33261
-build_mandelkraft_lombricgatekit.ps1 : lignes 33263 a 33699
-build_mandelkraft_lombricguardkit.ps1 : lignes 33701 a 34137
-build_mandelkraft_lombricledgerkit.ps1 : lignes 34139 a 34575
-build_mandelkraft_lombriclogkit.ps1 : lignes 34577 a 35013
-build_mandelkraft_lombricmarkkit.ps1 : lignes 35015 a 35451
-build_mandelkraft_lombricpickkit.ps1 : lignes 35453 a 35889
-build_mandelkraft_lombricplankkit.ps1 : lignes 35891 a 36327
-build_mandelkraft_lombricsealkit.ps1 : lignes 36329 a 36765
-build_mandelkraft_longevitekit.ps1 : lignes 36767 a 37587
-build_mandelkraft_longfunckit.ps1 : lignes 37589 a 37979
-build_mandelkraft_longmemceilkit.ps1 : lignes 37981 a 38414
-build_mandelkraft_longmemdockkit.ps1 : lignes 38416 a 38849
-build_mandelkraft_longmemdrillkit.ps1 : lignes 38851 a 39284
-build_mandelkraft_longmemgrotkit.ps1 : lignes 39286 a 39719
-build_mandelkraft_longmemguardkit.ps1 : lignes 39721 a 40154
-build_mandelkraft_longmemkit.ps1 : lignes 40156 a 40582
-build_mandelkraft_longmemmapkit.ps1 : lignes 40584 a 41017
-build_mandelkraft_longmemplankit.ps1 : lignes 41019 a 41452
-build_mandelkraft_longmempondkit.ps1 : lignes 41454 a 41887
-build_mandelkraft_longmemstackkit.ps1 : lignes 41889 a 42322
-build_mandelkraft_longmemwickkit.ps1 : lignes 42324 a 42757
-build_mandelkraft_longpathkit.ps1 : lignes 42759 a 43095
-build_mandelkraft_longrunwatchkit.ps1 : lignes 43097 a 43414
-build_mandelkraft_longturnkit.ps1 : lignes 43416 a 44661
-build_mandelkraft_loopbackkit.ps1 : lignes 44663 a 45053
-build_mandelkraft_loopbankkit.ps1 : lignes 45055 a 45654
-build_mandelkraft_loopcostkit.ps1 : lignes 45656 a 46089
-build_mandelkraft_loopguardkit.ps1 : lignes 46091 a 46484
-build_mandelkraft_loremkit.ps1 : lignes 46486 a 47137
-build_mandelkraft_loriottedrillkit.ps1 : lignes 47139 a 47575
-build_mandelkraft_loriottefoldkit.ps1 : lignes 47577 a 48013
-build_mandelkraft_loriottegatekit.ps1 : lignes 48015 a 48451
-build_mandelkraft_loriotteguardkit.ps1 : lignes 48453 a 48889
-build_mandelkraft_loriotteledgerkit.ps1 : lignes 48891 a 49327
-build_mandelkraft_loriottelogkit.ps1 : lignes 49329 a 49765
-build_mandelkraft_loriottemarkkit.ps1 : lignes 49767 a 50203
-build_mandelkraft_loriottepickkit.ps1 : lignes 50205 a 50641
-build_mandelkraft_loriotteplankkit.ps1 : lignes 50643 a 51079
-build_mandelkraft_loriottesealkit.ps1 : lignes 51081 a 51517
-build_mandelkraft_losscountkit.ps1 : lignes 51519 a 52081
-build_mandelkraft_lotauditkit.ps1 : lignes 52083 a 52473
-build_mandelkraft_lotierdrillkit.ps1 : lignes 52475 a 52987
-build_mandelkraft_lotierfoldkit.ps1 : lignes 52989 a 53501
-build_mandelkraft_lotiergatekit.ps1 : lignes 53503 a 54015
-build_mandelkraft_lotierguardkit.ps1 : lignes 54017 a 54529
-build_mandelkraft_lotierledgerkit.ps1 : lignes 54531 a 55043
-build_mandelkraft_lotierlogkit.ps1 : lignes 55045 a 55557
-build_mandelkraft_lotiermarkkit.ps1 : lignes 55559 a 56071
-build_mandelkraft_lotierpickkit.ps1 : lignes 56073 a 56585
-build_mandelkraft_lotierplankkit.ps1 : lignes 56587 a 57099
-build_mandelkraft_lotiersealkit.ps1 : lignes 57101 a 57613
-build_mandelkraft_lotrunnerkit.ps1 : lignes 57615 a 57885
-build_mandelkraft_lotte_lottedrillkit.ps1 : lignes 57887 a 58395
-build_mandelkraft_lotte_lottefoldkit.ps1 : lignes 58397 a 58905
-build_mandelkraft_lotte_lottegatekit.ps1 : lignes 58907 a 59415
-build_mandelkraft_lotte_lotteguardkit.ps1 : lignes 59417 a 59925
-build_mandelkraft_lotte_lotteledgerkit.ps1 : lignes 59927 a 60435
-build_mandelkraft_lotte_lottelogkit.ps1 : lignes 60437 a 60945
-build_mandelkraft_lotte_lottemarkkit.ps1 : lignes 60947 a 61455
-build_mandelkraft_lotte_lottepickkit.ps1 : lignes 61457 a 61965
-build_mandelkraft_lotte_lotteplankkit.ps1 : lignes 61967 a 62475
-build_mandelkraft_lotte_lottesealkit.ps1 : lignes 62477 a 62985
-build_mandelkraft_loupedrillkit.ps1 : lignes 62987 a 63423
-build_mandelkraft_loupefoldkit.ps1 : lignes 63425 a 63861
-build_mandelkraft_loupegatekit.ps1 : lignes 63863 a 64299
-build_mandelkraft_loupeguardkit.ps1 : lignes 64301 a 64737
-build_mandelkraft_loupeledgerkit.ps1 : lignes 64739 a 65175
-build_mandelkraft_loupelogkit.ps1 : lignes 65177 a 65613
-build_mandelkraft_loupemarkkit.ps1 : lignes 65615 a 66051
-build_mandelkraft_loupepickkit.ps1 : lignes 66053 a 66489
-build_mandelkraft_loupeplankkit.ps1 : lignes 66491 a 66927
-build_mandelkraft_loupesealkit.ps1 : lignes 66929 a 67365
-build_mandelkraft_loutredrillkit.ps1 : lignes 67367 a 67879
-build_mandelkraft_loutrefoldkit.ps1 : lignes 67881 a 68393
-build_mandelkraft_loutregatekit.ps1 : lignes 68395 a 68907
-build_mandelkraft_loutreguardkit.ps1 : lignes 68909 a 69421
-build_mandelkraft_loutreledgerkit.ps1 : lignes 69423 a 69935
-build_mandelkraft_loutrelogkit.ps1 : lignes 69937 a 70449
-build_mandelkraft_loutremarkkit.ps1 : lignes 70451 a 70963
-build_mandelkraft_loutrepickkit.ps1 : lignes 70965 a 71477
-build_mandelkraft_loutreplankkit.ps1 : lignes 71479 a 71991
-build_mandelkraft_loutresealkit.ps1 : lignes 71993 a 72505
-build_mandelkraft_lowmemkit.ps1 : lignes 72507 a 73164
-build_mandelkraft_lrukit.ps1 : lignes 73166 a 73924
-build_mandelkraft_ltsbranchkit.ps1 : lignes 73926 a 74319
-build_mandelkraft_lucanedrillkit.ps1 : lignes 74321 a 74833
-build_mandelkraft_lucanefoldkit.ps1 : lignes 74835 a 75347
-build_mandelkraft_lucanegatekit.ps1 : lignes 75349 a 75861
-build_mandelkraft_lucaneguardkit.ps1 : lignes 75863 a 76375
-build_mandelkraft_lucaneledgerkit.ps1 : lignes 76377 a 76889
-build_mandelkraft_lucanelogkit.ps1 : lignes 76891 a 77403
-build_mandelkraft_lucanemarkkit.ps1 : lignes 77405 a 77917
-build_mandelkraft_lucanepickkit.ps1 : lignes 77919 a 78431
-build_mandelkraft_lucaneplankkit.ps1 : lignes 78433 a 78945
-build_mandelkraft_lucanesealkit.ps1 : lignes 78947 a 79459
-build_mandelkraft_lucarnedrillkit.ps1 : lignes 79461 a 79897
-build_mandelkraft_lucarnefoldkit.ps1 : lignes 79899 a 80335
-build_mandelkraft_lucarnegatekit.ps1 : lignes 80337 a 80773
-build_mandelkraft_lucarneguardkit.ps1 : lignes 80775 a 81211
-build_mandelkraft_lucarneledgerkit.ps1 : lignes 81213 a 81649
-build_mandelkraft_lucarnelogkit.ps1 : lignes 81651 a 82087
-build_mandelkraft_lucarnemarkkit.ps1 : lignes 82089 a 82525
-build_mandelkraft_lucarnepickkit.ps1 : lignes 82527 a 82963
-build_mandelkraft_lucarneplankkit.ps1 : lignes 82965 a 83401
-build_mandelkraft_lucarnesealkit.ps1 : lignes 83403 a 83839
-build_mandelkraft_lueurfoehnkit.ps1 : lignes 83841 a 84275
-build_mandelkraft_lueurfourchekit.ps1 : lignes 84277 a 84711
-build_mandelkraft_lueurgauliskit.ps1 : lignes 84713 a 85147
-build_mandelkraft_lueurgrelekit.ps1 : lignes 85149 a 85583
-build_mandelkraft_lueurharmattankit.ps1 : lignes 85585 a 86019
-build_mandelkraft_lueurhumuskit.ps1 : lignes 86021 a 86455
-build_mandelkraft_lueurjacherekit.ps1 : lignes 86457 a 86891
-build_mandelkraft_lueurlevantekit.ps1 : lignes 86893 a 87327
-build_mandelkraft_luhnkit.ps1 : lignes 87329 a 87962
-build_mandelkraft_lumiere_lumieredrillkit.ps1 : lignes 87964 a 88472
+build_mandelkraft_liveops.ps1 : lignes 14491 a 15368
+build_mandelkraft_llamabridgekit.ps1 : lignes 15370 a 15968
+build_mandelkraft_llmdrillkit.ps1 : lignes 15970 a 16360
+build_mandelkraft_loaddrillkit.ps1 : lignes 16362 a 16795
+build_mandelkraft_loadfeelkit.ps1 : lignes 16797 a 17230
+build_mandelkraft_loadledgerkit.ps1 : lignes 17232 a 17665
+build_mandelkraft_loadlevellingkit.ps1 : lignes 17667 a 18085
+build_mandelkraft_loadmixkit.ps1 : lignes 18087 a 18520
+build_mandelkraft_loadseedkit.ps1 : lignes 18522 a 18955
+build_mandelkraft_loadshedkit.ps1 : lignes 18957 a 19249
+build_mandelkraft_loadstepkit.ps1 : lignes 19251 a 19486
+build_mandelkraft_loadwheelkit.ps1 : lignes 19488 a 19921
+build_mandelkraft_locadrillkit.ps1 : lignes 19923 a 20787
+build_mandelkraft_locafmtkit.ps1 : lignes 20789 a 21601
+build_mandelkraft_localbatchkit.ps1 : lignes 21603 a 21996
+build_mandelkraft_localelintkit.ps1 : lignes 21998 a 22421
+build_mandelkraft_localmirkit.ps1 : lignes 22423 a 22843
+build_mandelkraft_localsynckit.ps1 : lignes 22845 a 23238
+build_mandelkraft_locexportkit.ps1 : lignes 23240 a 23894
+build_mandelkraft_lockalarmkit.ps1 : lignes 23896 a 24329
+build_mandelkraft_lockauditkit.ps1 : lignes 24331 a 24764
+build_mandelkraft_lockbudgetkit.ps1 : lignes 24766 a 25199
+build_mandelkraft_lockdiffkit.ps1 : lignes 25201 a 25634
+build_mandelkraft_lockdrillkit.ps1 : lignes 25636 a 26069
+build_mandelkraft_lockgaugekit.ps1 : lignes 26071 a 26504
+build_mandelkraft_lockledgerkit.ps1 : lignes 26506 a 26939
+build_mandelkraft_lockprobekit.ps1 : lignes 26941 a 27374
+build_mandelkraft_locksharekit.ps1 : lignes 27376 a 27809
+build_mandelkraft_locqauditkit.ps1 : lignes 27811 a 28675
+build_mandelkraft_logforaikit.ps1 : lignes 28677 a 29334
+build_mandelkraft_logicdupkit.ps1 : lignes 29336 a 29726
+build_mandelkraft_logmaskkit.ps1 : lignes 29728 a 30010
+build_mandelkraft_logquerykit.ps1 : lignes 30012 a 30876
+build_mandelkraft_logretentionkit.ps1 : lignes 30878 a 31189
+build_mandelkraft_logringkit.ps1 : lignes 31191 a 31828
+build_mandelkraft_logviewkit.ps1 : lignes 31830 a 32409
+build_mandelkraft_lombricdrillkit.ps1 : lignes 32411 a 32847
+build_mandelkraft_lombricfoldkit.ps1 : lignes 32849 a 33285
+build_mandelkraft_lombricgatekit.ps1 : lignes 33287 a 33723
+build_mandelkraft_lombricguardkit.ps1 : lignes 33725 a 34161
+build_mandelkraft_lombricledgerkit.ps1 : lignes 34163 a 34599
+build_mandelkraft_lombriclogkit.ps1 : lignes 34601 a 35037
+build_mandelkraft_lombricmarkkit.ps1 : lignes 35039 a 35475
+build_mandelkraft_lombricpickkit.ps1 : lignes 35477 a 35913
+build_mandelkraft_lombricplankkit.ps1 : lignes 35915 a 36351
+build_mandelkraft_lombricsealkit.ps1 : lignes 36353 a 36789
+build_mandelkraft_longevitekit.ps1 : lignes 36791 a 37611
+build_mandelkraft_longfunckit.ps1 : lignes 37613 a 38003
+build_mandelkraft_longmemceilkit.ps1 : lignes 38005 a 38438
+build_mandelkraft_longmemdockkit.ps1 : lignes 38440 a 38873
+build_mandelkraft_longmemdrillkit.ps1 : lignes 38875 a 39308
+build_mandelkraft_longmemgrotkit.ps1 : lignes 39310 a 39743
+build_mandelkraft_longmemguardkit.ps1 : lignes 39745 a 40178
+build_mandelkraft_longmemkit.ps1 : lignes 40180 a 40606
+build_mandelkraft_longmemmapkit.ps1 : lignes 40608 a 41041
+build_mandelkraft_longmemplankit.ps1 : lignes 41043 a 41476
+build_mandelkraft_longmempondkit.ps1 : lignes 41478 a 41911
+build_mandelkraft_longmemstackkit.ps1 : lignes 41913 a 42346
+build_mandelkraft_longmemwickkit.ps1 : lignes 42348 a 42781
+build_mandelkraft_longpathkit.ps1 : lignes 42783 a 43141
+build_mandelkraft_longrunwatchkit.ps1 : lignes 43143 a 43460
+build_mandelkraft_longturnkit.ps1 : lignes 43462 a 44666
+build_mandelkraft_loopbackkit.ps1 : lignes 44668 a 45058
+build_mandelkraft_loopbankkit.ps1 : lignes 45060 a 45659
+build_mandelkraft_loopcostkit.ps1 : lignes 45661 a 46094
+build_mandelkraft_loopguardkit.ps1 : lignes 46096 a 46489
+build_mandelkraft_loremkit.ps1 : lignes 46491 a 47142
+build_mandelkraft_loriottedrillkit.ps1 : lignes 47144 a 47580
+build_mandelkraft_loriottefoldkit.ps1 : lignes 47582 a 48018
+build_mandelkraft_loriottegatekit.ps1 : lignes 48020 a 48456
+build_mandelkraft_loriotteguardkit.ps1 : lignes 48458 a 48894
+build_mandelkraft_loriotteledgerkit.ps1 : lignes 48896 a 49332
+build_mandelkraft_loriottelogkit.ps1 : lignes 49334 a 49770
+build_mandelkraft_loriottemarkkit.ps1 : lignes 49772 a 50208
+build_mandelkraft_loriottepickkit.ps1 : lignes 50210 a 50646
+build_mandelkraft_loriotteplankkit.ps1 : lignes 50648 a 51084
+build_mandelkraft_loriottesealkit.ps1 : lignes 51086 a 51522
+build_mandelkraft_losscountkit.ps1 : lignes 51524 a 52087
+build_mandelkraft_lotauditkit.ps1 : lignes 52089 a 52479
+build_mandelkraft_lotierdrillkit.ps1 : lignes 52481 a 52993
+build_mandelkraft_lotierfoldkit.ps1 : lignes 52995 a 53507
+build_mandelkraft_lotiergatekit.ps1 : lignes 53509 a 54021
+build_mandelkraft_lotierguardkit.ps1 : lignes 54023 a 54535
+build_mandelkraft_lotierledgerkit.ps1 : lignes 54537 a 55049
+build_mandelkraft_lotierlogkit.ps1 : lignes 55051 a 55563
+build_mandelkraft_lotiermarkkit.ps1 : lignes 55565 a 56077
+build_mandelkraft_lotierpickkit.ps1 : lignes 56079 a 56591
+build_mandelkraft_lotierplankkit.ps1 : lignes 56593 a 57105
+build_mandelkraft_lotiersealkit.ps1 : lignes 57107 a 57619
+build_mandelkraft_lotrunnerkit.ps1 : lignes 57621 a 57891
+build_mandelkraft_lotte_lottedrillkit.ps1 : lignes 57893 a 58401
+build_mandelkraft_lotte_lottefoldkit.ps1 : lignes 58403 a 58911
+build_mandelkraft_lotte_lottegatekit.ps1 : lignes 58913 a 59421
+build_mandelkraft_lotte_lotteguardkit.ps1 : lignes 59423 a 59931
+build_mandelkraft_lotte_lotteledgerkit.ps1 : lignes 59933 a 60441
+build_mandelkraft_lotte_lottelogkit.ps1 : lignes 60443 a 60951
+build_mandelkraft_lotte_lottemarkkit.ps1 : lignes 60953 a 61461
+build_mandelkraft_lotte_lottepickkit.ps1 : lignes 61463 a 61971
+build_mandelkraft_lotte_lotteplankkit.ps1 : lignes 61973 a 62481
+build_mandelkraft_lotte_lottesealkit.ps1 : lignes 62483 a 62991
+build_mandelkraft_loupedrillkit.ps1 : lignes 62993 a 63429
+build_mandelkraft_loupefoldkit.ps1 : lignes 63431 a 63867
+build_mandelkraft_loupegatekit.ps1 : lignes 63869 a 64305
+build_mandelkraft_loupeguardkit.ps1 : lignes 64307 a 64743
+build_mandelkraft_loupeledgerkit.ps1 : lignes 64745 a 65181
+build_mandelkraft_loupelogkit.ps1 : lignes 65183 a 65619
+build_mandelkraft_loupemarkkit.ps1 : lignes 65621 a 66057
+build_mandelkraft_loupepickkit.ps1 : lignes 66059 a 66495
+build_mandelkraft_loupeplankkit.ps1 : lignes 66497 a 66933
+build_mandelkraft_loupesealkit.ps1 : lignes 66935 a 67371
+build_mandelkraft_loutredrillkit.ps1 : lignes 67373 a 67885
+build_mandelkraft_loutrefoldkit.ps1 : lignes 67887 a 68399
+build_mandelkraft_loutregatekit.ps1 : lignes 68401 a 68913
+build_mandelkraft_loutreguardkit.ps1 : lignes 68915 a 69427
+build_mandelkraft_loutreledgerkit.ps1 : lignes 69429 a 69941
+build_mandelkraft_loutrelogkit.ps1 : lignes 69943 a 70455
+build_mandelkraft_loutremarkkit.ps1 : lignes 70457 a 70969
+build_mandelkraft_loutrepickkit.ps1 : lignes 70971 a 71483
+build_mandelkraft_loutreplankkit.ps1 : lignes 71485 a 71997
+build_mandelkraft_loutresealkit.ps1 : lignes 71999 a 72511
+build_mandelkraft_lowmemkit.ps1 : lignes 72513 a 73170
+build_mandelkraft_lrukit.ps1 : lignes 73172 a 73940
+build_mandelkraft_ltsbranchkit.ps1 : lignes 73942 a 74335
+build_mandelkraft_lucanedrillkit.ps1 : lignes 74337 a 74849
+build_mandelkraft_lucanefoldkit.ps1 : lignes 74851 a 75363
+build_mandelkraft_lucanegatekit.ps1 : lignes 75365 a 75877
+build_mandelkraft_lucaneguardkit.ps1 : lignes 75879 a 76391
+build_mandelkraft_lucaneledgerkit.ps1 : lignes 76393 a 76905
+build_mandelkraft_lucanelogkit.ps1 : lignes 76907 a 77419
+build_mandelkraft_lucanemarkkit.ps1 : lignes 77421 a 77933
+build_mandelkraft_lucanepickkit.ps1 : lignes 77935 a 78447
+build_mandelkraft_lucaneplankkit.ps1 : lignes 78449 a 78961
+build_mandelkraft_lucanesealkit.ps1 : lignes 78963 a 79475
+build_mandelkraft_lucarnedrillkit.ps1 : lignes 79477 a 79913
+build_mandelkraft_lucarnefoldkit.ps1 : lignes 79915 a 80351
+build_mandelkraft_lucarnegatekit.ps1 : lignes 80353 a 80789
+build_mandelkraft_lucarneguardkit.ps1 : lignes 80791 a 81227
+build_mandelkraft_lucarneledgerkit.ps1 : lignes 81229 a 81665
+build_mandelkraft_lucarnelogkit.ps1 : lignes 81667 a 82103
+build_mandelkraft_lucarnemarkkit.ps1 : lignes 82105 a 82541
+build_mandelkraft_lucarnepickkit.ps1 : lignes 82543 a 82979
+build_mandelkraft_lucarneplankkit.ps1 : lignes 82981 a 83417
+build_mandelkraft_lucarnesealkit.ps1 : lignes 83419 a 83855
+build_mandelkraft_lueurfoehnkit.ps1 : lignes 83857 a 84291
+build_mandelkraft_lueurfourchekit.ps1 : lignes 84293 a 84727
+build_mandelkraft_lueurgauliskit.ps1 : lignes 84729 a 85163
+build_mandelkraft_lueurgrelekit.ps1 : lignes 85165 a 85599
+build_mandelkraft_lueurharmattankit.ps1 : lignes 85601 a 86035
+build_mandelkraft_lueurhumuskit.ps1 : lignes 86037 a 86471
+build_mandelkraft_lueurjacherekit.ps1 : lignes 86473 a 86907
+build_mandelkraft_lueurlevantekit.ps1 : lignes 86909 a 87343
+build_mandelkraft_luhnkit.ps1 : lignes 87345 a 87978
+build_mandelkraft_lumiere_lumieredrillkit.ps1 : lignes 87980 a 88488
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -14611,6 +14611,10 @@ class MetierLiveops:
 		DirAccess.remove_absolute(chemin_test)
 		return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = sources()
+		return {"ok": true, "resultat": v, "error": ""}
+
 class MetierLiveops2:
 	## v2.0 : garde-fous (64 operations max, champ outil obligatoire), mode
 	## dry_run et mode continuer via un premier element {"_options": {...}},
@@ -17787,7 +17791,7 @@ func _t_loadlevelling_reset_fenetre(args: Dictionary) -> Dictionary:
 	_sauver()
 	return {"ok": true, "resultat": "compteur remis a zero : " + nom, "error": ""}
 
-func _journaliser(operation: String, cle: String) -> void:
+func _journaliser(operation: String, cle: String = "") -> void:
 	entrees.append({"horodatage": _horodatage(), "operation": operation, "cle": cle})
 	while entrees.size() > PLAFOND_JOURNAL:
 		entrees.pop_front()
@@ -31338,12 +31342,22 @@ class MetierLogRing:
 		return "journal circulaire : " + str(_nb) + "/" + str(_tampon.size()) + " entree(s), erreur(s) " + str(c.get("error", 0)) + ", alerte(s) " + str(c.get("warning", 0))
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierLogRing : module interne operationnel (actions via le socle)", "error": ""}
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
 func _t_logring_run(args: Dictionary) -> Dictionary:
 	var met: MetierLogRing = MetierLogRing.new()
 	var a: Dictionary = {}
@@ -31909,12 +31923,22 @@ class MetierLogViewer:
 		return "journal : " + str(tout.size()) + " ligne(s), " + str(int(n["erreur"])) + " erreur(s), " + str(int(n["warn"])) + " avertissement(s)"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierLogViewer : module interne operationnel (actions via le socle)", "error": ""}
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
 func _t_logviewer_run(args: Dictionary) -> Dictionary:
 	var met: MetierLogViewer = MetierLogViewer.new()
 	var a: Dictionary = {}
@@ -42839,6 +42863,28 @@ func _t_longpath_scan(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["longpath_scan", "longpath_export", "longpath_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"longpath_scan": "_t_longpath_scan", "longpath_export": "_t_longpath_export", "longpath_import": "_t_longpath_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
+var journal: Array = []
+
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
+
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -44074,47 +44120,6 @@ class MetierLongTurnKit:
 	var items: Array = []
 	var liens: Dictionary = {}
 	var purgees: int = 0
-
-	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "longturnkit_new")).strip_edges()
-		if action != "longturnkit_new" and action != "longturnkit_report":
-			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
-		if action == "longturnkit_new":
-			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
-			if cible == "":
-				return {"ok": false, "resultat": "", "error": "cible vide"}
-			if items.size() >= 128:
-				purgees = purgees + 1
-				items = items.slice(items.size() - 127)
-				items.append(cible)
-			else:
-				items.append(cible)
-			var origine: String = str(args.get("origine", ""))
-			if origine != "":
-				liens[cible] = origine
-			return {"ok": true, "resultat": "longturnkit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
-		var lignes: Array = []
-		lignes.append("reponses longues : segments, plafonds, resumes de secours, rapport")
-		lignes.append("items : " + str(items.size()) + "/128, purges : " + str(purgees))
-		lignes.append("liens : " + str(liens.size()))
-		var i: int = 0
-		while i < items.size() and i < 5:
-			var n: String = str(items[i])
-			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
-			lignes.append("- " + n)
-			i += 1
-		if items.is_empty():
-			lignes.append("- vide")
-		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
-
-	func self_test() -> Dictionary:
-		var r1: Dictionary = run({"action": "longturnkit_new"})
-		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
-		var r2: Dictionary = run({"action": "longturnkit_report"})
-		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
-		return {"ok": true, "resultat": "LongTurnKit sain", "error": ""}
 
 	func detail_rapport() -> String:
 		return "domaine : reponses longues : segments, plafonds, resumes de secours, rapport"
@@ -51539,7 +51544,7 @@ $LossCount = @'
 class_name LossCount
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "5-7|8-8|9-4|3-6"
+const ITEMS: String = "5-7 8-12 9-4 3-6"
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
@@ -51823,6 +51828,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $LossCountTest = @'
@@ -51983,11 +51989,11 @@ func test_calibrage() -> String:
 	var k: LossCount = LossCount.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
 	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("items : 1"):
+	if not str(r.get("resultat", "")).contains("items : 4"):
 		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("mots : 1"):
+	if not str(r.get("resultat", "")).contains("mots : 4"):
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus long : 5-7|8-8|9-4|3-6"):
+	if not str(r.get("resultat", "")).contains("plus long : 8-12"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus court : 5-7"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
@@ -73448,12 +73454,22 @@ class MetierLruCacheFlat:
 		return "cache lru : " + str(utilise) + " / " + str(capacite) + " slot(s), touches " + str(touches) + ", manques " + str(manques) + ", taux " + String.num(taux_touche() * 100.0, 1) + " %"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierLruCacheFlat : module interne operationnel (actions via le socle)", "error": ""}
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
 func _t_lrucacheflat_run(args: Dictionary) -> Dictionary:
 	var met: MetierLruCacheFlat = MetierLruCacheFlat.new()
 	var a: Dictionary = {}

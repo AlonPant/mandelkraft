@@ -97,7 +97,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	principes.clear()
-	version_charte = 0
+	version_charte = 1
 	verdicts.clear()
 	if has_method("_sauver"):
 		_sauver()
@@ -161,4 +161,3 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
-

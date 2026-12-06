@@ -113,7 +113,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	journal.clear()
-	actif = false
+	actif.clear()
 	cible = ""
 	minutes = 0
 	traces.clear()

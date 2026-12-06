@@ -21,6 +21,7 @@ var chemin_fichier: String = "user://ia/selfrepairkit.json"
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
+var journal: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var baseline: Dictionary = {}
 var correspondances: Dictionary = {"project.godot": "base", "main.gd": "ui"}
@@ -76,6 +77,10 @@ func reset_etat() -> String:
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):

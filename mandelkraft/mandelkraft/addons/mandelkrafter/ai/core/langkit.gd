@@ -228,6 +228,10 @@ class MetierLangPack:
 		f.close()
 		return true
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = list_langs()
+		return {"ok": true, "resultat": v, "error": ""}
+
 class MetierLangPack2:
 	## 1 tabulation), fins de ligne nettoiees, lignes vides multiples reduites,
 	## fichier termine par un seul retour a la ligne. les blocs de chaine triple

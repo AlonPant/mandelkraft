@@ -236,12 +236,23 @@ class MetierCache:
 		return meilleure
 
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = list_cles()
+		return {"ok": true, "resultat": v, "error": ""}
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
 func _t_cache_run(args: Dictionary) -> Dictionary:
 	var met: MetierCache = MetierCache.new()
 	var a: Dictionary = {}

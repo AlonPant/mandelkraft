@@ -72,6 +72,26 @@ func _t_agentconflict_resolve(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["agentconflict_check", "agentconflict_resolve", "agentconflict_export", "agentconflict_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"agentconflict_check": "_t_agentconflict_check", "agentconflict_resolve": "_t_agentconflict_resolve", "agentconflict_export": "_t_agentconflict_export", "agentconflict_import": "_t_agentconflict_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
+
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:

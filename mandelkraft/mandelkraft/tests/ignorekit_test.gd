@@ -1,4 +1,5 @@
 extends RefCounted
+var tmp: String = OS.get_user_data_dir()
 func test_ignore_run() -> String:
 	var k: Ignore = Ignore.new()
 	var r: Dictionary = k.run({"action": "ignore_run", "regle": "*.tmp"})

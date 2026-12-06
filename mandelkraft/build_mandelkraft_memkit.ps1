@@ -193,6 +193,10 @@ class MetierMemSearch:
 		f.store_string(JSON.stringify(payload))
 		f.close()
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = stats()
+		return {"ok": true, "resultat": v, "error": ""}
+
 class MetierMemSearch2:
 	## l index n est jamais resolu ici : il est passe en argument (Object),
 	## ce qui rend la classe testable headless (autoload absent du harnais).

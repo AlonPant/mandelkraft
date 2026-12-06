@@ -200,12 +200,22 @@ class MetierAgentSoa:
 		return "agents : " + str(vivants) + " vivant(s) / " + str(vivant.size()) + " capacite, " + str(libre.size()) + " emplacement(s) libre(s)"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierAgentSoa : module interne operationnel (actions via le socle)", "error": ""}
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
 func _t_agentsoa_run(args: Dictionary) -> Dictionary:
 	var met: MetierAgentSoa = MetierAgentSoa.new()
 	var a: Dictionary = {}

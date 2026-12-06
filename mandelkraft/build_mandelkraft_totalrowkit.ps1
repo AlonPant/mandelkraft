@@ -20,7 +20,7 @@ $TotalRow = @'
 class_name TotalRow
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "2|9|14|21|6|30|8"
+const ITEMS: String = "2 9 14 21 6 30 8"
 const BAC_HAUT: int = 9
 const CATS: Array = ["petits", "moyens", "grands"]
 var chemin_fichier: String = ""
@@ -317,6 +317,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $TotalRowTest = @'
@@ -479,11 +480,11 @@ func test_calibrage() -> String:
 	var k: TotalRow = TotalRow.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
 	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("items : 1"):
+	if not str(r.get("resultat", "")).contains("items : 7"):
 		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("mots : 1"):
+	if not str(r.get("resultat", "")).contains("mots : 7"):
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus long : 2|9|14|21|6|30|8"):
+	if not str(r.get("resultat", "")).contains("plus long : 14"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus court : 2"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))

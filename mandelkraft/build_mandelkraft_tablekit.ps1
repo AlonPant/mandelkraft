@@ -139,7 +139,7 @@ extends RefCounted
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/table_tool.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/table_tool.gd").replace("class_name TableTool\n", "")
 	g.reload()
 	return g.new()
 
@@ -224,6 +224,7 @@ func test_report() -> String:
 	if not str(t.call("report", r)).begins_with("table :"):
 		return "le report devrait contenir le tableau"
 	return ""
+
 '@
 Write-FileUtf8 "tests/table_tool_test.gd" $TableToolTest
 

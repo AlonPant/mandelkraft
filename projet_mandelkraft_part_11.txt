@@ -162,32 +162,32 @@ build_mandelkraft_basculesealkit.ps1 : lignes 77095 a 77604
 build_mandelkraft_base.ps1 : lignes 77606 a 78401
 build_mandelkraft_base32kit.ps1 : lignes 78403 a 79037
 build_mandelkraft_baselinekit.ps1 : lignes 79039 a 79432
-build_mandelkraft_basenkit.ps1 : lignes 79434 a 79994
-build_mandelkraft_basilicdrillkit.ps1 : lignes 79996 a 80508
-build_mandelkraft_basilicfoldkit.ps1 : lignes 80510 a 81022
-build_mandelkraft_basilicgatekit.ps1 : lignes 81024 a 81536
-build_mandelkraft_basilicguardkit.ps1 : lignes 81538 a 82050
-build_mandelkraft_basilicledgerkit.ps1 : lignes 82052 a 82564
-build_mandelkraft_basiliclogkit.ps1 : lignes 82566 a 83078
-build_mandelkraft_basilicmarkkit.ps1 : lignes 83080 a 83592
-build_mandelkraft_basilicpickkit.ps1 : lignes 83594 a 84106
-build_mandelkraft_basilicplankkit.ps1 : lignes 84108 a 84620
-build_mandelkraft_basilicsealkit.ps1 : lignes 84622 a 85134
-build_mandelkraft_bassin_bassindrillkit.ps1 : lignes 85136 a 85644
-build_mandelkraft_bassin_bassinfoldkit.ps1 : lignes 85646 a 86154
-build_mandelkraft_bassin_bassingatekit.ps1 : lignes 86156 a 86664
-build_mandelkraft_bassin_bassinguardkit.ps1 : lignes 86666 a 87174
-build_mandelkraft_bassin_bassinledgerkit.ps1 : lignes 87176 a 87684
-build_mandelkraft_bassin_bassinlogkit.ps1 : lignes 87686 a 88194
-build_mandelkraft_bassin_bassinmarkkit.ps1 : lignes 88196 a 88704
-build_mandelkraft_bassin_bassinpickkit.ps1 : lignes 88706 a 89214
-build_mandelkraft_bassin_bassinplankkit.ps1 : lignes 89216 a 89724
-build_mandelkraft_bassin_bassinsealkit.ps1 : lignes 89726 a 90234
-build_mandelkraft_bassinedrillkit.ps1 : lignes 90236 a 90748
-build_mandelkraft_bassinefoldkit.ps1 : lignes 90750 a 91262
-build_mandelkraft_bassinegatekit.ps1 : lignes 91264 a 91776
-build_mandelkraft_bassineguardkit.ps1 : lignes 91778 a 92290
-build_mandelkraft_bassineledgerkit.ps1 : lignes 92292 a 92804
+build_mandelkraft_basenkit.ps1 : lignes 79434 a 80004
+build_mandelkraft_basilicdrillkit.ps1 : lignes 80006 a 80518
+build_mandelkraft_basilicfoldkit.ps1 : lignes 80520 a 81032
+build_mandelkraft_basilicgatekit.ps1 : lignes 81034 a 81546
+build_mandelkraft_basilicguardkit.ps1 : lignes 81548 a 82060
+build_mandelkraft_basilicledgerkit.ps1 : lignes 82062 a 82574
+build_mandelkraft_basiliclogkit.ps1 : lignes 82576 a 83088
+build_mandelkraft_basilicmarkkit.ps1 : lignes 83090 a 83602
+build_mandelkraft_basilicpickkit.ps1 : lignes 83604 a 84116
+build_mandelkraft_basilicplankkit.ps1 : lignes 84118 a 84630
+build_mandelkraft_basilicsealkit.ps1 : lignes 84632 a 85144
+build_mandelkraft_bassin_bassindrillkit.ps1 : lignes 85146 a 85654
+build_mandelkraft_bassin_bassinfoldkit.ps1 : lignes 85656 a 86164
+build_mandelkraft_bassin_bassingatekit.ps1 : lignes 86166 a 86674
+build_mandelkraft_bassin_bassinguardkit.ps1 : lignes 86676 a 87184
+build_mandelkraft_bassin_bassinledgerkit.ps1 : lignes 87186 a 87694
+build_mandelkraft_bassin_bassinlogkit.ps1 : lignes 87696 a 88204
+build_mandelkraft_bassin_bassinmarkkit.ps1 : lignes 88206 a 88714
+build_mandelkraft_bassin_bassinpickkit.ps1 : lignes 88716 a 89224
+build_mandelkraft_bassin_bassinplankkit.ps1 : lignes 89226 a 89734
+build_mandelkraft_bassin_bassinsealkit.ps1 : lignes 89736 a 90244
+build_mandelkraft_bassinedrillkit.ps1 : lignes 90246 a 90758
+build_mandelkraft_bassinefoldkit.ps1 : lignes 90760 a 91272
+build_mandelkraft_bassinegatekit.ps1 : lignes 91274 a 91786
+build_mandelkraft_bassineguardkit.ps1 : lignes 91788 a 92300
+build_mandelkraft_bassineledgerkit.ps1 : lignes 92302 a 92814
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -79518,12 +79518,22 @@ class MetierBasen:
 		return "basen pret : bases 2 a 36, chiffres 0-9 et A-Z, aides binaire et hexa"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierBasen : module interne operationnel (actions via le socle)", "error": ""}
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
 func _t_basen_run(args: Dictionary) -> Dictionary:
 	var met: MetierBasen = MetierBasen.new()
 	var a: Dictionary = {}

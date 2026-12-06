@@ -1,4 +1,5 @@
 extends RefCounted
+var tmp: String = OS.get_user_data_dir()
 func test_mdcheck_run() -> String:
 	var k: Mdcheck = Mdcheck.new()
 	var r: Dictionary = k.run({"action": "mdcheck_run", "path": tmp})

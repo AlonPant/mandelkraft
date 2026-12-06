@@ -95,7 +95,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	journal.clear()
-	actif = false
+	actif.clear()
 	minutes = 0
 	pauses.clear()
 	if has_method("_sauver"):
@@ -160,4 +160,3 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
-

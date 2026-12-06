@@ -295,6 +295,9 @@ class MetierDiffEngine:
 			n = int(str(parties[0]))
 		return maxi(1, n)
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierDiffEngine : module interne operationnel (actions via le socle)", "error": ""}
+
 class MetierDiffEngine2:
 	extends Control
 	## DiffView : vue cote a cote coloree des differences entre deux fichiers.

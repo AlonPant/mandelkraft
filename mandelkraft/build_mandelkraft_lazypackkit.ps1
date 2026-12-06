@@ -101,7 +101,7 @@ func _t_lazypack_load(args: Dictionary) -> Dictionary:
 	_sauver()
 	return {"ok": true, "resultat": "chargement differe effectue : " + chemin, "error": ""}
 
-func _journaliser(operation: String, chemin: String) -> void:
+func _journaliser(operation: String, chemin: String = "") -> void:
 	entrees.append({"horodatage": _horodatage(), "operation": operation, "chemin": chemin})
 	while entrees.size() > PLAFOND_JOURNAL:
 		entrees.pop_front()
