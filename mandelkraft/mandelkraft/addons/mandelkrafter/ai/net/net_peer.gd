@@ -21,6 +21,9 @@ signal fichier_recu(chemin: String, destination: String)
 signal job_resultat(tag: String, ok: bool, charge: String)
 signal erreur_net(message: String)
 signal outil_resultat(tag: String, ok: bool, charge: String)
+## v6.57 : journal serveur des refus (login, outil, debit, plafond) :
+## observable par l interface pour afficher une trace de securite.
+signal refus_journalise(peer: int, motif: String)
 
 ## v6.20 : battement de coeur optionnel (monolithe heartkit, injecte par
 ## l interface) : pings periodiques vers tous les pairs authentifies,
@@ -39,10 +42,15 @@ var _compte_mdp: String = ""
 const PORT_DEFAUT: int = 8080
 const INBOX: String = "user://net_inbox/"
 const SERVER_ID: int = 1
+## v6.57 : plafond de clients simultanes acceptes par le serveur.
+const MAX_CLIENTS: int = 16
 
 var mode: String = "client"
 var port: int = PORT_DEFAUT
 var token: String = ""
+## v6.57 : plafond de clients, reglable avant start_server (0 = illimite,
+## deconseille hors banc).
+var max_clients: int = MAX_CLIENTS
 var _peer: ENetMultiplayerPeer = null
 var _auth: Dictionary = {}
 var _parts: Dictionary = {}
@@ -220,9 +228,27 @@ func autoriser_outil(nom: String) -> int:
 	outils_autorises = _outils.get("autorises")
 	return n
 
+func regler_debit(n: int) -> int:
+	## v6.58 : regle la limite de debit par pair de NetTools (demandes /
+	## seconde glissante). l interface appelle cette methode (commande
+	## /net debit <n>), jamais la variable directement. rend la valeur
+	## appliquee (bornee 1-1000).
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+		_outils.set("autorises", outils_autorises)
+	var v: int = clampi(n, 1, 1000)
+	_outils.set("max_debit", v)
+	return v
+
 # --- connexions -------------------------------------------------------------
 
 func _on_peer_connected(id: int) -> void:
+	if mode == "server" and max_clients > 0 and _auth.size() >= max_clients:
+		## v6.57 : au-dela du plafond, le pair est deconnecte avant tout
+		## echange : ni authentification, ni rpc ne lui sera accessible.
+		multiplayer.multiplayer_peer.disconnect_peer(id)
+		refus_journalise.emit(id, "plafond de clients atteint")
+		return
 	_auth[id] = false
 
 func _on_peer_disconnected(id: int) -> void:
@@ -238,7 +264,7 @@ func _on_client_ready(id: int) -> void:
 		else:
 			rpc_id(SERVER_ID, "rpc_login", token)
 
-func _on_server_lost() -> void:
+func _on_server_lost(_id: int) -> void:
 	_auth = {}
 	erreur_net.emit("connexion au serveur perdue")
 
@@ -255,9 +281,11 @@ func rpc_login(jeton: String) -> void:
 	if comptes != null:
 		## v6.28 : comptes actives -> le jeton seul ne suffit plus.
 		rpc_id(sender, "rpc_login_ko", "comptes actives : login par compte obligatoire")
+		refus_journalise.emit(sender, "login jeton : comptes actives")
 		return
 	if token == "" or str(jeton) != token:
 		rpc_id(sender, "rpc_login_ko", "jeton refuse")
+		refus_journalise.emit(sender, "login : jeton refuse")
 		return
 	_auth[sender] = true
 	peer_authentifie.emit(sender)
@@ -281,6 +309,7 @@ func rpc_login_account(nom: String, motdepasse: String) -> void:
 		ok = bool(comptes.call("verify", str(nom), str(motdepasse)))
 	if not ok:
 		rpc_id(sender, "rpc_login_ko", "compte inconnu ou mot de passe refuse")
+		refus_journalise.emit(sender, "login compte refuse : " + str(nom))
 		return
 	_auth[sender] = true
 	peer_authentifie.emit(sender)
@@ -412,6 +441,7 @@ func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
 	var sender: int = multiplayer.get_remote_sender_id()
 	if not bool(_auth.get(sender, false)):
 		rpc_id(sender, "rpc_erreur", "outil refuse : authentification requise")
+		refus_journalise.emit(sender, "outil sans authentification")
 		return
 	if _outils == null:
 		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
@@ -422,6 +452,7 @@ func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
 	rpc_id(sender, "rpc_tool_result", str(tag), bool(res.get("ok", false)), str(res.get("charge", "")))
 	if not bool(res.get("ok", false)) and str(res.get("error", "")) != "":
 		rpc_id(sender, "rpc_erreur", "outil refuse : " + str(res.get("error", "")))
+		refus_journalise.emit(sender, str(res.get("error", "")))
 
 @rpc("authority", "reliable")
 func rpc_tool_result(tag: String, ok: bool, charge: String) -> void:

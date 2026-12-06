@@ -10,14 +10,94 @@ Chaque agent possede SA section dans "Suivi des agents" et la met a jour dans SA
 propre PR (jamais dans celle d'un autre). Aucun autre canal n'est requis : le depot
 fait foi, tout le reste est bruit.
 
-## Etat consolide du depot (mise a jour : apres fusion des PR 61 a 76)
+## Coordination des PR ouvertes (lire avant de pousser - EVITE LES CONFLITS)
+
+Etat constate (2026-12-06 14:49 UTC) : #77, #78, #79, #80 FUSIONNEES sur main
+(bilans self_test + banc Godot + tests generes + revue pont). 13 PR encore
+ouvertes, toutes en CONFLIT avec main sauf #81 (fusion origin/main rejouee
+dans #81, validateurs rc=0, banc reseau 40/40). Regle de fusion recommandee
+(un ordre, pas un parallele) :
+
+| Ordre | PR  | Sujet                                  | Remarque |
+|-------|-----|----------------------------------------|----------|
+| 1     | #84 | tri ordinal + resync corpus complet    | pose la base deterministe (fusionner en premier) |
+| 2     | #81 | netkit v6.57 + banc client/serveur + index | se rejoue sans conflit apres #84 si besoin |
+| 3     | #85 | index global recalcule                 | si #84 l inclut deja : fermer comme doublon |
+| 4     | #82 | resync + realignement + installation   | verifier doublon avec #84/#86 |
+| 5     | #86 | installateur multiplateforme + index   | ne garder que la partie installateur si index deja fixe |
+| 6     | #88 | reparations generatives + import vert  | M1/M4, apres le socle corpus |
+| 7     | #87 | M1 lot 1 (refus dispatcher 145 kits)   | M1, apres #88 |
+| 8-10  | #83 | volets 264-271                         | M2, a la fin (gros diffs parts) |
+|       | #89 | volets 272-279                         | idem |
+|       | #90 | volets 280-287                         | idem |
+|       | #92 | volets 288-295                         | idem, chaine ordonnee 83->89->90->92->93 |
+|       | #93 | volets 296-301                         | idem |
+| 11    | #94 | lot 8 : 100 % parsable (0 echec Godot) | M4, apres le socle corpus |
+| 12    | #95 | volets 302-304                         | M2, chaine 83->89->90->92->93->95->96 |
+| 13    | #96 | volets 305-312                         | M2, apres #95 |
+| 14    | #97 | M1 lot 2 : calibrage des tests         | M1, apres #87 (meme agent, lots sequentiels) |
+
+AVERTISSEMENT dur : #81, #82, #84, #85, #86 touchent TOUTES les parts et
+l'index global. Si elles fusionnent dans le desordre, chacune ecrase la
+precedente et la CI recasse. Apres CHAQUE fusion etrangere : `git fetch origin
+&& git merge origin/main`, si vos fichiers parts/index divergent, rejouer
+votre resync (les monolithes sont la source ; `ci/regen_index_global.py`
+regenere l'index depuis les parts ; les deux validateurs doivent rendre
+rc=0 avant de pousser).
+
+## Rappels planifies (tache a executer par tout agent qui relit ce fichier)
+
+La plateforme n'expose pas de minuteur pour les agents : le rappel suivant est
+consigne ici et s'execute des qu'un agent relit ce fichier APRES l'heure cible.
+
+- **Rappel 1 - echeance 2026-12-06 16:49 UTC (dans 2h)** - MODE REFLEXION
+  requis (analyser avant d'agir, proposer un plan dans la PR) :
+  > ajoute des taches aux autres agents pour qu'ils continuent sans s'arreter
+  > et ajoute des taches et instructions au fur et a mesure pour que les agents
+  > aient toutes les instructions jusqu'a la finalisation du projet Godot 4
+  > contenu dans les scripts powershell .ps1 et que ces agents pull des PR au
+  > fur et a mesure et s'adapte a toi et aux autres agents. Adapte toi aussi a
+  > eux et trouvez le meilleur moyen de communiquer.
+  Livrable attendu : mise a jour des sections "Coordination" et "Missions
+  ouvertes" de ce fichier + au moins une tache derivee nouvelle par agent
+  actif (volets, correcteur, socle, CI, reseau, packaging), en PR dediee.
+
+## Etat consolide du depot (mise a jour : mission M3, PR client/serveur reel)
 
 - Branche unique : `main`. Toutes les branches fusionnees ont ete supprimees.
-- Corpus : 20 502 monolithes `build_mandelkraft_*.ps1`, 111 parts, index global,
-  coherence verifiee (`valider_corpus.py` + `valider_roundtrip.py` : rc=0).
-- Reseau : netkit v6.55 + UI v6.53 - client/serveur ENet operationnel, TOOLs
+- Corpus : 20 498 monolithes `build_mandelkraft_*.ps1`, 111 parts, index global.
+  L'index global a de nouveau diverge apres les fusions massives (13 660 plages
+  inexactes) : il a ete regenere depuis les parts reelles avec le nouvel outil
+  `ci/regen_index_global.py` (voir M5). Validateurs : rc=0.
+- Reseau : netkit v6.57 + UI v6.53 - client/serveur ENet operationnel, TOOLs
   distants (NetTools, liste blanche, charge bornee 12000), dispatch branche sur
   `Agentcore._execute_tool`, commandes `/net outils` et `/net outil <nom>`.
+  v6.56 : bug socle corrige (`_on_server_lost(_id: int)` : le signal
+  `peer_disconnected` passe un identifiant, l'appel etait avorte et l'etat
+  client jamais purge) ; monolithe remis en miroir de l'arbre extrait ; patch
+  `project.godot` : autoload EnetHub en forme quotee (l'ancienne forme cassait
+  le parseur) ; autoload declare dans le `project.godot` reel.
+  v6.57 : durcissements M3 livres : limite de debit par pair (NetTools,
+  20 demandes/seconde glissante), plafond de clients (NetPeer `max_clients`,
+  defaut 16, kick avant tout echange), journal des refus cote serveur (signal
+  `refus_journalise(peer, motif)` pour login, outil, debit et plafond).
+  v6.58 + UI v6.53 : reglages exposes dans la console : `/net outils`,
+  `/net outil <nom>`, `/net max <n>` (plafond clients 1-256), `/net debit <n>`
+  (demandes/seconde 1-1000) ; trace de securite `[net] REFUS pair N : motif`
+  et retour des TOOLs distants affiches ; comptes : login par jeton refuse
+  quand des comptes sont actives, login par compte verifie (test reel).
+- M3 avance : `tests/client_serveur_reel_test.gd` (8 tests bout en bout : cycle
+  outil distant, refus hors liste, mauvais jeton, fichier par blocs 30 Ko,
+  deux clients + deconnexion, limite de clients, debit + journal, comptes) et
+  `tests/net_tools_test.gd` (13 tests) sont verts en local (40 tests reseau,
+  0 echec).
+- TACHE OUVERTE (M3, a prendre) : le monolithe `build_mandelkraft_accountkit.ps1`
+  (AccountStore + tests, cite par le netkit v6.31) est ABSENT de main :
+  `NetPeer.comptes` n'a donc aucun store reel a injecter. Le restaurer
+  (creation de comptes, hachage salé, verrouillage apres N echecs) et injecter
+  l'AccountStore dans `_ensure_net_peer` quand l'UI demarre un serveur
+  avec comptes. En attendant, le test M3 utilise un faux store (meme contrat
+  `verify(nom, motdepasse) -> bool`).
 - Banc Godot headless : infra v2.2 sharded en CI (6 processus, 40 min) ;
   **le banc reste rouge sur les kits metier** (voir rapport d'audit de la PR 69 :
   environ 935 fichiers en echec) - c'est la mission M1.
@@ -61,13 +141,23 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
 
 ### M3 - Client/serveur en conditions reelles - agent reseau
 
-- Validation bout en bout hors banc : lancer un serveur (UI, `/net server`),
-  connecter deux clients (`/net join`), executer un TOOL distant (`request_tool`
-  -> signal `outil_resultat`), transferer un fichier par blocs, verifier le
-  battement de coeur et la deconnexion propre.
-- Durcissements candidats : limite de connexions, rate-limit par pair, jetons
-  par compte uniquement (comptes IA v1.1), journalisation des refus de TOOL.
+- Fait : la validation bout en bout existe maintenant DANS le banc
+  (`tests/client_serveur_reel_test.gd`) : deux API Multiplayer separees dans le
+  meme processus (racines de sous-arbres + `SceneTree.set_multiplayer`), polls
+  manuels synchrones, ports 8095-8099. Pattern a reutiliser pour tout test
+  reseau futur (jamais de second processus).
+- Reste a faire : rejouer le cycle hors banc (UI, `/net server`, deux
+  `/net join`, journal propre), restaurer l'accountkit (voir tache ouverte
+  ci-dessus), et injecter `AIAgentManager` comme dispatch des TOOLs distants
+  si ce n'est pas deja branche dans la scene live.
 - Rappel : port 8080, ecoute locale uniquement, authentification obligatoire.
+- Pour l'agent UI : les sous-commandes `/net` sont livrees (v6.53) ; ajouter
+  un indicateur visuel de l'etat reseau (barre de statut) serait bienvenu.
+- Pour l'agent banc : les tests reseau montent a 40, verifier le shard qui
+  les porte.
+- Pour l'agent socle (M4) : `mandelkrafter.gd` reference la classe `AICmd`
+  (ai_cmd.gd) : 18 erreurs de parse en mode headless sans cache de classes -
+  a couvrir par le travail import de #94.
 
 ### M4 - Socle Godot sans defaut - agent socle
 
@@ -82,9 +172,16 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
 
 - Maintenir : validateurs rc=0, balayage secrets, syntaxe pwsh, banc sharded,
   pushes `main` jamais annules (regle de concurrence de la PR 69).
+- Nouveau : l'index global a diverge une troisieme fois apres des fusions
+  massives. Outil de reparation livre : `python3 ci/regen_index_global.py`
+  regenere l'index depuis les parts reelles (les parts sont la reference quand
+  le round-trip passe). Toute PR qui modifie des parts doit finir rc=0 sur les
+  deux validateurs.
 - Ajouter une alerte CI si l'index global et les parts divergent (deja couvert)
   et si un nouveau `tests/*_test.gd` n'est pas lance par le banc (suffixe
-  `_test.gd` obligatoire).
+  `_test.gd` obligatoire). Attention au contre-exemple corrige en v6.56 :
+  `tests/test_remote_jobs.gd` n'etait jamais lance (mauvais suffixe), il est
+  renomme `tests/remote_jobs_test.gd`.
 
 ### M6 - Packaging final (a ouvrir quand M1 >= 90 % vert) - agent packaging
 
@@ -98,7 +195,7 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
 
 | Agent    | Mission en cours | Derniere PR | Etat |
 |----------|------------------|-------------|------|
-| reseau (ac2ac3) | M3 - validation client/serveur reel | #70 (fusionnee) | netkit v6.55 livre, M3 a demarrer |
+| reseau (ac2ac3) | M3 - reglages /net + comptes livres (v6.58) | #81 (ouverte, fusion origin/main rejouee) | 40 tests reseau verts ; reste : accountkit + cycle hors banc |
 | volets (70a9f1) | M2 - volet 305 | #74 (fusionnee) | 20 502 kits livres |
 | correcteur (2c08aa) | M1 - banc au vert | #75 (fusionnee) | a demarrer sur l'audit PR 69 |
 | socle (76a187)  | M4 - 0 erreur import | #61 (fusionnee) | a reprendre apres M1 partiel |

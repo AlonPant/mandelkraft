@@ -1,4 +1,26 @@
-# ============================================================================
+﻿# ============================================================================
+#  v6.58 : reglages exposables : NetTools.max_debit variable (defaut 20,
+#  borne 1-1000) + NetPeer.regler_debit(n) ; commande /net debit <n> et
+#  /net max <n> (plafond de clients), /net outils et /net outil <nom>
+#  retablies cote UI ; test comptes : jeton refuse quand les comptes sont
+#  actives, login par compte ok, mauvais mot de passe refuse (faux store
+#  de compte injecte, l AccountStore reel vit dans accountkit).
+#  v6.57 : durcissements M3 : NetTools : limite de debit par pair (20
+#  demandes / seconde glissante, refus "debit depasse") ; NetPeer : plafond
+#  de clients (max_clients, defaut 16, kick avant tout echange) et signal
+#  refus_journalise(peer, motif) alimente pour chaque refus (login jeton,
+#  login compte, outil sans authentification, erreur d execution, debit,
+#  plafond) ; tests : net_tools_test 13 tests, client_serveur_reel_test 7
+#  tests (limite de clients, debit + journal serveur).
+#  v6.56 : NetPeer : _on_server_lost accepte desormais l identifiant du pair
+#  (le signal peer_disconnected passe un argument, l appel etait avorte et
+#  l etat client jamais purge) ; NetTools mirroire de l arbre (liste blanche
+#  d outils distants, dispatch injectable) ; tous les here-strings remis en
+#  miroir de l arbre extrait ; tests renomes/ajoutes : remote_jobs_test
+#  (glob du banc), net_tools_test, client_serveur_reel_test (cycle reel
+#  client/serveur ENet : login, outil distant, refus, fichier par blocs,
+#  deux clients, deconnexion) ; patch project.godot : autoload EnetHub
+#  declare en forme quotee (l ancienne forme non quotee cassait le parseur).
 #  v6.52 : correction : EnetHub : _on_serveur_perdu() connectee mais non declaree ; remise a zero complete ajoutee.
 #  RE-COPIER ce monolithe.
 # ============================================================================
@@ -126,7 +148,6 @@ func _sha256_hex(donnees: PackedByteArray) -> String:
 	return ctx.finish().hex_encode()
 
 func encode_file(path: String, chunk_size: int = DEFAULT_CHUNK) -> Dictionary:
-	var chunks: PackedStringArray = PackedStringArray()
 	var out: Dictionary = {"ok": false, "error": "", "chunks": PackedStringArray(), "total": 0, "hash": ""}
 	if not FileAccess.file_exists(path):
 		out["error"] = "fichier introuvable : " + path
@@ -137,6 +158,7 @@ func encode_file(path: String, chunk_size: int = DEFAULT_CHUNK) -> Dictionary:
 		return out
 	var cs: int = clampi(chunk_size, 1024, 262144)
 	out["hash"] = _sha256_hex(bytes)
+	var chunks: PackedStringArray = PackedStringArray()
 	var i: int = 0
 	while i < bytes.size():
 		var end: int = mini(i + cs, bytes.size())
@@ -153,7 +175,7 @@ func assemble(parts: Dictionary, total: int, expected_hash: String) -> Dictionar
 		out["error"] = "total de fragments invalide"
 		return out
 	if parts.size() != total:
-		out["error"] = "fragments incomplets (" + str(parts.size()) + "/" + str(total) + ")"
+		out["error"] = "fragments manquants (" + str(parts.size()) + "/" + str(total) + ")"
 		return out
 	var all: PackedByteArray = PackedByteArray()
 	var i: int = 0
@@ -203,11 +225,14 @@ extends Node
 ## de fichiers par blocs base64 avec empreinte sha256, ping / pong, taches
 ## lourdes distantes (RemoteJobs du monolithe remotekit si present).
 ## signaux : peer_authentifie(id), peer_parti(id), fichier_recu(chemin,
-## destination), job_resultat(tag, ok, charge), erreur_net(message).
+## destination), job_resultat(tag, ok, charge), outil_resultat(tag, ok,
+## charge), erreur_net(message).
 ## securite : cote serveur, lecture confinee a res:// (chemins proteges
 ## .godot/ et project.godot refuses, module liveops si present) ; cote
 ## client, ecriture confinee a user://net_inbox/. taches : script res://
 ## seul, charge sur le fil appelant avant toute soumission au pool.
+## outils distants : liste blanche explicite cote serveur (vide = tout
+## refuser), execution sur le fil principal, charge bornee a 12000.
 ## typage strict, ascii.
 
 signal peer_authentifie(id: int)
@@ -215,6 +240,10 @@ signal peer_parti(id: int)
 signal fichier_recu(chemin: String, destination: String)
 signal job_resultat(tag: String, ok: bool, charge: String)
 signal erreur_net(message: String)
+signal outil_resultat(tag: String, ok: bool, charge: String)
+## v6.57 : journal serveur des refus (login, outil, debit, plafond) :
+## observable par l interface pour afficher une trace de securite.
+signal refus_journalise(peer: int, motif: String)
 
 ## v6.20 : battement de coeur optionnel (monolithe heartkit, injecte par
 ## l interface) : pings periodiques vers tous les pairs authentifies,
@@ -233,15 +262,27 @@ var _compte_mdp: String = ""
 const PORT_DEFAUT: int = 8080
 const INBOX: String = "user://net_inbox/"
 const SERVER_ID: int = 1
+## v6.57 : plafond de clients simultanes acceptes par le serveur.
+const MAX_CLIENTS: int = 16
 
 var mode: String = "client"
 var port: int = PORT_DEFAUT
 var token: String = ""
+## v6.57 : plafond de clients, reglable avant start_server (0 = illimite,
+## deconseille hors banc).
+var max_clients: int = MAX_CLIENTS
 var _peer: ENetMultiplayerPeer = null
 var _auth: Dictionary = {}
 var _parts: Dictionary = {}
 var _meta: Dictionary = {}
 var _jobs: RefCounted = null
+
+## v6.54 : outils distants (NetTools du monolithe netkit). cote serveur,
+## outils_autorises = liste blanche explicite (vide = tout refuser) et
+## dispatch_outils = callable d execution (injecte par l interface).
+var _outils: RefCounted = null
+var outils_autorises: Array = []
+var dispatch_outils: Callable = Callable()
 
 func start_server(jeton: String, p_port: int = PORT_DEFAUT) -> Dictionary:
 	var out: Dictionary = {"ok": false, "error": ""}
@@ -375,9 +416,59 @@ func request_job(tag: String, chemin_script: String, methode: String, argument: 
 	out["ok"] = true
 	return out
 
+func request_tool(tag: String, outil: String, args: Dictionary) -> Dictionary:
+	## cote client : demande l execution d un TOOL du serveur (liste
+	## blanche declaree cote serveur). le resultat arrivera par le signal
+	## outil_resultat. rend {ok, error}.
+	var out: Dictionary = {"ok": false, "error": ""}
+	if mode != "client":
+		out["error"] = "seul un client peut demander un outil"
+		return out
+	if not bool(_auth.get(SERVER_ID, false)):
+		out["error"] = "authentification requise avant toute demande"
+		return out
+	var t: String = tag.strip_edges()
+	var o: String = outil.strip_edges()
+	if t == "" or o == "":
+		out["error"] = "tag et nom d outil obligatoires"
+		return out
+	rpc_id(SERVER_ID, "rpc_tool_request", t, o, args)
+	out["ok"] = true
+	return out
+
+func autoriser_outil(nom: String) -> int:
+	## cote serveur : ajoute un outil a la liste blanche (deduplique,
+	## plafond 64) et resynchronise outils_autorises. rend le nombre
+	## d outils autorises. l interface appelle cette methode (commande
+	## /net outil <nom>), jamais la liste directement.
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+		_outils.set("autorises", outils_autorises)
+	var n: int = int(_outils.call("autoriser", str(nom)))
+	outils_autorises = _outils.get("autorises")
+	return n
+
+func regler_debit(n: int) -> int:
+	## v6.58 : regle la limite de debit par pair de NetTools (demandes /
+	## seconde glissante). l interface appelle cette methode (commande
+	## /net debit <n>), jamais la variable directement. rend la valeur
+	## appliquee (bornee 1-1000).
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+		_outils.set("autorises", outils_autorises)
+	var v: int = clampi(n, 1, 1000)
+	_outils.set("max_debit", v)
+	return v
+
 # --- connexions -------------------------------------------------------------
 
 func _on_peer_connected(id: int) -> void:
+	if mode == "server" and max_clients > 0 and _auth.size() >= max_clients:
+		## v6.57 : au-dela du plafond, le pair est deconnecte avant tout
+		## echange : ni authentification, ni rpc ne lui sera accessible.
+		multiplayer.multiplayer_peer.disconnect_peer(id)
+		refus_journalise.emit(id, "plafond de clients atteint")
+		return
 	_auth[id] = false
 
 func _on_peer_disconnected(id: int) -> void:
@@ -393,7 +484,7 @@ func _on_client_ready(id: int) -> void:
 		else:
 			rpc_id(SERVER_ID, "rpc_login", token)
 
-func _on_server_lost() -> void:
+func _on_server_lost(_id: int) -> void:
 	_auth = {}
 	erreur_net.emit("connexion au serveur perdue")
 
@@ -410,9 +501,11 @@ func rpc_login(jeton: String) -> void:
 	if comptes != null:
 		## v6.28 : comptes actives -> le jeton seul ne suffit plus.
 		rpc_id(sender, "rpc_login_ko", "comptes actives : login par compte obligatoire")
+		refus_journalise.emit(sender, "login jeton : comptes actives")
 		return
 	if token == "" or str(jeton) != token:
 		rpc_id(sender, "rpc_login_ko", "jeton refuse")
+		refus_journalise.emit(sender, "login : jeton refuse")
 		return
 	_auth[sender] = true
 	peer_authentifie.emit(sender)
@@ -436,6 +529,7 @@ func rpc_login_account(nom: String, motdepasse: String) -> void:
 		ok = bool(comptes.call("verify", str(nom), str(motdepasse)))
 	if not ok:
 		rpc_id(sender, "rpc_login_ko", "compte inconnu ou mot de passe refuse")
+		refus_journalise.emit(sender, "login compte refuse : " + str(nom))
 		return
 	_auth[sender] = true
 	peer_authentifie.emit(sender)
@@ -555,6 +649,37 @@ func rpc_job_result(tag: String, ok: bool, charge: String) -> void:
 	## dictionnaires et tableaux, str() sinon ; tag prefixe "net_").
 	job_resultat.emit(str(tag), bool(ok), str(charge))
 
+@rpc("any_peer", "reliable")
+func rpc_tool_request(tag: String, outil: String, args: Dictionary) -> void:
+	## cote serveur : execute un TOOL de la liste blanche pour un pair
+	## authentifie, sur le fil principal (jamais dans un thread), puis
+	## renvoie la charge au demandeur seul. liste blanche vide = tout
+	## refuser : les capacites du client sont un sous-ensemble explicite
+	## de celles du serveur.
+	if mode != "server":
+		return
+	var sender: int = multiplayer.get_remote_sender_id()
+	if not bool(_auth.get(sender, false)):
+		rpc_id(sender, "rpc_erreur", "outil refuse : authentification requise")
+		refus_journalise.emit(sender, "outil sans authentification")
+		return
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+	_outils.set("autorises", outils_autorises)
+	if dispatch_outils.is_valid():
+		_outils.set("dispatch", dispatch_outils)
+	var res: Dictionary = _outils.call("executer", sender, str(tag), str(outil), args)
+	rpc_id(sender, "rpc_tool_result", str(tag), bool(res.get("ok", false)), str(res.get("charge", "")))
+	if not bool(res.get("ok", false)) and str(res.get("error", "")) != "":
+		rpc_id(sender, "rpc_erreur", "outil refuse : " + str(res.get("error", "")))
+		refus_journalise.emit(sender, str(res.get("error", "")))
+
+@rpc("authority", "reliable")
+func rpc_tool_result(tag: String, ok: bool, charge: String) -> void:
+	## cote client : resultat d un TOOL execute par le serveur (charge =
+	## JSON pour les dictionnaires et tableaux, str() sinon).
+	outil_resultat.emit(str(tag), bool(ok), str(charge))
+
 @rpc("authority", "reliable")
 func rpc_erreur(message: String) -> void:
 	erreur_net.emit(str(message))
@@ -619,6 +744,117 @@ func _process(_delta: float) -> void:
 			rpc_id(dest, "rpc_job_result", tag, ok, charge)
 '@
 Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/net_peer.gd" $NetPeer
+# ---------------------------------------------------------------------------
+# 1.b NetTools (addons/mandelkrafter/ai/net/net_tools.gd) : class_name
+#     RefCounted pur : liste blanche d outils distants (dedup, plafond 64),
+#     dispatch injectable, charge bornee. le serveur execute les TOOLs
+#     demandes par les clients authentifies (rpc_tool_request).
+# ---------------------------------------------------------------------------
+$NetTools = @'
+class_name NetTools
+extends RefCounted
+
+## NetTools : execution de TOOLs du serveur pour les clients authentifies.
+## le serveur declare une liste blanche d outils (vide = tout refuser) et un
+## dispatch injectable (le _execute_tool de AIAgentManager en production,
+## faux dispatch dans les tests). le client soumet {tag, outil, args} ; le
+## serveur valide, execute sur son fil principal (JAMAIS dans un thread),
+## borne la charge reponse (12000 caracteres) et renvoie le resultat au
+## demandeur seul. aucune ecriture disque ici : le confinement d ecriture
+## reste la responsabilite des TOOLs appeles (PathGuard).
+## typage strict, ascii pur, aucun walrus.
+
+const MAX_TAG: int = 64
+const MAX_OUTIL: int = 48
+const MAX_AUTORISES: int = 64
+const MAX_CHARGE: int = 12000
+## v6.57 : limite de debit par pair : MAX_DEBIT demandes par fenetre de
+## FENETRE_DEBIT millisecondes (glissante). protege le fil principal du
+## serveur contre un pair qui inonde rpc_tool_request.
+const MAX_DEBIT: int = 20
+const FENETRE_DEBIT: int = 1000
+
+## liste blanche des outils executables a distance (vide = tout refuser).
+var autorises: Array = []
+## dispatch injectable : func(outil: String, args: Dictionary) -> Variant.
+var dispatch: Callable = Callable()
+## v6.57 : historique d estampilles (msec) par pair pour la fenetre glissante.
+var debit: Dictionary = {}
+## v6.58 : plafond reglable (const MAX_DEBIT = valeur par defaut).
+var max_debit: int = MAX_DEBIT
+
+func autorise_debit(peer: int) -> bool:
+	## v6.57 : vrai si le pair n a pas depasse MAX_DEBIT demandes pendant
+	## la fenetre glissante. enregistre la demande courante si autorisee.
+	var maintenant: int = Time.get_ticks_msec()
+	var historique: Array = debit.get(peer, [])
+	var fenetre: Array = []
+	for estampille in historique:
+		if int(estampille) > maintenant - FENETRE_DEBIT:
+			fenetre.append(int(estampille))
+	if fenetre.size() >= max_debit:
+		debit[peer] = fenetre
+		return false
+	fenetre.append(maintenant)
+	debit[peer] = fenetre
+	return true
+
+func reinitialiser_debit() -> void:
+	## v6.57 : vide l historique de debit (usage : tests, reprise apres
+	## incident). ne touche ni a la liste blanche ni au dispatch.
+	debit = {}
+
+func autoriser(nom: String) -> int:
+	## ajoute un outil a la liste blanche (deduplique, plafond 64).
+	## rend le nombre d outils autorises.
+	var n: String = nom.strip_edges()
+	if n == "" or n.length() > MAX_OUTIL:
+		return autorises.size()
+	if not autorises.has(n) and autorises.size() < MAX_AUTORISES:
+		autorises.append(n)
+	return autorises.size()
+
+func executer(peer: int, tag: String, outil: String, args: Dictionary) -> Dictionary:
+	## valide la demande puis execute l outil via le dispatch. rend
+	## {ok, charge, error} ; la charge ne part que vers le demandeur (peer).
+	var out: Dictionary = {"ok": false, "charge": "", "error": ""}
+	if int(peer) <= 0:
+		out["error"] = "pair invalide"
+		return out
+	var t: String = str(tag).strip_edges()
+	if t == "" or t.length() > MAX_TAG:
+		out["error"] = "tag invalide"
+		return out
+	var o: String = str(outil).strip_edges()
+	if o == "" or o.length() > MAX_OUTIL:
+		out["error"] = "nom d outil invalide"
+		return out
+	if not autorise_debit(int(peer)):
+		out["error"] = "debit depasse"
+		return out
+	if not autorises.has(o):
+		out["error"] = "outil non autorise : " + o
+		return out
+	if not dispatch.is_valid():
+		out["error"] = "dispatch absent"
+		return out
+	var res: Variant = dispatch.call(o, args)
+	var charge: String = ""
+	if typeof(res) == TYPE_DICTIONARY or typeof(res) == TYPE_ARRAY:
+		charge = JSON.stringify(res)
+	else:
+		charge = str(res)
+	if charge.length() > MAX_CHARGE:
+		charge = charge.substr(0, MAX_CHARGE)
+	if typeof(res) == TYPE_DICTIONARY and not bool(res.get("ok", true)):
+		out["error"] = str(res.get("error", "outil en echec"))
+		out["charge"] = charge
+		return out
+	out["ok"] = true
+	out["charge"] = charge
+	return out
+'@
+Write-FileUtf8 "$TargetDir/addons/mandelkrafter/ai/net/net_tools.gd" $NetTools
 
 # ---------------------------------------------------------------------------
 # 3. tests/net_chunker_test.gd : 5 tests headless (aucun reseau reel).
@@ -897,9 +1133,9 @@ func client_pong() -> void:
 		manques[id] = 0
 
 func arreter() -> void:
-	if multiplayer.multiplayer_peer != null:
+	if multiplayer != null and multiplayer.multiplayer_peer != null:
 		multiplayer.multiplayer_peer.close()
-	multiplayer.multiplayer_peer = null
+		multiplayer.multiplayer_peer = null
 	actif = false
 	est_serveur = false
 	manques.clear()
@@ -989,7 +1225,7 @@ $ProjPath = "$TargetDir/project.godot"
 if (Test-Path -LiteralPath $ProjPath) {
     $Proj = [System.IO.File]::ReadAllText($ProjPath)
     if ($Proj -notmatch "EnetHub") {
-        $Proj = $Proj -replace "(MissionControl=\*res://[^\r\n]+)", "`$1`r`nEnetHub=*res://addons/mandelkrafter/ai/core/enet_hub.gd"
+        $Proj = $Proj -replace "(MissionControl=\*res://[^\r\n]+)", "`$1`r`nEnetHub=`"*res://addons/mandelkrafter/ai/core/enet_hub.gd`""
         $__DirE = Split-Path -Parent $ProjPath; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Proj -and -not $Proj.EndsWith("`n")) { $Proj = $Proj + "`n" }; [System.IO.File]::WriteAllText($ProjPath, $Proj, $Utf8NoBom)
         Write-Host "autoload EnetHub ajoute a project.godot" -ForegroundColor Green
     } else {
@@ -1632,11 +1868,684 @@ func test_dest() -> String:
 		return "le destinataire devrait etre transporte dans le resultat"
 	return ""
 '@
-Write-FileUtf8 "$TargetDir/tests/test_remote_jobs.gd" $TestRemote
+Write-FileUtf8 "$TargetDir/tests/remote_jobs_test.gd" $TestRemote
+# ---------------------------------------------------------------------------
+# 5.b NetToolsTest (tests/net_tools_test.gd) : 10 tests headless de la
+#     liste blanche et du dispatch injectable.
+# ---------------------------------------------------------------------------
+$NetToolsTest = @'
+extends RefCounted
+
+## tests unitaires de NetTools : liste blanche (dedup, plafond, vide),
+## validation des demandes (pair, tag, outil, dispatch) et execution
+## via dispatch injectable (charge JSON, troncature, echec remonte).
+## aucun reseau, aucun fichier : testable headless.
+
+func _make_kit() -> RefCounted:
+	return load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+
+func _dispatch_ok(outil: String, args: Dictionary) -> Variant:
+	return {"ok": true, "outil": outil, "recu": str(args.get("a", ""))}
+
+func test_autoriser_dedup() -> String:
+	var k: RefCounted = _make_kit()
+	k.call("autoriser", "memoire_lire")
+	k.call("autoriser", "memoire_lire")
+	if int(k.get("autorises").size()) != 1:
+		return "un doublon ne devrait pas etre ajoute deux fois"
+	return ""
+
+func test_autoriser_plafond() -> String:
+	var k: RefCounted = _make_kit()
+	for i: int in range(70):
+		k.call("autoriser", "outil_" + str(i))
+	if int(k.get("autorises").size()) != 64:
+		return "la liste blanche devrait etre plafonnee a 64, elle vaut " + str(k.get("autorises").size())
+	return ""
+
+func test_autoriser_nom_invalide() -> String:
+	var k: RefCounted = _make_kit()
+	k.call("autoriser", "  ")
+	if int(k.get("autorises").size()) != 0:
+		return "un nom vide devrait etre refuse"
+	var long_nom: String = ""
+	for i: int in range(60):
+		long_nom += "a"
+	k.call("autoriser", long_nom)
+	if int(k.get("autorises").size()) != 0:
+		return "un nom de plus de 48 caracteres devrait etre refuse"
+	return ""
+
+func test_executer_liste_vide_refuse() -> String:
+	var k: RefCounted = _make_kit()
+	k.set("dispatch", Callable(self, "_dispatch_ok"))
+	var r: Dictionary = k.call("executer", 3, "t1", "memoire_lire", {})
+	if bool(r.get("ok", true)):
+		return "liste blanche vide devrait tout refuser"
+	if not str(r.get("error", "")).contains("non autorise"):
+		return "l erreur devrait nommer le refus de liste blanche"
+	return ""
+
+func test_executer_validation() -> String:
+	var k: RefCounted = _make_kit()
+	var r: Dictionary = k.call("executer", 0, "t", "o", {})
+	if not str(r.get("error", "")).contains("pair"):
+		return "un pair invalide devrait etre refuse"
+	r = k.call("executer", 3, "  ", "o", {})
+	if not str(r.get("error", "")).contains("tag"):
+		return "un tag vide devrait etre refuse"
+	r = k.call("executer", 3, "t", "", {})
+	if not str(r.get("error", "")).contains("outil"):
+		return "un nom d outil vide devrait etre refuse"
+	return ""
+
+func test_executer_dispatch_absent() -> String:
+	var k: RefCounted = _make_kit()
+	k.call("autoriser", "memoire_lire")
+	var r: Dictionary = k.call("executer", 3, "t", "memoire_lire", {})
+	if bool(r.get("ok", true)):
+		return "sans dispatch la demande devrait etre refusee"
+	if not str(r.get("error", "")).contains("dispatch"):
+		return "l erreur devrait nommer le dispatch absent"
+	return ""
+
+func test_executer_succes() -> String:
+	var k: RefCounted = _make_kit()
+	k.call("autoriser", "memoire_lire")
+	k.set("dispatch", Callable(self, "_dispatch_ok"))
+	var r: Dictionary = k.call("executer", 3, "t1", "memoire_lire", {"a": "b"})
+	if not bool(r.get("ok", false)):
+		return "la demande valide devrait aboutir : " + str(r.get("error", ""))
+	if not str(r.get("charge", "")).contains("memoire_lire"):
+		return "la charge devrait contenir le nom d outil"
+	return ""
+
+func test_executer_charge_tronquee() -> String:
+	var k: RefCounted = _make_kit()
+	k.call("autoriser", "gros")
+	k.set("dispatch", Callable(self, "_dispatch_gros"))
+	var r: Dictionary = k.call("executer", 3, "t", "gros", {})
+	if not bool(r.get("ok", false)):
+		return "le dispatch devrait aboutir : " + str(r.get("error", ""))
+	if str(r.get("charge", "")).length() > 12000:
+		return "la charge devrait etre tronquee a 12000 caracteres"
+	return ""
+
+func _dispatch_gros(outil: String, args: Dictionary) -> Variant:
+	var gros: String = ""
+	for i: int in range(20000):
+		gros += "x"
+	return {"ok": true, "data": gros}
+
+func test_executer_echec_dispatch() -> String:
+	var k: RefCounted = _make_kit()
+	k.call("autoriser", "rate")
+	k.set("dispatch", Callable(self, "_dispatch_rate"))
+	var r: Dictionary = k.call("executer", 3, "t", "rate", {})
+	if bool(r.get("ok", true)):
+		return "un dispatch en echec devrait rendre ok=false"
+	if not str(r.get("error", "")).contains("cible introuvable"):
+		return "l erreur du dispatch devrait etre remontee"
+	return ""
+
+func _dispatch_rate(outil: String, args: Dictionary) -> Variant:
+	return {"ok": false, "error": "cible introuvable"}
+func test_debit_limite() -> String:
+	var k: RefCounted = _make_kit()
+	var i: int = 0
+	while i < 20:
+		if not bool(k.call("autorise_debit", 5)):
+			return "la demande " + str(i) + " devrait passer dans le plafond"
+		i += 1
+	if bool(k.call("autorise_debit", 5)):
+		return "la 21e demande d affilee devrait etre refusee"
+	return ""
+
+func test_debit_par_pair() -> String:
+	var k: RefCounted = _make_kit()
+	var i: int = 0
+	while i < 20:
+		if not bool(k.call("autorise_debit", 7)):
+			return "le pair 7 devrait avoir son propre plafond"
+		i += 1
+	if not bool(k.call("autorise_debit", 8)):
+		return "le pair 8 ne devrait pas etre penalise par le pair 7"
+	if bool(k.call("autorise_debit", 7)):
+		return "le pair 7 devrait etre limite"
+	return ""
+
+func test_debit_reinitialisation() -> String:
+	var k: RefCounted = _make_kit()
+	var i: int = 0
+	while i < 25:
+		k.call("autorise_debit", 9)
+		i += 1
+	if bool(k.call("autorise_debit", 9)):
+		return "le pair devrait etre limite"
+	k.call("reinitialiser_debit")
+	if not bool(k.call("autorise_debit", 9)):
+		return "apres reinitialisation la demande devrait passer"
+	return ""
+'@
+Write-FileUtf8 "$TargetDir/tests/net_tools_test.gd" $NetToolsTest
+# ---------------------------------------------------------------------------
+# 5.c ClientServeurTest (tests/client_serveur_reel_test.gd) : 5 tests bout
+#     en bout d un vrai cycle client/serveur ENet local (ports 809x) : deux
+#     API Multiplayer cohabitent dans le meme processus via des racines de
+#     sous-arbres distinctes, polls manuels synchrones.
+# ---------------------------------------------------------------------------
+$ClientServeurTest = @'
+extends RefCounted
+
+## tests bout en bout du cycle client/serveur reel (ENet local, port 809x).
+## deux API Multiplayer separees cohabitent dans le meme processus via des
+## racines de sous-arbres distinctes : le serveur et le client dialoguent
+## vraiment (poll manuels). couvre : connexion, login par jeton, TOOL distant
+## (liste blanche + dispatch), refus hors liste et mauvais jeton, transfert
+## de fichier par blocs, deux clients, deconnexion propre.
+
+const TMP: String = "user://tmp_client_serveur_test/"
+const INBOX: String = "user://net_inbox/"
+const SOURCE: String = "res://tests/m3tmp_cycle.txt"
+const BLOCS: int = 30000
+
+var rec_outils: Array = []
+var rec_erreurs: Array = []
+var rec_fichiers: Array = []
+var rec_partis: Array = []
+var rec_refus: Array = []
+
+func _init() -> void:
+	_nettoie()
+
+func _nettoie() -> void:
+	DirAccess.remove_absolute(TMP + "m3tmp_cycle.txt")
+	DirAccess.remove_absolute(TMP)
+	DirAccess.remove_absolute(INBOX + "m3tmp_cycle.txt")
+	DirAccess.remove_absolute(SOURCE)
+
+func _sur_outil(tag: String, ok: bool, charge: String) -> void:
+	rec_outils.append({"tag": tag, "ok": ok, "charge": charge})
+
+func _sur_erreur(message: String) -> void:
+	rec_erreurs.append(str(message))
+
+func _sur_fichier(chemin: String, destination: String) -> void:
+	rec_fichiers.append({"chemin": chemin, "destination": destination})
+
+func _sur_parti(id: int) -> void:
+	rec_partis.append(int(id))
+
+func _sur_refus(peer: int, motif: String) -> void:
+	rec_refus.append({"peer": int(peer), "motif": str(motif)})
+
+func _racine(nom: String) -> Node:
+	var ml: Variant = Engine.get_main_loop()
+	var tree: SceneTree = ml as SceneTree
+	if tree == null:
+		return null
+	var rac: Node = Node.new()
+	rac.name = nom
+	tree.root.add_child(rac)
+	return rac
+
+func _paire(rac_srv: Node, rac_cli: Node, jeton: String, port: int) -> Dictionary:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var mp_srv: SceneMultiplayer = SceneMultiplayer.new()
+	var mp_cli: SceneMultiplayer = SceneMultiplayer.new()
+	tree.set_multiplayer(mp_srv, rac_srv.get_path())
+	tree.set_multiplayer(mp_cli, rac_cli.get_path())
+	var srv: Node = load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+	srv.name = "NetPeer"
+	rac_srv.add_child(srv)
+	var cli: Node = load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+	cli.name = "NetPeer"
+	rac_cli.add_child(cli)
+	srv.outil_resultat.connect(_sur_outil)
+	srv.erreur_net.connect(_sur_erreur)
+	srv.peer_parti.connect(_sur_parti)
+	srv.refus_journalise.connect(_sur_refus)
+	cli.outil_resultat.connect(_sur_outil)
+	cli.erreur_net.connect(_sur_erreur)
+	cli.fichier_recu.connect(_sur_fichier)
+	var r1: Dictionary = srv.call("start_server", jeton, port)
+	if not bool(r1.get("ok", false)):
+		return {"ok": false, "error": "serveur : " + str(r1.get("error", ""))}
+	var r2: Dictionary = cli.call("connect_client", jeton, "127.0.0.1", port)
+	if not bool(r2.get("ok", false)):
+		return {"ok": false, "error": "client : " + str(r2.get("error", ""))}
+	return {"ok": true, "srv": srv, "cli": cli, "mp_srv": mp_srv, "mp_cli": mp_cli}
+
+func _poll(p: Dictionary, tours: int) -> void:
+	var i: int = 0
+	while i < tours:
+		(p["mp_srv"] as SceneMultiplayer).poll()
+		(p["mp_cli"] as SceneMultiplayer).poll()
+		OS.delay_msec(8)
+		i += 1
+
+func _attendre_auth(p: Dictionary) -> bool:
+	var tours: int = 0
+	while tours < 300:
+		_poll(p, 1)
+		if (p["cli"] as Node).call("is_authentifie", 1):
+			return true
+		tours += 1
+	return false
+
+func _libere(p: Dictionary) -> void:
+	(p["srv"] as Node).call("stop")
+	(p["cli"] as Node).call("stop")
+	(p["srv"] as Node).queue_free()
+	(p["cli"] as Node).queue_free()
+
+func _dispatch_test(outil: String, args: Dictionary) -> Variant:
+	return {"ok": true, "outil": outil, "recu": str(args.get("requete", ""))}
+
+func test_cycle_outil_distant() -> String:
+	rec_outils = []
+	rec_erreurs = []
+	var srv_rac: Node = _racine("M3Srv1")
+	var cli_rac: Node = _racine("M3Cli1")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-a", 8095)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	(p["srv"] as Node).set("outils_autorises", ["sem_search"])
+	(p["srv"] as Node).set("dispatch_outils", Callable(self, "_dispatch_test"))
+	if not _attendre_auth(p):
+		_libere(p)
+		_libere_racines(srv_rac, cli_rac)
+		return "le client devrait etre authentifie apres login par jeton"
+	var d: Dictionary = (p["cli"] as Node).call("request_tool", "t1", "sem_search", {"requete": "m3"})
+	if not bool(d.get("ok", false)):
+		_libere(p)
+		_libere_racines(srv_rac, cli_rac)
+		return "request_tool devrait partir : " + str(d.get("error", ""))
+	var tours: int = 0
+	while tours < 200 and rec_outils.is_empty():
+		_poll(p, 1)
+		tours += 1
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac)
+	if rec_outils.is_empty():
+		return "aucun outil_resultat recu apres 200 tours de poll"
+	var r: Dictionary = rec_outils[0]
+	if not bool(r.get("ok", false)):
+		return "le TOOL distant aurait du reussir : " + str(r.get("charge", ""))
+	if not str(r.get("charge", "")).contains("sem_search"):
+		return "charge inattendue : " + str(r.get("charge", ""))
+	return ""
+
+func test_refus_hors_liste() -> String:
+	rec_outils = []
+	rec_erreurs = []
+	var srv_rac: Node = _racine("M3Srv2")
+	var cli_rac: Node = _racine("M3Cli2")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-b", 8096)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	(p["srv"] as Node).set("outils_autorises", ["sem_search"])
+	(p["srv"] as Node).set("dispatch_outils", Callable(self, "_dispatch_test"))
+	if not _attendre_auth(p):
+		_libere(p)
+		_libere_racines(srv_rac, cli_rac)
+		return "authentification attendue"
+	var d: Dictionary = (p["cli"] as Node).call("request_tool", "t2", "write_file", {"path": "res://x.txt"})
+	if not bool(d.get("ok", false)):
+		_libere(p)
+		_libere_racines(srv_rac, cli_rac)
+		return "la demande devrait partir (le refus vient du serveur)"
+	var tours: int = 0
+	while tours < 200 and rec_outils.is_empty():
+		_poll(p, 1)
+		tours += 1
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac)
+	if rec_outils.is_empty():
+		return "aucune reponse pour un TOOL hors liste"
+	var r: Dictionary = rec_outils[0]
+	if bool(r.get("ok", true)):
+		return "un TOOL hors liste aurait du etre refuse"
+	var motif: String = ""
+	if not rec_erreurs.is_empty():
+		motif = str(rec_erreurs[0])
+	if not motif.contains("non autorise"):
+		return "motif de refus inattendu : " + motif
+	return ""
+
+func test_mauvais_jeton() -> String:
+	rec_erreurs = []
+	var srv_rac: Node = _racine("M3Srv3")
+	var cli_rac: Node = _racine("M3Cli3")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "vrai-jeton", 8097)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	(p["cli"] as Node).set("token", "faux-jeton")
+	var tours: int = 0
+	while tours < 300 and rec_erreurs.is_empty():
+		_poll(p, 1)
+		tours += 1
+	var auth: bool = (p["cli"] as Node).call("is_authentifie", 1)
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac)
+	if rec_erreurs.is_empty():
+		return "un mauvais jeton devrait provoquer une erreur_net"
+	if auth:
+		return "le client ne devrait pas etre authentifie avec un mauvais jeton"
+	if not str(rec_erreurs[0]).contains("refusee"):
+		return "motif inattendu : " + str(rec_erreurs[0])
+	return ""
+
+func test_fichier_par_blocs() -> String:
+	rec_fichiers = []
+	var f: FileAccess = FileAccess.open(SOURCE, FileAccess.WRITE)
+	var i: int = 0
+	while i < BLOCS:
+		f.store_8((i * 31 + 7) % 251)
+		i += 1
+	f.close()
+	var srv_rac: Node = _racine("M3Srv4")
+	var cli_rac: Node = _racine("M3Cli4")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-c", 8098)
+	if not bool(p.get("ok", false)):
+		_nettoie()
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	if not _attendre_auth(p):
+		_libere(p)
+		_nettoie()
+		_libere_racines(srv_rac, cli_rac)
+		return "authentification attendue"
+	var d: Dictionary = (p["cli"] as Node).call("request_file", SOURCE)
+	if not bool(d.get("ok", false)):
+		_libere(p)
+		_nettoie()
+		_libere_racines(srv_rac, cli_rac)
+		return "request_file devrait partir : " + str(d.get("error", ""))
+	var tours: int = 0
+	while tours < 400 and rec_fichiers.is_empty():
+		_poll(p, 1)
+		tours += 1
+	var ok_taille: bool = false
+	if FileAccess.file_exists(INBOX + "m3tmp_cycle.txt"):
+		ok_taille = FileAccess.open(INBOX + "m3tmp_cycle.txt", FileAccess.READ).get_length() == BLOCS
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac)
+	_nettoie()
+	if rec_fichiers.is_empty():
+		return "aucun fichier_recu apres 400 tours de poll"
+	if not ok_taille:
+		return "le fichier reassemble devrait faire " + str(BLOCS) + " octets"
+	return ""
+
+func test_deux_clients_et_deconnexion() -> String:
+	rec_partis = []
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var srv_rac: Node = _racine("M3Srv5")
+	var cli_rac: Node = _racine("M3Cli5a")
+	var cli_rac2: Node = _racine("M3Cli5b")
+	var mp_srv: SceneMultiplayer = SceneMultiplayer.new()
+	var mp_c1: SceneMultiplayer = SceneMultiplayer.new()
+	var mp_c2: SceneMultiplayer = SceneMultiplayer.new()
+	tree.set_multiplayer(mp_srv, srv_rac.get_path())
+	tree.set_multiplayer(mp_c1, cli_rac.get_path())
+	tree.set_multiplayer(mp_c2, cli_rac2.get_path())
+	var srv: Node = load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+	srv.name = "NetPeer"
+	srv_rac.add_child(srv)
+	srv.peer_parti.connect(_sur_parti)
+	var c1: Node = load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+	c1.name = "NetPeer"
+	cli_rac.add_child(c1)
+	var c2: Node = load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+	c2.name = "NetPeer"
+	cli_rac2.add_child(c2)
+	var r: Dictionary = srv.call("start_server", "jeton-m3-d", 8099)
+	if not bool(r.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac, cli_rac2)
+		return "serveur : " + str(r.get("error", ""))
+	if not bool((c1.call("connect_client", "jeton-m3-d", "127.0.0.1", 8099) as Dictionary).get("ok", false)):
+		_libere_racines(srv_rac, cli_rac, cli_rac2)
+		return "client 1 : connexion impossible"
+	if not bool((c2.call("connect_client", "jeton-m3-d", "127.0.0.1", 8099) as Dictionary).get("ok", false)):
+		_libere_racines(srv_rac, cli_rac, cli_rac2)
+		return "client 2 : connexion impossible"
+	var tours: int = 0
+	var authes: int = 0
+	while tours < 400:
+		mp_srv.poll()
+		mp_c1.poll()
+		mp_c2.poll()
+		OS.delay_msec(8)
+		authes = 0
+		if c1.call("is_authentifie", 1):
+			authes += 1
+		if c2.call("is_authentifie", 1):
+			authes += 1
+		if authes == 2:
+			break
+		tours += 1
+	if authes != 2:
+		_serveur_stop(srv, c1, c2, mp_srv, mp_c1, mp_c2)
+		_libere_racines(srv_rac, cli_rac, cli_rac2)
+		return "les deux clients devraient etre authentifies (obtenu : " + str(authes) + ")"
+	c1.call("stop")
+	tours = 0
+	while tours < 300 and rec_partis.is_empty():
+		mp_srv.poll()
+		mp_c1.poll()
+		mp_c2.poll()
+		OS.delay_msec(8)
+		tours += 1
+	_serveur_stop(srv, c1, c2, mp_srv, mp_c1, mp_c2)
+	_libere_racines(srv_rac, cli_rac, cli_rac2)
+	if rec_partis.is_empty():
+		return "la deconnexion du client 1 devrait emettre peer_parti cote serveur"
+	return ""
+
+func test_limite_clients() -> String:
+	rec_partis = []
+	rec_refus = []
+	var srv_rac: Node = _racine("M3Srv6")
+	var cli_rac: Node = _racine("M3Cli6")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-f", 8097)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	var srv: Node = p["srv"]
+	srv.set("max_clients", 1)
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var mp_cli2: SceneMultiplayer = SceneMultiplayer.new()
+	var cli2_rac: Node = _racine("M3Cli6b")
+	tree.set_multiplayer(mp_cli2, cli2_rac.get_path())
+	var cli2: Node = load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+	cli2.name = "NetPeer"
+	cli2_rac.add_child(cli2)
+	cli2.erreur_net.connect(_sur_erreur)
+	var r: Dictionary = cli2.call("connect_client", "jeton-m3-f", "127.0.0.1", 8097)
+	if not bool(r.get("ok", false)):
+		cli2.call("stop")
+		cli2.queue_free()
+		_libere(p)
+		_libere_racines(srv_rac, cli_rac, cli2_rac)
+		return "la 3e connexion devrait partir : " + str(r.get("error", ""))
+	var tours: int = 0
+	while tours < 150 and rec_partis.is_empty():
+		(p["mp_srv"] as SceneMultiplayer).poll()
+		(p["mp_cli"] as SceneMultiplayer).poll()
+		mp_cli2.poll()
+		OS.delay_msec(8)
+		tours += 1
+	var auth2: bool = bool(cli2.call("is_authentifie", 1))
+	cli2.call("stop")
+	cli2.queue_free()
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac, cli2_rac)
+	if rec_partis.is_empty():
+		return "le client au-dela du plafond aurait du etre deconnecte"
+	if auth2:
+		return "le client rejete ne devrait jamais etre authentifie"
+	if rec_refus.is_empty() or not str(rec_refus[0].get("motif", "")).contains("plafond"):
+		return "le refus de plafond devrait etre journalise : " + str(rec_refus)
+	return ""
+
+func test_debit_et_journal() -> String:
+	rec_outils = []
+	rec_erreurs = []
+	rec_refus = []
+	var srv_rac: Node = _racine("M3Srv7")
+	var cli_rac: Node = _racine("M3Cli7")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-g", 8098)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	(p["srv"] as Node).set("outils_autorises", ["sem_search"])
+	(p["srv"] as Node).set("dispatch_outils", Callable(self, "_dispatch_test"))
+	if not _attendre_auth(p):
+		_libere(p)
+		_libere_racines(srv_rac, cli_rac)
+		return "authentification attendue"
+	var envois: int = 0
+	while envois < 25:
+		(p["cli"] as Node).call("request_tool", "d" + str(envois), "sem_search", {"requete": str(envois)})
+		envois += 1
+	var tours: int = 0
+	while tours < 400 and (_compte_outils_ok() < 20 or _compte_erreurs_debit() < 5):
+		_poll(p, 1)
+		tours += 1
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac)
+	if _compte_outils_ok() != 20:
+		return "20 outils auraient du passer, recus : " + str(_compte_outils_ok())
+	if _compte_erreurs_debit() < 5:
+		return "5 refus de debit attendus, recus : " + str(_compte_erreurs_debit())
+	if rec_refus.size() < 5:
+		return "les refus de debit devraient etre journalises cote serveur : " + str(rec_refus.size())
+	return ""
+
+func _compte_outils_ok() -> int:
+	var n: int = 0
+	for r in rec_outils:
+		if bool((r as Dictionary).get("ok", false)):
+			n += 1
+	return n
+
+func _compte_erreurs_debit() -> int:
+	var n: int = 0
+	for e in rec_erreurs:
+		if str(e).contains("debit depasse"):
+			n += 1
+	return n
+
+func test_comptes_jeton_refuse() -> String:
+	## v6.28/v6.58 : quand des comptes sont actives, le login par jeton seul
+	## est refuse ; le login par compte (connect_client_compte) fonctionne,
+	## un mauvais mot de passe est refuse. l AccountStore reel vit dans le
+	## monolithe accountkit ; le test injecte un faux store (meme contrat
+	## verify(nom, motdepasse) -> bool).
+	rec_erreurs = []
+	var srv_rac: Node = _racine("M3Srv9")
+	var cli_rac: Node = _racine("M3Cli9")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-h", 8099)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	(p["srv"] as Node).set("comptes", FauxComptes.new())
+	var tours: int = 0
+	while tours < 100 and rec_erreurs.is_empty():
+		_poll(p, 1)
+		tours += 1
+	var jeton_refuse: bool = not bool((p["cli"] as Node).call("is_authentifie", 1))
+	var jeton_motif: String = ""
+	for e in rec_erreurs:
+		if str(e).contains("comptes actives"):
+			jeton_motif = str(e)
+	if not jeton_refuse:
+		_libere_racines(srv_rac, cli_rac)
+		return "le login par jeton devrait etre refuse quand les comptes sont actives"
+	if jeton_motif == "":
+		_libere_racines(srv_rac, cli_rac)
+		return "le refus de login jeton devrait nommer les comptes actives : " + str(rec_erreurs)
+	var ok_compte: Dictionary = _connexion_compte(8099, "alice", "bon-mot-de-passe", true, srv_rac)
+	var ko_compte: Dictionary = _connexion_compte(8099, "alice", "mauvais", false, srv_rac)
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac)
+	if not ok_compte.get("ok", false):
+		return str(ok_compte.get("error", ""))
+	if not ko_compte.get("ok", false):
+		return str(ko_compte.get("error", ""))
+	return ""
+
+func _connexion_compte(port: int, nom: String, mdp: String, doit_reussir: bool, srv_rac: Node) -> Dictionary:
+	## connecte un client de compte (racine et API Multiplayer dediees),
+	## attend le verdict et libere. rend {"ok": true} si le verdict correspond.
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var cli_rac: Node = _racine("M3Compte" + str(nom.length()) + str(int(doit_reussir)))
+	var mp_cli: SceneMultiplayer = SceneMultiplayer.new()
+	tree.set_multiplayer(mp_cli, cli_rac.get_path())
+	var cli: Node = load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+	cli.name = "NetPeer"
+	cli_rac.add_child(cli)
+	cli.erreur_net.connect(_sur_erreur)
+	var r: Dictionary = cli.call("connect_client_compte", nom, mdp, "127.0.0.1", port)
+	if not bool(r.get("ok", false)):
+		cli.call("stop")
+		cli.queue_free()
+		tree.set_multiplayer(null, cli_rac.get_path())
+		cli_rac.queue_free()
+		return {"ok": false, "error": "connexion compte : " + str(r.get("error", ""))}
+	var tours: int = 0
+	var auth: bool = false
+	while tours < 300:
+		(tree.get_multiplayer(srv_rac.get_path()) as SceneMultiplayer).poll()
+		mp_cli.poll()
+		OS.delay_msec(8)
+		tours += 1
+		auth = bool(cli.call("is_authentifie", 1))
+		if auth:
+			break
+	cli.call("stop")
+	cli.queue_free()
+	tree.set_multiplayer(null, cli_rac.get_path())
+	cli_rac.queue_free()
+	if auth != doit_reussir:
+		return {"ok": false, "error": "verdict inattendu pour " + nom + " (authentifie=" + str(auth) + ", attendu=" + str(doit_reussir) + ")"}
+	return {"ok": true}
+
+class FauxComptes extends RefCounted:
+	## contrat minimal de l AccountStore injecte dans NetPeer.comptes.
+	func verify(nom: String, motdepasse: String) -> bool:
+		return str(nom) == "alice" and str(motdepasse) == "bon-mot-de-passe"
+
+func _serveur_stop(srv: Node, c1: Node, c2: Node, mp_srv: SceneMultiplayer, mp_c1: SceneMultiplayer, mp_c2: SceneMultiplayer) -> void:
+	srv.call("stop")
+	c1.call("stop")
+	c2.call("stop")
+	srv.queue_free()
+	c1.queue_free()
+	c2.queue_free()
+	mp_srv = null
+	mp_c1 = null
+	mp_c2 = null
+
+func _libere_racines(a: Node, b: Node, c: Node = null) -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	tree.set_multiplayer(null, a.get_path())
+	tree.set_multiplayer(null, b.get_path())
+	a.queue_free()
+	b.queue_free()
+	if c != null:
+		tree.set_multiplayer(null, c.get_path())
+		c.queue_free()
+'@
+Write-FileUtf8 "$TargetDir/tests/client_serveur_reel_test.gd" $ClientServeurTest
 # ---------------------------------------------------------------------------
 # --- sections fusionnees depuis build_mandelkraft_notifykit.ps1 (contenu byte-exact, v6.42) ---
 # 4. verification du monolithe
-$AllScripts = @($NetChunker, $NetChunkerTest, $NetPeer, $EnetHub, $EnetHubTest, $ChunkTool, $ChunkToolTest, $NetHeartbeat, $NetHeartbeatTest, $RemoteJobs, $TestRemote)
+$AllScripts = @($NetChunker, $NetChunkerTest, $NetPeer, $NetTools, $EnetHub, $EnetHubTest, $ChunkTool, $ChunkToolTest, $NetHeartbeat, $NetHeartbeatTest, $RemoteJobs, $TestRemote, $NetToolsTest, $ClientServeurTest)
 $AsciiBad = 0
 foreach ($s in $AllScripts) {
     $AsciiBad += ([regex]::Matches($s, "[^\x00-\x7F]")).Count
