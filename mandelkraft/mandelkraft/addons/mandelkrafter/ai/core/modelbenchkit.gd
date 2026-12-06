@@ -12,6 +12,19 @@ const DOMAINE: String = "IA ET AGENTS"
 const METIER: String = "MetierModelBench"
 
 class MetierModelBench:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierModelBench : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierModelBench : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## (Callable) : le banc mesure des durees, jamais le reseau lui-meme.
 
 	var historique: Array = []

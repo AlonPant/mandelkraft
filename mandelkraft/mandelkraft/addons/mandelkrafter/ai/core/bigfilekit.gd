@@ -18,6 +18,12 @@ class MetierBigFile:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
+	var journal: Array = []
 	func _t_bigfile_set(args: Dictionary) -> Dictionary:
 		var seuil: int = clampi(int(args.get("seuil_mo", 5)), 1, 4096)
 		config["seuil_mo"] = seuil

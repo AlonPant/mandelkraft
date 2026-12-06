@@ -4,7 +4,7 @@
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
 # enrichi v18b-1224 : config cle/valeur, journal horodate borne (64), export d etat
 # JSON, recherche interne, audit, calibrage, 25 tests automatiques.
-class_name Image
+class_name ImageKitGen
 extends RefCounted
 const PLAFOND: int = 128
 const PROBE: String = "probe alpha|probe beta gamma|probe delta epsilon"
@@ -220,7 +220,7 @@ class MetierImage2:
 		data[idx + 2] = int(c[2])
 		data[idx + 3] = 255
 
-	func _genere_texture(taille: int, type_txt: String, fond: Array, trait: Array, graine: int) -> PackedByteArray:
+	func _genere_texture(taille: int, type_txt: String, fond: Array, trait_c: Array, graine: int) -> PackedByteArray:
 		var data: PackedByteArray = PackedByteArray()
 		data.resize(taille * taille * 4)
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -234,7 +234,7 @@ class MetierImage2:
 				for y in range(taille):
 					for x in range(taille):
 						if x % pas == 0 or y % pas == 0:
-							_pose(data, taille, x, y, trait)
+							_pose(data, taille, x, y, trait_c)
 			"briques":
 				var h_brique: int = maxi(4, taille / 4)
 				var l_brique: int = maxi(8, taille / 2)
@@ -242,17 +242,17 @@ class MetierImage2:
 					var decal: int = (y / h_brique) % 2 * (l_brique / 2)
 					for x in range(taille):
 						if y % h_brique == 0 or (x + decal) % l_brique == 0:
-							_pose(data, taille, x, y, trait)
+							_pose(data, taille, x, y, trait_c)
 			"etoiles":
 				var n_etoiles: int = maxi(4, taille * taille / 256)
 				for _i in range(n_etoiles):
 					var sx: int = rng.randi_range(0, taille - 1)
 					var sy: int = rng.randi_range(0, taille - 1)
-					_pose(data, taille, sx, sy, trait)
+					_pose(data, taille, sx, sy, trait_c)
 					if sx + 1 < taille and sy + 1 < taille:
-						_pose(data, taille, sx + 1, sy, trait)
-						_pose(data, taille, sx, sy + 1, trait)
-						_pose(data, taille, sx + 1, sy + 1, trait)
+						_pose(data, taille, sx + 1, sy, trait_c)
+						_pose(data, taille, sx, sy + 1, trait_c)
+						_pose(data, taille, sx + 1, sy + 1, trait_c)
 		return data
 
 	func run(args: Dictionary) -> Dictionary:
@@ -264,12 +264,12 @@ class MetierImage2:
 				if not ["grille", "briques", "etoiles"].has(type_txt):
 					return {"ok": false, "error": "type inconnu : " + type_txt + " (grille, briques, etoiles)"}
 				var fond: Array = _parse_hex(String(args.get("fond", "#222233")))
-				var trait: Array = _parse_hex(String(args.get("trait", "#5555aa")))
-				if fond.is_empty() or trait.is_empty():
+				var trait_c: Array = _parse_hex(String(args.get("trait", "#5555aa")))
+				if fond.is_empty() or trait_c.is_empty():
 					return {"ok": false, "error": "couleurs hex invalides (format #rrggbb)"}
 				var graine: int = int(args.get("graine", 7))
 				var chemin: String = String(args.get("chemin", CHEMIN_DEFAUT))
-				var data: PackedByteArray = _genere_texture(taille, type_txt, fond, trait, graine)
+				var data: PackedByteArray = _genere_texture(taille, type_txt, fond, trait_c, graine)
 				var img: Image = Image.create(taille, taille, false, Image.FORMAT_RGBA8)
 				img.set_data(taille, taille, false, Image.FORMAT_RGBA8, data)
 				var tmp: String = chemin + ".tmp"
@@ -355,7 +355,7 @@ var journal: Array = []
 func _t_image_run(args: Dictionary) -> Dictionary:
 	var met: MetierImage = MetierImage.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t}
+	var defauts: Dictionary = {"width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "user://zk_image_demo.png"}
 	var cles: Array = ["width", "height", "type", "couleur1", "couleur2", "path"]
 	var i: int = 0
 	while i < cles.size():
@@ -383,7 +383,7 @@ func _t_image_run(args: Dictionary) -> Dictionary:
 func _t_image_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierImage2 = MetierImage2.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"type": String(type_v), "taille": 32, "chemin": chemin_t}
+	var defauts: Dictionary = {"type": "grille", "taille": 32, "chemin": "user://zk_texture_demo.png"}
 	var cles: Array = ["type", "taille", "chemin"]
 	var i: int = 0
 	while i < cles.size():
@@ -582,7 +582,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"action": "image_run", "type": "", "couleur1": "", "couleur2": ""}, true], [{"action": "image_bilan", "type": String(type_v), "taille": 32, "chemin": chemin_t}, false]]
+	var plan: Array = [[{"action": "image_run", "type": "", "couleur1": "", "couleur2": ""}, true], [{"action": "image_bilan", "type": "grille", "taille": 32, "chemin": "user://zk_texture_demo.png"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)

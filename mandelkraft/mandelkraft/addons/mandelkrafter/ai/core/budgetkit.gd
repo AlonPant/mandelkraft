@@ -12,6 +12,17 @@ const DOMAINE: String = "MEMOIRE ET BUDGETS"
 const METIER: String = "MetierBudget"
 
 class MetierBudget:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierBudget : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	##    mots), sans tokenizer externe ;
 	##  - fit_prompt(texte, max_tokens) : troncature par blocs semantiques
 	##    (paragraphes), tete du prompt preservee, bloc seul trop long tronque
@@ -129,6 +140,17 @@ class MetierBudget:
 		return texte
 
 class MetierBudget2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierBudget2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## tokens (4 caracteres par token, aucun tokenizer embarque), fenetre
 	## glissante par budget (les tours les plus recents sont conserves en
 	## priorite), troncature des blocs longs avec marqueur, empreinte figee

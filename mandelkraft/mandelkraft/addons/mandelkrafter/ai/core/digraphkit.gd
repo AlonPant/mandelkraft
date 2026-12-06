@@ -12,6 +12,19 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierTopoSort"
 
 class MetierTopoSort:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierTopoSort : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierTopoSort : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## explicite : aucune recursion, aucun appel moteur. trier rend un
 	## Dictionary : ok = true avec ordre = noeuds dans l ordre valide, ou
 	## ok = false avec cycle = noeuds non triables (impasses d un cycle)

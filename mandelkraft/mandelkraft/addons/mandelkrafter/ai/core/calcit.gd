@@ -12,6 +12,17 @@ const DOMAINE: String = "DONNEES"
 const METIER: String = "MetierCalcit"
 
 class MetierCalcit:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierCalcit : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## unaire). AUCUN acces disque, AUCUN reseau : pur calcul testable.
 	## typage strict, ascii sans accents, tabs.
 
@@ -145,6 +156,17 @@ class MetierCalcit:
 		return str(snappedf(v, 0.000001))
 
 class MetierCalcit2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierCalcit2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## suffixe apres -, ordre semver : une pre-publication est ANTERIEURE a la
 	## version finale). compare(a, b) -> -1 / 0 / 1. tri(liste) croissant,
 	## plus_recente(liste). est_valide(v). plafond 32 caracteres par version.

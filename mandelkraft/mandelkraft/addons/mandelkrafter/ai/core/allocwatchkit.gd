@@ -18,7 +18,13 @@ class MetierAllocWatch:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var sites: Dictionary = {}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func _t_allocwatch_note(args: Dictionary) -> Dictionary:
 		var site: String = String(args.get("site", "")).strip_edges()
 		var taille: int = int(args.get("taille", 0))

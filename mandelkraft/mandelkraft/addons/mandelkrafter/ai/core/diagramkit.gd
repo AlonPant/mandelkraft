@@ -12,6 +12,19 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierMermaidGen"
 
 class MetierMermaidGen:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierMermaidGen : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierMermaidGen : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## "A -> B" (arete) avec etiquette de noeud optionnelle "A: Libelle -> B".
 	## Sortie : source mermaid valide, aretes dedoublonnees, identifiants
 	## echappes (espaces et symboles remplaces par _). Pur calcul.

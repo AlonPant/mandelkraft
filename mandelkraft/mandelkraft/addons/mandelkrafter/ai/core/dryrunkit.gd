@@ -18,7 +18,13 @@ class MetierDryRun:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var plan: Array = []
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func planifier(operations: Array) -> void:
 		plan = operations
 	func _t_dryrun_plan(args: Dictionary) -> Dictionary:

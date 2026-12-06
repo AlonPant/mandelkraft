@@ -18,6 +18,12 @@ class MetierMemFreeze:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
+	var journal: Array = []
 	func _t_memfreeze_freeze(args: Dictionary) -> Dictionary:
 		var agent: String = String(args.get("agent", "")).strip_edges()
 		if agent == "":

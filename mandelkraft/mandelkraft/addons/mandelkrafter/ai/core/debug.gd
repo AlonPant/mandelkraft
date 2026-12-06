@@ -12,6 +12,17 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierDebugKit"
 
 class MetierDebugKit:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierDebugKit : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	##    les pieges de generation connus : caracteres non ascii, walrus (deux-points egal),
 	##    indentation par espaces (4 espaces en debut de ligne). les fichiers
 	##    des dossiers .godot sont ignores.
@@ -122,6 +133,17 @@ class MetierDebugKit:
 		return out
 
 class MetierDebugKit2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierDebugKit2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## (systeme, version du moteur, processeurs, memoire, disque, ecriture
 	## user://, fichiers critiques) puis les verifications personnalisees
 	## enregistrees par register_check. chaque verification produit un

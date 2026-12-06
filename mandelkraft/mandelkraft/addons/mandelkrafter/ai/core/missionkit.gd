@@ -227,6 +227,17 @@ class MetierAgentWorker:
 		finished.emit(worker_name, result)
 
 class MetierAgentWorker2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierAgentWorker2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	extends Node
 	## MissionControl : orchestration multi-agents de mandelkraft.
 	## phase 1 : un agent architecte decoupe l objectif en sous-taches.

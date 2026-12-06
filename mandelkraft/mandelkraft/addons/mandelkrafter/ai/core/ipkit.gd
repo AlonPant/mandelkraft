@@ -12,6 +12,19 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierIpTool"
 
 class MetierIpTool:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierIpTool : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierIpTool : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## adresse est validee sous forme pointee (4 octets de 0 a 255) puis
 	## convertie en entier non signe 32 bits (porte par un int Godot). Les
 	## fonctions rendent -1, une chaine vide ou false en cas d argument

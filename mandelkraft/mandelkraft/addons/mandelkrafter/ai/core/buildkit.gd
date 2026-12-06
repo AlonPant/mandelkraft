@@ -12,6 +12,17 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierBuild"
 
 class MetierBuild:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierBuild : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## build_release(preset, dest) verifie les prerequis AVANT tout lancement
 	## (cfg presente, preset connu, destination non vide), lance le build headless
 	## via OS.execute (bloquant : reserve aux exports et verifications, regle du
@@ -130,6 +141,17 @@ class MetierBuild:
 		return "builds (" + str(_history.size()) + ") : " + " | ".join(lignes)
 
 class MetierBuild2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierBuild2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## 6, plafond 512 fichiers, dossiers caches et exclusions ignores), ecrit
 	## chaque fichier dans une archive ZIPPacker neuve (l existante est
 	## supprimee avant creation : jamais d entrees en double), puis un

@@ -18,7 +18,13 @@ class MetierDataMig:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var etapes: Array = []
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func _t_datamig_declare(args: Dictionary) -> Dictionary:
 		var txt: String = String(args.get("etapes", "")).strip_edges()
 		if txt == "":

@@ -18,6 +18,12 @@ class MetierA11yAudit:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
+	var journal: Array = []
 	func _t_a11y_audit(args: Dictionary) -> Dictionary:
 		var elements_txt: String = String(args.get("elements", "")).strip_edges()
 		if elements_txt == "":

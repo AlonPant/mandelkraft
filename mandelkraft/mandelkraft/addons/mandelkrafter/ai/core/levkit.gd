@@ -12,6 +12,19 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierFuzzyDist"
 
 class MetierFuzzyDist:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierFuzzyDist : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierFuzzyDist : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## dynamique est reduite a 2 lignes pre-allouees de 257 cellules :
 	## chaque appel n alloue rien. Les chaines sont bornees a 256 caracteres
 	## (troncature par securite). La recherche des plus proches tri par

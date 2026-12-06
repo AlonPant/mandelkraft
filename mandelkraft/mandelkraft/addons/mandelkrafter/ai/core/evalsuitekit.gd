@@ -18,7 +18,13 @@ class MetierEvalSuite:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var scores: Dictionary = {"traduire": 80, "resumer": 75, "corriger": 70, "outils": 85}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func _t_evalsuite_run(args: Dictionary) -> Dictionary:
 		var liste: String = String(args.get("taches", "")).strip_edges()
 		if liste == "":

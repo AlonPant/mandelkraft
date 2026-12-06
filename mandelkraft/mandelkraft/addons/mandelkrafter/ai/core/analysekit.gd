@@ -12,6 +12,17 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierAnalyse"
 
 class MetierAnalyse:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierAnalyse : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	##    INDENT_ESPACES, VAR_NON_TYPE, CONST_NON_TYPE, FUNC_SANS_RETOUR,
 	##    HIGHLIGHTER, BYTEARRAY_HASH), plafond 200 problemes ;
 	##  - lint_file(chemin), lint_dir(racine, profondeur), report(r), last_report ;
@@ -165,6 +176,17 @@ class MetierAnalyse:
 		return texte
 
 class MetierAnalyse2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierAnalyse2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## autoloads, validite JSON, references des scenes .tscn. lecture seule :
 	## aucune ecriture, aucune suppression. ascii pur, typage strict.
 

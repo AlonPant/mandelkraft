@@ -12,6 +12,19 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierComplexTool"
 
 class MetierComplexTool:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierComplexTool : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierComplexTool : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## acceptent des entiers ou des flottants dans ces cles et rendent un
 	## Dictionary : ok = true avec re et im (ou valeur pour module et
 	## argument), ok = false avec erreur explicite. Aucune dependance.

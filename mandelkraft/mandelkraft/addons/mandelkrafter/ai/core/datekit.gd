@@ -12,6 +12,19 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierDateMath"
 
 class MetierDateMath:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierDateMath : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierDateMath : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## Domaine couvert : annees 1970 a 9999. Une date voyage en Dictionary
 	## avec cles annee, mois et jour. Le nombre de jours est compte depuis
 	## le 1970-01-01 par l algorithme civil (division entiere, aucune

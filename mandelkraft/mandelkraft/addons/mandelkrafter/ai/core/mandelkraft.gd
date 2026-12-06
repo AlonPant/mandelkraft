@@ -12,6 +12,17 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierUndoRedoMgr"
 
 class MetierUndoRedoMgr:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierUndoRedoMgr : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	extends Node
 	## CoreStore : registre d etat global de l IDE (autoload, sans class_name).
 	## Toute valeur de type Object est refusee : une reference d objet Godot
@@ -93,6 +104,17 @@ class MetierUndoRedoMgr:
 		return {"ok": true, "cles": state.size()}
 
 class MetierUndoRedoMgr2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierUndoRedoMgr2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## retour arriere (methodes nommees reliees par .bind(), jamais de
 	## lambda multi-lignes). Pur RefCounted : testable headless.
 

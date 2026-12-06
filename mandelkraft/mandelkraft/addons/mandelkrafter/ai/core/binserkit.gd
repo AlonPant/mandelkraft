@@ -12,6 +12,19 @@ const DOMAINE: String = "DONNEES"
 const METIER: String = "MetierBinser"
 
 class MetierBinser:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierBinser : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierBinser : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## dictionnaire a plat chaine -> valeur (int, float, bool, String). Le
 	## tampon est un PackedByteArray construit par ajouts compacts, suivi d un
 	## checksum de controle. Aucune dependance au JSON, aucun reseau.

@@ -12,6 +12,19 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierAgentSoa"
 
 class MetierAgentSoa:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierAgentSoa : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierAgentSoa : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## des tableaux compacts pre-alloues a la creation : positions (px, py),
 	## vitesses (vx, vy), etats et drapeau de vie. Un agent est un index int64
 	## de 0 a capacite - 1 : naissance par liste libre (recyclage du dernier

@@ -18,6 +18,12 @@ class MetierLessons:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
+	var journal: Array = []
 	func _t_lessons_extract(args: Dictionary) -> Dictionary:
 		var texte: String = String(args.get("texte", "")).strip_edges()
 		if texte == "":

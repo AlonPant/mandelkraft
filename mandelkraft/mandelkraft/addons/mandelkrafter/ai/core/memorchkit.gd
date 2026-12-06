@@ -20,7 +20,13 @@ class MetierMemOrch:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var sondes: Dictionary = {}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func declarer_sonde(nom: String, libre_mo: float) -> void:
 		sondes[nom] = libre_mo
 	func _t_memorch_decide(args: Dictionary) -> Dictionary:

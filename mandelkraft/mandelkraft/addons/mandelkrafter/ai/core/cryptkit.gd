@@ -12,6 +12,17 @@ const DOMAINE: String = "QUALITE ET SECURITE"
 const METIER: String = "MetierCryptoKit"
 
 class MetierCryptoKit:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierCryptoKit : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## vecteur d initialisation aleatoires, derivation de cle par HMAC-SHA256
 	## iteratif, integrite par HMAC (payload altere ou mot de passe errone
 	## refuse). coffre de secrets user://ia/vault/ (rien en clair sur le
@@ -250,6 +261,17 @@ class MetierCryptoKit:
 		return list_secrets().size()
 
 class MetierCryptoKit2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierCryptoKit2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## module .gd enregistre avec son empreinte sha256 (FileAccess.get_sha256,
 	## aucune dependance), verification avant tout load() dynamique - module
 	## modifie ou corrompu = refus explicite. registre persiste

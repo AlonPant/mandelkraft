@@ -18,6 +18,12 @@ class MetierLocExport:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
+	var journal: Array = []
 	func _t_locexport_set(args: Dictionary) -> Dictionary:
 		var langue: String = String(args.get("langue", "")).strip_edges().to_lower()
 		var cle: String = String(args.get("cle", "")).strip_edges()

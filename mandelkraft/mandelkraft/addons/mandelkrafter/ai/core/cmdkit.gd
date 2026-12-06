@@ -12,6 +12,17 @@ const DOMAINE: String = "INTERFACE"
 const METIER: String = "MetierCmd"
 
 class MetierCmd:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierCmd : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## entrees de l historique). Pur RefCounted, aucune dependance.
 
 	const COMMANDS: Array = [
@@ -68,6 +79,17 @@ class MetierCmd:
 		return String(s[0])
 
 class MetierCmd2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierCmd2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## Pur calcul et disque local : aucun reseau, aucune dependance.
 
 	const PLAFOND: int = 64

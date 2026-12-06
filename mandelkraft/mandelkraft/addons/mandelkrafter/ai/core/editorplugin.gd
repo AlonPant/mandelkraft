@@ -12,6 +12,17 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierSafetyGuard"
 
 class MetierSafetyGuard:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierSafetyGuard : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	[plugin]
 
 	name="mandelkraft_ai"
@@ -21,6 +32,17 @@ class MetierSafetyGuard:
 	script="mandelkraft_plugin.gd"
 
 class MetierSafetyGuard2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierSafetyGuard2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	@tool
 	extends EditorPlugin
 

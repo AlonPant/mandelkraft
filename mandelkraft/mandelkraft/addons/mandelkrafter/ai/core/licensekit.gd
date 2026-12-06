@@ -18,7 +18,13 @@ class MetierLicenseKit:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	const INTERDITES: Array = ["proprietaire", "inconnue"]
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func _t_license_credits(args: Dictionary) -> Dictionary:
 		if entrees.is_empty(): return {"ok": true, "resultat": "(aucune dependance declaree)", "error": ""}
 		var lignes: Array = ["## Credits"]

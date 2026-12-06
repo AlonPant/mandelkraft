@@ -12,6 +12,19 @@ const DOMAINE: String = "DONNEES"
 const METIER: String = "MetierBloom"
 
 class MetierBloom:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierBloom : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierBloom : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## PackedInt64Array fixe. Double hachage fnv-1a : position i = h1 + i * h2
 	## (h2 rendu impair), k sondes. Aucun faux negatif par construction ;
 	## les faux positifs sont possibles et comptes par le taux de

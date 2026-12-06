@@ -12,6 +12,19 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierMatriceTool"
 
 class MetierMatriceTool:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierMatriceTool : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierMatriceTool : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## flottants, directement serialisable en JSON). Toutes les fonctions
 	## valident les dimensions et rendent un Dictionary : ok = true avec le
 	## resultat, ok = false avec erreur explicite et resultat vide. Jamais

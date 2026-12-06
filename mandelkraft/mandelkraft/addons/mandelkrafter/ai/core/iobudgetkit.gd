@@ -19,7 +19,13 @@ class MetierIoBudget:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var file_ecriture: Array = []
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func soumettre(chemin: String, taille_ko: int, priorite: int) -> Dictionary:
 		if chemin.strip_edges() == "": return {"ok": false, "resultat": "", "error": "chemin attendu"}
 		if file_ecriture.size() >= PLAFOND:

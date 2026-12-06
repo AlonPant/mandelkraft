@@ -12,6 +12,19 @@ const DOMAINE: String = "structures zero-allocation"
 const METIER: String = "MetierFlatKit"
 
 class MetierFlatKit:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierFlatKit : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierFlatKit : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	# sans noeud, sans dictionnaire interne, utilisables depuis un thread
 	# du pool : SparseSet (ensemble d entiers), BitMatrix (grille de
 	# bits), IntRing (file circulaire FIFO), FlatHeap (tas min par

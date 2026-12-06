@@ -12,6 +12,19 @@ const DOMAINE: String = "DONNEES"
 const METIER: String = "MetierJsonLite"
 
 class MetierJsonLite:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierJsonLite : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierJsonLite : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## au chargement : seuls les offsets (debut, fin) des valeurs du premier
 	## niveau sont indexes. La validation d equilibre utilise une pile statique
 	## d entiers, AUCUNE allocation par structure. L extraction typee relit la

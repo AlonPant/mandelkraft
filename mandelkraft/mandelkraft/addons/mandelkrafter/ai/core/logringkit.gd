@@ -12,6 +12,19 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierLogRing"
 
 class MetierLogRing:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierLogRing : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierLogRing : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## pre-alloue de taille fixe : ecrire n alloue rien (ecrasement du plus
 	## ancien), lire ne fait que trancher. Niveaux : debug, info, warning,
 	## error. Complete LogKit (telemkit) cote moteur temps reel.

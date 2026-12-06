@@ -18,7 +18,13 @@ class MetierMissionRepo:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var templates: Dictionary = {}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func enregistrer(nom: String, objectif: String) -> void:
 		templates[nom] = objectif
 	func _t_missionrepo_run(args: Dictionary) -> Dictionary:

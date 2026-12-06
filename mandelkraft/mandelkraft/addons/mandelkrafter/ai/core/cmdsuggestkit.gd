@@ -18,7 +18,13 @@ class MetierCmdSuggest:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var frequences: Dictionary = {}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func _t_cmdsuggest_note(args: Dictionary) -> Dictionary:
 		var commande: String = String(args.get("commande", "")).strip_edges()
 		if commande == "":

@@ -18,7 +18,13 @@ class MetierErrDict:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	const BASE: Dictionary = {"walrus": "inference walrus interdite dans tout le projet", "cannot infer": "variable non typee : typer explicitement en Godot 4", "hides an autoload": "class_name identique a un autoload : supprimer le class_name", "expression manquante": "frontmatter colle dans le ps1 : ne garder que le corps"}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func _t_errdict_lookup(args: Dictionary) -> Dictionary:
 		var mot: String = String(args.get("mot", "")).strip_edges().to_lower()
 		if mot == "":

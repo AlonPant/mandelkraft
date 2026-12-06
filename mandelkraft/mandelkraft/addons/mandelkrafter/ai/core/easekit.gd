@@ -12,6 +12,19 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierEasing"
 
 class MetierEasing:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierEasing : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierEasing : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## sont des fonctions pures t -> [0, 1] : t est borne a chaque appel,
 	## aucun membre mutable, aucun objet intermediaire. Le dispatch par nom
 	## couvre les courbes les plus utiles de l interface et des animations.

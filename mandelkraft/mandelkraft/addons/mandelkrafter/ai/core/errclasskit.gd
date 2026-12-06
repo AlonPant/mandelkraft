@@ -18,7 +18,13 @@ class MetierErrClass:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var compteurs: Dictionary = {}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func classifier(erreur: String) -> String:
 		var e: String = erreur.to_lower()
 		if e.contains("parse") or e.contains("syntax"): return "syntaxe"

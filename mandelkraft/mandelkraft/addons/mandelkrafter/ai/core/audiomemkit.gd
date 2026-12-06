@@ -18,7 +18,13 @@ class MetierAudioMem:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var sons: Dictionary = {}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func declarer_son(nom: String, mo: float, age_s: float) -> void:
 		sons[nom] = {"mo": mo, "age_s": age_s}
 	func _t_audiomem_purge(args: Dictionary) -> Dictionary:

@@ -19,7 +19,13 @@ class MetierCacheBudget:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var caches: Dictionary = {}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func declarer_cache(nom: String, taille_mo: int) -> void:
 		caches[nom] = taille_mo
 	func total_mo() -> int:

@@ -12,6 +12,17 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierVoronoiTool"
 
 class MetierVoronoiTool:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierVoronoiTool : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## chaque pixel prend la teinte du site le plus proche (distances au
 	## carre, pas de racine). pur calcul, plafonds 512x512 et 256 sites.
 
@@ -60,6 +71,17 @@ class MetierVoronoiTool:
 		return {"ok": true, "pixels": pixels, "largeur": largeur, "hauteur": hauteur, "error": ""}
 
 class MetierVoronoiTool2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierVoronoiTool2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## pur calcul, aucun fichier, aucun reseau, plafond 512x512.
 
 	const MAX_COTE: int = 512

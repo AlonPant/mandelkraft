@@ -19,7 +19,13 @@ class MetierBudgetGuard:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var consommation: Dictionary = {"tours": 0, "tokens": 0, "secondes": 0.0}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func consommer(tours: int, tokens: int, secondes: float) -> Dictionary:
 		consommation["tours"] = int(consommation["tours"]) + tours
 		consommation["tokens"] = int(consommation["tokens"]) + tokens

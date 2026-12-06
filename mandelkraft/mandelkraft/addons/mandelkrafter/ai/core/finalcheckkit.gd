@@ -18,7 +18,13 @@ class MetierFinalCheck:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	const PRIORITES: Array = ["haute", "moyenne", "basse"]
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func _t_finalcheck_declare(args: Dictionary) -> Dictionary:
 		var critere: String = String(args.get("critere", "")).strip_edges()
 		var priorite: String = String(args.get("priorite", "moyenne")).strip_edges().to_lower()

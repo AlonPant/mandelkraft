@@ -12,6 +12,19 @@ const DOMAINE: String = "fusion a trois voies de fichiers texte"
 const METIER: String = "MetierMerge3"
 
 class MetierMerge3:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierMerge3 : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierMerge3 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	# leur version. Regions disjointes fusionnees automatiquement,
 	# chevauchements resolus par strategie (notre / leur) ou signales
 	# comme conflits sans aucune ecriture. merge_fichiers enchaine

@@ -18,7 +18,13 @@ class MetierLeakhunt:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var instantanes: Array = []
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func _t_leakhunt_start(args: Dictionary) -> Dictionary:
 		var mesures: String = String(args.get("mesures", "")).strip_edges()
 		if mesures == "":

@@ -12,6 +12,17 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierMemSearch"
 
 class MetierMemSearch:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierMemSearch : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	extends Node
 	## MemoryIndex : index plein-texte des souvenirs durables d AIMemoryStore
 	## (user://ia/souvenirs/). scanne chaque fichier json {"key","date",

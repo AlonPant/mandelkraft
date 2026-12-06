@@ -18,6 +18,12 @@ class MetierDistCheck:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
+	var journal: Array = []
 	func _t_distcheck_set(args: Dictionary) -> Dictionary:
 		var critere: String = String(args.get("critere", "")).strip_edges()
 		if critere == "":

@@ -12,6 +12,17 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierDocGen"
 
 class MetierDocGen:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierDocGen : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## projet : class_name, extends, signaux, constantes, variables typees et
 	## methodes avec commentaires ## attaches. ecriture atomique tmp/rename.
 	## aucun reseau, aucun arbre de scene.
@@ -179,6 +190,17 @@ class MetierDocGen:
 		return "OK : " + String(r.get("sortie", "")) + " (" + str(int(r.get("fichiers", 0))) + " fichier(s) scanne(s), " + str(int(r.get("entrees", 0))) + " documente(s), " + str(int(r.get("octets", 0))) + " caracteres)"
 
 class MetierDocGen2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierDocGen2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	##    (signature + commentaire ## attache), signaux ; plafond 20000 lignes ;
 	##  - extract_dir(racine, profondeur) : scan recursif (profondeur 1-6,
 	##    dossiers caches ignores, plafond 2000 fichiers) ;

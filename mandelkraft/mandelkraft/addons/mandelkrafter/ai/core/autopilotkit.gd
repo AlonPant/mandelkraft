@@ -18,8 +18,14 @@ class MetierAutopilot:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var file_etapes: Array = []
 	var en_cours: bool = false
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func _t_autopilot_start(args: Dictionary) -> Dictionary:
 		var liste: String = String(args.get("etapes", "")).strip_edges()
 		if liste == "":

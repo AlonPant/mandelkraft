@@ -12,6 +12,17 @@ const DOMAINE: String = "IA ET AGENTS"
 const METIER: String = "MetierAgentcore"
 
 class MetierAgentcore:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierAgentcore : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	extends Node
 	## AIAgentManager : moteur agentique multi-tours de mandelkraft.
 	## pipeline par tache : plan (architecte) -> execution (outils) ->
@@ -2953,6 +2964,17 @@ class MetierAgentcore:
 				cn.error_occurred.disconnect(_on_error)
 
 class MetierAgentcore2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierAgentcore2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	##  - summarize(history) : nombre d entrees, repartition par type
 	##    (plan, agent, observation, review), volume de caracteres ;
 	##  - tool_score(history) : taux de succes des outils d apres les

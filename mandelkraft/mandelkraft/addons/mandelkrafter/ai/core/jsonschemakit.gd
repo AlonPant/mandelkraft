@@ -18,6 +18,12 @@ class MetierJsonSchemaKit:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
+	var journal: Array = []
 	func _t_jsonschema_add(args: Dictionary) -> Dictionary:
 		var nom: String = String(args.get("nom", "")).strip_edges()
 		var requis_txt: String = String(args.get("requis", "")).strip_edges()

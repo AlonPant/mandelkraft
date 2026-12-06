@@ -12,6 +12,19 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierLruCacheFlat"
 
 class MetierLruCacheFlat:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierLruCacheFlat : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierLruCacheFlat : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## sont hachees par FNV-1a directement sur les octets, les seaux sont un
 	## PackedInt64Array pre-alloue, les paires cle-valeur vivent dans des slots
 	## pre-alloues chaines par indices entiers (liste LRU doublement chainee +

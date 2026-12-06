@@ -18,7 +18,13 @@ class MetierDeque:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var elements: Array = []
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func premiere_valeur() -> String:
 		if elements.is_empty(): return "(vide)"
 		return str(elements[0])

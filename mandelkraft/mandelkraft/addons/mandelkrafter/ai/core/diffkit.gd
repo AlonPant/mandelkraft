@@ -12,6 +12,17 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierDiffEngine"
 
 class MetierDiffEngine:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierDiffEngine : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## produit un patch au format unifie (hunks @@ -a,b +c,d @@, contexte
 	## reglable) et applique un tel patch en verifiant le contexte de chaque
 	## hunk : un bloc introuvable est refuse et le texte original reste intact.
@@ -296,6 +307,17 @@ class MetierDiffEngine:
 		return maxi(1, n)
 
 class MetierDiffEngine2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierDiffEngine2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## DiffView : vue cote a cote coloree des differences entre deux fichiers.
 	## ouverte par la commande /diffview <ancien> <nouveau> de l interface.
 	## construite sur DiffEngine (monolithe diff) ; sans DiffEngine, un

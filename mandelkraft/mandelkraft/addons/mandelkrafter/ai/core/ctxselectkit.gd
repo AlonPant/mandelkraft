@@ -18,6 +18,12 @@ class MetierCtxSelect:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
+	var journal: Array = []
 	func _t_ctxselect_pick(args: Dictionary) -> Dictionary:
 		var candidats_txt: String = String(args.get("candidats", "")).strip_edges()
 		var requete: String = String(args.get("requete", "")).strip_edges().to_lower()
@@ -135,13 +141,11 @@ func _t_ctxselect_pick(args: Dictionary) -> Dictionary:
 	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_ctxselect_pick_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierCtxSelect = MetierCtxSelect.new()
-	var rep: Dictionary = met.self_test()
-	if bool(rep.get("ok", false)):
+	var rep_s: String = met.self_test()
+	if rep_s == "":
 		entrees.append("ctxselect_pick_bilan : metier sain")
-		var rb: String = String(rep.get("resultat", ""))
-		if rb == "": rb = "ctxselect_pick_bilan : metier sain"
-		return {"ok": true, "resultat": rb, "error": ""}
-	return {"ok": false, "resultat": "", "error": String(rep.get("resultat", rep.get("error", "metier en echec")))}
+		return {"ok": true, "resultat": "ctxselect_pick_bilan : metier sain", "error": ""}
+	return {"ok": false, "resultat": "", "error": rep_s}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))

@@ -18,7 +18,13 @@ class MetierLlamaBridge:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var sonde: Callable = Callable()
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func installer_sonde(sonde_injectee: Callable) -> void:
 		sonde = sonde_injectee
 	func _t_llamabridge_ping(args: Dictionary) -> Dictionary:

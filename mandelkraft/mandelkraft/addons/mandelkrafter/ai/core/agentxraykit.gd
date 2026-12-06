@@ -18,7 +18,13 @@ class MetierAgentXray:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	var journal: Array = []
 	var etats: Dictionary = {}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
 	func declarer_etat(agent: String, etat: Dictionary) -> void:
 		etats[agent] = etat
 	func _t_agentxray_show(args: Dictionary) -> Dictionary:
@@ -121,13 +127,11 @@ func _t_agentxray_show(args: Dictionary) -> Dictionary:
 	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": String(r.get("error", ""))}
 func _t_agentxray_show_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierAgentXray = MetierAgentXray.new()
-	var rep: Dictionary = met.self_test()
-	if bool(rep.get("ok", false)):
+	var rep_s: String = met.self_test()
+	if rep_s == "":
 		entrees.append("agentxray_show_bilan : metier sain")
-		var rb: String = String(rep.get("resultat", ""))
-		if rb == "": rb = "agentxray_show_bilan : metier sain"
-		return {"ok": true, "resultat": rb, "error": ""}
-	return {"ok": false, "resultat": "", "error": String(rep.get("resultat", rep.get("error", "metier en echec")))}
+		return {"ok": true, "resultat": "agentxray_show_bilan : metier sain", "error": ""}
+	return {"ok": false, "resultat": "", "error": rep_s}
 func _t_statistiques(args: Dictionary) -> Dictionary:
 	var lignes: Array = []
 	lignes.append("actions : " + str(int(stats["actions"])))

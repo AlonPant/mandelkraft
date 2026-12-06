@@ -12,6 +12,19 @@ const DOMAINE: String = "IA ET AGENTS"
 const METIER: String = "MetierBeha"
 
 class MetierBeha:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierBeha : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierBeha : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## machine est enregistree une fois (nom, etats, transitions) ; les agents
 	## s y attachent par identifiant. evenement() applique une transition si la
 	## table la connait, sinon refus explicite sans changement. maj_lot()

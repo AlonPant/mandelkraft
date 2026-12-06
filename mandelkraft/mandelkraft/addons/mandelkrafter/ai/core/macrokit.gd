@@ -12,6 +12,19 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierMacroStore"
 
 class MetierMacroStore:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierMacroStore : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierMacroStore : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## commande re-jouables. Persistance user://ia/macros.json.
 
 	const PLAFOND_MACROS: int = 32

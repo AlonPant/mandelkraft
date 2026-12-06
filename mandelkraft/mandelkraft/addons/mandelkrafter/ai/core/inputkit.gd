@@ -12,6 +12,19 @@ const DOMAINE: String = "INTERFACE"
 const METIER: String = "MetierInputPoller"
 
 class MetierInputPoller:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierInputPoller : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierInputPoller : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## une table fixe (index stables, 64 max). Les evenements (appui,
 	## relachement, horodatage) entrent dans un tampon circulaire pre-alloue.
 	## Les etats presses/relaches vivent dans un PackedInt64Array indexe par

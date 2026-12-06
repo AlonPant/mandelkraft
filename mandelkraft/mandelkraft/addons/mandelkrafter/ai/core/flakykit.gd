@@ -18,6 +18,12 @@ class MetierFlakyKit:
 	var config: Dictionary = {}
 	var entrees: Array = []
 	var stats: Dictionary = {"actions": 0, "refus": 0}
+	func _journaliser(action: String) -> void:
+		if journal.size() > 64:
+			journal = journal.slice(journal.size() - 64)
+		journal.append(action)
+
+	var journal: Array = []
 	func _t_flaky_note(args: Dictionary) -> Dictionary:
 		var nom: String = String(args.get("test", "")).strip_edges()
 		if nom == "":

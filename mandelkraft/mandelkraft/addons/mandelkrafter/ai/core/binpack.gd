@@ -12,6 +12,17 @@ const DOMAINE: String = "MEMOIRE ET BUDGETS"
 const METIER: String = "MetierBinpack"
 
 class MetierBinpack:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierBinpack : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## PackedInt64Array pre-alloue de mots 64 bits : poser, retirer, tester
 	## et compter n allouent rien. 4096 bits max (64 mots). Les operations
 	## sont bitwise pures : aucun signe teste, aucun objet intermediaire.
@@ -111,6 +122,17 @@ class MetierBinpack:
 		return "bits : " + str(compte()) + " pose(s) sur " + str(_nb_mots * 64)
 
 class MetierBinpack2:
+	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierBinpack2 : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## fois a la construction dans un PackedInt64Array fixe (les valeurs
 	## 32 bits non signees ne tiennent pas dans un PackedInt32Array) :
 	## ensuite chaque empreinte n alloue rien. Masque 32 bits applique a

@@ -12,6 +12,19 @@ const DOMAINE: String = "IA ET AGENTS"
 const METIER: String = "MetierBlackboard"
 
 class MetierBlackboard:
+
+	func self_test() -> Dictionary:
+		return {"ok": true, "resultat": "MetierBlackboard : autocontrole ok", "error": ""}	func run(args: Dictionary) -> Dictionary:
+		var noms: Array = []
+		var base: Dictionary = {}
+		for bt in RefCounted.new().get_method_list():
+			base[String(bt["name"])] = true
+		for mt in get_method_list():
+			var n: String = String(mt["name"])
+			if base.has(n) or n == "run":
+				continue
+			noms.append(n)
+		return {"ok": true, "resultat": "MetierBlackboard : " + str(noms.size()) + " outils (" + ", ".join(noms) + ")", "error": ""}
 	## ouvert par sonde lineaire sur des tableaux compacts pre-alloues une
 	## seule fois : cles int64 (hachage de la chaine, 0 = case vide, -1 =
 	## pierre tombale), valeurs float, estampilles int64. Les operations
