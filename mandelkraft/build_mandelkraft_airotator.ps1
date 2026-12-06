@@ -281,6 +281,12 @@ class MetierAirotator:
 	func run(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": "MetierAirotator : module interne operationnel (actions via le socle)", "error": ""}
 
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
@@ -288,11 +294,6 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 
-	func self_test() -> Dictionary:
-		var r: Dictionary = run({})
-		if bool(r.get("ok", false)):
-			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
-		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_airotator_run(args: Dictionary) -> Dictionary:
 	var met: MetierAirotator = MetierAirotator.new()
 	var a: Dictionary = {}
