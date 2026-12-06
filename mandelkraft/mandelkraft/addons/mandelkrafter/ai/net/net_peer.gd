@@ -228,6 +228,18 @@ func autoriser_outil(nom: String) -> int:
 	outils_autorises = _outils.get("autorises")
 	return n
 
+func regler_debit(n: int) -> int:
+	## v6.58 : regle la limite de debit par pair de NetTools (demandes /
+	## seconde glissante). l interface appelle cette methode (commande
+	## /net debit <n>), jamais la variable directement. rend la valeur
+	## appliquee (bornee 1-1000).
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+		_outils.set("autorises", outils_autorises)
+	var v: int = clampi(n, 1, 1000)
+	_outils.set("max_debit", v)
+	return v
+
 # --- connexions -------------------------------------------------------------
 
 func _on_peer_connected(id: int) -> void:

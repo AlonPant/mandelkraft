@@ -1,4 +1,10 @@
 ﻿# ============================================================================
+#  v6.58 : reglages exposables : NetTools.max_debit variable (defaut 20,
+#  borne 1-1000) + NetPeer.regler_debit(n) ; commande /net debit <n> et
+#  /net max <n> (plafond de clients), /net outils et /net outil <nom>
+#  retablies cote UI ; test comptes : jeton refuse quand les comptes sont
+#  actives, login par compte ok, mauvais mot de passe refuse (faux store
+#  de compte injecte, l AccountStore reel vit dans accountkit).
 #  v6.57 : durcissements M3 : NetTools : limite de debit par pair (20
 #  demandes / seconde glissante, refus "debit depasse") ; NetPeer : plafond
 #  de clients (max_clients, defaut 16, kick avant tout echange) et signal
@@ -442,6 +448,18 @@ func autoriser_outil(nom: String) -> int:
 	outils_autorises = _outils.get("autorises")
 	return n
 
+func regler_debit(n: int) -> int:
+	## v6.58 : regle la limite de debit par pair de NetTools (demandes /
+	## seconde glissante). l interface appelle cette methode (commande
+	## /net debit <n>), jamais la variable directement. rend la valeur
+	## appliquee (bornee 1-1000).
+	if _outils == null:
+		_outils = load("res://addons/mandelkrafter/ai/net/net_tools.gd").new()
+		_outils.set("autorises", outils_autorises)
+	var v: int = clampi(n, 1, 1000)
+	_outils.set("max_debit", v)
+	return v
+
 # --- connexions -------------------------------------------------------------
 
 func _on_peer_connected(id: int) -> void:
@@ -762,6 +780,8 @@ var autorises: Array = []
 var dispatch: Callable = Callable()
 ## v6.57 : historique d estampilles (msec) par pair pour la fenetre glissante.
 var debit: Dictionary = {}
+## v6.58 : plafond reglable (const MAX_DEBIT = valeur par defaut).
+var max_debit: int = MAX_DEBIT
 
 func autorise_debit(peer: int) -> bool:
 	## v6.57 : vrai si le pair n a pas depasse MAX_DEBIT demandes pendant
@@ -772,7 +792,7 @@ func autorise_debit(peer: int) -> bool:
 	for estampille in historique:
 		if int(estampille) > maintenant - FENETRE_DEBIT:
 			fenetre.append(int(estampille))
-	if fenetre.size() >= MAX_DEBIT:
+	if fenetre.size() >= max_debit:
 		debit[peer] = fenetre
 		return false
 	fenetre.append(maintenant)
@@ -2419,6 +2439,86 @@ func _compte_erreurs_debit() -> int:
 		if str(e).contains("debit depasse"):
 			n += 1
 	return n
+
+func test_comptes_jeton_refuse() -> String:
+	## v6.28/v6.58 : quand des comptes sont actives, le login par jeton seul
+	## est refuse ; le login par compte (connect_client_compte) fonctionne,
+	## un mauvais mot de passe est refuse. l AccountStore reel vit dans le
+	## monolithe accountkit ; le test injecte un faux store (meme contrat
+	## verify(nom, motdepasse) -> bool).
+	rec_erreurs = []
+	var srv_rac: Node = _racine("M3Srv9")
+	var cli_rac: Node = _racine("M3Cli9")
+	var p: Dictionary = _paire(srv_rac, cli_rac, "jeton-m3-h", 8099)
+	if not bool(p.get("ok", false)):
+		_libere_racines(srv_rac, cli_rac)
+		return p.get("error", "paire impossible")
+	(p["srv"] as Node).set("comptes", FauxComptes.new())
+	var tours: int = 0
+	while tours < 100 and rec_erreurs.is_empty():
+		_poll(p, 1)
+		tours += 1
+	var jeton_refuse: bool = not bool((p["cli"] as Node).call("is_authentifie", 1))
+	var jeton_motif: String = ""
+	for e in rec_erreurs:
+		if str(e).contains("comptes actives"):
+			jeton_motif = str(e)
+	if not jeton_refuse:
+		_libere_racines(srv_rac, cli_rac)
+		return "le login par jeton devrait etre refuse quand les comptes sont actives"
+	if jeton_motif == "":
+		_libere_racines(srv_rac, cli_rac)
+		return "le refus de login jeton devrait nommer les comptes actives : " + str(rec_erreurs)
+	var ok_compte: Dictionary = _connexion_compte(8099, "alice", "bon-mot-de-passe", true, srv_rac)
+	var ko_compte: Dictionary = _connexion_compte(8099, "alice", "mauvais", false, srv_rac)
+	_libere(p)
+	_libere_racines(srv_rac, cli_rac)
+	if not ok_compte.get("ok", false):
+		return str(ok_compte.get("error", ""))
+	if not ko_compte.get("ok", false):
+		return str(ko_compte.get("error", ""))
+	return ""
+
+func _connexion_compte(port: int, nom: String, mdp: String, doit_reussir: bool, srv_rac: Node) -> Dictionary:
+	## connecte un client de compte (racine et API Multiplayer dediees),
+	## attend le verdict et libere. rend {"ok": true} si le verdict correspond.
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var cli_rac: Node = _racine("M3Compte" + str(nom.length()) + str(int(doit_reussir)))
+	var mp_cli: SceneMultiplayer = SceneMultiplayer.new()
+	tree.set_multiplayer(mp_cli, cli_rac.get_path())
+	var cli: Node = load("res://addons/mandelkrafter/ai/net/net_peer.gd").new()
+	cli.name = "NetPeer"
+	cli_rac.add_child(cli)
+	cli.erreur_net.connect(_sur_erreur)
+	var r: Dictionary = cli.call("connect_client_compte", nom, mdp, "127.0.0.1", port)
+	if not bool(r.get("ok", false)):
+		cli.call("stop")
+		cli.queue_free()
+		tree.set_multiplayer(null, cli_rac.get_path())
+		cli_rac.queue_free()
+		return {"ok": false, "error": "connexion compte : " + str(r.get("error", ""))}
+	var tours: int = 0
+	var auth: bool = false
+	while tours < 300:
+		(tree.get_multiplayer(srv_rac.get_path()) as SceneMultiplayer).poll()
+		mp_cli.poll()
+		OS.delay_msec(8)
+		tours += 1
+		auth = bool(cli.call("is_authentifie", 1))
+		if auth:
+			break
+	cli.call("stop")
+	cli.queue_free()
+	tree.set_multiplayer(null, cli_rac.get_path())
+	cli_rac.queue_free()
+	if auth != doit_reussir:
+		return {"ok": false, "error": "verdict inattendu pour " + nom + " (authentifie=" + str(auth) + ", attendu=" + str(doit_reussir) + ")"}
+	return {"ok": true}
+
+class FauxComptes extends RefCounted:
+	## contrat minimal de l AccountStore injecte dans NetPeer.comptes.
+	func verify(nom: String, motdepasse: String) -> bool:
+		return str(nom) == "alice" and str(motdepasse) == "bon-mot-de-passe"
 
 func _serveur_stop(srv: Node, c1: Node, c2: Node, mp_srv: SceneMultiplayer, mp_c1: SceneMultiplayer, mp_c2: SceneMultiplayer) -> void:
 	srv.call("stop")

@@ -1,4 +1,8 @@
-# ============================================================================
+﻿# ============================================================================
+#  v6.53 : reseau : signal refus_journalise branche sur la console
+#  ([net] REFUS pair N : motif) et outil_resultat sur [net] outil ;
+#  sous-commandes /net outils, /net outil <nom>, /net max <n>, /net debit
+#  <n> ; usage /net mis a jour (3 affichages).
 #  v6.52 : corrections : (1) mandelkrafter.gd : PackedStringArray.join()
 #  n existe pas (join est une methode de String) : 6 sites parts.slice(n).join
 #  remplaces par " ".join(parts.slice(n)) ; (2) commande /json : JsonPath.get
@@ -1474,6 +1478,8 @@ func _ensure_net_peer() -> void:
 	net_peer.connect("erreur_net", _on_net_erreur)
 	net_peer.connect("peer_authentifie", _on_net_authentifie)
 	net_peer.connect("peer_parti", _on_net_parti)
+	net_peer.connect("refus_journalise", _on_net_refus)
+	net_peer.connect("outil_resultat", _on_net_outil)
 
 func _on_net_authentifie(id: int) -> void:
 	## v6.20 : le pair authentifie est surveille par le battement de coeur.
@@ -1495,6 +1501,19 @@ func _on_net_fichier(chemin: String, destination: String) -> void:
 func _on_net_erreur(message: String) -> void:
 	## erreur reseau (NetPeer).
 	_log("[net] erreur : " + message)
+
+func _on_net_refus(peer: int, motif: String) -> void:
+	## v6.57 : trace de securite : chaque refus decide par le serveur est
+	## journalise ici (login, outil, debit, plafond de clients).
+	_log("[net] REFUS pair " + str(peer) + " : " + str(motif))
+
+func _on_net_outil(tag: String, ok: bool, charge: String) -> void:
+	## v6.57 : resultat d un TOOL distant execute par le serveur
+	## (charge = JSON pour dictionnaires/tableaux, str() sinon).
+	if ok:
+		_log("[net] outil \"" + str(tag) + "\" ok : " + str(charge))
+	else:
+		_log("[net] outil \"" + str(tag) + "\" refuse : " + str(charge))
 
 func _notification(what: int) -> void:
 	## capture de la fermeture : sauvegarde de l etat de session avant sortie
@@ -3675,7 +3694,7 @@ func _send() -> void:
 			if not ResourceLoader.exists(np_path):
 				_log("[net] module absent : executez build_mandelkraft_netkit.ps1.")
 			elif parts.size() < 2:
-				_log("usage : /net server <jeton> | /net join <jeton> | /net get res://chemin | /net off")
+				_log("usage : /net server <jeton> | /net join <jeton> | /net get res://chemin | /net outils | /net outil <nom> | /net max <n> | /net debit <n> | /net off")
 			else:
 				var sub: String = str(parts[1]).to_lower()
 				if sub == "off":
@@ -3715,8 +3734,42 @@ func _send() -> void:
 							_log("[net] fichier demande : " + str(parts[2]) + " (reception par blocs dans user://net_inbox/).")
 						else:
 							_log("[net] ERROR: " + str(gr.get("error", "")))
+				elif sub == "outils":
+					if net_peer == null:
+						_log("[net] ERROR: aucun reseau actif (/net server d abord).")
+					else:
+						var ol: Array = net_peer.get("outils_autorises")
+						if (ol as Array).is_empty():
+							_log("[net] liste blanche vide (tout est refuse) : ajoutez un outil avec /net outil <nom>.")
+						else:
+							var noms: String = ""
+							for o: String in ol:
+								noms += str(o) + " "
+							_log("[net] outils autorises (" + str((ol as Array).size()) + ") : " + noms.strip_edges())
+				elif sub == "outil" and parts.size() > 2:
+					if net_peer == null:
+						_log("[net] ERROR: aucun reseau actif (/net server d abord).")
+					else:
+						var n: int = int(net_peer.call("autoriser_outil", str(parts[2])))
+						_log("[net] outil \"" + str(parts[2]) + "\" ajoute a la liste blanche (" + str(n) + " outil(s)).")
+				elif sub == "max" and parts.size() > 2:
+					if net_peer == null:
+						_log("[net] ERROR: aucun reseau actif (/net server d abord).")
+					elif not str(parts[2]).is_valid_int():
+						_log("[net] usage : /net max <nombre de clients 1-256>")
+					else:
+						net_peer.set("max_clients", clampi(int(str(parts[2])), 1, 256))
+						_log("[net] plafond de clients regle a " + str(int(net_peer.get("max_clients"))) + " (applique aux prochaines connexions).")
+				elif sub == "debit" and parts.size() > 2:
+					if net_peer == null:
+						_log("[net] ERROR: aucun reseau actif (/net server d abord).")
+					elif not str(parts[2]).is_valid_int():
+						_log("[net] usage : /net debit <demandes par seconde 1-1000>")
+					else:
+						var dv: int = int(net_peer.call("regler_debit", int(str(parts[2]))))
+						_log("[net] limite de debit par pair reglee a " + str(dv) + " demande(s)/seconde.")
 				else:
-					_log("usage : /net server <jeton> | /net join <jeton> | /net get res://chemin | /net off")
+					_log("usage : /net server <jeton> | /net join <jeton> | /net get res://chemin | /net outils | /net outil <nom> | /net max <n> | /net debit <n> | /net off")
 		"/sem":
 			var si_path: String = "res://addons/mandelkrafter/ai/tools/sem_index.gd"
 			if not ResourceLoader.exists(si_path):

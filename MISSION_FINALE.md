@@ -27,6 +27,9 @@ independamment. Regle de fusion recommandee (un ordre, pas un parallele) :
 | 8-10  | #83 | volets 264-271                         | M2, a la fin (gros diffs parts) |
 |       | #89 | volets 272-279                         | idem |
 |       | #90 | volets 280-287                         | idem |
+|       | #92 | volets 288-295                         | idem, chaine ordonnee 83->89->90->92->93 |
+|       | #93 | volets 296-301                         | idem |
+| 11    | #94 | lot 8 : 100 % parsable (0 echec Godot) | M4, apres le socle corpus |
 
 AVERTISSEMENT dur : #81, #82, #84, #85, #86 touchent TOUTES les parts et
 l'index global. Si elles fusionnent dans le desordre, chacune ecrase la
@@ -55,11 +58,23 @@ rc=0 avant de pousser).
   20 demandes/seconde glissante), plafond de clients (NetPeer `max_clients`,
   defaut 16, kick avant tout echange), journal des refus cote serveur (signal
   `refus_journalise(peer, motif)` pour login, outil, debit et plafond).
-- M3 avance : `tests/client_serveur_reel_test.gd` (7 tests bout en bout : cycle
+  v6.58 + UI v6.53 : reglages exposes dans la console : `/net outils`,
+  `/net outil <nom>`, `/net max <n>` (plafond clients 1-256), `/net debit <n>`
+  (demandes/seconde 1-1000) ; trace de securite `[net] REFUS pair N : motif`
+  et retour des TOOLs distants affiches ; comptes : login par jeton refuse
+  quand des comptes sont actives, login par compte verifie (test reel).
+- M3 avance : `tests/client_serveur_reel_test.gd` (8 tests bout en bout : cycle
   outil distant, refus hors liste, mauvais jeton, fichier par blocs 30 Ko,
-  deux clients + deconnexion, limite de clients, debit + journal) et
-  `tests/net_tools_test.gd` (13 tests) sont verts en local (39 tests reseau,
+  deux clients + deconnexion, limite de clients, debit + journal, comptes) et
+  `tests/net_tools_test.gd` (13 tests) sont verts en local (40 tests reseau,
   0 echec).
+- TACHE OUVERTE (M3, a prendre) : le monolithe `build_mandelkraft_accountkit.ps1`
+  (AccountStore + tests, cite par le netkit v6.31) est ABSENT de main :
+  `NetPeer.comptes` n'a donc aucun store reel a injecter. Le restaurer
+  (creation de comptes, hachage salé, verrouillage apres N echecs) et injecter
+  l'AccountStore dans `_ensure_net_peer` quand l'UI demarre un serveur
+  avec comptes. En attendant, le test M3 utilise un faux store (meme contrat
+  `verify(nom, motdepasse) -> bool`).
 - Banc Godot headless : infra v2.2 sharded en CI (6 processus, 40 min) ;
   **le banc reste rouge sur les kits metier** (voir rapport d'audit de la PR 69 :
   environ 935 fichiers en echec) - c'est la mission M1.
@@ -109,14 +124,17 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
   manuels synchrones, ports 8095-8099. Pattern a reutiliser pour tout test
   reseau futur (jamais de second processus).
 - Reste a faire : rejouer le cycle hors banc (UI, `/net server`, deux
-  `/net join`, journal propre), brancher l'affichage du signal
-  `refus_journalise` dans l'interface (trace de securite), exposer `max_clients`
-  et la limite de debit dans les reglages `/net`, puis durcissements suivants :
-  jetons par compte uniquement (comptes IA v1.1).
+  `/net join`, journal propre), restaurer l'accountkit (voir tache ouverte
+  ci-dessus), et injecter `AIAgentManager` comme dispatch des TOOLs distants
+  si ce n'est pas deja branche dans la scene live.
 - Rappel : port 8080, ecoute locale uniquement, authentification obligatoire.
-- Pour l'agent UI : connecter `NetPeer.refus_journalise` a une ligne de console
-  dediee (une PR UI v6.54) ; pour l'agent banc : les tests reseau montent a 39,
-  verifier le shard qui les porte.
+- Pour l'agent UI : les sous-commandes `/net` sont livrees (v6.53) ; ajouter
+  un indicateur visuel de l'etat reseau (barre de statut) serait bienvenu.
+- Pour l'agent banc : les tests reseau montent a 40, verifier le shard qui
+  les porte.
+- Pour l'agent socle (M4) : `mandelkrafter.gd` reference la classe `AICmd`
+  (ai_cmd.gd) : 18 erreurs de parse en mode headless sans cache de classes -
+  a couvrir par le travail import de #94.
 
 ### M4 - Socle Godot sans defaut - agent socle
 
@@ -154,7 +172,7 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
 
 | Agent    | Mission en cours | Derniere PR | Etat |
 |----------|------------------|-------------|------|
-| reseau (ac2ac3) | M3 - durcissements livres (v6.57) | #81 (ouverte) | 39 tests reseau verts ; reste : UI + jetons par compte |
+| reseau (ac2ac3) | M3 - reglages /net + comptes livres (v6.58) | #81 (ouverte) | 40 tests reseau verts ; reste : accountkit + cycle hors banc |
 | volets (70a9f1) | M2 - volet 305 | #74 (fusionnee) | 20 502 kits livres |
 | correcteur (2c08aa) | M1 - banc au vert | #75 (fusionnee) | a demarrer sur l'audit PR 69 |
 | socle (76a187)  | M4 - 0 erreur import | #61 (fusionnee) | a reprendre apres M1 partiel |

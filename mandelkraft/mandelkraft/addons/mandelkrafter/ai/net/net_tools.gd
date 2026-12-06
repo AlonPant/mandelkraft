@@ -27,6 +27,8 @@ var autorises: Array = []
 var dispatch: Callable = Callable()
 ## v6.57 : historique d estampilles (msec) par pair pour la fenetre glissante.
 var debit: Dictionary = {}
+## v6.58 : plafond reglable (const MAX_DEBIT = valeur par defaut).
+var max_debit: int = MAX_DEBIT
 
 func autorise_debit(peer: int) -> bool:
 	## v6.57 : vrai si le pair n a pas depasse MAX_DEBIT demandes pendant
@@ -37,7 +39,7 @@ func autorise_debit(peer: int) -> bool:
 	for estampille in historique:
 		if int(estampille) > maintenant - FENETRE_DEBIT:
 			fenetre.append(int(estampille))
-	if fenetre.size() >= MAX_DEBIT:
+	if fenetre.size() >= max_debit:
 		debit[peer] = fenetre
 		return false
 	fenetre.append(maintenant)
