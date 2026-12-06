@@ -150,38 +150,38 @@ build_mandelkraft_dirledgerkit.ps1 : lignes 69139 a 69572
 build_mandelkraft_dirprobekit.ps1 : lignes 69574 a 70007
 build_mandelkraft_dirpulsekit.ps1 : lignes 70009 a 70442
 build_mandelkraft_dirwatchkit.ps1 : lignes 70444 a 70870
-build_mandelkraft_disasterkit.ps1 : lignes 70872 a 71191
-build_mandelkraft_discodrillkit.ps1 : lignes 71193 a 71626
-build_mandelkraft_diskcachekit.ps1 : lignes 71628 a 71954
-build_mandelkraft_diskfaultkit.ps1 : lignes 71956 a 73160
-build_mandelkraft_diskledgerkit.ps1 : lignes 73162 a 73552
-build_mandelkraft_distcheckkit.ps1 : lignes 73554 a 74196
-build_mandelkraft_distrokit.ps1 : lignes 74198 a 74855
-build_mandelkraft_ditherkit.ps1 : lignes 74857 a 75514
-build_mandelkraft_doccommentkit.ps1 : lignes 75516 a 75782
-build_mandelkraft_doccommunitykit.ps1 : lignes 75784 a 76177
-build_mandelkraft_doccovkit.ps1 : lignes 76179 a 76772
-build_mandelkraft_docdiffkit.ps1 : lignes 76774 a 77207
-build_mandelkraft_docdrillkit.ps1 : lignes 77209 a 77642
-build_mandelkraft_docfeedkit.ps1 : lignes 77644 a 78034
-build_mandelkraft_docgenkit.ps1 : lignes 78036 a 79021
-build_mandelkraft_docgraphkit.ps1 : lignes 79023 a 79680
-build_mandelkraft_docledgerkit.ps1 : lignes 79682 a 80115
-build_mandelkraft_doclint.ps1 : lignes 80117 a 80797
-build_mandelkraft_doclintkit.ps1 : lignes 80799 a 81232
-build_mandelkraft_docplankit.ps1 : lignes 81234 a 81667
-build_mandelkraft_docrelaiskit.ps1 : lignes 81669 a 82102
-build_mandelkraft_docrenderkit.ps1 : lignes 82104 a 82537
-build_mandelkraft_docsbuildkit.ps1 : lignes 82539 a 83176
-build_mandelkraft_docstatkit.ps1 : lignes 83178 a 83611
-build_mandelkraft_docsynckit.ps1 : lignes 83613 a 83920
-build_mandelkraft_docufondkit.ps1 : lignes 83922 a 84231
-build_mandelkraft_dodkit.ps1 : lignes 84233 a 84918
-build_mandelkraft_doleritedrillkit.ps1 : lignes 84920 a 85429
-build_mandelkraft_doleritefoldkit.ps1 : lignes 85431 a 85940
-build_mandelkraft_doleritegatekit.ps1 : lignes 85942 a 86451
-build_mandelkraft_doleriteguardkit.ps1 : lignes 86453 a 86962
-build_mandelkraft_doleriteledgerkit.ps1 : lignes 86964 a 87473
+build_mandelkraft_disasterkit.ps1 : lignes 70872 a 71198
+build_mandelkraft_discodrillkit.ps1 : lignes 71200 a 71633
+build_mandelkraft_diskcachekit.ps1 : lignes 71635 a 71968
+build_mandelkraft_diskfaultkit.ps1 : lignes 71970 a 73174
+build_mandelkraft_diskledgerkit.ps1 : lignes 73176 a 73566
+build_mandelkraft_distcheckkit.ps1 : lignes 73568 a 74210
+build_mandelkraft_distrokit.ps1 : lignes 74212 a 74869
+build_mandelkraft_ditherkit.ps1 : lignes 74871 a 75528
+build_mandelkraft_doccommentkit.ps1 : lignes 75530 a 75796
+build_mandelkraft_doccommunitykit.ps1 : lignes 75798 a 76191
+build_mandelkraft_doccovkit.ps1 : lignes 76193 a 76786
+build_mandelkraft_docdiffkit.ps1 : lignes 76788 a 77221
+build_mandelkraft_docdrillkit.ps1 : lignes 77223 a 77656
+build_mandelkraft_docfeedkit.ps1 : lignes 77658 a 78048
+build_mandelkraft_docgenkit.ps1 : lignes 78050 a 79035
+build_mandelkraft_docgraphkit.ps1 : lignes 79037 a 79694
+build_mandelkraft_docledgerkit.ps1 : lignes 79696 a 80129
+build_mandelkraft_doclint.ps1 : lignes 80131 a 80811
+build_mandelkraft_doclintkit.ps1 : lignes 80813 a 81246
+build_mandelkraft_docplankit.ps1 : lignes 81248 a 81681
+build_mandelkraft_docrelaiskit.ps1 : lignes 81683 a 82116
+build_mandelkraft_docrenderkit.ps1 : lignes 82118 a 82551
+build_mandelkraft_docsbuildkit.ps1 : lignes 82553 a 83190
+build_mandelkraft_docstatkit.ps1 : lignes 83192 a 83625
+build_mandelkraft_docsynckit.ps1 : lignes 83627 a 83934
+build_mandelkraft_docufondkit.ps1 : lignes 83936 a 84245
+build_mandelkraft_dodkit.ps1 : lignes 84247 a 84932
+build_mandelkraft_doleritedrillkit.ps1 : lignes 84934 a 85443
+build_mandelkraft_doleritefoldkit.ps1 : lignes 85445 a 85954
+build_mandelkraft_doleritegatekit.ps1 : lignes 85956 a 86465
+build_mandelkraft_doleriteguardkit.ps1 : lignes 86467 a 86976
+build_mandelkraft_doleriteledgerkit.ps1 : lignes 86978 a 87487
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -70982,6 +70982,13 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
+	if tool_name.contains(";"):
+		var inline_args: PackedStringArray = tool_name.split(";", true)
+		tool_name = inline_args[0].strip_edges()
+		for idw in range(1, inline_args.size()):
+			var paire: PackedStringArray = inline_args[idw].split("=", true, 1)
+			if paire.size() == 2 and not args.has(paire[0]):
+				args[paire[0]] = paire[1]
 	stats["runs"] = int(stats["runs"]) + 1
 	return _dispatch(tool_name, args)
 
@@ -71737,6 +71744,13 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
+	if tool_name.contains(";"):
+		var inline_args: PackedStringArray = tool_name.split(";", true)
+		tool_name = inline_args[0].strip_edges()
+		for idw in range(1, inline_args.size()):
+			var paire: PackedStringArray = inline_args[idw].split("=", true, 1)
+			if paire.size() == 2 and not args.has(paire[0]):
+				args[paire[0]] = paire[1]
 	stats["runs"] = int(stats["runs"]) + 1
 	return _dispatch(tool_name, args)
 

@@ -177,18 +177,18 @@ build_mandelkraft_toccatapausekit.ps1 : lignes 81964 a 82398
 build_mandelkraft_toccatasoupirkit.ps1 : lignes 82400 a 82834
 build_mandelkraft_tocforgekit.ps1 : lignes 82836 a 83269
 build_mandelkraft_todoburnkit.ps1 : lignes 83271 a 83661
-build_mandelkraft_todokit.ps1 : lignes 83663 a 83979
-build_mandelkraft_todoscankit.ps1 : lignes 83981 a 84413
-build_mandelkraft_toilebordurekit.ps1 : lignes 84415 a 84849
-build_mandelkraft_toileenvolkit.ps1 : lignes 84851 a 85285
-build_mandelkraft_toilenicheekit.ps1 : lignes 85287 a 85721
-build_mandelkraft_toileourdkit.ps1 : lignes 85723 a 86157
-build_mandelkraft_toileplikit.ps1 : lignes 86159 a 86593
-build_mandelkraft_toileplumagekit.ps1 : lignes 86595 a 87029
-build_mandelkraft_toiletombantkit.ps1 : lignes 87031 a 87465
-build_mandelkraft_toilevoleekit.ps1 : lignes 87467 a 87901
-build_mandelkraft_tokencachekit.ps1 : lignes 87903 a 88293
-build_mandelkraft_tokencountkit.ps1 : lignes 88295 a 88681
+build_mandelkraft_todokit.ps1 : lignes 83663 a 83986
+build_mandelkraft_todoscankit.ps1 : lignes 83988 a 84420
+build_mandelkraft_toilebordurekit.ps1 : lignes 84422 a 84856
+build_mandelkraft_toileenvolkit.ps1 : lignes 84858 a 85292
+build_mandelkraft_toilenicheekit.ps1 : lignes 85294 a 85728
+build_mandelkraft_toileourdkit.ps1 : lignes 85730 a 86164
+build_mandelkraft_toileplikit.ps1 : lignes 86166 a 86600
+build_mandelkraft_toileplumagekit.ps1 : lignes 86602 a 87036
+build_mandelkraft_toiletombantkit.ps1 : lignes 87038 a 87472
+build_mandelkraft_toilevoleekit.ps1 : lignes 87474 a 87908
+build_mandelkraft_tokencachekit.ps1 : lignes 87910 a 88300
+build_mandelkraft_tokencountkit.ps1 : lignes 88302 a 88688
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -83747,6 +83747,13 @@ func reset_etat() -> String:
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
+	if tool_name.contains(";"):
+		var inline_args: PackedStringArray = tool_name.split(";", true)
+		tool_name = inline_args[0].strip_edges()
+		for idw in range(1, inline_args.size()):
+			var paire: PackedStringArray = inline_args[idw].split("=", true, 1)
+			if paire.size() == 2 and not args.has(paire[0]):
+				args[paire[0]] = paire[1]
 	stats["runs"] = int(stats["runs"]) + 1
 	return _dispatch(tool_name, args)
 
