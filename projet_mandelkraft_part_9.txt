@@ -1,193 +1,192 @@
 ﻿[START/PROJECT_CONTEXT]
 Projet : Godot 4.7 Mandelkrafter (clone Antigravity de Google)
-Nombre total de fichiers .ps1 parses dans cette partie : 183
+Nombre total de fichiers .ps1 parses dans cette partie : 182
 [PROJECT_CONTEXT/END]
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_aplombfoldkit.ps1 : lignes 202 a 711
-build_mandelkraft_aplombgatekit.ps1 : lignes 713 a 1222
-build_mandelkraft_aplombguardkit.ps1 : lignes 1224 a 1733
-build_mandelkraft_aplombledgerkit.ps1 : lignes 1735 a 2244
-build_mandelkraft_aplomblogkit.ps1 : lignes 2246 a 2755
-build_mandelkraft_aplombmarkkit.ps1 : lignes 2757 a 3266
-build_mandelkraft_aplombpickkit.ps1 : lignes 3268 a 3777
-build_mandelkraft_aplombplankkit.ps1 : lignes 3779 a 4288
-build_mandelkraft_aplombsealkit.ps1 : lignes 4290 a 4799
-build_mandelkraft_apogee_apogeedrillkit.ps1 : lignes 4801 a 5309
-build_mandelkraft_apogee_apogeefoldkit.ps1 : lignes 5311 a 5819
-build_mandelkraft_apogee_apogeegatekit.ps1 : lignes 5821 a 6329
-build_mandelkraft_apogee_apogeeguardkit.ps1 : lignes 6331 a 6839
-build_mandelkraft_apogee_apogeeledgerkit.ps1 : lignes 6841 a 7349
-build_mandelkraft_apogee_apogeelogkit.ps1 : lignes 7351 a 7859
-build_mandelkraft_apogee_apogeemarkkit.ps1 : lignes 7861 a 8369
-build_mandelkraft_apogee_apogeepickkit.ps1 : lignes 8371 a 8879
-build_mandelkraft_apogee_apogeeplankkit.ps1 : lignes 8881 a 9389
-build_mandelkraft_apogee_apogeesealkit.ps1 : lignes 9391 a 9899
-build_mandelkraft_apothicairedrillkit.ps1 : lignes 9901 a 10410
-build_mandelkraft_apothicairefoldkit.ps1 : lignes 10412 a 10921
-build_mandelkraft_apothicairegatekit.ps1 : lignes 10923 a 11432
-build_mandelkraft_apothicaireguardkit.ps1 : lignes 11434 a 11943
-build_mandelkraft_apothicaireledgerkit.ps1 : lignes 11945 a 12454
-build_mandelkraft_apothicairelogkit.ps1 : lignes 12456 a 12965
-build_mandelkraft_apothicairemarkkit.ps1 : lignes 12967 a 13476
-build_mandelkraft_apothicairepickkit.ps1 : lignes 13478 a 13987
-build_mandelkraft_apothicaireplankkit.ps1 : lignes 13989 a 14498
-build_mandelkraft_apothicairesealkit.ps1 : lignes 14500 a 15009
-build_mandelkraft_appat_appatdrillkit.ps1 : lignes 15011 a 15519
-build_mandelkraft_appat_appatfoldkit.ps1 : lignes 15521 a 16029
-build_mandelkraft_appat_appatgatekit.ps1 : lignes 16031 a 16539
-build_mandelkraft_appat_appatguardkit.ps1 : lignes 16541 a 17049
-build_mandelkraft_appat_appatledgerkit.ps1 : lignes 17051 a 17559
-build_mandelkraft_appat_appatlogkit.ps1 : lignes 17561 a 18069
-build_mandelkraft_appat_appatmarkkit.ps1 : lignes 18071 a 18579
-build_mandelkraft_appat_appatpickkit.ps1 : lignes 18581 a 19089
-build_mandelkraft_appat_appatplankkit.ps1 : lignes 19091 a 19599
-build_mandelkraft_appat_appatsealkit.ps1 : lignes 19601 a 20109
-build_mandelkraft_appletartdrillkit.ps1 : lignes 20111 a 20623
-build_mandelkraft_appletartfoldkit.ps1 : lignes 20625 a 21137
-build_mandelkraft_appletartgatekit.ps1 : lignes 21139 a 21651
-build_mandelkraft_appletartguardkit.ps1 : lignes 21653 a 22165
-build_mandelkraft_appletartledgerkit.ps1 : lignes 22167 a 22679
-build_mandelkraft_appletartlogkit.ps1 : lignes 22681 a 23193
-build_mandelkraft_appletartmarkkit.ps1 : lignes 23195 a 23707
-build_mandelkraft_appletartpickkit.ps1 : lignes 23709 a 24221
-build_mandelkraft_appletartplankkit.ps1 : lignes 24223 a 24735
-build_mandelkraft_appletartsealkit.ps1 : lignes 24737 a 25249
-build_mandelkraft_apprentissagedrillkit.ps1 : lignes 25251 a 25760
-build_mandelkraft_apprentissagefoldkit.ps1 : lignes 25762 a 26271
-build_mandelkraft_apprentissagegatekit.ps1 : lignes 26273 a 26782
-build_mandelkraft_apprentissageguardkit.ps1 : lignes 26784 a 27293
-build_mandelkraft_apprentissageledgerkit.ps1 : lignes 27295 a 27804
-build_mandelkraft_apprentissagelogkit.ps1 : lignes 27806 a 28315
-build_mandelkraft_apprentissagemarkkit.ps1 : lignes 28317 a 28826
-build_mandelkraft_apprentissagepickkit.ps1 : lignes 28828 a 29337
-build_mandelkraft_apprentissageplankkit.ps1 : lignes 29339 a 29848
-build_mandelkraft_apprentissagesealkit.ps1 : lignes 29850 a 30359
-build_mandelkraft_aquarelle_aquarelledrillkit.ps1 : lignes 30361 a 30869
-build_mandelkraft_aquarelle_aquarellefoldkit.ps1 : lignes 30871 a 31379
-build_mandelkraft_aquarelle_aquarellegatekit.ps1 : lignes 31381 a 31889
-build_mandelkraft_aquarelle_aquarelleguardkit.ps1 : lignes 31891 a 32399
-build_mandelkraft_aquarelle_aquarelleledgerkit.ps1 : lignes 32401 a 32909
-build_mandelkraft_aquarelle_aquarellelogkit.ps1 : lignes 32911 a 33419
-build_mandelkraft_aquarelle_aquarellemarkkit.ps1 : lignes 33421 a 33929
-build_mandelkraft_aquarelle_aquarellepickkit.ps1 : lignes 33931 a 34439
-build_mandelkraft_aquarelle_aquarelleplankkit.ps1 : lignes 34441 a 34949
-build_mandelkraft_aquarelle_aquarellesealkit.ps1 : lignes 34951 a 35459
-build_mandelkraft_arabicadrillkit.ps1 : lignes 35461 a 35970
-build_mandelkraft_arabicafoldkit.ps1 : lignes 35972 a 36481
-build_mandelkraft_arabicagatekit.ps1 : lignes 36483 a 36992
-build_mandelkraft_arabicaguardkit.ps1 : lignes 36994 a 37503
-build_mandelkraft_arabicaledgerkit.ps1 : lignes 37505 a 38014
-build_mandelkraft_arabicalogkit.ps1 : lignes 38016 a 38525
-build_mandelkraft_arabicamarkkit.ps1 : lignes 38527 a 39036
-build_mandelkraft_arabicapickkit.ps1 : lignes 39038 a 39547
-build_mandelkraft_arabicaplankkit.ps1 : lignes 39549 a 40058
-build_mandelkraft_arabicasealkit.ps1 : lignes 40060 a 40569
-build_mandelkraft_arairedrillkit.ps1 : lignes 40571 a 41083
-build_mandelkraft_arairefoldkit.ps1 : lignes 41085 a 41597
-build_mandelkraft_arairegatekit.ps1 : lignes 41599 a 42111
-build_mandelkraft_araireguardkit.ps1 : lignes 42113 a 42625
-build_mandelkraft_araireledgerkit.ps1 : lignes 42627 a 43139
-build_mandelkraft_arairelogkit.ps1 : lignes 43141 a 43653
-build_mandelkraft_arairemarkkit.ps1 : lignes 43655 a 44167
-build_mandelkraft_arairepickkit.ps1 : lignes 44169 a 44681
-build_mandelkraft_araireplankkit.ps1 : lignes 44683 a 45195
-build_mandelkraft_arairesealkit.ps1 : lignes 45197 a 45709
-build_mandelkraft_aralie_araliedrillkit.ps1 : lignes 45711 a 46219
-build_mandelkraft_aralie_araliefoldkit.ps1 : lignes 46221 a 46729
-build_mandelkraft_aralie_araliegatekit.ps1 : lignes 46731 a 47239
-build_mandelkraft_aralie_aralieguardkit.ps1 : lignes 47241 a 47749
-build_mandelkraft_aralie_aralieledgerkit.ps1 : lignes 47751 a 48259
-build_mandelkraft_aralie_aralielogkit.ps1 : lignes 48261 a 48769
-build_mandelkraft_aralie_araliemarkkit.ps1 : lignes 48771 a 49279
-build_mandelkraft_aralie_araliepickkit.ps1 : lignes 49281 a 49789
-build_mandelkraft_aralie_aralieplankkit.ps1 : lignes 49791 a 50299
-build_mandelkraft_aralie_araliesealkit.ps1 : lignes 50301 a 50809
-build_mandelkraft_aratoire_aratoiredrillkit.ps1 : lignes 50811 a 51319
-build_mandelkraft_aratoire_aratoirefoldkit.ps1 : lignes 51321 a 51829
-build_mandelkraft_aratoire_aratoiregatekit.ps1 : lignes 51831 a 52339
-build_mandelkraft_aratoire_aratoireguardkit.ps1 : lignes 52341 a 52849
-build_mandelkraft_aratoire_aratoireledgerkit.ps1 : lignes 52851 a 53359
-build_mandelkraft_aratoire_aratoirelogkit.ps1 : lignes 53361 a 53869
-build_mandelkraft_aratoire_aratoiremarkkit.ps1 : lignes 53871 a 54379
-build_mandelkraft_aratoire_aratoirepickkit.ps1 : lignes 54381 a 54889
-build_mandelkraft_aratoire_aratoireplankkit.ps1 : lignes 54891 a 55399
-build_mandelkraft_aratoire_aratoiresealkit.ps1 : lignes 55401 a 55909
-build_mandelkraft_arbalestedrillkit.ps1 : lignes 55911 a 56423
-build_mandelkraft_arbalestefoldkit.ps1 : lignes 56425 a 56937
-build_mandelkraft_arbalestegatekit.ps1 : lignes 56939 a 57451
-build_mandelkraft_arbalesteguardkit.ps1 : lignes 57453 a 57965
-build_mandelkraft_arbalesteledgerkit.ps1 : lignes 57967 a 58479
-build_mandelkraft_arbalestelogkit.ps1 : lignes 58481 a 58993
-build_mandelkraft_arbalestemarkkit.ps1 : lignes 58995 a 59507
-build_mandelkraft_arbalestepickkit.ps1 : lignes 59509 a 60021
-build_mandelkraft_arbalesteplankkit.ps1 : lignes 60023 a 60535
-build_mandelkraft_arbalestesealkit.ps1 : lignes 60537 a 61049
-build_mandelkraft_arbalete_arbaletedrillkit.ps1 : lignes 61051 a 61559
-build_mandelkraft_arbalete_arbaletefoldkit.ps1 : lignes 61561 a 62069
-build_mandelkraft_arbalete_arbaletegatekit.ps1 : lignes 62071 a 62579
-build_mandelkraft_arbalete_arbaleteguardkit.ps1 : lignes 62581 a 63089
-build_mandelkraft_arbalete_arbaleteledgerkit.ps1 : lignes 63091 a 63599
-build_mandelkraft_arbalete_arbaletelogkit.ps1 : lignes 63601 a 64109
-build_mandelkraft_arbalete_arbaletemarkkit.ps1 : lignes 64111 a 64619
-build_mandelkraft_arbalete_arbaletepickkit.ps1 : lignes 64621 a 65129
-build_mandelkraft_arbalete_arbaleteplankkit.ps1 : lignes 65131 a 65639
-build_mandelkraft_arbalete_arbaletesealkit.ps1 : lignes 65641 a 66149
-build_mandelkraft_arbaltedrillkit.ps1 : lignes 66151 a 66660
-build_mandelkraft_arbaltefoldkit.ps1 : lignes 66662 a 67171
-build_mandelkraft_arbaltegatekit.ps1 : lignes 67173 a 67682
-build_mandelkraft_arbalteguardkit.ps1 : lignes 67684 a 68193
-build_mandelkraft_arbalteledgerkit.ps1 : lignes 68195 a 68704
-build_mandelkraft_arbaltelogkit.ps1 : lignes 68706 a 69215
-build_mandelkraft_arbaltemarkkit.ps1 : lignes 69217 a 69726
-build_mandelkraft_arbaltepickkit.ps1 : lignes 69728 a 70237
-build_mandelkraft_arbalteplankkit.ps1 : lignes 70239 a 70748
-build_mandelkraft_arbaltesealkit.ps1 : lignes 70750 a 71259
-build_mandelkraft_arborescencedrillkit.ps1 : lignes 71261 a 71770
-build_mandelkraft_arborescencefoldkit.ps1 : lignes 71772 a 72281
-build_mandelkraft_arborescencegatekit.ps1 : lignes 72283 a 72792
-build_mandelkraft_arborescenceguardkit.ps1 : lignes 72794 a 73303
-build_mandelkraft_arborescenceledgerkit.ps1 : lignes 73305 a 73814
-build_mandelkraft_arborescencelogkit.ps1 : lignes 73816 a 74325
-build_mandelkraft_arborescencemarkkit.ps1 : lignes 74327 a 74836
-build_mandelkraft_arborescencepickkit.ps1 : lignes 74838 a 75347
-build_mandelkraft_arborescenceplankkit.ps1 : lignes 75349 a 75858
-build_mandelkraft_arborescencesealkit.ps1 : lignes 75860 a 76369
-build_mandelkraft_arboristedrillkit.ps1 : lignes 76371 a 76883
-build_mandelkraft_arboristefoldkit.ps1 : lignes 76885 a 77397
-build_mandelkraft_arboristegatekit.ps1 : lignes 77399 a 77911
-build_mandelkraft_arboristeguardkit.ps1 : lignes 77913 a 78425
-build_mandelkraft_arboristeledgerkit.ps1 : lignes 78427 a 78939
-build_mandelkraft_arboristelogkit.ps1 : lignes 78941 a 79453
-build_mandelkraft_arboristemarkkit.ps1 : lignes 79455 a 79967
-build_mandelkraft_arboristepickkit.ps1 : lignes 79969 a 80481
-build_mandelkraft_arboristeplankkit.ps1 : lignes 80483 a 80995
-build_mandelkraft_arboristesealkit.ps1 : lignes 80997 a 81509
-build_mandelkraft_arbousedrillkit.ps1 : lignes 81511 a 82020
-build_mandelkraft_arbousefoldkit.ps1 : lignes 82022 a 82531
-build_mandelkraft_arbousegatekit.ps1 : lignes 82533 a 83042
-build_mandelkraft_arbouseguardkit.ps1 : lignes 83044 a 83553
-build_mandelkraft_arbouseledgerkit.ps1 : lignes 83555 a 84064
-build_mandelkraft_arbouselogkit.ps1 : lignes 84066 a 84575
-build_mandelkraft_arbousemarkkit.ps1 : lignes 84577 a 85086
-build_mandelkraft_arbousepickkit.ps1 : lignes 85088 a 85597
-build_mandelkraft_arbouseplankkit.ps1 : lignes 85599 a 86108
-build_mandelkraft_arbousesealkit.ps1 : lignes 86110 a 86619
-build_mandelkraft_arcansondrillkit.ps1 : lignes 86621 a 87133
-build_mandelkraft_arcansonfoldkit.ps1 : lignes 87135 a 87647
-build_mandelkraft_arcansongatekit.ps1 : lignes 87649 a 88161
-build_mandelkraft_arcansonguardkit.ps1 : lignes 88163 a 88675
-build_mandelkraft_arcansonledgerkit.ps1 : lignes 88677 a 89189
-build_mandelkraft_arcansonlogkit.ps1 : lignes 89191 a 89703
-build_mandelkraft_arcansonmarkkit.ps1 : lignes 89705 a 90217
-build_mandelkraft_arcansonpickkit.ps1 : lignes 90219 a 90731
-build_mandelkraft_arcansonplankkit.ps1 : lignes 90733 a 91245
-build_mandelkraft_arcansonsealkit.ps1 : lignes 91247 a 91759
-build_mandelkraft_archeokit.ps1 : lignes 91761 a 92047
-build_mandelkraft_archet_archetdrillkit.ps1 : lignes 92049 a 92557
-build_mandelkraft_archet_archetfoldkit.ps1 : lignes 92559 a 93067
-build_mandelkraft_archet_archetgatekit.ps1 : lignes 93069 a 93577
+build_mandelkraft_aplombfoldkit.ps1 : lignes 201 a 710
+build_mandelkraft_aplombgatekit.ps1 : lignes 712 a 1221
+build_mandelkraft_aplombguardkit.ps1 : lignes 1223 a 1732
+build_mandelkraft_aplombledgerkit.ps1 : lignes 1734 a 2243
+build_mandelkraft_aplomblogkit.ps1 : lignes 2245 a 2754
+build_mandelkraft_aplombmarkkit.ps1 : lignes 2756 a 3265
+build_mandelkraft_aplombpickkit.ps1 : lignes 3267 a 3776
+build_mandelkraft_aplombplankkit.ps1 : lignes 3778 a 4287
+build_mandelkraft_aplombsealkit.ps1 : lignes 4289 a 4798
+build_mandelkraft_apogee_apogeedrillkit.ps1 : lignes 4800 a 5308
+build_mandelkraft_apogee_apogeefoldkit.ps1 : lignes 5310 a 5818
+build_mandelkraft_apogee_apogeegatekit.ps1 : lignes 5820 a 6328
+build_mandelkraft_apogee_apogeeguardkit.ps1 : lignes 6330 a 6838
+build_mandelkraft_apogee_apogeeledgerkit.ps1 : lignes 6840 a 7348
+build_mandelkraft_apogee_apogeelogkit.ps1 : lignes 7350 a 7858
+build_mandelkraft_apogee_apogeemarkkit.ps1 : lignes 7860 a 8368
+build_mandelkraft_apogee_apogeepickkit.ps1 : lignes 8370 a 8878
+build_mandelkraft_apogee_apogeeplankkit.ps1 : lignes 8880 a 9388
+build_mandelkraft_apogee_apogeesealkit.ps1 : lignes 9390 a 9898
+build_mandelkraft_apothicairedrillkit.ps1 : lignes 9900 a 10409
+build_mandelkraft_apothicairefoldkit.ps1 : lignes 10411 a 10920
+build_mandelkraft_apothicairegatekit.ps1 : lignes 10922 a 11431
+build_mandelkraft_apothicaireguardkit.ps1 : lignes 11433 a 11942
+build_mandelkraft_apothicaireledgerkit.ps1 : lignes 11944 a 12453
+build_mandelkraft_apothicairelogkit.ps1 : lignes 12455 a 12964
+build_mandelkraft_apothicairemarkkit.ps1 : lignes 12966 a 13475
+build_mandelkraft_apothicairepickkit.ps1 : lignes 13477 a 13986
+build_mandelkraft_apothicaireplankkit.ps1 : lignes 13988 a 14497
+build_mandelkraft_apothicairesealkit.ps1 : lignes 14499 a 15008
+build_mandelkraft_appat_appatdrillkit.ps1 : lignes 15010 a 15518
+build_mandelkraft_appat_appatfoldkit.ps1 : lignes 15520 a 16028
+build_mandelkraft_appat_appatgatekit.ps1 : lignes 16030 a 16538
+build_mandelkraft_appat_appatguardkit.ps1 : lignes 16540 a 17048
+build_mandelkraft_appat_appatledgerkit.ps1 : lignes 17050 a 17558
+build_mandelkraft_appat_appatlogkit.ps1 : lignes 17560 a 18068
+build_mandelkraft_appat_appatmarkkit.ps1 : lignes 18070 a 18578
+build_mandelkraft_appat_appatpickkit.ps1 : lignes 18580 a 19088
+build_mandelkraft_appat_appatplankkit.ps1 : lignes 19090 a 19598
+build_mandelkraft_appat_appatsealkit.ps1 : lignes 19600 a 20108
+build_mandelkraft_appletartdrillkit.ps1 : lignes 20110 a 20622
+build_mandelkraft_appletartfoldkit.ps1 : lignes 20624 a 21136
+build_mandelkraft_appletartgatekit.ps1 : lignes 21138 a 21650
+build_mandelkraft_appletartguardkit.ps1 : lignes 21652 a 22164
+build_mandelkraft_appletartledgerkit.ps1 : lignes 22166 a 22678
+build_mandelkraft_appletartlogkit.ps1 : lignes 22680 a 23192
+build_mandelkraft_appletartmarkkit.ps1 : lignes 23194 a 23706
+build_mandelkraft_appletartpickkit.ps1 : lignes 23708 a 24220
+build_mandelkraft_appletartplankkit.ps1 : lignes 24222 a 24734
+build_mandelkraft_appletartsealkit.ps1 : lignes 24736 a 25248
+build_mandelkraft_apprentissagedrillkit.ps1 : lignes 25250 a 25759
+build_mandelkraft_apprentissagefoldkit.ps1 : lignes 25761 a 26270
+build_mandelkraft_apprentissagegatekit.ps1 : lignes 26272 a 26781
+build_mandelkraft_apprentissageguardkit.ps1 : lignes 26783 a 27292
+build_mandelkraft_apprentissageledgerkit.ps1 : lignes 27294 a 27803
+build_mandelkraft_apprentissagelogkit.ps1 : lignes 27805 a 28314
+build_mandelkraft_apprentissagemarkkit.ps1 : lignes 28316 a 28825
+build_mandelkraft_apprentissagepickkit.ps1 : lignes 28827 a 29336
+build_mandelkraft_apprentissageplankkit.ps1 : lignes 29338 a 29847
+build_mandelkraft_apprentissagesealkit.ps1 : lignes 29849 a 30358
+build_mandelkraft_aquarelle_aquarelledrillkit.ps1 : lignes 30360 a 30868
+build_mandelkraft_aquarelle_aquarellefoldkit.ps1 : lignes 30870 a 31378
+build_mandelkraft_aquarelle_aquarellegatekit.ps1 : lignes 31380 a 31888
+build_mandelkraft_aquarelle_aquarelleguardkit.ps1 : lignes 31890 a 32398
+build_mandelkraft_aquarelle_aquarelleledgerkit.ps1 : lignes 32400 a 32908
+build_mandelkraft_aquarelle_aquarellelogkit.ps1 : lignes 32910 a 33418
+build_mandelkraft_aquarelle_aquarellemarkkit.ps1 : lignes 33420 a 33928
+build_mandelkraft_aquarelle_aquarellepickkit.ps1 : lignes 33930 a 34438
+build_mandelkraft_aquarelle_aquarelleplankkit.ps1 : lignes 34440 a 34948
+build_mandelkraft_aquarelle_aquarellesealkit.ps1 : lignes 34950 a 35458
+build_mandelkraft_arabicadrillkit.ps1 : lignes 35460 a 35969
+build_mandelkraft_arabicafoldkit.ps1 : lignes 35971 a 36480
+build_mandelkraft_arabicagatekit.ps1 : lignes 36482 a 36991
+build_mandelkraft_arabicaguardkit.ps1 : lignes 36993 a 37502
+build_mandelkraft_arabicaledgerkit.ps1 : lignes 37504 a 38013
+build_mandelkraft_arabicalogkit.ps1 : lignes 38015 a 38524
+build_mandelkraft_arabicamarkkit.ps1 : lignes 38526 a 39035
+build_mandelkraft_arabicapickkit.ps1 : lignes 39037 a 39546
+build_mandelkraft_arabicaplankkit.ps1 : lignes 39548 a 40057
+build_mandelkraft_arabicasealkit.ps1 : lignes 40059 a 40568
+build_mandelkraft_arairedrillkit.ps1 : lignes 40570 a 41082
+build_mandelkraft_arairefoldkit.ps1 : lignes 41084 a 41596
+build_mandelkraft_arairegatekit.ps1 : lignes 41598 a 42110
+build_mandelkraft_araireguardkit.ps1 : lignes 42112 a 42624
+build_mandelkraft_araireledgerkit.ps1 : lignes 42626 a 43138
+build_mandelkraft_arairelogkit.ps1 : lignes 43140 a 43652
+build_mandelkraft_arairemarkkit.ps1 : lignes 43654 a 44166
+build_mandelkraft_arairepickkit.ps1 : lignes 44168 a 44680
+build_mandelkraft_araireplankkit.ps1 : lignes 44682 a 45194
+build_mandelkraft_arairesealkit.ps1 : lignes 45196 a 45708
+build_mandelkraft_aralie_araliedrillkit.ps1 : lignes 45710 a 46218
+build_mandelkraft_aralie_araliefoldkit.ps1 : lignes 46220 a 46728
+build_mandelkraft_aralie_araliegatekit.ps1 : lignes 46730 a 47238
+build_mandelkraft_aralie_aralieguardkit.ps1 : lignes 47240 a 47748
+build_mandelkraft_aralie_aralieledgerkit.ps1 : lignes 47750 a 48258
+build_mandelkraft_aralie_aralielogkit.ps1 : lignes 48260 a 48768
+build_mandelkraft_aralie_araliemarkkit.ps1 : lignes 48770 a 49278
+build_mandelkraft_aralie_araliepickkit.ps1 : lignes 49280 a 49788
+build_mandelkraft_aralie_aralieplankkit.ps1 : lignes 49790 a 50298
+build_mandelkraft_aralie_araliesealkit.ps1 : lignes 50300 a 50808
+build_mandelkraft_aratoire_aratoiredrillkit.ps1 : lignes 50810 a 51318
+build_mandelkraft_aratoire_aratoirefoldkit.ps1 : lignes 51320 a 51828
+build_mandelkraft_aratoire_aratoiregatekit.ps1 : lignes 51830 a 52338
+build_mandelkraft_aratoire_aratoireguardkit.ps1 : lignes 52340 a 52848
+build_mandelkraft_aratoire_aratoireledgerkit.ps1 : lignes 52850 a 53358
+build_mandelkraft_aratoire_aratoirelogkit.ps1 : lignes 53360 a 53868
+build_mandelkraft_aratoire_aratoiremarkkit.ps1 : lignes 53870 a 54378
+build_mandelkraft_aratoire_aratoirepickkit.ps1 : lignes 54380 a 54888
+build_mandelkraft_aratoire_aratoireplankkit.ps1 : lignes 54890 a 55398
+build_mandelkraft_aratoire_aratoiresealkit.ps1 : lignes 55400 a 55908
+build_mandelkraft_arbalestedrillkit.ps1 : lignes 55910 a 56422
+build_mandelkraft_arbalestefoldkit.ps1 : lignes 56424 a 56936
+build_mandelkraft_arbalestegatekit.ps1 : lignes 56938 a 57450
+build_mandelkraft_arbalesteguardkit.ps1 : lignes 57452 a 57964
+build_mandelkraft_arbalesteledgerkit.ps1 : lignes 57966 a 58478
+build_mandelkraft_arbalestelogkit.ps1 : lignes 58480 a 58992
+build_mandelkraft_arbalestemarkkit.ps1 : lignes 58994 a 59506
+build_mandelkraft_arbalestepickkit.ps1 : lignes 59508 a 60020
+build_mandelkraft_arbalesteplankkit.ps1 : lignes 60022 a 60534
+build_mandelkraft_arbalestesealkit.ps1 : lignes 60536 a 61048
+build_mandelkraft_arbalete_arbaletedrillkit.ps1 : lignes 61050 a 61558
+build_mandelkraft_arbalete_arbaletefoldkit.ps1 : lignes 61560 a 62068
+build_mandelkraft_arbalete_arbaletegatekit.ps1 : lignes 62070 a 62578
+build_mandelkraft_arbalete_arbaleteguardkit.ps1 : lignes 62580 a 63088
+build_mandelkraft_arbalete_arbaleteledgerkit.ps1 : lignes 63090 a 63598
+build_mandelkraft_arbalete_arbaletelogkit.ps1 : lignes 63600 a 64108
+build_mandelkraft_arbalete_arbaletemarkkit.ps1 : lignes 64110 a 64618
+build_mandelkraft_arbalete_arbaletepickkit.ps1 : lignes 64620 a 65128
+build_mandelkraft_arbalete_arbaleteplankkit.ps1 : lignes 65130 a 65638
+build_mandelkraft_arbalete_arbaletesealkit.ps1 : lignes 65640 a 66148
+build_mandelkraft_arbaltedrillkit.ps1 : lignes 66150 a 66659
+build_mandelkraft_arbaltefoldkit.ps1 : lignes 66661 a 67170
+build_mandelkraft_arbaltegatekit.ps1 : lignes 67172 a 67681
+build_mandelkraft_arbalteguardkit.ps1 : lignes 67683 a 68192
+build_mandelkraft_arbalteledgerkit.ps1 : lignes 68194 a 68703
+build_mandelkraft_arbaltelogkit.ps1 : lignes 68705 a 69214
+build_mandelkraft_arbaltemarkkit.ps1 : lignes 69216 a 69725
+build_mandelkraft_arbaltepickkit.ps1 : lignes 69727 a 70236
+build_mandelkraft_arbalteplankkit.ps1 : lignes 70238 a 70747
+build_mandelkraft_arbaltesealkit.ps1 : lignes 70749 a 71258
+build_mandelkraft_arborescencedrillkit.ps1 : lignes 71260 a 71769
+build_mandelkraft_arborescencefoldkit.ps1 : lignes 71771 a 72280
+build_mandelkraft_arborescencegatekit.ps1 : lignes 72282 a 72791
+build_mandelkraft_arborescenceguardkit.ps1 : lignes 72793 a 73302
+build_mandelkraft_arborescenceledgerkit.ps1 : lignes 73304 a 73813
+build_mandelkraft_arborescencelogkit.ps1 : lignes 73815 a 74324
+build_mandelkraft_arborescencemarkkit.ps1 : lignes 74326 a 74835
+build_mandelkraft_arborescencepickkit.ps1 : lignes 74837 a 75346
+build_mandelkraft_arborescenceplankkit.ps1 : lignes 75348 a 75857
+build_mandelkraft_arborescencesealkit.ps1 : lignes 75859 a 76368
+build_mandelkraft_arboristedrillkit.ps1 : lignes 76370 a 76882
+build_mandelkraft_arboristefoldkit.ps1 : lignes 76884 a 77396
+build_mandelkraft_arboristegatekit.ps1 : lignes 77398 a 77910
+build_mandelkraft_arboristeguardkit.ps1 : lignes 77912 a 78424
+build_mandelkraft_arboristeledgerkit.ps1 : lignes 78426 a 78938
+build_mandelkraft_arboristelogkit.ps1 : lignes 78940 a 79452
+build_mandelkraft_arboristemarkkit.ps1 : lignes 79454 a 79966
+build_mandelkraft_arboristepickkit.ps1 : lignes 79968 a 80480
+build_mandelkraft_arboristeplankkit.ps1 : lignes 80482 a 80994
+build_mandelkraft_arboristesealkit.ps1 : lignes 80996 a 81508
+build_mandelkraft_arbousedrillkit.ps1 : lignes 81510 a 82019
+build_mandelkraft_arbousefoldkit.ps1 : lignes 82021 a 82530
+build_mandelkraft_arbousegatekit.ps1 : lignes 82532 a 83041
+build_mandelkraft_arbouseguardkit.ps1 : lignes 83043 a 83552
+build_mandelkraft_arbouseledgerkit.ps1 : lignes 83554 a 84063
+build_mandelkraft_arbouselogkit.ps1 : lignes 84065 a 84574
+build_mandelkraft_arbousemarkkit.ps1 : lignes 84576 a 85085
+build_mandelkraft_arbousepickkit.ps1 : lignes 85087 a 85596
+build_mandelkraft_arbouseplankkit.ps1 : lignes 85598 a 86107
+build_mandelkraft_arbousesealkit.ps1 : lignes 86109 a 86618
+build_mandelkraft_arcansondrillkit.ps1 : lignes 86620 a 87132
+build_mandelkraft_arcansonfoldkit.ps1 : lignes 87134 a 87646
+build_mandelkraft_arcansongatekit.ps1 : lignes 87648 a 88160
+build_mandelkraft_arcansonguardkit.ps1 : lignes 88162 a 88674
+build_mandelkraft_arcansonledgerkit.ps1 : lignes 88676 a 89188
+build_mandelkraft_arcansonlogkit.ps1 : lignes 89190 a 89702
+build_mandelkraft_arcansonmarkkit.ps1 : lignes 89704 a 90216
+build_mandelkraft_arcansonpickkit.ps1 : lignes 90218 a 90730
+build_mandelkraft_arcansonplankkit.ps1 : lignes 90732 a 91244
+build_mandelkraft_arcansonsealkit.ps1 : lignes 91246 a 91758
+build_mandelkraft_archange_archangedrillkit.ps1 : lignes 91760 a 92268
+build_mandelkraft_archange_archangefoldkit.ps1 : lignes 92270 a 92778
+build_mandelkraft_archange_archangegatekit.ps1 : lignes 92780 a 93288
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -91758,300 +91757,12 @@ Write-Host "monolithe arcansonsealkit termine : arcansonsealkit r3 12146 (kit 11
 # endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles
 [build_mandelkraft_arcansonsealkit.ps1/END]
 
-[START/build_mandelkraft_archeokit.ps1]
-# build_mandelkraft_archeokit.ps1
-# archeokit - archeologie de fichiers : instantanes declares (fichier taille), ligne de temps des tailles, evolution, lecture seule.
-# v6-66 lot 40 - PERENNITE - ARCHEOLOGIE
-# NOTE : dependances volets 1-3 (non requises a l execution) : archeokit v1, historykit
-$ErrorActionPreference = "Stop"
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-Set-Location -LiteralPath $PSScriptRoot
-[System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
-$TargetDir = "mandelkraft"
-$Root = Join-Path $PSScriptRoot $TargetDir
-if (-not (Test-Path -LiteralPath $Root)) { New-Item -ItemType Directory -Path $Root | Out-Null }
-
-function Write-FileUtf8 {
-    param([string]$RelPath, [string]$Content)
-    $dest = Join-Path $Root $RelPath
-    $dir = Split-Path -Parent $dest
-    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
-    if (Test-Path -LiteralPath $dest) {
-        Write-Host "[SKIP] $RelPath existe deja"
-        return
-    }
-    $__DirE = Split-Path -Parent $dest; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($dest, $Content, (New-Object System.Text.UTF8Encoding($false)))
-    Write-Host "[OK] $RelPath"
-}
-
-$ArcheoKit = @'
-# archeokit - archeologie de fichiers : instantanes declares (fichier taille), ligne de temps des tailles, evolution, lecture seule.
-# v6-66 lot 40 - PERENNITE - ARCHEOLOGIE
-class_name ArcheoKit
-extends RefCounted
-
-const PLAFOND: int = 64
-var config: Dictionary = {}
-var horloge: Callable = Callable()
-var entrees: Array = []
-var stats: Dictionary = {"runs": 0, "refus": 0}
-
-func _t_archeo_file(args: Dictionary) -> Dictionary:
-	var inst: String = str(args.get("instantanes", "")).strip_edges()
-	if inst == "":
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantanes requis (format : fichier taille, virgules)"}
-	var lignes: Array = []
-	var precedent: int = -1
-	var n: int = 0
-	for s: String in inst.split(","):
-		var ss: String = s.strip_edges()
-		if ss == "":
-			continue
-		var parties: PackedStringArray = ss.split(" ")
-		if parties.size() != 2:
-			stats["refus"] = int(stats["refus"]) + 1
-			return {"ok": false, "resultat": "", "error": "instantane invalide (fichier taille) : " + ss}
-		var nom: String = parties[0]
-		var taille: int = clampi(int(parties[1]), 0, 100000000)
-		var delta: String = "0 octet"
-		if precedent >= 0:
-			var d: int = taille - precedent
-			if d > 0:
-				delta = "+" + str(d) + " octets"
-			elif d < 0:
-				delta = str(d) + " octets"
-		lignes.append("- " + nom + " : " + str(taille) + " octets (" + delta + ")")
-		precedent = taille
-		n += 1
-	if n < 2:
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "au moins 2 instantanes requis"}
-	return {"ok": true, "resultat": "ligne de temps :" + char(10) + char(10).join(lignes), "error": ""}
-
-func _t_archeo_timeline(args: Dictionary) -> Dictionary:
-	args["instantanes"] = str(args.get("instantanes", "")).strip_edges()
-	var fichier: String = str(args.get("fichier", "")).strip_edges()
-	if fichier == "":
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "fichier requis"}
-	return _t_archeo_file(args)
-
-func version() -> String:
-	return "archeokit v6-66"
-
-func capacites() -> String:
-	return version() + " - " + aide() + " - plafond: " + str(PLAFOND) + " - refus : " + str(int(stats.get("refus", 0))) + " - taux : " + str(taux_refus()) + "%"
-
-func taux_refus() -> int:
-	return int(float(int(stats.get("refus", 0))) * 100.0 / float(int(stats.get("runs", 0)))) if int(stats.get("runs", 0)) > 0 else 0
-
-func formate_liste(texte: String, format: String) -> String:
-	var morceaux: PackedStringArray = texte.split(char(10))
-	var sortie: PackedStringArray = PackedStringArray()
-	var idx: int = 0
-	for m: String in morceaux:
-		idx = idx + 1
-		if format == "puce":
-			sortie.append("- " + m)
-		elif format == "json":
-			sortie.append(m)
-		else:
-			sortie.append(str(idx) + ". " + m)
-	if format == "json":
-		return JSON.stringify(sortie)
-	return char(10).join(sortie)
-
-
-func aide() -> String:
-	return "outils : " + ", ".join(["archeo_file", "archeo_timeline", "aide", "reset"])
-
-func reset_etat() -> String:
-	config.clear()
-	entrees.clear()
-	if has_method("_sauver"):
-		pass
-	return "etat reinitialise"
-
-func run(tool_name: String, args: Dictionary) -> Dictionary:
-	stats["runs"] = int(stats["runs"]) + 1
-	return _dispatch(tool_name, args)
-
-func _dispatch(tool_name: String, args: Dictionary) -> Dictionary:
-	match tool_name:
-		"archeo_file":
-			return _t_archeo_file(args)
-		"archeo_timeline":
-			return _t_archeo_timeline(args)
-		"version":
-			return {"ok": true, "resultat": version(), "error": ""}
-
-		"formats":
-			return {"ok": true, "resultat": formate_liste(str(args.get("texte", "")), str(args.get("format", "num"))), "error": ""}
-
-		"capacites":
-			return {"ok": true, "resultat": capacites(), "error": ""}
-
-		"aide":
-			return {"ok": true, "resultat": aide(), "error": ""}
-		"reset":
-			return {"ok": true, "resultat": reset_etat(), "error": ""}
-		_:
-			stats["refus"] = int(stats["refus"]) + 1
-			return {"ok": false, "resultat": "", "error": "outil inconnu : " + tool_name}
-
-func _liste_texte() -> String:
-	if entrees.is_empty():
-		return "liste vide"
-	var lignes: Array = []
-	var i: int = 1
-	for e: Dictionary in entrees:
-		lignes.append(str(i) + ". " + JSON.stringify(e))
-		i += 1
-	return char(10).join(lignes)
-
-func rapport() -> String:
-	return "ArcheoKit v6-66 lot 40 - runs : " + str(int(stats.get("runs", 0))) + ", refus : " + str(int(stats.get("refus", 0)))
-
-func detail_rapport() -> String:
-	return "entrees : " + str(entrees.size()) + ", cles config : " + str(config.size())
-
-func self_test() -> String:
-	var r1: Dictionary = run("outil_inexistant", {})
-	if bool(r1.get("ok", true)):
-		return "echec : outil inconnu accepte"
-	return ""
-
-func _horodatage() -> String:
-	if horloge.is_valid():
-		return str(horloge.call())
-	return Time.get_datetime_string_from_system(false, true)
-
-'@
-$ArcheoKitTest = @'
-# test archeokit - banc v6-66
-extends RefCounted
-
-var k2: ArcheoKit = ArcheoKit.new()
-
-func test_archeo_file() -> String:
-	var r: Dictionary = k2.run("archeo_file", {"instantanes": "main.gd 1000,main.gd 1050,main.gd 990"})
-	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec archeo_file"))
-	return ""
-
-func test_archeo_timeline() -> String:
-	var r: Dictionary = k2.run("archeo_timeline", {"fichier": "main.gd", "instantanes": "main.gd 1000,main.gd 1050"})
-	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec archeo_timeline"))
-	return ""
-
-func test_capacites() -> String:
-	var r: Dictionary = k2.run("capacites", {})
-	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec capacites"))
-	if not str(r.get("resultat", "")).contains("plafond"):
-		return "err plafond"
-	if not str(r.get("resultat", "")).contains("refus"):
-		return "err refus"
-	if not str(r.get("resultat", "")).contains("taux"):
-		return "err taux capacites"
-	return ""
-
-func test_version() -> String:
-	var r: Dictionary = k2.run("version", {})
-	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec version"))
-	return ""
-
-func test_aide() -> String:
-	var r: Dictionary = k2.run("aide", {})
-	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec aide"))
-	return ""
-
-func test_reset() -> String:
-	var r: Dictionary = k2.run("reset", {})
-	if not bool(r.get("ok", false)):
-		return str(r.get("error", "echec reset"))
-	return ""
-
-func test_action_inconnue() -> String:
-	var r: Dictionary = k2.run("inconnu", {})
-	if bool(r.get("ok", true)):
-		return "outil inconnu accepte"
-	return ""
-
-func test_rapport() -> String:
-	if k2.rapport() == "":
-		return "rapport vide"
-	return ""
-
-func test_self_test() -> String:
-	return k2.self_test()
-
-func test_stats() -> String:
-	var r: Dictionary = k2.run("archeo_file", {"instantanes": "main.gd 1000,main.gd 1050,main.gd 990"})
-	if not bool(r.get("ok", false)):
-		return "premier outil en echec"
-	if int(k2.stats.get("runs", 0)) < 1:
-		return "stats runs non compte"
-	return ""
-
-func test_determinisme() -> String:
-	var r1: Dictionary = k2.run("archeo_file", {"instantanes": "main.gd 1000,main.gd 1050,main.gd 990"})
-	var r2: Dictionary = k2.run("archeo_file", {"instantanes": "main.gd 1000,main.gd 1050,main.gd 990"})
-	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
-		return "resultat non deterministe"
-	return ""
-
-func test_taux() -> String:
-	var k3: ArcheoKit = ArcheoKit.new()
-	k3.stats["refus"] = 3
-	k3.stats["runs"] = 12
-	if int(k3.taux_refus()) != 25:
-		return "err taux"
-	return ""
-
-func test_formats() -> String:
-	var k4: ArcheoKit = ArcheoKit.new()
-	var saut: String = char(10)
-	var fp: String = k4.formate_liste("a" + saut + "b", "puce")
-	if not (fp == "- a" + saut + "- b"):
-		return "err format puce"
-	var fn: String = k4.formate_liste("a" + saut + "b", "num")
-	if not (fn == "1. a" + saut + "2. b"):
-		return "err format num"
-	var fj: String = k4.formate_liste("a", "json")
-	if not fj.contains("\"a\""):
-		return "err format json"
-	return ""
-
-func _wipe() -> void:
-	return
-
-'@
-
-Write-FileUtf8 "addons/mandelkrafter/ai/tools/archeo_kit.gd" $ArcheoKit
-Write-FileUtf8 "tests/archeokit_test.gd" $ArcheoKitTest
-
-# verification
-$scripts = @($ArcheoKit, $ArcheoKitTest)
-$s = ($scripts -join "`n")
-if ($s -match "[^\x00-\x7F]") { Write-Host "[ECHEC] non ascii dans archeokit"; exit 1 }
-if ($s -match ":=") { Write-Host "[ECHEC] walrus dans archeokit"; exit 1 }
-$o = ([regex]::Matches($s, "\{")).Count
-$c = ([regex]::Matches($s, "\}")).Count
-if ($o -ne $c) { Write-Host "[ECHEC] accolades $o/$c dans archeokit"; exit 1 }
-Write-Host "[ARCHEOKIT] v6-66 termine : module + test + verification OK - 13 tests"
-[build_mandelkraft_archeokit.ps1/END]
-
-[START/build_mandelkraft_archet_archetdrillkit.ps1]
-# Mandelkraft - volet 278 - kit 27800/28000 - lot 2780
+[START/build_mandelkraft_archange_archangedrillkit.ps1]
+# Mandelkraft - volet 311 - kit 31009/32000 - lot 3101
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Archets de violon : exercice complet de bout en bout avec rapport pour la famille archet, acteur direct du volet 278.
-# CheminGD : ia/archet/archetdrill.gd
-# TOOLs : archetdrill_run, archetdrill_report
+# Metier : Archanges de halte de randonneur : exercice complet de bout en bout avec rapport pour la famille archange, acteur direct du volet 311.
+# CheminGD : ia/archange/archangedrill.gd
+# TOOLs : archangedrill_run, archangedrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
@@ -92069,24 +91780,24 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/archet", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 27800\nvolet: 278\nlot: 2780\nnomkit: archetdrillkit\ngdb: archetdrill\nchemin: ia/archet/archetdrill.gd\nversion: 28799\nden: 28000\nresume: Archets de violon : exercice complet de bout en bout avec rapport pour la famille archet, acteur direct du volet 278.\noutils: archetdrill_run, archetdrill_report\n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/archetdrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "ia/archange", "tests", "fiches" | Out-Null
+$FicheTxt = "kit: 31009\nvolet: 311\nlot: 3101\nnomkit: archangedrillkit\ngdb: archangedrill\nchemin: ia/archange/archangedrill.gd\nversion: 32008\nden: 32000\nresume: Archanges de halte de randonneur : exercice complet de bout en bout avec rapport pour la famille archange, acteur direct du volet 311.\noutils: archangedrill_run, archangedrill_report\n"
+Write-FileUtf8Kraft (Join-Path $Racine "fiches/archangedrill.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Archets de violon : exercice complet de bout en bout avec rapport pour la famille archet, acteur direct du volet 278.
-# kit 27800 / archetdrillkit - volet 278 / lot 2780 - version 28799
-const LOT_KIT: String = "2780"
-const VOLET_KIT: String = "278"
+# Metier : Archanges de halte de randonneur : exercice complet de bout en bout avec rapport pour la famille archange, acteur direct du volet 311.
+# kit 31009 / archangedrillkit - volet 311 / lot 3101 - version 32008
+const LOT_KIT: String = "3101"
+const VOLET_KIT: String = "311"
 const DEN_KIT: String = "26000"
-const KIT_TAG: String = "archetdrillkit"
-const NOM_KIT: String = "archetdrillkit"
-const MODEL_FILE: String = "ARCHETDRILLKIT"
-const VERSION_KIT: String = "28799"
-const CHEMIN_GD: String = "ia/archet/archetdrill.gd"
-const OUTIL_T1: String = "archetdrill_run"
-const OUTIL_T2: String = "archetdrill_report"
+const KIT_TAG: String = "archangedrillkit"
+const NOM_KIT: String = "archangedrillkit"
+const MODEL_FILE: String = "ARCHANGEDRILLKIT"
+const VERSION_KIT: String = "32008"
+const CHEMIN_GD: String = "ia/archange/archangedrill.gd"
+const OUTIL_T1: String = "archangedrill_run"
+const OUTIL_T2: String = "archangedrill_report"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
 const MIN_EXPORT_CLEFS: int = 4
@@ -92237,8 +91948,8 @@ func eglilogue_detail() -> Dictionary:
 
 func aide() -> String:
 	var lignes: Array = []
-	lignes.append("aide kit archetdrillkit (volet 278, lot 2780)")
-	lignes.append("run : dispatch archetdrill_run / archetdrill_report sur une entree")
+	lignes.append("aide kit archangedrillkit (volet 311, lot 3101)")
+	lignes.append("run : dispatch archangedrill_run / archangedrill_report sur une entree")
 	lignes.append("report : rapport de detail du kit")
 	lignes.append("journal : evenements bornes a 64")
 	lignes.append("statistiques : compteurs d etat et de journal")
@@ -92253,37 +91964,37 @@ func aide() -> String:
 	lignes.append("actions : liste des 11 actions")
 	return joindre(lignes)
 
-func _h_archetdrill_run(entree: String) -> String:
+func _h_archangedrill_run(entree: String) -> String:
 	var tampon: String = String(entree)
 	if tampon.is_empty():
-		journaliser("action:archetdrill_run:vide")
+		journaliser("action:archangedrill_run:vide")
 		return ""
 	var empreinte: int = hash_probe(tampon)
 	var seau: int = empreinte % 3
-	var clef: String = "archetdrill_run_" + String(seau)
+	var clef: String = "archangedrill_run_" + String(seau)
 	etat[clef] = tampon.length()
 	tronquer_etat()
-	journaliser("action:archetdrill_run:" + clef)
+	journaliser("action:archangedrill_run:" + clef)
 	if seau == 0:
 		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
 	if seau == 1:
 		return "B:" + String(empreinte % 1000)
 	return "C:" + String(tampon.length())
 
-func _h_archetdrill_report(entree: String) -> String:
+func _h_archangedrill_report(entree: String) -> String:
 	var empreinte: int = hash_probe(String(entree))
-	etat["archetdrill_report"] = empreinte
+	etat["archangedrill_report"] = empreinte
 	tronquer_etat()
-	journaliser("action:archetdrill_report")
+	journaliser("action:archangedrill_report")
 	return "report:" + String(empreinte) + ":" + String(etat.size())
 
 func run(entree: Dictionary) -> String:
 	var action: String = String(entree.get("action", "run"))
 	var charge: String = String(entree.get("charge", ""))
-	if action == "archetdrill_run":
-		return _h_archetdrill_run(charge)
-	if action == "archetdrill_report":
-		return _h_archetdrill_report(charge)
+	if action == "archangedrill_run":
+		return _h_archangedrill_run(charge)
+	if action == "archangedrill_report":
+		return _h_archangedrill_report(charge)
 	if action == "journal":
 		return joindre(journal)
 	if action == "statistiques":
@@ -92308,8 +92019,8 @@ func run(entree: Dictionary) -> String:
 
 func self_test() -> Dictionary:
 	var verdicts: Dictionary = {}
-	verdicts["t1"] = not _h_archetdrill_run("sonde").is_empty()
-	verdicts["t2"] = not _h_archetdrill_report("sonde").is_empty()
+	verdicts["t1"] = not _h_archangedrill_run("sonde").is_empty()
+	verdicts["t2"] = not _h_archangedrill_report("sonde").is_empty()
 	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
 	for i in range(MAX_JOURNAL + 5):
 		journaliser("charge_" + String(i))
@@ -92405,11 +92116,11 @@ func self_test() -> Dictionary:
 # note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
 
 func test_t1() -> String:
-	var sortie: String = _h_archetdrill_run("probe alpha")
+	var sortie: String = _h_archangedrill_run("probe alpha")
 	return "OK t1:" + sortie
 
 func test_t2() -> String:
-	var sortie: String = _h_archetdrill_report("probe beta")
+	var sortie: String = _h_archangedrill_report("probe beta")
 	return "OK t2:" + sortie
 
 func test_plafond() -> String:
@@ -92506,7 +92217,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/archet/archetdrill.gd"
+$CheminGd = "ia/archange/archangedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -92519,11 +92230,11 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
 	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
-	if (-not $Contenu.Contains("archetdrill_run")) { $Defauts += "outil_t1_absent" }
-	if (-not $Contenu.Contains("archetdrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/archet/archetdrill.gd")) { $Defauts += "chemin_absent" }
-	if (-not $Contenu.Contains("archetdrill_run")) { $Defauts += "handler_t1_absent" }
-	if (-not $Contenu.Contains("archetdrill_report")) { $Defauts += "handler_t2_absent" }
+	if (-not $Contenu.Contains("archangedrill_run")) { $Defauts += "outil_t1_absent" }
+	if (-not $Contenu.Contains("archangedrill_report")) { $Defauts += "outil_t2_absent" }
+	if (-not $Contenu.Contains("ia/archange/archangedrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("archangedrill_run")) { $Defauts += "handler_t1_absent" }
+	if (-not $Contenu.Contains("archangedrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
 	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
 	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
@@ -92538,7 +92249,7 @@ function Verifier-MonoKraft {
 
 $DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
-	Write-Host ("verification KO kit 27800 : " + ($DefautsMono -join ", "))
+	Write-Host ("verification KO kit 31009 : " + ($DefautsMono -join ", "))
 	exit 1
 }
 
@@ -92550,18 +92261,18 @@ function Statistiques-Ps {
 	return "lignes=$Lignes octets=$Octets tests=$Tests"
 }
 $Stats = Statistiques-Ps $Relu
-Write-Host ("verification OK - 2 fichiers - kit 27800 lot 2780 volet 278 : " + $Stats)
+Write-Host ("verification OK - 2 fichiers - kit 31009 lot 3101 volet 311 : " + $Stats)
 # endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
 # endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
 # endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
-[build_mandelkraft_archet_archetdrillkit.ps1/END]
+[build_mandelkraft_archange_archangedrillkit.ps1/END]
 
-[START/build_mandelkraft_archet_archetfoldkit.ps1]
-# Mandelkraft - volet 278 - kit 27796/28000 - lot 2780
+[START/build_mandelkraft_archange_archangefoldkit.ps1]
+# Mandelkraft - volet 311 - kit 31005/32000 - lot 3101
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Archets de violon : pliage de cas identiques avec consommation pour la famille archet, acteur direct du volet 278.
-# CheminGD : ia/archet/archetfold.gd
-# TOOLs : archetfold_run, archetfold_report
+# Metier : Archanges de halte de randonneur : pliage de cas identiques avec consommation pour la famille archange, acteur direct du volet 311.
+# CheminGD : ia/archange/archangefold.gd
+# TOOLs : archangefold_run, archangefold_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
@@ -92579,24 +92290,24 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/archet", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 27796\nvolet: 278\nlot: 2780\nnomkit: archetfoldkit\ngdb: archetfold\nchemin: ia/archet/archetfold.gd\nversion: 28795\nden: 28000\nresume: Archets de violon : pliage de cas identiques avec consommation pour la famille archet, acteur direct du volet 278.\noutils: archetfold_run, archetfold_report\n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/archetfold.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "ia/archange", "tests", "fiches" | Out-Null
+$FicheTxt = "kit: 31005\nvolet: 311\nlot: 3101\nnomkit: archangefoldkit\ngdb: archangefold\nchemin: ia/archange/archangefold.gd\nversion: 32004\nden: 32000\nresume: Archanges de halte de randonneur : pliage de cas identiques avec consommation pour la famille archange, acteur direct du volet 311.\noutils: archangefold_run, archangefold_report\n"
+Write-FileUtf8Kraft (Join-Path $Racine "fiches/archangefold.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Archets de violon : pliage de cas identiques avec consommation pour la famille archet, acteur direct du volet 278.
-# kit 27796 / archetfoldkit - volet 278 / lot 2780 - version 28795
-const LOT_KIT: String = "2780"
-const VOLET_KIT: String = "278"
+# Metier : Archanges de halte de randonneur : pliage de cas identiques avec consommation pour la famille archange, acteur direct du volet 311.
+# kit 31005 / archangefoldkit - volet 311 / lot 3101 - version 32004
+const LOT_KIT: String = "3101"
+const VOLET_KIT: String = "311"
 const DEN_KIT: String = "26000"
-const KIT_TAG: String = "archetfoldkit"
-const NOM_KIT: String = "archetfoldkit"
-const MODEL_FILE: String = "ARCHETFOLDKIT"
-const VERSION_KIT: String = "28795"
-const CHEMIN_GD: String = "ia/archet/archetfold.gd"
-const OUTIL_T1: String = "archetfold_run"
-const OUTIL_T2: String = "archetfold_report"
+const KIT_TAG: String = "archangefoldkit"
+const NOM_KIT: String = "archangefoldkit"
+const MODEL_FILE: String = "ARCHANGEFOLDKIT"
+const VERSION_KIT: String = "32004"
+const CHEMIN_GD: String = "ia/archange/archangefold.gd"
+const OUTIL_T1: String = "archangefold_run"
+const OUTIL_T2: String = "archangefold_report"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
 const MIN_EXPORT_CLEFS: int = 4
@@ -92747,8 +92458,8 @@ func eglilogue_detail() -> Dictionary:
 
 func aide() -> String:
 	var lignes: Array = []
-	lignes.append("aide kit archetfoldkit (volet 278, lot 2780)")
-	lignes.append("run : dispatch archetfold_run / archetfold_report sur une entree")
+	lignes.append("aide kit archangefoldkit (volet 311, lot 3101)")
+	lignes.append("run : dispatch archangefold_run / archangefold_report sur une entree")
 	lignes.append("report : rapport de detail du kit")
 	lignes.append("journal : evenements bornes a 64")
 	lignes.append("statistiques : compteurs d etat et de journal")
@@ -92763,37 +92474,37 @@ func aide() -> String:
 	lignes.append("actions : liste des 11 actions")
 	return joindre(lignes)
 
-func _h_archetfold_run(entree: String) -> String:
+func _h_archangefold_run(entree: String) -> String:
 	var tampon: String = String(entree)
 	if tampon.is_empty():
-		journaliser("action:archetfold_run:vide")
+		journaliser("action:archangefold_run:vide")
 		return ""
 	var empreinte: int = hash_probe(tampon)
 	var seau: int = empreinte % 3
-	var clef: String = "archetfold_run_" + String(seau)
+	var clef: String = "archangefold_run_" + String(seau)
 	etat[clef] = tampon.length()
 	tronquer_etat()
-	journaliser("action:archetfold_run:" + clef)
+	journaliser("action:archangefold_run:" + clef)
 	if seau == 0:
 		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
 	if seau == 1:
 		return "B:" + String(empreinte % 1000)
 	return "C:" + String(tampon.length())
 
-func _h_archetfold_report(entree: String) -> String:
+func _h_archangefold_report(entree: String) -> String:
 	var empreinte: int = hash_probe(String(entree))
-	etat["archetfold_report"] = empreinte
+	etat["archangefold_report"] = empreinte
 	tronquer_etat()
-	journaliser("action:archetfold_report")
+	journaliser("action:archangefold_report")
 	return "report:" + String(empreinte) + ":" + String(etat.size())
 
 func run(entree: Dictionary) -> String:
 	var action: String = String(entree.get("action", "run"))
 	var charge: String = String(entree.get("charge", ""))
-	if action == "archetfold_run":
-		return _h_archetfold_run(charge)
-	if action == "archetfold_report":
-		return _h_archetfold_report(charge)
+	if action == "archangefold_run":
+		return _h_archangefold_run(charge)
+	if action == "archangefold_report":
+		return _h_archangefold_report(charge)
 	if action == "journal":
 		return joindre(journal)
 	if action == "statistiques":
@@ -92818,8 +92529,8 @@ func run(entree: Dictionary) -> String:
 
 func self_test() -> Dictionary:
 	var verdicts: Dictionary = {}
-	verdicts["t1"] = not _h_archetfold_run("sonde").is_empty()
-	verdicts["t2"] = not _h_archetfold_report("sonde").is_empty()
+	verdicts["t1"] = not _h_archangefold_run("sonde").is_empty()
+	verdicts["t2"] = not _h_archangefold_report("sonde").is_empty()
 	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
 	for i in range(MAX_JOURNAL + 5):
 		journaliser("charge_" + String(i))
@@ -92915,11 +92626,11 @@ func self_test() -> Dictionary:
 # note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
 
 func test_t1() -> String:
-	var sortie: String = _h_archetfold_run("probe alpha")
+	var sortie: String = _h_archangefold_run("probe alpha")
 	return "OK t1:" + sortie
 
 func test_t2() -> String:
-	var sortie: String = _h_archetfold_report("probe beta")
+	var sortie: String = _h_archangefold_report("probe beta")
 	return "OK t2:" + sortie
 
 func test_plafond() -> String:
@@ -93016,7 +92727,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/archet/archetfold.gd"
+$CheminGd = "ia/archange/archangefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -93029,11 +92740,11 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
 	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
-	if (-not $Contenu.Contains("archetfold_run")) { $Defauts += "outil_t1_absent" }
-	if (-not $Contenu.Contains("archetfold_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/archet/archetfold.gd")) { $Defauts += "chemin_absent" }
-	if (-not $Contenu.Contains("archetfold_run")) { $Defauts += "handler_t1_absent" }
-	if (-not $Contenu.Contains("archetfold_report")) { $Defauts += "handler_t2_absent" }
+	if (-not $Contenu.Contains("archangefold_run")) { $Defauts += "outil_t1_absent" }
+	if (-not $Contenu.Contains("archangefold_report")) { $Defauts += "outil_t2_absent" }
+	if (-not $Contenu.Contains("ia/archange/archangefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("archangefold_run")) { $Defauts += "handler_t1_absent" }
+	if (-not $Contenu.Contains("archangefold_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
 	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
 	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
@@ -93048,7 +92759,7 @@ function Verifier-MonoKraft {
 
 $DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
-	Write-Host ("verification KO kit 27796 : " + ($DefautsMono -join ", "))
+	Write-Host ("verification KO kit 31005 : " + ($DefautsMono -join ", "))
 	exit 1
 }
 
@@ -93060,18 +92771,18 @@ function Statistiques-Ps {
 	return "lignes=$Lignes octets=$Octets tests=$Tests"
 }
 $Stats = Statistiques-Ps $Relu
-Write-Host ("verification OK - 2 fichiers - kit 27796 lot 2780 volet 278 : " + $Stats)
+Write-Host ("verification OK - 2 fichiers - kit 31005 lot 3101 volet 311 : " + $Stats)
 # endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
 # endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
 # endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
-[build_mandelkraft_archet_archetfoldkit.ps1/END]
+[build_mandelkraft_archange_archangefoldkit.ps1/END]
 
-[START/build_mandelkraft_archet_archetgatekit.ps1]
-# Mandelkraft - volet 278 - kit 27793/28000 - lot 2780
+[START/build_mandelkraft_archange_archangegatekit.ps1]
+# Mandelkraft - volet 311 - kit 31002/32000 - lot 3101
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : Archets de violon : porte d acces avec erreurs explicites et reprise a la barre pour la famille archet, acteur direct du volet 278.
-# CheminGD : ia/archet/archetgate.gd
-# TOOLs : archetgate_run, archetgate_report
+# Metier : Archanges de halte de randonneur : porte d acces avec erreurs explicites et reprise a la barre pour la famille archange, acteur direct du volet 311.
+# CheminGD : ia/archange/archangegate.gd
+# TOOLs : archangegate_run, archangegate_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = $PSScriptRoot
@@ -93089,24 +92800,24 @@ function Write-FileUtf8Kraft {
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "ia/archet", "tests", "fiches" | Out-Null
-$FicheTxt = "kit: 27793\nvolet: 278\nlot: 2780\nnomkit: archetgatekit\ngdb: archetgate\nchemin: ia/archet/archetgate.gd\nversion: 28792\nden: 28000\nresume: Archets de violon : porte d acces avec erreurs explicites et reprise a la barre pour la famille archet, acteur direct du volet 278.\noutils: archetgate_run, archetgate_report\n"
-Write-FileUtf8Kraft (Join-Path $Racine "fiches/archetgate.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "ia/archange", "tests", "fiches" | Out-Null
+$FicheTxt = "kit: 31002\nvolet: 311\nlot: 3101\nnomkit: archangegatekit\ngdb: archangegate\nchemin: ia/archange/archangegate.gd\nversion: 32001\nden: 32000\nresume: Archanges de halte de randonneur : porte d acces avec erreurs explicites et reprise a la barre pour la famille archange, acteur direct du volet 311.\noutils: archangegate_run, archangegate_report\n"
+Write-FileUtf8Kraft (Join-Path $Racine "fiches/archangegate.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : Archets de violon : porte d acces avec erreurs explicites et reprise a la barre pour la famille archet, acteur direct du volet 278.
-# kit 27793 / archetgatekit - volet 278 / lot 2780 - version 28792
-const LOT_KIT: String = "2780"
-const VOLET_KIT: String = "278"
+# Metier : Archanges de halte de randonneur : porte d acces avec erreurs explicites et reprise a la barre pour la famille archange, acteur direct du volet 311.
+# kit 31002 / archangegatekit - volet 311 / lot 3101 - version 32001
+const LOT_KIT: String = "3101"
+const VOLET_KIT: String = "311"
 const DEN_KIT: String = "26000"
-const KIT_TAG: String = "archetgatekit"
-const NOM_KIT: String = "archetgatekit"
-const MODEL_FILE: String = "ARCHETGATEKIT"
-const VERSION_KIT: String = "28792"
-const CHEMIN_GD: String = "ia/archet/archetgate.gd"
-const OUTIL_T1: String = "archetgate_run"
-const OUTIL_T2: String = "archetgate_report"
+const KIT_TAG: String = "archangegatekit"
+const NOM_KIT: String = "archangegatekit"
+const MODEL_FILE: String = "ARCHANGEGATEKIT"
+const VERSION_KIT: String = "32001"
+const CHEMIN_GD: String = "ia/archange/archangegate.gd"
+const OUTIL_T1: String = "archangegate_run"
+const OUTIL_T2: String = "archangegate_report"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
 const MIN_EXPORT_CLEFS: int = 4
@@ -93257,8 +92968,8 @@ func eglilogue_detail() -> Dictionary:
 
 func aide() -> String:
 	var lignes: Array = []
-	lignes.append("aide kit archetgatekit (volet 278, lot 2780)")
-	lignes.append("run : dispatch archetgate_run / archetgate_report sur une entree")
+	lignes.append("aide kit archangegatekit (volet 311, lot 3101)")
+	lignes.append("run : dispatch archangegate_run / archangegate_report sur une entree")
 	lignes.append("report : rapport de detail du kit")
 	lignes.append("journal : evenements bornes a 64")
 	lignes.append("statistiques : compteurs d etat et de journal")
@@ -93273,37 +92984,37 @@ func aide() -> String:
 	lignes.append("actions : liste des 11 actions")
 	return joindre(lignes)
 
-func _h_archetgate_run(entree: String) -> String:
+func _h_archangegate_run(entree: String) -> String:
 	var tampon: String = String(entree)
 	if tampon.is_empty():
-		journaliser("action:archetgate_run:vide")
+		journaliser("action:archangegate_run:vide")
 		return ""
 	var empreinte: int = hash_probe(tampon)
 	var seau: int = empreinte % 3
-	var clef: String = "archetgate_run_" + String(seau)
+	var clef: String = "archangegate_run_" + String(seau)
 	etat[clef] = tampon.length()
 	tronquer_etat()
-	journaliser("action:archetgate_run:" + clef)
+	journaliser("action:archangegate_run:" + clef)
 	if seau == 0:
 		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
 	if seau == 1:
 		return "B:" + String(empreinte % 1000)
 	return "C:" + String(tampon.length())
 
-func _h_archetgate_report(entree: String) -> String:
+func _h_archangegate_report(entree: String) -> String:
 	var empreinte: int = hash_probe(String(entree))
-	etat["archetgate_report"] = empreinte
+	etat["archangegate_report"] = empreinte
 	tronquer_etat()
-	journaliser("action:archetgate_report")
+	journaliser("action:archangegate_report")
 	return "report:" + String(empreinte) + ":" + String(etat.size())
 
 func run(entree: Dictionary) -> String:
 	var action: String = String(entree.get("action", "run"))
 	var charge: String = String(entree.get("charge", ""))
-	if action == "archetgate_run":
-		return _h_archetgate_run(charge)
-	if action == "archetgate_report":
-		return _h_archetgate_report(charge)
+	if action == "archangegate_run":
+		return _h_archangegate_run(charge)
+	if action == "archangegate_report":
+		return _h_archangegate_report(charge)
 	if action == "journal":
 		return joindre(journal)
 	if action == "statistiques":
@@ -93328,8 +93039,8 @@ func run(entree: Dictionary) -> String:
 
 func self_test() -> Dictionary:
 	var verdicts: Dictionary = {}
-	verdicts["t1"] = not _h_archetgate_run("sonde").is_empty()
-	verdicts["t2"] = not _h_archetgate_report("sonde").is_empty()
+	verdicts["t1"] = not _h_archangegate_run("sonde").is_empty()
+	verdicts["t2"] = not _h_archangegate_report("sonde").is_empty()
 	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
 	for i in range(MAX_JOURNAL + 5):
 		journaliser("charge_" + String(i))
@@ -93425,11 +93136,11 @@ func self_test() -> Dictionary:
 # note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
 
 func test_t1() -> String:
-	var sortie: String = _h_archetgate_run("probe alpha")
+	var sortie: String = _h_archangegate_run("probe alpha")
 	return "OK t1:" + sortie
 
 func test_t2() -> String:
-	var sortie: String = _h_archetgate_report("probe beta")
+	var sortie: String = _h_archangegate_report("probe beta")
 	return "OK t2:" + sortie
 
 func test_plafond() -> String:
@@ -93526,7 +93237,7 @@ func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "ia/archet/archetgate.gd"
+$CheminGd = "ia/archange/archangegate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -93539,11 +93250,11 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
 	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
-	if (-not $Contenu.Contains("archetgate_run")) { $Defauts += "outil_t1_absent" }
-	if (-not $Contenu.Contains("archetgate_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("ia/archet/archetgate.gd")) { $Defauts += "chemin_absent" }
-	if (-not $Contenu.Contains("archetgate_run")) { $Defauts += "handler_t1_absent" }
-	if (-not $Contenu.Contains("archetgate_report")) { $Defauts += "handler_t2_absent" }
+	if (-not $Contenu.Contains("archangegate_run")) { $Defauts += "outil_t1_absent" }
+	if (-not $Contenu.Contains("archangegate_report")) { $Defauts += "outil_t2_absent" }
+	if (-not $Contenu.Contains("ia/archange/archangegate.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("archangegate_run")) { $Defauts += "handler_t1_absent" }
+	if (-not $Contenu.Contains("archangegate_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
 	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
 	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
@@ -93558,7 +93269,7 @@ function Verifier-MonoKraft {
 
 $DefautsMono = Verifier-MonoKraft $Relu
 if ($DefautsMono.Count -gt 0) {
-	Write-Host ("verification KO kit 27793 : " + ($DefautsMono -join ", "))
+	Write-Host ("verification KO kit 31002 : " + ($DefautsMono -join ", "))
 	exit 1
 }
 
@@ -93570,9 +93281,9 @@ function Statistiques-Ps {
 	return "lignes=$Lignes octets=$Octets tests=$Tests"
 }
 $Stats = Statistiques-Ps $Relu
-Write-Host ("verification OK - 2 fichiers - kit 27793 lot 2780 volet 278 : " + $Stats)
+Write-Host ("verification OK - 2 fichiers - kit 31002 lot 3101 volet 311 : " + $Stats)
 # endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
 # endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
 # endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
-[build_mandelkraft_archet_archetgatekit.ps1/END]
+[build_mandelkraft_archange_archangegatekit.ps1/END]
 
