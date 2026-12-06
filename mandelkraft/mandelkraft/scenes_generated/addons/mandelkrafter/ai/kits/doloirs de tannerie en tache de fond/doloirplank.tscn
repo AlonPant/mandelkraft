@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/doloirs de tannerie en tache de fond/doloirplank.gd" id="1_cible"]
+
+[node name="doloirplank" type="Node"]
+script = ExtResource("1_cible")

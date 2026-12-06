@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/garde de renfort pour bergerie de controles/shepherdguard.gd" id="1_cible"]
+
+[node name="shepherdguard" type="Node"]
+script = ExtResource("1_cible")

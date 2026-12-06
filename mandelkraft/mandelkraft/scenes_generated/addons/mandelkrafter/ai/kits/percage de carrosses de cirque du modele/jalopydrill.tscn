@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/percage de carrosses de cirque du modele/jalopydrill.gd" id="1_cible"]
+
+[node name="jalopydrill" type="Node"]
+script = ExtResource("1_cible")

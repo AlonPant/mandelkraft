@@ -1,0 +1,2 @@
+# PromptWall (promptwallkit) - kit 1555/1600, volet 16 lot 156, socle v7.0. Resume : pare-feu de prompts : filtres, refus, tentati
+- ttl, eviction comptee, cles, FNV-1a, export/import ; self_test 6 points, banc 6 test_*

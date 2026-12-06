@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/cueillette de sablons de berge du modele/sablonpick.gd" id="1_cible"]
+
+[node name="sablonpick" type="Node"]
+script = ExtResource("1_cible")

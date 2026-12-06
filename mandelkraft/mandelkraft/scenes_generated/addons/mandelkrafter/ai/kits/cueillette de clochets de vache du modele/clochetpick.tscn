@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/cueillette de clochets de vache du modele/clochetpick.gd" id="1_cible"]
+
+[node name="clochetpick" type="Node"]
+script = ExtResource("1_cible")

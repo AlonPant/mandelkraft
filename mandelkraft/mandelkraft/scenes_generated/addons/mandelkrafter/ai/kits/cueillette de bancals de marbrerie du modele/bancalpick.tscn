@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/cueillette de bancals de marbrerie du modele/bancalpick.gd" id="1_cible"]
+
+[node name="bancalpick" type="Node"]
+script = ExtResource("1_cible")

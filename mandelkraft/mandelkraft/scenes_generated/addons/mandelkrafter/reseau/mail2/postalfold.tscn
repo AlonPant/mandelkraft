@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/reseau/mail2/postalfold.gd" id="1_cible"]
+[ext_resource type="Script" path="res://addons/mandelkrafter/scnegen/host_refcounted.gd" id="2_hote"]
+
+[node name="PostalFold" type="Node"]
+script = ExtResource("2_hote")
+meta/cible = "res://addons/mandelkrafter/reseau/mail2/postalfold.gd"

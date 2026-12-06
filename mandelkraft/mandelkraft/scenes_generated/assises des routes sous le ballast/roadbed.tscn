@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://assises des routes sous le ballast/roadbed.gd" id="1_cible"]
+[ext_resource type="Script" path="res://addons/mandelkrafter/scnegen/host_refcounted.gd" id="2_hote"]
+
+[node name="RoadBed" type="Node"]
+script = ExtResource("2_hote")
+meta/cible = "res://assises des routes sous le ballast/roadbed.gd"

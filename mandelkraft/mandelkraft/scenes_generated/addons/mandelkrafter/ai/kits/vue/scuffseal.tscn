@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/vue/scuffseal.gd" id="1_cible"]
+
+[node name="scuffseal" type="Node"]
+script = ExtResource("1_cible")

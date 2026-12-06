@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/plan pluriel sur cretes de coq en tache de fond/crestplank.gd" id="1_cible"]
+
+[node name="crestplank" type="Node"]
+script = ExtResource("1_cible")

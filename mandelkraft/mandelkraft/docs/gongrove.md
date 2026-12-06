@@ -1,0 +1,2 @@
+# GongGrove (gongrovekit) - kit 2956/3000, volet 30 lot 296, socle v7.0. Resume : bosquets copse : bosquets D  : glows
+- ttl, eviction comptee, cles, FNV-1a, export/import ; self_test 6 points, banc 6 test_*

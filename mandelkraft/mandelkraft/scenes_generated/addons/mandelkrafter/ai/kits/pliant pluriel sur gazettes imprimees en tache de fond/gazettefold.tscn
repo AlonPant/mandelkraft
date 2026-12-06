@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/pliant pluriel sur gazettes imprimees en tache de fond/gazettefold.gd" id="1_cible"]
+
+[node name="gazettefold" type="Node"]
+script = ExtResource("1_cible")

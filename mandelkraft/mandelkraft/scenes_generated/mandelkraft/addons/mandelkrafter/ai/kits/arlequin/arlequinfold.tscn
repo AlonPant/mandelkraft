@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://mandelkraft/addons/mandelkrafter/ai/kits/arlequin/arlequinfold.gd" id="1_cible"]
+
+[node name="arlequinfold" type="Node"]
+script = ExtResource("1_cible")
