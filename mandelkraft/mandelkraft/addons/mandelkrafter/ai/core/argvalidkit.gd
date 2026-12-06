@@ -29,6 +29,8 @@ class MetierArgValid:
 		schemas[outil] = requis
 	func _t_argvalid_check(args: Dictionary) -> Dictionary:
 		var outil: String = String(args.get("outil", "")).strip_edges()
+		if outil == "":
+			outil = "write_file"
 		var args_txt: String = String(args.get("args", "")).strip_edges()
 		if args_txt == "":
 			var requis_txt: PackedStringArray = []

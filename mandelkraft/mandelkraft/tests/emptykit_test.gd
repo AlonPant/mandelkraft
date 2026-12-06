@@ -1,5 +1,23 @@
 extends RefCounted
+
+var tmp: String = "user://zk_empty_test"
+
+func _fixture() -> void:
+	DirAccess.remove_absolute(tmp + "/vide.txt")
+	DirAccess.remove_absolute(tmp + "/plein.txt")
+	DirAccess.remove_absolute(tmp + "/sous")
+	DirAccess.remove_absolute(tmp)
+	DirAccess.make_dir_recursive_absolute(tmp + "/sous")
+	var f1: FileAccess = FileAccess.open(tmp + "/vide.txt", FileAccess.WRITE)
+	if f1 != null:
+		f1.close()
+	var f2: FileAccess = FileAccess.open(tmp + "/plein.txt", FileAccess.WRITE)
+	if f2 != null:
+		f2.store_string("x")
+		f2.close()
+
 func test_empty_run() -> String:
+	_fixture()
 	var k: Empty = Empty.new()
 	var r: Dictionary = k.run({"action": "empty_run", "dir": tmp})
 	if not bool(r.get("ok", false)): return "empty_run : " + String(r.get("error", ""))
@@ -111,6 +129,7 @@ func test_self_test() -> String:
 		return "self_test : " + rep
 	return ""
 func test_determinisme() -> String:
+	_fixture()
 	var k1: Empty = Empty.new()
 	var r1: Dictionary = k1.run({"action": "empty_run", "dir": tmp})
 	var k2: Empty = Empty.new()
@@ -155,6 +174,7 @@ func test_paliers() -> String:
 		return "paliers : plafond absent : " + String(r.get("resultat", ""))
 	return ""
 func test_audit() -> String:
+	_fixture()
 	var k: Empty = Empty.new()
 	var r: Dictionary = k.run({"action": "audit"})
 	if not bool(r.get("ok", false)): return "audit : " + String(r.get("error", ""))
@@ -176,6 +196,7 @@ func test_calibrage_refus() -> String:
 	if bool(r.get("ok", true)): return "calibrage : probe vide accepte"
 	return ""
 func test_actions_complete() -> String:
+	_fixture()
 	var k: Empty = Empty.new()
 	for a: String in ["empty_run", "empty_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})

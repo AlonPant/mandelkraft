@@ -74,7 +74,7 @@ func test_recherche_absente() -> bool:
 	return true
 
 func test_recherche_sans_texte() -> bool:
-	var k: Pager = _k()
+	var k: Pager = Pager.new("user://t_pagerkit/sanstexte.json", Callable())
 	var r: Dictionary = k.run({"action": "pager_search", "motif": "x"})
 	if bool(r.get("ok", true)):
 		return false

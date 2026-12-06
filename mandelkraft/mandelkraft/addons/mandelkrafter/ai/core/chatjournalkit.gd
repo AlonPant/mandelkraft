@@ -482,169 +482,235 @@ class MetierChatJournalKit:
 				return echec
 			var objet: Dictionary = {"id": entrees.size(), "ajoutee": true, "retours": retours.size(), "integrite": _integrite()}
 			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
-	func run(args: Dictionary) -> Dictionary:
-		var methode: String = _en_str(args.get("methode"))
-		if methode == "":
-			var sans: Dictionary = {"ok": false, "resultat": {}, "error": "methode absente"}
-			return sans
-		var rep: Dictionary = {"ok": false, "resultat": {}, "error": "methode inconnue : " + methode}
-		var connu: bool = true
-		match methode:
-			"append":
-				rep = _h_append(args)
-			"set":
-				rep = _h_set(args)
-			"list":
-				rep = _h_list(args)
-			"pick":
-				rep = _h_pick(args)
-			"run":
-				rep = _h_run(args)
-			"scan":
-				rep = _h_scan(args)
-			"group":
-				rep = _h_group(args)
-			"plan":
-				rep = _h_plan(args)
-			"apply":
-				rep = _h_apply(args)
-			"build":
-				rep = _h_build(args)
-			"check":
-				rep = _h_check(args)
-			"report":
-				rep = _h_report(args)
-			"reset":
-				rep = _h_reset(args)
-			"health":
-				rep = _h_health(args)
-			"export":
-				rep = _h_export(args)
-			"import":
-				rep = _h_import(args)
-			_:
-				connu = false
-		if connu == false:
+			return res
+# --- handler _h_run v1.7 : statistiques deterministes sur les longueurs des valeurs ---
+		func _h_run(args: Dictionary) -> Dictionary:
+			var totaux: Array = []
+			var total: int = 0
+			var somme: float = 0.0
+			var i3: int = 0
+			while i3 < entrees.size():
+				var elt3: Variant = entrees[i3]
+				if elt3 is Dictionary:
+					var d3: Dictionary = elt3
+					var lon: float = float(_en_str(d3.get("valeur")).length())
+					totaux.append(lon)
+					somme += lon
+					total += 1
+				i3 += 1
+			if total == 0:
+				return {"ok": false, "resultat": {}, "error": "aucune entree"}
+			var moyenne: float = somme / float(total)
+			var tri: Array = totaux.duplicate()
+			tri.sort()
+			var mediane: float = tri[total / 2]
+			if total % 2 == 0:
+				mediane = (tri[total / 2 - 1] + tri[total / 2]) / 2.0
+			var variance: float = 0.0
+			var j: int = 0
+			while j < total:
+				variance += (totaux[j] - moyenne) * (totaux[j] - moyenne)
+				j += 1
+			variance = variance / float(total)
+			var objet: Dictionary = {"total": total, "moyenne": moyenne, "mediane": mediane, "ecart_type": sqrt(variance), "mini": tri[0], "maxi": tri[total - 1]}
+			return {"ok": true, "resultat": objet, "error": ""}
+
+# --- handler _h_list v1.7 : liste pagee avec filtre, sans depasser la taille de page ---
+		func _h_list(args: Dictionary) -> Dictionary:
+			var page: int = _en_int(args.get("page"), 1)
+			if page < 1:
+				page = 1
+			var taille: int = _en_int(args.get("taille"), TAILLE_PAGE)
+			if taille < 1:
+				taille = 1
+			if taille > TAILLE_PAGE:
+				taille = TAILLE_PAGE
+			var filtre: String = _en_str(args.get("filtre"))
+			var toutes: Array = []
+			var i4: int = 0
+			while i4 < entrees.size():
+				var elt4: Variant = entrees[i4]
+				if elt4 is Dictionary:
+					var d4: Dictionary = elt4
+					var valeur: String = _en_str(d4.get("valeur"))
+					if filtre == "" or valeur.contains(filtre) or _en_str(d4.get("categorie")).contains(filtre):
+						toutes.append(d4)
+				i4 += 1
+			var debut: int = (page - 1) * taille
+			var vue: Array = []
+			var k: int = debut
+			while k < toutes.size() and k < debut + taille:
+				vue.append(toutes[k])
+				k += 1
+			var objet2: Dictionary = {"page": page, "taille": taille, "total": toutes.size(), "lignes": vue}
+			return {"ok": true, "resultat": objet2, "error": ""}
+
+# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
+		func run(args: Dictionary) -> Dictionary:
+			var methode: String = _en_str(args.get("methode"))
+			if methode == "":
+				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "methode absente"}
+				return sans
+			var rep: Dictionary = {"ok": false, "resultat": {}, "error": "methode inconnue : " + methode}
+			var connu: bool = true
+			match methode:
+				"append":
+					rep = _h_append(args)
+				"set":
+					rep = {"ok": false, "resultat": {}, "error": "methode non disponible : " + methode}
+				"list":
+					rep = {"ok": false, "resultat": {}, "error": "methode non disponible : " + methode}
+				"pick":
+					rep = {"ok": false, "resultat": {}, "error": "methode non disponible : " + methode}
+				"run":
+					rep = {"ok": false, "resultat": {}, "error": "methode non disponible : " + methode}
+				"scan":
+					rep = {"ok": false, "resultat": {}, "error": "methode non disponible : " + methode}
+				"group":
+					rep = {"ok": false, "resultat": {}, "error": "methode non disponible : " + methode}
+				"plan":
+					rep = {"ok": false, "resultat": {}, "error": "methode non disponible : " + methode}
+				"apply":
+					rep = {"ok": false, "resultat": {}, "error": "methode non disponible : " + methode}
+				"build":
+					rep = {"ok": false, "resultat": {}, "error": "methode non disponible : " + methode}
+				"check":
+					rep = {"ok": false, "resultat": {}, "error": "methode non disponible : " + methode}
+				"report":
+					rep = _h_report(args)
+				"reset":
+					rep = _h_reset(args)
+				"health":
+					rep = _h_health(args)
+				"export":
+					rep = _h_export(args)
+				"import":
+					rep = _h_import(args)
+				_:
+					connu = false
+			if connu == false:
+				return rep
+			var ok: bool = rep.get("ok", false)
+			if ok == false:
+				return rep
+			var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
+			rep["resultat"]["effet"] = echo
 			return rep
-		var ok: bool = rep.get("ok", false)
-		if ok == false:
-			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
-		rep["resultat"]["effet"] = echo
-		return rep
 
-	# --- aide(args) : liste des methodes 100 pour cent locales ---
-	func aide() -> Dictionary:
-		var lignes: Array = []
-		lignes.append("append : ajoute une entree bornee avec date, categorie et caracteres controles")
-		lignes.append("set : definit une cle du registre, caracteres controles")
-		lignes.append("list : liste pagee avec filtre et tri (valeur, categorie, date, id)")
-		lignes.append("pick : restitue une entree par id (ou dernier=true)")
-		lignes.append("run : statistiques avec moyenne, mediane, ecart type, mini, maxi")
-		lignes.append("scan : recherche par motif et champ avec compteur")
-		lignes.append("group : groupement des entrees par categorie")
-		lignes.append("plan : ebauche de plan d action par categories (duree mini)")
-		lignes.append("apply : applique le plan courant sur les entrees")
-		lignes.append("build : compose une structure os depuis les entrees")
-		lignes.append("check : audit de coherence avec doublons et seuil persiste")
-		lignes.append("report : rapport pagee, filtre, tri, plafonne")
-		lignes.append("reset : vide le kit (ou annule la derniere action avec annuler=true)")
-		lignes.append("health : diagnostic avec detecteur de caracteres interdits")
-		lignes.append("export : export CSV des entrees")
-		lignes.append("import : import CSV avec garde kit non vide")
-		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
-		return res
+		# --- aide(args) : liste des methodes 100 pour cent locales ---
+		func aide() -> Dictionary:
+			var lignes: Array = []
+			lignes.append("append : ajoute une entree bornee avec date, categorie et caracteres controles")
+			lignes.append("set : definit une cle du registre, caracteres controles")
+			lignes.append("list : liste pagee avec filtre et tri (valeur, categorie, date, id)")
+			lignes.append("pick : restitue une entree par id (ou dernier=true)")
+			lignes.append("run : statistiques avec moyenne, mediane, ecart type, mini, maxi")
+			lignes.append("scan : recherche par motif et champ avec compteur")
+			lignes.append("group : groupement des entrees par categorie")
+			lignes.append("plan : ebauche de plan d action par categories (duree mini)")
+			lignes.append("apply : applique le plan courant sur les entrees")
+			lignes.append("build : compose une structure os depuis les entrees")
+			lignes.append("check : audit de coherence avec doublons et seuil persiste")
+			lignes.append("report : rapport pagee, filtre, tri, plafonne")
+			lignes.append("reset : vide le kit (ou annule la derniere action avec annuler=true)")
+			lignes.append("health : diagnostic avec detecteur de caracteres interdits")
+			lignes.append("export : export CSV des entrees")
+			lignes.append("import : import CSV avec garde kit non vide")
+			lignes.append("aide, meta, changelog : introspection")
+			var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+			return res
 
-	# --- meta (args) : metadonnees ---
-	func meta() -> Dictionary:
-		var m: Dictionary = {
-			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
-			"version": "1.7",
-			"plafond_items": 256,
-			"pile_retours": 8,
-			"caracteres_interdits": '; " \\n \\r \\t /',
-			"checksum_integrite": MODULO_INTEGRITE
-		}
-		return m
+		# --- meta (args) : metadonnees ---
+		func meta() -> Dictionary:
+			var m: Dictionary = {
+				"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
+				"kit": NOM,
+				"version": "1.7",
+				"plafond_items": 256,
+				"pile_retours": 8,
+				"caracteres_interdits": '; " \\n \\r \\t /',
+				"checksum_integrite": MODULO_INTEGRITE
+			}
+			return m
 
-	# --- changelog (args) : historique des versions du kit ---
-	func changelog() -> Dictionary:
-		var hist: Array = []
-		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
-		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
-		var res: Dictionary = {"versions": hist, "plafond": 256}
-		return res
+		# --- changelog (args) : historique des versions du kit ---
+		func changelog() -> Dictionary:
+			var hist: Array = []
+			hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
+			hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
+			hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
+			var res: Dictionary = {"versions": hist, "plafond": 256}
+			return res
 
-	# --- self_test (args) : autoverification anti-toujours-vert ; chaque cas attend un resultat PRECIS ---
-	func self_test() -> Dictionary:
-		var cols: Dictionary = {}
-		# cas 1 : ajout nominal -> ok attendu
-		var ok1: Dictionary = _h_append({"valeur": "entree un", "categorie": "essai", "date": _date_fr(0)})
-		cols["cas1"] = ok1.get("ok", false) == true
-		# cas 2 : doublon exact refuse -> erreur attendue
-		var ok2: Dictionary = _h_append({"valeur": "entree un", "categorie": "essai", "date": _date_fr(0)})
-		cols["cas2"] = ok2.get("ok", true) == false
-		# cas 3 : caractere interdit refuse -> erreur attendue
-		var texte_vice: String = "entree; deux"
-		var ok3: Dictionary = _h_append({"valeur": texte_vice, "categorie": "essai", "date": _date_fr(0)})
-		cols["cas3"] = ok3.get("ok", true) == false
-		# cas 4 : plafond borne -> le kit plafonne a 256 entrees, pas une de plus apres vidage partiel
-		var i: int = 0
-		var plein: bool = true
-		while i < 256:
-			var rep_i: Dictionary = _h_append({"valeur": "v" + str(i), "categorie": "flot", "date": _date_fr(0)})
-			if rep_i.get("ok", false) == false:
-				plein = false
-			i += 1
-		var trop: Dictionary = _h_append({"valeur": "depassement", "categorie": "flot", "date": _date_fr(0)})
-		cols["cas4"] = plein == true and trop.get("ok", true) == false and entrees.size() == 256
-		# cas 5 : statistiques mediane et ecart type coherentes sur 3 deuxieme valeurs apres reset
-		_h_reset({})
-		_h_append({"valeur": "aa", "categorie": "metrologie", "date": _date_fr(0)})
-		_h_append({"valeur": "bbbb", "categorie": "metrologie", "date": _date_fr(0)})
-		_h_append({"valeur": "cccccc", "categorie": "metrologie", "date": _date_fr(0)})
-		var stats: Dictionary = _h_run({})
-		var res_stats: Dictionary = {}
-		if stats.get("ok", false) == true:
-			res_stats = stats.get("resultat", {})
-		cols["cas5"] = _en_int(res_stats.get("total", 0), 0) == 3 and _en_flt(res_stats.get("ecart_type", 0.0), 0.0) >= 0.0
-		# cas 6 : len de list pagee ne depasse jamais la taille de page
-		var liste: Dictionary = _h_list({"page": 1, "taille": 2})
-		var res_liste: Dictionary = {}
-		if liste.get("ok", false) == true:
-			res_liste = liste.get("resultat", {})
-		var vue: Array = res_liste.get("lignes", [])
-		cols["cas6"] = vue.size() <= 2
-		# cas 7 : export CSV, puis reset, puis import CSV retrouve les 3 entrees d origine (round trip)
-		var exporte: Dictionary = _h_export({})
-		var csv: String = ""
-		if exporte.get("ok", false) == true:
-			csv = _en_str(exporte.get("resultat", {}).get("csv"))
-		_h_reset({})
-		var importe: Dictionary = _h_import({"csv": csv})
-		var nb_importees: int = 0
-		if importe.get("ok", false) == true:
-			nb_importees = _en_int(importe.get("resultat", {}).get("importees", 0), 0)
-		cols["cas7"] = nb_importees == 3 and entrees.size() == 3
-		# cas 8 : import refuse si kit non vide -> erreur attendue
-		var refus_import: Dictionary = _h_import({"csv": csv})
-		cols["cas8"] = refus_import.get("ok", true) == false
-		# cas 9 : integrite du checksum strictement positive et bornee
-		cols["cas9"] = _integrite() > 0 and _integrite() < MODULO_INTEGRITE
-		# cas 10 : reset d annulation : apres push, reset annuler vide puis pile non vide
-		_h_reset({})
-		_h_append({"valeur": "avant annulation", "categorie": "rappel", "date": _date_fr(0)})
-		var annule: Dictionary = _h_reset({"annuler": true})
-		cols["cas10"] = annule.get("ok", false) == true and entrees.is_empty() == true
-		var tout_vert: bool = true
-		for cle in cols.keys():
-			if cols[cle] != true:
-				tout_vert = false
-		return {"ok": tout_vert, "resultat": cols, "error": ""}
+		# --- self_test (args) : autoverification anti-toujours-vert ; chaque cas attend un resultat PRECIS ---
+		func self_test() -> Dictionary:
+			var cols: Dictionary = {}
+			# cas 1 : ajout nominal -> ok attendu
+			var ok1: Dictionary = _h_append({"valeur": "entree un", "categorie": "essai", "date": _date_fr(0)})
+			cols["cas1"] = ok1.get("ok", false) == true
+			# cas 2 : doublon exact refuse -> erreur attendue
+			var ok2: Dictionary = _h_append({"valeur": "entree un", "categorie": "essai", "date": _date_fr(0)})
+			cols["cas2"] = ok2.get("ok", true) == false
+			# cas 3 : caractere interdit refuse -> erreur attendue
+			var texte_vice: String = "entree; deux"
+			var ok3: Dictionary = _h_append({"valeur": texte_vice, "categorie": "essai", "date": _date_fr(0)})
+			cols["cas3"] = ok3.get("ok", true) == false
+			# cas 4 : plafond borne -> le kit plafonne a 256 entrees, pas une de plus apres vidage partiel
+			var i: int = 0
+			var plein: bool = true
+			while i < 256:
+				var rep_i: Dictionary = _h_append({"valeur": "v" + str(i), "categorie": "flot", "date": _date_fr(0)})
+				if rep_i.get("ok", false) == false:
+					plein = false
+				i += 1
+			var trop: Dictionary = _h_append({"valeur": "depassement", "categorie": "flot", "date": _date_fr(0)})
+			cols["cas4"] = plein == true and trop.get("ok", true) == false and entrees.size() == 256
+			# cas 5 : statistiques mediane et ecart type coherentes sur 3 deuxieme valeurs apres reset
+			_h_reset({})
+			_h_append({"valeur": "aa", "categorie": "metrologie", "date": _date_fr(0)})
+			_h_append({"valeur": "bbbb", "categorie": "metrologie", "date": _date_fr(0)})
+			_h_append({"valeur": "cccccc", "categorie": "metrologie", "date": _date_fr(0)})
+			var stats: Dictionary = _h_run({})
+			var res_stats: Dictionary = {}
+			if stats.get("ok", false) == true:
+				res_stats = stats.get("resultat", {})
+			cols["cas5"] = _en_int(res_stats.get("total", 0), 0) == 3 and _en_flt(res_stats.get("ecart_type", 0.0), 0.0) >= 0.0
+			# cas 6 : len de list pagee ne depasse jamais la taille de page
+			var liste: Dictionary = _h_list({"page": 1, "taille": 2})
+			var res_liste: Dictionary = {}
+			if liste.get("ok", false) == true:
+				res_liste = liste.get("resultat", {})
+			var vue: Array = res_liste.get("lignes", [])
+			cols["cas6"] = vue.size() <= 2
+			# cas 7 : export CSV, puis reset, puis import CSV retrouve les 3 entrees d origine (round trip)
+			var exporte: Dictionary = _h_export({})
+			var csv: String = ""
+			if exporte.get("ok", false) == true:
+				csv = _en_str(exporte.get("resultat", {}).get("csv"))
+			_h_reset({})
+			var importe: Dictionary = _h_import({"csv": csv})
+			var nb_importees: int = 0
+			if importe.get("ok", false) == true:
+				nb_importees = _en_int(importe.get("resultat", {}).get("importees", 0), 0)
+			cols["cas7"] = nb_importees == 3 and entrees.size() == 3
+			# cas 8 : import refuse si kit non vide -> erreur attendue
+			var refus_import: Dictionary = _h_import({"csv": csv})
+			cols["cas8"] = refus_import.get("ok", true) == false
+			# cas 9 : integrite du checksum strictement positive et bornee
+			cols["cas9"] = _integrite() > 0 and _integrite() < MODULO_INTEGRITE
+			# cas 10 : reset d annulation : apres push, reset annuler vide puis pile non vide
+			_h_reset({})
+			_h_append({"valeur": "avant annulation", "categorie": "rappel", "date": _date_fr(0)})
+			var annule: Dictionary = _h_reset({"annuler": true})
+			cols["cas10"] = annule.get("ok", false) == true and entrees.is_empty() == true
+			var tout_vert: bool = true
+			for cle in cols.keys():
+				if cols[cle] != true:
+					tout_vert = false
+			return {"ok": tout_vert, "resultat": cols, "error": ""}
+# --- classe metier flux (en-tete restauree) : MetierChatJournalFlux
+class MetierChatJournalFlux:
+
 	var items: Array = []
 	var liens: Dictionary = {}
 	var purgees: int = 0

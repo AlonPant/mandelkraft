@@ -13,7 +13,7 @@ const METIER: String = "MetierMemFreeze"
 
 class MetierMemFreeze:
 	const PLAFOND: int = 16
-	var chemin_fichier: String = "user://ia/memfreezekit.json"
+	var chemin_fichier: String = ""
 	var horloge: Callable = Callable()
 	var config: Dictionary = {}
 	var entrees: Array = []

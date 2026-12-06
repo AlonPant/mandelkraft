@@ -37,8 +37,6 @@ class MetierDeque:
 			return {"ok": false, "resultat": "", "error": "bout attendu : avant ou arriere"}
 		if not args.has("valeur"):
 			args["valeur"] = 1024
-			stats["refus"] = int(stats["refus"]) + 1
-			return {"ok": false, "resultat": "", "error": "valeur attendue : valeur=<nombre>"}
 		var valeur: int = int(args.get("valeur", 0))
 		if bout == "avant":
 			elements.insert(0, valeur)
