@@ -1127,6 +1127,9 @@ func _ensure_net_peer() -> void:
 	net_peer.connect("peer_parti", _on_net_parti)
 	net_peer.connect("refus_journalise", _on_net_refus)
 	net_peer.connect("outil_resultat", _on_net_outil)
+	var mgr: Node = get_node_or_null("/root/AIAgentManager")
+	if mgr != null and mgr.has_method("_execute_tool"):
+		net_peer.set("dispatch_outils", Callable(mgr, "_execute_tool"))
 
 func _on_net_authentifie(id: int) -> void:
 	## v6.20 : le pair authentifie est surveille par le battement de coeur.

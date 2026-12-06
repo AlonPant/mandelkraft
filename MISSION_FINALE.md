@@ -81,6 +81,9 @@ consigne ici et s'execute des qu'un agent relit ce fichier APRES l'heure cible.
   20 demandes/seconde glissante), plafond de clients (NetPeer `max_clients`,
   defaut 16, kick avant tout echange), journal des refus cote serveur (signal
   `refus_journalise(peer, motif)` pour login, outil, debit et plafond).
+  UI v6.54 : branchement defensif du dispatch des TOOLs distants sur
+  `AIAgentManager._execute_tool` dans `_ensure_net_peer` (sans effet tant que
+  le socle livre un stub, actif des que la vraie methode existe).
   v6.58 + UI v6.53 : reglages exposes dans la console : `/net outils`,
   `/net outil <nom>`, `/net max <n>` (plafond clients 1-256), `/net debit <n>`
   (demandes/seconde 1-1000) ; trace de securite `[net] REFUS pair N : motif`
@@ -147,9 +150,10 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
   manuels synchrones, ports 8095-8099. Pattern a reutiliser pour tout test
   reseau futur (jamais de second processus).
 - Reste a faire : rejouer le cycle hors banc (UI, `/net server`, deux
-  `/net join`, journal propre), restaurer l'accountkit (voir tache ouverte
-  ci-dessus), et injecter `AIAgentManager` comme dispatch des TOOLs distants
-  si ce n'est pas deja branche dans la scene live.
+  `/net join`, journal propre) et restaurer l'accountkit (voir tache ouverte
+  ci-dessus). Le dispatch `AIAgentManager._execute_tool` est branche (UI
+  v6.54, defensif) : il reste au socle (M4) a livrer la vraie methode dans
+  `servers/agent/ai_agent_manager.gd` (actuellement un stub v2.0).
 - Rappel : port 8080, ecoute locale uniquement, authentification obligatoire.
 - Pour l'agent UI : les sous-commandes `/net` sont livrees (v6.53) ; ajouter
   un indicateur visuel de l'etat reseau (barre de statut) serait bienvenu.
@@ -195,7 +199,7 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
 
 | Agent    | Mission en cours | Derniere PR | Etat |
 |----------|------------------|-------------|------|
-| reseau (ac2ac3) | M3 - reglages /net + comptes livres (v6.58) | #81 (ouverte, fusion origin/main rejouee) | 40 tests reseau verts ; reste : accountkit + cycle hors banc |
+| reseau (ac2ac3) | M3 - dispatch TOOLS branche (UI v6.54) | #81 (ouverte, fusion origin/main rejouee 2x) | 40 tests reseau verts ; reste : accountkit + cycle hors banc |
 | volets (70a9f1) | M2 - volet 305 | #74 (fusionnee) | 20 502 kits livres |
 | correcteur (2c08aa) | M1 - banc au vert | #75 (fusionnee) | a demarrer sur l'audit PR 69 |
 | socle (76a187)  | M4 - 0 erreur import | #61 (fusionnee) | a reprendre apres M1 partiel |

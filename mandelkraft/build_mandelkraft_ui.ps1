@@ -1,4 +1,7 @@
 ﻿# ============================================================================
+#  v6.54 : dispatch des TOOLs distants branche sur AIAgentManager.
+#  _execute_tool quand la methode existe (branchement defensif,
+#  actif des que le socle livre le vrai manager).
 #  v6.53 : reseau : signal refus_journalise branche sur la console
 #  ([net] REFUS pair N : motif) et outil_resultat sur [net] outil ;
 #  sous-commandes /net outils, /net outil <nom>, /net max <n>, /net debit
@@ -1480,6 +1483,9 @@ func _ensure_net_peer() -> void:
 	net_peer.connect("peer_parti", _on_net_parti)
 	net_peer.connect("refus_journalise", _on_net_refus)
 	net_peer.connect("outil_resultat", _on_net_outil)
+	var mgr: Node = get_node_or_null("/root/AIAgentManager")
+	if mgr != null and mgr.has_method("_execute_tool"):
+		net_peer.set("dispatch_outils", Callable(mgr, "_execute_tool"))
 
 func _on_net_authentifie(id: int) -> void:
 	## v6.20 : le pair authentifie est surveille par le battement de coeur.
